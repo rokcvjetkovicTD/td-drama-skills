@@ -27,7 +27,7 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L212] **Confirmed**: When the brief and our winning ad are 3D animated (file name with 3D-Pixar), make the character sheets, location stills and clips in that stylised 3D animated feature-film look; the photoreal benchmark then sets only the quality bar, not the style.  
   Why: A photoreal sheet would break the look of the winner the brief asks us to follow and every clip would come back photoreal.  
   Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN stage 1: editor confirmed the 3D style flag with 'ok vse'
-- [L216] **Confirmed**: The main characters (the transforming lead and the friend who brings the solution) get striking, eye-catching, exaggerated features: the before is a dramatic low (puffy, tired, dull, big sad expressive eyes) and the after and the friend are exaggerated, show-stopping beauty, so they hold attention and sell the transformation; side characters stay everyday faces.  
+- [L216] **Confirmed**: In a claude.ai/code session cc_comfy.py falls back to Command Center's file address when the provider's file host (*.volces.com) is refused; if a run still stops on that 403, run the same batch again (the request id is kept, nothing is paid twice) or fetch the result URL with td_download_link.  
   Why: Everyday faces on the leads did not stand out enough for the editor; a small before-after gap does not convince the viewer.  
   Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN stage 2, editor: 'glavni liki naj so bolj dramaticni, vec izstopajocih potez, pretirana lepota, da pritegnejo pozornost gledalcev in preprican v preobrazbo'
 - [L219] **Confirmed**: The editor may choose a sexier after outfit (deep sweetheart neckline, thigh-high slit) knowingly against the Meta body-focus rule: make it only on the after dress variant, keep clip prompts free of filter words (legs, thighs, waist, body shape) and show the dress in MS and MCU; name the Meta risk in the report.  
@@ -36,6 +36,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L221] **Confirmed**: For an animated drama, make the characters with the recipe in reference/animated.md section 2: approved 9:16 face stills first, then team-layout sheets from them, dramatic leads, the after from the before's face crop, mid and outfits as sheet edits.  
   Why: The editor approved the lead's whole set (before, mid, after, outfits) in one pass with it.  
   Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN stage 2, editor: 'odlicne so sarine generacije bravo zapomni si to ko delamo taksne animirane filme'
+- [L224] **Confirmed**: A male lead's after sheet is exaggerated beauty: exceptionally handsome for his age, model-like, an athletic muscular V-shaped build visible through a slim-fit suit, a rested radiant glowing face, thick styled hair, about 10 years younger; replace the template's 'matte natural complexion' with 'a healthy natural glow on the skin'. A merely fit, tidy after is not enough.  
+  Why: A modest after makes the transformation read weak; the after is the money shot (R6).  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG: editor on the first after sheet: 'mora izgledati veliko bolje, pretirana lepota, lepo atletsko telo, spočit sijoč obraz'.
 - [L44] *Candidate*: Give every pair of characters of similar age and gender at least two clearly different visible features in the sheet prompt (beard or clean-shaven, bald or full hair, glasses, build, shirt colour), and compare all sheets side by side before approving.  
   Why: Seedream draws lean grey-haired men of 60 almost alike; a viewer would take the surgeon for the party guest.  
   Seen 1x (C20_FUENFZIG); last: C20_FUENFZIG batch A: Werner and Dr_Brandt t1 both lean, grey hair, blue eyes, light shirt; t2 written with white beard, bald top, tortoiseshell glasses, grey shirt.
@@ -71,13 +74,13 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L103] *Candidate*: Rooms smaller than about 3 x 3 m (bathroom) and exteriors (porch, street) do not survive the 16:9 blockout-to-photoreal master: Seedream turns them into corridors, an indoor room with steps, or a concrete passage. Make those few views as 9:16 setup images instead (the bathroom from its setup blockout with the house master for materials; exteriors from a plain prompt, the porch with the hall master for the door).  
   Why: Saves a failed 4K master per small room or exterior  
   Seen 1x (C20_TAILLE_DE); last: C20_TAILLE_DE: master_L08c (bathroom as a corridor), master_L13 (porch as an indoor room with plants), master_L05b (dawn street under a concrete arcade) failed; 9:16 versions worked first time
-- [L224] *Candidate*: Never write doctor, GP or surgery words into a location still prompt, and say 'the room is completely empty of people, the chair stands empty': a GP's office prompt came back with a doctor in a white coat and stethoscope at the desk (Meta forbidden) although it said 'No people'.  
+- [L226] *Candidate*: Never write doctor, GP or surgery words into a location still prompt, and say 'the room is completely empty of people, the chair stands empty': a GP's office prompt came back with a doctor in a white coat and stethoscope at the desk (Meta forbidden) although it said 'No people'.  
   Why: A doctor in a white coat in a reference pulls him into every clip of the place.  
   Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN L05 master
-- [L225] *Candidate*: Never list our products (pouch, cup, frother) as furniture in a setups file or a location prompt: Seedream invents a fake pouch and a canister with our name on them; products come only as their own references in the clips.  
+- [L227] *Candidate*: Never list our products (pouch, cup, frother) as furniture in a setups file or a location prompt: Seedream invents a fake pouch and a canister with our name on them; products come only as their own references in the clips.  
   Why: An invented package with our name breaks the brand rule and gets copied into the clip.  
   Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN L06 master and L07 E/F
-- [L227] *Candidate*: A text-only 1440x2560 exterior can come back composed sideways (horizon vertical): write 'an upright portrait-format still, taller than wide, the horizon perfectly level' in exterior 9:16 prompts.  
+- [L229] *Candidate*: A text-only 1440x2560 exterior can come back composed sideways (horizon vertical): write 'an upright portrait-format still, taller than wide, the horizon perfectly level' in exterior 9:16 prompts.  
   Why: A rotated still is unusable as a reference.  
   Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN L10_A
 
@@ -118,6 +121,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L197] **Confirmed**: Coffee liquid that is visible in a cup is always quite dark, brown-black; foam on top may be only slightly lighter brown. Write 'dark brown-black coffee with a thin layer of slightly lighter brown foam' in every prompt that shows the drink; never 'milky', 'light-brown' or 'creamy' as a colour.  
   Why: A milky light-brown drink does not read as our coffee; the editor asks for a correction of every cup shot.  
   Seen 2x (C20_FUENFZIG, C20_TAILLE); last: C20_TAILLE S20: prompt said 'pale creamy brown', the drink came out a milky latte in a glass mug in three shots (pour, at the window, the sip); editor 2026-12-10: 'S20 je spet napaka v barvi kave, spremeniva spet samo odtenek kot pri drugem oglasu'. Fixed with tmp/gen/coffee_shade.py (colour key in Lab + hull of the liquid, followed frame by frame, multiplied to brown-black) on tmp/S20_TV.mp4; no other shot of the ad shows the liquid (white mug S08-S10 and the silver cup S30-S31 are opaque).
+- [L225] **Confirmed**: German market: a married man's wedding band is on his RIGHT ring finger; write 'plain gold wedding band on his right ring finger' in every prompt it shows in, and give a ring scene its own close-up reference image.  
+  Why: Germans wear the wedding ring on the right hand; the left hand looks foreign to the viewer.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG: the sheets showed it on the left; editor agreed to fix it in prompts and a ring reference.
 - [L21] *Candidate*: When a line is spoken by someone who 'looks at' another person, Seedance may show the POV (what she looks at) instead of the speaker. Write in the storyboard row: 'Vanessa is on screen, face visible, while she speaks; the POV of the belly comes only after her line'.  
   Why: The checklist needs the speaker on screen while speaking.  
   Seen 1x (C20_TAILLE); last: C20_TAILLE S01_t4: during Vanessa's line the clip showed Maria's belly and Thomas, never Vanessa.
@@ -286,7 +292,7 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L141] *Candidate*: Higgsfield jobs are outside the router: log each one in costs_higgsfield.csv in the ad folder and in Command Center with td_aicc_cost tool higgsfield and credits (not usd); the router budget and the 50 USD alarm do not count them, so report the project as dollars on Comfy plus credits on Higgsfield.  
   Why: Otherwise the cost of the ad is under-reported and the editor's budget alarm is wrong.  
   Seen 1x (C20_TAILLE_DE); last: C20 TAILLE 2026-12-08: S18 test 51 credits, logged by hand.
-- [L226] *Candidate*: Seedream 5.5 at 3840x2160 is billed 18.36 credits (about 0.087 USD), twice a 2K image; a text-only 1440x2560 image 7.39 credits (0.035), with one reference 9.07 (0.043), with two 10.76 (0.051).  
+- [L228] *Candidate*: Seedream 5.5 at 3840x2160 is billed 18.36 credits (about 0.087 USD), twice a 2K image; a text-only 1440x2560 image 7.39 credits (0.035), with one reference 9.07 (0.043), with two 10.76 (0.051).  
   Why: Quoting 4K masters at the 2K price under-quotes the batch.  
   Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN location round 1
 
