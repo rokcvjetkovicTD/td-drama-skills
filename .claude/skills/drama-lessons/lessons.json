@@ -1,5 +1,5 @@
 {
- "next_id": 217,
+ "next_id": 218,
  "lessons": [
   {
    "id": 1,
@@ -5169,6 +5169,25 @@
      "date": "2026-12-11",
      "ad": "C20_DRESS_EN",
      "text": "C20_DRESS_EN stage 2, editor: 'glavni liki naj so bolj dramaticni, vec izstopajocih potez, pretirana lepota, da pritegnejo pozornost gledalcev in preprican v preobrazbo'"
+    }
+   ]
+  },
+  {
+   "id": 217,
+   "stage": "tools",
+   "rule": "In a cloud session the provider's result links (volces.com) are blocked: cc_comfy.py now fetches a result through Command Center's file address with the task token of the ad's comfy.py when the direct download fails; run router.py script first so comfy-<task>/comfy.py exists.",
+   "why": "Without it every 16:9 sheet made with cc_comfy.py is paid but never lands in the ad folder.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN stage 2: 8 sheets fetched after the fix, nothing paid twice"
     }
    ]
   }

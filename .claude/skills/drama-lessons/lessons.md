@@ -306,3 +306,6 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L198] *Candidate*: Re-burning subtitles on a clip: use tmp/<id>_subs_v2.ass when it exists (resub.py moved lines off the product there), not tmp/<id>_subs_full.mp4.ass; after any re-burn compare a frame of every shot with the old clip outside the changed area.  
   Why: The 'full' file puts the lines back over the product; the editor is shown a comparison with wrong subtitles.  
   Seen 1x (C20_FUENFZIG); last: C20_FUENFZIG S22 dark-coffee fix: first comparison had the lines over the bag; frame check outside the cup caught it.
+- [L217] *Candidate*: In a cloud session the provider's result links (volces.com) are blocked: cc_comfy.py now fetches a result through Command Center's file address with the task token of the ad's comfy.py when the direct download fails; run router.py script first so comfy-<task>/comfy.py exists.  
+  Why: Without it every 16:9 sheet made with cc_comfy.py is paid but never lands in the ad folder.  
+  Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN stage 2: 8 sheets fetched after the fix, nothing paid twice
