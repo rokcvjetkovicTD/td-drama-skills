@@ -143,6 +143,15 @@ def outputs(res):
     walk(res); return list(dict.fromkeys(found))
 
 
+def cc_file_token(project):
+    """The task token inside <project>/comfy-<TD_TASK>/comfy.py (router.py script puts it there), or ''."""
+    p = os.path.join(project, f"comfy-{os.environ.get('TD_TASK', '')}", "comfy.py")
+    if not os.path.exists(p):
+        return ""
+    m = re.search(r'^CC, TOKEN = "[^"]+", "([^"]+)"', open(p, encoding="utf-8").read(), re.M)
+    return m.group(1) if m else ""
+
+
 def run_job(model, body, project, clip, lo, hi):
     sp = os.path.join(project, "tmp", f"{clip}.cc.json")
     st = json.load(open(sp)) if os.path.exists(sp) else {"key": str(uuid.uuid4())}
@@ -168,8 +177,19 @@ def run_job(model, body, project, clip, lo, hi):
     u = urls[0]; ext = os.path.splitext(urllib.parse.urlparse(u).path)[1] or ".mp4"
     dest = os.path.join(project, "raw" if ext in (".mp4", ".mov", ".webm") else "images", clip + ext)
     os.makedirs(os.path.dirname(dest), exist_ok=True)
-    with urllib.request.urlopen(u, timeout=600) as r, open(dest + ".part", "wb") as f:
-        shutil.copyfileobj(r, f)
+    try:
+        with urllib.request.urlopen(u, timeout=600) as r, open(dest + ".part", "wb") as f:
+            shutil.copyfileobj(r, f)
+    except (urllib.error.URLError, OSError):
+        # a cloud session does not reach the provider's file host (volces.com): fetch it through Command Center, as the
+        # house comfy.py does, with the task token of the comfy.py in this ad folder (never printed)
+        tok = cc_file_token(project)
+        if not tok:
+            raise
+        via = f"https://command-center.tasty-dose.com/api/td/comfy/file?t={urllib.parse.quote(tok)}&u={urllib.parse.quote(u, safe='')}"
+        req = urllib.request.Request(via, headers=tdkey())
+        with urllib.request.urlopen(req, timeout=600) as r, open(dest + ".part", "wb") as f:
+            shutil.copyfileobj(r, f)
     os.replace(dest + ".part", dest)
     os.makedirs(os.path.join(project, "logs"), exist_ok=True)
     json.dump({"model": model, "request_id": rid, "result": res}, open(os.path.join(project, "logs", f"{clip}.result.json"), "w"), indent=1)

@@ -1,5 +1,5 @@
 {
- "next_id": 213,
+ "next_id": 214,
  "lessons": [
   {
    "id": 1,
@@ -5093,6 +5093,25 @@
      "date": "2026-12-11",
      "ad": "C20_DRESS_EN",
      "text": "C20_DRESS_EN stage 1: editor confirmed the 3D style flag with 'ok vse'"
+    }
+   ]
+  },
+  {
+   "id": 213,
+   "stage": "characters",
+   "rule": "The main characters (the transforming lead and the friend who brings the solution) get striking, eye-catching, exaggerated features: the before is a dramatic low (puffy, tired, dull, big sad expressive eyes) and the after and the friend are exaggerated, show-stopping beauty, so they hold attention and sell the transformation; side characters stay everyday faces.",
+   "why": "Everyday faces on the leads did not stand out enough for the editor; a small before-after gap does not convince the viewer.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN stage 2, editor: 'glavni liki naj so bolj dramaticni, vec izstopajocih potez, pretirana lepota, da pritegnejo pozornost gledalcev in preprican v preobrazbo'"
     }
    ]
   }

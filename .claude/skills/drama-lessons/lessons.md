@@ -22,6 +22,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L212] **Confirmed**: When the brief and our winning ad are 3D animated (file name with 3D-Pixar), make the character sheets, location stills and clips in that stylised 3D animated feature-film look; the photoreal benchmark then sets only the quality bar, not the style.  
   Why: A photoreal sheet would break the look of the winner the brief asks us to follow and every clip would come back photoreal.  
   Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN stage 1: editor confirmed the 3D style flag with 'ok vse'
+- [L213] **Confirmed**: The main characters (the transforming lead and the friend who brings the solution) get striking, eye-catching, exaggerated features: the before is a dramatic low (puffy, tired, dull, big sad expressive eyes) and the after and the friend are exaggerated, show-stopping beauty, so they hold attention and sell the transformation; side characters stay everyday faces.  
+  Why: Everyday faces on the leads did not stand out enough for the editor; a small before-after gap does not convince the viewer.  
+  Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN stage 2, editor: 'glavni liki naj so bolj dramaticni, vec izstopajocih potez, pretirana lepota, da pritegnejo pozornost gledalcev in preprican v preobrazbo'
 - [L44] *Candidate*: Give every pair of characters of similar age and gender at least two clearly different visible features in the sheet prompt (beard or clean-shaven, bald or full hair, glasses, build, shirt colour), and compare all sheets side by side before approving.  
   Why: Seedream draws lean grey-haired men of 60 almost alike; a viewer would take the surgeon for the party guest.  
   Seen 1x (C20_FUENFZIG); last: C20_FUENFZIG batch A: Werner and Dr_Brandt t1 both lean, grey hair, blue eyes, light shirt; t2 written with white beard, bald top, tortoiseshell glasses, grey shirt.
