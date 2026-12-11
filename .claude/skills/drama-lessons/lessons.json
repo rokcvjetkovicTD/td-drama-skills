@@ -1,5 +1,5 @@
 {
- "next_id": 220,
+ "next_id": 221,
  "lessons": [
   {
    "id": 1,
@@ -5226,6 +5226,25 @@
      "date": "2026-12-11",
      "ad": "C20_DRESS_EN",
      "text": "C20_DRESS_EN stage 2: offered 1 elegant or 2 do it anyway, editor: '2'"
+    }
+   ]
+  },
+  {
+   "id": 220,
+   "stage": "voices",
+   "rule": "For the transforming lead the editor picks the brighter, more attractive voice of the two auditions over the lower, warmer one; offer at least one bright, appealing voice for the lead.",
+   "why": "The lead carries the ad and the after triumph; a heavier, darker voice made her less appealing to the editor.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN stage 3: auditions Lucy 172 Hz and Eleanor Grace 213 Hz, editor: 'sarah b boljsi, bolj privlacen'"
     }
    ]
   }
