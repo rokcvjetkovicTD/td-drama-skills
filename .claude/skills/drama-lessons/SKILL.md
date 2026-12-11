@@ -87,6 +87,7 @@ lesson (evidence in lessons.json), s = a step of the old SKILL.md, a file name =
 ### Money and workflow
 - **R34.** First action: name the chat exactly as the Command Center task. Then work in automatic mode with no creative approvals (still ask the price before every generation), keep updates short, and end each one with a highlighted block of only what changes the editor's decisions. [L88, L14, L96]
 - **R42.** Every Comfy call goes through Command Center (header X-TD-Key from the environment, never printed, never a Comfy key): start every ad chat with the check in the repo CLAUDE.md (locally also ~/.claude/CLAUDE.md), and with no 200 generate nothing and say so in one sentence. Run jobs with the comfy.py td_task gives (read it first) or, for spoken lip-synced clips while the router lacks TD_TASK support, scripts/cc_comfy.py with TD_TASK=<task id>; before each generation step ask how (lip sync or voiceover, which model) with the price. td_aicc_cost only for Higgsfield (process.md 10). [L172, L177]
+- **R43.** Animated dramas (a 3D animated brief, winner or file name) keep every rule of this skill and drama-ad; only their style words, character recipe and location masters follow reference/animated.md. Photoreal ads ignore that file. [L212, L216, editor 2026-12-11]
 - **R35.** Quality comes before the budget (editor, L110): going over the project budget is allowed when it buys quality; say so the moment the project reaches it, and keep asking the price before every generation. Price every job from its real body with billed figures (Seedream 0.035, 0.043 or 0.051 USD for 0, 1 or 2 references; Seedance about 0.105 USD per second). Give the estimated total at the brief and never raise the budget upfront; at the router's budget stop, ask and continue with --over-budget after a yes; ask again when a re-check differs. [L3, L4, L12]
 
 The team skill already covers: price and ask before every generation, 480p only, 2 regenerations per reason,
@@ -157,6 +158,7 @@ as a confirmed lesson with their words.
 | Stage 7 (checks) | `$L show qa`; craft.md 8; the QA list in product_and_policy.md |
 | Stages 8 to 10 (edit) | `$L show edit`; craft.md 7; process.md 7 |
 | A reference video | `$L show reference`; process.md 5 |
+| An animated (3D) ad | reference/animated.md before stage 2, then at stages 2, 5 and 6 |
 | Costs, a tool fails | `$L show costs`, `$L show tools`; process.md 1 or 8 |
 
 Keep the chat light: pick the chat's model by the work and keep it (process.md 11); read scripts' WARN lines, not their whole output; put long outputs in files and grep them; send

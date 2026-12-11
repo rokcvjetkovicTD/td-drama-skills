@@ -1,5 +1,5 @@
 {
- "next_id": 221,
+ "next_id": 226,
  "lessons": [
   {
    "id": 1,
@@ -5216,6 +5216,101 @@
   {
    "id": 219,
    "stage": "characters",
+   "rule": "The editor may choose a sexier after outfit (deep sweetheart neckline, thigh-high slit) knowingly against the Meta body-focus rule: make it only on the after dress variant, keep clip prompts free of filter words (legs, thighs, waist, body shape) and show the dress in MS and MCU; name the Meta risk in the report.",
+   "why": "Without the editor's explicit choice the team rule keeps a tasteful neckline; with it, a refused clip or a rejected ad must not come as a surprise.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN stage 2: offered 1 elegant or 2 do it anyway, editor: '2'"
+    }
+   ]
+  },
+  {
+   "id": 220,
+   "stage": "voices",
+   "rule": "For the transforming lead the editor picks the brighter, more attractive voice of the two auditions over the lower, warmer one; offer at least one bright, appealing voice for the lead.",
+   "why": "The lead carries the ad and the after triumph; a heavier, darker voice made her less appealing to the editor.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN stage 3: auditions Lucy 172 Hz and Eleanor Grace 213 Hz, editor: 'sarah b boljsi, bolj privlacen'"
+    }
+   ]
+  },
+  {
+   "id": 221,
+   "stage": "characters",
+   "rule": "For an animated drama, make the characters with the recipe in reference/animated.md section 2: approved 9:16 face stills first, then team-layout sheets from them, dramatic leads, the after from the before's face crop, mid and outfits as sheet edits.",
+   "why": "The editor approved the lead's whole set (before, mid, after, outfits) in one pass with it.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN stage 2, editor: 'odlicne so sarine generacije bravo zapomni si to ko delamo taksne animirane filme'"
+    }
+   ]
+  },
+  {
+   "id": 222,
+   "stage": "tools",
+   "rule": "When take_align.py gives a short line cov 0 or None inside a long location take while an isolated medium transcription of that window hears it, set that line's times in <take>.mp3.align.json by hand from the word times (and write why in logs) instead of re-recording a good take.",
+   "why": "scene_cut needs every line's time; a re-record would throw away a take whose emotion was right.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN L06 (124 s, 22 lines): line 36 'So what changed?' None, heard at 84.0-85.1 alone"
+    }
+   ]
+  },
+  {
+   "id": 223,
+   "stage": "edit",
+   "rule": "Product and ingredient inserts the brief asks for while a character names them (the pouch, Rhodiola, Reishi, the latte, a stand-alone graphic) may run 1 to 2 s as voice-over cutaways inside that character's line, beyond R20's 0.7 s; the speaker is back on screen for the line's last words.",
+   "why": "The brief asks to see each ingredient as it is named; a 0.7 s flash would not read.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN stage 5: editor 'dovolim vstavke'"
+    }
+   ]
+  },
+  {
+   "id": 224,
+   "stage": "characters",
    "rule": "A male lead's after sheet is exaggerated beauty: exceptionally handsome for his age, model-like, an athletic muscular V-shaped build visible through a slim-fit suit, a rested radiant glowing face, thick styled hair, about 10 years younger; replace the template's 'matte natural complexion' with 'a healthy natural glow on the skin'. A merely fit, tidy after is not enough.",
    "why": "A modest after makes the transformation read weak; the after is the money shot (R6).",
    "status": "confirmed",
@@ -5233,7 +5328,7 @@
    ]
   },
   {
-   "id": 220,
+   "id": 225,
    "stage": "prompts",
    "rule": "German market: a married man's wedding band is on his RIGHT ring finger; write 'plain gold wedding band on his right ring finger' in every prompt it shows in, and give a ring scene its own close-up reference image.",
    "why": "Germans wear the wedding ring on the right hand; the left hand looks foreign to the viewer.",
