@@ -1,5 +1,5 @@
 {
- "next_id": 219,
+ "next_id": 221,
  "lessons": [
   {
    "id": 1,
@@ -5156,7 +5156,7 @@
   {
    "id": 216,
    "stage": "characters",
-   "rule": "The main characters (the transforming lead and the friend who brings the solution) get striking, eye-catching, exaggerated features: the before is a dramatic low (puffy, tired, dull, big sad expressive eyes) and the after and the friend are exaggerated, show-stopping beauty, so they hold attention and sell the transformation; side characters stay everyday faces.",
+   "rule": "In a claude.ai/code session cc_comfy.py falls back to Command Center's file address when the provider's file host (*.volces.com) is refused; if a run still stops on that 403, run the same batch again (the request id is kept, nothing is paid twice) or fetch the result URL with td_download_link.",
    "why": "Everyday faces on the leads did not stand out enough for the editor; a small before-after gap does not convince the viewer.",
    "status": "confirmed",
    "seen": 1,
@@ -5170,6 +5170,9 @@
      "ad": "C20_DRESS_EN",
      "text": "C20_DRESS_EN stage 2, editor: 'glavni liki naj so bolj dramaticni, vec izstopajocih potez, pretirana lepota, da pritegnejo pozornost gledalcev in preprican v preobrazbo'"
     }
+   ],
+   "history": [
+    "The main characters (the transforming lead and the friend who brings the solution) get striking, eye-catching, exaggerated features: the before is a dramatic low (puffy, tired, dull, big sad expressive eyes) and the after and the friend are exaggerated, show-stopping beauty, so they hold attention and sell the transformation; side characters stay everyday faces."
    ]
   },
   {
@@ -5207,6 +5210,44 @@
      "date": "2026-12-11",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20_EHEVERTRAG sheet_Thomas_before: 403 on ark-acg-ap-southeast-1.tos-ap-southeast-1.volces.com, downloaded via td_download_link."
+    }
+   ]
+  },
+  {
+   "id": 219,
+   "stage": "characters",
+   "rule": "A male lead's after sheet is exaggerated beauty: exceptionally handsome for his age, model-like, an athletic muscular V-shaped build visible through a slim-fit suit, a rested radiant glowing face, thick styled hair, about 10 years younger; replace the template's 'matte natural complexion' with 'a healthy natural glow on the skin'. A merely fit, tidy after is not enough.",
+   "why": "A modest after makes the transformation read weak; the after is the money shot (R6).",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20_EHEVERTRAG: editor on the first after sheet: 'mora izgledati veliko bolje, pretirana lepota, lepo atletsko telo, spočit sijoč obraz'."
+    }
+   ]
+  },
+  {
+   "id": 220,
+   "stage": "prompts",
+   "rule": "German market: a married man's wedding band is on his RIGHT ring finger; write 'plain gold wedding band on his right ring finger' in every prompt it shows in, and give a ring scene its own close-up reference image.",
+   "why": "Germans wear the wedding ring on the right hand; the left hand looks foreign to the viewer.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20_EHEVERTRAG: the sheets showed it on the left; editor agreed to fix it in prompts and a ring reference."
     }
    ]
   }
