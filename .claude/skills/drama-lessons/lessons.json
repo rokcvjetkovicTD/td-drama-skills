@@ -1,5 +1,5 @@
 {
- "next_id": 216,
+ "next_id": 217,
  "lessons": [
   {
    "id": 1,
@@ -5150,6 +5150,25 @@
      "date": "2026-12-11",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20_EHEVERTRAG line 64 'Guertel enger machen lassen': editor chose the tailor over the mirror from the brief."
+    }
+   ]
+  },
+  {
+   "id": 216,
+   "stage": "tools",
+   "rule": "In a claude.ai/code session, cc_comfy.py makes the image but its download from the BytePlus host (*.volces.com) is refused by the network: fetch the result through Command Center (GET .../requests/<id>), take data[0].url, get a Command Center link for it with td_download_link and curl that. Nothing is paid twice.",
+   "why": "Without it the paid result is stranded and a rerun looks like a failure.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20_EHEVERTRAG sheet_Thomas_before: 403 on ark-acg-ap-southeast-1.tos-ap-southeast-1.volces.com, downloaded via td_download_link."
     }
    ]
   }

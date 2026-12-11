@@ -303,3 +303,6 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L198] *Candidate*: Re-burning subtitles on a clip: use tmp/<id>_subs_v2.ass when it exists (resub.py moved lines off the product there), not tmp/<id>_subs_full.mp4.ass; after any re-burn compare a frame of every shot with the old clip outside the changed area.  
   Why: The 'full' file puts the lines back over the product; the editor is shown a comparison with wrong subtitles.  
   Seen 1x (C20_FUENFZIG); last: C20_FUENFZIG S22 dark-coffee fix: first comparison had the lines over the bag; frame check outside the cup caught it.
+- [L216] *Candidate*: In a claude.ai/code session, cc_comfy.py makes the image but its download from the BytePlus host (*.volces.com) is refused by the network: fetch the result through Command Center (GET .../requests/<id>), take data[0].url, get a Command Center link for it with td_download_link and curl that. Nothing is paid twice.  
+  Why: Without it the paid result is stranded and a rerun looks like a failure.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG sheet_Thomas_before: 403 on ark-acg-ap-southeast-1.tos-ap-southeast-1.volces.com, downloaded via td_download_link.
