@@ -1,5 +1,5 @@
 {
- "next_id": 227,
+ "next_id": 231,
  "lessons": [
   {
    "id": 1,
@@ -5348,6 +5348,82 @@
   },
   {
    "id": 226,
+   "stage": "locations",
+   "rule": "Never write doctor, GP or surgery words into a location still prompt, and say 'the room is completely empty of people, the chair stands empty': a GP's office prompt came back with a doctor in a white coat and stethoscope at the desk (Meta forbidden) although it said 'No people'.",
+   "why": "A doctor in a white coat in a reference pulls him into every clip of the place.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN L05 master"
+    }
+   ]
+  },
+  {
+   "id": 227,
+   "stage": "locations",
+   "rule": "Never list our products (pouch, cup, frother) as furniture in a setups file or a location prompt: Seedream invents a fake pouch and a canister with our name on them; products come only as their own references in the clips.",
+   "why": "An invented package with our name breaks the brand rule and gets copied into the clip.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN L06 master and L07 E/F"
+    }
+   ]
+  },
+  {
+   "id": 228,
+   "stage": "costs",
+   "rule": "Seedream 5.5 at 3840x2160 is billed 18.36 credits (about 0.087 USD), twice a 2K image; a text-only 1440x2560 image 7.39 credits (0.035), with one reference 9.07 (0.043), with two 10.76 (0.051).",
+   "why": "Quoting 4K masters at the 2K price under-quotes the batch.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN location round 1"
+    }
+   ]
+  },
+  {
+   "id": 229,
+   "stage": "locations",
+   "rule": "A text-only 1440x2560 exterior can come back composed sideways (horizon vertical): write 'an upright portrait-format still, taller than wide, the horizon perfectly level' in exterior 9:16 prompts.",
+   "why": "A rotated still is unusable as a reference.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN L10_A"
+    }
+   ]
+  },
+  {
+   "id": 230,
    "stage": "costs",
    "rule": "A Seedream 5.5 image at 3840x2160 (the 16:9 location master) is billed about twice a 2K image: 18.36 credits (about 0.087 USD) against 9.07 (0.043 USD; 10.76 with two references); cc_comfy.py estimate shows 0.04 for both, so price 4K masters at about 0.09 USD by hand.",
    "why": "The estimate shown to the editor was too low for masters; R35 asks to ask again when a re-check differs.",
