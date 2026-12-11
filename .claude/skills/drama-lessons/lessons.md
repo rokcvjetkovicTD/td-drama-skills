@@ -254,6 +254,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L214] **Confirmed**: A readable on-screen number the brief allows (a bank notification such as 10.000.000 EUR) is added in the edit as a clean overlay inside the safe zone; the clip shows the phone with no readable text.  
   Why: Seedance draws screen text badly and the team policy forbids readable screens in a clip; a wrong digit would cost a regeneration.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG hook: editor chose 'Napis v montazi'.
+- [L223] **Confirmed**: Product and ingredient inserts the brief asks for while a character names them (the pouch, Rhodiola, Reishi, the latte, a stand-alone graphic) may run 1 to 2 s as voice-over cutaways inside that character's line, beyond R20's 0.7 s; the speaker is back on screen for the line's last words.  
+  Why: The brief asks to see each ingredient as it is named; a 0.7 s flash would not read.  
+  Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN stage 5: editor 'dovolim vstavke'
 - [L122] *Candidate*: To crop or push in on some shots of a finished clip, do it on the un-subtitled tmp/<id>_TV.mp4 (trim by frame numbers at the cut times, crop and scale those segments, concat) and burn the subtitles again with drama-ad's subs.py on the result; a crop of the finished clip also scales and shifts the burned subtitles.  
   Why: Subtitles must keep one size and position across shots.  
   Seen 1x (C20_FUENFZIG_DE); last: C20_FUENFZIG_DE S02a 2026-12-07: crop 404x718 at x=76 on the two two-shots removed a look-alike guest; subs.py re-run, subtitles inside 1:1.
