@@ -18,6 +18,11 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
   Why: A face in shock with no explanation makes the viewer ask what happened; the rival's line first explains it away and the first second belongs to someone who is not the heroine.  
   Seen 1x (C20_TAILLE); last: C20_TAILLE, editor 2026-12-10: 'za začetni hook lahko ohranimo samo marijin odsek kjer ima emocionalen odziv brez govora druge ženske pred tem, bo bolj privabilo gledalce'. Hook = S01 frames 72-140 (2.9 s), the rival's last words muted and her subtitle removed (frames from the un-subtitled TV file).
 
+## Reference video (remix)
+- [L213] **Confirmed**: In an iteration remix (ITER task), the brief's new look wins over the reference's place style: take only story beats, pacing and character types from the winner; places, season and colour palette come from the brief.  
+  Why: Meta must not see the same ad; the team remix rule (reference place as loose style input) would make the iteration look like the winner.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG: editor chose 'Brief' over 'Referenca' for the look (winter, glass office, hotel lobby, night showroom).
+
 ## Characters and sheets
 - [L212] **Confirmed**: When the brief and our winning ad are 3D animated (file name with 3D-Pixar), make the character sheets, location stills and clips in that stylised 3D animated feature-film look; the photoreal benchmark then sets only the quality bar, not the style.  
   Why: A photoreal sheet would break the look of the winner the brief asks us to follow and every clip would come back photoreal.  
@@ -84,6 +89,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L210] **Confirmed**: Follow an object through the cuts of a scene: when a person picks something up and carries it away, the next shot shows it where she took it, not where it lay. Write the object's place into every row (the parcel: 'on the step' / 'in her arms' / 'on the hall console table'). An insert of goods that arrived by post shows them as packed for shipping (lying flat, loosely stacked, packing paper), the top one with its front to the camera, not lined up for the lens.  
   Why: The parcel jumped back to the doorstep after she had lifted it and turned to go in; three bags standing in a row facing the camera read as an advert, not as a delivery.  
   Seen 1x (C20_TAILLE); last: C20_TAILLE S23, editor 2026-12-10: 'ko dobi paket ga dvigne in se odpravi noter nato pa kar rez da je škatla spet na tleh pred hišo' and 'tri vrečke ... kot da so bile res zapakirane za dostavo, ne pa perfektno nastavljene za kamero'.
+- [L215] **Confirmed**: A script line about taking in a belt or clothes plays at a tailor's, shoulders up (the tailor takes in the jacket at shoulders and sleeves), never a belt, waist or mirror shot.  
+  Why: Belt, waist and tight clothes are body focus under Meta policy.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG line 64 'Guertel enger machen lassen': editor chose the tailor over the mirror from the brief.
 
 ## Seedance prompts
 - [L197] **Confirmed**: Coffee liquid that is visible in a cup is always quite dark, brown-black; foam on top may be only slightly lighter brown. Write 'dark brown-black coffee with a thin layer of slightly lighter brown foam' in every prompt that shows the drink; never 'milky', 'light-brown' or 'creamy' as a colour.  
@@ -231,6 +239,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L208] **Confirmed**: Music (when the editor chooses ElevenLabs Music): POST /v1/music with model music_v2_5 and a composition_plan of chunks (text '[Section]', duration_ms 3-120 s, positive_styles, negative_styles with vocals and drums), one track per act (at most 5 min), each chunk as long as its scenes in the locked cut; /v1/music/plan is free and tests access. List price 0.15 USD per minute, asked before generating. Mix with scripts/music_sections_example.py: one gain per track (no dynamic levelling), cue levels with 1.5 s ramps, ducking under speech, the tension drone out where music plays. Measure the music against the dialogue level per part and set it to about 22-25 dB under dense dialogue, 15-17 under voice-over montage, 12-14 on a reveal or the last shot; a bed at 16 dB under with cues was 21-39 dB under and mostly inaudible. Check each track for words with the recogniser.  
   Why: Music is tied to the scene lengths of the cut it was made for: lock the picture first.  
   Seen 1x (C20_TAILLE); last: C20_TAILLE v14, editor 2026-12-10: 'Da, z glasbo' and source 'Ustvari z ElevenLabs'; three tracks 218/127/238 s, lengths exact, no words heard, 1.46 USD list; speech band unchanged (+0.1 dB), transcripts same.
+- [L214] **Confirmed**: A readable on-screen number the brief allows (a bank notification such as 10.000.000 EUR) is added in the edit as a clean overlay inside the safe zone; the clip shows the phone with no readable text.  
+  Why: Seedance draws screen text badly and the team policy forbids readable screens in a clip; a wrong digit would cost a regeneration.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG hook: editor chose 'Napis v montazi'.
 - [L122] *Candidate*: To crop or push in on some shots of a finished clip, do it on the un-subtitled tmp/<id>_TV.mp4 (trim by frame numbers at the cut times, crop and scale those segments, concat) and burn the subtitles again with drama-ad's subs.py on the result; a crop of the finished clip also scales and shifts the burned subtitles.  
   Why: Subtitles must keep one size and position across shots.  
   Seen 1x (C20_FUENFZIG_DE); last: C20_FUENFZIG_DE S02a 2026-12-07: crop 404x718 at x=76 on the two two-shots removed a look-alike guest; subs.py re-run, subtitles inside 1:1.
