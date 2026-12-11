@@ -1,0 +1,24 @@
+{
+ "_note": "Structure example (values illustrative). The operator writes plan.json in stage 1 and fills clips in stage 5, files in stages 2 and 5.",
+ "characters": {
+  "Sabine": {"role": "lead, transforms", "sheets": {"before": "sheets/Sabine_before.png", "after": "sheets/Sabine_after.png"}},
+  "Michael": {"role": "husband", "sheets": {"default": "sheets/<Name>.png"}},
+  "Henry": {"role": "waiter, foreign (French accent)", "sheets": {"default": "sheets/<Name>.png"}}
+ },
+ "off_screen_voices": ["Michael (phone, S04b)"],
+ "product": {"file": "assets/product/coffee20_bag.png", "shown_in": ["S05"]},
+ "locations": [
+  {"id": "L01", "name": "restaurant", "lines": [1, 14], "time": "evening",
+   "cast": {"Sabine": {"look": "before", "outfit": "dark blue blouse"}, "Michael": {"outfit": "grey suit, no tie"}, "Henry": {"outfit": "white shirt, black waistcoat, apron"}},
+   "layout": "Sabine and Michael sit opposite each other at a small table by the window, Sabine LEFT; Henry stands at the table end",
+   "props": "menus, two wine glasses, one candle",
+   "still": {"file": "locations/L01_restaurant.png"},
+   "take": "takes/L01.mp3",
+   "clips": [
+    {"id": "S01", "first": 1, "last": 7, "lead": 0.4, "tail": 1.5, "audio": "scenes/S01.mp3", "duration": 23,
+     "line_times": {"1": [0.6, 1.9], "2": [2.1, 2.9]}},
+    {"id": "S02", "first": 8, "last": 14, "lead": 0.4, "tail": 6.0, "audio": "scenes/S02.mp3", "duration": 25,
+     "end_beat": "Henry nods and slowly walks off"}
+   ]}
+ ]
+}

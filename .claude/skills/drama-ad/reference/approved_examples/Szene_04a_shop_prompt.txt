@@ -1,0 +1,35 @@
+# APPROVED (rough cut v4). Seedance call: model=seedance_2_5 mode=omni_reference draft=True duration=19 aspect_ratio=9:16 generate_audio=True
+# medias in order: image_references, image_references, image_references, audio_references  (character sheets, then the location reference image, then the scene audio)
+
+DURATION: 19 SECONDS
+
+FORMAT: Vertical 9:16, exactly 19 seconds. One continuous scene from a photorealistic German TV drama, cut like a real film scene: a new shot on every change of speaker or strong reaction, every shot a different angle. All characters are white Europeans and speak German.
+
+REFERENCES: @image1 and @image2 are character reference sheets, used for face, hair and body only. @image3 is the LOCATION and the costumes: this exact health and supplement shop aisle (white shelves of plain tubs on both sides, the sales counter with a till far in the background) and Sabine's open camel coat over a dark green top. @audio1 is the finished dialogue track.
+
+LAYOUT (MANDATORY, SAME IN EVERY SHOT): Sabine and Hannah stand facing each other in the aisle between the white shelves, about one step apart, with nothing between them. The sales counter is only far in the background and never between them.
+
+CHARACTERS AND FIXED POSITIONS:
+- SABINE (@image1): looks about 60, fair skin, soft round face with fuller cheeks, tired grey-blue eyes, shoulder-length ash-blonde hair with grey strands tucked behind her ears. Fuller figure. Camel wool coat worn open over a dark bottle-green top, dark trousers, small brown handbag on her shoulder, pearl stud earrings (as in @image3, never the blue dress). Stands on the LEFT.
+- HANNAH, SHOP ASSISTANT (@image2): looks about 34, fair skin, oval face, blue eyes, light makeup, blonde hair in a neat low bun. Slim. Sage-green short-sleeved uniform tunic with a small blank name badge, black trousers. Stands on the RIGHT, facing Sabine.
+
+LOOK: Photorealistic, cinematic, shot on 35mm. Bright clean shop light with daylight, natural skin tones, moderate depth of field. Calm camera, no zooms.
+
+FRAMING: Classic TV drama framing for a vertical frame, comfortable headroom. Shot sizes: medium wide, medium and medium close-up; no extreme close-ups.
+
+DIALOGUE AND LIP-SYNC (STRICT): @audio1 is the exact and only dialogue. Every word in @audio1 is spoken completely, clearly and unchanged, exactly as pronounced in @audio1; never shorten, slur, swap or replace a word, never cut off the end of a word. The speaker is on screen while speaking, mouth matching @audio1 exactly; everyone else keeps their mouth closed. Breaths and sighs in @audio1 belong to the speaker and are visible. Keep the pauses as real silences. Background: quiet shop ambience, soft footsteps, no music.
+
+PERFORMANCE: Hannah is a friendly, slightly too cheerful assistant who means well but says the wrong thing; she never touches Sabine. Sabine is tired and matter-of-fact, hurt hidden behind a still face. No grimaces, no big gestures.
+
+STORYBOARD (exactly 19.00 seconds):
+00.00-02.20 | MEDIUM WIDE, the aisle as in @image3: Sabine on the left looking at a shelf of tubs. Hannah walks up from the right with a bright professional smile and stops one step in front of her. At 00.60 Hannah says brightly: "Kann ich Ihnen helfen?"
+02.20-07.80 | MEDIUM CLOSE-UP Sabine. A tired sigh, she turns to Hannah. At 02.76 she says, matter-of-fact: "Ich suche einen Fatburner." Then with slight bitterness: "Einen, der tatsächlich etwas bewirkt."
+07.80-10.70 | MEDIUM CLOSE-UP Hannah, cheerful and assuming. At 08.14 Hannah says: "Sehr gern. Ist es ein Geschenk für Ihren Mann?"
+10.70-12.10 | MEDIUM CLOSE-UP Sabine, flat, her face does not move. At 10.98 she says: "Nein."
+12.10-15.60 | MEDIUM TWO-SHOT in the aisle. Hannah lowers her voice, her eyes drop briefly to Sabine's waist, she takes one plain tub from the shelf. At 12.42 Hannah says, overly sweet: "Wir haben ein paar neue, die bei etwas fülligeren Menschen wunderbar wirken."
+15.60-18.10 | MEDIUM CLOSE-UP Hannah holding the tub out toward Sabine. She continues: "Die sind sehr effektiv."
+18.10-19.00 | MEDIUM CLOSE-UP Sabine, silent, mouth closed, a slow blink, hurt hidden.
+
+RULES: Sabine on the left, Hannah on the right, facing each other in the aisle with nothing between them. Only the named speaker moves their mouth. No readable text on any tub, shelf or sign, no captions or logos. No music.
+
+FINAL INSTRUCTION: A tired woman asks for a fat burner that actually works, and the cheerful assistant tactlessly recommends products for fuller people.

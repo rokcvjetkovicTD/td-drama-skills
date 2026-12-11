@@ -1,0 +1,137 @@
+<title>Placement Preview</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an editing-suite strip of three synced monitors (9:16 master, 4:5 and 1:1 crops) over one transport bar */
+:root{
+  --bg:#eef0f2; --panel:#ffffff; --line:#d5d9de; --fg:#16191d; --muted:#5d6670;
+  --accent:#d6452b; --well:#0d0f12; --guide45:#f2b134; --guide11:#4fb3d9;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121417; --panel:#1b1e23; --line:#2d323a; --fg:#e8eaed; --muted:#9aa3ad;
+  --accent:#ff6a4d; --well:#050607; --guide45:#f2b134; --guide11:#5cc3e8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121417; --panel:#1b1e23; --line:#2d323a; --fg:#e8eaed; --muted:#9aa3ad;
+  --accent:#ff6a4d; --well:#050607; --guide45:#f2b134; --guide11:#5cc3e8; color-scheme:dark}
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:var(--sans);padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px}
+h1{font-size:20px;font-weight:600;margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:13px;margin:0}
+.src{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,button,.file{font:500 13px var(--sans);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}
+button:focus-visible,select:focus-visible,.file:focus-within,input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.file input{position:absolute;width:1px;height:1px;opacity:0}
+.file{position:relative}
+.stage{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 16px}
+.mon{display:flex;flex-direction:column;gap:8px;align-items:center;min-width:0}
+.screen{position:relative;height:min(62vh,520px);background:var(--well);border-radius:4px;overflow:hidden;max-width:100%}
+.r916{aspect-ratio:9/16}.r45{aspect-ratio:4/5}.r11{aspect-ratio:1/1}
+.screen video,.screen canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.guide{position:absolute;left:0;right:0;border-top:1px dashed;border-bottom:1px dashed;pointer-events:none}
+.g45{border-color:var(--guide45);top:14.4%;bottom:14.4%}
+.g11{border-color:var(--guide11);top:21.9%;bottom:21.9%}
+.label{display:flex;gap:8px;align-items:baseline;font-size:13px}
+.label b{font:500 13px var(--mono)}
+.label span{color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:2px;display:inline-block}
+.transport{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+#play{background:var(--accent);border-color:var(--accent);color:#fff;min-width:84px;font-weight:600}
+#scrub{flex:1 1 240px;accent-color:var(--accent);min-width:0}
+.tc{font:500 14px var(--mono);font-variant-numeric:tabular-nums;color:var(--fg)}
+.toggle{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:18px;border-top:2px dashed;vertical-align:middle;margin-right:6px}
+@media (max-width:700px){.screen{height:46vh}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Placement Preview</h1>
+      <p class="sub">One clip, three Meta placements, played in sync. The 4:5 and 1:1 views are centre crops of the 9:16 master.</p>
+    </div>
+    <div class="src">
+      <label for="clip" class="sub">Clip</label>
+      <select id="clip">
+        <!-- CLIPS: one <option value="file.mp4">label</option> per clip, newest rough cut first -->
+        <option value="roughcut.mp4">Rough cut (latest)</option>
+      </select>
+      <label class="file">Open a video file…<input id="file" type="file" accept="video/*"></label>
+    </div>
+  </header>
+
+  <section class="stage" aria-label="Placements">
+    <div class="mon">
+      <div class="screen r916" id="s916">
+        <video id="v" playsinline preload="auto" src="roughcut.mp4"></video>
+        <div class="guide g45" id="gd45" hidden></div>
+        <div class="guide g11" id="gd11" hidden></div>
+      </div>
+      <div class="label"><b>9:16</b><span>Reels, Stories</span></div>
+    </div>
+    <div class="mon">
+      <div class="screen r45"><canvas id="c45"></canvas></div>
+      <div class="label"><b>4:5</b><span>Feed</span></div>
+    </div>
+    <div class="mon">
+      <div class="screen r11"><canvas id="c11"></canvas></div>
+      <div class="label"><b>1:1</b><span>Square feed</span></div>
+    </div>
+  </section>
+
+  <section class="transport" aria-label="Playback">
+    <button id="play" type="button">Play</button>
+    <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Position">
+    <span class="tc" id="tc">00:00.0 / 00:00.0</span>
+    <button id="mute" type="button">Sound on</button>
+    <label class="toggle" for="guides"><input id="guides" type="checkbox"> Show crop lines on 9:16</label>
+  </section>
+  <div class="legend">
+    <span><i style="border-color:var(--guide45)"></i>4:5 crop edge (14.4% off top and bottom)</span>
+    <span><i style="border-color:var(--guide11)"></i>1:1 crop edge (21.9% off top and bottom)</span>
+    <span>Arrow keys skip 1 s, space plays and pauses.</span>
+  </div>
+</div>
+
+<script>
+const v=document.getElementById('v'),c45=document.getElementById('c45'),c11=document.getElementById('c11');
+const play=document.getElementById('play'),scrub=document.getElementById('scrub'),tc=document.getElementById('tc');
+const mute=document.getElementById('mute'),guides=document.getElementById('guides'),clip=document.getElementById('clip'),file=document.getElementById('file');
+let objUrl=null;
+v.muted=true;
+function fmt(t){if(!isFinite(t))t=0;const m=Math.floor(t/60),s=(t%60);return String(m).padStart(2,'0')+':'+s.toFixed(1).padStart(4,'0')}
+function sizeCanvas(c){const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;const w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));if(c.width!==w||c.height!==h){c.width=w;c.height=h}}
+// centre crop of the video into the canvas, same as Meta's crop of a 9:16 creative
+function draw(c,ar){
+  sizeCanvas(c);const ctx=c.getContext('2d');const vw=v.videoWidth,vh=v.videoHeight;
+  if(!vw){ctx.clearRect(0,0,c.width,c.height);return}
+  let sw=vw,sh=vw/ar; if(sh>vh){sh=vh;sw=vh*ar}
+  const sx=(vw-sw)/2,sy=(vh-sh)/2;
+  try{ctx.drawImage(v,sx,sy,sw,sh,0,0,c.width,c.height)}catch(e){}
+}
+function frame(){draw(c45,4/5);draw(c11,1);
+  if(v.duration){scrub.value=Math.round(v.currentTime/v.duration*1000);tc.textContent=fmt(v.currentTime)+' / '+fmt(v.duration)}
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+function toggle(){if(v.paused){v.play().catch(()=>{})}else v.pause()}
+play.addEventListener('click',toggle);
+v.addEventListener('play',()=>play.textContent='Pause');
+v.addEventListener('pause',()=>play.textContent='Play');
+v.addEventListener('ended',()=>play.textContent='Play');
+scrub.addEventListener('input',()=>{if(v.duration)v.currentTime=scrub.value/1000*v.duration});
+mute.addEventListener('click',()=>{v.muted=!v.muted;mute.textContent=v.muted?'Sound on':'Sound off'});
+guides.addEventListener('change',()=>{document.getElementById('gd45').hidden=!guides.checked;document.getElementById('gd11').hidden=!guides.checked});
+function load(src){v.pause();v.src=src;v.load();play.textContent='Play'}
+clip.addEventListener('change',()=>load(clip.value));
+file.addEventListener('change',()=>{const f=file.files&&file.files[0];if(!f)return;if(objUrl)URL.revokeObjectURL(objUrl);objUrl=URL.createObjectURL(f);
+  let o=clip.querySelector('option[data-local]');if(!o){o=document.createElement('option');o.dataset.local='1';clip.appendChild(o)}
+  o.value=objUrl;o.textContent='Your file: '+f.name;clip.value=objUrl;load(objUrl)});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT'&&e.target.type!=='range')return;
+  if(e.code==='Space'){e.preventDefault();toggle()} else if(e.code==='ArrowRight'){v.currentTime=Math.min(v.duration||0,v.currentTime+1)} else if(e.code==='ArrowLeft'){v.currentTime=Math.max(0,v.currentTime-1)}});
+</script>

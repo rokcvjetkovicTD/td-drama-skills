@@ -1,0 +1,38 @@
+# APPROVED (rough cut v4). Seedance call: model=seedance_2_5 mode=omni_reference draft=True duration=25 aspect_ratio=9:16 generate_audio=True
+# medias in order: image_references, image_references, image_references, audio_references  (character sheets, then the location reference image, then the scene audio)
+
+DURATION: 25 SECONDS
+
+FORMAT: Vertical 9:16, exactly 25 seconds. One continuous scene from a photorealistic German TV drama, cut like a real film scene: a new shot on every change of speaker or strong reaction, every shot a different angle, a held shot at the end. All characters are white Europeans and speak German.
+
+REFERENCES: @image1 and @image2 are character reference sheets, used only for face, hair, body and clothing, never for layout or poses. @image3 is the LOCATION: this exact restaurant table by the tall dark window, white tablecloth, small candle in a glass holder, two wine glasses, dark wood. Every shot is at this table. @audio1 is the finished dialogue track.
+
+CHARACTERS AND FIXED POSITIONS:
+- SABINE (@image1): looks about 60, fair skin, soft round face with fuller cheeks, tired grey-blue eyes, shoulder-length ash-blonde hair with soft grey strands tucked behind her ears. Fuller figure. Dusty-blue long-sleeved jersey dress, plain beige open cardigan, pearl stud earrings, thin gold wedding ring. Sits on the LEFT.
+- MICHAEL (@image2): looks about 63, fair skin with a little ruddiness, square face, short neat grey hair receding at the temples, light grey stubble, pale blue eyes. Navy wool blazer, light-blue oxford shirt, steel wristwatch. Sits on the RIGHT, directly opposite Sabine; a closed leather menu lies in front of him, his hands on it.
+- The waiter has just left. Only the two of them are at the table.
+
+LOOK: Photorealistic, cinematic, shot on 35mm. Warm low tungsten and candle light, deep soft shadows, shallow depth of field, slightly desaturated warm grade. Calm camera with slight natural drift, no zooms.
+
+FRAMING: Classic TV drama framing for a vertical frame, comfortable headroom. Shot sizes: medium wide, medium and medium close-up (head and shoulders); no extreme close-ups.
+
+DIALOGUE AND LIP-SYNC (STRICT): @audio1 is the exact and only dialogue. Every word in @audio1 is spoken completely, clearly and unchanged, exactly as pronounced in @audio1; never shorten, slur, swap or replace a word, never cut off the end of a word. The speaker is on screen while speaking, mouth matching @audio1 exactly; everyone else keeps their mouth closed. Breaths, scoffs, sighs and throat clearing in @audio1 belong to the speaker and are visible. Keep the pauses as real silences. Background: quiet restaurant murmur, soft cutlery sounds, no music.
+
+PERFORMANCE: Restrained and believable, a marriage arguing in public with lowered voices. Sabine calm on the surface, years of hurt in her eyes, close to breaking but never crying. Michael defensive, embarrassed, aware of the other diners, then caught out, then speechless.
+
+STORYBOARD (exactly 25.00 seconds):
+00.00-04.30 | MEDIUM CLOSE-UP Sabine. A shaky breath, her eyes on Michael. At 00.93 she says quietly: "Du hast mich kein einziges Mal angesehen."
+04.30-07.30 | OVER-THE-SHOULDER from behind Michael onto Sabine, his head still lowered toward the menu. At 04.45 Sabine says, with real pauses: "Nicht, als ich runterkam. Nicht im Auto."
+07.30-08.60 | MEDIUM CLOSE-UP Sabine, voice catching, eyes glistening, no tears. At 07.59 she says: "Nicht jetzt."
+08.60-11.20 | MEDIUM Michael. He finally looks up, a quiet scoff, glances at the nearby tables, back to her. At 08.87 he says low and irritated: "Ich sehe dich jeden Tag an."
+11.20-12.60 | MEDIUM CLOSE-UP Sabine, calm, testing him. At 11.57 she says: "Was habe ich an?"
+12.60-14.10 | MEDIUM CLOSE-UP Michael. Silence. His eyes flick down toward her dress and back, unsure. At 13.27 he says hesitantly: "… Blau."
+14.10-16.90 | MEDIUM CLOSE-UP Sabine. A small tired sigh. At 14.23 she says, sad but composed: "Ich habe Paris für nächsten Monat gebucht."
+16.90-19.70 | TWO-SHOT from the side, Sabine left, Michael right, the candle between them. At 17.49 Sabine says: "Zu unserem dreißigsten Hochzeitstag." Michael's mouth stays closed, his eyes drop to the table.
+19.70-21.60 | MEDIUM Michael. He clears his throat and looks away, flat. At 19.99 he says: "Ich weiß."
+21.60-23.20 | MEDIUM CLOSE-UP Sabine, steady, she does not look away. At 21.93 she says quietly: "Ich fliege allein."
+23.20-25.00 | MEDIUM CLOSE-UP Michael, silent, stunned, lips slightly parted but not speaking. Hold.
+
+RULES: Sabine always left, Michael always right. No waiter. Only the named speaker moves their mouth. No readable text, captions, subtitles or logos. No music.
+
+FINAL INSTRUCTION: The quiet continuation of a restaurant argument: she tells him he stopped seeing her, he cannot name what she wears, and she announces she will fly to Paris alone for their anniversary.

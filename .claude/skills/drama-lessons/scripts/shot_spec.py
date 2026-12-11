@@ -1,0 +1,232 @@
+"""Camera setups of one location: distance, lens, angle and light wording, plus a crop and subtitle prediction
+(standing step 4, reference/craft.md section 3). Method from the team's Shot Builder tool (frame height at the person
+= distance x 36 / focal length in a 9:16 full-frame-equivalent frame), adapted to our template and rules.
+
+Run from the ad folder:
+    python3 shot_spec.py blocking/<Lxx>_setups.json [--sb]
+Input (JSON):
+{
+ "location": "L01", "interior": true, "room_depth_m": 4.5, "time": "night",
+ "light": {"source": "the floor lamp", "side": "left", "angle": 45, "kelvin": 2700, "ratio": 4},
+ "people": {"Maria": "sitting", "Thomas": "standing"},
+ "setups": {
+   "A": {"size": "WS", "frames": ["Maria", "Thomas"], "arrangement": "depth", "sides": {"Maria": "left", "Thomas": "right"}},
+   "B": {"size": "MCU", "frames": ["Maria"], "over": "Thomas", "screen": "left", "look": "right"},
+   "C": {"size": "MCU", "frames": ["Thomas"], "over": "Maria", "screen": "right", "look": "left", "angle": "slightly_low"},
+   "D": {"size": "INSERT", "subject": "the coffee bag on the table"}
+ }
+}
+Optional: "arc": problem | turn | result (colour arc, craft.md section 4); light.pattern: butterfly | loop |
+rembrandt | split | rim | under (replaces the angle wording; butterfly for the after reveal).
+people: "standing" or "sitting". time: morning | day | noon | evening | night. light.side: left | right (from the
+camera); light.angle: degrees between the camera axis and the key light (0 near the lens, 45 Rembrandt, 90 side).
+Per setup: size (WS | MWS | MS | MCU | CU | INSERT), frames (people in frame), optional speaker (default: the first
+in frames), lens (mm; default from the size), angle (eye | slightly_high | slightly_low), move (static | alongside | push_in | pull_back | slide_left | slide_right | tilt_up | tilt_down | pan_left | pan_right),
+arrangement (single | ots | side | face | depth), over (the person whose shoulder is in the near foreground),
+screen and look (left | right) for a single, sides ({"Name": "left"|"right"}) for several people.
+Prints the setup table for blocking/<Lxx>.md section 4, the SETUP lines for FRAMING, the LIGHT line for LOOK and
+WARN lines; writes blocking/<Lxx>_setups.out.json, which preflight.py compares with every clip prompt.
+--sb also prints, per setup, the window.__sb.set({...}) object for a picture in assets/shot_builder.html."""
+import json, math, os, sys
+# Camera movement (editor 2026-12-08): cinematic and smooth; a held shot by default, one slow motivated move on a dramatic
+# beat; never shake. Every wording ends on a steady frame, so the model does not read a move as handheld.
+MOVES = {"static": "locked-off shot, static camera, the frame perfectly steady",
+         "alongside": "the camera glides alongside at walking pace, smooth and steady as on a dolly",
+         "push_in": "the camera glides slowly forward on a dolly, one smooth push-in from the start framing to a tighter one, the frame perfectly steady",
+         "pull_back": "the camera glides slowly backward on a dolly, one smooth pull-back that opens the room, the frame perfectly steady",
+         "slide_left": "the camera glides slowly sideways on a dolly to screen-left, one smooth move, the frame perfectly steady",
+         "slide_right": "the camera glides slowly sideways on a dolly to screen-right, one smooth move, the frame perfectly steady",
+         "tilt_up": "the camera tilts slowly up, one smooth move, the frame perfectly steady",
+         "tilt_down": "the camera tilts slowly down, one smooth move, the frame perfectly steady",
+         "pan_left": "the camera pans slowly to screen-left, one smooth move, the frame perfectly steady",
+         "pan_right": "the camera pans slowly to screen-right, one smooth move, the frame perfectly steady"}
+
+SENSOR_H = 36.0                      # mm: the long side of a full-frame sensor is the height of a 9:16 frame
+ASPECT = 9 / 16
+SIZES = {   # frame height at the person (m), default lens (mm), prompt words
+    "WS": (3.2, 28, "wide shot"), "MWS": (1.8, 35, "medium wide shot"), "MS": (1.0, 50, "medium shot"),
+    "MCU": (0.65, 85, "medium close-up"), "CU": (0.40, 85, "close-up"),
+    "INSERT": (0.25, 100, "insert close-up")}
+TOP = {"standing": 1.70, "sitting": 1.30}                       # top of the head above the floor (m)
+EYE, MOUTH, CHIN = 0.12, 0.18, 0.23                            # below the top of the head (m)
+CROP = {"4:5": (0.149, 0.851), "1:1": (0.219, 0.781)}
+SUB_GAP, SUB_LINE, SUB_PAD, SUB_MARGIN = 0.03, 66 / 1920, 10 / 1920, 0.01   # as in drama-ad subs.py and subs_11_check.py
+KNAMES = [(2200, "candle light"), (2900, "warm table-lamp light"), (3700, "tungsten light"), (4900, "mixed indoor light"),
+          (6000, "daylight"), (7200, "overcast daylight"), (99999, "open shade")]
+
+warn = []
+W = lambda msg: warn.append("WARN " + msg)
+ARC = [None]   # the location's place in the colour arc: problem | turn | result (craft.md section 4)
+
+
+def kname(k):
+    return next(n for lim, n in KNAMES if k < lim)
+
+
+def light_line(L, time):
+    if not L:
+        W("light: no light given; one source per location with side, angle, kelvin and ratio (craft.md section 4)")
+        return ""
+    src, side, ang, k, r = L.get("source", "one lamp"), L.get("side", "left"), L.get("angle", 45), L.get("kelvin"), L.get("ratio", 4)
+    if not k: W("light: no kelvin"); k = 5600
+    angw = "near the lens, soft and open on the faces" if ang <= 20 else "at about 45 degrees (Rembrandt light)" if ang <= 60 else "from the side, half of each face in shadow (split light)"
+    pat = L.get("pattern")
+    PATTERNS = {"butterfly": "butterfly lighting, the key light high and in front", "loop": "a soft key light about 45 degrees to the side and a little high (loop light)",
+                "rembrandt": "Rembrandt lighting, a triangle of light on the far cheek", "split": "hard side light, half of each face in shadow",
+                "rim": "a strong backlight with a glowing rim around the hair and soft fill on the faces", "under": "lit from below by the phone screen"}
+    if pat:
+        if pat in PATTERNS: angw = PATTERNS[pat]
+        else: W(f"light: pattern '{pat}' unknown ({', '.join(PATTERNS)})")
+    arc = ARC[0]
+    if arc == "problem" and r <= 2.5: W("light: a problem scene in bright soft high key; the colour arc wants it cooler and harder (3:1 or more, or a hard practical), craft.md section 4")
+    if arc == "result" and (r >= 5 or k >= 6000 or pat in ("split", "under")): W("light: a result scene in hard or cold light; the colour arc wants it warmer and softer (2 to 3:1, warm practicals or soft daylight, butterfly or loop on the after look)")
+    mood = "bright and soft, high key" if r <= 2.5 else "contrasty and dramatic" if r <= 6 else "low key with deep shadows"
+    if time == "night" and r <= 2.5: W("light: high key at night reads as artificial; light the scene from visible practical lamps, 3:1 or more")
+    if time == "night" and k >= 5000: W(f"light: {k} K at night; a night interior is lit by warm practical lamps (2700 to 3200 K)")
+    where = "" if pat in ("butterfly", "under") else " behind them" if pat == "rim" else f" at camera {side}"
+    return (f"LIGHT: one light source, {src}{where}, {angw}, {k}K {kname(k)}, key-to-fill about {r:g}:1, {mood}; "
+            f"the same light in every shot of this place.")
+
+
+def faces(st, P, speaker, size_h):
+    """Fraction of the frame height (0 = top) for eyes, mouth and chin of every framed person."""
+    tops = {n: TOP[P.get(n, "standing")] for n in st.get("frames", [])}
+    if not tops: return {}
+    cam_h = tops.get(speaker, max(tops.values())) - EYE
+    cam_h += {"slightly_high": 0.25, "slightly_low": -0.25}.get(st.get("angle", "eye"), 0)
+    if size_h >= 1.8:                       # level camera at eye height: the camera height is the frame centre
+        frame_top = cam_h + size_h / 2
+    else:                                   # TV headroom above the highest framed head
+        frame_top = max(tops.values()) + 0.08 * size_h + 0.02
+    return {n: tuple((frame_top - (t - d)) / size_h for d in (EYE, MOUTH, CHIN)) for n, t in tops.items()}
+
+
+def main():
+    src = sys.argv[1]; sb = "--sb" in sys.argv
+    D = json.load(open(src, encoding="utf-8"))
+    loc, P, interior = D.get("location", "Lxx"), D.get("people", {}), D.get("interior", True)
+    depth, time = D.get("room_depth_m"), D.get("time", "day")
+    ARC[0] = D.get("arc")
+    if ARC[0] not in (None, "problem", "turn", "result"): W(f"arc '{ARC[0]}' unknown (problem, turn, result)")
+    out = {"location": loc, "setups": {}, "sizes": {}, "light": light_line(D.get("light"), time), "sides": {}}
+    rows, sbs, sides = [], {}, {}
+    for k, st in D.get("setups", {}).items():
+        size = st.get("size", "MS").upper()
+        if size not in SIZES:
+            W(f"SETUP {k}: size '{size}' is not ours (WS, MWS, MS, MCU, CU, INSERT); no extreme close-up, no extreme wide, no body-part framing"); continue
+        h, deflens, words = SIZES[size]
+        f = st.get("lens", deflens); d = h * f / SENSOR_H; width = h * ASPECT
+        vfov = 2 * math.degrees(math.atan(SENSOR_H / 2 / f)); hfov = 2 * math.degrees(math.atan(SENSOR_H * ASPECT / 2 / f))
+        fr = st.get("frames", []); speaker = st.get("speaker", fr[0] if fr else None)
+        ang, move, arr = st.get("angle", "eye"), st.get("move", "static"), st.get("arrangement", "single" if len(fr) <= 1 else "side")
+        if ang not in ("eye", "slightly_high", "slightly_low"): W(f"SETUP {k}: angle '{ang}' is not ours (eye, slightly_high, slightly_low)"); ang = "eye"
+        if move not in MOVES: W(f"SETUP {k}: move '{move}' is not ours ({', '.join(MOVES)}); smooth moves only, never handheld, zoom, crane or arc"); move = "static"
+        # ---- lens and distance ----
+        if f < 35 and h <= 1.0: W(f"SETUP {k}: {f} mm on a {size} bends faces (big nose, wide cheeks); use 50 to 85 mm")
+        if interior and depth and size != "INSERT" and d > depth - 0.4:
+            fmax = int(SENSOR_H * (depth - 0.4) / h)
+            W(f"SETUP {k}: a {size} at {f} mm needs {d:.1f} m of distance but the room is {depth:g} m deep; use {fmax} mm or wider, never more distance")
+        if not interior and time == "noon" and size in ("MCU", "CU"): W(f"SETUP {k}: midday sun on a {size} gives hard shadows in the eyes; move into shade or overcast")
+        # ---- over-the-shoulder: the camera must stand behind the listener (needs "positions", as for blender_set.py) ----
+        POSN = D.get("positions", {})
+        if st.get("over") and speaker in POSN and st["over"] in POSN:
+            a_, b_ = POSN[speaker], POSN[st["over"]]
+            dist_p = math.hypot(a_["x"] - b_["x"], a_["y"] - b_["y"])
+            if d < dist_p + 0.5:
+                need = dist_p + 0.8; f_need = round(SENSOR_H * need / h)
+                W(f"SETUP {k}: over {st['over']}'s shoulder the camera must stand behind them, about {need:.1f} m from {speaker}; {f} mm at {d:.1f} m would stand in front of {st['over']}. Use about {f_need} mm for this {size}, or a looser size")
+        # ---- width: do the framed people fit side by side in 9:16? ----
+        need = {"side": 0.5 * len(fr) + 0.15 * (len(fr) - 1), "face": 1.6 if len(fr) >= 2 else 0.5}.get(arr, 0.5)
+        if len(fr) >= 2 and arr in ("side", "face") and need > width:
+            fit = next((s for s in ("MWS", "WS") if SIZES[s][0] * ASPECT >= need), "WS")
+            W(f"SETUP {k}: {len(fr)} people {('side by side' if arr == 'side' else 'face to face')} need {need:.2f} m of width; a 9:16 {size} is {width:.2f} m wide. Use over-the-shoulder, stagger them in depth, singles, or a {fit}")
+        # ---- screen sides stay the same for the whole location ----
+        sd = dict(st.get("sides", {}))
+        if speaker and st.get("screen"): sd[speaker] = st["screen"]
+        for n, s in sd.items():
+            if n in sides and sides[n] != s: W(f"SETUP {k}: {n} is screen-{s} here but screen-{sides[n]} in another setup: the camera crossed the line")
+            sides.setdefault(n, s)
+        if st.get("screen") and st.get("look") and st["screen"] == st["look"]:
+            W(f"SETUP {k}: {speaker} is screen-{st['screen']} and looks screen-{st['look']}, into the near edge (short-sided, cornered); keep only if intended")
+        # ---- faces, 4:5, 1:1 and subtitles ----
+        fc = faces(st, P, speaker, h) if size != "INSERT" else {}
+        notes = []
+        for n, (e, m, c) in fc.items():
+            if e < 0 or (e - EYE / h) < -0.02: W(f"SETUP {k}: {n}'s head leaves the top of the frame (mixed standing and sitting in a {size}?); use singles or a wider shot")
+            if c > 1.0: W(f"SETUP {k}: {n}'s chin falls below the frame; use singles or a wider shot")
+        if speaker in fc:
+            e, m, c = fc[speaker]; lo, hi = CROP["4:5"]
+            if e < lo or c > hi: W(f"SETUP {k}: speaker {speaker}'s {'eyes' if e < lo else 'chin'} likely outside 4:5 (eyes {e:.0%}, chin {c:.0%}); change size, angle or posture")
+            lo1, hi1 = CROP["1:1"]
+            if e < lo1 or c > hi1: notes.append(f"face partly outside 1:1 (noted only)")
+        visible = [m for (e, m, c) in fc.values() if 0 <= m <= 1]
+        if visible:
+            low = max(visible); limit = CROP["1:1"][1] - SUB_MARGIN
+            two, one = low + SUB_GAP + 2 * SUB_LINE + SUB_PAD, low + SUB_GAP + SUB_LINE + SUB_PAD
+            if two > limit and one <= limit: notes.append("only one-line subtitles fit inside 1:1 (keep the lines short)")
+            elif one > limit: W(f"SETUP {k}: the lowest mouth sits at {low:.0%}; subtitles under it fall outside 1:1. Put the camera at the lower person's eye height (make them the speaker), use a tighter size, or keep the low person out of this frame")
+        # ---- wording ----
+        who = (", ".join(fr[:-1]) + " and " + fr[-1] if len(fr) > 1 else fr[0]) if fr else st.get("subject", "the object")
+        angw = {"eye": f"camera at {speaker}'s eye height", "slightly_high": f"camera slightly above {speaker}'s eye height, looking slightly down",
+                "slightly_low": f"camera slightly below {speaker}'s eye height, looking slightly up"}[ang] if speaker else "camera at table height"
+        dof = "deep focus, the room readable" if f <= 35 else "background slightly soft" if f < 65 else "background softly out of focus"
+        parts = []
+        if size == "INSERT": parts.append(f"insert close-up of {st.get('subject', 'the object')}")
+        elif size == "WS": parts.append(f"wide shot of the whole place with {who} in frame")
+        else: parts.append(f"{words} of {who}" + {"MCU": ", head and shoulders", "CU": ", the face filling the frame"}.get(size, ""))
+        if st.get("over"): parts.append(f"over {st['over']}'s shoulder in the near foreground")
+        if arr == "depth" and len(fr) >= 2: parts.append(f"{fr[0]} nearer the camera, {fr[1]} further back")
+        if arr == "face" and len(fr) >= 2: parts.append("facing each other in profile")
+        if sd: parts.append(", ".join(f"{n} screen-{s}" for n, s in sd.items()) + (f", looking screen-{st['look']}" if st.get("look") else ""))
+        parts += [angw, f"{f} mm lens look", dof, MOVES[move]]
+        line = f"SETUP {k}: " + ", ".join(parts) + (f". Identical framing every time SETUP {k} returns." if move == "static" else f". The same smooth move every time SETUP {k} returns.")
+        out["setups"][k] = line; out["sizes"][k] = size
+        pos = "; ".join(f"{n} eyes {e:.0%} mouth {m:.0%} chin {c:.0%}" for n, (e, m, c) in fc.items()) or "-"
+        rows.append(f"| {k} | {size}, {who}{', over ' + st['over'] if st.get('over') else ''} | {f} mm, {d:.1f} m, {vfov:.0f} x {hfov:.0f} deg | {ang.replace('_', ' ') if size != 'INSERT' else '-'} | {move} | {pos}{'; ' + '; '.join(notes) if notes else ''} |")
+        sbs[k] = {"fmt": 8, "f": f, "dist": round(d, 2), "ang": {"eye": 0, "slightly_high": 1, "slightly_low": 2}[ang],
+                  "n": max(1, len(fr)), "arr": {"ots": "ots", "face": "face", "depth": "depth"}.get(arr, "side") if len(fr) > 1 else "side",
+                  "off": {"left": -17, "right": 17}.get(st.get("screen"), 0), "look": {"left": -1, "right": 1}.get(st.get("look"), 0),
+                  "move": "none", "scene": "home" if interior else "town",
+                  "tod": {"night": "night", "evening": "golden", "morning": "morning", "noon": "noon"}.get(time, "morning")}
+        if D.get("light"):
+            L = D["light"]; r = L.get("ratio", 4); a = L.get("angle", 45)
+            sbs[k].update({"lp": "Custom", "k": 90, "ka": a if L.get("side") == "right" else -a, "fill": round(90 / max(r - 1, 0.1)),
+                           "soft": 60, "back": 30, "amb": 40, "kl": L.get("kelvin", 5600), "kw": L.get("kelvin", 5600), "grade": "Neutral", "g": {}})
+    if os.path.exists("plan.json"):   # long conversations need more angles (process.md section 6)
+        pl = json.load(open("plan.json", encoding="utf-8"))
+        L0 = next((l for l in pl.get("locations", []) if l.get("id") == loc), None)
+        if L0:
+            total = sum(c.get("duration", 0) for c in L0.get("clips", []))
+            n_set = sum(1 for st in D.get("setups", {}).values() if st.get("size", "").upper() != "INSERT")
+            if total >= 40 and n_set < 4:
+                W(f"{loc} has about {total:g} s of dialogue but only {n_set} setups besides inserts; add at least one more (a CU for the peak line, a reverse two-shot, a reaction insert) so the conversation is not ping-pong")
+    looks = {}
+    for k, st in D.get("setups", {}).items():
+        fr = st.get("frames", [])
+        if len(fr) == 1 and st.get("look"): looks.setdefault(fr[0], set()).add(st["look"])
+    single = {n: next(iter(v)) for n, v in looks.items() if len(v) == 1}
+    names = list(single)
+    for i in range(len(names)):
+        for j in range(i + 1, len(names)):
+            if single[names[i]] == single[names[j]]:
+                W(f"eyeline: {names[i]} and {names[j]} both look screen-{single[names[i]]} in their singles, so they seem to look past each other; one looks screen-left, the other screen-right")
+    out["sides"] = sides
+    base = os.path.splitext(src)[0]
+    json.dump(out, open(base + ".out.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"## {loc}: camera setups (blocking section 4)\n")
+    print("| Setup | Size and who | Lens, distance, field of view (v x h) | Angle | Move | Faces in 9:16 (from the top) |")
+    print("|---|---|---|---|---|---|")
+    print("\n".join(rows))
+    print("\nCopy into FRAMING (after the template sentence), word for word, in every clip of this location:")
+    print("\n".join(out["setups"].values()))
+    if out["light"]: print("\nCopy into LOOK:\n" + out["light"])
+    if sb:
+        print("\nPicture in assets/shot_builder.html (picture only, never its prompt):")
+        for k, o in sbs.items(): print(f"SETUP {k}: window.__sb.set({json.dumps(o)})")
+    print()
+    print("\n".join(warn) if warn else "", end="\n" if warn else "")
+    print(f"{loc}: SHOT SPEC " + (f"{len(warn)} WARNING(S): fix the setups or say why they stay" if warn else "OK") + f" -> {base}.out.json")
+
+
+if __name__ == "__main__":
+    main()

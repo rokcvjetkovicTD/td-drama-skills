@@ -1,0 +1,15 @@
+{
+  "_note": "Team defaults. Personal changes go in ~/Documents/Oglasi/settings.json (same keys). Per project: settings in that project's project.json. Since 2026-12-09 Comfy goes through Command Center with the task's comfy.py: model ids are comfy.py's.",
+  "projects_root": "~/Documents/Oglasi",
+  "video_model": "seedance_2_5",
+  "image_model": "seedream_5_5",
+  "max_video_resolution": "480p",
+  "budget_per_project_usd": 50,
+  "max_parallel_jobs": 7,
+  "report_channel": "#comfy-ad-costs",
+  "_prices_note": "Command Center's Comfy route gives no estimate. These are the prices Comfy charged us (costs.csv of the December 2026 drama ads, 248 jobs). A model or resolution without a price here: say so and ask before running (--unknown-price). Command Center notes the exact cost of every job itself.",
+  "prices_usd": {
+    "seedance_2_5": {"480p": {"per_second": [0.1028, 0.1086]}},
+    "seedream_5_5": {"1k": {"per_image": [0.043, 0.043]}, "2k": {"per_image": [0.043, 0.043]}}
+  }
+}

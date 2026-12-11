@@ -1,0 +1,34 @@
+# APPROVED (rough cut v4). Seedance call: model=seedance_2_5 mode=omni_reference draft=True duration=23 aspect_ratio=9:16 generate_audio=True
+# medias in order: image_references, image_references, image_references, audio_references  (character sheets, then the location reference image, then the scene audio)
+
+DURATION: 23 SECONDS
+
+FORMAT: Vertical 9:16, exactly 23 seconds. One continuous scene from a photorealistic German TV drama, cut like a real film scene: a new shot on every change of speaker or strong reaction, every shot a different angle. All characters are white Europeans and speak German.
+
+REFERENCES: @image1 and @image2 are character reference sheets, used for face, hair and body only. @image3 is the LOCATION and the costumes: this exact health and supplement shop aisle (white shelves of plain tubs on both sides, the sales counter with a till far in the background) and Sabine's open camel coat over a dark green top. @audio1 is the finished dialogue track.
+
+LAYOUT (MANDATORY, SAME IN EVERY SHOT): Sabine and Hannah stand facing each other in the aisle between the white shelves, about one step apart, with nothing between them. The sales counter is only far in the background and never between them. Hannah holds one plain supplement tub.
+
+CHARACTERS AND FIXED POSITIONS:
+- SABINE (@image1): looks about 60, fair skin, soft round face with fuller cheeks, tired grey-blue eyes, shoulder-length ash-blonde hair with grey strands tucked behind her ears. Fuller figure. Camel wool coat worn open over a dark bottle-green top, dark trousers, small brown handbag on her shoulder, pearl stud earrings (as in @image3, never the blue dress). Stands on the LEFT.
+- HANNAH, SHOP ASSISTANT (@image2): looks about 34, fair skin, oval face, blue eyes, light makeup, blonde hair in a neat low bun. Slim. Sage-green short-sleeved uniform tunic with a small blank name badge, black trousers. Stands on the RIGHT, facing Sabine.
+
+LOOK: Photorealistic, cinematic, shot on 35mm. Bright clean shop light with daylight, natural skin tones, moderate depth of field. Calm camera, no zooms.
+
+FRAMING: Classic TV drama framing for a vertical frame, comfortable headroom. Shot sizes: medium wide, medium and medium close-up; no extreme close-ups.
+
+DIALOGUE AND LIP-SYNC (STRICT): @audio1 is the exact and only dialogue. Every word in @audio1 is spoken completely, clearly and unchanged, exactly as pronounced in @audio1; never shorten, slur, swap or replace a word, never cut off the end of a word. The speaker is on screen while speaking, mouth matching @audio1 exactly; everyone else keeps their mouth closed. Breaths, swallows and small laughs in @audio1 belong to the speaker and are visible. Keep the pauses as real silences. Background: quiet shop ambience, soft footsteps, no music.
+
+PERFORMANCE: Sabine calm and dangerously quiet, never angry, then sad. Hannah's friendly smile collapses into real embarrassment. No grimaces, no big gestures.
+
+STORYBOARD (exactly 23.00 seconds):
+00.00-05.80 | MEDIUM CLOSE-UP Sabine, calm and quiet, she does not take the tub. At 00.74 she says: "Darf ich Sie etwas fragen?" A pause, then: "Was glauben Sie, wie viel ich wiege?"
+05.80-10.20 | MEDIUM CLOSE-UP Hannah, her smile collapsing, a nervous laugh, she lowers the tub. At 06.98 Hannah stammers: "Ich … Entschuldigung, so habe ich das nicht gemeint …"
+10.20-13.80 | MEDIUM CLOSE-UP Sabine, calm, insisting, no anger. At 10.58 she says: "Nein, nur zu. Schätzen Sie."
+13.80-16.10 | MEDIUM CLOSE-UP Hannah, she swallows, embarrassed, eyes down. At 14.14 Hannah says quietly: "Das kann ich wirklich nicht sagen."
+16.10-19.70 | MEDIUM CLOSE-UP Sabine, a soft bitter laugh, then a sad small smile. At 16.44 she says: "Nein. Das kann inzwischen niemand mehr."
+19.70-23.00 | MEDIUM TWO-SHOT in the aisle. Sabine exhales and softly lets her off the hook. At 20.16 Sabine says: "Schon gut, danke." Only after she has finished, she gives a small nod, turns and walks slowly out of frame to the left. Hannah stays with the tub in her hands, ashamed, mouth closed.
+
+RULES: Sabine on the left, Hannah on the right, facing each other in the aisle with nothing between them. Only the named speaker moves their mouth. No readable text on any tub, shelf or sign, no captions or logos. No music.
+
+FINAL INSTRUCTION: The woman quietly asks the assistant to guess her weight; the assistant cannot answer; the woman sadly says nobody can see her any more and leaves.

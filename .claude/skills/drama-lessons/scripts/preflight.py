@@ -1,0 +1,353 @@
+"""Preflight: find the problems that caused regenerations BEFORE a clip is generated (standing step 6, rule R17).
+Run from the ad folder after writing prompts/<clip>.txt and tmp/<clip>_t<k>.json:
+    python3 preflight.py <clip_id> [tmp/<clip>_t<k>.json]
+Checks, each from a failure we already paid for:
+  timing   every spoken row ends >= 0.5 s after the line's last word (speaker left the frame early: S01)
+           a silent row inside a line is a reaction cut: it must sit in a pause and last <= 0.7 s (S03_t2)
+  words    words Seedance swapped or merged before: pronoun pairs (mir/mich, dir/dich ...), words with a
+           close common neighbour (Pullover/Pulver), long or compound words, loanwords, adjacent repeats
+           (Raus aus), numbers; every risky word should be named in the DIALOGUE block
+  outfit   an outfit that differs from the one on the character's sheet leaks back (S05: jumper instead of
+           cardigan); either use the sheet outfit or make an outfit variant of the sheet first
+  motion   every movement verb needs a direction relative to the camera (stairs read as going down: S01)
+  ending   the last clip of a location needs a finished end beat and >= 2 s after the last word (S01)
+  refs     same-day later clip of a location must use locations/<Lxx>_frame.png; another day must not (S05)
+  VO       a voice-over line needs the 'does NOT move her mouth' sentence
+  rules    template sections present; no square / safe-zone words; toolbox lines present
+  policy   team onboarding rules (reference/product_and_policy.md), outside the quoted dialogue: Meta-risky
+           scene words (body focus, bed, mirror, medicine, creams), generator filter words, negated accessories
+           ('no earrings'), 'no @ELEMENT', the retired black tumbler, handles or foreign cups next to the silver cup, frother switched on,
+           milk, laptop and phone wording
+  camera   craft.md section 3: no zoom, crane, arc, handheld, dutch or extreme angles, no extreme close-up, no body-part
+           framing, no camera or film brands
+  emotion  restraint words in PERFORMANCE or the storyboard; every hit line in plan.json "hits" is followed by a
+           reaction row with at least two visible emotion actions, long enough to land
+  hook     the opening clip: no wide first shot, the main character in the first two shots, an opening sentence of
+           15 words or fewer (plan.json "hook": {"clip", "line", "sentence"}; default the first clip)
+  refs+    at most 10 reference images per job; every @imageN in the prompt exists in the body
+  rhythm   a clip of 20 s or more with only two setups (ping-pong); the same SETUP in two rows in a row (jump cut), rows over 7 s (stall), top-down outside an insert, slow motion
+  setup    with blocking/<Lxx>_setups.out.json (shot_spec.py): every storyboard row names a SETUP, every SETUP used is
+           in FRAMING word for word as shot_spec wrote it, and the LIGHT line is in LOOK word for word
+  positive our own negated actions ("nobody drinks", "no other coffee", "never touches"): write the positive state
+  sealed   nothing points at another clip ("previous clip", "as above", scene or clip numbers) unless an attached @image
+  product  a frother without its reference image, a held product without the five-digit hand line, "reads the label"
+  contin.  plan.json "continuity" states (glasses off, a bag handed over) restated in every clip of their range
+Prints WARN lines with the fix; 'PREFLIGHT OK' when nothing is found. Fix every WARN or say why it stays."""
+import json, os, re, sys
+
+cid = sys.argv[1]; body = sys.argv[2] if len(sys.argv) > 2 else None
+P = open(f"prompts/{cid}.txt", encoding="utf-8").read()
+plan = json.load(open("plan.json")); L = json.load(open("lines.json"))
+loc = next(l for l in plan["locations"] if any(c["id"] == cid for c in l.get("clips", [])))
+clip = next(c for c in loc["clips"] if c["id"] == cid)
+warn = []
+W = lambda kind, msg: warn.append(f"WARN {kind:7s} {msg}")
+
+# ---- timing ------------------------------------------------------------------------------------
+rows = [(float(a), float(b), t) for a, b, t in re.findall(r"^(\d\d\.\d\d)-(\d\d\.\d\d) \|(.*)$", P, re.M)]
+lt = {int(k): v for k, v in clip.get("line_times", {}).items()}
+for a, b, t in rows:
+    m = re.search(r"At (\d\d\.\d\d) (?:\w+ )?(?:says|continues)", t)
+    if m:
+        st = float(m.group(1))
+        n = min(lt, key=lambda k: abs(lt[k][0] - st)) if lt else None
+        if n is not None and abs(lt[n][0] - st) < 0.3:
+            end = lt[n][1]
+            if b < end:   # the line runs past this row: only allowed if the next row continues the same speaker
+                pass
+            elif b - end < 0.5: W("timing", f"row {a:05.2f}-{b:05.2f}: ends {b-end:.2f} s after line {n} ends; make it >= 0.5 s")
+    else:
+        inside = [n for n, (s, e) in lt.items() if (s < a < e or s < b < e) and "VO" not in L[str(n)]["label"]]
+        if inside and (b - a) > 0.75: W("timing", f"silent row {a:05.2f}-{b:05.2f} sits inside line {inside[0]} and lasts {b-a:.2f} s; keep a reaction cut <= 0.7 s, inside a pause, and add 'cut back before his next word'")
+if rows and abs(rows[-1][1] - clip.get("duration", rows[-1][1])) > 0.01: W("timing", f"storyboard ends at {rows[-1][1]} but the clip is {clip.get('duration')} s")
+
+# ---- words -------------------------------------------------------------------------------------
+LEARNED = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "reference", "risky_words.json")))
+pairs = {"mir": "mich", "mich": "mir", "dir": "dich", "dich": "dir"}
+dlg = P.split("DIALOGUE AND LIP-SYNC")[1].split("PERFORMANCE:")[0].lower() if "DIALOGUE AND LIP-SYNC" in P else ""
+cands = []   # (priority, line, word, why); 1 = seen failing before, 2 = pronoun pair, 3 = merge risk, 4 = long word
+for n in range(clip["first"], clip["last"] + 1):
+    text = L[str(n)]["text"]; low = text.lower()
+    for k, v in LEARNED.items():
+        if k.startswith("_"): continue
+        if re.search(rf"\b{re.escape(k)}\b", low): cands.append((1, n, k, f"failed before: {v}"))
+    words = re.findall(r"[A-Za-zÄÖÜäöüß]+|\d+", text)
+    for i, w in enumerate(words):
+        lw = w.lower()
+        if lw in pairs: cands.append((2, n, lw, f"pronoun pair {lw}/{pairs[lw]}"))
+        if i + 1 < len(words) and len(lw) >= 3 and words[i + 1].lower().startswith(lw[-3:]): cands.append((3, n, f"{lw} {words[i+1].lower()}", "next word starts with the same sound: merge risk"))
+        if len(lw) >= 11: cands.append((4, n, lw, "long or compound word"))
+        if w.isdigit() and any(re.search(rf"\b{w}\b", q) for q in re.findall(r'"([^"\n]*)"', P.split("STORYBOARD")[1] if "STORYBOARD" in P else "")):   # only inside quoted dialogue (a time like 09.10 between two quotes is not a number in a line)
+            W("words", f"line {n}: the number {w} is written as digits in the storyboard; write it out as spoken")
+seen = set(); top = []
+for c in sorted(cands):
+    if c[2] in seen: continue
+    seen.add(c[2]); top.append(c)
+top = top[:4]   # name at most 4 words per clip: a long list dilutes the instruction
+for pr, n, w, why in top:
+    if w not in dlg: W("words", f"line {n} '{w}': {why}; name it in DIALOGUE (at most 4 words per clip)")
+
+# ---- outfit ------------------------------------------------------------------------------------
+sheet_outfits = json.load(open("sheets/outfits.json")) if os.path.exists("sheets/outfits.json") else {}
+for name, cast in loc.get("cast", {}).items():
+    look = cast.get("look"); key = f"{name}_{look}" if look and f"{name}_{look}" in sheet_outfits else name
+    so = sheet_outfits.get(key)
+    if not so or not cast.get("outfit"): continue
+    syn = {"sweater": "jumper", "tee": "t-shirt", "chinos": "trousers", "pants": "trousers", "pyjama": "pyjamas"}
+    kw = lambda s: {syn.get(w, w) for w in re.findall(r"cardigan|jumper|sweater|t-shirt|tee|shirt|blouse|dress|coat|jeans|trousers|chinos|pants|skirt|pyjamas|pyjama|robe|apron|vest|tunic", s.lower())}
+    if kw(cast["outfit"]) - kw(so) and "same" not in cast["outfit"].lower():
+        W("outfit", f"{name}: plan outfit '{cast['outfit'][:60]}' differs from the sheet ({so[:60]}); the sheet outfit tends to win. Use the sheet outfit, or make an outfit variant of the sheet (Seedream edit) and pass that")
+
+# ---- motion ------------------------------------------------------------------------------------
+sb = P.split("STORYBOARD")[1].split("RULES:")[0] if "STORYBOARD" in P else ""
+for sent in re.split(r"(?<=[.;])\s|\n", re.sub(r'"[^"]*"', '""', sb)):
+    if re.search(r"\b(walk|walks|climb|climbs|goes|go|carries|carry|enters|leaves|comes in|steps|runs|turns away|moves)\b", sent, re.I) and not re.search(r"\bnever\b", sent, re.I):
+        if not re.search(r"towards the camera|away from the camera|back to the camera|from behind|facing the camera|screen-left|screen-right|out of frame|through the|to the stairs|down the stairs|up the|UP|into|out through|away from her body|down the drain", sent, re.I):
+            W("motion", f"movement without a direction relative to the camera: '{sent.strip()[:90]}'")
+
+# ---- ending ------------------------------------------------------------------------------------
+last_of_loc = loc["clips"][-1]["id"] == cid
+if last_of_loc:
+    last_word = max(e for s, e in lt.values()) if lt else 0
+    if clip.get("duration", 0) - last_word < 2.0: W("ending", f"last clip of {loc['id']}: only {clip.get('duration',0)-last_word:.1f} s after the last word; give the end beat 3 to 6 s")
+    if rows and not re.search(r"only after|From \d\d\.\d\d to \d\d\.\d\d|alone|by \d\d\.\d\d|held|Nobody speaks", rows[-1][2]): W("ending", "the last row does not say how the action ends ('by 24.00 she is gone; from 24.00 Maria alone, still')")
+
+# ---- references --------------------------------------------------------------------------------
+if body and os.path.exists(body):
+    b = json.load(open(body)); urls = [x.get("image_url", {}).get("url", "") for x in b["content"] if x["type"] == "image_url"]
+    frame = f"locations/{loc['id']}_frame.png"
+    first = loc["clips"][0]["id"] == cid
+    if not first and os.path.exists(frame) and not any("_frame" in u for u in urls):
+        W("refs", f"{loc['id']} has an approved frame ({frame}); later clips of the same scene should pass it instead of the still")
+    for name in loc.get("cast", {}):
+        if not any(name in u for u in urls): W("refs", f"{name} is in the cast of {loc['id']} but no sheet of {name} is passed")
+    if b.get("duration") != clip.get("duration"): W("refs", f"body duration {b.get('duration')} != clip duration {clip.get('duration')}")
+    if len(urls) > 10: W("refs", f"{len(urls)} reference images; at most 10 per job (router_generation.md): drop the least needed crop or prop")
+    used_img = [int(x) for x in re.findall(r"@image(\d+)", P)]
+    if used_img and max(used_img) > len(urls): W("refs", f"the prompt names @image{max(used_img)} but the body passes only {len(urls)} image(s)")
+
+# ---- VO ----------------------------------------------------------------------------------------
+if any("VO" in L[str(n)]["label"] for n in range(clip["first"], clip["last"] + 1)) and "does NOT move" not in P:
+    W("VO", "this clip has a voice-over line but no 'is on screen but does NOT move her mouth' sentence")
+
+# ---- rules -------------------------------------------------------------------------------------
+for sec in ["DURATION:", "FORMAT:", "REFERENCES:", "CHARACTERS AND FIXED POSITIONS:", "LOOK:", "FRAMING:", "DIALOGUE AND LIP-SYNC (STRICT):", "PERFORMANCE:", "STORYBOARD", "RULES:", "FINAL INSTRUCTION:"]:
+    if sec not in P: W("rules", f"template section missing: {sec}")
+for bad in ["safe zone", "square", "1:1", "centre square"]:
+    if bad in P.lower(): W("rules", f"forbidden framing word in the prompt: '{bad}'")
+for need, label in [("camera does not cut on its own", "no-extra-cuts rule"), ("Objects have weight", "physics line"), ("frame holds only", "frame-only line"), ("one light source", "single light source")]:
+    if need.lower() not in P.lower(): W("rules", f"toolbox line missing: {label}")
+
+# ---- policy (team onboarding, reference/product_and_policy.md) ------------------------------------
+Q = re.sub(r'"[^"\n]*"', '""', P)   # script words in quotes are never changed, so they are not checked here
+q = Q.lower()
+q_nodlg = re.sub(r"dialogue and lip-sync.*?(?=\nperformance:)", "", q, flags=re.S)   # the phone-voice sentence lives there
+# Meta: publishing risk, whatever the generator accepts (section 4)
+META = {r"\bbelly\b|\bstomach\b|\btummy\b": "belly", r"\bthighs?\b|\blegs\b(?! of)": "legs / thighs",
+        r"\bwaist\b(?! apron)": "waist", r"\bbody shape\b|\bfigure-hugging\b|\btight(-fitting)? (dress|top|clothes)\b": "body shape / tight clothes",
+        r"\bscales?\b(?! model)|\bmeasuring tape\b|\btape measure\b": "scales / measuring tape",
+        r"\bgym\b|\bleggings\b|\bsports bra\b|\bworkout\b": "fitness", r"\bbed\b|\bbedroom\b|\blying down\b|\blies down\b": "bed / lying",
+        r"\bmirror\b": "mirror", r"\bpills?\b|\bcapsules?\b|\binjections?\b|\bsyringes?\b|\bblood\b": "medicine",
+        r"\bdoctor\b|\bsurgeon\b|\blaboratory\b|\blab coat\b": "doctor / lab", r"\bcream\b|\blotion\b": "cream"}
+for pat, word in META.items():
+    if re.search(pat, q):
+        W("policy", f"Meta-risky '{word}': use the 'show instead' option (product_and_policy.md section 4), or the editor confirmed the script needs it")
+# generator filter words: refused even when negated (section 5)
+FILTER = {r"\bchest\b(?! height| level|-high| of drawers)": "chest", r"\bbare (neck|wrists?)\b": "bare neck / wrists",
+          r"\bbodies\b": "bodies", r"\bflesh\b": "flesh (use 'pulp')", r"\bsee-through\b|\bx-ray\b|\bskin layers?\b|\banatomy\b|\borgans?\b": "anatomy words (leave out)",
+          r"\bestrogen\b": "estrogen (use 'pink molecules')", r"\bsplit open\b": "split open (use 'opened')",
+          r"(?<!over-the-shoulder )\bfrom behind\b": "from behind (use 'her back to the camera' or 'seen from a distance')",
+          r"\btripod\b|\bphone stand\b|\bcamera stand\b": "tripod / stand (use 'locked-off shot, static camera')",
+          r"\brubbing\b|\bthrows (her|his) head back\b|\bsturdy\b|\blight bounce\b|\brosy flush\b|\bsparkling\b": "loaded wording (use a plain neutral description)"}
+for pat, word in FILTER.items():
+    if re.search(pat, q):
+        W("policy", f"filter word: {word}")
+for m in re.findall(r"\bno (earrings?|jewell?ery|necklaces?|rings?|bracelets?|watch|glasses|tattoos?|piercings?|makeup)\b", q):
+    W("policy", f"negated accessory 'no {m}' tends to be generated; describe it positively ('plain earlobes without jewellery', 'bare ring finger')")
+if re.search(r"\bno @\w+", Q):
+    W("policy", "'no @ELEMENT' attaches the element; write 'no coffee products of any kind'")
+if "tumbler" in q:
+    W("policy", "the black tumbler is no longer used (editor 2026-12-08): show the silver egg-shaped cup with its lock line (product_and_policy.md 3)")
+if re.search(r"silver (?:steel )?cup|steel cup|egg-shaped|@cup\b|tasty dose cup", q):
+    if not re.search(r"handle-free|no handle|without (a )?handle|handleless", q):
+        W("policy", "the silver cup in the shot: paste its lock line (brushed silver, egg-shaped, handle-free, engraved grey 'Tasty Dose' logo, 100% matches the reference)")
+    for w in sorted(set(re.findall(r"\b(mugs?|kettles?|teapots?|thermos(?:es)?|bottles?|cups? with a handle)\b", q))):
+        W("policy", f"'{w}' next to the silver cup: nothing has a handle, no foreign cups or bottles (plain coffee = white paper cup, water from a glass jug without a handle)")
+if "frother" in q and re.search(r"switched on|turned on|\bused\b|lies still|whirr|spinning|in use", q):
+    W("policy", "the frother only lies on the table; never switched on / used / turned on / lies still")
+if re.search(r"\bmilk\b", q) and not re.search(r"\bno milk\b|without milk", q):
+    W("policy", "milk: only if the script asks for it (one level spoon, warm water, stirring)")
+if "laptop" in q and "blank lid" not in q: W("policy", "laptop: write 'grey laptop with a blank lid (NO BRAND)'")
+if re.search(r"\b(smart)?phone\b", q_nodlg) and not re.search(r"screen facing away|screen turned away|screen away from the camera", q):
+    W("policy", "phone in the shot: write 'thick black case, screen facing away from the camera'")
+
+# ---- camera (reference/craft.md section 3) ---------------------------------------------------------
+qc = re.sub(r"\bno (zooms?|extreme close-ups?)\b", "", q)
+CAM = {r"\bzoom(s|ing)?\b|\bdolly zoom\b|\bvertigo\b": "zoom (write a slow dolly push-in: shot_spec move push_in)", r"\bcrane\b": "crane",
+       r"\barc(s|ing)? (slowly )?around\b": "arc move", r"\bhand-?held\b|\bshaky\b|\bcamera shake\b": "handheld camera",
+       r"\bdutch\b": "dutch angle", r"\bworm'?s-eye\b|\bbird'?s-eye\b": "extreme angle",
+       r"\bslow[- ]motion\b|\bslo-?mo\b": "slow motion (floats; write 'real-time speed, natural pace')",
+       r"\bextreme close-up\b|\bextreme wide\b": "extreme shot size",
+       r"\bmid-thigh\b|\bcowboy shot\b|\bknees? up\b|\bwaist up\b|\bhead to toe\b": "body-part framing (use the craft.md section 3 size words)",
+       r"\barri\b|\balexa\b|\bimax\b|\bsuper ?16\b|\banamorphic\b|\bred camera\b|\bkodak\b|\bportra\b": "camera or film brand",
+       r"\bcreamy bokeh\b|\bbackground melted\b": "melted background (the room must stay recognisable)"}
+for pat, word in CAM.items():
+    if re.search(pat, qc): W("camera", f"{word}: not for our clip prompts (craft.md section 3)")
+prev = None
+for i, (a, b, t) in enumerate(rows):
+    tl = t.lower()
+    if "top-down" in tl and "insert" not in tl: W("camera", f"row {a:05.2f}: top-down only for an insert of the preparation (craft.md section 3)")
+    m = re.search(r"\bSETUP ([A-Z])\b", t); cur = m.group(1) if m else None
+    if cur and cur == prev: W("rhythm", f"row {a:05.2f}: SETUP {cur} twice in a row reads as a jump cut; change size or angle on every cut (craft.md section 7)")
+    prev = cur
+    if b - a > 7.0 and i < len(rows) - 1: W("rhythm", f"row {a:05.2f}-{b:05.2f} holds {b-a:.1f} s; vary it with a size change of the same speaker at a pause, unless the hold is the point")
+
+# ---- setups (shot_spec.py, standing step 4) -------------------------------------------------------
+spath = f"blocking/{loc['id']}_setups.out.json"
+if os.path.exists(spath):
+    so = json.load(open(spath, encoding="utf-8"))
+    for a, b, t in rows:
+        if not re.search(r"\bSETUP [A-Z]\b", t): W("setup", f"row {a:05.2f}-{b:05.2f} names no SETUP")
+    for s in sorted(set(re.findall(r"\bSETUP ([A-Z])\b", sb))):
+        line = so["setups"].get(s)
+        if not line: W("setup", f"SETUP {s} is used but not defined in {spath}")
+        elif line not in P: W("setup", f"SETUP {s}: the FRAMING line differs from shot_spec's; copy it word for word")
+    if so.get("light") and so["light"] not in P: W("setup", "the LIGHT line from shot_spec is missing in LOOK; copy it word for word")
+elif os.path.isdir("blocking"):
+    W("setup", f"no {spath}: write blocking/{loc['id']}_setups.json and run shot_spec.py (standing step 4)")
+
+# ---- coverage: long clips need more than two setups (process.md section 6) --------------------
+used_setups = [m.group(1) for m in (re.search(r"\bSETUP ([A-Z])\b", t) for a, b, t in rows) if m]
+if clip.get("duration", 0) >= 20 and used_setups and len(set(used_setups)) <= 2:
+    W("rhythm", f"a {clip.get('duration')} s clip with only {len(set(used_setups))} setup(s) ({', '.join(sorted(set(used_setups)))}) is ping-pong; add the master, a CU for the peak line or a reverse two-shot")
+
+# ---- performance: heightened, real emotion at the hits (reference/craft.md section 5) -------------------
+perf = (P.split("PERFORMANCE:")[1].split("STORYBOARD")[0] if "PERFORMANCE:" in P else "") + sb
+perf_q = re.sub(r'"[^"\n]*"', '""', perf).lower()
+for w in re.findall(r"does not cry|doesn't cry|no crying|without a sound|stoic|composed|restrained|controlled|barely moves|expressionless|blank face|unmoved|no reaction|without pity|keeps? (?:her|his) composure", perf_q):
+    W("emotion", f"'{w}' mutes the reaction (craft.md section 5); show the feeling, or the crack if she must hide it")
+hits_here = [h for h in plan.get("hits", []) if clip["first"] <= int(h) <= clip["last"]]
+CUES = r"tear|eyes fill|glisten|wet eyes|chin trembl|quiver|swallow|breath catch|gasp|flinch|face falls|crumple|mouth falls open|freezes|eyes widen|blinks? fast|looks away|hand (?:goes )?to her (?:mouth|chest)|voice (?:breaks|shakes)|jaw clench|nostrils flare|sob|shak|step back|grips|shoulders curl|smile breaks|eyes shine|laughs softly|stands taller"
+for h in hits_here:
+    if str(h) not in {str(k) for k in lt}: continue
+    end = lt[int(h)][1]
+    react = [r for r in rows if r[0] >= end - 0.3 and r[0] <= end + 1.0]
+    txt = " ".join(r[2] for r in react).lower()
+    n_cues = len(set(re.findall(CUES, txt)))
+    if not react or n_cues < 2:
+        W("emotion", f"hit line {h} (ends {end:.2f} s): the next row shows {n_cues} visible emotion action(s); give the reaction its own CU row, 1.5 to 3 s, with 2 to 4 actions (craft.md section 5)")
+    elif react[0][1] - react[0][0] < 1.2 and react[0] is not rows[-1]:
+        W("emotion", f"hit line {h}: the reaction row lasts {react[0][1]-react[0][0]:.1f} s; let it land (1.5 to 3 s)")
+if hits_here and "fully felt" not in P.lower() and "strong" not in perf_q:
+    W("emotion", "this clip has a hit but PERFORMANCE does not ask for strong, fully felt, readable emotion (craft.md section 5)")
+
+# ---- continuity: depth order of people at every cut (L108, editor 2026-12-07, C20_TAILLE S01_t1) -----
+DEPTH = r"in front|behind|nearer|further back|foreground|background|one step behind|where (?:she|he) stood|exactly where"
+lay = P.split("LAYOUT")[1].split("\n\n")[0] if "LAYOUT" in P else ""
+if lay and len(set(re.findall(r"@image(\d+)", P.split("CHARACTERS")[1].split("LOOK:")[0] if "CHARACTERS" in P else ""))) >= 3:
+    if not re.search(DEPTH, lay, re.I): W("contin", "LAYOUT gives no depth order (who stands in front, who behind); write it and say it never changes (L108)")
+NAMES = [n.title() for n in re.findall(r"^- ([A-ZÄÖÜ]+) \(@image", P, re.M)]
+for a, b, t in rows:
+    tq = re.sub(r'"[^"\n]*"', '""', t)
+    seen = {n for n in NAMES if re.search(rf"\b{n}\b", tq, re.I)} | {f"@{x}" for x in re.findall(r"@image(\d+)", tq)}
+    people = max(len({n for n in seen if not n.startswith("@")}), len({n for n in seen if n.startswith("@")}))
+    if people >= 2 and not re.search(DEPTH, tq, re.I):
+        W("contin", f"row {a:05.2f}-{b:05.2f} shows {people} people but not who is in front and who behind; repeat the LAYOUT depth order in the row (L108)")
+
+# ---- hands: the arm around a partner must be on the partner's side (C20_FUENFZIG S02a_t1, 2026-12-07) --------
+# Two people side by side facing the camera: the one standing screen-RIGHT of the partner has the partner on his RIGHT
+# side, so the arm around her is his RIGHT arm and the free hand his LEFT. A wrong hand makes Seedance keep the hands
+# and swap the people's sides.
+for sent in re.split(r"(?<=[.;])\s+", P):
+    m1 = re.search(r"\b(right|left) of (?:her|him|\w+)\b", sent, re.I); m2 = re.search(r"\b(left|right) arm around\b", sent, re.I)
+    if m1 and m2 and m1.group(1).lower() != m2.group(1).lower():
+        W("hands", f"'{m1.group(0)}' with '{m2.group(0)}': a person standing screen-{m1.group(1).lower()} of the partner and facing the camera holds her with the {m1.group(1).upper()} arm (free hand: the other one); fix the hands or the sides: '{sent.strip()[:80]}'")
+
+# ---- ground: people stand on visible, logical ground (L120, editor 2026-12-07, C20_TAILLE S06_t2) ----
+# A person placed at a fixed element (stairs, banister, counter) with only a landscape location reference: Seedance
+# cropped the staircase off the wide shot and left one stray step under her, while the close shots showed the banister.
+ANCHOR = r"foot of the (?:stairs|staircase)|on the (?:stairs|staircase|step)|at the (?:banister|counter|bar)|leans? (?:on|against)|leaning (?:on|against)"
+pos_txt = P.split("LAYOUT")[1].split("LOOK:")[0] if "LAYOUT" in P and "LOOK:" in P else ""
+anchor = re.search(ANCHOR, pos_txt, re.I)
+if anchor and any(re.search(r"\bwide\b", t, re.I) for a, b, t in rows):
+    if not re.search(r"both feet|feet (?:flat )?on the", P, re.I):
+        W("ground", f"'{anchor.group(0)}': say where the person's feet are ('both feet on the floor') and that the element is fully in frame in the wide shot (L120)")
+    if body and os.path.exists(body):
+        try:
+            import subprocess
+            land = []
+            for c_ in json.load(open(body))["content"]:
+                if c_.get("type") != "image_url": continue
+                f_ = c_["image_url"]["url"].replace("@file:", "")
+                wh = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", f_],
+                                    capture_output=True, text=True).stdout.strip().split(",")
+                if len(wh) >= 2 and re.search(r"master|L\d+b?c?_", os.path.basename(f_)) and int(wh[0]) > int(wh[1]) * 1.2: land.append(os.path.basename(f_))
+            portrait_loc = any(re.search(r"L\d+b?c?_(?:A|wide)|_frame", os.path.basename(c_["image_url"]["url"])) for c_ in json.load(open(body))["content"] if c_.get("type") == "image_url")
+            if land and not portrait_loc:
+                W("ground", f"'{anchor.group(0)}' with only a landscape location reference ({land[0]}): pass a 9:16 reference of the wide setup that shows the whole element (L120)")
+        except Exception as e_:
+            W("ground", f"could not check the location reference shape: {e_}")
+
+# ---- product locks (product_and_policy.md 3, a colleague's tested locks.md, 2026-12-08) -------------
+_urls = globals().get("urls")
+if "frother" in q and _urls is not None and not any("frother" in u.lower() for u in _urls):
+    W("product", "a frother is named but no frother reference image is passed: in words only it turns into a black plunger; attach it or leave it out")
+held = re.findall(r"\b(?:holds?|holding|hands? (?:round|around)|in (?:her|his) hands?|on (?:her|his) (?:open )?palm)\b[^.;|]{0,80}\b(tumbler|cup|pouch|bag|frother|scoop|spoon)\b", q)
+if held and "five digits" not in q:
+    W("product", f"someone holds the {held[0]} but no hand line: write 'one anatomically correct hand with exactly five digits' and where fingers and thumb are")
+if re.search(r"reads? the label|reading distance", q):
+    W("product", "'reads the label' / 'reading distance' turns a product into a leaflet; restate the hold, front to camera")
+
+# ---- continuity states (process.md 6: plan.json "continuity") --------------------------------------------
+order_ids = [c["id"] for l_ in plan["locations"] for c in l_.get("clips", [])]
+if cid in order_ids:
+    ci = order_ids.index(cid)
+    for st_ in plan.get("continuity", []):
+        a_ = order_ids.index(st_["from"]) if st_.get("from") in order_ids else 0
+        b_ = order_ids.index(st_["until"]) if st_.get("until") in order_ids else len(order_ids) - 1
+        if a_ <= ci <= b_ and st_.get("who", "") in P:
+            key = [w for w in re.findall(r"[a-zäöüß]{4,}", st_["text"].lower()) if w not in ("their", "with", "from", "this", "that", "still")]
+            if key and not all(k in P.lower() for k in key[:3]):
+                W("contin.", f"{st_['who']}: '{st_['text']}' holds from {st_.get('from', 'the start')} to {st_.get('until', 'the end')} but this prompt does not say it")
+
+# ---- sealed prompt: each generation has no memory of other clips (craft.md 6, a colleague's prompt-writer) ---
+SEAL = r"previous (?:clip|scene|generation)|last (?:clip|scene)|earlier (?:clip|scene)|\bas above\b|continu(?:es|ing) from (?:the )?(?:previous|last)|\bscene \d+\b|\bclip \d+\b|\b[Ss]\d\d[a-z]?\b"
+for sent in re.split(r"(?<=[.;])\s+|\n", Q):
+    if "@image" in sent: continue          # an attached, named frame of an approved clip is fine
+    m_ = re.search(SEAL, sent)
+    if m_: W("sealed", f"'{m_.group(0)}' points at another clip; the model has no memory of it: write this clip's positions, outfits and props in full")
+
+# ---- positive phrasing: a negated action tends to be generated (craft.md 6, editor 2026-12-08) -----------
+ACT = r"(?:touch(?:es)?|drinks?|eats?|holds?|picks? up|opens?|crosses|cross|staggers?|is drunk|sits? down|stands? up|walks?|enters?|leaves?|moves?|smiles?|laughs?|cries|looks? at|turns?|reaches?)"
+q_pos = re.sub(r"never turns round|never walks down", "", q)   # tested wording (L30, C20_TAILLE S01_t6)
+negs = sorted(set(m.group(0).strip() for m in re.finditer(rf"\b(?:nobody|no one|no-one)\s+{ACT}\b|\bno other (?:coffee|packages?|products?|people|person|bottles?|cups?|glasses|boxes|numbers)\b|\bnever {ACT}\b", q_pos)))
+if negs:
+    W("positive", f"negated action(s) {', '.join(repr(n) for n in negs[:3])}: a negated action tends to be generated; write the positive state instead (the full glasses stay untouched on the table; the only products in frame are ...)")
+
+# ---- steady camera: the template's drift wording is replaced (editor L156, craft.md 3) -----------------
+if "natural drift" in q:
+    W("camera", "'natural drift' reads as a shaky camera: replace the template's 'Calm camera with slight natural drift' with 'Calm camera, the frame perfectly steady' (L156)")
+
+# ---- hook: the opening clip (reference/craft.md section 1) ------------------------------------------
+hk = plan.get("hook", {}) or {}
+opening = hk.get("clip") or next((c["id"] for l_ in plan["locations"] for c in l_.get("clips", [])), None)
+if cid == opening and rows:
+    r0 = rows[0][2]; size0 = None
+    if os.path.exists(spath):
+        m0 = re.search(r"\bSETUP ([A-Z])\b", r0)
+        size0 = json.load(open(spath, encoding="utf-8")).get("sizes", {}).get(m0.group(1)) if m0 else None
+    elif re.search(r"\bwide\b|\bestablishing\b", r0.lower()) and "close" not in r0.lower():
+        size0 = "WS"
+    if size0 == "WS":
+        W("hook", "the ad opens on a wide shot; open close and clear (MCU or CU of the conflict, a close insert of the story object, or a two-shot where both fill the frame), craft.md section 1")
+    leads = [n for n, c in loc.get("cast", {}).items() if isinstance(c, dict) and c.get("look")] or ([plan["lead"]] if plan.get("lead") else [])
+    first_two = " ".join(r[2] for r in rows[:2])
+    if leads and not any(n in first_two for n in leads):
+        W("hook", f"the main character ({leads[0]}) is not in the first two shots; show her from frame one (hold)")
+    s0 = hk.get("sentence") or re.split(r"(?<=[.!?…])\s+", L[str(clip["first"])]["text"].strip())[0]
+    nw = len(re.findall(r"[\w'’-]+", s0))
+    if nw > 15:
+        W("hook", f"the opening sentence has {nw} words{' (a reading task)' if nw > 20 else ''}: '{s0[:70]}'; open on a shorter complete script sentence with a person and a conflict (hook_pick.py)")
+
+print("\n".join(warn) if warn else "", end="\n" if warn else "")
+print(f"{cid}: " + (f"PREFLIGHT {len(warn)} WARNING(S): fix them or say why they stay" if warn else "PREFLIGHT OK"))

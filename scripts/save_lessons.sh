@@ -1,0 +1,46 @@
+#!/bin/bash
+# Save drama-lessons to GitHub: commit only that folder, merge main in (lessons.json merged by id), push.
+#   scripts/save_lessons.sh "<AD_CODE>: <what was learned>"
+set -u
+cd "$(git rev-parse --show-toplevel)" || exit 1
+L=.claude/skills/drama-lessons
+msg="${1:?usage: scripts/save_lessons.sh \"<AD_CODE>: <what was learned>\"}"
+PY=python3; python3 -c 'import sys; sys.exit(sys.version_info < (3, 8))' 2>/dev/null || PY=~/.claude/oglasi-venv/bin/python3
+
+git add -A -- "$L"
+if ! git diff --cached --quiet -- "$L"; then
+  git commit -q -m "lessons: $msg" -- "$L" || { echo "FAIL commit"; exit 1; }
+fi
+
+git fetch -q origin main || { echo "FAIL: GitHub not reachable. The commit is kept here; run this again before the session ends."; exit 1; }
+if ! git merge -q --no-edit origin/main >/dev/null 2>&1; then
+  conflicts=$(git diff --name-only --diff-filter=U)
+  rest=$(echo "$conflicts" | grep -v -e "^$L/lessons.json$" -e "^$L/lessons.md$")
+  if [ -n "$rest" ]; then
+    git merge --abort
+    echo "FAIL: main changed the same lines in: $rest"; echo "Tell the editor; nothing was pushed (your commit is kept)."; exit 1
+  fi
+  if echo "$conflicts" | grep -q "^$L/lessons.json$"; then
+    t=$(mktemp -d)
+    git show ":1:$L/lessons.json" > "$t/base.json" && git show ":2:$L/lessons.json" > "$t/ours.json" \
+      && git show ":3:$L/lessons.json" > "$t/theirs.json" \
+      && $PY scripts/merge_lessons.py "$t/base.json" "$t/ours.json" "$t/theirs.json" "$L/lessons.json" \
+      || { git merge --abort; echo "FAIL: lessons merge"; exit 1; }
+  fi
+  $PY "$L/scripts/lesson.py" render >/dev/null
+  git add "$L/lessons.json" "$L/lessons.md" && git commit -q --no-edit || { echo "FAIL merge commit"; exit 1; }
+  echo "Merged with lessons another session saved meanwhile (renumbered ids are listed above: use the new ones)."
+fi
+
+url=$(git remote get-url origin | sed -E 's#^git@github.com:#https://github.com/#; s#\.git$##; s#https://[^@]*@#https://#')
+if git push -q origin HEAD:main 2>/dev/null; then
+  echo "SAVED to main ($(git log -1 --format=%h))"; exit 0
+fi
+cur=$(git rev-parse --abbrev-ref HEAD)
+ad=$(echo "${msg%%:*}" | tr -c 'A-Za-z0-9_.-' '_' | sed 's/_*$//')
+for b in $([ "$cur" != main ] && [ "$cur" != HEAD ] && echo "$cur") "lessons/$ad"; do
+  if git push -q origin "HEAD:refs/heads/$b" 2>/dev/null; then
+    echo "SAVED to branch $b (main refused the push). Tell the editor to merge it: $url/compare/main...$b"; exit 0
+  fi
+done
+echo "FAIL: GitHub refused every push. The commit is kept here; tell the editor before the session ends."; exit 1

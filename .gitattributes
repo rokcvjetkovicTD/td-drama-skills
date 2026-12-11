@@ -1,0 +1,7 @@
+# written by scripts/lesson.py and scripts/build_index.py: not hand-edited
+.claude/skills/drama-lessons/lessons.md linguist-generated=true
+docs/INDEX.md linguist-generated=true
+*.mp4 binary
+*.mp3 binary
+*.task binary
+*.otf binary

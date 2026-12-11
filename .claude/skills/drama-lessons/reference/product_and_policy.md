@@ -1,0 +1,143 @@
+# Product, Meta policy and filter rules
+
+From the team onboarding (1 Nov 2026), trimmed 7 Dec 2026 (original in `archive/`). Read at stage 1 and before the
+first clip prompt. preflight checks the words of clip prompts (`policy` lines); image prompts and the picture are
+checked by eye with the QA list. A clip that breaks Meta's rules cannot be published.
+
+## 1. Every shot literal
+- A shot shows literally what the script and brief say. A shot that needs a new action, prop, place or light source
+  is asked first, also in automatic mode (R5). Reordering shots and choosing the opening line stay allowed (R3, R29).
+- For every shot ask: what does the viewer understand in 3 seconds? One clear idea per shot.
+- The benchmark (`drama-ad/assets/benchmark/`) is the quality bar in every mode: compare the pilot with it.
+
+## 2. Characters
+Our viewer, real faces, positive accessory words and the after look: craft.md section 2.
+
+## 3. Products (Coffee 2.0)
+A product is an image reference (`refs/`, `drama-ad/assets/product/`).
+- Exactly as the reference: front side only, real size, the same size in every shot, never oversized.
+- Clips without products: "no coffee products of any kind".
+- Placement: at the end of the story; no CTA video and no end card any more (R32).
+- Unbranded shop products (L125): varied like real supplement packaging (opaque tubs with lids, tall powder canisters,
+  cardboard boxes, pouches), matte solid colours, no words, no logos, nothing transparent (tablets, capsules or powder
+  never visible), never rows of identical white boxes. Define the hero products once in a tight prop image on a plain
+  background and reuse it in every clip that shows them, at the shop and later at home.
+- Flavour bags: check the flavour's exact name and pass that bag, not the generic one.
+- The cup: only the brushed silver, egg-shaped, handle-free Tasty Dose cup, with its lock line (Product locks below).
+  The black matte tumbler of the onboarding is no longer used (editor, 8 Dec 2026): never write, show or plan it.
+- Handle rule: where the silver cup is in shot, nothing has a handle. Ordinary coffee is a white paper cup; warm water
+  comes from a glass jug without a handle. No foreign cups, bottles or thermoses next to our products.
+- Frother: only lies on the table. Scoop: the polished steel measuring scoop. "3 gifts" = the silver cup, the frother
+  and the scoop by the bag, each with its lock line and reference.
+- Preparation: one level spoon of powder, then warm water, then stirring. No milk unless the script asks for it.
+  Powder and drink are the same colour; no spilling.
+- Logos: only ours. Write "(NO BRAND)" after every other object that could carry one. Laptop: grey with a blank lid.
+  Phone: thick black case, screen facing away from the camera.
+
+### Product locks (from a colleague's tested skill, `comfy-short-drama-screenwriter/locks.md`, Dec 2026)
+- The original file is the lock: the client's photo is never regenerated, edited, recoloured, cropped or "improved";
+  the only change allowed is a JPEG copy under 10 MB for sending (process.md 3). Attach it in every clip and every
+  start frame where the product is on screen: a product described only in words drifts.
+- Paste the product's lock line below into KEY PROP word for word (after the team's "exactly as in @imageN, label
+  facing away or out of focus"), then add only where it stands and who holds it; repeat its key shape words once in
+  RULES ("handle-free", "egg-shaped").
+- Restate the hold in every storyboard row where someone holds it ("the object in her hands is the ... held upright,
+  front to camera; she holds only the ..."): a hold left out of a close row turned a product into a paper slip.
+- A hand on a product: "one anatomically correct hand with exactly five digits", and where the fingers and the thumb
+  are. "Fingers and thumb wrapped around it" gave an extra thumb. preflight warns when a held product has no hand line.
+- Holds that work: in both hands round the body; on an open palm; standing upright on a surface, front to camera;
+  lying flat on a surface. Holds that fail: a side grip with fingers hooked as through a handle (a handle grows),
+  "reads the label" or "holds it at reading distance" (it turns into a leaflet).
+- No competing objects: nothing that looks like a variant of the product in the same shot (it merges into ours);
+  others hold different-looking things or nothing.
+- A wrong product in a good clip: video edits keep the wrong hold. Edit the first frame of that shot with Seedream
+  into the locked product in a correct hold, show it zoomed for approval, then generate the shot from that frame
+  (craft.md 6, start frame).
+- Check every take with a product: zoom on the product and every hand holding it at 6 to 12 points across the clip,
+  side by side with the locked file (shape, colour, logo, no added parts, five digits).
+
+Lock lines (the colleague's Tasty Dose ads; files in their `refs/`, ours from Drive, process.md 2):
+- **Coffee 2.0 bag:** "the Coffee 2.0 pouch: dark brown matte stand-up pouch, white 'Tasty Dose' script logo top left,
+  large white 'Coffee 2.0', bronze seal lower right. 100% matches the reference." Works standing front to camera on a
+  surface, or held upright in both hands, front to camera.
+- **Frother:** "a handheld milk frother exactly as in the reference: a long smooth matte black body shaped like an
+  elongated egg, a small silver button cap at the top, a white 'Tasty Dose' script logo along the body, a thin steel
+  shaft ending in a small coiled-spring whisk head. 100% matches the reference." Lying flat, logo up. In words only it
+  came out as a black plunger standing upright: never name a frother without its reference image (preflight warns).
+- **Measuring scoop:** "a polished stainless-steel coffee measuring scoop exactly as in the reference: a long flat
+  straight handle with an oval hole at its end and a small engraved 'Tasty Dose' script, and a deep round bowl. 100%
+  matches the reference." Lying flat, bowl up.
+- **Silver cup:** "brushed silver stainless-steel cup exactly as in the reference: a smooth egg-shaped body, wider in
+  the middle and tapering to a narrower rim and a narrower rounded base, a perfectly smooth unbroken outline all the
+  way round, handle-free, and a small engraved grey 'Tasty Dose' script logo low on the front. 100% matches the
+  reference." Held in both hands round the body, on an open palm, or upright on a surface, logo to camera; never a
+  side grip; never with a handled mug in shot.
+- **Decision (editor, 8 Dec 2026):** only the silver cup is used; the black tumbler is retired from the rules and from
+  every prompt. A brief or an old file that still shows the tumbler is flagged at stage 1 and made with the silver cup.
+
+## 4. Meta: never in a clip (show this instead)
+| Never | Show instead |
+|---|---|
+| Text: captions, numbers, labels, clocks, readable screens | nothing; subtitles come in the edit (printed packaging is fine) |
+| Body focus: belly, waist, legs, thighs; scales, measuring tapes, tight clothes, fitness | shoulders up, hands, or from a distance in long loose knitwear |
+| Before and after | editor exception: a striking change through face, hair, makeup, styling and confidence, never body focus (craft.md 2) |
+| Bed, bedroom, lying down | armchair or sofa, sitting, fully dressed |
+| Mirrors | only when the script needs one, showing the face from the shoulders up |
+| Medicine: pills, capsules, injections, blood, doctors, labs | closed unlabelled jars pushed away by a hand, or coffee instead |
+| Creams: applying, rubbing in | a hand pushes unlabelled jars away |
+| Anatomy: veins, nerves, see-through skin, organs, brain | not used |
+
+- Risky claims in the script (weight, fat, hormones, timelines of results, strong health words): flag them in one
+  line at stage 1; never change or discuss the script (R1). Our own texts follow the team's standing rules on wording.
+- Where the script needs a forbidden thing (a doctor, a surgeon, a bedroom, a belly), flag it at stage 1 with its
+  show-instead option and let the editor decide before any sheet or still (R5).
+- Editor exception (L89): an object may lie on a bed with nobody on it; people are never on a bed, and the bed stays
+  out of frame in scenes with people.
+- "over-the-shoulder from behind X" is fine (the team's benchmark uses it); "from behind" alone is flagged.
+
+## 5. Filter words (refused even when negated)
+BytePlus Seedance has its own content policy: avoid these in every clip prompt, and in image prompts too, except the
+body wording of a character sheet (L92), which Seedream accepted.
+| Avoid | Use instead |
+|---|---|
+| legs, thighs, waist, belly, body shape, chest, bare neck, bare wrists, bodies | "shot from the shoulders up", "wearing long loose knitwear" |
+| flesh | pulp |
+| see-through, x-ray, skin layers, anatomy, organs | leave out |
+| estrogen | pink molecules |
+| split open | opened |
+| from behind | "seen from a distance"; walking away: "her back to the camera, walking away from the camera" |
+| tripod, stand, phone stand | "locked-off shot", "static camera" |
+| bed, lying down, rubbing cream into skin | seated in an armchair, a hand pushes the jars away |
+| frother switched on, used, turned on, lies still | "the frother lies on the table" |
+| throws her head back, sturdy, light bounce, rosy flush, sparkling | a plain, neutral description |
+
+Also risky together: relaxing on a sofa with a device in the hand.
+
+When a generation is refused (content_policy_violation, "Failed"): if every job with sheets is refused, check the key
+first (process.md section 8). Otherwise try once more unchanged, then remove the trigger words, then remove the risky
+element from that shot. Show the editor every changed prompt whole, with one line on what changed and why.
+
+## 6. Currency, markets and delivery
+Always the market's local currency in its own symbol and format, in everything we write (editor, L78; this replaces
+the team's euro-sign rule outside the euro zone):
+
+| Market | Format |
+|---|---|
+| Euro markets (DE, AT, NL, ES, FR, IT) | 29,90 € |
+| PL | 119,99 zł |
+| HU | 11 990 Ft |
+| CZ | 749 Kč |
+| RO | lei |
+| Other | check the local symbol and format first |
+
+Never convert an amount; take it from the market script or brief. A foreign currency in a market script keeps its
+words and is flagged at stage 1 (R1). Markets come from Command Center; the final goes there under the right script.
+
+## QA list (checklist 6, on top of drama-ad)
+- [ ] No handle in a shot with the silver cup; no black tumbler anywhere; products not oversized and the same size in every shot.
+- [ ] Our logo only on our products; every other object without a brand.
+- [ ] No repeated or merged shots; no tripod or camera in the shot.
+- [ ] Objects do not vanish or teleport; hands have five fingers.
+- [ ] Nothing from the section 4 table in any frame.
+- [ ] Preparation right: level spoon, warm water, stirring, same colour, no spill, no milk unless scripted.
+- [ ] Phone screen facing away; laptop lid blank.

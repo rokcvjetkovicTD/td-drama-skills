@@ -1,0 +1,39 @@
+# APPROVED (rough cut v4). Seedance call: model=seedance_2_5 mode=omni_reference draft=True duration=28 aspect_ratio=9:16 generate_audio=True
+# medias in order: image_references, image_references, image_references, audio_references  (character sheets, then the location reference image, then the scene audio)
+
+DURATION: 28 SECONDS
+
+FORMAT: Vertical 9:16, exactly 28 seconds. One continuous scene from a photorealistic German TV drama, cut like a real film scene: a new shot on every change of speaker or strong reaction, every shot a different angle. All characters are white Europeans and speak German.
+
+REFERENCES: @image1 and @image2 are character reference sheets, used for face, hair and body only. @image3 is the LOCATION and the costumes: this exact bedroom (bed with a light cover, an open suitcase on the bed, tall white built-in wardrobe on the right, window with light curtains) and Sabine's white top with beige cardigan. @audio1 is the finished dialogue track.
+
+KEY PROP (MANDATORY, MATCHES THE DIALOGUE): Inside the wardrobe, on ONE shelf at chest height, stand exactly THIRTEEN supplement tubs in one row, different sizes and colours, blank labels with no readable text. Every other shelf holds only folded clothes and towels. Never more than thirteen tubs anywhere.
+
+CHARACTERS AND FIXED POSITIONS:
+- SABINE (@image1): looks about 60, fair skin, soft round face with fuller cheeks, tired grey-blue eyes, shoulder-length ash-blonde hair with grey strands tucked behind her ears. Fuller figure, soft through the middle. Plain white long-sleeved top, plain beige open cardigan, dark trousers, pearl stud earrings, thin gold wedding ring (as in @image3, not the dress from her sheet). Stands by the bed on the LEFT, packing the suitcase for Paris.
+- LENA (@image2): Sabine's daughter, 29, fair skin with light freckles, oval face, light-brown eyes, shoulder-length light-brown wavy hair with a centre parting. Slim. Oatmeal chunky knit jumper, mid-blue jeans, small gold hoops. Stands at the open wardrobe on the RIGHT.
+
+LOOK: Photorealistic, cinematic, shot on 35mm. Soft warm late-afternoon window light, gentle contrast, shallow depth of field, slightly desaturated warm grade. Calm camera, no zooms.
+
+FRAMING: Classic TV drama framing for a vertical frame, comfortable headroom. Shot sizes: medium wide, medium and medium close-up; no extreme close-ups.
+
+DIALOGUE AND LIP-SYNC (STRICT): @audio1 is the exact and only dialogue. Every word in @audio1 is spoken completely, clearly and unchanged, exactly as pronounced in @audio1; never shorten, slur, swap or replace a word, never cut off the end of a word. The speaker is on screen while speaking, mouth matching @audio1 exactly; everyone else keeps their mouth closed. Breaths, sighs and small laughs in @audio1 belong to the speaker and are visible. Keep the pauses as real silences. Background: quiet bedroom room tone, rustle of folded clothes, the wardrobe door, no music.
+
+PERFORMANCE: A real mother and adult daughter. Lena surprised and amused, then realising, then gentle and caring. Sabine embarrassed and ashamed, then tired and dry, then firm. No grimaces, no big gestures.
+
+STORYBOARD (exactly 28.00 seconds):
+00.00-02.60 | MEDIUM WIDE, the bedroom as in @image3: Sabine on the left folding a blouse into the suitcase. Lena on the right has just opened the wardrobe and stops, surprised, looking at the one shelf with the thirteen tubs. At 00.40 Lena says, curious: "Mama, was ist das alles?"
+02.60-04.00 | MEDIUM CLOSE-UP Sabine, quick and embarrassed, looking up from the suitcase. At 02.86 she says: "Lass das."
+04.00-07.00 | MEDIUM Lena at the open wardrobe, the shelf with the row of thirteen tubs beside her at chest height, she laughs in disbelief. At 04.20 Lena says: "Da drin müssen ja zehn Dosen sein."
+07.00-08.20 | MEDIUM CLOSE-UP Sabine, quiet and flat, not looking at her daughter. At 07.18 she says: "Dreizehn."
+08.20-10.20 | MEDIUM CLOSE-UP Lena, her laugh gone, her breath catches, realising. At 08.40 Lena says: "Du hast sie gezählt."
+10.20-12.40 | MEDIUM Sabine, ashamed but matter-of-fact, smoothing the blouse in the suitcase. At 10.44 she says: "Im März habe ich sie gezählt."
+12.40-15.00 | MEDIUM Lena takes one tub from the shelf and holds it out toward her mother. At 12.70 Lena says gently: "Nimm eine mit. Du fliegst nach Paris."
+15.00-20.20 | MEDIUM Sabine, a tired sigh, she does not take the tub. At 15.20 she says: "Die bringen nichts, Lena." At 17.72 she lays one hand flat on her stomach and says, resigned: "Mein Bauch ist genau da, wo er immer war."
+20.20-23.60 | MEDIUM CLOSE-UP Sabine, a dry little laugh. At 21.22 she says: "Die teuren brauchen nur länger, um es zuzugeben."
+23.60-25.40 | MEDIUM CLOSE-UP Lena, still holding out the tub, pleading softly. At 23.92 Lena says: "Nimm trotzdem eine mit."
+25.40-28.00 | MEDIUM TWO-SHOT. At 25.72 Sabine says, firm and quiet: "Nein." Only after she has spoken, she gently takes the tub from Lena's hand, puts it back in the row on the shelf and closes the wardrobe door. Lena watches in silence.
+
+RULES: Sabine on the left, Lena on the right. Exactly thirteen tubs, all on one shelf. Only the named speaker moves their mouth. No readable text on any tub, no captions or logos. No music.
+
+FINAL INSTRUCTION: While the mother packs for Paris, the daughter discovers thirteen diet product tubs on one shelf of the wardrobe; the mother admits none of them worked and refuses to take one.

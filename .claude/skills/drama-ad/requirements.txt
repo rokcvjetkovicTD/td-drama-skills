@@ -1,0 +1,11 @@
+# System tools: ffmpeg + ffprobe (built with libass), curl, python3 (3.10+)
+# Skills: comfy-router (generation). Keys in ~/.claude/settings.json env: COMFY_API_KEY, ELEVENLABS_API_KEY
+# Python packages (scripts/setup_check.sh installs missing ones):
+numpy
+scipy
+faster-whisper
+demucs
+torch
+mediapipe
+opencv-python-headless
+num2words

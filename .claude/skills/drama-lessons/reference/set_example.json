@@ -1,0 +1,152 @@
+{
+ "location": "L01",
+ "interior": true,
+ "room_depth_m": 4.5,
+ "time": "evening",
+ "arc": "problem",
+ "style": "a cosy German living room in the evening, oak floor, warm white walls, simple modern furniture",
+ "light": {
+  "source": "the window",
+  "side": "left",
+  "angle": 45,
+  "kelvin": 4300,
+  "ratio": 4
+ },
+ "room": {
+  "w": 5.0,
+  "d": 4.5,
+  "h": 2.6,
+  "doors": [
+   {
+    "wall": "E",
+    "at": -0.6,
+    "width": 0.9,
+    "height": 2.05,
+    "state": "closed"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "N",
+    "at": 0.8,
+    "width": 1.4,
+    "height": 1.2,
+    "sill": 0.9
+   }
+  ]
+ },
+ "furniture": [
+  {
+   "name": "table",
+   "x": 0,
+   "y": 0.6,
+   "w": 0.9,
+   "d": 0.9,
+   "h": 0.74,
+   "color": "wood",
+   "desc": "an oak dining table"
+  },
+  {
+   "name": "sofa",
+   "x": -1.5,
+   "y": 1.7,
+   "w": 1.9,
+   "d": 0.85,
+   "h": 0.8,
+   "color": "fabric",
+   "desc": "a beige fabric sofa"
+  },
+  {
+   "name": "shelf",
+   "x": 2.0,
+   "y": 1.9,
+   "w": 0.9,
+   "d": 0.35,
+   "h": 1.9,
+   "color": "white",
+   "desc": "a white bookshelf"
+  },
+  {
+   "name": "lamp",
+   "x": -2.1,
+   "y": 0.4,
+   "w": 0.3,
+   "d": 0.3,
+   "h": 1.6,
+   "color": "dark",
+   "desc": "a black floor lamp with a fabric shade"
+  },
+  {
+   "name": "invitation",
+   "x": -0.1,
+   "y": 0.4,
+   "z": 0.74,
+   "w": 0.18,
+   "d": 0.12,
+   "h": 0.01,
+   "color": "white",
+   "desc": "a cream wedding invitation card lying on the table"
+  }
+ ],
+ "people": {
+  "Maria": "sitting",
+  "Thomas": "sitting"
+ },
+ "positions": {
+  "Maria": {
+   "x": -0.45,
+   "y": 0.05,
+   "face": "Thomas"
+  },
+  "Thomas": {
+   "x": 0.45,
+   "y": 1.15,
+   "face": "Maria"
+  }
+ },
+ "setups": {
+  "A": {
+   "size": "WS",
+   "frames": [
+    "Maria",
+    "Thomas"
+   ],
+   "arrangement": "depth",
+   "sides": {
+    "Maria": "left",
+    "Thomas": "right"
+   }
+  },
+  "B": {
+   "size": "MCU",
+   "frames": [
+    "Maria"
+   ],
+   "over": "Thomas",
+   "screen": "left",
+   "look": "right"
+  },
+  "C": {
+   "size": "MCU",
+   "frames": [
+    "Thomas"
+   ],
+   "over": "Maria",
+   "screen": "right",
+   "look": "left"
+  },
+  "D": {
+   "size": "INSERT",
+   "target": "invitation"
+  },
+  "E": {
+   "size": "CU",
+   "frames": [
+    "Maria"
+   ],
+   "angle": "slightly_high",
+   "screen": "left",
+   "look": "right"
+  }
+ }
+}

@@ -1,0 +1,31 @@
+# APPROVED (rough cut v4). Seedance call: model=seedance_2_5 mode=omni_reference draft=True duration=18 aspect_ratio=9:16 generate_audio=True
+# medias in order: image_references, image_references, image_references, audio_references  (character sheets, then the location reference image, then the scene audio)
+
+DURATION: 18 SECONDS
+
+FORMAT: Vertical 9:16, exactly 18 seconds. One continuous scene from a photorealistic German TV drama, cut like a real film scene: a new shot on every change of speaker or strong reaction, every shot a different angle, a held shot at the end. All characters are white Europeans and speak German.
+
+REFERENCES: @image1 and @image2 are character reference sheets, used for face, hair and body only. @image3 is the LOCATION and the costumes: this exact kitchen (light wood cabinets, kettle on the counter, small round wooden table with chairs by the white window, plant on the sill) and Sabine's grey jumper. @audio1 is the finished dialogue track.
+
+CHARACTERS AND FIXED POSITIONS:
+- SABINE (@image1): looks about 60, fair skin, soft round face with fuller cheeks, tired grey-blue eyes, shoulder-length ash-blonde hair with grey strands tucked behind her ears. Fuller figure. Soft heather-grey knit jumper, dark navy trousers, pearl stud earrings, thin gold wedding ring (as in @image3, not the dress from her sheet). She carries her mug from the counter and sits down at the round table opposite Lena, on the LEFT.
+- LENA (@image2): Sabine's daughter, 29, fair skin with light freckles, oval face, light-brown eyes, shoulder-length light-brown wavy hair with a centre parting. Slim. Oatmeal chunky knit jumper, mid-blue jeans, small gold hoops. She sits at the round table by the window on the RIGHT, a mug in front of her.
+
+LOOK: Photorealistic, cinematic, shot on 35mm. Soft natural window daylight, gentle contrast, shallow depth of field, slightly desaturated warm grade. Calm camera, no zooms.
+
+FRAMING: Classic TV drama framing for a vertical frame, comfortable headroom. Shot sizes: medium wide, medium and medium close-up; no extreme close-ups.
+
+DIALOGUE AND LIP-SYNC (STRICT): @audio1 is the exact and only dialogue. Every word in @audio1 is spoken completely, clearly and unchanged, exactly as pronounced in @audio1; never shorten, slur, swap or replace a word, never cut off the end of a word. The speaker is on screen while speaking, mouth matching @audio1 exactly; everyone else keeps their mouth closed. Breaths, sighs and small laughs in @audio1 belong to the speaker and are visible. Keep the pauses as real silences. Background: quiet kitchen room tone, a mug set down on wood, a chair moving, no music.
+
+PERFORMANCE: A real mother and adult daughter. Lena concerned, then awkward, trying to cheer her mother up. Sabine sad and honest, almost talking to herself, then politely closes the subject. No grimaces, no big gestures.
+
+STORYBOARD (exactly 18.00 seconds):
+00.00-02.30 | MEDIUM WIDE two-shot at the table by the window: Sabine walks over from the counter with her mug and sits down on the left, opposite Lena. Lena on the right, concerned, leaning forward. At 00.68 Lena says softly: "Worum dann?"
+02.30-08.40 | MEDIUM CLOSE-UP Sabine seated at the table, both hands around her mug, exhales slowly. At 02.78 she says, sad and slow: "Ich glaube, er hat mich seit ungefähr zweitausendeinundzwanzig nicht mehr richtig angesehen."
+08.40-11.60 | MEDIUM CLOSE-UP Sabine from a slightly different angle, quieter, looking down into her mug. At 09.08 she says: "Und ich glaube, das ist ihm auch nicht aufgefallen."
+11.60-15.40 | MEDIUM Lena, a small awkward laugh, trying to cheer her up. At 12.10 Lena says: "Er sagt, du wirst eine schöne Zeit in Paris haben."
+15.40-18.00 | MEDIUM CLOSE-UP Sabine, a short breath through the nose, a polite empty half-smile. At 15.84 she says: "Bestimmt." Then she looks out of the window, mouth closed. Hold.
+
+RULES: Sabine on the left, Lena on the right, both at the round table. Only the named speaker moves their mouth. No readable text, captions or logos. No music.
+
+FINAL INSTRUCTION: The mother admits her husband has not really looked at her in years; the daughter awkwardly passes on his wishes for Paris; the mother answers with an empty "Bestimmt".

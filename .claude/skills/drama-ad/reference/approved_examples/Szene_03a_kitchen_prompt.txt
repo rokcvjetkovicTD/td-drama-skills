@@ -1,0 +1,32 @@
+# APPROVED (rough cut v4). Seedance call: model=seedance_2_5 mode=omni_reference draft=True duration=20 aspect_ratio=9:16 generate_audio=True
+# medias in order: image_references, image_references, image_references, audio_references  (character sheets, then the location reference image, then the scene audio)
+
+DURATION: 20 SECONDS
+
+FORMAT: Vertical 9:16, exactly 20 seconds. One continuous scene from a photorealistic German TV drama, cut like a real film scene: a new shot on every change of speaker or strong reaction, every shot a different angle. All characters are white Europeans and speak German.
+
+REFERENCES: @image1 and @image2 are character reference sheets, used for face, hair and body only. @image3 is the LOCATION and the costumes: this exact kitchen (light wood cabinets, kettle on the counter, small round wooden table with chairs by the white window, plant on the sill) and Sabine's grey jumper. @audio1 is the finished dialogue track.
+
+CHARACTERS AND FIXED POSITIONS:
+- SABINE (@image1): looks about 60, fair skin, soft round face with fuller cheeks, tired grey-blue eyes, shoulder-length ash-blonde hair with grey strands tucked behind her ears. Fuller figure. At home: soft heather-grey knit jumper, dark navy trousers, pearl stud earrings, thin gold wedding ring (as in @image3, not the dress from her sheet). She stands at the kitchen counter on the LEFT.
+- LENA (@image2): Sabine's daughter, 29, fair skin with light freckles, oval face, light-brown eyes, shoulder-length light-brown wavy hair with a centre parting. Slim. Oatmeal chunky knit jumper, mid-blue jeans, small gold hoops. She sits at the round table by the window on the RIGHT, a mug of tea in front of her.
+
+LOOK: Photorealistic, cinematic, shot on 35mm. Soft natural window daylight, gentle contrast, shallow depth of field, slightly desaturated warm grade. Calm camera, no zooms.
+
+FRAMING: Classic TV drama framing for a vertical frame, comfortable headroom. Shot sizes: medium wide, medium and medium close-up; no extreme close-ups.
+
+DIALOGUE AND LIP-SYNC (STRICT): @audio1 is the exact and only dialogue. Every word in @audio1 is spoken completely, clearly and unchanged, exactly as pronounced in @audio1; never shorten, slur, swap or replace a word, never cut off the end of a word. The speaker is on screen while speaking, mouth matching @audio1 exactly; everyone else keeps their mouth closed. Breaths, sighs and small laughs in @audio1 belong to the speaker and are visible. Keep the pauses as real silences. Background: quiet kitchen room tone, kettle and spoon sounds, no music.
+
+PERFORMANCE: A real mother and adult daughter. Lena light and a little amused at first, smoothing things over for her father. Sabine tired and calm, hands busy, hurt underneath. No grimaces, no big gestures.
+
+STORYBOARD (exactly 20.00 seconds):
+00.00-04.80 | MEDIUM WIDE, the kitchen as in @image3: Sabine at the counter on the left pouring hot water from the kettle into a mug. Lena on the right at the table, hands around her mug, a half-amused smile. At 00.40 Lena says, with a small laugh: "Papa sagt, du übertreibst total. Er meint, es ging um einen Lachs."
+04.80-08.40 | MEDIUM Sabine at the counter. She puts the kettle down, a tired sigh, turns to Lena. At 05.78 she says, gentle but pointed: "Er hätte dir nicht sagen können, welche Farbe ich anhatte, Lena."
+08.40-11.40 | MEDIUM CLOSE-UP Sabine, after a short pause she continues quietly: "Ich saß ihm gegenüber."
+11.40-16.40 | MEDIUM Lena at the table, defending her father with a little shrug. At 11.72 Lena says: "Er ist seit dreißig Jahren mit dir zusammen, Mama. Natürlich fällt ihm ein Kleid nicht auf."
+16.40-18.40 | MEDIUM CLOSE-UP Sabine, quiet. At 16.74 she says: "Es geht nicht um das Kleid."
+18.40-20.00 | MEDIUM CLOSE-UP Lena, silent, smile fading, studying her mother.
+
+RULES: Sabine at the counter on the left, Lena at the table on the right. Only the named speaker moves their mouth. No readable text, captions or logos. No music.
+
+FINAL INSTRUCTION: The daughter repeats her father's version that her mother overreacted about a salmon; the mother calmly says it is not about the dress.

@@ -1,0 +1,34 @@
+# Tasty Dose: skilli za drame
+
+En sam vir skillov, po katerih Claude dela drama oglase. Deluje enako v oblaku (claude.ai/code, okolje Default)
+in na Macu: sejo odpreš **v tem repoju** in Claude sam naloži skille iz `.claude/skills/`.
+
+| Mapa | Kaj je | Kdo ureja |
+|---|---|---|
+| `.claude/skills/drama-lessons/` | naš pravilnik R1-R42, 10 stalnih korakov, lekcije iz drame v dramo | mi (Claude prek `lesson.py`) |
+| `.claude/skills/drama-ad/` | ekipni skill: 10 faz drama oglasa | ekipa, tu samo kopija |
+| `.claude/skills/comfy-router/` | ekipni skill: vse generacije prek Command Centra | ekipa, tu samo kopija |
+| `CLAUDE.md` | navodila za AI: začetni check, kdo je lastnik česa, kako se shranjuje | |
+| `docs/MAP.md` | kako se skilli povezujejo, faze oglasa | |
+| `docs/INDEX.md` | vsaka datoteka z eno vrstico (generirano) | `scripts/build_index.py` |
+| `docs/CONTINUITY.md` | kako lekcije pridejo na GitHub, posodobitev ekipnih skillov | |
+
+## Kako ostane sledljivo
+- Vsaka nova lekcija je svoj commit `lessons: <AD_CODE>: ...` (Claude ga naredi sam s `scripts/save_lessons.sh`).
+- Kaj je naučila ena drama: `git log --grep <AD_CODE>`; zgodovina pravila: `git log --grep L176`.
+- Če dve seji hkrati dodata lekcije, jih skripta združi sama po številki lekcije.
+- Ekipne skille posodobiš z enim commitom: `scripts/sync_team_skills.sh <mapa z novo verzijo>`.
+
+## Nastavitev okolja claude.ai/code (enkrat)
+1. Okolje: repo `td-drama-skills`, setup script `bash scripts/setup.sh`.
+2. Spremenljivke (secrets): `TD_KEY`, `ELEVENLABS_API_KEY`.
+3. Allowed domains: `command-center.tasty-dose.com`, `api.elevenlabs.io`, `huggingface.co`, `*.huggingface.co`,
+   `*.hf.co`, `pypi.org`, `files.pythonhosted.org`, `github.com`.
+4. Seji dovoli push na `main` (sicer Claude lekcije pusha na vejo in ti pošlje povezavo za merge).
+
+## Na Macu
+```
+git clone https://github.com/<org>/td-drama-skills ~/Documents/td-drama-skills
+```
+Sejo Claude Code odpri v tej mapi. Stare kopije v `~/.claude/skills/` (drama-ad, drama-lessons, comfy-router)
+potem niso več potrebne.

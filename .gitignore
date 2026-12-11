@@ -1,0 +1,21 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+# ad projects and generated media never live here (Command Center keeps them on Drive)
+/projects/
+/Oglasi/
+tmp/
+*.mp4
+*.mov
+*.wav
+*.png
+*.jpg
+*.jpeg
+*.webp
+# ...except the skills' own approved assets
+!.claude/skills/*/assets/**
+# never commit a task's comfy.py (it carries a token) or any env file
+comfy.py
+.env
+*.env

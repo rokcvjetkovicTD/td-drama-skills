@@ -1,0 +1,40 @@
+# APPROVED scene 1 (first gold prompt, before location references existed). Seedance call: model=seedance_2_5 mode=omni_reference draft=true duration=23 aspect_ratio=9:16 generate_audio=true
+# medias: Sabine-Before sheet, Michael sheet, Henry sheet (image_references), scene audio (audio_references). Trimmed to 21 s in the edit.
+# NOTE: its FRAMING section still contains the dropped 1:1 safe-zone rule. Use the FRAMING section of the template instead.
+
+DURATION: 23 SECONDS
+
+FORMAT: Vertical 9:16, exactly 23 seconds. One continuous scene from a photorealistic German TV drama, cut like a real film scene: a new shot every 1.5 to 3 seconds while people talk, every shot a different angle, and longer held shots when the scene breathes at the end. All characters are white Europeans and speak German.
+
+REFERENCES: @image1, @image2 and @image3 are character reference sheets. Use them only for each person's face, hair, body and clothing, never for layout, background or poses. @audio1 is the finished dialogue track.
+
+CHARACTERS AND FIXED POSITIONS:
+- SABINE (@image1): a woman who looks about 60, fair skin, soft round face with fuller cheeks, tired grey-blue eyes, shoulder-length ash-blonde hair with soft grey strands tucked behind her ears. Fuller figure. Dusty-blue long-sleeved knee-length jersey dress with a round neckline, plain beige open cardigan, small pearl stud earrings, thin gold wedding ring. She sits on the LEFT side of a small square table for two, facing her husband.
+- MICHAEL (@image2): a man who looks about 63, fair skin with a little ruddiness, square face, short neat grey hair receding at the temples, light grey stubble, pale blue eyes. Navy wool blazer over a light-blue open-collar oxford shirt, steel wristwatch, gold wedding ring. He sits on the RIGHT side of the same table, directly opposite Sabine, a closed leather menu in his hands.
+- HENRY, THE WAITER (@image3): a man who looks about 45, long narrow face, clean-shaven, short dark-brown hair with a little grey at the temples. Crisp white shirt, black waistcoat, black tie, long black waist apron. He stands at the end of the table between them, slightly back from it, holding a small notepad and pen.
+
+SET: A quiet, upscale German restaurant in the evening. White tablecloth, two wine glasses, a small candle in a glass holder, folded napkins, dark wood panelling, a few other diners soft and far in the background. No readable text anywhere, no logos.
+
+LOOK: Photorealistic, cinematic, shot on 35mm. Warm low tungsten and candle light, deep soft shadows, shallow depth of field, slightly desaturated warm grade. Calm camera with slight natural drift, no zooms.
+
+FRAMING (MANDATORY, 1:1 SAFE ZONE): Every face, both eyes and the mouth of every visible person sit inside the centre square of the vertical frame, between 25% and 75% of the frame height, eyes at about 45% of the frame height. Never place a face in the top or bottom quarter of the frame. Because Henry stands, frame every shot that includes him from far enough back, with Henry leaning slightly toward the table, so his head is also inside the centre square.
+
+DIALOGUE AND LIP-SYNC: @audio1 is the exact and only dialogue. Do not generate any new speech or change any words. Each line is spoken only by the character named in the storyboard at that time, with mouth movements matching @audio1 exactly. Everyone else stays silent. The breaths and sighs in @audio1 belong to the speaker and are visible on their face and body. After 17.00 there is no dialogue at all. Background sound: quiet restaurant murmur, soft clink of cutlery, Henry's soft footsteps as he leaves, no music.
+
+PERFORMANCE: Restrained and believable, like real people in a real restaurant. Small reactions, no grimaces, no wide-open-mouth laughing, no repeated nodding. Michael barely looks at Sabine. Sabine's hurt shows in her eyes and stillness, not in big movements. Henry is a discreet professional: during the argument he stays still, eyes lowered politely to his notepad, and he never leaves before he is asked and has answered.
+
+STORYBOARD (exactly 23.00 seconds):
+00.00-02.40 | MEDIUM WIDE, slightly high angle, the whole table: Henry steps up with his notepad, turns politely to Sabine. At 00.50 Henry says: "Und für die Dame …"
+02.40-03.90 | CLOSE-UP Michael, eyes on the menu, closing it without looking up. At 02.66 Michael says: "… den Lachs."
+03.90-05.80 | CLOSE-UP Sabine, she takes a small breath, her eyes lift slowly to Michael. At 04.18 she says, quiet but firm: "Ich kann selbst bestellen."
+05.80-08.20 | OVER-THE-SHOULDER from behind Sabine onto Michael, a small dismissive laugh. At 06.02 Michael says: "Du nimmst doch immer den Lachs."
+08.20-10.60 | CLOSE-UP Sabine from a slight side angle, holding back hurt. At 08.58 she says slowly: "Frag mich, was ich möchte."
+10.60-12.70 | MEDIUM Michael. At 11.10 he lets out an uncomfortable sigh, shoulders dropping, glances up at the waiter, embarrassed. At 11.50 he says, low: "Sabine …"
+12.70-14.30 | EXTREME CLOSE-UP Sabine, steady eyes, does not blink. At 13.22 she says, barely above a whisper: "Frag mich."
+14.30-19.80 | TWO-SHOT Michael and Henry from Sabine's side of the table, one held shot. At 14.50 Michael exhales uncomfortably and turns to Henry with a tight, forced smile. At 14.94 Michael says: "Könnten Sie uns einen Moment geben?" Henry listens without moving until Michael has completely finished speaking at 16.90. A short beat. At 17.40 Henry gives a small, discreet nod, closes his notepad and tucks the pen away. Only at 18.30 does he turn and walk away slowly and calmly out of frame. Michael stays seated, his forced smile fading.
+19.80-21.40 | MEDIUM Michael, silent, mouth closed. He looks down at the closed menu and runs his thumb along its edge, avoiding Sabine's eyes.
+21.40-23.00 | CLOSE-UP Sabine, silent. She looks down at her hands on the tablecloth. Nobody speaks.
+
+RULES: Positions never swap: Sabine always left, Michael always right, Henry at the table end until he leaves. Henry does not move away before 18.30. Only the named speaker moves their mouth, matching @audio1. Sabine always looks about 60 and wears the dusty-blue dress. All people are white Europeans. All faces inside the centre square. No readable text, captions, subtitles or logos. No music.
+
+FINAL INSTRUCTION: A tense, quiet restaurant moment where a husband orders for his wife out of habit and she, for the first time, refuses to let him. The waiter politely waits, nods and leaves only once he is asked, and the couple is left in silence.

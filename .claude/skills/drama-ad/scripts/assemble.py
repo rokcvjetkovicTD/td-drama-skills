@@ -1,0 +1,55 @@
+"""TV-drama assembly: trims each clip, hard cuts on picture, continuous room tone per location
+(J-cut: the next location's ambience fades in before the cut), short audio crossfades at every join,
+spot sound effects on the action, final loudness -16 LUFS. usage: python3 assemble.py edl.json out.mp4"""
+import json, sys, os, subprocess, numpy as np
+from common import TMP
+SR = 48000
+edl = json.load(open(sys.argv[1])); out = sys.argv[2]
+W, H = map(int, subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height','-of','csv=p=0',edl['clips'][0]['file']],capture_output=True,text=True).stdout.split(',')[:2])   # 480x854 drafts, 1080x1920 after finalizing
+def load(f, a=0, d=None):
+    cmd = ['ffmpeg','-v','error','-ss',str(a)] + (['-t',str(d)] if d else []) + ['-i',f,'-vn','-ac','1','-ar',str(SR),'-f','f32le','-']
+    return np.frombuffer(subprocess.run(cmd,capture_output=True).stdout, np.float32).astype(np.float64)
+clips = edl['clips']; starts = []; t = 0.0
+for c in clips: starts.append(t); t += c['out'] - c['in']
+total = t; N = int(total * SR) + SR
+# 1 picture: trimmed clips, hard cuts
+fc = []; args = []
+for i, c in enumerate(clips):
+    args += ['-ss', str(c['in']), '-t', str(c['out'] - c['in']), '-i', c['file']]
+    fc.append(f"[{i}:v]scale={W}:{H},fps=24,setsar=1,format=yuv420p[v{i}]")
+fc.append("".join(f"[v{i}]" for i in range(len(clips))) + f"concat=n={len(clips)}:v=1:a=0[v]")
+subprocess.run(['ffmpeg','-v','error','-y',*args,'-filter_complex',';'.join(fc),'-map','[v]','-c:v','libx264','-crf','17','-preset','medium',os.path.join(TMP, 'asm_v.mp4')],check=True)
+# 2 production sound: each clip's own audio, 40 ms crossfade at joins
+dia = np.zeros(N); xf = int(0.04 * SR)
+for c, s in zip(clips, starts):
+    a = load(c['file'], c['in'], c['out'] - c['in'] + 0.04); i0 = int(s * SR)
+    f = np.ones(len(a)); f[:xf] = np.linspace(0, 1, xf); f[-xf:] = np.linspace(1, 0, xf)
+    L = min(len(a), N - i0); dia[i0:i0 + L] += (a * f)[:L]
+act = np.sqrt(np.mean(dia[np.abs(dia) > 0.05 * np.max(np.abs(dia))] ** 2))
+# 3 room tone per location: continuous across clips of the same place, J-cut lead-in, short tail
+fx = np.zeros(N); locs = []
+for c, s in zip(clips, starts):
+    if locs and locs[-1][0] == c['loc']: locs[-1][2] = s + c['out'] - c['in']
+    else: locs.append([c['loc'], s, s + c['out'] - c['in']])
+PRE, POST = 0.7, 0.4
+for loc, a, b in locs:
+    room = edl['rooms'][loc]; r = load(room['file']); r /= np.sqrt(np.mean(r ** 2)) + 1e-9
+    a0 = max(0, a - PRE); b0 = min(total, b + POST); L = int((b0 - a0) * SR)
+    bed = np.zeros(L); pos = 0; xr = int(1.0 * SR)
+    while pos < L:
+        seg = r.copy(); n = min(len(seg), L - pos)
+        if pos: k = min(xr, n); seg[:k] *= np.linspace(0, 1, k); bed[pos:pos + k] *= np.linspace(1, 0, k)
+        bed[pos:pos + n] += seg[:n]; pos += len(seg) - xr
+    env = np.ones(L); fi = int(PRE * SR) if a > 0 else int(0.3 * SR); fo = int(POST * SR)
+    env[:fi] = np.linspace(0, 1, fi); env[-fo:] = np.linspace(1, 0, fo)
+    i0 = int(a0 * SR); fx[i0:i0 + L] += bed * env * act * 10 ** (room['db'] / 20)
+# 4 spot effects on the action
+for e in edl['spots']:
+    s = load(e['file']); s /= np.sqrt(np.mean(s[np.abs(s) > 0.02 * np.max(np.abs(s))] ** 2)) + 1e-9
+    t0 = starts[e['clip']] + e['t'] - clips[e['clip']]['in']
+    if t0 < 0 or t0 > total: continue
+    i0 = int(t0 * SR); L = min(len(s), N - i0); fx[i0:i0 + L] += s[:L] * act * 10 ** (e['db'] / 20)
+mix = dia + fx; mix = mix[:int(total * SR)]; mix = mix / np.max(np.abs(mix)) * 0.8
+subprocess.run(['ffmpeg','-v','error','-y','-f','f64le','-ar',str(SR),'-ac','1','-i','-','-i',os.path.join(TMP, 'asm_v.mp4'),
+  '-filter_complex','[0:a]loudnorm=I=-16:TP=-1.5:LRA=9,aformat=channel_layouts=stereo[a]','-map','1:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-shortest',out],input=mix.tobytes(),check=True)
+print("assembled", out, round(total, 2), "s;", " | ".join(f"{l} {a:.1f}-{b:.1f}" for l, a, b in locs))

@@ -1,0 +1,297 @@
+{
+ "1": {
+  "name": "Henry",
+  "text": "Und für die Dame …",
+  "spoken": "[politely, attentive] Und für die Dame …"
+ },
+ "2": {
+  "name": "Michael",
+  "text": "… den Lachs.",
+  "spoken": "[casually, finishing his sentence without looking up] … den Lachs."
+ },
+ "3": {
+  "name": "Sabine",
+  "text": "Ich kann selbst bestellen.",
+  "spoken": "[small breath] [quietly, but firm] Ich kann selbst bestellen."
+ },
+ "4": {
+  "name": "Michael",
+  "text": "Du nimmst doch immer den Lachs.",
+  "spoken": "[dismissive little laugh] Du nimmst doch immer den Lachs."
+ },
+ "5": {
+  "name": "Sabine",
+  "text": "Frag mich, was ich möchte.",
+  "spoken": "[holding back hurt, slowly] Frag mich, was ich möchte."
+ },
+ "6": {
+  "name": "Michael",
+  "text": "Sabine …",
+  "spoken": "[sighs, uncomfortable] [low, embarrassed] Sabine …"
+ },
+ "7": {
+  "name": "Sabine",
+  "text": "Frag mich.",
+  "spoken": "[barely above a whisper, steady] Frag mich."
+ },
+ "8": {
+  "name": "Michael",
+  "text": "Könnten Sie uns einen Moment geben?",
+  "spoken": "[uncomfortable exhale] [tight, forced politeness] Könnten Sie uns einen Moment geben?"
+ },
+ "9": {
+  "name": "Sabine",
+  "text": "Du hast mich kein einziges Mal angesehen. Nicht, als ich runterkam. Nicht im Auto. Nicht jetzt.",
+  "spoken": "[shaky breath] [quiet, controlled, years of hurt] Du hast mich kein einziges Mal angesehen. [pause] Nicht, als ich runterkam. Nicht im Auto. [voice catching] Nicht jetzt."
+ },
+ "10": {
+  "name": "Michael",
+  "text": "Ich sehe dich jeden Tag an.",
+  "spoken": "[scoffs quietly] [defensive, irritated, keeping his voice down] Ich sehe dich jeden Tag an."
+ },
+ "11": {
+  "name": "Sabine",
+  "text": "Was habe ich an?",
+  "spoken": "[calm, testing him] Was habe ich an?"
+ },
+ "12": {
+  "name": "Michael",
+  "text": "Blau.",
+  "spoken": "[hesitates] [uncomfortable] … Blau."
+ },
+ "13": {
+  "name": "Sabine",
+  "text": "Ich habe Paris für nächsten Monat gebucht. Zu unserem 30. Hochzeitstag.",
+  "spoken": "[sighs] [sad but composed] Ich habe Paris für nächsten Monat gebucht. Zu unserem dreißigsten Hochzeitstag."
+ },
+ "14": {
+  "name": "Michael",
+  "text": "Ich weiß.",
+  "spoken": "[clears throat] [flat, looking away] Ich weiß."
+ },
+ "15": {
+  "name": "Sabine",
+  "text": "Ich fliege allein.",
+  "spoken": "[calm, quiet resolve] Ich fliege allein."
+ },
+ "16": {
+  "name": "Lena",
+  "text": "Papa sagt, du übertreibst total. Er meint, es ging um einen Lachs.",
+  "spoken": "[small laugh, half amused, trying to smooth things over] Papa sagt, du übertreibst total. Er meint, es ging um einen Lachs."
+ },
+ "17": {
+  "name": "Sabine",
+  "text": "Er hätte dir nicht sagen können, welche Farbe ich anhatte, Lena. Ich saß ihm gegenüber.",
+  "spoken": "[sighs] [tired, gentle but pointed] Er hätte dir nicht sagen können, welche Farbe ich anhatte, Lena. [pause] Ich saß ihm gegenüber."
+ },
+ "18": {
+  "name": "Lena",
+  "text": "Er ist seit 30 Jahren mit dir zusammen, Mama. Natürlich fällt ihm ein Kleid nicht auf.",
+  "spoken": "[softly, defending him] Er ist seit dreißig Jahren mit dir zusammen, Mama. Natürlich fällt ihm ein Kleid nicht auf."
+ },
+ "19": {
+  "name": "Sabine",
+  "text": "Es geht nicht um das Kleid.",
+  "spoken": "[short pause] [quiet] Es geht nicht um das Kleid."
+ },
+ "20": {
+  "name": "Lena",
+  "text": "Worum dann?",
+  "spoken": "[concerned, softer] Worum dann?"
+ },
+ "21": {
+  "name": "Sabine",
+  "text": "Ich glaube, er hat mich seit ungefähr 2021 nicht mehr richtig angesehen.",
+  "spoken": "[exhales slowly] [thoughtful, sad, slowly] Ich glaube, er hat mich seit ungefähr zweitausendeinundzwanzig nicht mehr richtig angesehen."
+ },
+ "22": {
+  "name": "Sabine",
+  "text": "Und ich glaube, das ist ihm auch nicht aufgefallen.",
+  "spoken": "[quieter, almost to herself] Und ich glaube, das ist ihm auch nicht aufgefallen."
+ },
+ "23": {
+  "name": "Lena",
+  "text": "Er sagt, du wirst eine schöne Zeit in Paris haben.",
+  "spoken": "[awkward little laugh] [trying to cheer her up] Er sagt, du wirst eine schöne Zeit in Paris haben."
+ },
+ "24": {
+  "name": "Sabine",
+  "text": "Bestimmt.",
+  "spoken": "[short breath through the nose] [polite, empty] Bestimmt."
+ },
+ "25": {
+  "name": "Hannah",
+  "text": "Kann ich Ihnen helfen?",
+  "spoken": "[bright, friendly shop voice] Kann ich Ihnen helfen?"
+ },
+ "26": {
+  "name": "Sabine",
+  "text": "Ich suche einen Fatburner. Einen, der tatsächlich etwas bewirkt.",
+  "spoken": "[sighs] [tired, matter-of-fact] Ich suche einen Fatburner. [slight bitterness] Einen, der tatsächlich etwas bewirkt."
+ },
+ "27": {
+  "name": "Hannah",
+  "text": "Sehr gern. Ist es ein Geschenk für Ihren Mann?",
+  "spoken": "[cheerful, assuming] Sehr gern. Ist es ein Geschenk für Ihren Mann?"
+ },
+ "28": {
+  "name": "Sabine",
+  "text": "Nein.",
+  "spoken": "[flat] Nein."
+ },
+ "29": {
+  "name": "Hannah",
+  "text": "Wir haben ein paar neue, die bei etwas „fülligeren“ Menschen wunderbar wirken. Die sind sehr effektiv.",
+  "spoken": "[overly sweet, lowering her voice] Wir haben ein paar neue, die bei etwas fülligeren Menschen wunderbar wirken. Die sind sehr effektiv."
+ },
+ "30": {
+  "name": "Sabine",
+  "text": "Darf ich Sie etwas fragen? Was glauben Sie, wie viel ich wiege?",
+  "spoken": "[calm, dangerously quiet] Darf ich Sie etwas fragen? [pause] Was glauben Sie, wie viel ich wiege?"
+ },
+ "31": {
+  "name": "Hannah",
+  "text": "Ich … Entschuldigung, so habe ich das nicht gemeint …",
+  "spoken": "[nervous laugh] [flustered, stammering] Ich … Entschuldigung, so habe ich das nicht gemeint …"
+ },
+ "32": {
+  "name": "Sabine",
+  "text": "Nein, nur zu. Schätzen Sie.",
+  "spoken": "[calm, insisting, no anger] Nein, nur zu. Schätzen Sie."
+ },
+ "33": {
+  "name": "Hannah",
+  "text": "Das kann ich wirklich nicht sagen.",
+  "spoken": "[swallows] [embarrassed, quietly] Das kann ich wirklich nicht sagen."
+ },
+ "34": {
+  "name": "Sabine",
+  "text": "Nein. Das kann inzwischen niemand mehr.",
+  "spoken": "[soft bitter laugh] [sad] Nein. Das kann inzwischen niemand mehr."
+ },
+ "35": {
+  "name": "Sabine",
+  "text": "Schon gut, danke.",
+  "spoken": "[exhales] [softly, letting her off the hook] Schon gut, danke."
+ },
+ "36": {
+  "name": "Lena",
+  "text": "Mama, was ist das alles?",
+  "spoken": "[surprised, curious] Mama, was ist das alles?"
+ },
+ "37": {
+  "name": "Sabine",
+  "text": "Lass das.",
+  "spoken": "[quick, embarrassed] Lass das."
+ },
+ "38": {
+  "name": "Lena",
+  "text": "Da drin müssen ja zehn Dosen sein.",
+  "spoken": "[laughs in disbelief] Da drin müssen ja zehn Dosen sein."
+ },
+ "39": {
+  "name": "Sabine",
+  "text": "13.",
+  "spoken": "[quiet, flat] Dreizehn."
+ },
+ "40": {
+  "name": "Lena",
+  "text": "Du hast sie gezählt.",
+  "spoken": "[breath catches] [softer, realising] Du hast sie gezählt."
+ },
+ "41": {
+  "name": "Sabine",
+  "text": "Im März habe ich sie gezählt.",
+  "spoken": "[ashamed, matter-of-fact] Im März habe ich sie gezählt."
+ },
+ "42": {
+  "name": "Lena",
+  "text": "Nimm eine mit. Du fliegst nach Paris.",
+  "spoken": "[encouraging, gentle] Nimm eine mit. Du fliegst nach Paris."
+ },
+ "43": {
+  "name": "Sabine",
+  "text": "Die bringen nichts, Lena.",
+  "spoken": "[sighs] [tired] Die bringen nichts, Lena."
+ },
+ "44": {
+  "name": "Sabine",
+  "text": "Mein Bauch ist genau da, wo er immer war.",
+  "spoken": "[resigned] Mein Bauch ist genau da, wo er immer war."
+ },
+ "45": {
+  "name": "Sabine",
+  "text": "Die teuren brauchen nur länger, um es zuzugeben.",
+  "spoken": "[dry little laugh] [bitter humour] Die teuren brauchen nur länger, um es zuzugeben."
+ },
+ "46": {
+  "name": "Lena",
+  "text": "Nimm trotzdem eine mit.",
+  "spoken": "[pleading softly] Nimm trotzdem eine mit."
+ },
+ "47": {
+  "name": "Sabine",
+  "text": "Nein.",
+  "spoken": "[firm, quiet] Nein."
+ },
+ "48": {
+  "name": "Michael",
+  "text": "Alles in Ordnung?",
+  "spoken": "[distracted, routine phone call] Alles in Ordnung?"
+ },
+ "49": {
+  "name": "Sabine",
+  "text": "Alles gut.",
+  "spoken": "[short] Alles gut."
+ },
+ "50": {
+  "name": "Michael",
+  "text": "Spielt das Wetter mit?",
+  "spoken": "[awkward small talk] Spielt das Wetter mit?"
+ },
+ "51": {
+  "name": "Sabine",
+  "text": "Es ist sogar richtig schön.",
+  "spoken": "[a little warmth, almost surprised] Es ist sogar richtig schön."
+ },
+ "52": {
+  "name": "Michael",
+  "text": "Gut, gut. Na dann. Ich will dich nicht aufhalten.",
+  "spoken": "[wrapping up quickly] Gut, gut. Na dann. Ich will dich nicht aufhalten."
+ },
+ "53": {
+  "name": "Sabine",
+  "text": "Michael, hast du überhaupt gemerkt, dass ich weg bin?",
+  "spoken": "[quiet, direct] Michael, hast du überhaupt gemerkt, dass ich weg bin?"
+ },
+ "54": {
+  "name": "Michael",
+  "text": "Was ist das denn für eine Frage?",
+  "spoken": "[caught off guard, defensive] Was ist das denn für eine Frage?"
+ },
+ "55": {
+  "name": "Sabine",
+  "text": "Eine ganz einfache.",
+  "spoken": "[calm] Eine ganz einfache."
+ },
+ "56": {
+  "name": "Michael",
+  "text": "Natürlich habe ich das gemerkt.",
+  "spoken": "[too quickly] Natürlich habe ich das gemerkt."
+ },
+ "57": {
+  "name": "Sabine",
+  "text": "Wann?",
+  "spoken": "[softly] Wann?"
+ },
+ "58": {
+  "name": "Michael",
+  "text": "Sabine, es ist spät.",
+  "spoken": "[avoiding, tired] Sabine, es ist spät."
+ },
+ "59": {
+  "name": "Sabine",
+  "text": "Gute Nacht, Michael.",
+  "spoken": "[quiet, sad acceptance] Gute Nacht, Michael."
+ }
+}
