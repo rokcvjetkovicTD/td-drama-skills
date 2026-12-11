@@ -1,5 +1,5 @@
 {
- "next_id": 214,
+ "next_id": 217,
  "lessons": [
   {
    "id": 1,
@@ -5098,6 +5098,63 @@
   },
   {
    "id": 213,
+   "stage": "reference",
+   "rule": "In an iteration remix (ITER task), the brief's new look wins over the reference's place style: take only story beats, pacing and character types from the winner; places, season and colour palette come from the brief.",
+   "why": "Meta must not see the same ad; the team remix rule (reference place as loose style input) would make the iteration look like the winner.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20_EHEVERTRAG: editor chose 'Brief' over 'Referenca' for the look (winter, glass office, hotel lobby, night showroom)."
+    }
+   ]
+  },
+  {
+   "id": 214,
+   "stage": "edit",
+   "rule": "A readable on-screen number the brief allows (a bank notification such as 10.000.000 EUR) is added in the edit as a clean overlay inside the safe zone; the clip shows the phone with no readable text.",
+   "why": "Seedance draws screen text badly and the team policy forbids readable screens in a clip; a wrong digit would cost a regeneration.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20_EHEVERTRAG hook: editor chose 'Napis v montazi'."
+    }
+   ]
+  },
+  {
+   "id": 215,
+   "stage": "scenes",
+   "rule": "A script line about taking in a belt or clothes plays at a tailor's, shoulders up (the tailor takes in the jacket at shoulders and sleeves), never a belt, waist or mirror shot.",
+   "why": "Belt, waist and tight clothes are body focus under Meta policy.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20_EHEVERTRAG line 64 'Guertel enger machen lassen': editor chose the tailor over the mirror from the brief."
+    }
+   ]
+  },
+  {
+   "id": 216,
    "stage": "characters",
    "rule": "The main characters (the transforming lead and the friend who brings the solution) get striking, eye-catching, exaggerated features: the before is a dramatic low (puffy, tired, dull, big sad expressive eyes) and the after and the friend are exaggerated, show-stopping beauty, so they hold attention and sell the transformation; side characters stay everyday faces.",
    "why": "Everyday faces on the leads did not stand out enough for the editor; a small before-after gap does not convince the viewer.",
