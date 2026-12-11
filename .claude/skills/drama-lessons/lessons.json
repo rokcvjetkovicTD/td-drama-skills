@@ -1,5 +1,5 @@
 {
- "next_id": 224,
+ "next_id": 228,
  "lessons": [
   {
    "id": 1,
@@ -5302,6 +5302,82 @@
      "date": "2026-12-11",
      "ad": "C20_DRESS_EN",
      "text": "C20_DRESS_EN stage 5: editor 'dovolim vstavke'"
+    }
+   ]
+  },
+  {
+   "id": 224,
+   "stage": "locations",
+   "rule": "Never write doctor, GP or surgery words into a location still prompt, and say 'the room is completely empty of people, the chair stands empty': a GP's office prompt came back with a doctor in a white coat and stethoscope at the desk (Meta forbidden) although it said 'No people'.",
+   "why": "A doctor in a white coat in a reference pulls him into every clip of the place.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN L05 master"
+    }
+   ]
+  },
+  {
+   "id": 225,
+   "stage": "locations",
+   "rule": "Never list our products (pouch, cup, frother) as furniture in a setups file or a location prompt: Seedream invents a fake pouch and a canister with our name on them; products come only as their own references in the clips.",
+   "why": "An invented package with our name breaks the brand rule and gets copied into the clip.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN L06 master and L07 E/F"
+    }
+   ]
+  },
+  {
+   "id": 226,
+   "stage": "costs",
+   "rule": "Seedream 5.5 at 3840x2160 is billed 18.36 credits (about 0.087 USD), twice a 2K image; a text-only 1440x2560 image 7.39 credits (0.035), with one reference 9.07 (0.043), with two 10.76 (0.051).",
+   "why": "Quoting 4K masters at the 2K price under-quotes the batch.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN location round 1"
+    }
+   ]
+  },
+  {
+   "id": 227,
+   "stage": "locations",
+   "rule": "A text-only 1440x2560 exterior can come back composed sideways (horizon vertical): write 'an upright portrait-format still, taller than wide, the horizon perfectly level' in exterior 9:16 prompts.",
+   "why": "A rotated still is unusable as a reference.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN L10_A"
     }
    ]
   }

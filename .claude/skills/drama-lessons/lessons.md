@@ -71,6 +71,15 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L103] *Candidate*: Rooms smaller than about 3 x 3 m (bathroom) and exteriors (porch, street) do not survive the 16:9 blockout-to-photoreal master: Seedream turns them into corridors, an indoor room with steps, or a concrete passage. Make those few views as 9:16 setup images instead (the bathroom from its setup blockout with the house master for materials; exteriors from a plain prompt, the porch with the hall master for the door).  
   Why: Saves a failed 4K master per small room or exterior  
   Seen 1x (C20_TAILLE_DE); last: C20_TAILLE_DE: master_L08c (bathroom as a corridor), master_L13 (porch as an indoor room with plants), master_L05b (dawn street under a concrete arcade) failed; 9:16 versions worked first time
+- [L224] *Candidate*: Never write doctor, GP or surgery words into a location still prompt, and say 'the room is completely empty of people, the chair stands empty': a GP's office prompt came back with a doctor in a white coat and stethoscope at the desk (Meta forbidden) although it said 'No people'.  
+  Why: A doctor in a white coat in a reference pulls him into every clip of the place.  
+  Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN L05 master
+- [L225] *Candidate*: Never list our products (pouch, cup, frother) as furniture in a setups file or a location prompt: Seedream invents a fake pouch and a canister with our name on them; products come only as their own references in the clips.  
+  Why: An invented package with our name breaks the brand rule and gets copied into the clip.  
+  Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN L06 master and L07 E/F
+- [L227] *Candidate*: A text-only 1440x2560 exterior can come back composed sideways (horizon vertical): write 'an upright portrait-format still, taller than wide, the horizon perfectly level' in exterior 9:16 prompts.  
+  Why: A rotated still is unusable as a reference.  
+  Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN L10_A
 
 ## Voices
 - [L202] **Confirmed**: The name Coffee 2.0 is always spoken 'Coffee two point oh'. After recording and after every video generation check each spoken name: a transcript shows '2.0' either way, so transcribe the short phrase with the prompt 'Coffee two point oh. Coffee two point zero.' in English and look at the last word (zero = a long hiss after 'point' and two voiced humps). A 'zero' is swapped for the speaker's own 'two point oh' from another line.  
@@ -277,6 +286,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L141] *Candidate*: Higgsfield jobs are outside the router: log each one in costs_higgsfield.csv in the ad folder and in Command Center with td_aicc_cost tool higgsfield and credits (not usd); the router budget and the 50 USD alarm do not count them, so report the project as dollars on Comfy plus credits on Higgsfield.  
   Why: Otherwise the cost of the ad is under-reported and the editor's budget alarm is wrong.  
   Seen 1x (C20_TAILLE_DE); last: C20 TAILLE 2026-12-08: S18 test 51 credits, logged by hand.
+- [L226] *Candidate*: Seedream 5.5 at 3840x2160 is billed 18.36 credits (about 0.087 USD), twice a 2K image; a text-only 1440x2560 image 7.39 credits (0.035), with one reference 9.07 (0.043), with two 10.76 (0.051).  
+  Why: Quoting 4K masters at the 2K price under-quotes the batch.  
+  Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN location round 1
 
 ## Tools and downloads
 - [L191] **Confirmed**: After opening a video for the editor, check that its QuickTime window exists and is visible (tmp/show.sh in the ad folder); never overwrite a file that is open in QuickTime without closing its window first, the window closes silently.  
