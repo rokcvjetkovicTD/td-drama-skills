@@ -1,5 +1,5 @@
 {
- "next_id": 217,
+ "next_id": 219,
  "lessons": [
   {
    "id": 1,
@@ -5155,6 +5155,44 @@
   },
   {
    "id": 216,
+   "stage": "characters",
+   "rule": "The main characters (the transforming lead and the friend who brings the solution) get striking, eye-catching, exaggerated features: the before is a dramatic low (puffy, tired, dull, big sad expressive eyes) and the after and the friend are exaggerated, show-stopping beauty, so they hold attention and sell the transformation; side characters stay everyday faces.",
+   "why": "Everyday faces on the leads did not stand out enough for the editor; a small before-after gap does not convince the viewer.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN stage 2, editor: 'glavni liki naj so bolj dramaticni, vec izstopajocih potez, pretirana lepota, da pritegnejo pozornost gledalcev in preprican v preobrazbo'"
+    }
+   ]
+  },
+  {
+   "id": 217,
+   "stage": "tools",
+   "rule": "In a cloud session the provider's result links (volces.com) are blocked: cc_comfy.py now fetches a result through Command Center's file address with the task token of the ad's comfy.py when the direct download fails; run router.py script first so comfy-<task>/comfy.py exists.",
+   "why": "Without it every 16:9 sheet made with cc_comfy.py is paid but never lands in the ad folder.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN stage 2: 8 sheets fetched after the fix, nothing paid twice"
+    }
+   ]
+  },
+  {
+   "id": 218,
    "stage": "tools",
    "rule": "In a claude.ai/code session, cc_comfy.py makes the image but its download from the BytePlus host (*.volces.com) is refused by the network: fetch the result through Command Center (GET .../requests/<id>), take data[0].url, get a Command Center link for it with td_download_link and curl that. Nothing is paid twice.",
    "why": "Without it the paid result is stranded and a rerun looks like a failure.",

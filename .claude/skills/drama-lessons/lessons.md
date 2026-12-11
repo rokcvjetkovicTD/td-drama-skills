@@ -27,6 +27,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L212] **Confirmed**: When the brief and our winning ad are 3D animated (file name with 3D-Pixar), make the character sheets, location stills and clips in that stylised 3D animated feature-film look; the photoreal benchmark then sets only the quality bar, not the style.  
   Why: A photoreal sheet would break the look of the winner the brief asks us to follow and every clip would come back photoreal.  
   Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN stage 1: editor confirmed the 3D style flag with 'ok vse'
+- [L216] **Confirmed**: The main characters (the transforming lead and the friend who brings the solution) get striking, eye-catching, exaggerated features: the before is a dramatic low (puffy, tired, dull, big sad expressive eyes) and the after and the friend are exaggerated, show-stopping beauty, so they hold attention and sell the transformation; side characters stay everyday faces.  
+  Why: Everyday faces on the leads did not stand out enough for the editor; a small before-after gap does not convince the viewer.  
+  Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN stage 2, editor: 'glavni liki naj so bolj dramaticni, vec izstopajocih potez, pretirana lepota, da pritegnejo pozornost gledalcev in preprican v preobrazbo'
 - [L44] *Candidate*: Give every pair of characters of similar age and gender at least two clearly different visible features in the sheet prompt (beard or clean-shaven, bald or full hair, glasses, build, shirt colour), and compare all sheets side by side before approving.  
   Why: Seedream draws lean grey-haired men of 60 almost alike; a viewer would take the surgeon for the party guest.  
   Seen 1x (C20_FUENFZIG); last: C20_FUENFZIG batch A: Werner and Dr_Brandt t1 both lean, grey hair, blue eyes, light shirt; t2 written with white beard, bald top, tortoiseshell glasses, grey shirt.
@@ -303,6 +306,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L198] *Candidate*: Re-burning subtitles on a clip: use tmp/<id>_subs_v2.ass when it exists (resub.py moved lines off the product there), not tmp/<id>_subs_full.mp4.ass; after any re-burn compare a frame of every shot with the old clip outside the changed area.  
   Why: The 'full' file puts the lines back over the product; the editor is shown a comparison with wrong subtitles.  
   Seen 1x (C20_FUENFZIG); last: C20_FUENFZIG S22 dark-coffee fix: first comparison had the lines over the bag; frame check outside the cup caught it.
-- [L216] *Candidate*: In a claude.ai/code session, cc_comfy.py makes the image but its download from the BytePlus host (*.volces.com) is refused by the network: fetch the result through Command Center (GET .../requests/<id>), take data[0].url, get a Command Center link for it with td_download_link and curl that. Nothing is paid twice.  
+- [L217] *Candidate*: In a cloud session the provider's result links (volces.com) are blocked: cc_comfy.py now fetches a result through Command Center's file address with the task token of the ad's comfy.py when the direct download fails; run router.py script first so comfy-<task>/comfy.py exists.  
+  Why: Without it every 16:9 sheet made with cc_comfy.py is paid but never lands in the ad folder.  
+  Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN stage 2: 8 sheets fetched after the fix, nothing paid twice
+- [L218] *Candidate*: In a claude.ai/code session, cc_comfy.py makes the image but its download from the BytePlus host (*.volces.com) is refused by the network: fetch the result through Command Center (GET .../requests/<id>), take data[0].url, get a Command Center link for it with td_download_link and curl that. Nothing is paid twice.  
   Why: Without it the paid result is stranded and a rerun looks like a failure.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG sheet_Thomas_before: 403 on ark-acg-ap-southeast-1.tos-ap-southeast-1.volces.com, downloaded via td_download_link.
