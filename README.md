@@ -20,8 +20,11 @@ in na Macu: sejo odpreš **v tem repoju** in Claude sam naloži skille iz `.clau
 - Ekipne skille posodobiš z enim commitom: `scripts/sync_team_skills.sh <mapa z novo verzijo>`.
 
 ## Nastavitev okolja claude.ai/code (enkrat)
-1. Okolje: repo `rokcvjetkovicTD/td-drama-skills` (če repo kdaj preseli v organizacijo: GitHub > Settings > Transfer, povezave se same preusmerijo), setup script `bash scripts/setup.sh`.
-2. Spremenljivke (secrets): `TD_KEY`, `ELEVENLABS_API_KEY`.
+1. Repo `rokcvjetkovicTD/td-drama-skills` izbereš ob novi seji (gumb Repo; prej Connect GitHub). Če repo kdaj
+   preseli v organizacijo: GitHub > Settings > Transfer, povezave se same preusmerijo.
+   Setup script okolja (pred zadnjo vrstico `exit`):
+   `[ -f td-drama-skills/scripts/setup.sh ] && bash td-drama-skills/scripts/setup.sh || true`
+2. Network secrets: `command-center.tasty-dose.com` (TD ključ) in `api.elevenlabs.io`.
 3. Allowed domains: `command-center.tasty-dose.com`, `api.elevenlabs.io`, `huggingface.co`, `*.huggingface.co`,
    `*.hf.co`, `pypi.org`, `files.pythonhosted.org`, `github.com`.
 4. Seji dovoli push na `main` (sicer Claude lekcije pusha na vejo in ti pošlje povezavo za merge).

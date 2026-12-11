@@ -9,8 +9,14 @@ Read Command Center's start text and follow it:
 
     curl -sS https://command-center.tasty-dose.com/api/aicc/start -H "X-TD-Key: $TD_KEY"
 
-- `$TD_KEY` comes from the environment (claude.ai/code: the environment's secret; Mac: `~/.zshenv`). Add
-  `-H "X-TD-Key: $TD_KEY"` to every Command Center request, as one quoted argument. Never print or write the key.
+- Where the key comes from:
+  - **claude.ai/code**: the environment's *network secret* for `command-center.tasty-dose.com` (and one for
+    `api.elevenlabs.io`). The proxy adds it to every request to that host; `$TD_KEY` is empty there and that is
+    correct. Send no `X-TD-Key` header yourself (an empty one can only get in the way):
+    `curl -sS https://command-center.tasty-dose.com/api/aicc/start`.
+  - **Mac**: `$TD_KEY` from `~/.zshenv`; add `-H "X-TD-Key: $TD_KEY"` as one quoted argument.
+  - One line for both: `curl -sS https://command-center.tasty-dose.com/api/aicc/start ${TD_KEY:+-H "X-TD-Key: $TD_KEY"}`.
+  Never print or write a key.
 - No 200: generate nothing and say so in one sentence (an expired key: the editor puts the new one in the
   environment and opens a new chat).
 - Every Comfy call goes through `https://command-center.tasty-dose.com/api/aicc/comfy/<task>/`, never
@@ -58,8 +64,11 @@ reorder it anywhere else.
 - Keys, tokens, `comfy.py` files from td_task (they carry a token), anything from `~/.zshenv` or settings.json.
 
 ## 5. Environment
-- Python packages: `scripts/setup.sh` (installs what is missing; `drama-ad/scripts/setup_check.sh` checks the rest).
+- Python packages and ffmpeg: `scripts/setup.sh` (the cloud environment's setup script calls it; it needs no keys).
   On a Mac without them, use `~/.claude/oglasi-venv/bin/python3`.
-- Environment variables: `TD_KEY`, `ELEVENLABS_API_KEY`.
+- Keys: cloud = network secrets for `command-center.tasty-dose.com` and `api.elevenlabs.io` (no env variables);
+  Mac = `TD_KEY` and `ELEVENLABS_API_KEY` in the environment.
+- Known gap: drama-ad's ElevenLabs scripts (team) stop when `ELEVENLABS_API_KEY` is empty, which it is in the cloud.
+  If one stops there, say so to the editor in one sentence; do not edit the team script.
 - Domains the environment must allow: `command-center.tasty-dose.com`, `api.elevenlabs.io`, `huggingface.co`,
   `*.huggingface.co`, `*.hf.co`, `pypi.org`, `files.pythonhosted.org`, `github.com`.

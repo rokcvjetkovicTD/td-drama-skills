@@ -35,17 +35,20 @@ def base():
 
 
 def tdkey():
+    """{"X-TD-Key": key} on a Mac; {} in a claude.ai/code session, where the environment's network secret adds the key."""
     k = os.environ.get("TD_KEY", "")
-    if not k:
-        sys.exit("TD_KEY is not set in this session: the editor adds it to ~/.zshenv (TD Editor Studio > AICC script > Nastavitev).")
-    return k
+    if k:
+        return {"X-TD-Key": k}
+    if os.environ.get("CLAUDE_CODE_REMOTE"):
+        return {}
+    sys.exit("TD_KEY is not set in this session: the editor adds it to ~/.zshenv (TD Editor Studio > AICC script > Nastavitev).")
 
 
 def call(method, url, body=None, extra=None, tries=4):
     data = json.dumps(body).encode() if body is not None else None
     for a in range(tries + 7):
         req = urllib.request.Request(url, data=data, method=method, headers={
-            "X-TD-Key": tdkey(), "Content-Type": "application/json", **(extra or {})})
+            **tdkey(), "Content-Type": "application/json", **(extra or {})})
         try:
             with urllib.request.urlopen(req, timeout=300) as r:
                 return {k.lower(): v for k, v in r.headers.items()}, json.loads(r.read() or b"null")
