@@ -1,5 +1,5 @@
 {
- "next_id": 221,
+ "next_id": 222,
  "lessons": [
   {
    "id": 1,
@@ -5245,6 +5245,25 @@
      "date": "2026-12-11",
      "ad": "C20_DRESS_EN",
      "text": "C20_DRESS_EN stage 3: auditions Lucy 172 Hz and Eleanor Grace 213 Hz, editor: 'sarah b boljsi, bolj privlacen'"
+    }
+   ]
+  },
+  {
+   "id": 221,
+   "stage": "characters",
+   "rule": "For an animated drama, make the characters with the recipe in reference/animated.md section 2: approved 9:16 face stills first, then team-layout sheets from them, dramatic leads, the after from the before's face crop, mid and outfits as sheet edits.",
+   "why": "The editor approved the lead's whole set (before, mid, after, outfits) in one pass with it.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN stage 2, editor: 'odlicne so sarine generacije bravo zapomni si to ko delamo taksne animirane filme'"
     }
    ]
   }

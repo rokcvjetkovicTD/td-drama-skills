@@ -33,6 +33,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L219] **Confirmed**: The editor may choose a sexier after outfit (deep sweetheart neckline, thigh-high slit) knowingly against the Meta body-focus rule: make it only on the after dress variant, keep clip prompts free of filter words (legs, thighs, waist, body shape) and show the dress in MS and MCU; name the Meta risk in the report.  
   Why: Without the editor's explicit choice the team rule keeps a tasteful neckline; with it, a refused clip or a rejected ad must not come as a surprise.  
   Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN stage 2: offered 1 elegant or 2 do it anyway, editor: '2'
+- [L221] **Confirmed**: For an animated drama, make the characters with the recipe in reference/animated.md section 2: approved 9:16 face stills first, then team-layout sheets from them, dramatic leads, the after from the before's face crop, mid and outfits as sheet edits.  
+  Why: The editor approved the lead's whole set (before, mid, after, outfits) in one pass with it.  
+  Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN stage 2, editor: 'odlicne so sarine generacije bravo zapomni si to ko delamo taksne animirane filme'
 - [L44] *Candidate*: Give every pair of characters of similar age and gender at least two clearly different visible features in the sheet prompt (beard or clean-shaven, bald or full hair, glasses, build, shirt colour), and compare all sheets side by side before approving.  
   Why: Seedream draws lean grey-haired men of 60 almost alike; a viewer would take the surgeon for the party guest.  
   Seen 1x (C20_FUENFZIG); last: C20_FUENFZIG batch A: Werner and Dr_Brandt t1 both lean, grey hair, blue eyes, light shirt; t2 written with white beard, bald top, tortoiseshell glasses, grey shirt.
