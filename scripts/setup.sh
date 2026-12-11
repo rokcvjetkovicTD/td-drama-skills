@@ -10,7 +10,12 @@ if ! command -v ffmpeg >/dev/null; then
     || (command -v brew >/dev/null && brew install ffmpeg) || echo "FAIL: install ffmpeg (with libass)"
 fi
 req=.claude/skills/drama-ad/requirements.txt
-pip=(python3 -m pip install -q -r "$req")
+pip=(python3 -m pip install -q)
 python3 -c "import sys; sys.exit(sys.prefix == sys.base_prefix)" || pip+=(--break-system-packages)
-"${pip[@]}" 2>&1 | tail -2
+# num2words needs docopt, which does not build with Debian's setuptools (install_layout error) and then stops the
+# whole install. So: everything else from requirements.txt, then docopt-ng (same `docopt` module, a ready wheel) and
+# num2words without its dependencies.
+grep -vE '^[[:space:]]*(#|$)|^num2words' "$req" | "${pip[@]}" -r /dev/stdin 2>&1 | tail -2
+python3 -c "import docopt" 2>/dev/null || "${pip[@]}" docopt-ng 2>&1 | tail -2
+python3 -c "import num2words" 2>/dev/null || "${pip[@]}" --no-deps num2words 2>&1 | tail -2
 python3 -c "import numpy, scipy, faster_whisper, cv2, num2words" && echo "setup OK" || echo "setup: some packages missing (see above)"
