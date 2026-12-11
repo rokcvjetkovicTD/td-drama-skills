@@ -1,5 +1,5 @@
 {
- "next_id": 219,
+ "next_id": 220,
  "lessons": [
   {
    "id": 1,
@@ -5193,6 +5193,25 @@
   },
   {
    "id": 218,
+   "stage": "tools",
+   "rule": "In a claude.ai/code session, cc_comfy.py makes the image but its download from the BytePlus host (*.volces.com) is refused by the network: fetch the result through Command Center (GET .../requests/<id>), take data[0].url, get a Command Center link for it with td_download_link and curl that. Nothing is paid twice.",
+   "why": "Without it the paid result is stranded and a rerun looks like a failure.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20_EHEVERTRAG sheet_Thomas_before: 403 on ark-acg-ap-southeast-1.tos-ap-southeast-1.volces.com, downloaded via td_download_link."
+    }
+   ]
+  },
+  {
+   "id": 219,
    "stage": "characters",
    "rule": "The editor may choose a sexier after outfit (deep sweetheart neckline, thigh-high slit) knowingly against the Meta body-focus rule: make it only on the after dress variant, keep clip prompts free of filter words (legs, thighs, waist, body shape) and show the dress in MS and MCU; name the Meta risk in the report.",
    "why": "Without the editor's explicit choice the team rule keeps a tasteful neckline; with it, a refused clip or a rejected ad must not come as a surprise.",
