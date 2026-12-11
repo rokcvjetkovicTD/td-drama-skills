@@ -1,5 +1,5 @@
 {
- "next_id": 218,
+ "next_id": 219,
  "lessons": [
   {
    "id": 1,
@@ -5188,6 +5188,25 @@
      "date": "2026-12-11",
      "ad": "C20_DRESS_EN",
      "text": "C20_DRESS_EN stage 2: 8 sheets fetched after the fix, nothing paid twice"
+    }
+   ]
+  },
+  {
+   "id": 218,
+   "stage": "characters",
+   "rule": "The editor may choose a sexier after outfit (deep sweetheart neckline, thigh-high slit) knowingly against the Meta body-focus rule: make it only on the after dress variant, keep clip prompts free of filter words (legs, thighs, waist, body shape) and show the dress in MS and MCU; name the Meta risk in the report.",
+   "why": "Without the editor's explicit choice the team rule keeps a tasteful neckline; with it, a refused clip or a rejected ad must not come as a surprise.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN stage 2: offered 1 elegant or 2 do it anyway, editor: '2'"
     }
    ]
   }
