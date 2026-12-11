@@ -1,5 +1,5 @@
 {
- "next_id": 231,
+ "next_id": 233,
  "lessons": [
   {
    "id": 1,
@@ -5438,6 +5438,44 @@
      "date": "2026-12-11",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20_EHEVERTRAG loc_L01_master: 18.36 credits; sheets 9.07 / 10.76."
+    }
+   ]
+  },
+  {
+   "id": 231,
+   "stage": "tools",
+   "rule": "In a Linux cloud session mediapipe (finish_clip.sh's face check) needs libEGL: apt-get install -y libegl1 libgles2 libgl1 (scripts/setup.sh does it now).",
+   "why": "Without it finish_clip.sh stops on 'libEGL.so.1: cannot open shared object file' and no clip is finished.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN S01 finish"
+    }
+   ]
+  },
+  {
+   "id": 232,
+   "stage": "prompts",
+   "rule": "A 3D animated pilot held with the full template in animated words: FORMAT 'a stylised 3D animated British feature film', LOOK 'exactly as the character sheets and @image4', the story prop as its own reference (@image5 the dress, cropped from the after sheet) with its hand-over times in KEY PROP, a hit reaction CU in the pause after the line, and a two-shot (MWS in depth) for a hit whose answer follows with no pause, so both reads are in one frame.",
+   "why": "Speech OK first try, every hit read, the prop moved hands exactly as written.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN S01_t1, 29 s, 10 rows"
     }
    ]
   }

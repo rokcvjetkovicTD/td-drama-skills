@@ -178,6 +178,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L211] *Candidate*: To keep hands away from an object in a tight insert, give the hands their own part of the frame in positive words ('the left hand works only in the left fifth of the frame; the middle three fifths show only ..., free of hands') and do not keep naming the object the hands must avoid. In a frame that shows only the front of a waist, 'at her hips' is outside the picture: the model brings the hands to what is in view.  
   Why: The first take put both hands right beside the buckle the prompt named five times as untouched.  
   Seen 2x (C20_TAILLE); last: C20_TAILLE X21_t2: the frame-zone wording did not keep the hands off the buckle either (hands in the left and right fifths were ignored; the frame shows only about 25 cm of belt). The editor took t2 into the cut anyway. A wider frame is the likely fix, not more wording.
+- [L232] *Candidate*: A 3D animated pilot held with the full template in animated words: FORMAT 'a stylised 3D animated British feature film', LOOK 'exactly as the character sheets and @image4', the story prop as its own reference (@image5 the dress, cropped from the after sheet) with its hand-over times in KEY PROP, a hit reaction CU in the pause after the line, and a two-shot (MWS in depth) for a hit whose answer follows with no pause, so both reads are in one frame.  
+  Why: Speech OK first try, every hit read, the prop moved hands exactly as written.  
+  Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN S01_t1, 29 s, 10 rows
 
 ## Checking clips (speech, picture, 4:5)
 - [L186] **Confirmed**: A self-review list is a list of candidates, not of faults: before any paid fix show the editor the old place and ask whether it needs fixing at all. A reverse shot of a person against the dark side of a night scene (garden behind her) is fine for the editor when the placement is right.  
@@ -348,3 +351,6 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L222] *Candidate*: When take_align.py gives a short line cov 0 or None inside a long location take while an isolated medium transcription of that window hears it, set that line's times in <take>.mp3.align.json by hand from the word times (and write why in logs) instead of re-recording a good take.  
   Why: scene_cut needs every line's time; a re-record would throw away a take whose emotion was right.  
   Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN L06 (124 s, 22 lines): line 36 'So what changed?' None, heard at 84.0-85.1 alone
+- [L231] *Candidate*: In a Linux cloud session mediapipe (finish_clip.sh's face check) needs libEGL: apt-get install -y libegl1 libgles2 libgl1 (scripts/setup.sh does it now).  
+  Why: Without it finish_clip.sh stops on 'libEGL.so.1: cannot open shared object file' and no clip is finished.  
+  Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN S01 finish
