@@ -321,3 +321,6 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L218] *Candidate*: In a claude.ai/code session, cc_comfy.py makes the image but its download from the BytePlus host (*.volces.com) is refused by the network: fetch the result through Command Center (GET .../requests/<id>), take data[0].url, get a Command Center link for it with td_download_link and curl that. Nothing is paid twice.  
   Why: Without it the paid result is stranded and a rerun looks like a failure.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG sheet_Thomas_before: 403 on ark-acg-ap-southeast-1.tos-ap-southeast-1.volces.com, downloaded via td_download_link.
+- [L222] *Candidate*: When take_align.py gives a short line cov 0 or None inside a long location take while an isolated medium transcription of that window hears it, set that line's times in <take>.mp3.align.json by hand from the word times (and write why in logs) instead of re-recording a good take.  
+  Why: scene_cut needs every line's time; a re-record would throw away a take whose emotion was right.  
+  Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN L06 (124 s, 22 lines): line 36 'So what changed?' None, heard at 84.0-85.1 alone

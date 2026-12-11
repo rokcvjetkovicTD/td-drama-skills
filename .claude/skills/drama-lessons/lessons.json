@@ -1,5 +1,5 @@
 {
- "next_id": 222,
+ "next_id": 223,
  "lessons": [
   {
    "id": 1,
@@ -5264,6 +5264,25 @@
      "date": "2026-12-11",
      "ad": "C20_DRESS_EN",
      "text": "C20_DRESS_EN stage 2, editor: 'odlicne so sarine generacije bravo zapomni si to ko delamo taksne animirane filme'"
+    }
+   ]
+  },
+  {
+   "id": 222,
+   "stage": "tools",
+   "rule": "When take_align.py gives a short line cov 0 or None inside a long location take while an isolated medium transcription of that window hears it, set that line's times in <take>.mp3.align.json by hand from the word times (and write why in logs) instead of re-recording a good take.",
+   "why": "scene_cut needs every line's time; a re-record would throw away a take whose emotion was right.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN L06 (124 s, 22 lines): line 36 'So what changed?' None, heard at 84.0-85.1 alone"
     }
    ]
   }
