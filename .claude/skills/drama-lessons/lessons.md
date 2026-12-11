@@ -283,6 +283,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L141] *Candidate*: Higgsfield jobs are outside the router: log each one in costs_higgsfield.csv in the ad folder and in Command Center with td_aicc_cost tool higgsfield and credits (not usd); the router budget and the 50 USD alarm do not count them, so report the project as dollars on Comfy plus credits on Higgsfield.  
   Why: Otherwise the cost of the ad is under-reported and the editor's budget alarm is wrong.  
   Seen 1x (C20_TAILLE_DE); last: C20 TAILLE 2026-12-08: S18 test 51 credits, logged by hand.
+- [L226] *Candidate*: A Seedream 5.5 image at 3840x2160 (the 16:9 location master) is billed about twice a 2K image: 18.36 credits (about 0.087 USD) against 9.07 (0.043 USD; 10.76 with two references); cc_comfy.py estimate shows 0.04 for both, so price 4K masters at about 0.09 USD by hand.  
+  Why: The estimate shown to the editor was too low for masters; R35 asks to ask again when a re-check differs.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG loc_L01_master: 18.36 credits; sheets 9.07 / 10.76.
 
 ## Tools and downloads
 - [L191] **Confirmed**: After opening a video for the editor, check that its QuickTime window exists and is visible (tmp/show.sh in the ad folder); never overwrite a file that is open in QuickTime without closing its window first, the window closes silently.  

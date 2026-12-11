@@ -1,5 +1,5 @@
 {
- "next_id": 226,
+ "next_id": 227,
  "lessons": [
   {
    "id": 1,
@@ -5343,6 +5343,25 @@
      "date": "2026-12-11",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20_EHEVERTRAG: the sheets showed it on the left; editor agreed to fix it in prompts and a ring reference."
+    }
+   ]
+  },
+  {
+   "id": 226,
+   "stage": "costs",
+   "rule": "A Seedream 5.5 image at 3840x2160 (the 16:9 location master) is billed about twice a 2K image: 18.36 credits (about 0.087 USD) against 9.07 (0.043 USD; 10.76 with two references); cc_comfy.py estimate shows 0.04 for both, so price 4K masters at about 0.09 USD by hand.",
+   "why": "The estimate shown to the editor was too low for masters; R35 asks to ask again when a re-check differs.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20_EHEVERTRAG loc_L01_master: 18.36 credits; sheets 9.07 / 10.76."
     }
    ]
   }
