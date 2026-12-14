@@ -127,7 +127,7 @@
    "block": "STORYBOARD",
    "wording_b": "The focus row written in full: both targets with their distances, the start focus, the pull at a named time over about one second, the end target sharp to the end, the camera locked-off (craft.md section 3).",
    "measure": "focus_check.py on both takes with the same boxes: does B give PULL OK at the named time and A not?",
-   "needs": "a clip with a focus pull (R43); A writes only 'rack focus from <near> to <far>'",
+   "needs": "a clip with a focus pull (R44); A writes only 'rack focus from <near> to <far>'",
    "rule_if_b": "Write every focus pull as a timed event with two named targets at named distances.",
    "status": "open"
   },

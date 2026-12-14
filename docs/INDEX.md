@@ -121,7 +121,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/emotion_check.py` | Emotion check of the dialogue tags before the takes are recorded (reference/craft.md section 5). |
 | `scripts/f0_low.py` | Median pitch of a span by autocorrelation inside a given range (for low male voices the usual estimate jumps an octave). |
 | `scripts/flash_check.py` | Flash frames in a cut: finds shots shorter than <min frames> (default 12 = 0.5 s) in an assembled video. |
-| `scripts/focus_check.py` | Check a focus pull (rack focus, craft.md section 3, R43): does sharpness move from target A to target B, and when? |
+| `scripts/focus_check.py` | Check a focus pull (rack focus, craft.md section 3, R44): does sharpness move from target A to target B, and when? |
 | `scripts/headroom.py` | More headroom in a shot whose head sits too high for the 1:1 crop: the picture moves down by <px>, the band on top |
 | `scripts/hf_prompt.py` | Higgsfield version of a clip prompt: its guide forbids @tags; references are named by attachment order. |
 | `scripts/hf_put.py` | Upload local files to Higgsfield presigned URLs without retyping them. |

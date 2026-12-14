@@ -20,7 +20,7 @@ Checks, each from a failure we already paid for:
            milk, laptop and phone wording
   camera   craft.md section 3: no zoom, crane, arc, handheld, dutch or extreme angles, no extreme close-up, no body-part
            framing, no camera or film brands
-  intent   R43: a clip of 8 s or more with fewer than two intentional moves or focus pulls; a hit line whose row and
+  intent   R44: a clip of 8 s or more with fewer than two intentional moves or focus pulls; a hit line whose row and
            reaction carry no move, focus pull or named hold; two moves in one row
   emotion  restraint words in PERFORMANCE or the storyboard; every hit line in plan.json "hits" is followed by a
            reaction row with at least two visible emotion actions, long enough to land
@@ -243,7 +243,7 @@ for h in hits_here:
 if hits_here and "fully felt" not in P.lower() and "strong" not in perf_q:
     W("emotion", "this clip has a hit but PERFORMANCE does not ask for strong, fully felt, readable emotion (craft.md section 5)")
 
-# ---- camera intention: moves, focus pulls and named holds (R43, craft.md section 3) ---------------------------
+# ---- camera intention: moves, focus pulls and named holds (R44, craft.md section 3) ---------------------------
 MOVE_KINDS = {"push": r"push(?:es)?[- ]in\b|pushes in|glides (?:slowly )?forward", "pull": r"pull(?:s)?[- ]back|pulls back|glides (?:slowly )?backward(?! ahead)",
               "slide": r"glides (?:slowly )?sideways", "lead": r"glides (?:slowly )?backward ahead|backs away ahead",
               "follow": r"follows \w+ at walking pace", "alongside": r"glides alongside", "tilt": r"tilts (?:slowly )?(?:up|down)",
@@ -265,13 +265,13 @@ for a, b, t in rows:
     if len(own) >= 2: W("intent", f"row {a:05.2f}: {' and '.join(sorted(own))} in one row; one move per row, split a compound move into two rows (craft.md section 3)")
     if row_intent(t): n_moves += 1
 if clip.get("duration", 0) >= 8 and rows and n_moves < 2:
-    W("intent", f"{n_moves} row(s) with an intentional move or focus pull in a {clip.get('duration')} s clip; give the hit, the reveal or the decision a move from craft.md section 3 (R43)")
+    W("intent", f"{n_moves} row(s) with an intentional move or focus pull in a {clip.get('duration')} s clip; give the hit, the reveal or the decision a move from craft.md section 3 (R44)")
 for h in hits_here:
     if int(h) not in lt: continue
     st_, en_ = lt[int(h)]
     span = [r for r in rows if r[1] > st_ and r[0] <= en_ + 1.0]
     if span and not any(row_intent(r[2]) or re.search(HOLD, r[2], re.I) for r in span):
-        W("intent", f"hit line {h}: neither its row nor the reaction has a camera intention; add a push-in, a fast push-in, a focus pull or 'the camera holds on her face' (R43)")
+        W("intent", f"hit line {h}: neither its row nor the reaction has a camera intention; add a push-in, a fast push-in, a focus pull or 'the camera holds on her face' (R44)")
 
 # ---- continuity: depth order of people at every cut (L108, editor 2026-12-07, C20_TAILLE S01_t1) -----
 DEPTH = r"in front|behind|nearer|further back|foreground|background|one step behind|where (?:she|he) stood|exactly where"

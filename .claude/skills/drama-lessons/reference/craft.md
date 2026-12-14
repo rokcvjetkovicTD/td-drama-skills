@@ -120,7 +120,7 @@ Composition: one focal point per shot; the product wins it in its shot, with the
 bag on its line. Centred for the product and the result, off-centre and tighter for the hook and the problem. One
 foreground element in wide setups. Never prompt a safe zone; check the Meta interface areas in review.
 
-Movement and focus (editor 2026-12-08, widened 2026-12-14, R43): the camera is cinematic, smooth and **intentional**.
+Movement and focus (editor 2026-12-08, widened 2026-12-14, R44): the camera is cinematic, smooth and **intentional**.
 Every shot has a camera intention chosen for the emotion of its beat: a motivated move, a focus pull, or a hold that
 is itself the point (the stare, the frozen shock). A hold is never the default any more. shot_spec.py writes the
 wording (moves below) and repeats "the frame perfectly steady": steady means no shake, never "no movement".

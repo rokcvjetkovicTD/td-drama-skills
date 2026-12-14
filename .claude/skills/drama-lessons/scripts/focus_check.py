@@ -1,4 +1,4 @@
-"""Check a focus pull (rack focus, craft.md section 3, R43): does sharpness move from target A to target B, and when?
+"""Check a focus pull (rack focus, craft.md section 3, R44): does sharpness move from target A to target B, and when?
     python3 focus_check.py <clip>.mp4 --a x,y,w,h --b x,y,w,h [--from 3.0 --to 8.0] [--step 0.1]
 Boxes are fractions of the frame (0..1, from the top left): A is where the focus starts, B where it should end.
 Sharpness = variance of the Laplacian inside each box, divided by its value at the start of the span, so the two
