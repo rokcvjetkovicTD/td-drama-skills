@@ -1,5 +1,5 @@
 {
- "next_id": 232,
+ "next_id": 234,
  "lessons": [
   {
    "id": 1,
@@ -5443,6 +5443,44 @@
   },
   {
    "id": 231,
+   "stage": "tools",
+   "rule": "In a Linux cloud session mediapipe (finish_clip.sh's face check) needs libEGL: apt-get install -y libegl1 libgles2 libgl1 (scripts/setup.sh does it now).",
+   "why": "Without it finish_clip.sh stops on 'libEGL.so.1: cannot open shared object file' and no clip is finished.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN S01 finish"
+    }
+   ]
+  },
+  {
+   "id": 232,
+   "stage": "prompts",
+   "rule": "A 3D animated pilot held with the full template in animated words: FORMAT 'a stylised 3D animated British feature film', LOOK 'exactly as the character sheets and @image4', the story prop as its own reference (@image5 the dress, cropped from the after sheet) with its hand-over times in KEY PROP, a hit reaction CU in the pause after the line, and a two-shot (MWS in depth) for a hit whose answer follows with no pause, so both reads are in one frame.",
+   "why": "Speech OK first try, every hit read, the prop moved hands exactly as written.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-11",
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN S01_t1, 29 s, 10 rows"
+    }
+   ]
+  },
+  {
+   "id": 233,
    "stage": "tools",
    "rule": "Comfy results expire 24 hours after the generation (HTTP 410 result_expired): a cc_comfy.py run that stops (a restarted cloud session, a closed laptop) must be run again the same day. An expired job is paid and lost; cc_comfy.py then stops the whole batch on it, so take expired jobs out of the batch file (their tmp/<clip>.cc.json holds an id without done) and ask before submitting them again.",
    "why": "A session restart three days later lost two paid images and stopped the rest of the batch.",
