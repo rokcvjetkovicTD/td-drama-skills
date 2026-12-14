@@ -179,6 +179,12 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L279] *Candidate*: 'Her face burns' in a reaction row is drawn literally: a bright red, blotchy, hard-crying face a second later. For shame write the behaviour (she looks away, her shoulders curl in, she blinks fast, she swallows) and leave the colour of the face out.  
   Why: The reaction grows far beyond the script's beat and the red face reads as a skin fault; the shot then has to be trimmed in the edit.  
   Seen 1x (C20_EXWIFE); last: C20_EXWIFE S04_t1 last row: red-faced hard crying from 20.8 s after 'her face burns'; S03 with the same words stayed mild in a wider frame.
+- [L292] *Candidate*: Do not write 'a bare ring finger' for a divorced or single character: the word ring puts a gold band on the hand in most shots. Write only 'plain bare hands', and check the hands in every clip; a band on a hand raised to the face is painted out in post from the surrounding skin (colour mask inside a hand box, inpaint).  
+  Why: The band reads as a wedding ring on a woman the story says is divorced, and it is largest exactly when she wipes her eyes.  
+  Seen 1x (C20_EXWIFE); last: C20_EXWIFE batch 3 (S05b to S05e, S07a) 2026-12-14: Emma wore a gold band in most shots although every prompt said 'a bare ring finger'; removed in S05d 7.7-9.6 s with tools/ring_off.py of the ad
+- [L293] *Candidate*: A close shot of a character in a new look needs its own background wording or frame in a location that so far has frames only of the old look: without it the model shoots the person in front of the plain backdrop of the character sheet.  
+  Why: The shot looks like a studio portrait cut into the scene and breaks the location.  
+  Seen 1x (C20_EXWIFE); last: C20_EXWIFE S07a_t1 2026-12-14: Emma in the mid look stood in front of a blank beige wall in both her office shots, while the wide and the men's shots showed the office
 
 ## Checking clips (speech, picture, 4:5)
 - [L142] **Confirmed**: A whole-word swap may be pitch-shifted at most 2 semitones (patch_match does that itself). Beyond that do NOT pre-shift the reference with rubberband -F: the median of the word matched the clip, but its first vowel sat 35 Hz below the original and 60 Hz below the neighbour word, and the editor heard another voice. For a larger gap rebuild the word from the speaker's own sounds (L134, phoneme_fix.py with donors from the same clip) or regenerate. Always measure the first vowel of a repaired word against the word before it, not only the median of the word.  
@@ -256,6 +262,12 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L280] *Candidate*: A small sharp red light in a blurred background (a smoke detector LED) reads as a camera REC dot to viewers: look for it in every shot with a dark background and remove it with a crop-in (about 1.2x, the dot outside the crop) before the subtitles are burned; in prompts name the background objects so no indicator lights appear.  
   Why: A review read the red dot as a recording indicator, which breaks the illusion of a scene.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG S12 insert 7.9-10.9 s: red dot top-left at x 110, y 90 of 480x854; fixed with crop 400x712 at 80,110 on tmp/S12_TV.mp4, subtitles burned again
+- [L294] *Candidate*: finish_clip.sh trims the clip a fixed tail after the last spoken word: for a clip that ends on a silent reaction, a focus pull or a product shot, pass the length of that silent ending as the tail, or the ending is cut off.  
+  Why: A planned silent ending (the reaction that carries the beat) disappears without any warning.  
+  Seen 1x (C20_EXWIFE); last: C20_EXWIFE batch 3 2026-12-14: tail 0.4 removed the crying close-up of S05b, the friend's reaction of S05c and the rack focus onto the pouch of S05e; rerun with tails 2.6, 1.9 and 2.2
+- [L295] *Candidate*: A word ending lost in a clip ('voucher' heard as 'vouch') can be repaired for free when the word is followed by a pause: mute the clip's voice stem over the word and lay in the same word from the reference take at matched level, ending before the next cut; rerun the speech check.  
+  Why: A regeneration for one syllable costs the whole clip again.  
+  Seen 1x (C20_EXWIFE); last: C20_EXWIFE S05b 2026-12-14: 'gym vouch' at 17.9 s replaced with the take's 'voucher' (tools/word_swap.py of the ad), speech check then passed
 
 ## Sound and edit
 - [L282] **Confirmed**: Mark every time jump of a transformation story with a small caption in the edit ('WOCHE 3': a dark pill, white letter-spaced Inter SemiBold, about 1.9 s with 0.25 s fades, at about 23 percent height inside 1:1, or below the face at about 50 percent when the face sits high); without it the after-face reads as a new actor.  
@@ -267,6 +279,12 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L285] **Confirmed**: Music source approved by the editor: ElevenLabs Music may be used in the ads (generated through the ElevenLabs API as process.md 7 describes, priced and asked before generating).  
   Why: Until now R31 allowed no music because no source was approved.  
   Seen 1x (C20_EHEVERTRAG_DE); last: Editor 2026-12-14, C20 EHEVERTRAG: 'glasbo lahko dodajamo iz elevenLabs'
+- [L290] **Confirmed**: Editor-confirmed exception to the team rule 'never lay the ElevenLabs track over Seedance's voice': off-screen voice-over lines (the narrator, every mouth closed) may be the dry ElevenLabs take laid over the picture (L275). On-screen dialogue keeps Seedance's voice; there only single words or short phrases are swapped.  
+  Why: The clash was put to the editor after the team rule was checked at stage 10; the editor kept the dry VO.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG 2026-12-14: asked about S01/S02/S13 dry VO against the team rule, the editor answered 'ostalo je pa use odlično' and asked only for the alarm-light fix
+- [L291] **Confirmed**: A repeated symbolic insert (a blinking alarm light) keeps its light and its sound together: count the blinks in the picture (brightness per frame) and the beeps in the sound (the beep's tone per 25 ms), keep only as many as the editor wants and cut the shot's tail where a beep comes with the light off.  
+  Why: A beep while the light is dark reads as a mistake; the editor wanted the second showing to blink and sound twice.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG S09 second light 13.38-15.21 s: 2 blinks, 3 beeps (1969 Hz, the third at 14.90 with the light off); frames 357-365 cut (-0.375 s), now 2 and 2; editor 2026-12-14: 'pri drugem prikazu rdeče lučke naj utripne in se sliši samo 2x'
 - [L122] *Candidate*: To crop or push in on some shots of a finished clip, do it on the un-subtitled tmp/<id>_TV.mp4 (trim by frame numbers at the cut times, crop and scale those segments, concat) and burn the subtitles again with drama-ad's subs.py on the result; a crop of the finished clip also scales and shifts the burned subtitles.  
   Why: Subtitles must keep one size and position across shots.  
   Seen 1x (C20_FUENFZIG_DE); last: C20_FUENFZIG_DE S02a 2026-12-07: crop 404x718 at x=76 on the two two-shots removed a look-alike guest; subs.py re-run, subtitles inside 1:1.
@@ -303,6 +321,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L275] *Candidate*: Voice-over the editor wants dry and close (a narrator, not in the room): on the TV-treated file take the clip's own VO out in the VO spans (demucs no_vocals, 60 ms crossfades), lay the dry take there (high-pass 70 Hz, +1.5 dB at 3 kHz, light compression, about -15.5 LUFS like the dialogue) and burn the subtitles again with subs.py on that file; finish_clip's TV treatment would put the room back on the VO.  
   Why: Editor 2026-12-14: 'suh VO' for every voice-over line; the TV treatment puts a room on every voice.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG S01 (lines 1-2, with the hook re-cut), S02 line 7, S13 line 52, V21 (VO 79-84): speech OK, subtitles inside 1:1, VO -15.7 to -16.4 LUFS against dialogue -14.9 to -16.8
+- [L288] *Candidate*: ElevenLabs Music (music_v2_5) ends every track with its own fade over the last 6 to 8 s and can start the next one quietly: measure each track's loudness in 5 s steps before the mix, and where a fade or a quiet start falls on a moment that needs music, move the next track's start earlier (crossfade there) or give the last chunk 8 s more and write 'no ending, no fade-out' in its styles. Then measure the music against the dialogue per cue (dense dialogue 22-25 dB under, voice-over montage 15-17, reveals 12-17) and adjust music_cues.json.  
+  Why: C20 EHEVERTRAG: T2's last 8 s fell from -14 to -46 LUFS exactly under the ring-off smile; T3 was moved 5.8 s earlier to cover it, which also put its release on 'Alles.'  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG RC v4: four tracks (125, 156, 97, 56 s) for 1.08 USD; final mix -16.0 LUFS, music -22.4 dB under speech, -18.8 in pauses; per cue -22 to -26 under dialogue, -15 to -17 on reveals and the VO montage
 
 ## Costs and budget
 - [L141] *Candidate*: Higgsfield jobs are outside the router: log each one in costs_higgsfield.csv in the ad folder and in Command Center with td_aicc_cost tool higgsfield and credits (not usd); the router budget and the 50 USD alarm do not count them, so report the project as dollars on Comfy plus credits on Higgsfield.  
@@ -314,6 +335,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L230] *Candidate*: A Seedream 5.5 image at 3840x2160 (the 16:9 location master) is billed about twice a 2K image: 18.36 credits (about 0.087 USD) against 9.07 (0.043 USD; 10.76 with two references); cc_comfy.py estimate shows 0.04 for both, so price 4K masters at about 0.09 USD by hand.  
   Why: The estimate shown to the editor was too low for masters; R35 asks to ask again when a re-check differs.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG loc_L01_master: 18.36 credits; sheets 9.07 / 10.76.
+- [L289] *Candidate*: td_aicc_cost takes only tool comfy or higgsfield: an ElevenLabs Music track (0.15 USD a minute) cannot be noted there; write its cost and minutes in report.md and tell the editor in one line, never note it as comfy.  
+  Why: Command Center's per-script cost would otherwise be wrong by a made-up Comfy entry.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG 2026-12-14: 4 tracks, 7.2 min, about 1.08 USD, noted in report.md
 
 ## Tools and downloads
 - [L277] **Confirmed**: HappyWan (wan/happywan) is in the task's comfy.py: 2 to 45 s, 480p, image references, first and last frame, audio at the same price; the house script sends audio references only to Seedance, so a lip-synced HappyWan clip goes through the Command Center address with a body of its own (media type reference_audio). Command Center's free estimate ignores the duration (0.10 to 2.35 USD at 480P, 0.20 to 4.70 at 720P), which suggests about 0.052 USD per second at 480P: confirm with the first billed job.  

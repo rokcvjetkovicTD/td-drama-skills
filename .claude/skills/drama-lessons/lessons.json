@@ -1,5 +1,5 @@
 {
- "next_id": 288,
+ "next_id": 296,
  "lessons": [
   {
    "id": 1,
@@ -6856,6 +6856,158 @@
      "date": "2026-12-14",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE line 1 '[out of breath, embarrassed little laugh] Ach, mir geht's gut': take L01 cov 0.90 without 'Ach'; HappyWan S01a_t1 spoke 'Mir geht's gut'; 'Ach' recorded alone and inserted at 6.05 s, heard by neither recogniser at three levels."
+    }
+   ]
+  },
+  {
+   "id": 288,
+   "stage": "edit",
+   "rule": "ElevenLabs Music (music_v2_5) ends every track with its own fade over the last 6 to 8 s and can start the next one quietly: measure each track's loudness in 5 s steps before the mix, and where a fade or a quiet start falls on a moment that needs music, move the next track's start earlier (crossfade there) or give the last chunk 8 s more and write 'no ending, no fade-out' in its styles. Then measure the music against the dialogue per cue (dense dialogue 22-25 dB under, voice-over montage 15-17, reveals 12-17) and adjust music_cues.json.",
+   "why": "C20 EHEVERTRAG: T2's last 8 s fell from -14 to -46 LUFS exactly under the ring-off smile; T3 was moved 5.8 s earlier to cover it, which also put its release on 'Alles.'",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20 EHEVERTRAG RC v4: four tracks (125, 156, 97, 56 s) for 1.08 USD; final mix -16.0 LUFS, music -22.4 dB under speech, -18.8 in pauses; per cue -22 to -26 under dialogue, -15 to -17 on reveals and the VO montage"
+    }
+   ]
+  },
+  {
+   "id": 289,
+   "stage": "costs",
+   "rule": "td_aicc_cost takes only tool comfy or higgsfield: an ElevenLabs Music track (0.15 USD a minute) cannot be noted there; write its cost and minutes in report.md and tell the editor in one line, never note it as comfy.",
+   "why": "Command Center's per-script cost would otherwise be wrong by a made-up Comfy entry.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20 EHEVERTRAG 2026-12-14: 4 tracks, 7.2 min, about 1.08 USD, noted in report.md"
+    }
+   ]
+  },
+  {
+   "id": 290,
+   "stage": "edit",
+   "rule": "Editor-confirmed exception to the team rule 'never lay the ElevenLabs track over Seedance's voice': off-screen voice-over lines (the narrator, every mouth closed) may be the dry ElevenLabs take laid over the picture (L275). On-screen dialogue keeps Seedance's voice; there only single words or short phrases are swapped.",
+   "why": "The clash was put to the editor after the team rule was checked at stage 10; the editor kept the dry VO.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20 EHEVERTRAG 2026-12-14: asked about S01/S02/S13 dry VO against the team rule, the editor answered 'ostalo je pa use odlično' and asked only for the alarm-light fix"
+    }
+   ]
+  },
+  {
+   "id": 291,
+   "stage": "edit",
+   "rule": "A repeated symbolic insert (a blinking alarm light) keeps its light and its sound together: count the blinks in the picture (brightness per frame) and the beeps in the sound (the beep's tone per 25 ms), keep only as many as the editor wants and cut the shot's tail where a beep comes with the light off.",
+   "why": "A beep while the light is dark reads as a mistake; the editor wanted the second showing to blink and sound twice.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20 EHEVERTRAG S09 second light 13.38-15.21 s: 2 blinks, 3 beeps (1969 Hz, the third at 14.90 with the light off); frames 357-365 cut (-0.375 s), now 2 and 2; editor 2026-12-14: 'pri drugem prikazu rdeče lučke naj utripne in se sliši samo 2x'"
+    }
+   ]
+  },
+  {
+   "id": 292,
+   "stage": "prompts",
+   "rule": "Do not write 'a bare ring finger' for a divorced or single character: the word ring puts a gold band on the hand in most shots. Write only 'plain bare hands', and check the hands in every clip; a band on a hand raised to the face is painted out in post from the surrounding skin (colour mask inside a hand box, inpaint).",
+   "why": "The band reads as a wedding ring on a woman the story says is divorced, and it is largest exactly when she wipes her eyes.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EXWIFE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EXWIFE",
+     "text": "C20_EXWIFE batch 3 (S05b to S05e, S07a) 2026-12-14: Emma wore a gold band in most shots although every prompt said 'a bare ring finger'; removed in S05d 7.7-9.6 s with tools/ring_off.py of the ad"
+    }
+   ]
+  },
+  {
+   "id": 293,
+   "stage": "prompts",
+   "rule": "A close shot of a character in a new look needs its own background wording or frame in a location that so far has frames only of the old look: without it the model shoots the person in front of the plain backdrop of the character sheet.",
+   "why": "The shot looks like a studio portrait cut into the scene and breaks the location.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EXWIFE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EXWIFE",
+     "text": "C20_EXWIFE S07a_t1 2026-12-14: Emma in the mid look stood in front of a blank beige wall in both her office shots, while the wide and the men's shots showed the office"
+    }
+   ]
+  },
+  {
+   "id": 294,
+   "stage": "qa",
+   "rule": "finish_clip.sh trims the clip a fixed tail after the last spoken word: for a clip that ends on a silent reaction, a focus pull or a product shot, pass the length of that silent ending as the tail, or the ending is cut off.",
+   "why": "A planned silent ending (the reaction that carries the beat) disappears without any warning.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EXWIFE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EXWIFE",
+     "text": "C20_EXWIFE batch 3 2026-12-14: tail 0.4 removed the crying close-up of S05b, the friend's reaction of S05c and the rack focus onto the pouch of S05e; rerun with tails 2.6, 1.9 and 2.2"
+    }
+   ]
+  },
+  {
+   "id": 295,
+   "stage": "qa",
+   "rule": "A word ending lost in a clip ('voucher' heard as 'vouch') can be repaired for free when the word is followed by a pause: mute the clip's voice stem over the word and lay in the same word from the reference take at matched level, ending before the next cut; rerun the speech check.",
+   "why": "A regeneration for one syllable costs the whole clip again.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EXWIFE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EXWIFE",
+     "text": "C20_EXWIFE S05b 2026-12-14: 'gym vouch' at 17.9 s replaced with the take's 'voucher' (tools/word_swap.py of the ad), speech check then passed"
     }
    ]
   }
