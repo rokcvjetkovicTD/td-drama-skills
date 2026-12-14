@@ -134,6 +134,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L257] **Confirmed**: Movement continuity across a cut: when a character leans in (to whisper) in one shot, the next shot keeps her in that same close position and continues the move; she straightens up only on screen, before a wider shot shows them apart.  
   Why: Editor, C20 2026-12-14: 'S10b has no continuity, again an unconnected transition between shots: if she comes closer in the shot before, she stays in the same position and continues the move, as if she whispers to her.'  
   Seen 1x (C20_DRESS_EN); last: C20 S10b_p1: W profile lean-in, X over the shoulder still leaning, straightens at the end
+- [L264] **Confirmed**: A story beat where an object changes state ('the ring slid off my finger', 'the belt is too big') is played as a natural human action that causes it (he turns the loose ring and slides it off over the knuckle with his other hand, then looks at it), never as the object moving by itself (a ring that falls off a resting hand and rolls away reads as a trick).  
+  Why: The editor found a ring falling off a still hand absolutely illogical.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG S13 line 52: the ring slid off a resting hand and rolled; editor: 'ce ze mora iti prstan dol naj ga sname na naraven nacin'.
 - [L254] *Candidate*: Check the first 0.3 s of every clip for the tail of the previous clip's last word (an 's' of 'works' leaked from the take into the next scene's audio and was voiced again by Seedance): start the clip's edit entry after it (C20 S05b in at 0.25 s).  
   Why: Editor heard a repeated 's' at the start of S05b.  
   Seen 1x (C20_DRESS_EN); last: C20 S05b: 0.02-0.20 s high-band burst, entry from 0.25 s, whisper of the cut reads 'Nothing works. You are past forty'

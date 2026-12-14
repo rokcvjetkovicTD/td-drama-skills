@@ -1,5 +1,5 @@
 {
- "next_id": 264,
+ "next_id": 265,
  "lessons": [
   {
    "id": 1,
@@ -6087,6 +6087,25 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20_EHEVERTRAG S11 16.6-24.5 s: E (MS Michael with the pouch) pushed in unasked, a 1.7 s reaction cut, then E again at the start size; fixed with a held patch shot."
+    }
+   ]
+  },
+  {
+   "id": 264,
+   "stage": "scenes",
+   "rule": "A story beat where an object changes state ('the ring slid off my finger', 'the belt is too big') is played as a natural human action that causes it (he turns the loose ring and slides it off over the knuckle with his other hand, then looks at it), never as the object moving by itself (a ring that falls off a resting hand and rolls away reads as a trick).",
+   "why": "The editor found a ring falling off a still hand absolutely illogical.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20_EHEVERTRAG S13 line 52: the ring slid off a resting hand and rolled; editor: 'ce ze mora iti prstan dol naj ga sname na naraven nacin'."
     }
    ]
   }
