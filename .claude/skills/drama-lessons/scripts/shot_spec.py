@@ -21,17 +21,23 @@ rembrandt | split | rim | under (replaces the angle wording; butterfly for the a
 people: "standing" or "sitting". time: morning | day | noon | evening | night. light.side: left | right (from the
 camera); light.angle: degrees between the camera axis and the key light (0 near the lens, 45 Rembrandt, 90 side).
 Per setup: size (WS | MWS | MS | MCU | CU | INSERT), frames (people in frame), optional speaker (default: the first
-in frames), lens (mm; default from the size), angle (eye | slightly_high | slightly_low), move (static | alongside | push_in | pull_back | slide_left | slide_right | tilt_up | tilt_down | pan_left | pan_right),
+in frames), lens (mm; default from the size), angle (eye | slightly_high | slightly_low), move (static | alongside | lead | follow | push_in | push_in_fast | pull_back | slide_left | slide_right | tilt_up |
+tilt_down | pan_left | pan_right | rack_focus; craft.md section 3 maps each to its emotion), focus_from and focus_to (for
+rack_focus, each without commas: "the silver cup on the counter 0.8 m from the camera", "Maria's face 1.6 m behind it"),
 arrangement (single | ots | side | face | depth), over (the person whose shoulder is in the near foreground),
 screen and look (left | right) for a single, sides ({"Name": "left"|"right"}) for several people.
 Prints the setup table for blocking/<Lxx>.md section 4, the SETUP lines for FRAMING, the LIGHT line for LOOK and
 WARN lines; writes blocking/<Lxx>_setups.out.json, which preflight.py compares with every clip prompt.
 --sb also prints, per setup, the window.__sb.set({...}) object for a picture in assets/shot_builder.html."""
 import json, math, os, sys
-# Camera movement (editor 2026-12-08): cinematic and smooth; a held shot by default, one slow motivated move on a dramatic
-# beat; never shake. Every wording ends on a steady frame, so the model does not read a move as handheld.
-MOVES = {"static": "locked-off shot, static camera, the frame perfectly steady",
+# Camera movement (editor 2026-12-08, widened 2026-12-14, R43): cinematic, smooth and intentional; every shot has a move,
+# a focus pull or a named hold chosen for its beat; never shake. Every wording ends on a steady frame, so the model
+# does not read a move as handheld. {who} is the setup's speaker or subject.
+MOVES = {"static": "one held shot, the camera locked off and perfectly still from the first to the last frame",   # L263
          "alongside": "the camera glides alongside at walking pace, smooth and steady as on a dolly",
+         "lead": "the camera glides backward ahead of {who} as {who} walks towards the camera, keeping the same framing, smooth and steady as on a dolly",
+         "follow": "the camera follows {who} at walking pace, {who}'s back to the camera, smooth and steady as on a dolly",
+         "push_in_fast": "the camera pushes in on a dolly, one decisive smooth push-in in under a second to a tighter framing, then it holds, the frame perfectly steady",
          "push_in": "the camera glides slowly forward on a dolly, one smooth push-in from the start framing to a tighter one, the frame perfectly steady",
          "pull_back": "the camera glides slowly backward on a dolly, one smooth pull-back that opens the room, the frame perfectly steady",
          "slide_left": "the camera glides slowly sideways on a dolly to screen-left, one smooth move, the frame perfectly steady",
@@ -39,7 +45,8 @@ MOVES = {"static": "locked-off shot, static camera, the frame perfectly steady",
          "tilt_up": "the camera tilts slowly up, one smooth move, the frame perfectly steady",
          "tilt_down": "the camera tilts slowly down, one smooth move, the frame perfectly steady",
          "pan_left": "the camera pans slowly to screen-left, one smooth move, the frame perfectly steady",
-         "pan_right": "the camera pans slowly to screen-right, one smooth move, the frame perfectly steady"}
+         "pan_right": "the camera pans slowly to screen-right, one smooth move, the frame perfectly steady",
+         "rack_focus": "one held shot, the camera locked off and perfectly still for the whole shot; the focus starts on {focus_from}, sharp, while {focus_to} is softly out of focus; at the cue the focus pulls smoothly over about one second to {focus_to}, which stays sharp to the end of the shot"}
 
 SENSOR_H = 36.0                      # mm: the long side of a full-frame sensor is the height of a 9:16 frame
 ASPECT = 9 / 16
@@ -121,6 +128,14 @@ def main():
         ang, move, arr = st.get("angle", "eye"), st.get("move", "static"), st.get("arrangement", "single" if len(fr) <= 1 else "side")
         if ang not in ("eye", "slightly_high", "slightly_low"): W(f"SETUP {k}: angle '{ang}' is not ours (eye, slightly_high, slightly_low)"); ang = "eye"
         if move not in MOVES: W(f"SETUP {k}: move '{move}' is not ours ({', '.join(MOVES)}); smooth moves only, never handheld, zoom, crane or arc"); move = "static"
+        if move == "rack_focus":
+            if not (st.get("focus_from") and st.get("focus_to")): W(f"SETUP {k}: rack_focus needs focus_from and focus_to (the two targets with their distances, craft.md section 3)"); move = "static"
+            elif st.get("lens", deflens) < 65: W(f"SETUP {k}: a focus pull needs 65 to 100 mm; at {st.get('lens', deflens)} mm both targets stay sharp and the pull does not show")
+            if size in ("WS", "MWS"): W(f"SETUP {k}: a focus pull in a {size} is hard to see on a phone; use MS or tighter")
+            dd = h * st.get("lens", deflens) / SENSOR_H
+            if fr and dd < 2.2: W(f"SETUP {k}: the person stands {dd:.1f} m from the camera, too close for a near target at least 1.5 m in front of her; use MS at 85 to 100 mm (2.4 to 2.8 m)")
+        if move == "push_in" and size == "CU": W(f"SETUP {k}: a push-in starts one size wider than it ends; never from a CU")
+        if move == "push_in_fast" and size not in ("MS", "MCU"): W(f"SETUP {k}: a fast push-in starts at MS or MCU and lands one size tighter")
         # ---- lens and distance ----
         if f < 35 and h <= 1.0: W(f"SETUP {k}: {f} mm on a {size} bends faces (big nose, wide cheeks); use 50 to 85 mm")
         if interior and depth and size != "INSERT" and d > depth - 0.4:
@@ -178,8 +193,10 @@ def main():
         if arr == "depth" and len(fr) >= 2: parts.append(f"{fr[0]} nearer the camera, {fr[1]} further back")
         if arr == "face" and len(fr) >= 2: parts.append("facing each other in profile")
         if sd: parts.append(", ".join(f"{n} screen-{s}" for n, s in sd.items()) + (f", looking screen-{st['look']}" if st.get("look") else ""))
-        parts += [angw, f"{f} mm lens look", dof, MOVES[move]]
-        line = f"SETUP {k}: " + ", ".join(parts) + (f". Identical framing every time SETUP {k} returns." if move == "static" else f". The same smooth move every time SETUP {k} returns.")
+        mword = MOVES[move].format(who=speaker or who, focus_from=st.get("focus_from", ""), focus_to=st.get("focus_to", ""))
+        if move == "rack_focus": dof = "background softly out of focus"
+        parts += [angw, f"{f} mm lens look", dof, mword]
+        line = f"SETUP {k}: " + ", ".join(parts) + (f". Identical framing every time SETUP {k} returns." if move == "static" else f". The same focus pull every time SETUP {k} returns." if move == "rack_focus" else f". The same smooth move every time SETUP {k} returns.")
         out["setups"][k] = line; out["sizes"][k] = size
         pos = "; ".join(f"{n} eyes {e:.0%} mouth {m:.0%} chin {c:.0%}" for n, (e, m, c) in fc.items()) or "-"
         rows.append(f"| {k} | {size}, {who}{', over ' + st['over'] if st.get('over') else ''} | {f} mm, {d:.1f} m, {vfov:.0f} x {hfov:.0f} deg | {ang.replace('_', ' ') if size != 'INSERT' else '-'} | {move} | {pos}{'; ' + '; '.join(notes) if notes else ''} |")

@@ -57,6 +57,7 @@ lesson (evidence in lessons.json), s = a step of the old SKILL.md, a file name =
 - **R17.** Before every generation, find what in the prompt or references limits the result (template wording against the goal, a reference anchoring the wrong look) and fix it. Run preflight and fix every WARN, or say why it stays, before showing the price. Every paid failure becomes a new check (risky_words.json, preflight.py). Each prompt is sealed: the model has no memory of other clips, so nothing points at one unless it is an attached @image (preflight checks). [s11, L22, L58, L165]
 - **R18.** Copy shot_spec's SETUP and LIGHT lines word for word and name a SETUP in every storyboard row (preflight checks). [s14, L79]
 - **R19.** LAYOUT fixes each person's screen side and depth order for the whole location, repeated in every row with two or more people; every move is a path with its direction from the camera (preflight checks; staging in craft.md 3). Every person stands on visible ground, and whatever they stand at or lean on is fully in the wide (its own 9:16 reference, process.md 3). When the first approved clip of a location shows another layout, that clip becomes the layout: rewrite LAYOUT and the setups file from it (process.md 6). Over-the-shoulder only for lines up to about 3 s (craft.md 3). [L30, L35, L108, L116, L120, L158]
+- **R43.** Every shot has a camera intention chosen for its beat: a motivated move, a focus pull or a named hold, never a hold by default. Every clip has at least two moves or focus pulls; every hit, reveal and decision has one; one move per row, timed from its motivation and ending held; a movement arc per act and a lens arc for the lead (shot_spec moves, preflight checks; craft.md 3). [editor 2026-12-14, L156]
 - **R20.** The speaker stays on screen to the last syllable: a row ends 0.5 s after the last word ("the next shot starts only after the last syllable"); a reaction cut inside a line sits in a pause and lasts at most 0.7 s (preflight checks). Last words running up to about 0.6 s over a silent insert of a hand or the product are an L-cut, not an automatic regeneration: show it with the times and the priced options. [L33, L48, L147]
 - **R21.** Every hit gets its own CU reaction row, 1.5 to 3 s with 2 to 4 visible actions, and PERFORMANCE asks for strong, real emotion; never restraint words on the hurt character (preflight checks; craft.md 5). [s19, L87]
 - **R22.** The last clip of a location ends on a finished action with 3 to 6 s of tail; its last row says how the action ends and finish_clip gets the same tail (preflight warns under 2 s). Other clips keep 1.5 s or more: Seedance shifts speech later, so check speaker-on-screen against the clip's own word times. [L31, L67]
@@ -77,7 +78,7 @@ lesson (evidence in lessons.json), s = a step of the old SKILL.md, a file name =
 ### Edit (stages 8 to 10)
 - **R29.** The first 2 to 3 s carry the strongest moment: a close, clear first frame with the main character in it; a cold open (freeze, sting, flash) links back within the first 25 percent and plays again in full at its place in the story, right after the scene that leads to it (craft.md 1 and 7). [s8, L39, L50, L80, L159]
 - **R30.** Cut for engagement without asking: trim silences and late speech starts, cut on words; never script words, never faster speech (process.md 7). [s18, L82]
-- **R31.** Effects live in the edit: stings on hits, whooshes on transitions, a low drone or sound-effect bed ducked under the voices (never music), push-ins and freezes. No music until a source is approved; still write music_cues.json. [s9, L40, L84]
+- **R31.** Effects live in the edit: stings on hits, whooshes on transitions, a low drone or sound-effect bed ducked under the voices (never music), push-ins, punch-ins on hits and freezes (craft.md 3). No music until a source is approved; still write music_cues.json. [s9, L40, L84]
 - **R32.** No CTA video and no end card: the ad ends on its last clip (editor, 2026-12-09: "CTA je odstranjen in ga ne bomo več uporabljali"; td_task says the same). Until then Coffee 2.0 ended with the country CTA video from Drive. [L10, L175]
 - **R41.** Joins without flashes: after finish_clip the tail keeps the whole end beat (clip length minus the last word) or ends before that cut; every edit-list entry's first and last shot runs at least 1 s or is cut off whole; an entry that ends on a shot change is cut to the frame first (assemble.py lets one frame through); read three shots around each join (A, B, A is fine; A to A is a jump); a reaction stronger than the script's direction is cut; flash_check.py reports 0 shots under 12 frames (process.md 7). [L121, L161, L162]
 - **R33.** Every rough cut is built with scripts/roughcut.py: frame-exact assembly, flash and sync checks, and a labelled copy that shows top left the clip that is playing and the time inside it ("S28  13.4 s"), opened in QuickTime, focused. No web player and no placement preview unless the editor explicitly asks for the three views (editor, 2026-12-09). [s10, L27, L52, L183, L188]
@@ -109,7 +110,8 @@ subtitles show the script words, never lay the ElevenLabs track over Seedance, r
    a foreign currency (R1, R5, product_and_policy.md 4 and 6). Ask before any image, also in automatic mode.
 4. **Plan each location before its stills** (stage 2, refined at stage 5 with the clip times). Write
    `blocking/<Lxx>.md` from blocking_template.md, the setups file through shot_spec.py and the Blender set through
-   blender_set.py, and fix every WARN (R9, craft.md 3). Live adjustments in the editor's open Blender go through
+   blender_set.py, and fix every WARN (R9, craft.md 3). Give every setup its camera intention and lens from the beat
+   (R43, craft.md 3: movement, lens and focus). Live adjustments in the editor's open Blender go through
    the `blender` plugin and are copied back into the setups file (process.md 4, Live Blender). Then the photoreal master and the WS and MWS references
    (R10, process.md 3 and 4); small rooms and exteriors get 9:16 setup images. Give every story element its own
    reference image (R23). Check every still for object sense and logic before approving (R11 to R13).
@@ -125,7 +127,8 @@ subtitles show the script words, never lay the ElevenLabs track over Seedance, r
    `test_bench.py list` fits a clip of this ad, offer it with its price next to the batch (R39, process.md 9).
 7. **After every clip** (stage 7). After finish_clip.sh, and after any extra subtitle pass, run
    `voice_check.py <clip_id>` and `subs_11_check.py <clip_id> [file.ass]` from the ad folder (R25). Also run drama-ad's
-   `crop_check.py clips/<id>.mp4 1:1`: a speaker's eyes or chin outside 1:1 is a visual fail (R25, L238). Review craft by craft with every hit frozen (R26, craft.md 8) and tick the QA list in
+   `crop_check.py clips/<id>.mp4 1:1`: a speaker's eyes or chin outside 1:1 is a visual fail (R25, L238). Review craft by craft with every hit frozen (R26, craft.md 8); run focus_check.py on every
+   focus pull and tick the QA list in
    product_and_policy.md. Repair the cheapest way (R27); for a word wordpatch cannot find, use
    scripts/wordpatch_at.py (process.md 8).
 8. **After every batch.** Run continuity_pair.py and fill the continuity sheet (R28). Build each rough cut with

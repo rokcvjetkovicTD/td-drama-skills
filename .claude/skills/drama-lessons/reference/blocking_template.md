@@ -34,10 +34,15 @@ run shot_spec.py and paste its table here. Example:
 
 | Setup | Size and who | Lens, distance | Angle | Move | Faces in 9:16 (from the top) |
 |---|---|---|---|---|---|
-| A | WS, Maria, Thomas | 28 mm, 2.5 m | eye | static | both in frame |
-| B | MCU, Maria, over Thomas | 85 mm, 1.5 m | eye | static | eyes 30%, mouth 39% |
-| C | MCU, Thomas, over Maria | 85 mm, 1.5 m | slightly low | static | eyes 30%, mouth 39% |
-| D | INSERT, the coffee bag | 100 mm, 0.7 m | eye | static | none |
+| A | WS, Maria, Thomas | 28 mm, 2.5 m | eye | push_in | both in frame |
+| B | MCU, Maria, over Thomas | 85 mm, 1.5 m | slightly high | push_in_fast | eyes 30%, mouth 39% |
+| C | MCU, Thomas, over Maria | 85 mm, 1.5 m | slightly low | static (named hold) | eyes 30%, mouth 39% |
+| D | MS, the cup, then Maria | 85 mm, 2.4 m | eye | rack_focus | eyes 28%, mouth 33% |
+| E | INSERT, the coffee bag | 100 mm, 0.7 m | eye | slide_right | none |
+
+Choose each setup's move and lens from its beat (R43, craft.md section 3): what should the viewer feel here? Write
+the movement arc of the location in one line: "problem: slow push-ins and one fast push-in on the hit; the lead
+small in B and A".
 
 Copy the SETUP lines word for word into FRAMING and name the setup in every storyboard row ("SETUP B").
 
@@ -46,7 +51,8 @@ One source from the brief, its side from the camera, key angle, Kelvin and ratio
 writes the LIGHT line, copied word for word into LOOK). The location's place in the colour arc: craft.md section 4.
 
 ## 6. Shot list per clip
-For each clip: storyboard row, setup, who speaks, the action. No cut from one setup of a person to another setup of
+For each clip: storyboard row, setup, who speaks, the action, and the camera intention with its motivation and
+time ("from 06.10 the fast push-in on 'Du bist nichts', then it holds"). No cut from one setup of a person to another setup of
 the same person across a clip boundary (drama-ad editing rule).
 
 ## 7. Continuity sheet (the only one; fill it before reviewing the location's clips)

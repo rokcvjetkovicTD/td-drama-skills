@@ -1,29 +1,165 @@
 {
  "_note": "Untested techniques, tested as cheap A/B pairs of 4 to 6 s clips (process.md 9, scripts/test_bench.py). A = the prompt as we write it today, B = A plus the wording below in the named block. One change per test. A result goes into lessons via 'test_bench.py record'. Status: open | done | blocked.",
  "tests": [
-  {"id": "T01", "name": "fov_degrees", "block": "FRAMING", "wording_b": "Field of view 29 degrees for the close shots, 47 degrees for the medium shots.",
-   "measure": "Compare each shot's size with shot_spec's planned frame height: which one lands closer to the plan?", "needs": "a clip with an MCU and an MS", "rule_if_b": "Write the field of view in degrees (47 medium, 29 bust, 18 portrait) next to the lens look in FRAMING; it holds the planned shot size better.", "status": "open"},
-  {"id": "T02", "name": "speed_kmh", "block": "STORYBOARD", "wording_b": "She walks at about 4 km/h; the camera glides alongside at the same 4 km/h.",
-   "measure": "Is the walk at a natural, believable pace and does the camera keep the same distance?", "needs": "a walking shot", "rule_if_b": "Give walking and camera speeds in km/h (walk about 4 km/h, slow glide about 1 km/h).", "status": "open"},
-  {"id": "T03", "name": "shadow_side", "block": "LOOK", "wording_b": "The camera sits on the shadow side of her face: the key light falls on the far side of her face, short lighting.",
-   "measure": "Freeze the close shot: does the face have more shape (light on the far cheek, shadow on the near cheek) without losing the eyes?", "needs": "a clip with a close shot of the lead in a drama beat", "rule_if_b": "In drama beats put the camera on the shadow side of the face (short lighting); broad or butterfly light only for the after glow.", "status": "open"},
-  {"id": "T04", "name": "living_eyes", "block": "PERFORMANCE", "wording_b": "Living eyes with catch-lights, visible breath, natural skin texture with pores.",
-   "measure": "Freeze three close frames: are the eyes alive (catch-lights, wet), the skin real, the face less waxy?", "needs": "a clip with a CU or MCU", "rule_if_b": "Add 'living eyes with catch-lights, visible breath, natural skin texture with pores' to PERFORMANCE.", "status": "open"},
-  {"id": "T05", "name": "same_sheet_voice", "block": "", "wording_b": "",
-   "measure": "Observation test, no B prompt: in two clips with the same character, pass the identical sheet file (same path, never re-saved) and compare voice_check percentages with earlier ads where copies were passed.", "needs": "two clips of one character in one batch", "rule_if_b": "Pass the very same sheet file for a character in every clip: Seedance 2.5 keeps the voice with it.", "status": "open"},
-  {"id": "T06", "name": "opens_on_frame", "block": "STORYBOARD", "wording_b": "The shot opens exactly on @imageN.",
-   "measure": "test_bench.py measure: similarity (SSIM) of the attached frame and each clip's first frame; B should be clearly higher, with the people, outfits and props unchanged.", "needs": "the last frame of an approved clip attached as @imageN", "rule_if_b": "To continue a clip exactly, attach its last frame and write 'The shot opens exactly on @imageN'.", "status": "open"},
-  {"id": "T07", "name": "pause_before_word", "block": "DIALOGUE AND LIP-SYNC (STRICT)", "wording_b": "A tiny pause of 0.2 seconds just before \"<word>\", then \"<word>\" is spoken as <PHO-ne-tic>, stress on <syllable>, calm pace.",
-   "measure": "Transcribe a tight window around the word in both clips: which one says it right? Check for a doubled word.", "needs": "a line with a word from risky_words.json", "rule_if_b": "For a hard word, add a 0.2 s pause before it plus its phonetics and a calm pace in DIALOGUE.", "status": "open"},
-  {"id": "T08", "name": "butterfly_after", "block": "LOOK", "wording_b": "Butterfly lighting, the key light high and in front of her face.",
-   "measure": "Is the after face more glamorous and evenly lit, with the shadow under the nose, and still the same person?", "needs": "the after reveal close shot", "rule_if_b": "Light the after reveal with butterfly lighting (key high and in front).", "status": "open"},
-  {"id": "T09", "name": "observation_pattern", "block": "STORYBOARD", "wording_b": "Seen from far back through the open doorway: the out-of-focus door frame covers the left quarter of the frame, a long lens, the couple small and sharp in the middle of the frame.",
-   "measure": "Does the shot read as being watched or discovered, with the door clearly open and the couple sharp?", "needs": "a discovery beat", "rule_if_b": "For discovery beats use the observation pattern: an out-of-focus foreground edge over a quarter of the frame, a long lens, the camera far back.", "status": "open"},
-  {"id": "T10", "name": "colour_material", "block": "CHARACTERS AND FIXED POSITIONS:", "wording_b": "Her cobalt silk dress catches the warm lamp light at the shoulders.",
-   "measure": "Is the outfit colour richer and more consistent across the shots than in A (plain 'blue dress')?", "needs": "a clip where an outfit colour matters", "rule_if_b": "Describe colours as material, light and role ('a cobalt silk dress catching the warm lamp light'), never as a plain colour word.", "status": "open"},
-  {"id": "T11", "name": "positive_phrasing", "block": "RULES:", "wording_b": "Replace each of our negative lines with its positive form (for example 'nobody drinks' -> 'the full glasses stay untouched on the table').",
-   "measure": "Does the action that A names in the negative (drinking, touching) appear in A but not in B?", "needs": "a clip with one of our negative lines (preflight 'positive' warning)", "rule_if_b": "Write our own lines positively; a negated action tends to be generated.", "status": "open"},
-  {"id": "T12", "name": "cu_start_frame", "block": "STORYBOARD", "wording_b": "The shot opens exactly on @imageN, the close-up of her at her place in the room.",
-   "measure": "For a single close shot: is the background behind her right (what the master shows on that side), her position and light direction correct, and her face closer to the sheet than in A (master plus words, L105)?", "needs": "Luka's yes first (it adds a person to a location image, the team's stills are empty); then one Seedream edit of the master with her sheet", "rule_if_b": "For single close setups, make a close-up of the character at her place in the room as a Seedream edit of the photoreal master plus her sheet, and open the single on it.", "status": "blocked"}
+  {
+   "id": "T01",
+   "name": "fov_degrees",
+   "block": "FRAMING",
+   "wording_b": "Field of view 29 degrees for the close shots, 47 degrees for the medium shots.",
+   "measure": "Compare each shot's size with shot_spec's planned frame height: which one lands closer to the plan?",
+   "needs": "a clip with an MCU and an MS",
+   "rule_if_b": "Write the field of view in degrees (47 medium, 29 bust, 18 portrait) next to the lens look in FRAMING; it holds the planned shot size better.",
+   "status": "open"
+  },
+  {
+   "id": "T02",
+   "name": "speed_kmh",
+   "block": "STORYBOARD",
+   "wording_b": "She walks at about 4 km/h; the camera glides alongside at the same 4 km/h.",
+   "measure": "Is the walk at a natural, believable pace and does the camera keep the same distance?",
+   "needs": "a walking shot",
+   "rule_if_b": "Give walking and camera speeds in km/h (walk about 4 km/h, slow glide about 1 km/h).",
+   "status": "open"
+  },
+  {
+   "id": "T03",
+   "name": "shadow_side",
+   "block": "LOOK",
+   "wording_b": "The camera sits on the shadow side of her face: the key light falls on the far side of her face, short lighting.",
+   "measure": "Freeze the close shot: does the face have more shape (light on the far cheek, shadow on the near cheek) without losing the eyes?",
+   "needs": "a clip with a close shot of the lead in a drama beat",
+   "rule_if_b": "In drama beats put the camera on the shadow side of the face (short lighting); broad or butterfly light only for the after glow.",
+   "status": "open"
+  },
+  {
+   "id": "T04",
+   "name": "living_eyes",
+   "block": "PERFORMANCE",
+   "wording_b": "Living eyes with catch-lights, visible breath, natural skin texture with pores.",
+   "measure": "Freeze three close frames: are the eyes alive (catch-lights, wet), the skin real, the face less waxy?",
+   "needs": "a clip with a CU or MCU",
+   "rule_if_b": "Add 'living eyes with catch-lights, visible breath, natural skin texture with pores' to PERFORMANCE.",
+   "status": "open"
+  },
+  {
+   "id": "T05",
+   "name": "same_sheet_voice",
+   "block": "",
+   "wording_b": "",
+   "measure": "Observation test, no B prompt: in two clips with the same character, pass the identical sheet file (same path, never re-saved) and compare voice_check percentages with earlier ads where copies were passed.",
+   "needs": "two clips of one character in one batch",
+   "rule_if_b": "Pass the very same sheet file for a character in every clip: Seedance 2.5 keeps the voice with it.",
+   "status": "open"
+  },
+  {
+   "id": "T06",
+   "name": "opens_on_frame",
+   "block": "STORYBOARD",
+   "wording_b": "The shot opens exactly on @imageN.",
+   "measure": "test_bench.py measure: similarity (SSIM) of the attached frame and each clip's first frame; B should be clearly higher, with the people, outfits and props unchanged.",
+   "needs": "the last frame of an approved clip attached as @imageN",
+   "rule_if_b": "To continue a clip exactly, attach its last frame and write 'The shot opens exactly on @imageN'.",
+   "status": "open"
+  },
+  {
+   "id": "T07",
+   "name": "pause_before_word",
+   "block": "DIALOGUE AND LIP-SYNC (STRICT)",
+   "wording_b": "A tiny pause of 0.2 seconds just before \"<word>\", then \"<word>\" is spoken as <PHO-ne-tic>, stress on <syllable>, calm pace.",
+   "measure": "Transcribe a tight window around the word in both clips: which one says it right? Check for a doubled word.",
+   "needs": "a line with a word from risky_words.json",
+   "rule_if_b": "For a hard word, add a 0.2 s pause before it plus its phonetics and a calm pace in DIALOGUE.",
+   "status": "open"
+  },
+  {
+   "id": "T08",
+   "name": "butterfly_after",
+   "block": "LOOK",
+   "wording_b": "Butterfly lighting, the key light high and in front of her face.",
+   "measure": "Is the after face more glamorous and evenly lit, with the shadow under the nose, and still the same person?",
+   "needs": "the after reveal close shot",
+   "rule_if_b": "Light the after reveal with butterfly lighting (key high and in front).",
+   "status": "open"
+  },
+  {
+   "id": "T09",
+   "name": "observation_pattern",
+   "block": "STORYBOARD",
+   "wording_b": "Seen from far back through the open doorway: the out-of-focus door frame covers the left quarter of the frame, a long lens, the couple small and sharp in the middle of the frame.",
+   "measure": "Does the shot read as being watched or discovered, with the door clearly open and the couple sharp?",
+   "needs": "a discovery beat",
+   "rule_if_b": "For discovery beats use the observation pattern: an out-of-focus foreground edge over a quarter of the frame, a long lens, the camera far back.",
+   "status": "open"
+  },
+  {
+   "id": "T10",
+   "name": "colour_material",
+   "block": "CHARACTERS AND FIXED POSITIONS:",
+   "wording_b": "Her cobalt silk dress catches the warm lamp light at the shoulders.",
+   "measure": "Is the outfit colour richer and more consistent across the shots than in A (plain 'blue dress')?",
+   "needs": "a clip where an outfit colour matters",
+   "rule_if_b": "Describe colours as material, light and role ('a cobalt silk dress catching the warm lamp light'), never as a plain colour word.",
+   "status": "open"
+  },
+  {
+   "id": "T11",
+   "name": "positive_phrasing",
+   "block": "RULES:",
+   "wording_b": "Replace each of our negative lines with its positive form (for example 'nobody drinks' -> 'the full glasses stay untouched on the table').",
+   "measure": "Does the action that A names in the negative (drinking, touching) appear in A but not in B?",
+   "needs": "a clip with one of our negative lines (preflight 'positive' warning)",
+   "rule_if_b": "Write our own lines positively; a negated action tends to be generated.",
+   "status": "open"
+  },
+  {
+   "id": "T12",
+   "name": "cu_start_frame",
+   "block": "STORYBOARD",
+   "wording_b": "The shot opens exactly on @imageN, the close-up of her at her place in the room.",
+   "measure": "For a single close shot: is the background behind her right (what the master shows on that side), her position and light direction correct, and her face closer to the sheet than in A (master plus words, L105)?",
+   "needs": "Luka's yes first (it adds a person to a location image, the team's stills are empty); then one Seedream edit of the master with her sheet",
+   "rule_if_b": "For single close setups, make a close-up of the character at her place in the room as a Seedream edit of the photoreal master plus her sheet, and open the single on it.",
+   "status": "blocked"
+  },
+  {
+   "id": "T13",
+   "name": "rack_focus_wording",
+   "block": "STORYBOARD",
+   "wording_b": "The focus row written in full: both targets with their distances, the start focus, the pull at a named time over about one second, the end target sharp to the end, the camera locked-off (craft.md section 3).",
+   "measure": "focus_check.py on both takes with the same boxes: does B give PULL OK at the named time and A not?",
+   "needs": "a clip with a focus pull (R43); A writes only 'rack focus from <near> to <far>'",
+   "rule_if_b": "Write every focus pull as a timed event with two named targets at named distances.",
+   "status": "open"
+  },
+  {
+   "id": "T14",
+   "name": "fast_push_in",
+   "block": "STORYBOARD",
+   "wording_b": "The hit row with shot_spec's push_in_fast wording; A uses the slow push_in on the same row.",
+   "measure": "Which take lands the hit harder, and does the fast one stay smooth (shake_check.py on the room, no warped face)?",
+   "needs": "a clip with a hit line in MS or MCU",
+   "rule_if_b": "Use the fast push-in on the hardest hit of each act, at most one per clip.",
+   "status": "open"
+  },
+  {
+   "id": "T15",
+   "name": "quarter_arc_confrontation",
+   "block": "STORYBOARD",
+   "wording_b": "A slow quarter arc of the camera around two people facing each other at a confrontation, smooth as on a dolly track, the frame perfectly steady.",
+   "measure": "Faces and the room stay intact (no third body, no new furniture), the screen sides hold, no shake?",
+   "needs": "a clip with a confrontation of two people facing each other (editor's yes for the test, 2026-12-14)",
+   "rule_if_b": "Allow a quarter arc for confrontations only.",
+   "status": "open"
+  },
+  {
+   "id": "T16",
+   "name": "small_rise_after_reveal",
+   "block": "STORYBOARD",
+   "wording_b": "For the after reveal the camera rises slowly from her shoulder height to just above her eye height, smooth and steady, ending slightly low on her face.",
+   "measure": "Does the rise read as admiration without body focus, and stay steady?",
+   "needs": "a clip with the after reveal in MS (editor's yes for the test, 2026-12-14)",
+   "rule_if_b": "Allow a small rise for the after reveal only.",
+   "status": "open"
+  }
  ]
 }

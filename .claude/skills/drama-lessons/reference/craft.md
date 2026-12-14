@@ -120,28 +120,96 @@ Composition: one focal point per shot; the product wins it in its shot, with the
 bag on its line. Centred for the product and the result, off-centre and tighter for the hook and the problem. One
 foreground element in wide setups. Never prompt a safe zone; check the Meta interface areas in review.
 
-Movement (editor 2026-12-08): the camera is cinematic and smooth. A held shot by default ("locked-off shot, static camera,
-the frame perfectly steady"); on a dramatic beat one slow, motivated move per shot is welcome: a dolly push-in (a
-realisation, a decision, a hit line), a dolly pull-back (loneliness, an ending), a sideways dolly move (a reveal, a
-montage insert), a slow tilt or pan; walking: the camera glides alongside. shot_spec.py writes the wording (move:
-push_in, pull_back, slide_left, slide_right, tilt_up, tilt_down, pan_left, pan_right, alongside) and repeats "the frame
-perfectly steady"; name the move again in the storyboard row ("while the camera glides slowly towards her face").
-A push-in starts one size wider than it ends (MCU to CU, never from a CU). Never: shake, handheld, "natural drift",
-zoom, crane, arc around a person, slow motion. Two to three moves in a clip are enough; the rest are held shots.
+Movement and focus (editor 2026-12-08, widened 2026-12-14, R43): the camera is cinematic, smooth and **intentional**.
+Every shot has a camera intention chosen for the emotion of its beat: a motivated move, a focus pull, or a hold that
+is itself the point (the stare, the frozen shock). A hold is never the default any more. shot_spec.py writes the
+wording (moves below) and repeats "the frame perfectly steady": steady means no shake, never "no movement".
+
+| Move (shot_spec) | What the viewer feels | Our beats | How |
+|---|---|---|---|
+| push_in, slow | drawn in; tension rising; a thought landing | the cruel line lands on the listener; she realises; she decides | one size wider to tighter (MCU to CU, never from a CU), 2 to 4 s |
+| push_in_fast | a slap of truth, shock | the hit line; the betrayal is revealed | under 1 s, lands and holds at least 1 s; one per clip at most |
+| pull_back | isolation, loneliness, being left | after the hit, when the attacker leaves; the end of the problem | ends held on a wider frame, the lead small in the room |
+| pull_back (reveal) | surprise from context | someone stood in the doorway and heard everything | the revealed person enters the frame in the last third |
+| slide_left / slide_right | discovery, passing time, depth | an entrance; preparation montage; past a foreground object | one foreground element passes the lens for parallax |
+| lead | confidence, momentum, she owns the space | the after walk towards the camera, the coffee in her hand | the camera backs away at her pace, her framing constant |
+| follow | we go with her into the tension | she walks in to confront someone | her back to the camera, at walking pace |
+| alongside | company, a conversation on the move | two people walking and talking | at walking pace, the same side all the way |
+| tilt_up | rising, hope, admiration | from the silver cup in her hands up to her smile | over hands and objects only, never over the body (R6) |
+| tilt_down | shame, defeat, a discovery | from her face down to the letter in her hand | ends held on the object |
+| pan_left / pan_right | cause and effect, two people linked | from the speaker to the listener's reaction | one direction, ends held on the reaction |
+| rack_focus | attention moves inside one frame: a revelation, a consequence, a link | product to face, speaker to listener, the lead to the person behind her | camera locked-off; rules below |
+| static (a named hold) | the stare, the frozen moment, the silence | the face just after a hit; a confrontation | write it as the intention: "the camera holds on her face" |
+
+How often: every clip has at least two intentional moves or focus pulls; every hit has one on the line or the
+reaction (slow push-in, fast push-in, or a named hold); every reveal (the after look, the product, the person in
+the doorway) has one. Contrast makes a move land: alternate moving and held rows, and keep the strongest move for the
+strongest beat. Plan a movement arc per act, as for colour: the problem creeps (slow push-ins, slightly high, the
+lead small in wider frames), the turn brings the first steady pull-back or slide, the result moves with her (lead,
+tilt up, slow push-in on the after face, slightly low). preflight warns when a clip or a hit has no intention.
+
+Wording for Seedance (one move per shot, written as a timed event):
+- One move per storyboard row; never two moves in one row. A compound move becomes two rows in sequence.
+- Name the start framing, the end framing and the time: "From 04.20 to 07.00 the camera glides slowly forward on a
+  dolly from a medium close-up to a close-up of Maria's face, then holds, the frame perfectly steady."
+- The move starts on its motivation (the word, the look, the gasp) and ends in a hold of at least 0.5 s before the
+  cut, so every cut lands on a settled frame.
+- Write the camera's move and the person's movement in separate sentences.
+- A held row is written as "one held shot, the camera locked off and perfectly still from the first to the last
+  frame": Seedance adds unasked push-ins otherwise (L263). Never cut back to a moving setup of the same person after
+  a short cutaway inside one line: the return starts at the start size again and reads as a jump back (L263). Check
+  every shot's size at both ends before finishing.
+- The same move every time the setup returns (shot_spec). Speeds: slow = 3 to 5 s, "unhurried"; fast = "decisive,
+  in under a second, then it holds".
+
+Never (editor): shake, handheld, "natural drift", zoom, dolly zoom, crane, arc around a person, slow motion. Two
+exceptions are open on the test bench (editor's yes for the test, 2026-12-14): a quarter arc around two people at a
+confrontation (T15) and a small rise to just above eye height for the after reveal (T16). Use them in an ad only
+after their test is won and recorded.
 After each clip shake_check.py on wide and medium shots, with a region that shows only the room: the jitter must stay near
 0.1 px in held and in moving shots (a large drift is fine when the move is intended). Fix shake without generating:
 steady_shots.py locks a held shot, or with a smoothing of 0.6 to 1.0 s keeps an intended move and removes only the
-shake; then finish the clip again. Close-ups cannot be measured this way: judge them by eye. Freezes are made in the
-edit. The template's "slight natural drift" in LOOK is replaced by "the frame perfectly steady" (editor, L156; preflight
-warns).
+shake; then finish the clip again. Close-ups cannot be measured this way: judge them by eye. Freezes and the digital
+punch-in are made in the edit: on a hit without a generated fast push-in, a punch-in from 100 to 110 percent over 3
+frames that holds (at most 115 percent at 480p, never on top of a generated move). The template's "slight natural
+drift" in LOOK is replaced by "the frame perfectly steady" (editor, L156; preflight warns).
 
-| Beat | Setup |
-|---|---|
-| Opening | WS 28 mm, eye level, everyone in frame |
-| The cruel line | MCU 85 mm on the speaker, over the listener's shoulder |
-| The lead takes the hit | CU or MCU 85 mm, slightly high, 4:1 light |
-| The after reveal | MS, then CU 85 mm, slightly low, soft 2:1 warm light |
-| The product | INSERT 100 mm, front side, real size, soft light |
+Lens as emotion (fixed per setup at stage 2, shot_spec checks the distance):
+- 28 to 35 mm from a distance: the room around the person; isolation and overwhelm when she is small in it. Never
+  closer than MS (faces bend).
+- 50 mm: neutral and honest; dialogue in MS.
+- 85 to 100 mm: closeness; the face fills the frame and the background softens; emotion, intimacy, the after look.
+- 120 to 150 mm from 2 m or more: being watched, overheard, pressed together (over-the-shoulder, the eavesdropper).
+- Lens arc for the lead: before the turn wider and further away (the room presses on her), after it closer on a long
+  lens (she fills the frame).
+
+Focus pull (rack_focus): the focus moves from one subject to another inside one held frame.
+- Two named targets at clearly different distances: the near one 0.5 to 1.2 m from the camera, the far one at least
+  1.5 m behind it. A person as the far target is framed MS at 85 to 100 mm (2.4 to 2.8 m away; shot_spec warns when
+  she stands closer). Both targets stay fully in frame for the whole shot.
+- 65 to 100 mm lens, "background softly out of focus" depth; never a melted background.
+- The camera is locked-off in that row: a pull already is the move.
+- Time it like a move: start target sharp, the pull at a named moment over about one second, the end target stays
+  sharp to the end of the row.
+- Uses: the silver cup on the counter, then her face as she decides (the product link); the speaker in the near
+  foreground, then the listener's face as the line hits; Maria sharp in the foreground, then Thomas in the doorway
+  behind her (the reveal); an object of the story (the letter, the second cup), then the face that sees it.
+- Wording (SETUP MS at 85 mm): "One held shot, the camera locked off and perfectly still, 85 mm lens look. In the near foreground, about
+  0.8 m from the camera, the silver cup on the counter is sharp; Maria, 1.6 m behind it, is softly out of focus. At
+  05.00 the focus pulls smoothly over one second from the cup to Maria's face; the cup goes soft and her face stays
+  sharp to the end of the shot."
+- Check it: `scripts/focus_check.py <clip>.mp4 --a x,y,w,h --b x,y,w,h` (boxes as fractions of the frame) shows
+  when sharpness moves from A to B. The first uses are recorded as lessons (test T13).
+
+| Beat | Setup | Camera intention |
+|---|---|---|
+| Opening of a location | WS 28 mm, eye level, everyone in frame (never the ad's first shot, craft.md 1) | slow push-in or slide into the scene |
+| The cruel line | MCU 85 mm on the speaker, over the listener's shoulder | hold, or rack focus to the listener |
+| The lead takes the hit | MCU 85 mm, slightly high, 4:1 light | fast push-in to CU, or slow push-in on the reaction |
+| The attacker leaves | MWS 35 mm, the lead small in the room | slow pull-back |
+| The decision | MCU 85 mm, or MS 85 mm for a focus pull | slow push-in to CU, or rack focus from the product to her face |
+| The after reveal | MS, then CU 85 mm, slightly low, soft 2:1 warm light | lead or tilt up from the cup, then slow push-in |
+| The product | INSERT 100 mm, front side, real size, soft light | slow slide or slow push-in |
 
 Shot Builder (`assets/shot_builder.html`) stays unchanged: for a picture, serve it locally, run the object
 `shot_spec.py --sb` prints and screenshot the 2D view. Never copy its prompt.

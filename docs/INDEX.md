@@ -97,6 +97,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `lessons.json` |  |
 | `lessons.md` | Drama ad lessons |
 | `assets/shot_builder.html` |  |
+| `reference/animated.md` | Animated dramas (3D animated feature-film look) |
 | `reference/blocking_template.md` | Location plan: space, cameras, movement, shots (one file per location visit) |
 | `reference/craft.md` | Craft: hook, characters, shots, light, performance, prompt fixes, rhythm, review |
 | `reference/process.md` | Process: figures, sources, references, Blender sets, reference videos, coverage, edit, tool fixes |
@@ -107,9 +108,12 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `reference/archive/` | old versions, never read during an ad |
 | `scripts/assemble_sync.py` | TV-drama assembly: trims each clip, hard cuts on picture, continuous room tone per location |
 | `scripts/auto_swap.py` | Prepare (and run) word swaps for every word qa_gate calls a REAL ERROR in a raw clip. |
+| `scripts/bag_fix.py` | Remove the handbag from a locked-off shot: the cleaned still (Seedream edit of one frame) is put back only where it |
+| `scripts/bag_fix2.py` | Two cleaned stills for one locked-off shot where a person walks behind the prop: plate A (before they arrive) and plate B |
 | `scripts/blender_set.py` | Build a location as a simple 3D set in Blender and render every camera setup (standing step 4, |
 | `scripts/build_shots_example.py` |  |
 | `scripts/camera_motion.py` | Background motion of a shot, shared by shake_check.py and steady_shots.py. |
+| `scripts/caption_sync.py` | Every burned caption (tmp/<clip>_bold.ass) against the spoken word times (tmp/words/<clip>.json): prints captions |
 | `scripts/cc_comfy.py` | Drama bodies (spoken clips with the scene audio as reference) through Command Center's Comfy address. |
 | `scripts/coffee_shade.py` | Give the visible coffee a darker shade and keep everything else of the generated picture (editor 2026-12-10: |
 | `scripts/consonant_patch.py` | Fix a word Seedance said almost right by replacing only its unvoiced consonants, keeping the speaker's own vowels. |
@@ -117,9 +121,12 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/emotion_check.py` | Emotion check of the dialogue tags before the takes are recorded (reference/craft.md section 5). |
 | `scripts/f0_low.py` | Median pitch of a span by autocorrelation inside a given range (for low male voices the usual estimate jumps an octave). |
 | `scripts/flash_check.py` | Flash frames in a cut: finds shots shorter than <min frames> (default 12 = 0.5 s) in an assembled video. |
+| `scripts/focus_check.py` | Check a focus pull (rack focus, craft.md section 3, R43): does sharpness move from target A to target B, and when? |
+| `scripts/headroom.py` | More headroom in a shot whose head sits too high for the 1:1 crop: the picture moves down by <px>, the band on top |
 | `scripts/hf_prompt.py` | Higgsfield version of a clip prompt: its guide forbids @tags; references are named by attachment order. |
 | `scripts/hf_put.py` | Upload local files to Higgsfield presigned URLs without retyping them. |
 | `scripts/hook_pick.py` | Hook pick (standing step 3, reference/craft.md section 1): list every complete sentence of the script as a |
+| `scripts/insert_pics.py` | insert_pics.py <clip> t0:t1:SRC:src_t0 [...]: picture-only inserts into tmp/<clip>_TV.mp4 (sound stays), frame exact. |
 | `scripts/insert_word.py` | Insert a short word of the approved take into a SILENT gap of a clip (a word the model left out). |
 | `scripts/lesson.py` | Lessons store for drama ads. Source: ../lessons.json; readable copy: ../lessons.md (rewritten on every change). |
 | `scripts/mk_music_example.py` | Music for C20_TAILLE with ElevenLabs Music (editor chose this source on 2026-12-10), three instrumental tracks whose |
@@ -140,8 +147,10 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/shot_spec.py` | Camera setups of one location: distance, lens, angle and light wording, plus a crop and subtitle prediction |
 | `scripts/slit_scan.py` | Slit-scan: see camera shake with your own eyes before steadying a shot. |
 | `scripts/sound_profile.py` | Sound profile of a stretch of speech in 20 ms steps: level, spectral centroid, voicing and pitch. |
+| `scripts/splice_patch.py` | Splice a regenerated patch shot over a span of a clip's _TV file, picture only, aligned to the clip's own speech. |
 | `scripts/steady_shots.py` | Steady the camera of chosen shots of a clip without generating again: the background of each shot is tracked |
 | `scripts/subs_11_check.py` | Check that every burned-in subtitle of a finished clip sits fully inside the 1:1 view (and the 4:5 view). |
+| `scripts/subs_bold.py` | Bold reference-style subtitles for a finished clip (editor's choice B, C20_DRESS_EN, 2026-12-14; lesson in lessons.json). |
 | `scripts/subs_fix.py` | Move subtitles that sit below the 1:1 crop up to y=1467 and split a two-line one into two single lines at the |
 | `scripts/swap_audit.py` | Audit of word swaps: does every swapped stretch still sit at the speaker's own pitch? |
 | `scripts/take_vs_clip.py` | Raw clip against its take, before finish_clip: words with times, cuts, and each speaker's voice. |
