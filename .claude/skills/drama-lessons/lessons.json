@@ -1,5 +1,5 @@
 {
- "next_id": 280,
+ "next_id": 281,
  "lessons": [
   {
    "id": 1,
@@ -6427,7 +6427,7 @@
    "rule": "After a story beat takes the ring off (divorce, the ring slid off), Seedance puts a wedding band back on the man's finger in later clips although KEY PROP says 'a bare ring finger': keep his hands below the frame in every close shot after the removal (a CU or 'the frame ends at his chest, his hands out of frame'), and check every clip's hands for a ring before finishing; a ring in a finished clip is fixed by a crop-in on that shot (crop above the hands, scale back to 480x854) before finish_clip.",
    "why": "The removed ring is a story beat (S13); a ring back on the finger in S14 and S18 contradicts it and the viewer watching for it sees it.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_EHEVERTRAG_DE"
    ],
@@ -6437,6 +6437,11 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20 EHEVERTRAG S14 (C push-in: ring on his left hand, hands on the coat front) and S18 (H: seated, ring on the right hand on the table): both fixed with crop 360x640 from the top, scaled to 480x854"
+    },
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "V21 closing montage: reused S12/S13 product inserts (week 1) put the ring back on his hand after S13; swapped for ring-free inserts (X02 pouch in hand, S10 pouch alone). Check reused inserts for the state they show."
     }
    ]
   },
@@ -6646,6 +6651,25 @@
      "date": "2026-12-14",
      "ad": "C20_EXWIFE",
      "text": "C20_EXWIFE S04_t1 last row: red-faced hard crying from 20.8 s after 'her face burns'; S03 with the same words stayed mild in a wider frame."
+    }
+   ]
+  },
+  {
+   "id": 280,
+   "stage": "qa",
+   "rule": "A small sharp red light in a blurred background (a smoke detector LED) reads as a camera REC dot to viewers: look for it in every shot with a dark background and remove it with a crop-in (about 1.2x, the dot outside the crop) before the subtitles are burned; in prompts name the background objects so no indicator lights appear.",
+   "why": "A review read the red dot as a recording indicator, which breaks the illusion of a scene.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20 EHEVERTRAG S12 insert 7.9-10.9 s: red dot top-left at x 110, y 90 of 480x854; fixed with crop 400x712 at 80,110 on tmp/S12_TV.mp4, subtitles burned again"
     }
    ]
   }
