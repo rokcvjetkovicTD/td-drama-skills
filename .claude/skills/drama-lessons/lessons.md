@@ -125,9 +125,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L215] **Confirmed**: A script line about taking in a belt or clothes plays at a tailor's, shoulders up (the tailor takes in the jacket at shoulders and sleeves), never a belt, waist or mirror shot.  
   Why: Belt, waist and tight clothes are body focus under Meta policy.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG line 64 'Guertel enger machen lassen': editor chose the tailor over the mirror from the brief.
-- [L256] **Confirmed**: An emotional change inside a beat (a brave smile collapsing into tears) happens in ONE continuous shot on camera, with a silent beat of about 2 s for it in the reference audio; never cut from the smile straight to the crying face.  
+- [L256] **Confirmed**: An emotional change between two shots (a brave smile, then tears) is bridged by the silent beat at the START of the second shot (lips pressed, eyes lowering, about 1 to 1.5 s before the crying line): never trim that beat away as a 'pause'. A regenerated one-take of the change is not better: in a crying take Seedance barely moves the lips and the line reads as voice-over (editor, C20 S02_p1 rejected).  
   Why: Editor, C20 2026-12-14: 'S02 at 10 s the cut into the next shot is unconnected because she suddenly cries: connect the continuity of the shot into tears or show the scene differently.'  
-  Seen 1x (C20_DRESS_EN); last: C20 S02_p1: one 10 s take, smile 0-4.5 s, collapse 4-6 s, tears and 'Six weeks' after
+  Seen 1x (C20_DRESS_EN); last: editor: S02 je tam kar VO nastau, ni uredu, prej je bilo boljše samo vezava med kadri ni bila uredu
 - [L257] **Confirmed**: Movement continuity across a cut: when a character leans in (to whisper) in one shot, the next shot keeps her in that same close position and continues the move; she straightens up only on screen, before a wider shot shows them apart.  
   Why: Editor, C20 2026-12-14: 'S10b has no continuity, again an unconnected transition between shots: if she comes closer in the shot before, she stays in the same position and continues the move, as if she whispers to her.'  
   Seen 1x (C20_DRESS_EN); last: C20 S10b_p1: W profile lean-in, X over the shoulder still leaning, straightens at the end
@@ -365,6 +365,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L253] *Candidate*: A shot whose head sits too high for the 1:1 crop (eyes above about 25 percent) gets headroom without regeneration when the top of the frame is out-of-focus background: headroom.py moves the picture down (90 px of 854) and fills the band with the frame's own top rows stretched and blurred, seam blended per frame.  
   Why: C20 S02_p1: eyes at 23 percent, the 1:1 crop cut the top of the head for several seconds.  
   Seen 1x (C20_DRESS_EN); last: C20 S02_p1 after headroom.py: 1:1 PASS, the band reads as blurred street
+- [L261] *Candidate*: Pause trims never take the silent first second of a shot whose face changes emotion (the reaction or collapse beat): mark such pauses as kept in the edit script (KEEP_PAUSE) and check every trimmed join for a face that jumps from one emotion to another.  
+  Why: My v2 trim removed 9.83-10.83 s of S02's crying shot, its silent collapse; the editor saw the smile jump straight into tears and asked for the connection.  
+  Seen 1x (C20_DRESS_EN); last: C20 rough cut v4: S02 untrimmed at 9.83, the collapse beat back, editor note resolved without a new clip
 
 ## Costs and budget
 - [L141] *Candidate*: Higgsfield jobs are outside the router: log each one in costs_higgsfield.csv in the ad folder and in Command Center with td_aicc_cost tool higgsfield and credits (not usd); the router budget and the 50 USD alarm do not count them, so report the project as dollars on Comfy plus credits on Higgsfield.  

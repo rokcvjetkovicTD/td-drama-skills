@@ -1,5 +1,5 @@
 {
- "next_id": 261,
+ "next_id": 262,
  "lessons": [
   {
    "id": 1,
@@ -5933,7 +5933,7 @@
   {
    "id": 256,
    "stage": "scenes",
-   "rule": "An emotional change inside a beat (a brave smile collapsing into tears) happens in ONE continuous shot on camera, with a silent beat of about 2 s for it in the reference audio; never cut from the smile straight to the crying face.",
+   "rule": "An emotional change between two shots (a brave smile, then tears) is bridged by the silent beat at the START of the second shot (lips pressed, eyes lowering, about 1 to 1.5 s before the crying line): never trim that beat away as a 'pause'. A regenerated one-take of the change is not better: in a crying take Seedance barely moves the lips and the line reads as voice-over (editor, C20 S02_p1 rejected).",
    "why": "Editor, C20 2026-12-14: 'S02 at 10 s the cut into the next shot is unconnected because she suddenly cries: connect the continuity of the shot into tears or show the scene differently.'",
    "status": "confirmed",
    "seen": 1,
@@ -5946,7 +5946,15 @@
      "date": "2026-12-14",
      "ad": "C20_DRESS_EN",
      "text": "C20 S02_p1: one 10 s take, smile 0-4.5 s, collapse 4-6 s, tears and 'Six weeks' after"
+    },
+    {
+     "date": "2026-12-14",
+     "ad": "",
+     "text": "editor: S02 je tam kar VO nastau, ni uredu, prej je bilo boljše samo vezava med kadri ni bila uredu"
     }
+   ],
+   "history": [
+    "An emotional change inside a beat (a brave smile collapsing into tears) happens in ONE continuous shot on camera, with a silent beat of about 2 s for it in the reference audio; never cut from the smile straight to the crying face."
    ]
   },
   {
@@ -6022,6 +6030,25 @@
      "date": "2026-12-14",
      "ad": "C20_DRESS_EN",
      "text": "C20 S05a: whisper reads 'Your blood is fine, Sarah', no ElevenLabs voice inside the phrase"
+    }
+   ]
+  },
+  {
+   "id": 261,
+   "stage": "edit",
+   "rule": "Pause trims never take the silent first second of a shot whose face changes emotion (the reaction or collapse beat): mark such pauses as kept in the edit script (KEEP_PAUSE) and check every trimmed join for a face that jumps from one emotion to another.",
+   "why": "My v2 trim removed 9.83-10.83 s of S02's crying shot, its silent collapse; the editor saw the smile jump straight into tears and asked for the connection.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 rough cut v4: S02 untrimmed at 9.83, the collapse beat back, editor note resolved without a new clip"
     }
    ]
   }
