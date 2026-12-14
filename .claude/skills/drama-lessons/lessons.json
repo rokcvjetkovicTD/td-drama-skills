@@ -1,5 +1,5 @@
 {
- "next_id": 249,
+ "next_id": 262,
  "lessons": [
   {
    "id": 1,
@@ -5664,7 +5664,7 @@
   {
    "id": 242,
    "stage": "edit",
-   "rule": "Pause trims in the edit are planned from the subtitle rows (logs/<clip>_subs.log), not from silence in the sound: Seedance's generated audio fills every pause with ambience, breaths and gasps, so no pause is ever 26 dB quiet. Cut only at a shot change inside the pause, try every shot change in it and keep the one that removes most, keep 0.2 s after the line and 0.2 s before the next, and keep 1.2 to 2 s after a hit line.",
+   "rule": "Pause trims in the edit are planned from where speech is: the union of the subtitle rows (logs/<clip>_subs.log) and the recogniser's spoken words (tmp/words/<clip>.json), never from silence in the sound (Seedance's generated audio fills every pause with ambience, breaths and gasps) and never from the rows alone (a row can end 0.9 s before the word does, L247). Cut only at a shot change inside the pause, try every shot change in it and keep the one that removes most, keep 0.2 s after the line and 0.2 s before the next, and keep 1.2 to 2 s after a hit line.",
    "why": "An energy-based pause finder found almost nothing to trim in 20 clips; with subtitle rows it trimmed 13 pauses (up to 2.5 s) without clipping a word.",
    "status": "candidate",
    "seen": 1,
@@ -5678,6 +5678,9 @@
      "ad": "C20_DRESS_EN",
      "text": "C20 rough cut v2: S01 hit pause 4.9 s kept at 2.45 s, S10b 2.5 s pause cut to 0.4 s, sync 0.00 at all 35 joins"
     }
+   ],
+   "history": [
+    "Pause trims in the edit are planned from the subtitle rows (logs/<clip>_subs.log), not from silence in the sound: Seedance's generated audio fills every pause with ambience, breaths and gasps, so no pause is ever 26 dB quiet. Cut only at a shot change inside the pause, try every shot change in it and keep the one that removes most, keep 0.2 s after the line and 0.2 s before the next, and keep 1.2 to 2 s after a hit line."
    ]
   },
   {
@@ -5777,6 +5780,253 @@
   },
   {
    "id": 248,
+   "stage": "qa",
+   "rule": "A name the recogniser hears wrong ('Mikkel' for 'Michael') is not swapped: keep Seedance's own lip-synced word unless the editor hears it wrong. A word swap must replace the whole original word: transcribe a window from 1 s before to 1 s after the patch and listen for a doubled word, because an ElevenLabs name can sound English and lower, and a patch that starts late leaves the original word audible next to it.",
+   "why": "The editor heard 'Michael' twice, once lower and English, and asked to keep only the original lip-synced voice.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20_EHEVERTRAG S04 ~6 s: patch at 6.86 s missed Seedance's word starting at 6.66 s; removed the name patch, kept the original."
+    }
+   ]
+  },
+  {
+   "id": 249,
+   "stage": "qa",
+   "rule": "Subtitle rows from drama-ad's subs.py can sit seconds away from the speech (C20 S10a: a row at 0.10-7.10 s for speech at 5.9-10.9 s; S10c: a row ending 0.9 s before '2.0' ends). Never time captions or plan cuts from the rows alone: subs_bold.py now matches each row's words by TEXT to the recogniser's words (cached in tmp/words/<clip>.json) and starts every caption on its first spoken word; make_edl-style pause trims use the union of rows and spoken words. After any re-burn run caption_sync.py <clips> (0.35 s tolerance).",
+   "why": "Captions up to 6 s early in S10a, 0.4-1.6 s early across most clips, and one cut through 'two point oh' ('Coffee 2.1 cups') in rough cut v2.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 rough cut v3: all 20 clips plus patches pass caption_sync, whisper of the cut reads 'Coffee 2.0. One cup' and 'Your blood is fine'"
+    }
+   ]
+  },
+  {
+   "id": 250,
+   "stage": "prompts",
+   "rule": "A whispered or close line between two people is staged as a close two-shot in profile with both faces fully visible, followed by over-the-shoulder shots, never as an over-the-shoulder shot where the speaker's face sits at the frame edge: there Seedance moved the listener's lips to the speaker's words. Write in CHARACTERS that the listener 'never speaks: her lips stay closed'.",
+   "why": "C20 S10b t1: Charlotte mouthed Sarah's 'Okay, but keep it between us' in an OTS with Sarah's profile cut by the frame edge.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 S10b_p1 (W profile two-shot, X and Y over the shoulder): speech on the right person, shift 0.000 s"
+    }
+   ]
+  },
+  {
+   "id": 251,
+   "stage": "qa",
+   "rule": "Before a picture-only splice of a regenerated shot, compare the patch's spoken word times with its reference audio: Seedance can stretch a short patch's speech (C20 S10d_p1: 0.75 s late after the first word). Then the cross-correlation cannot find it inside the patch and the lips land off; use the patch WITH its own sound as its own edit-list entry (TV-treated with tvdialog.py, captioned with subs_bold.py) instead.",
+   "why": "S10d_p1 measured shift +0.40 s within a 0.67 s search window while whisper showed +0.75 s.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 rough cut v3: S10d, S10d_p1, S10d as three entries, sync 0.00 s, whisper reads the sentence whole"
+    }
+   ]
+  },
+  {
+   "id": 252,
+   "stage": "tools",
+   "rule": "A stray prop in a locked-off shot (a handbag on an empty chair) is removed without a new clip: one Seedream edit of one frame ('remove only the bag, change nothing else', about 0.04 dollars), then bag_fix.py <clip> <plate> <spans> puts the cleaned still back only where it differs from that frame (largest blob plus neighbours, soft edge, per-frame colour match from a ring). Check 'change inside the mask' stays under about 9 and look at a frame before and after; raise the mask with BAG_TH=28 when part of the prop is left.",
+   "why": "Editor: the bag on the empty chair makes no sense, remove it entirely; it hung in 5 cafe shots.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 S06b wide and two-shot, S06c wide, S06d two-shot, S06f wide: bag gone, 1:1 pass"
+    }
+   ]
+  },
+  {
+   "id": 253,
+   "stage": "edit",
+   "rule": "A shot whose head sits too high for the 1:1 crop (eyes above about 25 percent) gets headroom without regeneration when the top of the frame is out-of-focus background: headroom.py moves the picture down (90 px of 854) and fills the band with the frame's own top rows stretched and blurred, seam blended per frame.",
+   "why": "C20 S02_p1: eyes at 23 percent, the 1:1 crop cut the top of the head for several seconds.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 S02_p1 after headroom.py: 1:1 PASS, the band reads as blurred street"
+    }
+   ]
+  },
+  {
+   "id": 254,
+   "stage": "scenes",
+   "rule": "Check the first 0.3 s of every clip for the tail of the previous clip's last word (an 's' of 'works' leaked from the take into the next scene's audio and was voiced again by Seedance): start the clip's edit entry after it (C20 S05b in at 0.25 s).",
+   "why": "Editor heard a repeated 's' at the start of S05b.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 S05b: 0.02-0.20 s high-band burst, entry from 0.25 s, whisper of the cut reads 'Nothing works. You are past forty'"
+    }
+   ]
+  },
+  {
+   "id": 255,
+   "stage": "prompts",
+   "rule": "A conversation is two people talking TO EACH OTHER: face to face, coverage in over-the-shoulder shots and profile two-shots, never both standing side by side towards the camera with one of them lecturing into the lens. Keep the speaker's own singles where she talks about the product (the CTA), and still keep the other person in the scene with reaction or over-the-shoulder shots.",
+   "why": "Editor, C20 2026-12-14: 'take S10d as the example: a conversation between them, not a lecture into the camera with a woman beside her; fix the earlier scenes so the conversation flows naturally, and keep the looks at her when she talks about the product.'",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 S10b_p1, S10c_p1, S10d_p1 regenerated as W profile two-shot plus X and Y over-the-shoulder setups"
+    }
+   ]
+  },
+  {
+   "id": 256,
+   "stage": "scenes",
+   "rule": "An emotional change inside a beat (a brave smile collapsing into tears) happens in ONE continuous shot on camera, with a silent beat of about 2 s for it in the reference audio; never cut from the smile straight to the crying face.",
+   "why": "Editor, C20 2026-12-14: 'S02 at 10 s the cut into the next shot is unconnected because she suddenly cries: connect the continuity of the shot into tears or show the scene differently.'",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 S02_p1: one 10 s take, smile 0-4.5 s, collapse 4-6 s, tears and 'Six weeks' after"
+    }
+   ]
+  },
+  {
+   "id": 257,
+   "stage": "scenes",
+   "rule": "Movement continuity across a cut: when a character leans in (to whisper) in one shot, the next shot keeps her in that same close position and continues the move; she straightens up only on screen, before a wider shot shows them apart.",
+   "why": "Editor, C20 2026-12-14: 'S10b has no continuity, again an unconnected transition between shots: if she comes closer in the shot before, she stays in the same position and continues the move, as if she whispers to her.'",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 S10b_p1: W profile lean-in, X over the shoulder still leaning, straightens at the end"
+    }
+   ]
+  },
+  {
+   "id": 258,
+   "stage": "prompts",
+   "rule": "Name the size of every held drink: 'a slim champagne flute of normal real-life size, about as tall as her hand'. Seedance makes a raised wine glass oversized (bowl as big as the head) in wide shots; for a fix, edit the first frame with Seedream to the right size and generate the shot from that frame.",
+   "why": "Editor, C20 2026-12-14: 'the glass at the end is far too big for this scene, make it natural size for this shot' (rough cut v2 at 6:15).",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 S10d_p2 from the edited frame: flute at natural size"
+    }
+   ]
+  },
+  {
+   "id": 259,
+   "stage": "qa",
+   "rule": "Never put footage of a talking person over other words, even in a wide shot with small faces: the editor sees the lips. Reuse a wide only where the person is silent; otherwise regenerate the shot lip-synced to the clip's own sound (5 s, about 0.5 dollars).",
+   "why": "Editor, C20 2026-12-14: 'S06d the wide shot is great but not lip-synced correctly, fix it' (S06b's wide laid over S06d's line).",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 S06d_p1 from the cleaned wide frame, spliced with shift -0.07 s"
+    }
+   ]
+  },
+  {
+   "id": 260,
+   "stage": "script",
+   "rule": "UK scripts: the GP idiom 'your bloods are fine' was changed by the editor to 'Your blood is fine'. Flag 'bloods' at stage 1; in a finished clip the speaker's own 'is' (from 'Everything is') replaced 'z are' with phoneme_fix.py, recognised at 0.98.",
+   "why": "Editor, C20 2026-12-14: 'S05a correction: your blood is fine'.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 S05a: whisper reads 'Your blood is fine, Sarah', no ElevenLabs voice inside the phrase"
+    }
+   ]
+  },
+  {
+   "id": 261,
    "stage": "workflow",
    "rule": "Name characters by their role first in everything the editor sees (file names, tables, updates): Wife, Husband, Fiancee, Friend, Boss, Colleague1 and so on, with the first name second (sheets/Wife_Emma_before.png, 'the wife (Emma)'). lines.json, voices.json and the prompts keep the first names, because the dialogue speaks them.",
    "why": "With nine first names the editor cannot tell at a glance who is who in files and updates; roles are traceable without the cast list.",

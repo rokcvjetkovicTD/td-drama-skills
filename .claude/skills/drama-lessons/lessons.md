@@ -9,7 +9,7 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L207] **Confirmed**: Submitting an AICC drama to Command Center: td_upload_link needs kind (final), intro and the whole shot list from 0 to the end without gaps (first shot of each generation with prompt up to 3000 characters, model, refs, settings); then PUT the file, then the timeline strip (144x256 frames, 10 a row) to the 'pictures' address. Build the list from the edit list with tmp/build_shots.py of C20_FUENFZIG (entry times frame-exact, patch shots by clip time). td_edit and the package are not offered by the AICC endpoint.  
   Why: Without the shot list the upload is refused; finding the format by trial costs several calls.  
   Seen 2x (C20_FUENFZIG, C20_TAILLE); last: C20_TAILLE 2026-12-10: sent by curl to /api/aicc/call with the payload file ({tool: td_upload_link, args}), 200 at the first try; 188 shots, 39 generations, strip of 188 pictures. Builder with pace-map time mapping and cut snapping: scripts/build_shots_example.py. Detect cuts as isolated spikes (diff > 12 and > 2.2x its neighbours), or fast motion makes false shots.
-- [L248] **Confirmed**: Name characters by their role first in everything the editor sees (file names, tables, updates): Wife, Husband, Fiancee, Friend, Boss, Colleague1 and so on, with the first name second (sheets/Wife_Emma_before.png, 'the wife (Emma)'). lines.json, voices.json and the prompts keep the first names, because the dialogue speaks them.  
+- [L261] **Confirmed**: Name characters by their role first in everything the editor sees (file names, tables, updates): Wife, Husband, Fiancee, Friend, Boss, Colleague1 and so on, with the first name second (sheets/Wife_Emma_before.png, 'the wife (Emma)'). lines.json, voices.json and the prompts keep the first names, because the dialogue speaks them.  
   Why: With nine first names the editor cannot tell at a glance who is who in files and updates; roles are traceable without the cast list.  
   Seen 1x (C20_EXWIFE); last: Editor, 2026-12-14: 'pri poimenovanju uporabi raje husband, wife, sister itd, za lažjo sledljivost zame'.
 - [L179] *Candidate*: After a context summary or a new working day, reload drama-lessons and run lesson.py show for the stage before writing prompts: the summary and preflight do not carry the confirmed lessons. Then audit the prepared prompts against them before the price is shown.  
@@ -23,6 +23,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L247] **Confirmed**: When the brief's weeks montage asks for body-focus shots (her top flatter over her middle, jeans closing) and the editor picks 'as the brief' at the stage 1 flags, make it as the brief says: flag the Meta body-focus risk once, keep the clip prompts free of filter words, show it clothed and briefly, and name the risk in report.md.  
   Why: Without the flag the editor does not know the ad may be refused; without the editor's pick we would silently replace a brief beat with the show-instead option.  
   Seen 1x (C20_EXWIFE); last: Stage 1 flags: editor chose 'Kot brief' over the show-instead option (face, cup, coat) for the Week 1/2/4 montage.
+- [L260] *Candidate*: UK scripts: the GP idiom 'your bloods are fine' was changed by the editor to 'Your blood is fine'. Flag 'bloods' at stage 1; in a finished clip the speaker's own 'is' (from 'Everything is') replaced 'z are' with phoneme_fix.py, recognised at 0.98.  
+  Why: Editor, C20 2026-12-14: 'S05a correction: your blood is fine'.  
+  Seen 1x (C20_DRESS_EN); last: C20 S05a: whisper reads 'Your blood is fine, Sarah', no ElevenLabs voice inside the phrase
 
 ## Reference video (remix)
 - [L213] **Confirmed**: In an iteration remix (ITER task), the brief's new look wins over the reference's place style: take only story beats, pacing and character types from the winner; places, season and colour palette come from the brief.  
@@ -125,6 +128,15 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L215] **Confirmed**: A script line about taking in a belt or clothes plays at a tailor's, shoulders up (the tailor takes in the jacket at shoulders and sleeves), never a belt, waist or mirror shot.  
   Why: Belt, waist and tight clothes are body focus under Meta policy.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG line 64 'Guertel enger machen lassen': editor chose the tailor over the mirror from the brief.
+- [L256] **Confirmed**: An emotional change inside a beat (a brave smile collapsing into tears) happens in ONE continuous shot on camera, with a silent beat of about 2 s for it in the reference audio; never cut from the smile straight to the crying face.  
+  Why: Editor, C20 2026-12-14: 'S02 at 10 s the cut into the next shot is unconnected because she suddenly cries: connect the continuity of the shot into tears or show the scene differently.'  
+  Seen 1x (C20_DRESS_EN); last: C20 S02_p1: one 10 s take, smile 0-4.5 s, collapse 4-6 s, tears and 'Six weeks' after
+- [L257] **Confirmed**: Movement continuity across a cut: when a character leans in (to whisper) in one shot, the next shot keeps her in that same close position and continues the move; she straightens up only on screen, before a wider shot shows them apart.  
+  Why: Editor, C20 2026-12-14: 'S10b has no continuity, again an unconnected transition between shots: if she comes closer in the shot before, she stays in the same position and continues the move, as if she whispers to her.'  
+  Seen 1x (C20_DRESS_EN); last: C20 S10b_p1: W profile lean-in, X over the shoulder still leaning, straightens at the end
+- [L254] *Candidate*: Check the first 0.3 s of every clip for the tail of the previous clip's last word (an 's' of 'works' leaked from the take into the next scene's audio and was voiced again by Seedance): start the clip's edit entry after it (C20 S05b in at 0.25 s).  
+  Why: Editor heard a repeated 's' at the start of S05b.  
+  Seen 1x (C20_DRESS_EN); last: C20 S05b: 0.02-0.20 s high-band burst, entry from 0.25 s, whisper of the cut reads 'Nothing works. You are past forty'
 
 ## Seedance prompts
 - [L197] **Confirmed**: Coffee liquid that is visible in a cup is always quite dark, brown-black; foam on top may be only slightly lighter brown. Write 'dark brown-black coffee with a thin layer of slightly lighter brown foam' in every prompt that shows the drink; never 'milky', 'light-brown' or 'creamy' as a colour.  
@@ -133,6 +145,12 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L225] **Confirmed**: German market: a married man's wedding band is on his RIGHT ring finger; write 'plain gold wedding band on his right ring finger' in every prompt it shows in, and give a ring scene its own close-up reference image.  
   Why: Germans wear the wedding ring on the right hand; the left hand looks foreign to the viewer.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG: the sheets showed it on the left; editor agreed to fix it in prompts and a ring reference.
+- [L255] **Confirmed**: A conversation is two people talking TO EACH OTHER: face to face, coverage in over-the-shoulder shots and profile two-shots, never both standing side by side towards the camera with one of them lecturing into the lens. Keep the speaker's own singles where she talks about the product (the CTA), and still keep the other person in the scene with reaction or over-the-shoulder shots.  
+  Why: Editor, C20 2026-12-14: 'take S10d as the example: a conversation between them, not a lecture into the camera with a woman beside her; fix the earlier scenes so the conversation flows naturally, and keep the looks at her when she talks about the product.'  
+  Seen 1x (C20_DRESS_EN); last: C20 S10b_p1, S10c_p1, S10d_p1 regenerated as W profile two-shot plus X and Y over-the-shoulder setups
+- [L258] **Confirmed**: Name the size of every held drink: 'a slim champagne flute of normal real-life size, about as tall as her hand'. Seedance makes a raised wine glass oversized (bowl as big as the head) in wide shots; for a fix, edit the first frame with Seedream to the right size and generate the shot from that frame.  
+  Why: Editor, C20 2026-12-14: 'the glass at the end is far too big for this scene, make it natural size for this shot' (rough cut v2 at 6:15).  
+  Seen 1x (C20_DRESS_EN); last: C20 S10d_p2 from the edited frame: flute at natural size
 - [L21] *Candidate*: When a line is spoken by someone who 'looks at' another person, Seedance may show the POV (what she looks at) instead of the speaker. Write in the storyboard row: 'Vanessa is on screen, face visible, while she speaks; the POV of the belly comes only after her line'.  
   Why: The checklist needs the speaker on screen while speaking.  
   Seen 1x (C20_TAILLE); last: C20_TAILLE S01_t4: during Vanessa's line the clip showed Maria's belly and Thomas, never Vanessa.
@@ -199,6 +217,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L240] *Candidate*: A heavy lead who SITS (armchair, visitor's chair) comes back framed to the waist in an MCU, his belly in the middle of the frame (Meta body focus); at a desk it stays hidden. For a seated heavy lead use a CU setup ('close-up of his face, the frame ends just below his chin and collar') or keep a desk or table edge in the lower third, and write it in the row.  
   Why: Two clips failed on body focus in the same way and need paid patch shots.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG S04 rows B and E (visitor's chair) and S07 rows B (armchair): grey sweater over the belly filled the lower half; S01-S02 at the glass desk were fine.
+- [L250] *Candidate*: A whispered or close line between two people is staged as a close two-shot in profile with both faces fully visible, followed by over-the-shoulder shots, never as an over-the-shoulder shot where the speaker's face sits at the frame edge: there Seedance moved the listener's lips to the speaker's words. Write in CHARACTERS that the listener 'never speaks: her lips stay closed'.  
+  Why: C20 S10b t1: Charlotte mouthed Sarah's 'Okay, but keep it between us' in an OTS with Sarah's profile cut by the frame edge.  
+  Seen 1x (C20_DRESS_EN); last: C20 S10b_p1 (W profile two-shot, X and Y over the shoulder): speech on the right person, shift 0.000 s
 
 ## Checking clips (speech, picture, 4:5)
 - [L186] **Confirmed**: A self-review list is a list of candidates, not of faults: before any paid fix show the editor the old place and ask whether it needs fixing at all. A reverse shot of a person against the dark side of a night scene (garden behind her) is fine for the editor when the placement is right.  
@@ -222,6 +243,12 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L241] **Confirmed**: After every clip measure each speaker's loudness (ebur128 on their spans): a speaker who stands behind another person comes back quiet and distant (Kai 4.5 LU under Maria in S05). Bring a speaker more than about 1.5 LU off the others up with a voice-only gain: demucs --two-stems=vocals, raise only the vocals in that span (about +3.5 dB, +2.5 dB at 3 kHz, +1.5 dB at 220 Hz), remix with no_vocals, remux; the room stays as it was.  
   Why: The editor heard it at once: a quiet, unfocused voice reads as standing far away and does not fit the scene.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG S05: editor 'glas moskega ki stoji za bivso zeno pretih in ne fokusiran ... naj bo razlocen in v ospredju'; fixed from -19.6 to -15.2 LUFS (Maria -15.6).
+- [L248] **Confirmed**: A name the recogniser hears wrong ('Mikkel' for 'Michael') is not swapped: keep Seedance's own lip-synced word unless the editor hears it wrong. A word swap must replace the whole original word: transcribe a window from 1 s before to 1 s after the patch and listen for a doubled word, because an ElevenLabs name can sound English and lower, and a patch that starts late leaves the original word audible next to it.  
+  Why: The editor heard 'Michael' twice, once lower and English, and asked to keep only the original lip-synced voice.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG S04 ~6 s: patch at 6.86 s missed Seedance's word starting at 6.66 s; removed the name patch, kept the original.
+- [L259] **Confirmed**: Never put footage of a talking person over other words, even in a wide shot with small faces: the editor sees the lips. Reuse a wide only where the person is silent; otherwise regenerate the shot lip-synced to the clip's own sound (5 s, about 0.5 dollars).  
+  Why: Editor, C20 2026-12-14: 'S06d the wide shot is great but not lip-synced correctly, fix it' (S06b's wide laid over S06d's line).  
+  Seen 1x (C20_DRESS_EN); last: C20 S06d_p1 from the cleaned wide frame, spliced with shift -0.07 s
 - [L64] *Candidate*: In a voice-over clip (speaker on screen with her mouth closed), fix every wrong word with drama-ad's word swap, even 5 or 6 in one clip, instead of regenerating; swaps are invisible there because no lip-sync has to match. Never lay the whole ElevenLabs VO track instead (team Never rule).  
   Why: Seedance re-voices long VO monologues and changes several words per clip; a regeneration costs the full clip and the errors come back, while swaps cost nothing  
   Seen 2x (C20_TAILLE_DE); last: C20_TAILLE_DE S07_t1 (VO montage): 7 wrong words (saß, Küchentheke, fiel, anzumachen, tat, ließ, andere) swapped from the take in one pass, SPEECH OK, nothing visible
@@ -279,6 +306,12 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L245] *Candidate*: Check continuity of posture between a clip's wide shot and its close shots: Seedance can stand a seated character up in the wide. Fix without a new generation by putting the same setup's wide from a sibling clip of the same location over that stretch (faces are too small there for lips to read) and keep the sound.  
   Why: A character who stands in the wide and sits in the close shots on both sides breaks the scene.  
   Seen 1x (C20_DRESS_EN); last: C20 S06d 3.88-8.08: Emma standing in the wide, covered with the S06b wide (Emma seated), 1:1 pass
+- [L249] *Candidate*: Subtitle rows from drama-ad's subs.py can sit seconds away from the speech (C20 S10a: a row at 0.10-7.10 s for speech at 5.9-10.9 s; S10c: a row ending 0.9 s before '2.0' ends). Never time captions or plan cuts from the rows alone: subs_bold.py now matches each row's words by TEXT to the recogniser's words (cached in tmp/words/<clip>.json) and starts every caption on its first spoken word; make_edl-style pause trims use the union of rows and spoken words. After any re-burn run caption_sync.py <clips> (0.35 s tolerance).  
+  Why: Captions up to 6 s early in S10a, 0.4-1.6 s early across most clips, and one cut through 'two point oh' ('Coffee 2.1 cups') in rough cut v2.  
+  Seen 1x (C20_DRESS_EN); last: C20 rough cut v3: all 20 clips plus patches pass caption_sync, whisper of the cut reads 'Coffee 2.0. One cup' and 'Your blood is fine'
+- [L251] *Candidate*: Before a picture-only splice of a regenerated shot, compare the patch's spoken word times with its reference audio: Seedance can stretch a short patch's speech (C20 S10d_p1: 0.75 s late after the first word). Then the cross-correlation cannot find it inside the patch and the lips land off; use the patch WITH its own sound as its own edit-list entry (TV-treated with tvdialog.py, captioned with subs_bold.py) instead.  
+  Why: S10d_p1 measured shift +0.40 s within a 0.67 s search window while whisper showed +0.75 s.  
+  Seen 1x (C20_DRESS_EN); last: C20 rough cut v3: S10d, S10d_p1, S10d as three entries, sync 0.00 s, whisper reads the sentence whole
 
 ## Sound and edit
 - [L192] **Confirmed**: Sound design in the edit list goes through scripts/assemble_sync.py: spots for accents (place by the MOMENT minus the sound's own peak time), 'beds' for a looped tension bed ducked under the voices, rooms for tones. Measure every generated sound before it is placed: ElevenLabs booms, swells and drones come with all their energy under 150 Hz, which a phone speaker does not play; add harmonics of the low band in 170 to 1400 Hz (soft saturation without the fundamental, scripts/sfx_prep_example.py) until 150 to 400 Hz carries about a quarter of the energy, and even out a bed's level before it loops. After the build compare with the cut before: transcript the same at every accent, speech band level unchanged, and look for stretches of digital silence in the clips (a shot with no sound at all needs tone and life).  
@@ -326,12 +359,15 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L236] *Candidate*: finish_clip.sh's tail must cover the clip's last storyboard row: when a clip ends on a reaction row after the last word (a hit's CU), give tail = clip length minus the last word's end (about 2.5 to 3 s), not the default 1.5 s, or the reaction is cut to a few frames.  
   Why: R21 asks 1.5 to 3 s for every hit's reaction; a 1.5 s tail left 0.4 s of it.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG S01: tail 1.5 cut Thomas's reaction CU at 23.8 s; tail 2.8 kept it whole (25.1 s).
-- [L242] *Candidate*: Pause trims in the edit are planned from the subtitle rows (logs/<clip>_subs.log), not from silence in the sound: Seedance's generated audio fills every pause with ambience, breaths and gasps, so no pause is ever 26 dB quiet. Cut only at a shot change inside the pause, try every shot change in it and keep the one that removes most, keep 0.2 s after the line and 0.2 s before the next, and keep 1.2 to 2 s after a hit line.  
+- [L242] *Candidate*: Pause trims in the edit are planned from where speech is: the union of the subtitle rows (logs/<clip>_subs.log) and the recogniser's spoken words (tmp/words/<clip>.json), never from silence in the sound (Seedance's generated audio fills every pause with ambience, breaths and gasps) and never from the rows alone (a row can end 0.9 s before the word does, L247). Cut only at a shot change inside the pause, try every shot change in it and keep the one that removes most, keep 0.2 s after the line and 0.2 s before the next, and keep 1.2 to 2 s after a hit line.  
   Why: An energy-based pause finder found almost nothing to trim in 20 clips; with subtitle rows it trimmed 13 pauses (up to 2.5 s) without clipping a word.  
   Seen 1x (C20_DRESS_EN); last: C20 rough cut v2: S01 hit pause 4.9 s kept at 2.45 s, S10b 2.5 s pause cut to 0.4 s, sync 0.00 at all 35 joins
 - [L246] *Candidate*: When the last shot of one clip and the first shot of the next clip of the same location are the same person in the same setup (A to A), and neither can be cut off, punch in to about 122 percent (crop 0.82, top 0.03) on the first shot of the second clip: it reads as a push for emphasis, not a jump. Check 1:1 after it.  
   Why: An A to A join in the same framing is a jump cut; the lines on both sides keep the shots from being cut away.  
   Seen 1x (C20_DRESS_EN); last: C20 S06a to S06b and S06c to S06d (Emma MCU to Emma MCU), crop_span 0.82 0.03, 1:1 pass
+- [L253] *Candidate*: A shot whose head sits too high for the 1:1 crop (eyes above about 25 percent) gets headroom without regeneration when the top of the frame is out-of-focus background: headroom.py moves the picture down (90 px of 854) and fills the band with the frame's own top rows stretched and blurred, seam blended per frame.  
+  Why: C20 S02_p1: eyes at 23 percent, the 1:1 crop cut the top of the head for several seconds.  
+  Seen 1x (C20_DRESS_EN); last: C20 S02_p1 after headroom.py: 1:1 PASS, the band reads as blurred street
 
 ## Costs and budget
 - [L141] *Candidate*: Higgsfield jobs are outside the router: log each one in costs_higgsfield.csv in the ad folder and in Command Center with td_aicc_cost tool higgsfield and credits (not usd); the router budget and the 50 USD alarm do not count them, so report the project as dollars on Comfy plus credits on Higgsfield.  
@@ -402,3 +438,6 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L243] *Candidate*: Edit-list in and out times are written with math.floor(frames/24*1e5)/1e5, never round(x, 4): a rounded-up out time makes assemble_sync take one frame of the next shot, a one-frame flash and a 1-frame sync offset at the join.  
   Why: round(235/24, 4) = 9.7917 and ceil(9.7917*24) = 236, the first frame of the next shot.  
   Seen 1x (C20_DRESS_EN); last: C20 rough cut v2 first build: 4 trim joins 0.04 s apart; after floor all 35 joins 0.00 s
+- [L252] *Candidate*: A stray prop in a locked-off shot (a handbag on an empty chair) is removed without a new clip: one Seedream edit of one frame ('remove only the bag, change nothing else', about 0.04 dollars), then bag_fix.py <clip> <plate> <spans> puts the cleaned still back only where it differs from that frame (largest blob plus neighbours, soft edge, per-frame colour match from a ring). Check 'change inside the mask' stays under about 9 and look at a frame before and after; raise the mask with BAG_TH=28 when part of the prop is left.  
+  Why: Editor: the bag on the empty chair makes no sense, remove it entirely; it hung in 5 cafe shots.  
+  Seen 1x (C20_DRESS_EN); last: C20 S06b wide and two-shot, S06c wide, S06d two-shot, S06f wide: bag gone, 1:1 pass
