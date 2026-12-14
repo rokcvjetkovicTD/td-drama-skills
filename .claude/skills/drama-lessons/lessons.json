@@ -1,5 +1,5 @@
 {
- "next_id": 282,
+ "next_id": 284,
  "lessons": [
   {
    "id": 1,
@@ -6695,6 +6695,44 @@
      "date": "2026-12-14",
      "ad": "C20_TRAKTOR_DE",
      "text": "Editor, 2026-12-14: 'dobili smo navodilo da uporabljamo samo se happywan za generacijo video, 480p latest model'. Schema read through Command Center the same day; wan/happywan-prime also exists (estimate about 36 percent dearer), the task's comfy.py offers wan/happywan."
+    }
+   ]
+  },
+  {
+   "id": 282,
+   "stage": "edit",
+   "rule": "Mark every time jump of a transformation story with a small caption in the edit ('WOCHE 3': a dark pill, white letter-spaced Inter SemiBold, about 1.9 s with 0.25 s fades, at about 23 percent height inside 1:1, or below the face at about 50 percent when the face sits high); without it the after-face reads as a new actor.",
+   "why": "A review read S13 to S14 as a recast and the ring scene as minutes after Michael's speech; the editor said yes to captions.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20 EHEVERTRAG RC v3: Woche 2 (S13 18.75 s), Woche 3 (S14, below Jens's face), Woche 4 (S15), Woche 6 (S17); editor 2026-12-14: 'dodaj napise tednov'"
+    }
+   ]
+  },
+  {
+   "id": 283,
+   "stage": "edit",
+   "rule": "A line that points at an object ('dafuer', 'das hier') needs that object on screen before the line: move the insert that shows it (a hand-over) in front of the line, picture only over the speaker's silent lead, and take it out of any later montage so it is not seen twice.",
+   "why": "Jens asked 'und dafuer gibst du es aus?' 17 s before the pouch appeared; the review found no referent and the editor agreed to move the hand-over.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20 EHEVERTRAG S20: X02 hand-over 0.4-2.2 s laid over S20 2.63-4.46 (Jens silent), V21 rebuilt without it (X04 at 0.8x with optical flow to fill 2 s); editor 2026-12-14: 'premakni predajo'"
     }
    ]
   }
