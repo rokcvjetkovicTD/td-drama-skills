@@ -18,6 +18,7 @@ m = np.isin(lab, keep).astype(np.uint8); ys, xs = np.nonzero(m); x, y, w, h, are
 m = cv2.dilate(m, np.ones((9, 9), np.uint8)); m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
 mf = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 3)[..., None]
 ring = (cv2.dilate(m, np.ones((21, 21), np.uint8)) - m).astype(bool)
+hole = cv2.dilate(((d > TH) & (cv2.dilate(m, np.ones((3, 3), np.uint8)) > 0)).astype(np.uint8), np.ones((5, 5), np.uint8))
 print(f'{c} {name}: bag box x{x} y{y} {w}x{h}, {area} px')
 cv2.imwrite(f'tmp/bag/{c}_{name}_mask.png', (mf[..., 0] * 255).astype(np.uint8))
 fps = 24; ranges = [(round(a * fps), round(b * fps)) for a, b in spans]
@@ -33,7 +34,15 @@ while True:
         shift = f[ring].mean(axis=0) - plate[ring].mean(axis=0)      # the frame's light at this moment
         p = np.clip(plate + shift, 0, 255)
         var.append(np.abs(f - ref)[m.astype(bool)].mean())
-        f = f * (1 - mf) + p * mf
+        comp = f * (1 - mf) + p * mf
+        rd = np.abs(f - ref)[ring].mean()                             # someone walks by the bag: the plate would erase them
+        wgt = float(np.clip((rd - 6) / 8, 0, 1)) if os.environ.get('BAG_MODE') == 'auto' else 0.0
+        if wgt > 0:                                                   # fill the bag's own outline from this frame instead
+            ip = cv2.inpaint(f.astype(np.uint8), hole, 4, cv2.INPAINT_TELEA).astype(np.float32)
+            hf = cv2.GaussianBlur(hole.astype(np.float32), (0, 0), 1.5)[..., None]
+            ipc = f * (1 - hf) + ip * hf
+            comp = comp * (1 - wgt) + ipc * wgt
+        f = comp
     enc.stdin.write(f.astype(np.uint8).tobytes()); i += 1
 enc.stdin.close(); enc.wait(); dec.wait()
 print(f'{c}: {i} frames, bag replaced in {sum(b - a for a, b in ranges)}; change inside the mask vs the plate frame: mean {np.mean(var):.1f}, max {np.max(var):.1f}')

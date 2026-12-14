@@ -1,5 +1,5 @@
 {
- "next_id": 263,
+ "next_id": 264,
  "lessons": [
   {
    "id": 1,
@@ -6068,6 +6068,25 @@
      "date": "2026-12-14",
      "ad": "C20_DRESS_EN",
      "text": "C20 rough cut v4: S02 untrimmed at 9.83, the collapse beat back, editor note resolved without a new clip"
+    }
+   ]
+  },
+  {
+   "id": 263,
+   "stage": "qa",
+   "rule": "When a prop is removed, remove it from EVERY shot of the location, first of all the establishing or arrival wide where it is already there before the characters come in: make one frame per shot of all the location's clips (middle of every shot) and look for it before saying it is gone. Where a person walks behind the prop, use two cleaned stills, one before they arrive and one with them standing behind it (the edit draws their legs), crossfaded over the walk (bag_fix2.py); a fill from the frame itself (inpaint) leaves a brown smudge.",
+   "why": "Editor, C20 2026-12-14: 'the bag that was removed from the chair in the later shots stayed in the earlier ones, it makes no sense' (S06a arrival wide).",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 S06a 0-4.17 s: two stills (0.08 dollars), Emma's legs drawn behind the chair from 2.6 s, rough cut v5"
     }
    ]
   }
