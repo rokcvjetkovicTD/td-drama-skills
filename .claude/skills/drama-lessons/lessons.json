@@ -1,5 +1,5 @@
 {
- "next_id": 285,
+ "next_id": 286,
  "lessons": [
   {
    "id": 1,
@@ -6758,6 +6758,25 @@
      "date": "2026-12-14",
      "ad": "C20_EXWIFE",
      "text": "C20_EXWIFE S05d_w1 2026-12-14: 'What do you mean?' ended 9.98, cut at 10.04; last line written at 18.82 came at 21.34; 'apologise' heard as 'apology' by two recognisers"
+    }
+   ]
+  },
+  {
+   "id": 285,
+   "stage": "workflow",
+   "rule": "An ad that already has approved clips on one video model is finished on that model: the model is never changed in the middle of an ad, even when a newer or cheaper one is the rule for new ads. A new model starts with a new ad.",
+   "why": "Voices are re-performed and timing, faces and grade differ a little between models, and the editor does not want two looks in one ad.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EXWIFE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EXWIFE",
+     "text": "Editor on the HappyWan pilot S05d_w1 of C20_EXWIFE (six Seedance clips approved), 2026-12-14: 'ni mi usec, nebomo menjevali modela mid ad, nadaljuj v seedance'"
     }
    ]
   }
