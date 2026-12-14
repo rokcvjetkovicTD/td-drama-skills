@@ -1,5 +1,5 @@
 {
- "next_id": 287,
+ "next_id": 288,
  "lessons": [
   {
    "id": 1,
@@ -6465,10 +6465,10 @@
   {
    "id": 269,
    "stage": "qa",
-   "rule": "A transformed lead's Seedance voice can drift far from the cast voice in the after clips (Thomas +21 % in S16, +36 % in S17 against -19 % in S03): run voice_check on every clip, and where he is in a wide or in profile (lips not readable) swap his whole line from the take with patch_match (widen the span into the pause before so the fit stays 0.9-1.05); in MCUs with readable lips ask the editor to listen before any swap.",
+   "rule": "A transformed lead's Seedance voice can drift far from the cast voice in the after clips (Thomas +21 % in S16, +36 % in S17 against -19 % in S03): run voice_check on every clip and ask the editor to listen. Never swap a whole line with the ElevenLabs take to fix it (team Never list: ElevenLabs words only for single words or short phrases); a voice that drifts too far is fixed by a regeneration of that shot, priced and asked.",
    "why": "One man must sound like one man across the ad; the drift is largest where the look changes most.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_EHEVERTRAG_DE"
    ],
@@ -6478,7 +6478,15 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20 EHEVERTRAG S17: line 64 (Thomas in profile on the podium) swapped whole, 113 Hz -> 82 Hz, fit 0.95, SPEECH OK, VOICE OK"
+    },
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20 EHEVERTRAG S17: the whole-line swap of line 64 (fit 0.95) was taken back to Seedance's own voice once the team rule was checked: 'Never lay the ElevenLabs track over Seedance's voice. ElevenLabs words are only for single-word or short-phrase swaps.'"
     }
+   ],
+   "history": [
+    "A transformed lead's Seedance voice can drift far from the cast voice in the after clips (Thomas +21 % in S16, +36 % in S17 against -19 % in S03): run voice_check on every clip, and where he is in a wide or in profile (lips not readable) swap his whole line from the take with patch_match (widen the span into the pause before so the fit stays 0.9-1.05); in MCUs with readable lips ask the editor to listen before any swap."
    ]
   },
   {
@@ -6804,6 +6812,25 @@
   },
   {
    "id": 286,
+   "stage": "workflow",
+   "rule": "An ad that already has approved clips on one video model is finished on that model: the model is never changed in the middle of an ad, even when a newer or cheaper one is the rule for new ads. A new model starts with a new ad.",
+   "why": "Voices are re-performed and timing, faces and grade differ a little between models, and the editor does not want two looks in one ad.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EXWIFE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EXWIFE",
+     "text": "Editor on the HappyWan pilot S05d_w1 of C20_EXWIFE (six Seedance clips approved), 2026-12-14: 'ni mi usec, nebomo menjevali modela mid ad, nadaljuj v seedance'"
+    }
+   ]
+  },
+  {
+   "id": 287,
    "stage": "dialogue",
    "rule": "A line's first word that is an interjection ('Ach,', 'Oh,') never follows a laugh, scoff or breath tag in the spoken text: ElevenLabs v3 swallows it, the video model then cannot speak it, and Whisper (small and medium) does not transcribe a leading 'Ach' even when it is there, so the take's cov of 0.90 was the only sign. Put a plain emotion tag before it, check any line that starts with an interjection by its energy in the first 0.5 s, and when it is missing in a clip insert it from a separate recording with insert_word.py and ask the editor to listen, because the recogniser cannot confirm the repair.",
    "why": "The speech check reports a missing script word and the repair cannot be verified by transcription.",
