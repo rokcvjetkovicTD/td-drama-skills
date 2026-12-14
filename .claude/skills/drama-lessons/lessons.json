@@ -1,5 +1,5 @@
 {
- "next_id": 264,
+ "next_id": 267,
  "lessons": [
   {
    "id": 1,
@@ -5933,7 +5933,7 @@
   {
    "id": 256,
    "stage": "scenes",
-   "rule": "An emotional change inside a beat (a brave smile collapsing into tears) happens in ONE continuous shot on camera, with a silent beat of about 2 s for it in the reference audio; never cut from the smile straight to the crying face.",
+   "rule": "An emotional change between two shots (a brave smile, then tears) is bridged by the silent beat at the START of the second shot (lips pressed, eyes lowering, about 1 to 1.5 s before the crying line): never trim that beat away as a 'pause'. A regenerated one-take of the change is not better: in a crying take Seedance barely moves the lips and the line reads as voice-over (editor, C20 S02_p1 rejected).",
    "why": "Editor, C20 2026-12-14: 'S02 at 10 s the cut into the next shot is unconnected because she suddenly cries: connect the continuity of the shot into tears or show the scene differently.'",
    "status": "confirmed",
    "seen": 1,
@@ -5946,7 +5946,15 @@
      "date": "2026-12-14",
      "ad": "C20_DRESS_EN",
      "text": "C20 S02_p1: one 10 s take, smile 0-4.5 s, collapse 4-6 s, tears and 'Six weeks' after"
+    },
+    {
+     "date": "2026-12-14",
+     "ad": "",
+     "text": "editor: S02 je tam kar VO nastau, ni uredu, prej je bilo boljše samo vezava med kadri ni bila uredu"
     }
+   ],
+   "history": [
+    "An emotional change inside a beat (a brave smile collapsing into tears) happens in ONE continuous shot on camera, with a silent beat of about 2 s for it in the reference audio; never cut from the smile straight to the crying face."
    ]
   },
   {
@@ -6046,6 +6054,63 @@
   },
   {
    "id": 262,
+   "stage": "edit",
+   "rule": "Pause trims never take the silent first second of a shot whose face changes emotion (the reaction or collapse beat): mark such pauses as kept in the edit script (KEEP_PAUSE) and check every trimmed join for a face that jumps from one emotion to another.",
+   "why": "My v2 trim removed 9.83-10.83 s of S02's crying shot, its silent collapse; the editor saw the smile jump straight into tears and asked for the connection.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 rough cut v4: S02 untrimmed at 9.83, the collapse beat back, editor note resolved without a new clip"
+    }
+   ]
+  },
+  {
+   "id": 263,
+   "stage": "prompts",
+   "rule": "Seedance may add a push-in that the prompt did not ask for (here when the speaker lifts the product), and when the clip then cuts away and back to the same setup, the return is wider again and reads as a jump back. Write held rows as 'one held shot, the camera locked off and perfectly still from the first to the last frame', never return to the same setup of the same person after a short cutaway inside one line, and check every shot's size at both ends before finishing; steady_shots removes shake and drift but not a push-in.",
+   "why": "The editor saw the camera close in and then jump back in S11 and asked for smooth, intentional moves only.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20_EHEVERTRAG S11 16.6-24.5 s: E (MS Michael with the pouch) pushed in unasked, a 1.7 s reaction cut, then E again at the start size; fixed with a held patch shot."
+    }
+   ]
+  },
+  {
+   "id": 264,
+   "stage": "scenes",
+   "rule": "A story beat where an object changes state ('the ring slid off my finger', 'the belt is too big') is played as a natural human action that causes it (he turns the loose ring and slides it off over the knuckle with his other hand, then looks at it), never as the object moving by itself (a ring that falls off a resting hand and rolls away reads as a trick).",
+   "why": "The editor found a ring falling off a still hand absolutely illogical.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20_EHEVERTRAG S13 line 52: the ring slid off a resting hand and rolled; editor: 'ce ze mora iti prstan dol naj ga sname na naraven nacin'."
+    }
+   ]
+  },
+  {
+   "id": 265,
    "stage": "characters",
    "rule": "When an overweight lead's side view shows a forward ball, the edit that removes it describes the garment, not the stomach: 'the jumper hangs loosely straight down from her bust to her hips like a curtain, with soft vertical folds; the front outline is one long shallow curve, deepest low down, and reaches no further forward than her bust; the round ball shape is gone'. Wording about the stomach itself (soft, low, wide, folding over the waistband) widened hips and legs but kept the ball.",
    "why": "A ball in the side view reads as pregnant and comes back in every full-body shot; two paid edits went into stomach wording that could not remove it.",
@@ -6064,7 +6129,7 @@
    ]
   },
   {
-   "id": 263,
+   "id": 266,
    "stage": "locations",
    "rule": "Build kitchen and office sets with real clearances and check them on a dimensioned floor plan before any render: a tall fridge stands at the end of a cabinet run, in line with the cabinet fronts, never in front of base units or against an island; an island keeps about 1 m of aisle to the units; furniture flush against a wall is storage (cabinets), never a desk whose monitor faces the wall. Show the editor the floor plan with the new image.",
    "why": "A fridge placed in front of base units in the set came out as a blank slab jammed against the worktop, and a desk row against the back wall as workplaces nobody can sit at; each cost a paid correction and the editor's time.",
