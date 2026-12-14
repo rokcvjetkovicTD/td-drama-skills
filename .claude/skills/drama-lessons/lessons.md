@@ -187,6 +187,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L237] *Candidate*: A line that points at the body ('right here, on my belly') makes Seedance put both hands on the belly in an MCU, whatever the row says about open hands: plan that phrase in a CU (shoulders up, hands below the frame) from the start; in a finished clip fix it in the edit by cropping in to the face for the phrase on the un-subtitled _TV file and burning the subtitles again.  
   Why: Hands on the belly is Meta body focus; a crop costs nothing, a regeneration about 2 USD.  
   Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN S05a_t1 8.4-10.4 s, cropped to a CU (62 percent), lip sync unchanged
+- [L239] *Candidate*: For 1:1 keep singles at eye level: a medium wide or medium shot 'slightly from below' put the head at the top of the 9:16 frame (eyes 16 to 18 percent, outside 1:1) in three of three clips; 'slightly from above' is safe. A finished shot like that is fixed in the edit by cropping in on the top 62 percent of the frame on the _TV file (eyes move to about 26 percent), then burning the subtitles again.  
+  Why: A low-angle reveal looks heroic in 9:16 but loses the face in the square placement.  
+  Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN S08 6.9-9.0 s, S09a 4.3-6.3 s, S09b 2.0-4.5 s, all cropped, 1:1 PASS after
 
 ## Checking clips (speech, picture, 4:5)
 - [L186] **Confirmed**: A self-review list is a list of candidates, not of faults: before any paid fix show the editor the old place and ask whether it needs fixing at all. A reverse shot of a person against the dark side of a night scene (garden behind her) is fine for the editor when the placement is right.  

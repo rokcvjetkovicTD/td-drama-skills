@@ -1,5 +1,5 @@
 {
- "next_id": 239,
+ "next_id": 240,
  "lessons": [
   {
    "id": 1,
@@ -5601,6 +5601,25 @@
      "date": "2026-12-14",
      "ad": "",
      "text": "editor: tole je univerzalno pravilo in mora biti uporabljeno v vseh dramah"
+    }
+   ]
+  },
+  {
+   "id": 239,
+   "stage": "prompts",
+   "rule": "For 1:1 keep singles at eye level: a medium wide or medium shot 'slightly from below' put the head at the top of the 9:16 frame (eyes 16 to 18 percent, outside 1:1) in three of three clips; 'slightly from above' is safe. A finished shot like that is fixed in the edit by cropping in on the top 62 percent of the frame on the _TV file (eyes move to about 26 percent), then burning the subtitles again.",
+   "why": "A low-angle reveal looks heroic in 9:16 but loses the face in the square placement.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN S08 6.9-9.0 s, S09a 4.3-6.3 s, S09b 2.0-4.5 s, all cropped, 1:1 PASS after"
     }
    ]
   }
