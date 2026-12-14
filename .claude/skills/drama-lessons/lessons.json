@@ -5664,7 +5664,7 @@
   {
    "id": 242,
    "stage": "edit",
-   "rule": "Pause trims in the edit are planned from the subtitle rows (logs/<clip>_subs.log), not from silence in the sound: Seedance's generated audio fills every pause with ambience, breaths and gasps, so no pause is ever 26 dB quiet. Cut only at a shot change inside the pause, try every shot change in it and keep the one that removes most, keep 0.2 s after the line and 0.2 s before the next, and keep 1.2 to 2 s after a hit line.",
+   "rule": "Pause trims in the edit are planned from where speech is: the union of the subtitle rows (logs/<clip>_subs.log) and the recogniser's spoken words (tmp/words/<clip>.json), never from silence in the sound (Seedance's generated audio fills every pause with ambience, breaths and gasps) and never from the rows alone (a row can end 0.9 s before the word does, L247). Cut only at a shot change inside the pause, try every shot change in it and keep the one that removes most, keep 0.2 s after the line and 0.2 s before the next, and keep 1.2 to 2 s after a hit line.",
    "why": "An energy-based pause finder found almost nothing to trim in 20 clips; with subtitle rows it trimmed 13 pauses (up to 2.5 s) without clipping a word.",
    "status": "candidate",
    "seen": 1,
@@ -5678,6 +5678,9 @@
      "ad": "C20_DRESS_EN",
      "text": "C20 rough cut v2: S01 hit pause 4.9 s kept at 2.45 s, S10b 2.5 s pause cut to 0.4 s, sync 0.00 at all 35 joins"
     }
+   ],
+   "history": [
+    "Pause trims in the edit are planned from the subtitle rows (logs/<clip>_subs.log), not from silence in the sound: Seedance's generated audio fills every pause with ambience, breaths and gasps, so no pause is ever 26 dB quiet. Cut only at a shot change inside the pause, try every shot change in it and keep the one that removes most, keep 0.2 s after the line and 0.2 s before the next, and keep 1.2 to 2 s after a hit line."
    ]
   },
   {
