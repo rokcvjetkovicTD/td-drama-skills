@@ -1,5 +1,5 @@
 {
- "next_id": 235,
+ "next_id": 236,
  "lessons": [
   {
    "id": 1,
@@ -4173,10 +4173,11 @@
    "stage": "dialogue",
    "rule": "Wrong words inside a voice-over passage (lips closed) are repaired by replacing the whole sentence from the approved voice track, cut at the pauses: patch_match.py with one patch per sentence, the clip span stretched into the pause before and after so the fit stays between 0.85 and 1.05, every span covering the clip's own sentence completely. Not single words. Then swap_audit.py and a level check per span.",
    "why": "A sentence swap has its joins in silence and keeps the natural melody; six single-word swaps in 25 seconds would give twelve joins inside speech. Timing is free because nobody's lips move.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_TAILLE"
+    "C20_TAILLE",
+    "C20_EHEVERTRAG_DE"
    ],
    "created": "2026-12-08",
    "evidence": [
@@ -4184,6 +4185,11 @@
      "date": "2026-12-08",
      "ad": "C20_TAILLE",
      "text": "C20_TAILLE S21 (six wrong words in one voice-over: all six sentences replaced, pitch and level per span equal to the original within 2 Hz and 0.1 dB, speech gate OK) and S20 (cremiger, geheiratet)."
+    },
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20_EHEVERTRAG S01_t1: Seedance re-voiced both off-screen VO sentences of a lip-sync clip with 4 wrong words (liess>lasst, selben>gelben, kommen>gehen) and moved them 2.5 s; patch_match.py with whole-sentence patches, spans widened into the pauses so the fit is 1.00, fixed it without a regeneration"
     }
    ]
   },
@@ -5514,6 +5520,25 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20_EHEVERTRAG: L09 master (BMW-like grilles), L10 master (tape measure on the counter), L12 B (inscription over the door); fixed by edits."
+    }
+   ]
+  },
+  {
+   "id": 235,
+   "stage": "edit",
+   "rule": "finish_clip.sh's tail must cover the clip's last storyboard row: when a clip ends on a reaction row after the last word (a hit's CU), give tail = clip length minus the last word's end (about 2.5 to 3 s), not the default 1.5 s, or the reaction is cut to a few frames.",
+   "why": "R21 asks 1.5 to 3 s for every hit's reaction; a 1.5 s tail left 0.4 s of it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20_EHEVERTRAG S01: tail 1.5 cut Thomas's reaction CU at 23.8 s; tail 2.8 kept it whole (25.1 s)."
     }
    ]
   }

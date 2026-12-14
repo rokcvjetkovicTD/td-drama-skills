@@ -99,15 +99,15 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
   Seen 1x (C20_FUENFZIG_DE); last: C20_FUENFZIG_DE 2026-12-07: Maria S04 +44, S06 +25 percent on crying lines; S03 +11, S05a -4, S07 +1, S08 +3 on spoken lines; editor went on after listening.
 
 ## Dialogue takes
+- [L168] **Confirmed**: Wrong words inside a voice-over passage (lips closed) are repaired by replacing the whole sentence from the approved voice track, cut at the pauses: patch_match.py with one patch per sentence, the clip span stretched into the pause before and after so the fit stays between 0.85 and 1.05, every span covering the clip's own sentence completely. Not single words. Then swap_audit.py and a level check per span.  
+  Why: A sentence swap has its joins in silence and keeps the natural melody; six single-word swaps in 25 seconds would give twelve joins inside speech. Timing is free because nobody's lips move.  
+  Seen 2x (C20_TAILLE, C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG S01_t1: Seedance re-voiced both off-screen VO sentences of a lip-sync clip with 4 wrong words (liess>lasst, selben>gelben, kommen>gehen) and moved them 2.5 s; patch_match.py with whole-sentence patches, spans widened into the pauses so the fit is 1.00, fixed it without a regeneration
 - [L61] *Candidate*: In 'spoken' (never in 'text'), write hard words the way they are said and stress the key word: 'Kordyzeps', 'Reischi', 'Pilz-Kaffee' (hyphen, after a pause when it follows the brand), and capitals for a word that carries the meaning ('Du starrst SIE ... an'). Check the result with an isolated transcription of a tight window around the word; a wide window lets the recogniser drift ('eines' for 'deines').  
   Why: ElevenLabs v3 read 'Cordyceps' and 'Reishi' with English sounds, 'Pilzkaffee' right after 'Coffee Two Point Oh' as 'Pits Coffee', and 'sie' so it was heard as 'dich'.  
   Seen 1x (C20_FUENFZIG); last: C20_FUENFZIG L01/L05/L07 t2: all four fixed on the first re-record; tight-window check confirmed 'deines'.
 - [L109] *Candidate*: Check the offer and CTA lines of every take word by word (word probabilities on a tight window): ElevenLabs v3 said 'zöbere' for 'zögere' in line 70 with high recogniser confidence; re-recording the take fixed it. A word that is consistently heard wrong in a tight window is a real mispronunciation, not a recogniser error.  
   Why: A mispronounced offer word would carry into the VO clip and the subtitles would not match the voice.  
   Seen 1x (C20_FUENFZIG_DE); last: C20_FUENFZIG_DE L08 t1 2026-12-07: 'zöbere' (0.94, tight window 0.76); t2 'zögere' (0.85), other lines unchanged.
-- [L168] *Candidate*: Wrong words inside a voice-over passage (lips closed) are repaired by replacing the whole sentence from the approved voice track, cut at the pauses: patch_match.py with one patch per sentence, the clip span stretched into the pause before and after so the fit stays between 0.85 and 1.05, every span covering the clip's own sentence completely. Not single words. Then swap_audit.py and a level check per span.  
-  Why: A sentence swap has its joins in silence and keeps the natural melody; six single-word swaps in 25 seconds would give twelve joins inside speech. Timing is free because nobody's lips move.  
-  Seen 1x (C20_TAILLE); last: C20_TAILLE S21 (six wrong words in one voice-over: all six sentences replaced, pitch and level per span equal to the original within 2 Hz and 0.1 dB, speech gate OK) and S20 (cremiger, geheiratet).
 
 ## Scene plan
 - [L200] **Confirmed**: When two clips in a row play at the same place and the people change (one leaves, another arrives), the storyboard shows it: a row or a short silent bridge clip with the exit and the entrance in one wide shot, each on her own lane, positions ending where the next clip starts. At the scene plan compare every such pair with the reference's wordless shots between the lines (shots.json rows with empty words): they are the bridges. A LAYOUT sentence like 'has just come out' puts nothing on screen.  
@@ -293,6 +293,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L206] *Candidate*: Before trimming a silent tail or head in the engagement cut, read the edit list's spots, beds and notes for sounds placed there (steps, a door, a sting): a tail without words can carry an off-screen action.  
   Why: The trimmed sound falls onto the next scene or is lost.  
   Seen 1x (C20_FUENFZIG); last: C20_FUENFZIG v15: S05b's 3.8 s tail carried Maria's steps and the glass door (spots at 6.1 and 8.3 s); trimmed by 2.4 s, restored in v16.
+- [L235] *Candidate*: finish_clip.sh's tail must cover the clip's last storyboard row: when a clip ends on a reaction row after the last word (a hit's CU), give tail = clip length minus the last word's end (about 2.5 to 3 s), not the default 1.5 s, or the reaction is cut to a few frames.  
+  Why: R21 asks 1.5 to 3 s for every hit's reaction; a 1.5 s tail left 0.4 s of it.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG S01: tail 1.5 cut Thomas's reaction CU at 23.8 s; tail 2.8 kept it whole (25.1 s).
 
 ## Costs and budget
 - [L141] *Candidate*: Higgsfield jobs are outside the router: log each one in costs_higgsfield.csv in the ad folder and in Command Center with td_aicc_cost tool higgsfield and credits (not usd); the router budget and the 50 USD alarm do not count them, so report the project as dollars on Comfy plus credits on Higgsfield.  
