@@ -8,6 +8,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
   Seen 1x (C20_TAILLE); last: C20_TAILLE 2026-12-09, batch 9 (S24 to S31): written after a compaction; the editor asked whether the skills were applied; the re-read found six gaps fixed before any spend: over-the-shoulder setups on long lines (L158), no fixed background per person (L143), no build-up before the after face (R36), the receiver looking at the bag (L154), no product lock line (R37), an ending planned for a CTA video that no longer exists (L175).
 
 ## Script
+- [L272] **Confirmed**: A brief's symbolic body cut-ins (an alarm light, a coloured glow around the belly) are split: the light is a generated prop insert next to the story objects, the glow and its colour change are an edit overlay over a clothed medium shot, never generated on the body.  
+  Why: A glow generated on the body draws anatomy and body focus that Meta refuses, and Seedance cannot hold a symbolic light steady across cuts.  
+  Seen 1x (C20_TRAKTOR_DE); last: Editor picked 'Lucka in sij v montazi' at the stage 1 flags, 2026-12-14 (lines 49 to 60, Sabine's kitchen).
 - [L260] *Candidate*: UK scripts: the GP idiom 'your bloods are fine' was changed by the editor to 'Your blood is fine'. Flag 'bloods' at stage 1; in a finished clip the speaker's own 'is' (from 'Everything is') replaced 'z are' with phoneme_fix.py, recognised at 0.98.  
   Why: Editor, C20 2026-12-14: 'S05a correction: your blood is fine'.  
   Seen 1x (C20_DRESS_EN); last: C20 S05a: whisper reads 'Your blood is fine, Sarah', no ElevenLabs voice inside the phrase
@@ -65,7 +68,7 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L128] *Candidate*: Seedance raises this lead's pitch in crying lines well above the ElevenLabs take (plus 25 to 44 percent), while shouted and spoken lines stay within 12 percent; when voice_check flags only crying lines and the character's other clips match, treat it as the crying register, tell the editor once and do not regenerate for it.  
   Why: The flag repeats on every crying line; a regeneration would not change it and the take's low, choked delivery is not what the picture shows.  
   Seen 1x (C20_FUENFZIG_DE); last: C20_FUENFZIG_DE 2026-12-07: Maria S04 +44, S06 +25 percent on crying lines; S03 +11, S05a -4, S07 +1, S08 +3 on spoken lines; editor went on after listening.
-- [L270] *Candidate*: Lay a voice-over from a take by its real edges (10 ms energy and a recogniser pass on the take), never from takes/<Lxx>.mp3.align.json: the align times drift later in a long take and cut words off.  
+- [L273] *Candidate*: Lay a voice-over from a take by its real edges (10 ms energy and a recogniser pass on the take), never from takes/<Lxx>.mp3.align.json: the align times drift later in a long take and cut words off.  
   Why: The align file put line 82 at 37.14-42.14 s; the speech ran to 43.55 s, so 'Geld-zurueck-Garantie' was cut off and 'habe' and 'gewechselt' lost their ends.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG V21 (VO 79-84 from takes/L12.mp3): align ends 24.6, 29.12, 42.14 against real ends 24.9, 29.3, 43.55
 
@@ -81,7 +84,7 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L254] *Candidate*: Check the first 0.3 s of every clip for the tail of the previous clip's last word (an 's' of 'works' leaked from the take into the next scene's audio and was voiced again by Seedance): start the clip's edit entry after it (C20 S05b in at 0.25 s).  
   Why: Editor heard a repeated 's' at the start of S05b.  
   Seen 1x (C20_DRESS_EN); last: C20 S05b: 0.02-0.20 s high-band burst, entry from 0.25 s, whisper of the cut reads 'Nothing works. You are past forty'
-- [L271] *Candidate*: Plan the silent clips under a closing voice-over from the take's real length: the sum of the VO lines, 0.2-0.3 s between them and 1.5 s after the last line is the picture the silent clips must cover; write that in plan.json silent_clips and size the clips to it (Seedance takes up to 15 s a clip).  
+- [L274] *Candidate*: Plan the silent clips under a closing voice-over from the take's real length: the sum of the VO lines, 0.2-0.3 s between them and 1.5 s after the last line is the picture the silent clips must cover; write that in plan.json silent_clips and size the clips to it (Seedance takes up to 15 s a clip).  
   Why: C20 EHEVERTRAG: 26 s of silent clips (X02-X04) under 34 s of VO 79-84; the gap was filled with three earlier product inserts and a 2.4 s freeze on the last frame.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG V21: VO 33.8 s + gaps + end beat = 35.9 s; X02 8 + X03 10 + X04 8 = 26 s
 
@@ -226,6 +229,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L269] *Candidate*: A transformed lead's Seedance voice can drift far from the cast voice in the after clips (Thomas +21 % in S16, +36 % in S17 against -19 % in S03): run voice_check on every clip, and where he is in a wide or in profile (lips not readable) swap his whole line from the take with patch_match (widen the span into the pause before so the fit stays 0.9-1.05); in MCUs with readable lips ask the editor to listen before any swap.  
   Why: One man must sound like one man across the ad; the drift is largest where the look changes most.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG S17: line 64 (Thomas in profile on the podium) swapped whole, 113 Hz -> 82 Hz, fit 0.95, SPEECH OK, VOICE OK
+- [L271] *Candidate*: Seedance's generated voices can turn dull towards the end of a clip (the editor hears 'muffled'): after every clip measure each spoken line's band ratios per speaker (energy 1.5 to 4 kHz and 4 to 10 kHz against 150 to 1500 Hz) and compare a speaker's later lines with their own first line and with the reference audio. Lift only the dull lines on the demucs vocal stem (about +3 dB at 2.5 kHz and +6 dB high shelf from 4.5 kHz, 60 ms crossfades), remix with no_vocals and finish the clip from that file; the room stays as it was.  
+  Why: A dull line next to a clear one reads as a technical fault and the editor hears it at once; a retake does not cure it (the second take was dull at the same lines).  
+  Seen 1x (C20_EXWIFE); last: C20_EXWIFE S01: editor 'glasovi so muffled, začne se dobro in potem se zameglijo'. t1 last two lines 7 to 10 dB darker above 4 kHz than the speakers' first lines, t2 still 4 to 6 dB darker than the reference; after the stem lift both lines sit within 2 dB of the reference.
 
 ## Sound and edit
 - [L122] *Candidate*: To crop or push in on some shots of a finished clip, do it on the un-subtitled tmp/<id>_TV.mp4 (trim by frame numbers at the cut times, crop and scale those segments, concat) and burn the subtitles again with drama-ad's subs.py on the result; a crop of the finished clip also scales and shifts the burned subtitles.  
@@ -258,7 +264,10 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L262] *Candidate*: Pause trims never take the silent first second of a shot whose face changes emotion (the reaction or collapse beat): mark such pauses as kept in the edit script (KEEP_PAUSE) and check every trimmed join for a face that jumps from one emotion to another.  
   Why: My v2 trim removed 9.83-10.83 s of S02's crying shot, its silent collapse; the editor saw the smile jump straight into tears and asked for the connection.  
   Seen 1x (C20_DRESS_EN); last: C20 rough cut v4: S02 untrimmed at 9.83, the collapse beat back, editor note resolved without a new clip
-- [L272] *Candidate*: Voice-over the editor wants dry and close (a narrator, not in the room): on the TV-treated file take the clip's own VO out in the VO spans (demucs no_vocals, 60 ms crossfades), lay the dry take there (high-pass 70 Hz, +1.5 dB at 3 kHz, light compression, about -15.5 LUFS like the dialogue) and burn the subtitles again with subs.py on that file; finish_clip's TV treatment would put the room back on the VO.  
+- [L270] *Candidate*: A generated patch can come out darker than the shot it replaces and brighten during the shot (C20 S06a_p2: mean luma 70 rising to 97 against 113). Before splicing, compare the mean luma per half second with the original and even it out with a per-frame gamma smoothed over half a second (match_luma.py <in> <out> <target>).  
+  Why: The new arrival wide would have cut from a dark, brightening wide into the bright close-up.  
+  Seen 1x (C20_DRESS_EN); last: C20 S06a_p2: luma 111.7-112.6 through the shot after the fix, cut into Sarah's close-up invisible
+- [L275] *Candidate*: Voice-over the editor wants dry and close (a narrator, not in the room): on the TV-treated file take the clip's own VO out in the VO spans (demucs no_vocals, 60 ms crossfades), lay the dry take there (high-pass 70 Hz, +1.5 dB at 3 kHz, light compression, about -15.5 LUFS like the dialogue) and burn the subtitles again with subs.py on that file; finish_clip's TV treatment would put the room back on the VO.  
   Why: Editor 2026-12-14: 'suh VO' for every voice-over line; the TV treatment puts a room on every voice.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG S01 (lines 1-2, with the hook re-cut), S02 line 7, S13 line 52, V21 (VO 79-84): speech OK, subtitles inside 1:1, VO -15.7 to -16.4 LUFS against dialogue -14.9 to -16.8
 
