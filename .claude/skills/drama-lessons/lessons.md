@@ -16,7 +16,7 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
   Seen 1x (C20_DRESS_EN); last: C20 S05a: whisper reads 'Your blood is fine, Sarah', no ElevenLabs voice inside the phrase
 
 ## Characters and sheets
-- [L273] **Confirmed**: The after sheet's 10 out of 10 covers the body too: a sculpted feminine hourglass figure with a fuller bust, a defined waist and shapely hips, not only slim and toned; make it as an edit of the after sheet when the face and outfit already work, and name the Meta body-focus risk in report.md.  
+- [L276] **Confirmed**: The after sheet's 10 out of 10 covers the body too: a sculpted feminine hourglass figure with a fuller bust, a defined waist and shapely hips, not only slim and toned; make it as an edit of the after sheet when the face and outfit already work, and name the Meta body-focus risk in report.md.  
   Why: A slim but plain after figure reads as weight loss only; the editor wants a striking transformation in face and body.  
   Seen 1x (C20_TRAKTOR_DE); last: Editor on Maria_after t1 (emerald dress), 2026-12-14: 'huda preobrazba ampak telo mora bit bolj 10/10 vecje prsi, lepa izklesana zenstvena postava'.
 - [L44] *Candidate*: Give every pair of characters of similar age and gender at least two clearly different visible features in the sheet prompt (beard or clean-shaven, bald or full hair, glasses, build, shirt colour), and compare all sheets side by side before approving.  
@@ -71,6 +71,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L128] *Candidate*: Seedance raises this lead's pitch in crying lines well above the ElevenLabs take (plus 25 to 44 percent), while shouted and spoken lines stay within 12 percent; when voice_check flags only crying lines and the character's other clips match, treat it as the crying register, tell the editor once and do not regenerate for it.  
   Why: The flag repeats on every crying line; a regeneration would not change it and the take's low, choked delivery is not what the picture shows.  
   Seen 1x (C20_FUENFZIG_DE); last: C20_FUENFZIG_DE 2026-12-07: Maria S04 +44, S06 +25 percent on crying lines; S03 +11, S05a -4, S07 +1, S08 +3 on spoken lines; editor went on after listening.
+- [L273] *Candidate*: Lay a voice-over from a take by its real edges (10 ms energy and a recogniser pass on the take), never from takes/<Lxx>.mp3.align.json: the align times drift later in a long take and cut words off.  
+  Why: The align file put line 82 at 37.14-42.14 s; the speech ran to 43.55 s, so 'Geld-zurueck-Garantie' was cut off and 'habe' and 'gewechselt' lost their ends.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG V21 (VO 79-84 from takes/L12.mp3): align ends 24.6, 29.12, 42.14 against real ends 24.9, 29.3, 43.55
 
 ## Dialogue takes
 - [L61] *Candidate*: In 'spoken' (never in 'text'), write hard words the way they are said and stress the key word: 'Kordyzeps', 'Reischi', 'Pilz-Kaffee' (hyphen, after a pause when it follows the brand), and capitals for a word that carries the meaning ('Du starrst SIE ... an'). Check the result with an isolated transcription of a tight window around the word; a wide window lets the recogniser drift ('eines' for 'deines').  
@@ -84,11 +87,14 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L254] *Candidate*: Check the first 0.3 s of every clip for the tail of the previous clip's last word (an 's' of 'works' leaked from the take into the next scene's audio and was voiced again by Seedance): start the clip's edit entry after it (C20 S05b in at 0.25 s).  
   Why: Editor heard a repeated 's' at the start of S05b.  
   Seen 1x (C20_DRESS_EN); last: C20 S05b: 0.02-0.20 s high-band burst, entry from 0.25 s, whisper of the cut reads 'Nothing works. You are past forty'
+- [L274] *Candidate*: Plan the silent clips under a closing voice-over from the take's real length: the sum of the VO lines, 0.2-0.3 s between them and 1.5 s after the last line is the picture the silent clips must cover; write that in plan.json silent_clips and size the clips to it (Seedance takes up to 15 s a clip).  
+  Why: C20 EHEVERTRAG: 26 s of silent clips (X02-X04) under 34 s of VO 79-84; the gap was filled with three earlier product inserts and a 2.4 s freeze on the last frame.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG V21: VO 33.8 s + gaps + end beat = 35.9 s; X02 8 + X03 10 + X04 8 = 26 s
 
 ## Seedance prompts
 - [L153] **Confirmed**: With a TIMING line ('every line starts at the time the STORYBOARD names, no line later than written') Seedance keeps the take's speech times on Higgsfield and even runs 3 to 5 percent early, and cuts come 0.4 to 1.2 s before the row times: keep the line, and where the next shot shows another person end the row 1.0 s after the last word (not 0.5 s).  
   Why: Without the line speech drifted up to 2 s late (S11b); with it a cut landed 0.3 s before the speaker's last word (S12) and on the last word (S13).  
-  Seen 3x (C20_FUENFZIG_DE, C20_EHEVERTRAG_DE); last: Comfy/BytePlus Seedance 2.5, no TIMING line: S14, S15 and S16 started speech about 2 s late (0.35 -> 2.4 s, 1.26 -> 2.2 s) and squeezed the rest, so Jens's question and Kai's line ends ran over the other person's shot; S19 resubmitted with the line
+  Seen 4x (C20_FUENFZIG_DE, C20_EHEVERTRAG_DE); last: S19 with the TIMING line kept the take's times (first word 0.78 s as written); S20 with the line but with 2 s of silence put before the take for an establishing shot still started speech 2.3 s late (2.35 -> 4.66 s): silence at the head of the audio is filled with a longer silent look, so build an establishing beat as its own silent shot or clip, not by padding the take
 - [L21] *Candidate*: When a line is spoken by someone who 'looks at' another person, Seedance may show the POV (what she looks at) instead of the speaker. Write in the storyboard row: 'Vanessa is on screen, face visible, while she speaks; the POV of the belly comes only after her line'.  
   Why: The checklist needs the speaker on screen while speaking.  
   Seen 1x (C20_TAILLE); last: C20_TAILLE S01_t4: during Vanessa's line the clip showed Maria's belly and Thomas, never Vanessa.
@@ -264,6 +270,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L270] *Candidate*: A generated patch can come out darker than the shot it replaces and brighten during the shot (C20 S06a_p2: mean luma 70 rising to 97 against 113). Before splicing, compare the mean luma per half second with the original and even it out with a per-frame gamma smoothed over half a second (match_luma.py <in> <out> <target>).  
   Why: The new arrival wide would have cut from a dark, brightening wide into the bright close-up.  
   Seen 1x (C20_DRESS_EN); last: C20 S06a_p2: luma 111.7-112.6 through the shot after the fix, cut into Sarah's close-up invisible
+- [L275] *Candidate*: Voice-over the editor wants dry and close (a narrator, not in the room): on the TV-treated file take the clip's own VO out in the VO spans (demucs no_vocals, 60 ms crossfades), lay the dry take there (high-pass 70 Hz, +1.5 dB at 3 kHz, light compression, about -15.5 LUFS like the dialogue) and burn the subtitles again with subs.py on that file; finish_clip's TV treatment would put the room back on the VO.  
+  Why: Editor 2026-12-14: 'suh VO' for every voice-over line; the TV treatment puts a room on every voice.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG S01 (lines 1-2, with the hook re-cut), S02 line 7, S13 line 52, V21 (VO 79-84): speech OK, subtitles inside 1:1, VO -15.7 to -16.4 LUFS against dialogue -14.9 to -16.8
 
 ## Costs and budget
 - [L141] *Candidate*: Higgsfield jobs are outside the router: log each one in costs_higgsfield.csv in the ad folder and in Command Center with td_aicc_cost tool higgsfield and credits (not usd); the router budget and the 50 USD alarm do not count them, so report the project as dollars on Comfy plus credits on Higgsfield.  
@@ -334,6 +343,6 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L252] *Candidate*: A stray prop in a locked-off shot (a handbag on an empty chair) is removed without a new clip: one Seedream edit of one frame ('remove only the bag, change nothing else', about 0.04 dollars), then bag_fix.py <clip> <plate> <spans> puts the cleaned still back only where it differs from that frame (largest blob plus neighbours, soft edge, per-frame colour match from a ring). Check 'change inside the mask' stays under about 9 and look at a frame before and after; raise the mask with BAG_TH=28 when part of the prop is left.  
   Why: Editor: the bag on the empty chair makes no sense, remove it entirely; it hung in 5 cafe shots.  
   Seen 1x (C20_DRESS_EN); last: C20 S06b wide and two-shot, S06c wide, S06d two-shot, S06f wide: bag gone, 1:1 pass
-- [L274] *Candidate*: HappyWan (wan/happywan) is in the task's comfy.py: 2 to 45 s, 480p, image references, first and last frame, audio at the same price; the house script sends audio references only to Seedance, so a lip-synced HappyWan clip goes through the Command Center address with a body of its own (media type reference_audio). Command Center's free estimate ignores the duration (0.10 to 2.35 USD at 480P, 0.20 to 4.70 at 720P), which suggests about 0.052 USD per second at 480P: confirm with the first billed job.  
+- [L277] *Candidate*: HappyWan (wan/happywan) is in the task's comfy.py: 2 to 45 s, 480p, image references, first and last frame, audio at the same price; the house script sends audio references only to Seedance, so a lip-synced HappyWan clip goes through the Command Center address with a body of its own (media type reference_audio). Command Center's free estimate ignores the duration (0.10 to 2.35 USD at 480P, 0.20 to 4.70 at 720P), which suggests about 0.052 USD per second at 480P: confirm with the first billed job.  
   Why: Planning an ad on an untested model without knowing its inputs and price leads to a wrong budget and a blocked lip sync.  
   Seen 1x (C20_TRAKTOR_DE); last: Schema and estimate fetched through Command Center on 2026-12-14 for task t_470ovjpo; nothing generated yet.
