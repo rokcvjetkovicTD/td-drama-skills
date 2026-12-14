@@ -184,6 +184,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L232] *Candidate*: A 3D animated pilot held with the full template in animated words: FORMAT 'a stylised 3D animated British feature film', LOOK 'exactly as the character sheets and @image4', the story prop as its own reference (@image5 the dress, cropped from the after sheet) with its hand-over times in KEY PROP, a hit reaction CU in the pause after the line, and a two-shot (MWS in depth) for a hit whose answer follows with no pause, so both reads are in one frame.  
   Why: Speech OK first try, every hit read, the prop moved hands exactly as written.  
   Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN S01_t1, 29 s, 10 rows
+- [L237] *Candidate*: A line that points at the body ('right here, on my belly') makes Seedance put both hands on the belly in an MCU, whatever the row says about open hands: plan that phrase in a CU (shoulders up, hands below the frame) from the start; in a finished clip fix it in the edit by cropping in to the face for the phrase on the un-subtitled _TV file and burning the subtitles again.  
+  Why: Hands on the belly is Meta body focus; a crop costs nothing, a regeneration about 2 USD.  
+  Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN S05a_t1 8.4-10.4 s, cropped to a CU (62 percent), lip sync unchanged
 
 ## Checking clips (speech, picture, 4:5)
 - [L186] **Confirmed**: A self-review list is a list of candidates, not of faults: before any paid fix show the editor the old place and ask whether it needs fixing at all. A reverse shot of a person against the dark side of a night scene (garden behind her) is fine for the editor when the placement is right.  
