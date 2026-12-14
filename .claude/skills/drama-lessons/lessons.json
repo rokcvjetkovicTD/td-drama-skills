@@ -1,5 +1,5 @@
 {
- "next_id": 235,
+ "next_id": 236,
  "lessons": [
   {
    "id": 1,
@@ -5514,6 +5514,25 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20_EHEVERTRAG: L09 master (BMW-like grilles), L10 master (tape measure on the counter), L12 B (inscription over the door); fixed by edits."
+    }
+   ]
+  },
+  {
+   "id": 235,
+   "stage": "edit",
+   "rule": "Animated dramas use the bold reference subtitles (scripts/subs_bold.py: Montserrat Black 76, upper case, white with a thick black outline, 1 to 3 words, centred at 66 percent), not the team's TV style; photoreal dramas keep the TV subtitles under the mouth.",
+   "why": "The editor compared both on the animated pilot and chose the bold style for animated dramas only, a little smaller than the first test (92).",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN S01 test A/B, editor: 'Izberem B, samo malo zmanjsaj pisavo' and 'podnapisi B veljajo samo za animirane drame'"
     }
    ]
   }
