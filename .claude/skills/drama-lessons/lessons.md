@@ -20,6 +20,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L247] **Confirmed**: When the brief's weeks montage asks for body-focus shots (her top flatter over her middle, jeans closing) and the editor picks 'as the brief' at the stage 1 flags, make it as the brief says: flag the Meta body-focus risk once, keep the clip prompts free of filter words, show it clothed and briefly, and name the risk in report.md.  
   Why: Without the flag the editor does not know the ad may be refused; without the editor's pick we would silently replace a brief beat with the show-instead option.  
   Seen 1x (C20_EXWIFE); last: Stage 1 flags: editor chose 'Kot brief' over the show-instead option (face, cup, coat) for the Week 1/2/4 montage.
+- [L260] *Candidate*: UK scripts: the GP idiom 'your bloods are fine' was changed by the editor to 'Your blood is fine'. Flag 'bloods' at stage 1; in a finished clip the speaker's own 'is' (from 'Everything is') replaced 'z are' with phoneme_fix.py, recognised at 0.98.  
+  Why: Editor, C20 2026-12-14: 'S05a correction: your blood is fine'.  
+  Seen 1x (C20_DRESS_EN); last: C20 S05a: whisper reads 'Your blood is fine, Sarah', no ElevenLabs voice inside the phrase
 
 ## Reference video (remix)
 - [L213] **Confirmed**: In an iteration remix (ITER task), the brief's new look wins over the reference's place style: take only story beats, pacing and character types from the winner; places, season and colour palette come from the brief.  
@@ -122,6 +125,12 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L215] **Confirmed**: A script line about taking in a belt or clothes plays at a tailor's, shoulders up (the tailor takes in the jacket at shoulders and sleeves), never a belt, waist or mirror shot.  
   Why: Belt, waist and tight clothes are body focus under Meta policy.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG line 64 'Guertel enger machen lassen': editor chose the tailor over the mirror from the brief.
+- [L256] **Confirmed**: An emotional change inside a beat (a brave smile collapsing into tears) happens in ONE continuous shot on camera, with a silent beat of about 2 s for it in the reference audio; never cut from the smile straight to the crying face.  
+  Why: Editor, C20 2026-12-14: 'S02 at 10 s the cut into the next shot is unconnected because she suddenly cries: connect the continuity of the shot into tears or show the scene differently.'  
+  Seen 1x (C20_DRESS_EN); last: C20 S02_p1: one 10 s take, smile 0-4.5 s, collapse 4-6 s, tears and 'Six weeks' after
+- [L257] **Confirmed**: Movement continuity across a cut: when a character leans in (to whisper) in one shot, the next shot keeps her in that same close position and continues the move; she straightens up only on screen, before a wider shot shows them apart.  
+  Why: Editor, C20 2026-12-14: 'S10b has no continuity, again an unconnected transition between shots: if she comes closer in the shot before, she stays in the same position and continues the move, as if she whispers to her.'  
+  Seen 1x (C20_DRESS_EN); last: C20 S10b_p1: W profile lean-in, X over the shoulder still leaning, straightens at the end
 - [L254] *Candidate*: Check the first 0.3 s of every clip for the tail of the previous clip's last word (an 's' of 'works' leaked from the take into the next scene's audio and was voiced again by Seedance): start the clip's edit entry after it (C20 S05b in at 0.25 s).  
   Why: Editor heard a repeated 's' at the start of S05b.  
   Seen 1x (C20_DRESS_EN); last: C20 S05b: 0.02-0.20 s high-band burst, entry from 0.25 s, whisper of the cut reads 'Nothing works. You are past forty'
@@ -133,6 +142,12 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L225] **Confirmed**: German market: a married man's wedding band is on his RIGHT ring finger; write 'plain gold wedding band on his right ring finger' in every prompt it shows in, and give a ring scene its own close-up reference image.  
   Why: Germans wear the wedding ring on the right hand; the left hand looks foreign to the viewer.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG: the sheets showed it on the left; editor agreed to fix it in prompts and a ring reference.
+- [L255] **Confirmed**: A conversation is two people talking TO EACH OTHER: face to face, coverage in over-the-shoulder shots and profile two-shots, never both standing side by side towards the camera with one of them lecturing into the lens. Keep the speaker's own singles where she talks about the product (the CTA), and still keep the other person in the scene with reaction or over-the-shoulder shots.  
+  Why: Editor, C20 2026-12-14: 'take S10d as the example: a conversation between them, not a lecture into the camera with a woman beside her; fix the earlier scenes so the conversation flows naturally, and keep the looks at her when she talks about the product.'  
+  Seen 1x (C20_DRESS_EN); last: C20 S10b_p1, S10c_p1, S10d_p1 regenerated as W profile two-shot plus X and Y over-the-shoulder setups
+- [L258] **Confirmed**: Name the size of every held drink: 'a slim champagne flute of normal real-life size, about as tall as her hand'. Seedance makes a raised wine glass oversized (bowl as big as the head) in wide shots; for a fix, edit the first frame with Seedream to the right size and generate the shot from that frame.  
+  Why: Editor, C20 2026-12-14: 'the glass at the end is far too big for this scene, make it natural size for this shot' (rough cut v2 at 6:15).  
+  Seen 1x (C20_DRESS_EN); last: C20 S10d_p2 from the edited frame: flute at natural size
 - [L21] *Candidate*: When a line is spoken by someone who 'looks at' another person, Seedance may show the POV (what she looks at) instead of the speaker. Write in the storyboard row: 'Vanessa is on screen, face visible, while she speaks; the POV of the belly comes only after her line'.  
   Why: The checklist needs the speaker on screen while speaking.  
   Seen 1x (C20_TAILLE); last: C20_TAILLE S01_t4: during Vanessa's line the clip showed Maria's belly and Thomas, never Vanessa.
@@ -228,6 +243,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L248] **Confirmed**: A name the recogniser hears wrong ('Mikkel' for 'Michael') is not swapped: keep Seedance's own lip-synced word unless the editor hears it wrong. A word swap must replace the whole original word: transcribe a window from 1 s before to 1 s after the patch and listen for a doubled word, because an ElevenLabs name can sound English and lower, and a patch that starts late leaves the original word audible next to it.  
   Why: The editor heard 'Michael' twice, once lower and English, and asked to keep only the original lip-synced voice.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG S04 ~6 s: patch at 6.86 s missed Seedance's word starting at 6.66 s; removed the name patch, kept the original.
+- [L259] **Confirmed**: Never put footage of a talking person over other words, even in a wide shot with small faces: the editor sees the lips. Reuse a wide only where the person is silent; otherwise regenerate the shot lip-synced to the clip's own sound (5 s, about 0.5 dollars).  
+  Why: Editor, C20 2026-12-14: 'S06d the wide shot is great but not lip-synced correctly, fix it' (S06b's wide laid over S06d's line).  
+  Seen 1x (C20_DRESS_EN); last: C20 S06d_p1 from the cleaned wide frame, spliced with shift -0.07 s
 - [L64] *Candidate*: In a voice-over clip (speaker on screen with her mouth closed), fix every wrong word with drama-ad's word swap, even 5 or 6 in one clip, instead of regenerating; swaps are invisible there because no lip-sync has to match. Never lay the whole ElevenLabs VO track instead (team Never rule).  
   Why: Seedance re-voices long VO monologues and changes several words per clip; a regeneration costs the full clip and the errors come back, while swaps cost nothing  
   Seen 2x (C20_TAILLE_DE); last: C20_TAILLE_DE S07_t1 (VO montage): 7 wrong words (saß, Küchentheke, fiel, anzumachen, tat, ließ, andere) swapped from the take in one pass, SPEECH OK, nothing visible

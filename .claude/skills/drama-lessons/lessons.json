@@ -1,5 +1,5 @@
 {
- "next_id": 255,
+ "next_id": 261,
  "lessons": [
   {
    "id": 1,
@@ -5905,6 +5905,120 @@
      "date": "2026-12-14",
      "ad": "C20_DRESS_EN",
      "text": "C20 S05b: 0.02-0.20 s high-band burst, entry from 0.25 s, whisper of the cut reads 'Nothing works. You are past forty'"
+    }
+   ]
+  },
+  {
+   "id": 255,
+   "stage": "prompts",
+   "rule": "A conversation is two people talking TO EACH OTHER: face to face, coverage in over-the-shoulder shots and profile two-shots, never both standing side by side towards the camera with one of them lecturing into the lens. Keep the speaker's own singles where she talks about the product (the CTA), and still keep the other person in the scene with reaction or over-the-shoulder shots.",
+   "why": "Editor, C20 2026-12-14: 'take S10d as the example: a conversation between them, not a lecture into the camera with a woman beside her; fix the earlier scenes so the conversation flows naturally, and keep the looks at her when she talks about the product.'",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 S10b_p1, S10c_p1, S10d_p1 regenerated as W profile two-shot plus X and Y over-the-shoulder setups"
+    }
+   ]
+  },
+  {
+   "id": 256,
+   "stage": "scenes",
+   "rule": "An emotional change inside a beat (a brave smile collapsing into tears) happens in ONE continuous shot on camera, with a silent beat of about 2 s for it in the reference audio; never cut from the smile straight to the crying face.",
+   "why": "Editor, C20 2026-12-14: 'S02 at 10 s the cut into the next shot is unconnected because she suddenly cries: connect the continuity of the shot into tears or show the scene differently.'",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 S02_p1: one 10 s take, smile 0-4.5 s, collapse 4-6 s, tears and 'Six weeks' after"
+    }
+   ]
+  },
+  {
+   "id": 257,
+   "stage": "scenes",
+   "rule": "Movement continuity across a cut: when a character leans in (to whisper) in one shot, the next shot keeps her in that same close position and continues the move; she straightens up only on screen, before a wider shot shows them apart.",
+   "why": "Editor, C20 2026-12-14: 'S10b has no continuity, again an unconnected transition between shots: if she comes closer in the shot before, she stays in the same position and continues the move, as if she whispers to her.'",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 S10b_p1: W profile lean-in, X over the shoulder still leaning, straightens at the end"
+    }
+   ]
+  },
+  {
+   "id": 258,
+   "stage": "prompts",
+   "rule": "Name the size of every held drink: 'a slim champagne flute of normal real-life size, about as tall as her hand'. Seedance makes a raised wine glass oversized (bowl as big as the head) in wide shots; for a fix, edit the first frame with Seedream to the right size and generate the shot from that frame.",
+   "why": "Editor, C20 2026-12-14: 'the glass at the end is far too big for this scene, make it natural size for this shot' (rough cut v2 at 6:15).",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 S10d_p2 from the edited frame: flute at natural size"
+    }
+   ]
+  },
+  {
+   "id": 259,
+   "stage": "qa",
+   "rule": "Never put footage of a talking person over other words, even in a wide shot with small faces: the editor sees the lips. Reuse a wide only where the person is silent; otherwise regenerate the shot lip-synced to the clip's own sound (5 s, about 0.5 dollars).",
+   "why": "Editor, C20 2026-12-14: 'S06d the wide shot is great but not lip-synced correctly, fix it' (S06b's wide laid over S06d's line).",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 S06d_p1 from the cleaned wide frame, spliced with shift -0.07 s"
+    }
+   ]
+  },
+  {
+   "id": 260,
+   "stage": "script",
+   "rule": "UK scripts: the GP idiom 'your bloods are fine' was changed by the editor to 'Your blood is fine'. Flag 'bloods' at stage 1; in a finished clip the speaker's own 'is' (from 'Everything is') replaced 'z are' with phoneme_fix.py, recognised at 0.98.",
+   "why": "Editor, C20 2026-12-14: 'S05a correction: your blood is fine'.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 S05a: whisper reads 'Your blood is fine, Sarah', no ElevenLabs voice inside the phrase"
     }
    ]
   }
