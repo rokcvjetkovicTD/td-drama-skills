@@ -1,5 +1,5 @@
 {
- "next_id": 238,
+ "next_id": 241,
  "lessons": [
   {
    "id": 1,
@@ -5563,6 +5563,68 @@
   },
   {
    "id": 237,
+   "stage": "prompts",
+   "rule": "A line that points at the body ('right here, on my belly') makes Seedance put both hands on the belly in an MCU, whatever the row says about open hands: plan that phrase in a CU (shoulders up, hands below the frame) from the start; in a finished clip fix it in the edit by cropping in to the face for the phrase on the un-subtitled _TV file and burning the subtitles again.",
+   "why": "Hands on the belly is Meta body focus; a crop costs nothing, a regeneration about 2 USD.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN S05a_t1 8.4-10.4 s, cropped to a CU (62 percent), lip sync unchanged"
+    }
+   ]
+  },
+  {
+   "id": 238,
+   "stage": "qa",
+   "rule": "Every face must fit 9:16, 4:5 and 1:1: run crop_check.py clips/<id>.mp4 1:1 after every clip (a speaker's eyes or chin outside is a visual fail), plan speakers' close shots as MCU and singles as MWS (Seedance makes a 'face filling the frame' CU tighter still: chins at 81 to 82 percent), and write generous headroom in FRAMING without square or safe-zone words.",
+   "why": "The editor wants every shot usable in all three placements; the team dropped 1:1, so it is our confirmed exception.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN after batch 2: crop_check 1:1 found S04 1.1-1.9 s and S06a 12.1-17.1 s chins cut in CU, S01 13.1-14.6 s eyes at 22 percent; editor: 'v samodejni kontroli mora biti kader ustrezen tudi za 1:1, da pusti dovolj headspace-a'"
+    },
+    {
+     "date": "2026-12-14",
+     "ad": "",
+     "text": "editor: tole je univerzalno pravilo in mora biti uporabljeno v vseh dramah"
+    }
+   ]
+  },
+  {
+   "id": 239,
+   "stage": "prompts",
+   "rule": "For 1:1 keep singles at eye level: a medium wide or medium shot 'slightly from below' put the head at the top of the 9:16 frame (eyes 16 to 18 percent, outside 1:1) in three of three clips; 'slightly from above' is safe. A finished shot like that is fixed in the edit by cropping in on the top 62 percent of the frame on the _TV file (eyes move to about 26 percent), then burning the subtitles again.",
+   "why": "A low-angle reveal looks heroic in 9:16 but loses the face in the square placement.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN S08 6.9-9.0 s, S09a 4.3-6.3 s, S09b 2.0-4.5 s, all cropped, 1:1 PASS after"
+    }
+   ]
+  },
+  {
+   "id": 240,
    "stage": "prompts",
    "rule": "A heavy lead who SITS (armchair, visitor's chair) comes back framed to the waist in an MCU, his belly in the middle of the frame (Meta body focus); at a desk it stays hidden. For a seated heavy lead use a CU setup ('close-up of his face, the frame ends just below his chin and collar') or keep a desk or table edge in the lower third, and write it in the row.",
    "why": "Two clips failed on body focus in the same way and need paid patch shots.",

@@ -18,7 +18,7 @@ readable copy the script rewrites. Never edit either by hand.
 **What wins when things disagree:** money rules and 480p > the team's Never list and standing rules > Luka's decision
 log and the Seedance template > editor-confirmed exceptions, each on its own point only (L28 urgency already in the
 script, R1; L59 word swap first, R27, team decision log says regenerate first; exception pending Luka's agreement;
-L62 the 10/10 after look, R6; L78 local currency, R1; L87 strong emotion at hits, R21; L156 a steady camera: the template's "slight natural drift" is replaced by "the frame perfectly steady", craft.md 3; L110 over budget allowed for quality, R35) > this rulebook and the other
+L62 the 10/10 after look, R6; L78 local currency, R1; L87 strong emotion at hits, R21; L156 a steady camera: the template's "slight natural drift" is replaced by "the frame perfectly steady", craft.md 3; L110 over budget allowed for quality, R35; L238 every face fits 1:1 too in every drama, animated or photoreal, R25) > this rulebook and the other
 lessons > craft.md, with its toolbox ideas last. A new clash with a team rule: ask the editor and record the answer as
 a confirmed lesson.
 
@@ -68,7 +68,7 @@ lesson (evidence in lessons.json), s = a step of the old SKILL.md, a file name =
 - **R40.** Our own prompt lines name the state we want, never a negated action ("the full glasses stay untouched on the table", not "nobody drinks"); the team template keeps its wording and tested exceptions stay (preflight checks; craft.md 6). [L166]
 
 ### Checks (stage 7)
-- **R25.** After finish_clip run voice_check.py and subs_11_check.py: listen to any speaker over 12 percent and compare a character across clips; every subtitle sits inside 1:1 (21.9 to 78.1 percent of the height) and 4:5, or is moved up before the clip is shown. The picture keeps the team framing; a face cut in 1:1 is only noted. [s6, s7, L36, L38]
+- **R25.** After finish_clip run voice_check.py and subs_11_check.py: listen to any speaker over 12 percent and compare a character across clips; every subtitle sits inside 1:1 (21.9 to 78.1 percent of the height) and 4:5, or is moved up before the clip is shown. Every face also fits the 1:1 crop (editor 2026-12-14, our exception to the team's dropped 1:1 rule): crop_check.py clips/<id>.mp4 1:1 after every clip, a speaker's eyes or chin outside it is a visual fail; speakers' close shots are MCU (never a 'face filling the frame' CU), singles MWS, generous headroom in FRAMING without square or safe-zone words (team Never list). [s6, s7, L36, L38, L238]
 - **R26.** Review every clip craft by craft and freeze every hit: the pain reads in one second with the sound off. A stoic face at a hit is a visual fail (craft.md 8). [s15, s19, L80, L87]
 - **R27.** Repair the cheapest way: the edit first, then a word swap for a word or a short phrase, and a regeneration only for picture faults or speech a swap cannot fix. Accept small deviations that do not hurt the story. A repair must be inaudible: an almost-right word gets only its unvoiced consonants from the take (consonant_patch.py), a word wrong by one sound gets the speaker's own sound from the same clip (phoneme_fix.py), a whole ElevenLabs word only when a vowel is wrong, matched in brightness and pitch (patch_match.py); compare pitch and level with the original (process.md 8). Our exception (L59): team decision log says regenerate first; exception pending Luka's agreement. [s12, L59, product_and_policy 6, L130, L132, L134]
 - **R28.** After every batch run continuity_pair.py and fill the continuity sheet (blocking_template.md 7). [s17]
@@ -124,8 +124,8 @@ subtitles show the script words, never lay the ElevenLabs track over Seedance, r
    why it stays, then price (R17). A changed prompt is shown whole, with one line on what changed. When a test from
    `test_bench.py list` fits a clip of this ad, offer it with its price next to the batch (R39, process.md 9).
 7. **After every clip** (stage 7). After finish_clip.sh, and after any extra subtitle pass, run
-   `voice_check.py <clip_id>` and `subs_11_check.py <clip_id> [file.ass]` from the ad folder (R25). There is no 1:1
-   crop check any more. Review craft by craft with every hit frozen (R26, craft.md 8) and tick the QA list in
+   `voice_check.py <clip_id>` and `subs_11_check.py <clip_id> [file.ass]` from the ad folder (R25). Also run drama-ad's
+   `crop_check.py clips/<id>.mp4 1:1`: a speaker's eyes or chin outside 1:1 is a visual fail (R25, L238). Review craft by craft with every hit frozen (R26, craft.md 8) and tick the QA list in
    product_and_policy.md. Repair the cheapest way (R27); for a word wordpatch cannot find, use
    scripts/wordpatch_at.py (process.md 8).
 8. **After every batch.** Run continuity_pair.py and fill the continuity sheet (R28). Build each rough cut with
