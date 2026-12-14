@@ -267,6 +267,12 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L285] **Confirmed**: Music source approved by the editor: ElevenLabs Music may be used in the ads (generated through the ElevenLabs API as process.md 7 describes, priced and asked before generating).  
   Why: Until now R31 allowed no music because no source was approved.  
   Seen 1x (C20_EHEVERTRAG_DE); last: Editor 2026-12-14, C20 EHEVERTRAG: 'glasbo lahko dodajamo iz elevenLabs'
+- [L290] **Confirmed**: Editor-confirmed exception to the team rule 'never lay the ElevenLabs track over Seedance's voice': off-screen voice-over lines (the narrator, every mouth closed) may be the dry ElevenLabs take laid over the picture (L275). On-screen dialogue keeps Seedance's voice; there only single words or short phrases are swapped.  
+  Why: The clash was put to the editor after the team rule was checked at stage 10; the editor kept the dry VO.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG 2026-12-14: asked about S01/S02/S13 dry VO against the team rule, the editor answered 'ostalo je pa use odlično' and asked only for the alarm-light fix
+- [L291] **Confirmed**: A repeated symbolic insert (a blinking alarm light) keeps its light and its sound together: count the blinks in the picture (brightness per frame) and the beeps in the sound (the beep's tone per 25 ms), keep only as many as the editor wants and cut the shot's tail where a beep comes with the light off.  
+  Why: A beep while the light is dark reads as a mistake; the editor wanted the second showing to blink and sound twice.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG S09 second light 13.38-15.21 s: 2 blinks, 3 beeps (1969 Hz, the third at 14.90 with the light off); frames 357-365 cut (-0.375 s), now 2 and 2; editor 2026-12-14: 'pri drugem prikazu rdeče lučke naj utripne in se sliši samo 2x'
 - [L122] *Candidate*: To crop or push in on some shots of a finished clip, do it on the un-subtitled tmp/<id>_TV.mp4 (trim by frame numbers at the cut times, crop and scale those segments, concat) and burn the subtitles again with drama-ad's subs.py on the result; a crop of the finished clip also scales and shifts the burned subtitles.  
   Why: Subtitles must keep one size and position across shots.  
   Seen 1x (C20_FUENFZIG_DE); last: C20_FUENFZIG_DE S02a 2026-12-07: crop 404x718 at x=76 on the two two-shots removed a look-alike guest; subs.py re-run, subtitles inside 1:1.

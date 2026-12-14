@@ -1,5 +1,5 @@
 {
- "next_id": 290,
+ "next_id": 292,
  "lessons": [
   {
    "id": 1,
@@ -6889,6 +6889,44 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20 EHEVERTRAG 2026-12-14: 4 tracks, 7.2 min, about 1.08 USD, noted in report.md"
+    }
+   ]
+  },
+  {
+   "id": 290,
+   "stage": "edit",
+   "rule": "Editor-confirmed exception to the team rule 'never lay the ElevenLabs track over Seedance's voice': off-screen voice-over lines (the narrator, every mouth closed) may be the dry ElevenLabs take laid over the picture (L275). On-screen dialogue keeps Seedance's voice; there only single words or short phrases are swapped.",
+   "why": "The clash was put to the editor after the team rule was checked at stage 10; the editor kept the dry VO.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20 EHEVERTRAG 2026-12-14: asked about S01/S02/S13 dry VO against the team rule, the editor answered 'ostalo je pa use odlično' and asked only for the alarm-light fix"
+    }
+   ]
+  },
+  {
+   "id": 291,
+   "stage": "edit",
+   "rule": "A repeated symbolic insert (a blinking alarm light) keeps its light and its sound together: count the blinks in the picture (brightness per frame) and the beeps in the sound (the beep's tone per 25 ms), keep only as many as the editor wants and cut the shot's tail where a beep comes with the light off.",
+   "why": "A beep while the light is dark reads as a mistake; the editor wanted the second showing to blink and sound twice.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20 EHEVERTRAG S09 second light 13.38-15.21 s: 2 blinks, 3 beeps (1969 Hz, the third at 14.90 with the light off); frames 357-365 cut (-0.375 s), now 2 and 2; editor 2026-12-14: 'pri drugem prikazu rdeče lučke naj utripne in se sliši samo 2x'"
     }
    ]
   }
