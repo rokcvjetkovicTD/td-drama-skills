@@ -1,5 +1,5 @@
 {
- "next_id": 282,
+ "next_id": 286,
  "lessons": [
   {
    "id": 1,
@@ -3567,10 +3567,11 @@
    "stage": "qa",
    "rule": "A whole-word swap may be pitch-shifted at most 2 semitones (patch_match does that itself). Beyond that do NOT pre-shift the reference with rubberband -F: the median of the word matched the clip, but its first vowel sat 35 Hz below the original and 60 Hz below the neighbour word, and the editor heard another voice. For a larger gap rebuild the word from the speaker's own sounds (L134, phoneme_fix.py with donors from the same clip) or regenerate. Always measure the first vowel of a repaired word against the word before it, not only the median of the word.",
    "why": "A plain swap at another pitch is heard as another voice (L134); a plain pitch shift bends the vowel, formant preservation keeps it.",
-   "status": "candidate",
-   "seen": 3,
+   "status": "confirmed",
+   "seen": 4,
    "ads": [
-    "C20_TAILLE_DE"
+    "C20_TAILLE_DE",
+    "C20_EHEVERTRAG_DE"
    ],
    "created": "2026-12-08",
    "evidence": [
@@ -3588,6 +3589,16 @@
      "date": "2026-12-08",
      "ad": "C20_TAILLE_DE",
      "text": "C20 TAILLE S15 'flacher' (reference pre-shifted x0.78): editor 2026-12-08: 'S15 je flaher nedosleden z glasom in izstopa'; first vowel 121 Hz against 156 Hz in the original and 180 Hz in the word before"
+    },
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20 EHEVERTRAG S11 'und Guarana': a whole-phrase swap squeezed to fit x0.76 and 2.4 semitones over the words around it (107 against 93 Hz); the editor heard it as a distorted voice. Fixed by keeping Seedance's 'Guarala' and replacing only the l with the speaker's own n from 'und' (phoneme_fix 12.77-12.835 <- 12.29-12.355, +1.5 dB): recognised 'Guarana' 0.92. Never accept a swap with fit under 0.85."
+    },
+    {
+     "date": "2026-12-14",
+     "ad": "",
+     "text": "editor: Editor 2026-12-14: 'S11 \"guarana\" je popačen glas'"
     }
    ],
    "history": [
@@ -6608,10 +6619,11 @@
    "stage": "tools",
    "rule": "HappyWan (wan/happywan) is in the task's comfy.py: 2 to 45 s, 480p, image references, first and last frame, audio at the same price; the house script sends audio references only to Seedance, so a lip-synced HappyWan clip goes through the Command Center address with a body of its own (media type reference_audio). Command Center's free estimate ignores the duration (0.10 to 2.35 USD at 480P, 0.20 to 4.70 at 720P), which suggests about 0.052 USD per second at 480P: confirm with the first billed job.",
    "why": "Planning an ad on an untested model without knowing its inputs and price leads to a wrong budget and a blocked lip sync.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_TRAKTOR_DE"
+    "C20_TRAKTOR_DE",
+    "C20_EXWIFE"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -6619,6 +6631,11 @@
      "date": "2026-12-14",
      "ad": "C20_TRAKTOR_DE",
      "text": "Schema and estimate fetched through Command Center on 2026-12-14 for task t_470ovjpo; nothing generated yet."
+    },
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EXWIFE",
+     "text": "C20_EXWIFE S05d_w1, 23 s 480P with 7 reference images and 1 reference audio: billed 242.65 credits against about 500 for 23 s of Seedance (211 credits per USD on every job), so 1.15 USD = 0.050 USD a second, 48 percent of Seedance. Picture matched the approved Seedance clip of the same scene (faces, set, light). Voices kept (similarity 0.79 to 0.93) but the speech is re-performed: lines came 0.5 to 2.5 s later than the storyboard times and 'apologise' came out as 'apology'."
     }
    ]
   },
@@ -6695,6 +6712,82 @@
      "date": "2026-12-14",
      "ad": "C20_TRAKTOR_DE",
      "text": "Editor, 2026-12-14: 'dobili smo navodilo da uporabljamo samo se happywan za generacijo video, 480p latest model'. Schema read through Command Center the same day; wan/happywan-prime also exists (estimate about 36 percent dearer), the task's comfy.py offers wan/happywan."
+    }
+   ]
+  },
+  {
+   "id": 282,
+   "stage": "edit",
+   "rule": "Mark every time jump of a transformation story with a small caption in the edit ('WOCHE 3': a dark pill, white letter-spaced Inter SemiBold, about 1.9 s with 0.25 s fades, at about 23 percent height inside 1:1, or below the face at about 50 percent when the face sits high); without it the after-face reads as a new actor.",
+   "why": "A review read S13 to S14 as a recast and the ring scene as minutes after Michael's speech; the editor said yes to captions.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20 EHEVERTRAG RC v3: Woche 2 (S13 18.75 s), Woche 3 (S14, below Jens's face), Woche 4 (S15), Woche 6 (S17); editor 2026-12-14: 'dodaj napise tednov'"
+    }
+   ]
+  },
+  {
+   "id": 283,
+   "stage": "edit",
+   "rule": "A line that points at an object ('dafuer', 'das hier') needs that object on screen before the line: move the insert that shows it (a hand-over) in front of the line, picture only over the speaker's silent lead, and take it out of any later montage so it is not seen twice.",
+   "why": "Jens asked 'und dafuer gibst du es aus?' 17 s before the pouch appeared; the review found no referent and the editor agreed to move the hand-over.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20 EHEVERTRAG S20: X02 hand-over 0.4-2.2 s laid over S20 2.63-4.46 (Jens silent), V21 rebuilt without it (X04 at 0.8x with optical flow to fill 2 s); editor 2026-12-14: 'premakni predajo'"
+    }
+   ]
+  },
+  {
+   "id": 284,
+   "stage": "prompts",
+   "rule": "HappyWan re-performs the reference audio instead of playing it: the voices stay but line starts drift 0.5 to 2.5 s from the storyboard times and a word ending can be lost. Time subtitles and cuts on the words spoken in the clip, leave at least 1 s of room after each line before the cut, and run the speech check on every clip.",
+   "why": "A storyboard timed to the reference audio to 0.1 s gives cuts 0.06 s after the last word and long silences before late lines.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EXWIFE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EXWIFE",
+     "text": "C20_EXWIFE S05d_w1 2026-12-14: 'What do you mean?' ended 9.98, cut at 10.04; last line written at 18.82 came at 21.34; 'apologise' heard as 'apology' by two recognisers"
+    }
+   ]
+  },
+  {
+   "id": 285,
+   "stage": "edit",
+   "rule": "Music source approved by the editor: ElevenLabs Music may be used in the ads (generated through the ElevenLabs API as process.md 7 describes, priced and asked before generating).",
+   "why": "Until now R31 allowed no music because no source was approved.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "Editor 2026-12-14, C20 EHEVERTRAG: 'glasbo lahko dodajamo iz elevenLabs'"
     }
    ]
   }

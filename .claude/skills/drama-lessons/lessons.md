@@ -170,8 +170,14 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L279] *Candidate*: 'Her face burns' in a reaction row is drawn literally: a bright red, blotchy, hard-crying face a second later. For shame write the behaviour (she looks away, her shoulders curl in, she blinks fast, she swallows) and leave the colour of the face out.  
   Why: The reaction grows far beyond the script's beat and the red face reads as a skin fault; the shot then has to be trimmed in the edit.  
   Seen 1x (C20_EXWIFE); last: C20_EXWIFE S04_t1 last row: red-faced hard crying from 20.8 s after 'her face burns'; S03 with the same words stayed mild in a wider frame.
+- [L284] *Candidate*: HappyWan re-performs the reference audio instead of playing it: the voices stay but line starts drift 0.5 to 2.5 s from the storyboard times and a word ending can be lost. Time subtitles and cuts on the words spoken in the clip, leave at least 1 s of room after each line before the cut, and run the speech check on every clip.  
+  Why: A storyboard timed to the reference audio to 0.1 s gives cuts 0.06 s after the last word and long silences before late lines.  
+  Seen 1x (C20_EXWIFE); last: C20_EXWIFE S05d_w1 2026-12-14: 'What do you mean?' ended 9.98, cut at 10.04; last line written at 18.82 came at 21.34; 'apologise' heard as 'apology' by two recognisers
 
 ## Checking clips (speech, picture, 4:5)
+- [L142] **Confirmed**: A whole-word swap may be pitch-shifted at most 2 semitones (patch_match does that itself). Beyond that do NOT pre-shift the reference with rubberband -F: the median of the word matched the clip, but its first vowel sat 35 Hz below the original and 60 Hz below the neighbour word, and the editor heard another voice. For a larger gap rebuild the word from the speaker's own sounds (L134, phoneme_fix.py with donors from the same clip) or regenerate. Always measure the first vowel of a repaired word against the word before it, not only the median of the word.  
+  Why: A plain swap at another pitch is heard as another voice (L134); a plain pitch shift bends the vowel, formant preservation keeps it.  
+  Seen 4x (C20_TAILLE_DE, C20_EHEVERTRAG_DE); last: editor: Editor 2026-12-14: 'S11 "guarana" je popačen glas'
 - [L64] *Candidate*: In a voice-over clip (speaker on screen with her mouth closed), fix every wrong word with drama-ad's word swap, even 5 or 6 in one clip, instead of regenerating; swaps are invisible there because no lip-sync has to match. Never lay the whole ElevenLabs VO track instead (team Never rule).  
   Why: Seedance re-voices long VO monologues and changes several words per clip; a regeneration costs the full clip and the errors come back, while swaps cost nothing  
   Seen 2x (C20_TAILLE_DE); last: C20_TAILLE_DE S07_t1 (VO montage): 7 wrong words (saß, Küchentheke, fiel, anzumachen, tat, ließ, andere) swapped from the take in one pass, SPEECH OK, nothing visible
@@ -193,9 +199,6 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L135] *Candidate*: A word swap window must not touch a short neighbour word: when the wrong word is followed within 0.1 s by a short word (auf, der, in), swap the pair together and transcribe the phrase again.  
   Why: The crossfade eats the short word and the phrase loses it  
   Seen 1x (C20_TAILLE_DE); last: S08 'Zahl' alone removed 'auf' (heard 'Die Zahl der Waage'); 'Zahl auf' swapped as a pair was clean
-- [L142] *Candidate*: A whole-word swap may be pitch-shifted at most 2 semitones (patch_match does that itself). Beyond that do NOT pre-shift the reference with rubberband -F: the median of the word matched the clip, but its first vowel sat 35 Hz below the original and 60 Hz below the neighbour word, and the editor heard another voice. For a larger gap rebuild the word from the speaker's own sounds (L134, phoneme_fix.py with donors from the same clip) or regenerate. Always measure the first vowel of a repaired word against the word before it, not only the median of the word.  
-  Why: A plain swap at another pitch is heard as another voice (L134); a plain pitch shift bends the vowel, formant preservation keeps it.  
-  Seen 3x (C20_TAILLE_DE); last: C20 TAILLE S15 'flacher' (reference pre-shifted x0.78): editor 2026-12-08: 'S15 je flaher nedosleden z glasom in izstopa'; first vowel 121 Hz against 156 Hz in the original and 180 Hz in the word before
 - [L146] *Candidate*: When a person holds the product in the subtitle zone, move that line's subtitle to just above the product (still inside 1:1 and well below the mouth) in an extra subtitle pass, instead of leaving it at 66 percent on the product's logo; say so in the report.  
   Why: A subtitle across the bag hides the brand in the one shot made to show it.  
   Seen 1x (C20_FUENFZIG_DE); last: C20_FUENFZIG S11b: Sabine holds the Coffee 2.0 bag at chest height; the standard 66 percent subtitle sat on the bag's top with the logo, moved to 54 percent (tmp/S11b_subs_v2.ass); editor's verdict pending.
@@ -249,6 +252,15 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
   Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG S12 insert 7.9-10.9 s: red dot top-left at x 110, y 90 of 480x854; fixed with crop 400x712 at 80,110 on tmp/S12_TV.mp4, subtitles burned again
 
 ## Sound and edit
+- [L282] **Confirmed**: Mark every time jump of a transformation story with a small caption in the edit ('WOCHE 3': a dark pill, white letter-spaced Inter SemiBold, about 1.9 s with 0.25 s fades, at about 23 percent height inside 1:1, or below the face at about 50 percent when the face sits high); without it the after-face reads as a new actor.  
+  Why: A review read S13 to S14 as a recast and the ring scene as minutes after Michael's speech; the editor said yes to captions.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG RC v3: Woche 2 (S13 18.75 s), Woche 3 (S14, below Jens's face), Woche 4 (S15), Woche 6 (S17); editor 2026-12-14: 'dodaj napise tednov'
+- [L283] **Confirmed**: A line that points at an object ('dafuer', 'das hier') needs that object on screen before the line: move the insert that shows it (a hand-over) in front of the line, picture only over the speaker's silent lead, and take it out of any later montage so it is not seen twice.  
+  Why: Jens asked 'und dafuer gibst du es aus?' 17 s before the pouch appeared; the review found no referent and the editor agreed to move the hand-over.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG S20: X02 hand-over 0.4-2.2 s laid over S20 2.63-4.46 (Jens silent), V21 rebuilt without it (X04 at 0.8x with optical flow to fill 2 s); editor 2026-12-14: 'premakni predajo'
+- [L285] **Confirmed**: Music source approved by the editor: ElevenLabs Music may be used in the ads (generated through the ElevenLabs API as process.md 7 describes, priced and asked before generating).  
+  Why: Until now R31 allowed no music because no source was approved.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: Editor 2026-12-14, C20 EHEVERTRAG: 'glasbo lahko dodajamo iz elevenLabs'
 - [L122] *Candidate*: To crop or push in on some shots of a finished clip, do it on the un-subtitled tmp/<id>_TV.mp4 (trim by frame numbers at the cut times, crop and scale those segments, concat) and burn the subtitles again with drama-ad's subs.py on the result; a crop of the finished clip also scales and shifts the burned subtitles.  
   Why: Subtitles must keep one size and position across shots.  
   Seen 1x (C20_FUENFZIG_DE); last: C20_FUENFZIG_DE S02a 2026-12-07: crop 404x718 at x=76 on the two two-shots removed a look-alike guest; subs.py re-run, subtitles inside 1:1.
@@ -298,6 +310,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
   Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG loc_L01_master: 18.36 credits; sheets 9.07 / 10.76.
 
 ## Tools and downloads
+- [L277] **Confirmed**: HappyWan (wan/happywan) is in the task's comfy.py: 2 to 45 s, 480p, image references, first and last frame, audio at the same price; the house script sends audio references only to Seedance, so a lip-synced HappyWan clip goes through the Command Center address with a body of its own (media type reference_audio). Command Center's free estimate ignores the duration (0.10 to 2.35 USD at 480P, 0.20 to 4.70 at 720P), which suggests about 0.052 USD per second at 480P: confirm with the first billed job.  
+  Why: Planning an ad on an untested model without knowing its inputs and price leads to a wrong budget and a blocked lip sync.  
+  Seen 2x (C20_TRAKTOR_DE, C20_EXWIFE); last: C20_EXWIFE S05d_w1, 23 s 480P with 7 reference images and 1 reference audio: billed 242.65 credits against about 500 for 23 s of Seedance (211 credits per USD on every job), so 1.15 USD = 0.050 USD a second, 48 percent of Seedance. Picture matched the approved Seedance clip of the same scene (faces, set, light). Voices kept (similarity 0.79 to 0.93) but the speech is re-performed: lines came 0.5 to 2.5 s later than the storyboard times and 'apologise' came out as 'apology'.
 - [L94] *Candidate*: blender_set.py places a single's camera between the speaker and the person they face, turned 30 degrees to the camera side: stage a conversation on a shallow diagonal, left to right at nearly the same depth with the lead a little nearer, never with one person straight behind the other, or the lead's single lands on the far side with her back to the main cameras and the light behind her (craft.md section 3).  
   Why: Depth staging with the partner further back made every single of the lead face away and every face backlit (10 WARNs on L01).  
   Seen 1x (C20_FUENFZIG_DE); last: C20_FUENFZIG_DE L01 2026-12-07: depth staging gave 10 WARNs; Maria, Thomas, Sabine, Michael on a left-right line with the key light at camera right gave none (C and A placed by hand).
@@ -355,6 +370,3 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L252] *Candidate*: A stray prop in a locked-off shot (a handbag on an empty chair) is removed without a new clip: one Seedream edit of one frame ('remove only the bag, change nothing else', about 0.04 dollars), then bag_fix.py <clip> <plate> <spans> puts the cleaned still back only where it differs from that frame (largest blob plus neighbours, soft edge, per-frame colour match from a ring). Check 'change inside the mask' stays under about 9 and look at a frame before and after; raise the mask with BAG_TH=28 when part of the prop is left.  
   Why: Editor: the bag on the empty chair makes no sense, remove it entirely; it hung in 5 cafe shots.  
   Seen 1x (C20_DRESS_EN); last: C20 S06b wide and two-shot, S06c wide, S06d two-shot, S06f wide: bag gone, 1:1 pass
-- [L277] *Candidate*: HappyWan (wan/happywan) is in the task's comfy.py: 2 to 45 s, 480p, image references, first and last frame, audio at the same price; the house script sends audio references only to Seedance, so a lip-synced HappyWan clip goes through the Command Center address with a body of its own (media type reference_audio). Command Center's free estimate ignores the duration (0.10 to 2.35 USD at 480P, 0.20 to 4.70 at 720P), which suggests about 0.052 USD per second at 480P: confirm with the first billed job.  
-  Why: Planning an ad on an untested model without knowing its inputs and price leads to a wrong budget and a blocked lip sync.  
-  Seen 1x (C20_TRAKTOR_DE); last: Schema and estimate fetched through Command Center on 2026-12-14 for task t_470ovjpo; nothing generated yet.
