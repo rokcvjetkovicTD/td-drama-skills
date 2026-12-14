@@ -1,5 +1,5 @@
 {
- "next_id": 242,
+ "next_id": 243,
  "lessons": [
   {
    "id": 1,
@@ -5658,6 +5658,25 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20_EHEVERTRAG S05: editor 'glas moskega ki stoji za bivso zeno pretih in ne fokusiran ... naj bo razlocen in v ospredju'; fixed from -19.6 to -15.2 LUFS (Maria -15.6)."
+    }
+   ]
+  },
+  {
+   "id": 242,
+   "stage": "script",
+   "rule": "When the brief's weeks montage asks for body-focus shots (her top flatter over her middle, jeans closing) and the editor picks 'as the brief' at the stage 1 flags, make it as the brief says: flag the Meta body-focus risk once, keep the clip prompts free of filter words, show it clothed and briefly, and name the risk in report.md.",
+   "why": "Without the flag the editor does not know the ad may be refused; without the editor's pick we would silently replace a brief beat with the show-instead option.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EXWIFE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EXWIFE",
+     "text": "Stage 1 flags: editor chose 'Kot brief' over the show-instead option (face, cup, coat) for the Week 1/2/4 montage."
     }
    ]
   }

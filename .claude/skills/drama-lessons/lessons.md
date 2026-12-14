@@ -17,6 +17,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L196] **Confirmed**: The cold-open hook can be the main character's emotional reaction alone: her close-up with her own line, without the other person's line that causes it. The cause plays later, when the whole scene is replayed at its story place.  
   Why: A face in shock with no explanation makes the viewer ask what happened; the rival's line first explains it away and the first second belongs to someone who is not the heroine.  
   Seen 1x (C20_TAILLE); last: C20_TAILLE, editor 2026-12-10: 'za začetni hook lahko ohranimo samo marijin odsek kjer ima emocionalen odziv brez govora druge ženske pred tem, bo bolj privabilo gledalce'. Hook = S01 frames 72-140 (2.9 s), the rival's last words muted and her subtitle removed (frames from the un-subtitled TV file).
+- [L242] **Confirmed**: When the brief's weeks montage asks for body-focus shots (her top flatter over her middle, jeans closing) and the editor picks 'as the brief' at the stage 1 flags, make it as the brief says: flag the Meta body-focus risk once, keep the clip prompts free of filter words, show it clothed and briefly, and name the risk in report.md.  
+  Why: Without the flag the editor does not know the ad may be refused; without the editor's pick we would silently replace a brief beat with the show-instead option.  
+  Seen 1x (C20_EXWIFE); last: Stage 1 flags: editor chose 'Kot brief' over the show-instead option (face, cup, coat) for the Week 1/2/4 montage.
 
 ## Reference video (remix)
 - [L213] **Confirmed**: In an iteration remix (ITER task), the brief's new look wins over the reference's place style: take only story beats, pacing and character types from the winner; places, season and colour palette come from the brief.  
