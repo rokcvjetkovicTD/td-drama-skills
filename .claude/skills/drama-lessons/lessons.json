@@ -1,5 +1,5 @@
 {
- "next_id": 272,
+ "next_id": 274,
  "lessons": [
   {
    "id": 1,
@@ -6489,6 +6489,44 @@
      "date": "2026-12-14",
      "ad": "C20_EXWIFE",
      "text": "C20_EXWIFE S01: editor 'glasovi so muffled, začne se dobro in potem se zameglijo'. t1 last two lines 7 to 10 dB darker above 4 kHz than the speakers' first lines, t2 still 4 to 6 dB darker than the reference; after the stem lift both lines sit within 2 dB of the reference."
+    }
+   ]
+  },
+  {
+   "id": 272,
+   "stage": "qa",
+   "rule": "When the editor hears a character's voice change inside a clip, find the cause before any paid patch: compare each phrase of the clip with the SAME phrase in the reference audio (speaker embedding, cosine) and compare the take's phrases with each other. Seedance follows the take, so a patch made from the same reference audio comes back with the same change; when the take itself changes register (a 'sugary' or 'bubbly' acted voice on one line), re-record that line in the character's normal register, let the editor hear old against new, and only then regenerate.",
+   "why": "A 12 s patch made from the same scene audio repeated the voice change exactly and cost a generation for nothing.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EXWIFE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EXWIFE",
+     "text": "C20_EXWIFE S02: editor 'zarocenka na enemu delu spremeni glas'. Clip phrases against her S01 voice 0.83, 0.64, 0.70, 0.62; patch S02p from the same audio 0.81, 0.71, 0.69, 0.59. The take's line 10 had bubbly and sugary tags; re-recorded with cool, amused tags (tmp/sarah10/m3)."
+    }
+   ]
+  },
+  {
+   "id": 273,
+   "stage": "prompts",
+   "rule": "'Her face burns' in a reaction row is drawn literally: a bright red, blotchy, hard-crying face a second later. For shame write the behaviour (she looks away, her shoulders curl in, she blinks fast, she swallows) and leave the colour of the face out.",
+   "why": "The reaction grows far beyond the script's beat and the red face reads as a skin fault; the shot then has to be trimmed in the edit.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EXWIFE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EXWIFE",
+     "text": "C20_EXWIFE S04_t1 last row: red-faced hard crying from 20.8 s after 'her face burns'; S03 with the same words stayed mild in a wider frame."
     }
    ]
   }
