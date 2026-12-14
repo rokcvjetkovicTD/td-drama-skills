@@ -6816,9 +6816,10 @@
    "rule": "An ad that already has approved clips on one video model is finished on that model: the model is never changed in the middle of an ad, even when a newer or cheaper one is the rule for new ads. A new model starts with a new ad.",
    "why": "Voices are re-performed and timing, faces and grade differ a little between models, and the editor does not want two looks in one ad.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_EXWIFE"
+    "C20_EXWIFE",
+    "C20_TRAKTOR_DE"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -6826,6 +6827,11 @@
      "date": "2026-12-14",
      "ad": "C20_EXWIFE",
      "text": "Editor on the HappyWan pilot S05d_w1 of C20_EXWIFE (six Seedance clips approved), 2026-12-14: 'ni mi usec, nebomo menjevali modela mid ad, nadaljuj v seedance'"
+    },
+    {
+     "date": "2026-12-14",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "Editor on S01a, 2026-12-14: 'Potrjen, a Ach odstrani': the inserted interjection did not sound natural; the clip goes without it and the subtitle keeps the script words. So a swallowed leading interjection is fixed in the take before any clip, not in the clip."
     }
    ]
   },
