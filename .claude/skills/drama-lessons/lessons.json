@@ -1,5 +1,5 @@
 {
- "next_id": 248,
+ "next_id": 249,
  "lessons": [
   {
    "id": 1,
@@ -5772,6 +5772,25 @@
      "date": "2026-12-14",
      "ad": "C20_EXWIFE",
      "text": "Stage 1 flags: editor chose 'Kot brief' over the show-instead option (face, cup, coat) for the Week 1/2/4 montage."
+    }
+   ]
+  },
+  {
+   "id": 248,
+   "stage": "workflow",
+   "rule": "Name characters by their role first in everything the editor sees (file names, tables, updates): Wife, Husband, Fiancee, Friend, Boss, Colleague1 and so on, with the first name second (sheets/Wife_Emma_before.png, 'the wife (Emma)'). lines.json, voices.json and the prompts keep the first names, because the dialogue speaks them.",
+   "why": "With nine first names the editor cannot tell at a glance who is who in files and updates; roles are traceable without the cast list.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EXWIFE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EXWIFE",
+     "text": "Editor, 2026-12-14: 'pri poimenovanju uporabi raje husband, wife, sister itd, za lažjo sledljivost zame'."
     }
    ]
   }
