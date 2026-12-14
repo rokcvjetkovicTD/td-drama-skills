@@ -176,6 +176,12 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L284] *Candidate*: HappyWan re-performs the reference audio instead of playing it: the voices stay but line starts drift 0.5 to 2.5 s from the storyboard times and a word ending can be lost. Time subtitles and cuts on the words spoken in the clip, leave at least 1 s of room after each line before the cut, and run the speech check on every clip.  
   Why: A storyboard timed to the reference audio to 0.1 s gives cuts 0.06 s after the last word and long silences before late lines.  
   Seen 1x (C20_EXWIFE); last: C20_EXWIFE S05d_w1 2026-12-14: 'What do you mean?' ended 9.98, cut at 10.04; last line written at 18.82 came at 21.34; 'apologise' heard as 'apology' by two recognisers
+- [L287] *Candidate*: Do not write 'a bare ring finger' for a divorced or single character: the word ring puts a gold band on the hand in most shots. Write only 'plain bare hands', and check the hands in every clip; a band on a hand raised to the face is painted out in post from the surrounding skin (colour mask inside a hand box, inpaint).  
+  Why: The band reads as a wedding ring on a woman the story says is divorced, and it is largest exactly when she wipes her eyes.  
+  Seen 1x (C20_EXWIFE); last: C20_EXWIFE batch 3 (S05b to S05e, S07a) 2026-12-14: Emma wore a gold band in most shots although every prompt said 'a bare ring finger'; removed in S05d 7.7-9.6 s with tools/ring_off.py of the ad
+- [L288] *Candidate*: A close shot of a character in a new look needs its own background wording or frame in a location that so far has frames only of the old look: without it the model shoots the person in front of the plain backdrop of the character sheet.  
+  Why: The shot looks like a studio portrait cut into the scene and breaks the location.  
+  Seen 1x (C20_EXWIFE); last: C20_EXWIFE S07a_t1 2026-12-14: Emma in the mid look stood in front of a blank beige wall in both her office shots, while the wide and the men's shots showed the office
 
 ## Checking clips (speech, picture, 4:5)
 - [L142] **Confirmed**: A whole-word swap may be pitch-shifted at most 2 semitones (patch_match does that itself). Beyond that do NOT pre-shift the reference with rubberband -F: the median of the word matched the clip, but its first vowel sat 35 Hz below the original and 60 Hz below the neighbour word, and the editor heard another voice. For a larger gap rebuild the word from the speaker's own sounds (L134, phoneme_fix.py with donors from the same clip) or regenerate. Always measure the first vowel of a repaired word against the word before it, not only the median of the word.  
@@ -253,6 +259,12 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L280] *Candidate*: A small sharp red light in a blurred background (a smoke detector LED) reads as a camera REC dot to viewers: look for it in every shot with a dark background and remove it with a crop-in (about 1.2x, the dot outside the crop) before the subtitles are burned; in prompts name the background objects so no indicator lights appear.  
   Why: A review read the red dot as a recording indicator, which breaks the illusion of a scene.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG S12 insert 7.9-10.9 s: red dot top-left at x 110, y 90 of 480x854; fixed with crop 400x712 at 80,110 on tmp/S12_TV.mp4, subtitles burned again
+- [L289] *Candidate*: finish_clip.sh trims the clip a fixed tail after the last spoken word: for a clip that ends on a silent reaction, a focus pull or a product shot, pass the length of that silent ending as the tail, or the ending is cut off.  
+  Why: A planned silent ending (the reaction that carries the beat) disappears without any warning.  
+  Seen 1x (C20_EXWIFE); last: C20_EXWIFE batch 3 2026-12-14: tail 0.4 removed the crying close-up of S05b, the friend's reaction of S05c and the rack focus onto the pouch of S05e; rerun with tails 2.6, 1.9 and 2.2
+- [L290] *Candidate*: A word ending lost in a clip ('voucher' heard as 'vouch') can be repaired for free when the word is followed by a pause: mute the clip's voice stem over the word and lay in the same word from the reference take at matched level, ending before the next cut; rerun the speech check.  
+  Why: A regeneration for one syllable costs the whole clip again.  
+  Seen 1x (C20_EXWIFE); last: C20_EXWIFE S05b 2026-12-14: 'gym vouch' at 17.9 s replaced with the take's 'voucher' (tools/word_swap.py of the ad), speech check then passed
 
 ## Sound and edit
 - [L282] **Confirmed**: Mark every time jump of a transformation story with a small caption in the edit ('WOCHE 3': a dark pill, white letter-spaced Inter SemiBold, about 1.9 s with 0.25 s fades, at about 23 percent height inside 1:1, or below the face at about 50 percent when the face sits high); without it the after-face reads as a new actor.  
