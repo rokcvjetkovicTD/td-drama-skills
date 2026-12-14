@@ -4,7 +4,8 @@
 Run from the ad folder AFTER drama-ad's finish_clip.sh made clips/<id>.mp4 (TV subtitles):
     python3 subs_bold.py <clip_id> [--size 76]
 It reads the script rows that subs.py wrote (tmp/<id>_subs_full.mp4.ass: script words, timed to the voice), times each
-word with faster-whisper (medium) on the un-subtitled tmp/<id>_TV.mp4, cuts every row into captions of 1 to 3 words
+word with faster-whisper (medium) on the un-subtitled tmp/<id>_TV.mp4 (cached in tmp/words/<id>.json; --fresh redoes it),
+matching the row's words by text, and starts every caption on its first spoken word, cuts every row into captions of 1 to 3 words
 (a break after punctuation, never a lone last word when it can be avoided, "Coffee 2.0" whole and alone), writes
 tmp/<id>_bold.ass (Montserrat Black, upper case, white with a thick black outline and a soft shadow, centred at 66
 percent of the height: inside the 1:1 and 4:5 crops, a short pop on every caption), burns it on tmp/<id>_TV.mp4 and
@@ -35,10 +36,47 @@ for m in re.finditer(r"^Dialogue: \d+,(\d+):(\d+):([\d.]+),(\d+):(\d+):([\d.]+),
 if not rows:
     sys.exit(f"no subtitle rows in {ass_in}")
 
-from faster_whisper import WhisperModel  # noqa: E402  (heavy import only when needed)
-model = WhisperModel("medium", device="cpu", compute_type="int8")
-segs, _ = model.transcribe(tv, language=None, word_timestamps=True)
-W = [(w.start, w.end) for s in segs for w in s.words]
+WORDS = f"tmp/words/{cid}.json"       # cached recogniser words of this clip's sound (same sound as the TV file)
+if os.path.exists(WORDS) and os.path.getmtime(WORDS) > os.path.getmtime(tv) and "--fresh" not in sys.argv:
+    W = [(a, b, w) for a, b, w, *_ in json.load(open(WORDS))]
+else:
+    from faster_whisper import WhisperModel  # noqa: E402  (heavy import only when needed)
+    model = WhisperModel("medium", device="cpu", compute_type="int8")
+    segs, _ = model.transcribe(tv, language="en", word_timestamps=True)
+    W = [(w.start, w.end, w.word.strip()) for s in segs for w in s.words]
+    os.makedirs("tmp/words", exist_ok=True); json.dump([[round(a, 3), round(b, 3), w, 1.0] for a, b, w in W], open(WORDS, "w"))
+norm = lambda x: re.sub(r"[^a-z0-9]", "", x.lower())
+WN = [norm(w) for _, _, w in W]
+
+
+def spoken_times(words, t0, t1, start_at):
+    """Times of a row's words from the recogniser, matched by TEXT (not by the row's window: a row can sit seconds away
+    from its speech, C20 S10a). Returns (times, next start index) or (None, start_at) when the words are not found."""
+    import difflib
+    toks = [norm(w) for w in words]
+    best = None
+    for i in range(max(0, start_at - 2), len(W)):
+        if abs(W[i][0] - t0) > 8: 
+            if W[i][0] > t0 + 8: break
+            continue
+        seg = WN[i:i + len(toks) + 3]
+        sm = difflib.SequenceMatcher(None, toks, seg, autojunk=False)
+        r = sum(n for _, _, n in sm.get_matching_blocks()) / len(toks) + (0.01 if seg and seg[0] == toks[0] else 0)
+        if best is None or r > best[0] + 1e-9 or (abs(r - best[0]) < 1e-9 and abs(W[i][0] - t0) < abs(W[best[1]][0] - t0)):
+            best = (r, i, sm)
+    if not best or best[0] < 0.5:
+        return None, start_at
+    r, i, sm = best; tm = [None] * len(toks); last = i
+    for a, b, n in sm.get_matching_blocks():
+        for k in range(n): tm[a + k] = (W[i + b + k][0], W[i + b + k][1]); last = max(last, i + b + k)
+    for k in range(len(tm)):                      # words the recogniser spelled otherwise ("2.0"): between their neighbours
+        if tm[k] is None:
+            prev = next((tm[j][1] for j in range(k - 1, -1, -1) if tm[j]), None)
+            nxt = next((tm[j][0] for j in range(k + 1, len(tm)) if tm[j]), None)
+            a = prev if prev is not None else (nxt - 0.3 if nxt is not None else t0)
+            b = nxt if nxt is not None else a + 0.4
+            tm[k] = (a, max(b, a + 0.15))
+    return tm, last + 1
 
 
 LEADS = {"a", "an", "the", "to", "of", "in", "on", "at", "for", "with", "my", "your", "her", "his", "our", "their", "and", "but",
@@ -73,24 +111,29 @@ def groups(words):
     return fixed
 
 
-caps = []
+caps = []; at = 0
 for t0, t1, text in rows:
     words = text.split()
-    ws = [w for w in W if w[0] >= t0 - 0.35 and w[1] <= t1 + 0.35]
-    if len(ws) >= len(words):
-        times = ws[:len(words)]
-    else:                           # recogniser heard fewer words: share the row by letters
+    times, at = spoken_times(words, t0, t1, at)
+    if times is None:               # not heard: share the row by letters (the old way)
         n = sum(len(w) for w in words); acc = t0; times = []
         for w in words:
             d = (t1 - t0) * len(w) / n; times.append((acc, acc + d)); acc += d
-    for k, g in enumerate(groups(words)):
-        a = t0 if k == 0 else max(times[g[0]][0], t0)
-        b = min(max(times[g[-1]][1], a + 0.35), t1 + 0.3)
+    for g in groups(words):
+        a = max(0.0, times[g[0]][0] - 0.05)       # on the word, never before it is spoken (editor, C20 S10c/S10a)
+        b = max(times[g[-1]][1] + 0.15, a + 0.35)
         caps.append([a, b, " ".join(words[j] for j in g)])
-for i in range(len(caps) - 1):      # no flicker: a caption stays until the next one when the gap is short
+caps.sort()
+k = 0                               # a caption shorter than 0.4 s ('HI,') joins the next one when they fit in 3 words
+while k < len(caps) - 1:
+    if caps[k + 1][0] - caps[k][0] < 0.4 and len((caps[k][2] + " " + caps[k + 1][2]).split()) <= 3:
+        caps[k] = [caps[k][0], caps[k + 1][1], caps[k][2] + " " + caps[k + 1][2]]; del caps[k + 1]
+    else:
+        k += 1
+for i in range(len(caps) - 1):      # no flicker: a caption stays until the next one when the gap is short; never overlaps it
     if caps[i + 1][0] - caps[i][1] < 0.6:
         caps[i][1] = caps[i + 1][0]
-    caps[i][1] = max(caps[i][1], caps[i][0] + 0.35)
+    caps[i][1] = min(max(caps[i][1], caps[i][0] + 0.35), caps[i + 1][0])
 
 
 def ts(t):
