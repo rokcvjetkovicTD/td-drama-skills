@@ -1,5 +1,5 @@
 {
- "next_id": 236,
+ "next_id": 237,
  "lessons": [
   {
    "id": 1,
@@ -5525,6 +5525,25 @@
   },
   {
    "id": 235,
+   "stage": "edit",
+   "rule": "Animated dramas use the bold reference subtitles (scripts/subs_bold.py: Montserrat Black 76, upper case, white with a thick black outline, 1 to 3 words, centred at 66 percent), not the team's TV style; photoreal dramas keep the TV subtitles under the mouth.",
+   "why": "The editor compared both on the animated pilot and chose the bold style for animated dramas only, a little smaller than the first test (92).",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN S01 test A/B, editor: 'Izberem B, samo malo zmanjsaj pisavo' and 'podnapisi B veljajo samo za animirane drame'"
+    }
+   ]
+  },
+  {
+   "id": 236,
    "stage": "edit",
    "rule": "finish_clip.sh's tail must cover the clip's last storyboard row: when a clip ends on a reaction row after the last word (a hit's CU), give tail = clip length minus the last word's end (about 2.5 to 3 s), not the default 1.5 s, or the reaction is cut to a few frames.",
    "why": "R21 asks 1.5 to 3 s for every hit's reaction; a 1.5 s tail left 0.4 s of it.",

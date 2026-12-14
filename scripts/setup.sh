@@ -20,8 +20,8 @@ python3 -c "import docopt" 2>/dev/null || "${pip[@]}" docopt-ng 2>&1 | tail -2
 python3 -c "import num2words" 2>/dev/null || "${pip[@]}" --no-deps num2words 2>&1 | tail -2
 # Blender for drama-lessons' blender_set.py, and libEGL for mediapipe (finish_clip.sh's face check). A Mac uses /Applications/Blender.app. A Linux cloud session has no display:
 # install Blender with a virtual display and put a wrapper named `blender` first on PATH (blender_set.py finds it).
-if [ "$(uname)" = Linux ] && { ! grep -qs xvfb-run /usr/local/bin/blender || ! ldconfig -p | grep -q libEGL.so.1; }; then
-  (apt-get install -y -qq blender xvfb libegl1 libgles2 libgl1 >/dev/null 2>&1 || sudo -n apt-get install -y -qq blender xvfb libegl1 libgles2 libgl1 >/dev/null 2>&1) \
+if [ "$(uname)" = Linux ] && { ! grep -qs xvfb-run /usr/local/bin/blender || ! ldconfig -p | grep -q libEGL.so.1 || ! fc-list | grep -q 'Montserrat Black'; }; then
+  (apt-get install -y -qq blender xvfb libegl1 libgles2 libgl1 fonts-montserrat >/dev/null 2>&1 || sudo -n apt-get install -y -qq blender xvfb libegl1 libgles2 libgl1 fonts-montserrat >/dev/null 2>&1) \
     && printf '#!/bin/bash\nexec xvfb-run -a -s "-screen 0 1920x1080x24" /usr/bin/blender "$@"\n' > /usr/local/bin/blender \
     && chmod +x /usr/local/bin/blender || echo "FAIL: Blender (blender_set.py) not installed"
 fi

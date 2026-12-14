@@ -278,6 +278,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L223] **Confirmed**: Product and ingredient inserts the brief asks for while a character names them (the pouch, Rhodiola, Reishi, the latte, a stand-alone graphic) may run 1 to 2 s as voice-over cutaways inside that character's line, beyond R20's 0.7 s; the speaker is back on screen for the line's last words.  
   Why: The brief asks to see each ingredient as it is named; a 0.7 s flash would not read.  
   Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN stage 5: editor 'dovolim vstavke'
+- [L235] **Confirmed**: Animated dramas use the bold reference subtitles (scripts/subs_bold.py: Montserrat Black 76, upper case, white with a thick black outline, 1 to 3 words, centred at 66 percent), not the team's TV style; photoreal dramas keep the TV subtitles under the mouth.  
+  Why: The editor compared both on the animated pilot and chose the bold style for animated dramas only, a little smaller than the first test (92).  
+  Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN S01 test A/B, editor: 'Izberem B, samo malo zmanjsaj pisavo' and 'podnapisi B veljajo samo za animirane drame'
 - [L122] *Candidate*: To crop or push in on some shots of a finished clip, do it on the un-subtitled tmp/<id>_TV.mp4 (trim by frame numbers at the cut times, crop and scale those segments, concat) and burn the subtitles again with drama-ad's subs.py on the result; a crop of the finished clip also scales and shifts the burned subtitles.  
   Why: Subtitles must keep one size and position across shots.  
   Seen 1x (C20_FUENFZIG_DE); last: C20_FUENFZIG_DE S02a 2026-12-07: crop 404x718 at x=76 on the two two-shots removed a look-alike guest; subs.py re-run, subtitles inside 1:1.
@@ -293,7 +296,7 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L206] *Candidate*: Before trimming a silent tail or head in the engagement cut, read the edit list's spots, beds and notes for sounds placed there (steps, a door, a sting): a tail without words can carry an off-screen action.  
   Why: The trimmed sound falls onto the next scene or is lost.  
   Seen 1x (C20_FUENFZIG); last: C20_FUENFZIG v15: S05b's 3.8 s tail carried Maria's steps and the glass door (spots at 6.1 and 8.3 s); trimmed by 2.4 s, restored in v16.
-- [L235] *Candidate*: finish_clip.sh's tail must cover the clip's last storyboard row: when a clip ends on a reaction row after the last word (a hit's CU), give tail = clip length minus the last word's end (about 2.5 to 3 s), not the default 1.5 s, or the reaction is cut to a few frames.  
+- [L236] *Candidate*: finish_clip.sh's tail must cover the clip's last storyboard row: when a clip ends on a reaction row after the last word (a hit's CU), give tail = clip length minus the last word's end (about 2.5 to 3 s), not the default 1.5 s, or the reaction is cut to a few frames.  
   Why: R21 asks 1.5 to 3 s for every hit's reaction; a 1.5 s tail left 0.4 s of it.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG S01: tail 1.5 cut Thomas's reaction CU at 23.8 s; tail 2.8 kept it whole (25.1 s).
 

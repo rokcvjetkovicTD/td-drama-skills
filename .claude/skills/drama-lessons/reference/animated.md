@@ -48,3 +48,10 @@ generacije, bravo, zapomni si to".
 ## 4. Cloud sessions
 - Seedream results reach a cloud session only through Command Center's file address, at about 20 KB/s: ask for
   `"output_format": "jpeg"` on sheets and stills (about 5 times smaller); keep PNG only where an edit needs it.
+
+## 5. Subtitles (animated dramas only)
+- Editor's choice for animated dramas (C20_DRESS_EN, 2026-12-14): the bold reference style, not the team's TV style.
+  After finish_clip.sh run `scripts/subs_bold.py <clip_id>` (Montserrat Black 76 on 1080x1920, upper case, white with a
+  thick black outline, 1 to 3 words per caption, centred at 66 percent of the height, a short pop), then
+  `subs_11_check.py <clip_id> tmp/<clip_id>_bold.ass`. The TV version stays as clips/<id>_tv.mp4.
+- Photoreal dramas keep the team's TV subtitles under the mouth (decision log).
