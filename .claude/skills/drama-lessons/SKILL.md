@@ -18,7 +18,7 @@ readable copy the script rewrites. Never edit either by hand.
 **What wins when things disagree:** money rules and 480p > the team's Never list and standing rules > Luka's decision
 log and the Seedance template > editor-confirmed exceptions, each on its own point only (L28 urgency already in the
 script, R1; L59 word swap first, R27, team decision log says regenerate first; exception pending Luka's agreement;
-L62 the 10/10 after look, R6; L78 local currency, R1; L87 strong emotion at hits, R21; L156 a steady camera: the template's "slight natural drift" is replaced by "the frame perfectly steady", craft.md 3; L110 over budget allowed for quality, R35) > this rulebook and the other
+L62 the 10/10 after look, R6; L78 local currency, R1; L87 strong emotion at hits, R21; L156 a steady camera: the template's "slight natural drift" is replaced by "the frame perfectly steady", craft.md 3; L110 over budget allowed for quality, R35; L238 every face fits 1:1 too in every drama, animated or photoreal, R25) > this rulebook and the other
 lessons > craft.md, with its toolbox ideas last. A new clash with a team rule: ask the editor and record the answer as
 a confirmed lesson.
 
