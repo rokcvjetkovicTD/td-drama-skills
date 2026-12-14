@@ -175,6 +175,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
   Seen 1x (C20_EXWIFE); last: C20_EXWIFE S05d_w1 2026-12-14: 'What do you mean?' ended 9.98, cut at 10.04; last line written at 18.82 came at 21.34; 'apologise' heard as 'apology' by two recognisers
 
 ## Checking clips (speech, picture, 4:5)
+- [L142] **Confirmed**: A whole-word swap may be pitch-shifted at most 2 semitones (patch_match does that itself). Beyond that do NOT pre-shift the reference with rubberband -F: the median of the word matched the clip, but its first vowel sat 35 Hz below the original and 60 Hz below the neighbour word, and the editor heard another voice. For a larger gap rebuild the word from the speaker's own sounds (L134, phoneme_fix.py with donors from the same clip) or regenerate. Always measure the first vowel of a repaired word against the word before it, not only the median of the word.  
+  Why: A plain swap at another pitch is heard as another voice (L134); a plain pitch shift bends the vowel, formant preservation keeps it.  
+  Seen 4x (C20_TAILLE_DE, C20_EHEVERTRAG_DE); last: editor: Editor 2026-12-14: 'S11 "guarana" je popačen glas'
 - [L64] *Candidate*: In a voice-over clip (speaker on screen with her mouth closed), fix every wrong word with drama-ad's word swap, even 5 or 6 in one clip, instead of regenerating; swaps are invisible there because no lip-sync has to match. Never lay the whole ElevenLabs VO track instead (team Never rule).  
   Why: Seedance re-voices long VO monologues and changes several words per clip; a regeneration costs the full clip and the errors come back, while swaps cost nothing  
   Seen 2x (C20_TAILLE_DE); last: C20_TAILLE_DE S07_t1 (VO montage): 7 wrong words (saß, Küchentheke, fiel, anzumachen, tat, ließ, andere) swapped from the take in one pass, SPEECH OK, nothing visible
@@ -196,9 +199,6 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L135] *Candidate*: A word swap window must not touch a short neighbour word: when the wrong word is followed within 0.1 s by a short word (auf, der, in), swap the pair together and transcribe the phrase again.  
   Why: The crossfade eats the short word and the phrase loses it  
   Seen 1x (C20_TAILLE_DE); last: S08 'Zahl' alone removed 'auf' (heard 'Die Zahl der Waage'); 'Zahl auf' swapped as a pair was clean
-- [L142] *Candidate*: A whole-word swap may be pitch-shifted at most 2 semitones (patch_match does that itself). Beyond that do NOT pre-shift the reference with rubberband -F: the median of the word matched the clip, but its first vowel sat 35 Hz below the original and 60 Hz below the neighbour word, and the editor heard another voice. For a larger gap rebuild the word from the speaker's own sounds (L134, phoneme_fix.py with donors from the same clip) or regenerate. Always measure the first vowel of a repaired word against the word before it, not only the median of the word.  
-  Why: A plain swap at another pitch is heard as another voice (L134); a plain pitch shift bends the vowel, formant preservation keeps it.  
-  Seen 3x (C20_TAILLE_DE); last: C20 TAILLE S15 'flacher' (reference pre-shifted x0.78): editor 2026-12-08: 'S15 je flaher nedosleden z glasom in izstopa'; first vowel 121 Hz against 156 Hz in the original and 180 Hz in the word before
 - [L146] *Candidate*: When a person holds the product in the subtitle zone, move that line's subtitle to just above the product (still inside 1:1 and well below the mouth) in an extra subtitle pass, instead of leaving it at 66 percent on the product's logo; say so in the report.  
   Why: A subtitle across the bag hides the brand in the one shot made to show it.  
   Seen 1x (C20_FUENFZIG_DE); last: C20_FUENFZIG S11b: Sabine holds the Coffee 2.0 bag at chest height; the standard 66 percent subtitle sat on the bag's top with the logo, moved to 54 percent (tmp/S11b_subs_v2.ass); editor's verdict pending.
@@ -258,6 +258,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L283] **Confirmed**: A line that points at an object ('dafuer', 'das hier') needs that object on screen before the line: move the insert that shows it (a hand-over) in front of the line, picture only over the speaker's silent lead, and take it out of any later montage so it is not seen twice.  
   Why: Jens asked 'und dafuer gibst du es aus?' 17 s before the pouch appeared; the review found no referent and the editor agreed to move the hand-over.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG S20: X02 hand-over 0.4-2.2 s laid over S20 2.63-4.46 (Jens silent), V21 rebuilt without it (X04 at 0.8x with optical flow to fill 2 s); editor 2026-12-14: 'premakni predajo'
+- [L285] **Confirmed**: Music source approved by the editor: ElevenLabs Music may be used in the ads (generated through the ElevenLabs API as process.md 7 describes, priced and asked before generating).  
+  Why: Until now R31 allowed no music because no source was approved.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: Editor 2026-12-14, C20 EHEVERTRAG: 'glasbo lahko dodajamo iz elevenLabs'
 - [L122] *Candidate*: To crop or push in on some shots of a finished clip, do it on the un-subtitled tmp/<id>_TV.mp4 (trim by frame numbers at the cut times, crop and scale those segments, concat) and burn the subtitles again with drama-ad's subs.py on the result; a crop of the finished clip also scales and shifts the burned subtitles.  
   Why: Subtitles must keep one size and position across shots.  
   Seen 1x (C20_FUENFZIG_DE); last: C20_FUENFZIG_DE S02a 2026-12-07: crop 404x718 at x=76 on the two two-shots removed a look-alike guest; subs.py re-run, subtitles inside 1:1.
