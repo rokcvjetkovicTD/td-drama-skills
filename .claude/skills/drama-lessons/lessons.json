@@ -1,5 +1,5 @@
 {
- "next_id": 282,
+ "next_id": 283,
  "lessons": [
   {
    "id": 1,
@@ -6608,10 +6608,11 @@
    "stage": "tools",
    "rule": "HappyWan (wan/happywan) is in the task's comfy.py: 2 to 45 s, 480p, image references, first and last frame, audio at the same price; the house script sends audio references only to Seedance, so a lip-synced HappyWan clip goes through the Command Center address with a body of its own (media type reference_audio). Command Center's free estimate ignores the duration (0.10 to 2.35 USD at 480P, 0.20 to 4.70 at 720P), which suggests about 0.052 USD per second at 480P: confirm with the first billed job.",
    "why": "Planning an ad on an untested model without knowing its inputs and price leads to a wrong budget and a blocked lip sync.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_TRAKTOR_DE"
+    "C20_TRAKTOR_DE",
+    "C20_EXWIFE"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -6619,6 +6620,11 @@
      "date": "2026-12-14",
      "ad": "C20_TRAKTOR_DE",
      "text": "Schema and estimate fetched through Command Center on 2026-12-14 for task t_470ovjpo; nothing generated yet."
+    },
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EXWIFE",
+     "text": "C20_EXWIFE S05d_w1, 23 s 480P with 7 reference images and 1 reference audio: billed 242.65 credits against about 500 for 23 s of Seedance (211 credits per USD on every job), so 1.15 USD = 0.050 USD a second, 48 percent of Seedance. Picture matched the approved Seedance clip of the same scene (faces, set, light). Voices kept (similarity 0.79 to 0.93) but the speech is re-performed: lines came 0.5 to 2.5 s later than the storyboard times and 'apologise' came out as 'apology'."
     }
    ]
   },
@@ -6695,6 +6701,25 @@
      "date": "2026-12-14",
      "ad": "C20_TRAKTOR_DE",
      "text": "Editor, 2026-12-14: 'dobili smo navodilo da uporabljamo samo se happywan za generacijo video, 480p latest model'. Schema read through Command Center the same day; wan/happywan-prime also exists (estimate about 36 percent dearer), the task's comfy.py offers wan/happywan."
+    }
+   ]
+  },
+  {
+   "id": 282,
+   "stage": "prompts",
+   "rule": "HappyWan re-performs the reference audio instead of playing it: the voices stay but line starts drift 0.5 to 2.5 s from the storyboard times and a word ending can be lost. Time subtitles and cuts on the words spoken in the clip, leave at least 1 s of room after each line before the cut, and run the speech check on every clip.",
+   "why": "A storyboard timed to the reference audio to 0.1 s gives cuts 0.06 s after the last word and long silences before late lines.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EXWIFE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EXWIFE",
+     "text": "C20_EXWIFE S05d_w1 2026-12-14: 'What do you mean?' ended 9.98, cut at 10.04; last line written at 18.82 came at 21.34; 'apologise' heard as 'apology' by two recognisers"
     }
    ]
   }
