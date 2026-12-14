@@ -14,10 +14,12 @@ reference audio 2 to 45 s each, 45 s in total, at most 10; a first or last frame
 Run it from the ad folder; send the result with cc_comfy.py ({"model": "wan/happywan", "body": "tmp/S01_t1.wan.json"})."""
 import json, re, subprocess, sys
 
-a = [x for x in sys.argv[1:] if not x.startswith("--")]
+argv = sys.argv[1:]; neg = ""
+if "--negative" in argv:
+    i = argv.index("--negative"); neg = argv[i + 1]; del argv[i:i + 2]
+a = [x for x in argv if not x.startswith("--")]
 if len(a) != 1: sys.exit(__doc__)
 src = a[0]; b = json.load(open(src))
-neg = sys.argv[sys.argv.index("--negative") + 1] if "--negative" in sys.argv else ""
 text = "\n".join(c["text"] for c in b["content"] if c["type"] == "text")
 imgs = [c["image_url"]["url"] for c in b["content"] if c["type"] == "image_url"]
 auds = [c["audio_url"]["url"] for c in b["content"] if c["type"] == "audio_url"]
