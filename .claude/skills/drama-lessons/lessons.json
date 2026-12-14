@@ -1,5 +1,5 @@
 {
- "next_id": 238,
+ "next_id": 239,
  "lessons": [
   {
    "id": 1,
@@ -5577,6 +5577,25 @@
      "date": "2026-12-14",
      "ad": "C20_DRESS_EN",
      "text": "C20_DRESS_EN S05a_t1 8.4-10.4 s, cropped to a CU (62 percent), lip sync unchanged"
+    }
+   ]
+  },
+  {
+   "id": 238,
+   "stage": "qa",
+   "rule": "Every face must fit 9:16, 4:5 and 1:1: run crop_check.py clips/<id>.mp4 1:1 after every clip (a speaker's eyes or chin outside is a visual fail), plan speakers' close shots as MCU and singles as MWS (Seedance makes a 'face filling the frame' CU tighter still: chins at 81 to 82 percent), and write generous headroom in FRAMING without square or safe-zone words.",
+   "why": "The editor wants every shot usable in all three placements; the team dropped 1:1, so it is our confirmed exception.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20_DRESS_EN after batch 2: crop_check 1:1 found S04 1.1-1.9 s and S06a 12.1-17.1 s chins cut in CU, S01 13.1-14.6 s eyes at 22 percent; editor: 'v samodejni kontroli mora biti kader ustrezen tudi za 1:1, da pusti dovolj headspace-a'"
     }
    ]
   }
