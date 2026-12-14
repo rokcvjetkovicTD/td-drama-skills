@@ -303,6 +303,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L275] *Candidate*: Voice-over the editor wants dry and close (a narrator, not in the room): on the TV-treated file take the clip's own VO out in the VO spans (demucs no_vocals, 60 ms crossfades), lay the dry take there (high-pass 70 Hz, +1.5 dB at 3 kHz, light compression, about -15.5 LUFS like the dialogue) and burn the subtitles again with subs.py on that file; finish_clip's TV treatment would put the room back on the VO.  
   Why: Editor 2026-12-14: 'suh VO' for every voice-over line; the TV treatment puts a room on every voice.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG S01 (lines 1-2, with the hook re-cut), S02 line 7, S13 line 52, V21 (VO 79-84): speech OK, subtitles inside 1:1, VO -15.7 to -16.4 LUFS against dialogue -14.9 to -16.8
+- [L288] *Candidate*: ElevenLabs Music (music_v2_5) ends every track with its own fade over the last 6 to 8 s and can start the next one quietly: measure each track's loudness in 5 s steps before the mix, and where a fade or a quiet start falls on a moment that needs music, move the next track's start earlier (crossfade there) or give the last chunk 8 s more and write 'no ending, no fade-out' in its styles. Then measure the music against the dialogue per cue (dense dialogue 22-25 dB under, voice-over montage 15-17, reveals 12-17) and adjust music_cues.json.  
+  Why: C20 EHEVERTRAG: T2's last 8 s fell from -14 to -46 LUFS exactly under the ring-off smile; T3 was moved 5.8 s earlier to cover it, which also put its release on 'Alles.'  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG RC v4: four tracks (125, 156, 97, 56 s) for 1.08 USD; final mix -16.0 LUFS, music -22.4 dB under speech, -18.8 in pauses; per cue -22 to -26 under dialogue, -15 to -17 on reveals and the VO montage
 
 ## Costs and budget
 - [L141] *Candidate*: Higgsfield jobs are outside the router: log each one in costs_higgsfield.csv in the ad folder and in Command Center with td_aicc_cost tool higgsfield and credits (not usd); the router budget and the 50 USD alarm do not count them, so report the project as dollars on Comfy plus credits on Higgsfield.  
@@ -314,6 +317,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L230] *Candidate*: A Seedream 5.5 image at 3840x2160 (the 16:9 location master) is billed about twice a 2K image: 18.36 credits (about 0.087 USD) against 9.07 (0.043 USD; 10.76 with two references); cc_comfy.py estimate shows 0.04 for both, so price 4K masters at about 0.09 USD by hand.  
   Why: The estimate shown to the editor was too low for masters; R35 asks to ask again when a re-check differs.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG loc_L01_master: 18.36 credits; sheets 9.07 / 10.76.
+- [L289] *Candidate*: td_aicc_cost takes only tool comfy or higgsfield: an ElevenLabs Music track (0.15 USD a minute) cannot be noted there; write its cost and minutes in report.md and tell the editor in one line, never note it as comfy.  
+  Why: Command Center's per-script cost would otherwise be wrong by a made-up Comfy entry.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG 2026-12-14: 4 tracks, 7.2 min, about 1.08 USD, noted in report.md
 
 ## Tools and downloads
 - [L277] **Confirmed**: HappyWan (wan/happywan) is in the task's comfy.py: 2 to 45 s, 480p, image references, first and last frame, audio at the same price; the house script sends audio references only to Seedance, so a lip-synced HappyWan clip goes through the Command Center address with a body of its own (media type reference_audio). Command Center's free estimate ignores the duration (0.10 to 2.35 USD at 480P, 0.20 to 4.70 at 720P), which suggests about 0.052 USD per second at 480P: confirm with the first billed job.  
