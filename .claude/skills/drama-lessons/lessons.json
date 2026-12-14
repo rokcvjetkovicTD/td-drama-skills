@@ -1,5 +1,5 @@
 {
- "next_id": 281,
+ "next_id": 282,
  "lessons": [
   {
    "id": 1,
@@ -6676,6 +6676,25 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20 EHEVERTRAG S12 insert 7.9-10.9 s: red dot top-left at x 110, y 90 of 480x854; fixed with crop 400x712 at 80,110 on tmp/S12_TV.mp4, subtitles burned again"
+    }
+   ]
+  },
+  {
+   "id": 281,
+   "stage": "workflow",
+   "rule": "Video clips are generated only with HappyWan (wan/happywan) at 480p from 2026-12-14; Seedance 2.5 is no longer used for new clips. Images stay on Seedream 5.5. The team's drama-ad template, comfy-router defaults and our Seedance lessons describe Seedance: for HappyWan the body is input.prompt plus input.media (reference_image up to 50, reference_audio up to 10 clips of 2 to 45 s, 45 s in total, inline data URLs allowed) and parameters (resolution 480P, ratio 9:16, duration 2 to 45, audio), references are named Image 1 and Audio 1 in the prompt, and a negative_prompt of up to 500 characters exists. The house comfy.py sends HappyWan no audio reference, so spoken clips go through cc_comfy.py. Every Seedance behaviour lesson is unproven on HappyWan until its pilot.",
+   "why": "A prompt and body written for Seedance are refused or misread by HappyWan, and Seedance quirks we plan around may not exist while new ones do.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "Editor, 2026-12-14: 'dobili smo navodilo da uporabljamo samo se happywan za generacijo video, 480p latest model'. Schema read through Command Center the same day; wan/happywan-prime also exists (estimate about 36 percent dearer), the task's comfy.py offers wan/happywan."
     }
    ]
   }
