@@ -119,6 +119,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L215] **Confirmed**: A script line about taking in a belt or clothes plays at a tailor's, shoulders up (the tailor takes in the jacket at shoulders and sleeves), never a belt, waist or mirror shot.  
   Why: Belt, waist and tight clothes are body focus under Meta policy.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG line 64 'Guertel enger machen lassen': editor chose the tailor over the mirror from the brief.
+- [L252] *Candidate*: Check the first 0.3 s of every clip for the tail of the previous clip's last word (an 's' of 'works' leaked from the take into the next scene's audio and was voiced again by Seedance): start the clip's edit entry after it (C20 S05b in at 0.25 s).  
+  Why: Editor heard a repeated 's' at the start of S05b.  
+  Seen 1x (C20_DRESS_EN); last: C20 S05b: 0.02-0.20 s high-band burst, entry from 0.25 s, whisper of the cut reads 'Nothing works. You are past forty'
 
 ## Seedance prompts
 - [L197] **Confirmed**: Coffee liquid that is visible in a cup is always quite dark, brown-black; foam on top may be only slightly lighter brown. Write 'dark brown-black coffee with a thin layer of slightly lighter brown foam' in every prompt that shows the drink; never 'milky', 'light-brown' or 'creamy' as a colour.  
@@ -193,6 +196,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L240] *Candidate*: A heavy lead who SITS (armchair, visitor's chair) comes back framed to the waist in an MCU, his belly in the middle of the frame (Meta body focus); at a desk it stays hidden. For a seated heavy lead use a CU setup ('close-up of his face, the frame ends just below his chin and collar') or keep a desk or table edge in the lower third, and write it in the row.  
   Why: Two clips failed on body focus in the same way and need paid patch shots.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG S04 rows B and E (visitor's chair) and S07 rows B (armchair): grey sweater over the belly filled the lower half; S01-S02 at the glass desk were fine.
+- [L248] *Candidate*: A whispered or close line between two people is staged as a close two-shot in profile with both faces fully visible, followed by over-the-shoulder shots, never as an over-the-shoulder shot where the speaker's face sits at the frame edge: there Seedance moved the listener's lips to the speaker's words. Write in CHARACTERS that the listener 'never speaks: her lips stay closed'.  
+  Why: C20 S10b t1: Charlotte mouthed Sarah's 'Okay, but keep it between us' in an OTS with Sarah's profile cut by the frame edge.  
+  Seen 1x (C20_DRESS_EN); last: C20 S10b_p1 (W profile two-shot, X and Y over the shoulder): speech on the right person, shift 0.000 s
 
 ## Checking clips (speech, picture, 4:5)
 - [L186] **Confirmed**: A self-review list is a list of candidates, not of faults: before any paid fix show the editor the old place and ask whether it needs fixing at all. A reverse shot of a person against the dark side of a night scene (garden behind her) is fine for the editor when the placement is right.  
@@ -273,6 +279,12 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L245] *Candidate*: Check continuity of posture between a clip's wide shot and its close shots: Seedance can stand a seated character up in the wide. Fix without a new generation by putting the same setup's wide from a sibling clip of the same location over that stretch (faces are too small there for lips to read) and keep the sound.  
   Why: A character who stands in the wide and sits in the close shots on both sides breaks the scene.  
   Seen 1x (C20_DRESS_EN); last: C20 S06d 3.88-8.08: Emma standing in the wide, covered with the S06b wide (Emma seated), 1:1 pass
+- [L247] *Candidate*: Subtitle rows from drama-ad's subs.py can sit seconds away from the speech (C20 S10a: a row at 0.10-7.10 s for speech at 5.9-10.9 s; S10c: a row ending 0.9 s before '2.0' ends). Never time captions or plan cuts from the rows alone: subs_bold.py now matches each row's words by TEXT to the recogniser's words (cached in tmp/words/<clip>.json) and starts every caption on its first spoken word; make_edl-style pause trims use the union of rows and spoken words. After any re-burn run caption_sync.py <clips> (0.35 s tolerance).  
+  Why: Captions up to 6 s early in S10a, 0.4-1.6 s early across most clips, and one cut through 'two point oh' ('Coffee 2.1 cups') in rough cut v2.  
+  Seen 1x (C20_DRESS_EN); last: C20 rough cut v3: all 20 clips plus patches pass caption_sync, whisper of the cut reads 'Coffee 2.0. One cup' and 'Your blood is fine'
+- [L249] *Candidate*: Before a picture-only splice of a regenerated shot, compare the patch's spoken word times with its reference audio: Seedance can stretch a short patch's speech (C20 S10d_p1: 0.75 s late after the first word). Then the cross-correlation cannot find it inside the patch and the lips land off; use the patch WITH its own sound as its own edit-list entry (TV-treated with tvdialog.py, captioned with subs_bold.py) instead.  
+  Why: S10d_p1 measured shift +0.40 s within a 0.67 s search window while whisper showed +0.75 s.  
+  Seen 1x (C20_DRESS_EN); last: C20 rough cut v3: S10d, S10d_p1, S10d as three entries, sync 0.00 s, whisper reads the sentence whole
 
 ## Sound and edit
 - [L192] **Confirmed**: Sound design in the edit list goes through scripts/assemble_sync.py: spots for accents (place by the MOMENT minus the sound's own peak time), 'beds' for a looped tension bed ducked under the voices, rooms for tones. Measure every generated sound before it is placed: ElevenLabs booms, swells and drones come with all their energy under 150 Hz, which a phone speaker does not play; add harmonics of the low band in 170 to 1400 Hz (soft saturation without the fundamental, scripts/sfx_prep_example.py) until 150 to 400 Hz carries about a quarter of the energy, and even out a bed's level before it loops. After the build compare with the cut before: transcript the same at every accent, speech band level unchanged, and look for stretches of digital silence in the clips (a shot with no sound at all needs tone and life).  
@@ -326,6 +338,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L246] *Candidate*: When the last shot of one clip and the first shot of the next clip of the same location are the same person in the same setup (A to A), and neither can be cut off, punch in to about 122 percent (crop 0.82, top 0.03) on the first shot of the second clip: it reads as a push for emphasis, not a jump. Check 1:1 after it.  
   Why: An A to A join in the same framing is a jump cut; the lines on both sides keep the shots from being cut away.  
   Seen 1x (C20_DRESS_EN); last: C20 S06a to S06b and S06c to S06d (Emma MCU to Emma MCU), crop_span 0.82 0.03, 1:1 pass
+- [L251] *Candidate*: A shot whose head sits too high for the 1:1 crop (eyes above about 25 percent) gets headroom without regeneration when the top of the frame is out-of-focus background: headroom.py moves the picture down (90 px of 854) and fills the band with the frame's own top rows stretched and blurred, seam blended per frame.  
+  Why: C20 S02_p1: eyes at 23 percent, the 1:1 crop cut the top of the head for several seconds.  
+  Seen 1x (C20_DRESS_EN); last: C20 S02_p1 after headroom.py: 1:1 PASS, the band reads as blurred street
 
 ## Costs and budget
 - [L141] *Candidate*: Higgsfield jobs are outside the router: log each one in costs_higgsfield.csv in the ad folder and in Command Center with td_aicc_cost tool higgsfield and credits (not usd); the router budget and the 50 USD alarm do not count them, so report the project as dollars on Comfy plus credits on Higgsfield.  
@@ -396,3 +411,6 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L243] *Candidate*: Edit-list in and out times are written with math.floor(frames/24*1e5)/1e5, never round(x, 4): a rounded-up out time makes assemble_sync take one frame of the next shot, a one-frame flash and a 1-frame sync offset at the join.  
   Why: round(235/24, 4) = 9.7917 and ceil(9.7917*24) = 236, the first frame of the next shot.  
   Seen 1x (C20_DRESS_EN); last: C20 rough cut v2 first build: 4 trim joins 0.04 s apart; after floor all 35 joins 0.00 s
+- [L250] *Candidate*: A stray prop in a locked-off shot (a handbag on an empty chair) is removed without a new clip: one Seedream edit of one frame ('remove only the bag, change nothing else', about 0.04 dollars), then bag_fix.py <clip> <plate> <spans> puts the cleaned still back only where it differs from that frame (largest blob plus neighbours, soft edge, per-frame colour match from a ring). Check 'change inside the mask' stays under about 9 and look at a frame before and after; raise the mask with BAG_TH=28 when part of the prop is left.  
+  Why: Editor: the bag on the empty chair makes no sense, remove it entirely; it hung in 5 cafe shots.  
+  Seen 1x (C20_DRESS_EN); last: C20 S06b wide and two-shot, S06c wide, S06d two-shot, S06f wide: bag gone, 1:1 pass

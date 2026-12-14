@@ -1,5 +1,5 @@
 {
- "next_id": 247,
+ "next_id": 253,
  "lessons": [
   {
    "id": 1,
@@ -5753,6 +5753,120 @@
      "date": "2026-12-14",
      "ad": "C20_DRESS_EN",
      "text": "C20 S06a to S06b and S06c to S06d (Emma MCU to Emma MCU), crop_span 0.82 0.03, 1:1 pass"
+    }
+   ]
+  },
+  {
+   "id": 247,
+   "stage": "qa",
+   "rule": "Subtitle rows from drama-ad's subs.py can sit seconds away from the speech (C20 S10a: a row at 0.10-7.10 s for speech at 5.9-10.9 s; S10c: a row ending 0.9 s before '2.0' ends). Never time captions or plan cuts from the rows alone: subs_bold.py now matches each row's words by TEXT to the recogniser's words (cached in tmp/words/<clip>.json) and starts every caption on its first spoken word; make_edl-style pause trims use the union of rows and spoken words. After any re-burn run caption_sync.py <clips> (0.35 s tolerance).",
+   "why": "Captions up to 6 s early in S10a, 0.4-1.6 s early across most clips, and one cut through 'two point oh' ('Coffee 2.1 cups') in rough cut v2.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 rough cut v3: all 20 clips plus patches pass caption_sync, whisper of the cut reads 'Coffee 2.0. One cup' and 'Your blood is fine'"
+    }
+   ]
+  },
+  {
+   "id": 248,
+   "stage": "prompts",
+   "rule": "A whispered or close line between two people is staged as a close two-shot in profile with both faces fully visible, followed by over-the-shoulder shots, never as an over-the-shoulder shot where the speaker's face sits at the frame edge: there Seedance moved the listener's lips to the speaker's words. Write in CHARACTERS that the listener 'never speaks: her lips stay closed'.",
+   "why": "C20 S10b t1: Charlotte mouthed Sarah's 'Okay, but keep it between us' in an OTS with Sarah's profile cut by the frame edge.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 S10b_p1 (W profile two-shot, X and Y over the shoulder): speech on the right person, shift 0.000 s"
+    }
+   ]
+  },
+  {
+   "id": 249,
+   "stage": "qa",
+   "rule": "Before a picture-only splice of a regenerated shot, compare the patch's spoken word times with its reference audio: Seedance can stretch a short patch's speech (C20 S10d_p1: 0.75 s late after the first word). Then the cross-correlation cannot find it inside the patch and the lips land off; use the patch WITH its own sound as its own edit-list entry (TV-treated with tvdialog.py, captioned with subs_bold.py) instead.",
+   "why": "S10d_p1 measured shift +0.40 s within a 0.67 s search window while whisper showed +0.75 s.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 rough cut v3: S10d, S10d_p1, S10d as three entries, sync 0.00 s, whisper reads the sentence whole"
+    }
+   ]
+  },
+  {
+   "id": 250,
+   "stage": "tools",
+   "rule": "A stray prop in a locked-off shot (a handbag on an empty chair) is removed without a new clip: one Seedream edit of one frame ('remove only the bag, change nothing else', about 0.04 dollars), then bag_fix.py <clip> <plate> <spans> puts the cleaned still back only where it differs from that frame (largest blob plus neighbours, soft edge, per-frame colour match from a ring). Check 'change inside the mask' stays under about 9 and look at a frame before and after; raise the mask with BAG_TH=28 when part of the prop is left.",
+   "why": "Editor: the bag on the empty chair makes no sense, remove it entirely; it hung in 5 cafe shots.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 S06b wide and two-shot, S06c wide, S06d two-shot, S06f wide: bag gone, 1:1 pass"
+    }
+   ]
+  },
+  {
+   "id": 251,
+   "stage": "edit",
+   "rule": "A shot whose head sits too high for the 1:1 crop (eyes above about 25 percent) gets headroom without regeneration when the top of the frame is out-of-focus background: headroom.py moves the picture down (90 px of 854) and fills the band with the frame's own top rows stretched and blurred, seam blended per frame.",
+   "why": "C20 S02_p1: eyes at 23 percent, the 1:1 crop cut the top of the head for several seconds.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 S02_p1 after headroom.py: 1:1 PASS, the band reads as blurred street"
+    }
+   ]
+  },
+  {
+   "id": 252,
+   "stage": "scenes",
+   "rule": "Check the first 0.3 s of every clip for the tail of the previous clip's last word (an 's' of 'works' leaked from the take into the next scene's audio and was voiced again by Seedance): start the clip's edit entry after it (C20 S05b in at 0.25 s).",
+   "why": "Editor heard a repeated 's' at the start of S05b.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRESS_EN"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_DRESS_EN",
+     "text": "C20 S05b: 0.02-0.20 s high-band burst, entry from 0.25 s, whisper of the cut reads 'Nothing works. You are past forty'"
     }
    ]
   }
