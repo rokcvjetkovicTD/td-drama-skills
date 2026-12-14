@@ -57,6 +57,9 @@ the same person; (2) does every scene answer what the hook promised; (3) paused 
 you tell how it links to the hook? When numbers come back, a weak hook means fix the first 3 s first, a strong hook
 with few buyers means check the hold; record the change and the new number as a lesson.
 
+- The cold open can be the heroine's emotional reaction alone, her close shot with her own line, without the other
+  person's line that causes it; the cause plays later at the full replay. The first second belongs to her (L196).
+
 ## 2. Characters and the transformation
 - Cast for our viewer, middle-aged mothers: real everyday people, never like an actor, a real person or a stock photo.
   New script, new characters. An invented full name must not belong to a public figure.
@@ -84,6 +87,10 @@ with few buyers means check the hold; record the change and the new number as a 
 - Other look changes (hair, glasses, an outfit variant) are edits of the existing sheet. Exact small details (a ring,
   a badge) get a close-up reference image and their colours in words.
 - The three-panel sheet with an erased face clashes with Luka's sheet layout: only as an A/B test with a yes.
+
+- A male lead's after is exaggerated beauty as well: exceptionally handsome for his age, model-like, an athletic
+  V-shaped build visible through a slim-fit suit, a rested glowing face, thick styled hair, about 10 years younger;
+  "a healthy natural glow on the skin" replaces the template's "matte natural complexion". Fit and tidy is not enough (L224).
 
 ## 3. Shots
 Frame height at the person (m) = distance (m) x 36 / focal length (mm) in our 9:16 frame. Distance sets perspective;
@@ -114,7 +121,12 @@ other (blender_set.py then puts the lead's single on the far side, backlit). In 
 (camera behind the listener, about 120 to 150 mm at 1.5 to 2 m) or singles; over-the-shoulder only for lines up to
 about 3 s, because in one of four longer uses Seedance drew the shoulder as a third body and showed the speaker from
 behind; long explanations alternate the single and the wide (L158). One standing and one sitting person never
-share an MS or tighter. Each person keeps one screen side per location; nobody who speaks sits with the window behind.
+share an MS or tighter. Each person keeps one screen side per location; nobody who speaks sits with the window behind. A
+conversation is two people talking to each other: face to face, covered in over-the-shoulder shots and profile
+two-shots, never both side by side towards the camera with one lecturing into the lens; the speaker's own singles
+stay for the lines about the product, with the other person kept in the scene through reactions (L255). At a
+worktop, counter or desk against a wall or window, LAYOUT names the room side and puts the person on it with the
+worktop between her and the wall; check the first frame (L194).
 
 Composition: one focal point per shot; the product wins it in its shot, with the gaze, hands and head turned to the
 bag on its line. Centred for the product and the result, off-centre and tighter for the hook and the problem. One

@@ -77,6 +77,11 @@ backlight, crossed lines, wrong gaze, a camera moved because the room is small).
 - Assets only with a clear licence: Poly Haven (CC0), Blender primitives; check BlenderKit or Sketchfab licences
   first; never a branded object.
 
+- Kitchens and offices with real clearances, checked on a dimensioned floor plan before any render and shown to the
+  editor with the new image: a tall fridge ends a cabinet run, in line with the fronts, never in front of base units
+  or against an island; an island keeps about 1 m of aisle; furniture flush against a wall is storage, never a desk
+  whose monitor faces the wall (L266).
+
 ### Live Blender (the `blender` plugin), an extra on top of the script
 The script stays the standard build (R9): it needs no open Blender, and only it makes the checks (WARN lines), the
 blockouts and the master. The local `blender` plugin (tools `mcp__plugin_blender_blender__*`, set up 2026-12-08)
@@ -110,6 +115,9 @@ drives the editor's open Blender and is only for adjusting a built set live and 
 - Cut every reference place frame so no person is in it before using it as a style input; where people fill every
   shot, describe the place in words.
 
+- An iteration remix (ITER task): take only story beats, pacing and character types from the winner; places, season
+  and colour palette come from the brief, so Meta does not see the same ad (L213).
+
 ## 6. Coverage and continuity
 - About 40 s of dialogue or more in a location: at least four setups besides inserts (the master, one close setup per
   speaker, and a CU for the peak line or an over-the-shoulder reverse). Tighten as tension rises; go back to the
@@ -125,6 +133,23 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   (`tmp/continuity_<Lxx>.png`). Compare outfit, hair, props, fill levels, positions, light and screen sides, and fill
   the continuity sheet (blocking_template.md section 7).
 
+- Continuity across cuts (R38):
+  - A change of people at one place (one leaves, another arrives) is on screen: a row or a short silent bridge with
+    the exit and the entrance in one wide, each on her own lane; the reference's wordless shots are the bridges. A
+    LAYOUT sentence like "has just come out" puts nothing on screen (L200).
+  - An object follows its carrier: write its place into every row ("on the step" / "in her arms"); goods that came
+    by post lie as packed, the top one facing the camera, not lined up for the lens (L210).
+  - An emotional change between two shots is bridged by the silent beat at the start of the second shot (lips
+    pressed, eyes lowering, 1 to 1.5 s before the crying line); never trim it as a pause, and do not try a one-take
+    of the change: Seedance barely moves crying lips (L256).
+  - A lean in one shot continues in the next: she stays close and straightens up only on screen, before a wider shot
+    shows them apart (L257).
+  - A change of state is a natural human action that causes it (he turns the loose ring and slides it off over the
+    knuckle, then looks at it), never an object moving by itself (L264).
+  - A removed prop is gone from every shot of the location, first of all the arrival wide: one frame per shot of all
+    the location's clips before saying it is gone. Where a person walks behind it, two cleaned stills crossfaded over
+    the walk (bag_fix2.py); an inpaint fill leaves a smudge (L267).
+
 ## 7. Engagement cut and music
 - Engagement cut without asking, picture and edit only: trim silences before first words (Seedance often starts 2 to
   3 s late), tighten gaps that are not dramatic pauses, drop dragging tails, cut on words, start shots on a closer
@@ -135,6 +160,26 @@ drives the editor's open Blender and is only for adjusting a built set live and 
 - Until then deliver without music, write `music_cues.json` after picture lock (a lift under the hook, a low bed under
   the problem, warm under the result, up under the last shot) and note in report.md that music waits. Later:
   `scripts/music_mix.py out/<cut>.mp4 <music> out/<cut>_music.mp4 music_cues.json`, source and licence in report.md.
+
+- Pace pass when the drama drags (L201): pace_scan.py lists pauses, leads, tails and long stills; sort each pause by its
+  frames: dead air (cut to 0.3 to 0.8 s), tension (keep the face after a hit, the breath before a decision), scene end
+  (1.2 to 1.8 s). Build from the un-subtitled tmp/<clip>_TV.mp4 as kept frame ranges (pace_example.py), then burn the
+  subtitles again inside 1:1. Cuts sit on shot changes; a pause inside a shot is cut with a punch-in 12 to 15 percent
+  tighter (warpAffine about the face, at most 115 percent at 480p). No fade between following ranges, 100 ms where a
+  cut edge is loud; qa_gate every paced clip; voice-over may run up to 6 percent faster with the pitch kept.
+- Sound design goes through assemble_sync.py (L192): spots at the MOMENT minus the sound's own peak, beds looped and
+  ducked under voices, rooms for tones. ElevenLabs booms and drones sit under 150 Hz, which a phone does not play:
+  add harmonics in 170 to 1400 Hz (sfx_prep_example.py) until 150 to 400 Hz carries about a quarter of the energy.
+  Afterwards: transcript unchanged at every accent, speech level unchanged, no digital silence in any shot.
+- An indoor-sounding voice outdoors: keep the speaker's voice and shorten its room tail (dereverb per frequency, EQ
+  towards her good outdoor line, level matched); never swap in the dry take (L193).
+- A colour change of a liquid or object keeps the generated pixels and shifts only their shade (a tint under a soft
+  key, coffee_shade.py); never a flat colour in a masked shape (L199).
+- Music, when the editor chooses ElevenLabs Music (L208): lock the picture first; POST /v1/music, model music_v2_5,
+  a composition_plan with one track per act and each chunk as long as its scenes (negative styles: vocals, drums);
+  /v1/music/plan is free and tests access; 0.15 USD per minute, asked before. Mix with music_sections_example.py: one
+  gain per track, 1.5 s ramps, ducking under speech, the drone out where music plays; about 22 to 25 dB under dense
+  dialogue, 15 to 17 under a voice-over montage, 12 to 14 on a reveal or the last shot; check each track for words.
 
 ### Joins and trims (R41)
 - After finish_clip check the last shot: when the trim (last word + tail) lands just after a cut, a fraction of the end
@@ -190,6 +235,27 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   the batch file name (the loop matches itself).
 - Loops over "id first last" rows: a bash `while read id a b`, never `for t in ...; set -- $t` in zsh.
 
+### Repairs: sound and patch shots (R27)
+- A wrong word inside a voice-over passage (lips closed): replace the whole sentence from the approved track, cut at
+  the pauses (patch_match.py, one patch per sentence, fit 0.85 to 1.05), then swap_audit.py and a level check (L168).
+  A sentence swap keeps the take's pitch: any shift beyond x0.96 to x1.04 in the swap log is a fault, most often a
+  clip pitch mismeasured under a noise (L209).
+- Never swap a phrase of an emotional on-screen line (crying, shouting, laughing) with the take, even in a wide: the
+  calm studio voice is heard as another person. Rebuild from the speaker's own sounds in the clip, or leave the word
+  and report it (L187).
+- A name the recogniser hears wrong is not swapped unless the editor hears it wrong. A swap replaces the whole word:
+  transcribe 1 s before to 1 s after and listen for a doubled word (L248).
+- A clip regenerated only for its picture keeps its approved sound: map the new picture onto it shot by shot (anchors
+  per phrase, speed changes only in pauses), then check mouths against the sound (L189). A patch shot that speaks
+  faster or later: interpolate to 96 fps (minterpolate, mci) and map it with anchors at phrase starts and ends (L203).
+- Before a patch shot goes in, look at the shots before and after: next to the same person in a similar size, replace
+  that end with the patch's head or tail so they become one shot (L205).
+- Never lay footage of a talking person over other words, even a wide with small faces; reuse a wide only where the
+  person is silent, otherwise regenerate it lip-synced to the clip's sound (L259).
+- After every clip measure each speaker's loudness (ebur128 on their spans); a speaker more than about 1.5 LU off
+  the others is lifted with a voice-only gain (demucs vocals about +3.5 dB, +2.5 dB at 3 kHz, +1.5 dB at 220 Hz,
+  remixed with no_vocals); the room stays as it was (L241).
+
 ## 9. Test bench: untested techniques become lessons (editor, 8 Dec 2026)
 Every "(untested)" idea in craft.md is tried once as a cheap A/B pair instead of being guessed in a full clip. The
 tests and their questions are in `reference/test_bench.json`; `scripts/test_bench.py` prepares and records them.
@@ -230,6 +296,14 @@ run it as test T12 on one location (set its status to open in test_bench.json) b
   with the price (L177).
 - Costs: Command Center writes the Comfy cost when the result is fetched through it; `td_aicc_cost` only for a
   generation made outside Comfy (Higgsfield), right after it.
+
+- In a cloud session cc_comfy.py falls back to Command Center's file address when the provider's host (*.volces.com)
+  is refused; if a run still stops on that 403, run the same batch again (the request id is kept, nothing is paid
+  twice) or fetch the result with td_download_link (L216).
+- Submitting a finished drama (L207): td_upload_link with kind final, intro and the whole shot list from 0 to the end
+  without gaps (first shot of each generation with its prompt up to 3000 characters, model, refs, settings); then PUT
+  the file, then the timeline strip (144x256 frames, 10 a row) to the "pictures" address. Build the list from the edit
+  list frame-exact (patch shots by clip time). td_edit and the package are not offered by the AICC endpoint.
 
 ## 11. Model and effort per stage (editor, 9 Dec 2026)
 Claude Fable 5.2 is the most capable model and costs twice Opus 5.5 (8 / 40 USD per million input / output tokens

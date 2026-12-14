@@ -34,6 +34,16 @@ A product is an image reference (`refs/`, `drama-ad/assets/product/`).
 - Logos: only ours. Write "(NO BRAND)" after every other object that could carry one. Laptop: grey with a blank lid.
   Phone: thick black case, screen facing away from the camera.
 
+- Coffee in a cup is dark brown-black, foam only slightly lighter brown: "dark brown-black coffee with a thin layer of
+  slightly lighter brown foam" in every prompt that shows the drink; never "milky", "light-brown" or "creamy" (L197).
+- Every held drink has its real size: "a slim champagne flute of normal real-life size, about as tall as her hand".
+  Seedance makes raised glasses oversized in wides; fix by editing the first frame with Seedream and generating from it (L258).
+- Coffee 2.0 is spoken "Coffee two point oh". A transcript shows "2.0" either way: transcribe the phrase with the prompt
+  "Coffee two point oh. Coffee two point zero." in English and read the last word; a "zero" is swapped for the
+  speaker's own "two point oh" from another line (L202).
+- A readable number the brief allows (a bank notification) is a clean overlay in the edit inside the safe zone; the
+  clip shows the phone with no readable text (L214).
+
 ### Product locks (from a colleague's tested skill, `comfy-short-drama-screenwriter/locks.md`, Dec 2026)
 - The original file is the lock: the client's photo is never regenerated, edited, recoloured, cropped or "improved";
   the only change allowed is a JPEG copy under 10 MB for sending (process.md 3). Attach it in every clip and every
@@ -95,6 +105,13 @@ Lock lines (the colleague's Tasty Dose ads; files in their `refs/`, ours from Dr
   out of frame in scenes with people.
 - "over-the-shoulder from behind X" is fine (the team's benchmark uses it); "from behind" alone is flagged.
 
+- A line about taking in a belt or clothes plays at a tailor's, shoulders up (the jacket at shoulders and sleeves),
+  never a belt, waist or mirror shot (L215).
+- The editor's knowing choice against the body-focus rule (a sexier after outfit, a brief's montage of a flatter top
+  or closing jeans): flag the Meta risk once at stage 1; if the editor picks it, make it on the after dress variant
+  or as the brief says, keep clip prompts free of filter words (legs, thighs, waist, body shape), show it clothed,
+  brief, in MS and MCU, and name the risk in report.md (L219, L247).
+
 ## 5. Filter words (refused even when negated)
 BytePlus Seedance has its own content policy: avoid these in every clip prompt, and in image prompts too, except the
 body wording of a character sheet (L92), which Seedream accepted.
@@ -132,6 +149,9 @@ the team's euro-sign rule outside the euro zone):
 
 Never convert an amount; take it from the market script or brief. A foreign currency in a market script keeps its
 words and is flagged at stage 1 (R1). Markets come from Command Center; the final goes there under the right script.
+
+- Germany: a married man's wedding band is on his RIGHT ring finger ("plain gold wedding band on his right ring
+  finger" in every prompt it shows in; a ring scene gets its own close-up reference) (L225).
 
 ## QA list (checklist 6, on top of drama-ad)
 - [ ] No handle in a shot with the silver cup; no black tumbler anywhere; products not oversized and the same size in every shot.
