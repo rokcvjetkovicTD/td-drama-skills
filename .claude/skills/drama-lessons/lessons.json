@@ -1,5 +1,5 @@
 {
- "next_id": 268,
+ "next_id": 270,
  "lessons": [
   {
    "id": 1,
@@ -3827,10 +3827,11 @@
    "stage": "prompts",
    "rule": "With a TIMING line ('every line starts at the time the STORYBOARD names, no line later than written') Seedance keeps the take's speech times on Higgsfield and even runs 3 to 5 percent early, and cuts come 0.4 to 1.2 s before the row times: keep the line, and where the next shot shows another person end the row 1.0 s after the last word (not 0.5 s).",
    "why": "Without the line speech drifted up to 2 s late (S11b); with it a cut landed 0.3 s before the speaker's last word (S12) and on the last word (S13).",
-   "status": "candidate",
-   "seen": 2,
+   "status": "confirmed",
+   "seen": 3,
    "ads": [
-    "C20_FUENFZIG_DE"
+    "C20_FUENFZIG_DE",
+    "C20_EHEVERTRAG_DE"
    ],
    "created": "2026-12-08",
    "evidence": [
@@ -3843,6 +3844,11 @@
      "date": "2026-12-08",
      "ad": "C20_FUENFZIG_DE",
      "text": "S17-S19 on Higgsfield with the TIMING line: 12 of 13 cuts came after the last syllable although the gaps between speakers were only 0.5 to 0.8 s (one 0.18 s early, S19 Birgit to Maria); speech started up to 1.4 s late in S18's last line, so the tail budget matters more than the gaps"
+    },
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "Comfy/BytePlus Seedance 2.5, no TIMING line: S14, S15 and S16 started speech about 2 s late (0.35 -> 2.4 s, 1.26 -> 2.2 s) and squeezed the rest, so Jens's question and Kai's line ends ran over the other person's shot; S19 resubmitted with the line"
     }
    ]
   },
@@ -6398,6 +6404,44 @@
      "date": "2026-12-14",
      "ad": "",
      "text": "retired: merged into R38, process.md 6"
+    }
+   ]
+  },
+  {
+   "id": 268,
+   "stage": "prompts",
+   "rule": "After a story beat takes the ring off (divorce, the ring slid off), Seedance puts a wedding band back on the man's finger in later clips although KEY PROP says 'a bare ring finger': keep his hands below the frame in every close shot after the removal (a CU or 'the frame ends at his chest, his hands out of frame'), and check every clip's hands for a ring before finishing; a ring in a finished clip is fixed by a crop-in on that shot (crop above the hands, scale back to 480x854) before finish_clip.",
+   "why": "The removed ring is a story beat (S13); a ring back on the finger in S14 and S18 contradicts it and the viewer watching for it sees it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20 EHEVERTRAG S14 (C push-in: ring on his left hand, hands on the coat front) and S18 (H: seated, ring on the right hand on the table): both fixed with crop 360x640 from the top, scaled to 480x854"
+    }
+   ]
+  },
+  {
+   "id": 269,
+   "stage": "qa",
+   "rule": "A transformed lead's Seedance voice can drift far from the cast voice in the after clips (Thomas +21 % in S16, +36 % in S17 against -19 % in S03): run voice_check on every clip, and where he is in a wide or in profile (lips not readable) swap his whole line from the take with patch_match (widen the span into the pause before so the fit stays 0.9-1.05); in MCUs with readable lips ask the editor to listen before any swap.",
+   "why": "One man must sound like one man across the ad; the drift is largest where the look changes most.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20 EHEVERTRAG S17: line 64 (Thomas in profile on the podium) swapped whole, 113 Hz -> 82 Hz, fit 0.95, SPEECH OK, VOICE OK"
     }
    ]
   }

@@ -80,6 +80,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
   Seen 1x (C20_DRESS_EN); last: C20 S05b: 0.02-0.20 s high-band burst, entry from 0.25 s, whisper of the cut reads 'Nothing works. You are past forty'
 
 ## Seedance prompts
+- [L153] **Confirmed**: With a TIMING line ('every line starts at the time the STORYBOARD names, no line later than written') Seedance keeps the take's speech times on Higgsfield and even runs 3 to 5 percent early, and cuts come 0.4 to 1.2 s before the row times: keep the line, and where the next shot shows another person end the row 1.0 s after the last word (not 0.5 s).  
+  Why: Without the line speech drifted up to 2 s late (S11b); with it a cut landed 0.3 s before the speaker's last word (S12) and on the last word (S13).  
+  Seen 3x (C20_FUENFZIG_DE, C20_EHEVERTRAG_DE); last: Comfy/BytePlus Seedance 2.5, no TIMING line: S14, S15 and S16 started speech about 2 s late (0.35 -> 2.4 s, 1.26 -> 2.2 s) and squeezed the rest, so Jens's question and Kai's line ends ran over the other person's shot; S19 resubmitted with the line
 - [L21] *Candidate*: When a line is spoken by someone who 'looks at' another person, Seedance may show the POV (what she looks at) instead of the speaker. Write in the storyboard row: 'Vanessa is on screen, face visible, while she speaks; the POV of the belly comes only after her line'.  
   Why: The checklist needs the speaker on screen while speaking.  
   Seen 1x (C20_TAILLE); last: C20_TAILLE S01_t4: during Vanessa's line the clip showed Maria's belly and Thomas, never Vanessa.
@@ -110,9 +113,6 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L145] *Candidate*: After a location gets new set details, name in every close-shot row what stands softly out of focus behind that person (for example 'the window with the wooden slat blind and the two herb pots softly out of focus behind her'); without it Seedance puts a plain wall behind close shots and the new set shows only in the wides.  
   Why: The editor asked for a livelier room; close shots are most of the screen time, so a set that shows only in wides does not change the feel.  
   Seen 1x (C20_FUENFZIG_DE); last: C20_FUENFZIG S11a take 3 (no background named): plain wall behind Maria; S11b take 1 (background named in each close-shot row): the window with the blind behind Maria and the shelf behind Sabine in every close shot.
-- [L153] *Candidate*: With a TIMING line ('every line starts at the time the STORYBOARD names, no line later than written') Seedance keeps the take's speech times on Higgsfield and even runs 3 to 5 percent early, and cuts come 0.4 to 1.2 s before the row times: keep the line, and where the next shot shows another person end the row 1.0 s after the last word (not 0.5 s).  
-  Why: Without the line speech drifted up to 2 s late (S11b); with it a cut landed 0.3 s before the speaker's last word (S12) and on the last word (S13).  
-  Seen 2x (C20_FUENFZIG_DE); last: S17-S19 on Higgsfield with the TIMING line: 12 of 13 cuts came after the last syllable although the gaps between speakers were only 0.5 to 0.8 s (one 0.18 s early, S19 Birgit to Maria); speech started up to 1.4 s late in S18's last line, so the tail budget matters more than the gaps
 - [L154] *Candidate*: When a person receives the product and looks down at it, Seedance turns the front to that person and invents a back label for the camera: end the hand-over on the insert of the hands, or keep the receiver's eyes on the other person while the bag faces the camera; never write 'looks down at the bag' for a person who holds it.  
   Why: An invented back label with pseudo text cannot be shown; the shot is lost.  
   Seen 1x (C20_FUENFZIG_DE); last: C20_FUENFZIG S15 last shot: Maria holds the Coffee 2.0 bag with an invented nutrition-style back to the camera; clip cut before it.
@@ -149,6 +149,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L250] *Candidate*: A whispered or close line between two people is staged as a close two-shot in profile with both faces fully visible, followed by over-the-shoulder shots, never as an over-the-shoulder shot where the speaker's face sits at the frame edge: there Seedance moved the listener's lips to the speaker's words. Write in CHARACTERS that the listener 'never speaks: her lips stay closed'.  
   Why: C20 S10b t1: Charlotte mouthed Sarah's 'Okay, but keep it between us' in an OTS with Sarah's profile cut by the frame edge.  
   Seen 1x (C20_DRESS_EN); last: C20 S10b_p1 (W profile two-shot, X and Y over the shoulder): speech on the right person, shift 0.000 s
+- [L268] *Candidate*: After a story beat takes the ring off (divorce, the ring slid off), Seedance puts a wedding band back on the man's finger in later clips although KEY PROP says 'a bare ring finger': keep his hands below the frame in every close shot after the removal (a CU or 'the frame ends at his chest, his hands out of frame'), and check every clip's hands for a ring before finishing; a ring in a finished clip is fixed by a crop-in on that shot (crop above the hands, scale back to 480x854) before finish_clip.  
+  Why: The removed ring is a story beat (S13); a ring back on the finger in S14 and S18 contradicts it and the viewer watching for it sees it.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG S14 (C push-in: ring on his left hand, hands on the coat front) and S18 (H: seated, ring on the right hand on the table): both fixed with crop 360x640 from the top, scaled to 480x854
 
 ## Checking clips (speech, picture, 4:5)
 - [L64] *Candidate*: In a voice-over clip (speaker on screen with her mouth closed), fix every wrong word with drama-ad's word swap, even 5 or 6 in one clip, instead of regenerating; swaps are invisible there because no lip-sync has to match. Never lay the whole ElevenLabs VO track instead (team Never rule).  
@@ -214,6 +217,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L251] *Candidate*: Before a picture-only splice of a regenerated shot, compare the patch's spoken word times with its reference audio: Seedance can stretch a short patch's speech (C20 S10d_p1: 0.75 s late after the first word). Then the cross-correlation cannot find it inside the patch and the lips land off; use the patch WITH its own sound as its own edit-list entry (TV-treated with tvdialog.py, captioned with subs_bold.py) instead.  
   Why: S10d_p1 measured shift +0.40 s within a 0.67 s search window while whisper showed +0.75 s.  
   Seen 1x (C20_DRESS_EN); last: C20 rough cut v3: S10d, S10d_p1, S10d as three entries, sync 0.00 s, whisper reads the sentence whole
+- [L269] *Candidate*: A transformed lead's Seedance voice can drift far from the cast voice in the after clips (Thomas +21 % in S16, +36 % in S17 against -19 % in S03): run voice_check on every clip, and where he is in a wide or in profile (lips not readable) swap his whole line from the take with patch_match (widen the span into the pause before so the fit stays 0.9-1.05); in MCUs with readable lips ask the editor to listen before any swap.  
+  Why: One man must sound like one man across the ad; the drift is largest where the look changes most.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG S17: line 64 (Thomas in profile on the podium) swapped whole, 113 Hz -> 82 Hz, fit 0.95, SPEECH OK, VOICE OK
 
 ## Sound and edit
 - [L122] *Candidate*: To crop or push in on some shots of a finished clip, do it on the un-subtitled tmp/<id>_TV.mp4 (trim by frame numbers at the cut times, crop and scale those segments, concat) and burn the subtitles again with drama-ad's subs.py on the result; a crop of the finished clip also scales and shifts the burned subtitles.  
