@@ -24,6 +24,9 @@ CC = "https://command-center.tasty-dose.com/api/aicc/comfy"
 ROUTER_CFG = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'comfy-router/config.json')
 FIELDS = ["time", "clip", "model", "est_min_usd", "est_max_usd", "request_id", "status", "file", "note"]
 PRICE_ID = {"byteplus/dreamina-seedance-2-5-260628": "seedance_2_5", "byteplus/seedream-5-5-261028": "seedream_5_5"}
+# HappyWan (editor, 2026-12-14: video only on HappyWan): not in the team price list. Command Center's estimate gives 0.10 to 2.35 USD at
+# 480P for 2 to 45 s (prime 0.136 to 3.196), i.e. about 0.052 (0.071) USD a second: replace with billed figures after the first job (L277).
+OWN_PER_SECOND = {"wan/happywan": {"480p": (0.050, 0.0525)}, "wan/happywan-prime": {"480p": (0.068, 0.071)}}
 RES_ORDER = ["360p", "480p", "540p", "720p", "1080p", "2k", "1440p", "4k"]
 
 
@@ -94,7 +97,16 @@ def check_resolution(body):
     walk(body)
 
 
+def wan_params(body):
+    """(duration, resolution in lower case) of a Wan or HappyWan body ({"input": ..., "parameters": ...}), else None."""
+    par = body.get("parameters") if isinstance(body.get("input"), dict) else None
+    return (par.get("duration"), str(par.get("resolution", "")).lower()) if par else None
+
+
 def price(model, body):
+    wp = wan_params(body)
+    if wp and model in OWN_PER_SECOND and wp[1] in OWN_PER_SECOND[model] and wp[0]:
+        lo, hi = OWN_PER_SECOND[model][wp[1]]; return lo * wp[0], hi * wp[0]
     cfg = json.load(open(ROUTER_CFG)); p = cfg.get("prices_usd", {}).get(PRICE_ID.get(model, ""), {})
     if "duration" in body and body.get("resolution") in p:
         lo, hi = p[body["resolution"]]["per_second"]; return lo * body["duration"], hi * body["duration"]
@@ -174,7 +186,8 @@ def run_job(model, body, project, clip, lo, hi):
     urls = outputs(res)
     if not urls:
         return f"[{clip}] completed but no output link: {json.dumps(res)[:500]}"
-    u = urls[0]; ext = os.path.splitext(urllib.parse.urlparse(u).path)[1] or ".mp4"
+    vids = [x for x in urls if os.path.splitext(urllib.parse.urlparse(x).path)[1].lower() in (".mp4", ".mov", ".webm")]
+    u = (vids or urls)[0]; ext = os.path.splitext(urllib.parse.urlparse(u).path)[1] or ".mp4"   # a Wan result may also carry a last-frame image link
     dest = os.path.join(project, "raw" if ext in (".mp4", ".mov", ".webm") else "images", clip + ext)
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     try:
@@ -217,8 +230,15 @@ def main():
         if pr is None:
             sys.exit(f"{j['clip']}: no known price for {j['model']}: tell the editor and ask.")
         jobs.append((j["model"], body, j["clip"], pr[0], pr[1])); total_lo += pr[0]; total_hi += pr[1]
-        audio = sum(1 for c in body.get("content", []) if c.get("type") == "audio_url")
-        print(f"{j['clip']:<12} {j['model']:<42} {body.get('resolution','')} {body.get('duration','')} s  refs {sum(1 for c in body.get('content', []) if c.get('type') == 'image_url')} img + {audio} audio  sound {'on' if body.get('generate_audio') else 'off'}  ${pr[0]:.2f}-${pr[1]:.2f}")
+        wp = wan_params(body)
+        if wp:
+            media = body["input"].get("media", [])
+            audio = sum(1 for m in media if m.get("type") == "reference_audio"); img = sum(1 for m in media if m.get("type") in ("reference_image", "first_frame", "last_frame"))
+            res, dur, snd = wp[1], wp[0], body["parameters"].get("audio", True)
+        else:
+            audio = sum(1 for c in body.get("content", []) if c.get("type") == "audio_url"); img = sum(1 for c in body.get("content", []) if c.get("type") == "image_url")
+            res, dur, snd = body.get("resolution", ""), body.get("duration", ""), body.get("generate_audio")
+        print(f"{j['clip']:<12} {j['model']:<42} {res} {dur} s  refs {img} img + {audio} audio  sound {'on' if snd else 'off'}  ${pr[0]:.2f}-${pr[1]:.2f}")
     so_far = spent(project); budget = json.load(open("project.json")).get("budget_per_project_usd", 50)
     print(f"Total: ${total_lo:.2f}-${total_hi:.2f}\nProject so far: ${so_far:.2f} of ${budget}")
     if cmd == "estimate":
