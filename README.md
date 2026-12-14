@@ -27,7 +27,8 @@ in na Macu: sejo odpreš **v tem repoju** in Claude sam naloži skille iz `.clau
 2. Network secrets: `command-center.tasty-dose.com` (TD ključ) in `api.elevenlabs.io`.
 3. Allowed domains: `command-center.tasty-dose.com`, `api.elevenlabs.io`, `huggingface.co`, `*.huggingface.co`,
    `*.hf.co`, `pypi.org`, `files.pythonhosted.org`, `github.com`.
-4. Seji dovoli push na `main` (sicer Claude lekcije pusha na vejo in ti pošlje povezavo za merge).
+4. Push na `main` dela brez posebne nastavitve: GitHub proxy okolja ne omejuje vej, `main` ni zaščiten. Če ga kdaj
+   zaščitiš (branch protection), `save_lessons.sh` pusha na vejo `lessons/<AD_CODE>` in izpiše povezavo za merge.
 
 ## Na Macu
 ```
