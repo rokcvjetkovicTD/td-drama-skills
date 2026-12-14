@@ -8,11 +8,17 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
   Seen 1x (C20_TAILLE); last: C20_TAILLE 2026-12-09, batch 9 (S24 to S31): written after a compaction; the editor asked whether the skills were applied; the re-read found six gaps fixed before any spend: over-the-shoulder setups on long lines (L158), no fixed background per person (L143), no build-up before the after face (R36), the receiver looking at the bag (L154), no product lock line (R37), an ending planned for a CTA video that no longer exists (L175).
 
 ## Script
+- [L272] **Confirmed**: A brief's symbolic body cut-ins (an alarm light, a coloured glow around the belly) are split: the light is a generated prop insert next to the story objects, the glow and its colour change are an edit overlay over a clothed medium shot, never generated on the body.  
+  Why: A glow generated on the body draws anatomy and body focus that Meta refuses, and Seedance cannot hold a symbolic light steady across cuts.  
+  Seen 1x (C20_TRAKTOR_DE); last: Editor picked 'Lucka in sij v montazi' at the stage 1 flags, 2026-12-14 (lines 49 to 60, Sabine's kitchen).
 - [L260] *Candidate*: UK scripts: the GP idiom 'your bloods are fine' was changed by the editor to 'Your blood is fine'. Flag 'bloods' at stage 1; in a finished clip the speaker's own 'is' (from 'Everything is') replaced 'z are' with phoneme_fix.py, recognised at 0.98.  
   Why: Editor, C20 2026-12-14: 'S05a correction: your blood is fine'.  
   Seen 1x (C20_DRESS_EN); last: C20 S05a: whisper reads 'Your blood is fine, Sarah', no ElevenLabs voice inside the phrase
 
 ## Characters and sheets
+- [L276] **Confirmed**: The after sheet's 10 out of 10 covers the body too: a sculpted feminine hourglass figure with a fuller bust, a defined waist and shapely hips, not only slim and toned; make it as an edit of the after sheet when the face and outfit already work, and name the Meta body-focus risk in report.md.  
+  Why: A slim but plain after figure reads as weight loss only; the editor wants a striking transformation in face and body.  
+  Seen 1x (C20_TRAKTOR_DE); last: Editor on Maria_after t1 (emerald dress), 2026-12-14: 'huda preobrazba ampak telo mora bit bolj 10/10 vecje prsi, lepa izklesana zenstvena postava'.
 - [L44] *Candidate*: Give every pair of characters of similar age and gender at least two clearly different visible features in the sheet prompt (beard or clean-shaven, bald or full hair, glasses, build, shirt colour), and compare all sheets side by side before approving.  
   Why: Seedream draws lean grey-haired men of 60 almost alike; a viewer would take the surgeon for the party guest.  
   Seen 1x (C20_FUENFZIG); last: C20_FUENFZIG batch A: Werner and Dr_Brandt t1 both lean, grey hair, blue eyes, light shirt; t2 written with white beard, bald top, tortoiseshell glasses, grey shirt.
@@ -65,6 +71,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L128] *Candidate*: Seedance raises this lead's pitch in crying lines well above the ElevenLabs take (plus 25 to 44 percent), while shouted and spoken lines stay within 12 percent; when voice_check flags only crying lines and the character's other clips match, treat it as the crying register, tell the editor once and do not regenerate for it.  
   Why: The flag repeats on every crying line; a regeneration would not change it and the take's low, choked delivery is not what the picture shows.  
   Seen 1x (C20_FUENFZIG_DE); last: C20_FUENFZIG_DE 2026-12-07: Maria S04 +44, S06 +25 percent on crying lines; S03 +11, S05a -4, S07 +1, S08 +3 on spoken lines; editor went on after listening.
+- [L273] *Candidate*: Lay a voice-over from a take by its real edges (10 ms energy and a recogniser pass on the take), never from takes/<Lxx>.mp3.align.json: the align times drift later in a long take and cut words off.  
+  Why: The align file put line 82 at 37.14-42.14 s; the speech ran to 43.55 s, so 'Geld-zurueck-Garantie' was cut off and 'habe' and 'gewechselt' lost their ends.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG V21 (VO 79-84 from takes/L12.mp3): align ends 24.6, 29.12, 42.14 against real ends 24.9, 29.3, 43.55
 
 ## Dialogue takes
 - [L61] *Candidate*: In 'spoken' (never in 'text'), write hard words the way they are said and stress the key word: 'Kordyzeps', 'Reischi', 'Pilz-Kaffee' (hyphen, after a pause when it follows the brand), and capitals for a word that carries the meaning ('Du starrst SIE ... an'). Check the result with an isolated transcription of a tight window around the word; a wide window lets the recogniser drift ('eines' for 'deines').  
@@ -78,11 +87,14 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L254] *Candidate*: Check the first 0.3 s of every clip for the tail of the previous clip's last word (an 's' of 'works' leaked from the take into the next scene's audio and was voiced again by Seedance): start the clip's edit entry after it (C20 S05b in at 0.25 s).  
   Why: Editor heard a repeated 's' at the start of S05b.  
   Seen 1x (C20_DRESS_EN); last: C20 S05b: 0.02-0.20 s high-band burst, entry from 0.25 s, whisper of the cut reads 'Nothing works. You are past forty'
+- [L274] *Candidate*: Plan the silent clips under a closing voice-over from the take's real length: the sum of the VO lines, 0.2-0.3 s between them and 1.5 s after the last line is the picture the silent clips must cover; write that in plan.json silent_clips and size the clips to it (Seedance takes up to 15 s a clip).  
+  Why: C20 EHEVERTRAG: 26 s of silent clips (X02-X04) under 34 s of VO 79-84; the gap was filled with three earlier product inserts and a 2.4 s freeze on the last frame.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG V21: VO 33.8 s + gaps + end beat = 35.9 s; X02 8 + X03 10 + X04 8 = 26 s
 
 ## Seedance prompts
 - [L153] **Confirmed**: With a TIMING line ('every line starts at the time the STORYBOARD names, no line later than written') Seedance keeps the take's speech times on Higgsfield and even runs 3 to 5 percent early, and cuts come 0.4 to 1.2 s before the row times: keep the line, and where the next shot shows another person end the row 1.0 s after the last word (not 0.5 s).  
   Why: Without the line speech drifted up to 2 s late (S11b); with it a cut landed 0.3 s before the speaker's last word (S12) and on the last word (S13).  
-  Seen 3x (C20_FUENFZIG_DE, C20_EHEVERTRAG_DE); last: Comfy/BytePlus Seedance 2.5, no TIMING line: S14, S15 and S16 started speech about 2 s late (0.35 -> 2.4 s, 1.26 -> 2.2 s) and squeezed the rest, so Jens's question and Kai's line ends ran over the other person's shot; S19 resubmitted with the line
+  Seen 4x (C20_FUENFZIG_DE, C20_EHEVERTRAG_DE); last: S19 with the TIMING line kept the take's times (first word 0.78 s as written); S20 with the line but with 2 s of silence put before the take for an establishing shot still started speech 2.3 s late (2.35 -> 4.66 s): silence at the head of the audio is filled with a longer silent look, so build an establishing beat as its own silent shot or clip, not by padding the take
 - [L21] *Candidate*: When a line is spoken by someone who 'looks at' another person, Seedance may show the POV (what she looks at) instead of the speaker. Write in the storyboard row: 'Vanessa is on screen, face visible, while she speaks; the POV of the belly comes only after her line'.  
   Why: The checklist needs the speaker on screen while speaking.  
   Seen 1x (C20_TAILLE); last: C20_TAILLE S01_t4: during Vanessa's line the clip showed Maria's belly and Thomas, never Vanessa.
@@ -152,7 +164,7 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L268] *Candidate*: After a story beat takes the ring off (divorce, the ring slid off), Seedance puts a wedding band back on the man's finger in later clips although KEY PROP says 'a bare ring finger': keep his hands below the frame in every close shot after the removal (a CU or 'the frame ends at his chest, his hands out of frame'), and check every clip's hands for a ring before finishing; a ring in a finished clip is fixed by a crop-in on that shot (crop above the hands, scale back to 480x854) before finish_clip.  
   Why: The removed ring is a story beat (S13); a ring back on the finger in S14 and S18 contradicts it and the viewer watching for it sees it.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG S14 (C push-in: ring on his left hand, hands on the coat front) and S18 (H: seated, ring on the right hand on the table): both fixed with crop 360x640 from the top, scaled to 480x854
-- [L273] *Candidate*: 'Her face burns' in a reaction row is drawn literally: a bright red, blotchy, hard-crying face a second later. For shame write the behaviour (she looks away, her shoulders curl in, she blinks fast, she swallows) and leave the colour of the face out.  
+- [L279] *Candidate*: 'Her face burns' in a reaction row is drawn literally: a bright red, blotchy, hard-crying face a second later. For shame write the behaviour (she looks away, her shoulders curl in, she blinks fast, she swallows) and leave the colour of the face out.  
   Why: The reaction grows far beyond the script's beat and the red face reads as a skin fault; the shot then has to be trimmed in the edit.  
   Seen 1x (C20_EXWIFE); last: C20_EXWIFE S04_t1 last row: red-faced hard crying from 20.8 s after 'her face burns'; S03 with the same words stayed mild in a wider frame.
 
@@ -226,7 +238,7 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L271] *Candidate*: Seedance's generated voices can turn dull towards the end of a clip (the editor hears 'muffled'): after every clip measure each spoken line's band ratios per speaker (energy 1.5 to 4 kHz and 4 to 10 kHz against 150 to 1500 Hz) and compare a speaker's later lines with their own first line and with the reference audio. Lift only the dull lines on the demucs vocal stem (about +3 dB at 2.5 kHz and +6 dB high shelf from 4.5 kHz, 60 ms crossfades), remix with no_vocals and finish the clip from that file; the room stays as it was.  
   Why: A dull line next to a clear one reads as a technical fault and the editor hears it at once; a retake does not cure it (the second take was dull at the same lines).  
   Seen 1x (C20_EXWIFE); last: C20_EXWIFE S01: editor 'glasovi so muffled, začne se dobro in potem se zameglijo'. t1 last two lines 7 to 10 dB darker above 4 kHz than the speakers' first lines, t2 still 4 to 6 dB darker than the reference; after the stem lift both lines sit within 2 dB of the reference.
-- [L272] *Candidate*: When the editor hears a character's voice change inside a clip, find the cause before any paid patch: compare each phrase of the clip with the SAME phrase in the reference audio (speaker embedding, cosine) and compare the take's phrases with each other. Seedance follows the take, so a patch made from the same reference audio comes back with the same change; when the take itself changes register (a 'sugary' or 'bubbly' acted voice on one line), re-record that line in the character's normal register, let the editor hear old against new, and only then regenerate.  
+- [L278] *Candidate*: When the editor hears a character's voice change inside a clip, find the cause before any paid patch: compare each phrase of the clip with the SAME phrase in the reference audio (speaker embedding, cosine) and compare the take's phrases with each other. Seedance follows the take, so a patch made from the same reference audio comes back with the same change; when the take itself changes register (a 'sugary' or 'bubbly' acted voice on one line), re-record that line in the character's normal register, let the editor hear old against new, and only then regenerate.  
   Why: A 12 s patch made from the same scene audio repeated the voice change exactly and cost a generation for nothing.  
   Seen 1x (C20_EXWIFE); last: C20_EXWIFE S02: editor 'zarocenka na enemu delu spremeni glas'. Clip phrases against her S01 voice 0.83, 0.64, 0.70, 0.62; patch S02p from the same audio 0.81, 0.71, 0.69, 0.59. The take's line 10 had bubbly and sugary tags; re-recorded with cool, amused tags (tmp/sarah10/m3).
 
@@ -264,6 +276,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L270] *Candidate*: A generated patch can come out darker than the shot it replaces and brighten during the shot (C20 S06a_p2: mean luma 70 rising to 97 against 113). Before splicing, compare the mean luma per half second with the original and even it out with a per-frame gamma smoothed over half a second (match_luma.py <in> <out> <target>).  
   Why: The new arrival wide would have cut from a dark, brightening wide into the bright close-up.  
   Seen 1x (C20_DRESS_EN); last: C20 S06a_p2: luma 111.7-112.6 through the shot after the fix, cut into Sarah's close-up invisible
+- [L275] *Candidate*: Voice-over the editor wants dry and close (a narrator, not in the room): on the TV-treated file take the clip's own VO out in the VO spans (demucs no_vocals, 60 ms crossfades), lay the dry take there (high-pass 70 Hz, +1.5 dB at 3 kHz, light compression, about -15.5 LUFS like the dialogue) and burn the subtitles again with subs.py on that file; finish_clip's TV treatment would put the room back on the VO.  
+  Why: Editor 2026-12-14: 'suh VO' for every voice-over line; the TV treatment puts a room on every voice.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG S01 (lines 1-2, with the hook re-cut), S02 line 7, S13 line 52, V21 (VO 79-84): speech OK, subtitles inside 1:1, VO -15.7 to -16.4 LUFS against dialogue -14.9 to -16.8
 
 ## Costs and budget
 - [L141] *Candidate*: Higgsfield jobs are outside the router: log each one in costs_higgsfield.csv in the ad folder and in Command Center with td_aicc_cost tool higgsfield and credits (not usd); the router budget and the 50 USD alarm do not count them, so report the project as dollars on Comfy plus credits on Higgsfield.  
@@ -334,3 +349,6 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L252] *Candidate*: A stray prop in a locked-off shot (a handbag on an empty chair) is removed without a new clip: one Seedream edit of one frame ('remove only the bag, change nothing else', about 0.04 dollars), then bag_fix.py <clip> <plate> <spans> puts the cleaned still back only where it differs from that frame (largest blob plus neighbours, soft edge, per-frame colour match from a ring). Check 'change inside the mask' stays under about 9 and look at a frame before and after; raise the mask with BAG_TH=28 when part of the prop is left.  
   Why: Editor: the bag on the empty chair makes no sense, remove it entirely; it hung in 5 cafe shots.  
   Seen 1x (C20_DRESS_EN); last: C20 S06b wide and two-shot, S06c wide, S06d two-shot, S06f wide: bag gone, 1:1 pass
+- [L277] *Candidate*: HappyWan (wan/happywan) is in the task's comfy.py: 2 to 45 s, 480p, image references, first and last frame, audio at the same price; the house script sends audio references only to Seedance, so a lip-synced HappyWan clip goes through the Command Center address with a body of its own (media type reference_audio). Command Center's free estimate ignores the duration (0.10 to 2.35 USD at 480P, 0.20 to 4.70 at 720P), which suggests about 0.052 USD per second at 480P: confirm with the first billed job.  
+  Why: Planning an ad on an untested model without knowing its inputs and price leads to a wrong budget and a blocked lip sync.  
+  Seen 1x (C20_TRAKTOR_DE); last: Schema and estimate fetched through Command Center on 2026-12-14 for task t_470ovjpo; nothing generated yet.
