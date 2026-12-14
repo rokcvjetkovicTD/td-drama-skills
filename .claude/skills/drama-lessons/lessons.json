@@ -1,5 +1,5 @@
 {
- "next_id": 242,
+ "next_id": 243,
  "lessons": [
   {
    "id": 1,
@@ -5658,6 +5658,25 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20_EHEVERTRAG S05: editor 'glas moskega ki stoji za bivso zeno pretih in ne fokusiran ... naj bo razlocen in v ospredju'; fixed from -19.6 to -15.2 LUFS (Maria -15.6)."
+    }
+   ]
+  },
+  {
+   "id": 242,
+   "stage": "qa",
+   "rule": "A name the recogniser hears wrong ('Mikkel' for 'Michael') is not swapped: keep Seedance's own lip-synced word unless the editor hears it wrong. A word swap must replace the whole original word: transcribe a window from 1 s before to 1 s after the patch and listen for a doubled word, because an ElevenLabs name can sound English and lower, and a patch that starts late leaves the original word audible next to it.",
+   "why": "The editor heard 'Michael' twice, once lower and English, and asked to keep only the original lip-synced voice.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20_EHEVERTRAG S04 ~6 s: patch at 6.86 s missed Seedance's word starting at 6.66 s; removed the name patch, kept the original."
     }
    ]
   }
