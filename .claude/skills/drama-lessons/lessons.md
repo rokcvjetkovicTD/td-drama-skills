@@ -252,6 +252,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L262] *Candidate*: Pause trims never take the silent first second of a shot whose face changes emotion (the reaction or collapse beat): mark such pauses as kept in the edit script (KEEP_PAUSE) and check every trimmed join for a face that jumps from one emotion to another.  
   Why: My v2 trim removed 9.83-10.83 s of S02's crying shot, its silent collapse; the editor saw the smile jump straight into tears and asked for the connection.  
   Seen 1x (C20_DRESS_EN); last: C20 rough cut v4: S02 untrimmed at 9.83, the collapse beat back, editor note resolved without a new clip
+- [L270] *Candidate*: A generated patch can come out darker than the shot it replaces and brighten during the shot (C20 S06a_p2: mean luma 70 rising to 97 against 113). Before splicing, compare the mean luma per half second with the original and even it out with a per-frame gamma smoothed over half a second (match_luma.py <in> <out> <target>).  
+  Why: The new arrival wide would have cut from a dark, brightening wide into the bright close-up.  
+  Seen 1x (C20_DRESS_EN); last: C20 S06a_p2: luma 111.7-112.6 through the shot after the fix, cut into Sarah's close-up invisible
 
 ## Costs and budget
 - [L141] *Candidate*: Higgsfield jobs are outside the router: log each one in costs_higgsfield.csv in the ad folder and in Command Center with td_aicc_cost tool higgsfield and credits (not usd); the router budget and the 50 USD alarm do not count them, so report the project as dollars on Comfy plus credits on Higgsfield.  
