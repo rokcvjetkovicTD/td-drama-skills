@@ -1,5 +1,5 @@
 {
- "next_id": 231,
+ "next_id": 232,
  "lessons": [
   {
    "id": 1,
@@ -5438,6 +5438,25 @@
      "date": "2026-12-11",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20_EHEVERTRAG loc_L01_master: 18.36 credits; sheets 9.07 / 10.76."
+    }
+   ]
+  },
+  {
+   "id": 231,
+   "stage": "tools",
+   "rule": "Comfy results expire 24 hours after the generation (HTTP 410 result_expired): a cc_comfy.py run that stops (a restarted cloud session, a closed laptop) must be run again the same day. An expired job is paid and lost; cc_comfy.py then stops the whole batch on it, so take expired jobs out of the batch file (their tmp/<clip>.cc.json holds an id without done) and ask before submitting them again.",
+   "why": "A session restart three days later lost two paid images and stopped the rest of the batch.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20_EHEVERTRAG: loc_L09_master and loc_L02_A expired after the worker restart."
     }
    ]
   }

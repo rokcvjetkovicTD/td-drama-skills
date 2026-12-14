@@ -348,3 +348,6 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L222] *Candidate*: When take_align.py gives a short line cov 0 or None inside a long location take while an isolated medium transcription of that window hears it, set that line's times in <take>.mp3.align.json by hand from the word times (and write why in logs) instead of re-recording a good take.  
   Why: scene_cut needs every line's time; a re-record would throw away a take whose emotion was right.  
   Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN L06 (124 s, 22 lines): line 36 'So what changed?' None, heard at 84.0-85.1 alone
+- [L231] *Candidate*: Comfy results expire 24 hours after the generation (HTTP 410 result_expired): a cc_comfy.py run that stops (a restarted cloud session, a closed laptop) must be run again the same day. An expired job is paid and lost; cc_comfy.py then stops the whole batch on it, so take expired jobs out of the batch file (their tmp/<clip>.cc.json holds an id without done) and ask before submitting them again.  
+  Why: A session restart three days later lost two paid images and stopped the rest of the batch.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG: loc_L09_master and loc_L02_A expired after the worker restart.
