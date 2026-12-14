@@ -170,7 +170,7 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L279] *Candidate*: 'Her face burns' in a reaction row is drawn literally: a bright red, blotchy, hard-crying face a second later. For shame write the behaviour (she looks away, her shoulders curl in, she blinks fast, she swallows) and leave the colour of the face out.  
   Why: The reaction grows far beyond the script's beat and the red face reads as a skin fault; the shot then has to be trimmed in the edit.  
   Seen 1x (C20_EXWIFE); last: C20_EXWIFE S04_t1 last row: red-faced hard crying from 20.8 s after 'her face burns'; S03 with the same words stayed mild in a wider frame.
-- [L282] *Candidate*: HappyWan re-performs the reference audio instead of playing it: the voices stay but line starts drift 0.5 to 2.5 s from the storyboard times and a word ending can be lost. Time subtitles and cuts on the words spoken in the clip, leave at least 1 s of room after each line before the cut, and run the speech check on every clip.  
+- [L284] *Candidate*: HappyWan re-performs the reference audio instead of playing it: the voices stay but line starts drift 0.5 to 2.5 s from the storyboard times and a word ending can be lost. Time subtitles and cuts on the words spoken in the clip, leave at least 1 s of room after each line before the cut, and run the speech check on every clip.  
   Why: A storyboard timed to the reference audio to 0.1 s gives cuts 0.06 s after the last word and long silences before late lines.  
   Seen 1x (C20_EXWIFE); last: C20_EXWIFE S05d_w1 2026-12-14: 'What do you mean?' ended 9.98, cut at 10.04; last line written at 18.82 came at 21.34; 'apologise' heard as 'apology' by two recognisers
 
@@ -252,6 +252,12 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
   Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG S12 insert 7.9-10.9 s: red dot top-left at x 110, y 90 of 480x854; fixed with crop 400x712 at 80,110 on tmp/S12_TV.mp4, subtitles burned again
 
 ## Sound and edit
+- [L282] **Confirmed**: Mark every time jump of a transformation story with a small caption in the edit ('WOCHE 3': a dark pill, white letter-spaced Inter SemiBold, about 1.9 s with 0.25 s fades, at about 23 percent height inside 1:1, or below the face at about 50 percent when the face sits high); without it the after-face reads as a new actor.  
+  Why: A review read S13 to S14 as a recast and the ring scene as minutes after Michael's speech; the editor said yes to captions.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG RC v3: Woche 2 (S13 18.75 s), Woche 3 (S14, below Jens's face), Woche 4 (S15), Woche 6 (S17); editor 2026-12-14: 'dodaj napise tednov'
+- [L283] **Confirmed**: A line that points at an object ('dafuer', 'das hier') needs that object on screen before the line: move the insert that shows it (a hand-over) in front of the line, picture only over the speaker's silent lead, and take it out of any later montage so it is not seen twice.  
+  Why: Jens asked 'und dafuer gibst du es aus?' 17 s before the pouch appeared; the review found no referent and the editor agreed to move the hand-over.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG S20: X02 hand-over 0.4-2.2 s laid over S20 2.63-4.46 (Jens silent), V21 rebuilt without it (X04 at 0.8x with optical flow to fill 2 s); editor 2026-12-14: 'premakni predajo'
 - [L122] *Candidate*: To crop or push in on some shots of a finished clip, do it on the un-subtitled tmp/<id>_TV.mp4 (trim by frame numbers at the cut times, crop and scale those segments, concat) and burn the subtitles again with drama-ad's subs.py on the result; a crop of the finished clip also scales and shifts the burned subtitles.  
   Why: Subtitles must keep one size and position across shots.  
   Seen 1x (C20_FUENFZIG_DE); last: C20_FUENFZIG_DE S02a 2026-12-07: crop 404x718 at x=76 on the two two-shots removed a look-alike guest; subs.py re-run, subtitles inside 1:1.
