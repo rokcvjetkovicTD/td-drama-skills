@@ -95,7 +95,7 @@ the lens only crops. shot_spec.py does the arithmetic and writes the SETUP lines
 | MWS | 1.8 m | medium wide shot | 35 mm | entrances, two people |
 | MS | 1.0 m | medium shot | 50 mm | gestures, props in hands |
 | MCU | 0.65 m | medium close-up, head and shoulders | 85 mm | the speaker |
-| CU | 0.40 m | close-up of the face | 85 mm | peak emotion, the after look |
+| CU | 0.40 m | close-up of the face | 85 mm | a silent reaction, the after look; never a speaker (R25) |
 | INSERT | 0.25 m | insert close-up of <object> | 100 mm | product, hands, key prop |
 
 - No extreme close-up or wide; a clip with a CU adds "close-up" to FRAMING's list of sizes. No body-part framing words.
@@ -127,7 +127,7 @@ wording (moves below) and repeats "the frame perfectly steady": steady means no 
 
 | Move (shot_spec) | What the viewer feels | Our beats | How |
 |---|---|---|---|
-| push_in, slow | drawn in; tension rising; a thought landing | the cruel line lands on the listener; she realises; she decides | one size wider to tighter (MCU to CU, never from a CU), 2 to 4 s |
+| push_in, slow | drawn in; tension rising; a thought landing | the cruel line lands on the listener; she realises; she decides | one size wider to tighter (MS to MCU on a speaker; MCU to CU only on a silent face, R25), 2 to 4 s |
 | push_in_fast | a slap of truth, shock | the hit line; the betrayal is revealed | under 1 s, lands and holds at least 1 s; one per clip at most |
 | pull_back | isolation, loneliness, being left | after the hit, when the attacker leaves; the end of the problem | ends held on a wider frame, the lead small in the room |
 | pull_back (reveal) | surprise from context | someone stood in the doorway and heard everything | the revealed person enters the frame in the last third |
@@ -159,6 +159,7 @@ Wording for Seedance (one move per shot, written as a timed event):
   frame": Seedance adds unasked push-ins otherwise (L263). Never cut back to a moving setup of the same person after
   a short cutaway inside one line: the return starts at the start size again and reads as a jump back (L263). Check
   every shot's size at both ends before finishing.
+- Every end frame keeps a speaker's eyes and chin inside 1:1 (R25; crop_check after the clip).
 - The same move every time the setup returns (shot_spec). Speeds: slow = 3 to 5 s, "unhurried"; fast = "decisive,
   in under a second, then it holds".
 
@@ -205,10 +206,10 @@ Focus pull (rack_focus): the focus moves from one subject to another inside one 
 |---|---|---|
 | Opening of a location | WS 28 mm, eye level, everyone in frame (never the ad's first shot, craft.md 1) | slow push-in or slide into the scene |
 | The cruel line | MCU 85 mm on the speaker, over the listener's shoulder | hold, or rack focus to the listener |
-| The lead takes the hit | MCU 85 mm, slightly high, 4:1 light | fast push-in to CU, or slow push-in on the reaction |
+| The lead takes the hit | MS or MCU 85 mm, slightly high, 4:1 light | fast push-in to MCU, or slow push-in on the silent reaction |
 | The attacker leaves | MWS 35 mm, the lead small in the room | slow pull-back |
-| The decision | MCU 85 mm, or MS 85 mm for a focus pull | slow push-in to CU, or rack focus from the product to her face |
-| The after reveal | MS, then CU 85 mm, slightly low, soft 2:1 warm light | lead or tilt up from the cup, then slow push-in |
+| The decision | MS 85 mm | slow push-in to MCU, or rack focus from the product to her face |
+| The after reveal | MS, then MCU 85 mm (CU only while she is silent), slightly low, soft 2:1 warm light | lead or tilt up from the cup, then slow push-in |
 | The product | INSERT 100 mm, front side, real size, soft light | slow slide or slow push-in |
 
 Shot Builder (`assets/shot_builder.html`) stays unchanged: for a picture, serve it locally, run the object

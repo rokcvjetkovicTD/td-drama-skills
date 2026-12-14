@@ -3,7 +3,7 @@
 ```
 CLAUDE.md (start check, ownership, how to save)        ← read every session
    │
-   ├─ drama-lessons/SKILL.md   (ours)   standing steps 1-10, rulebook R1-R42, "What wins", "What to read when"
+   ├─ drama-lessons/SKILL.md   (ours)   standing steps 1-10, rulebook, "What wins", "What to read when"
    │     ├─ scripts/lesson.py → lessons.json (source) → lessons.md (readable copy)
    │     ├─ reference/craft.md, process.md, product_and_policy.md, blocking_template.md
    │     └─ scripts/*.py (checks and repairs on top of drama-ad; they import drama-ad/scripts as a sibling)

@@ -22,7 +22,7 @@ people: "standing" or "sitting". time: morning | day | noon | evening | night. l
 camera); light.angle: degrees between the camera axis and the key light (0 near the lens, 45 Rembrandt, 90 side).
 Per setup: size (WS | MWS | MS | MCU | CU | INSERT), frames (people in frame), optional speaker (default: the first
 in frames), lens (mm; default from the size), angle (eye | slightly_high | slightly_low), move (static | alongside | lead | follow | push_in | push_in_fast | pull_back | slide_left | slide_right | tilt_up |
-tilt_down | pan_left | pan_right | rack_focus; craft.md section 3 maps each to its emotion), focus_from and focus_to (for
+tilt_down | pan_left | pan_right | rack_focus; craft.md section 3 maps each to its emotion), speaks (false for a silent reaction setup), focus_from and focus_to (for
 rack_focus, each without commas: "the silver cup on the counter 0.8 m from the camera", "Maria's face 1.6 m behind it"),
 arrangement (single | ots | side | face | depth), over (the person whose shoulder is in the near foreground),
 screen and look (left | right) for a single, sides ({"Name": "left"|"right"}) for several people.
@@ -136,6 +136,8 @@ def main():
             if fr and dd < 2.2: W(f"SETUP {k}: the person stands {dd:.1f} m from the camera, too close for a near target at least 1.5 m in front of her; use MS at 85 to 100 mm (2.4 to 2.8 m)")
         if move == "push_in" and size == "CU": W(f"SETUP {k}: a push-in starts one size wider than it ends; never from a CU")
         if move == "push_in_fast" and size not in ("MS", "MCU"): W(f"SETUP {k}: a fast push-in starts at MS or MCU and lands one size tighter")
+        if size == "CU" and fr and st.get("speaks", True): W(f"SETUP {k}: a CU of a speaker; a speaker's close shot is MCU (R25). Set \"speaks\": false for a silent reaction or the after look")
+        if move in ("push_in", "push_in_fast") and size == "MCU" and speaker and st.get("speaks", True): W(f"SETUP {k}: a push-in from MCU ends in a CU; a speaker's close shot is MCU (R25): start at MS, or set \"speaks\": false for a silent reaction")
         # ---- lens and distance ----
         if f < 35 and h <= 1.0: W(f"SETUP {k}: {f} mm on a {size} bends faces (big nose, wide cheeks); use 50 to 85 mm")
         if interior and depth and size != "INSERT" and d > depth - 0.4:
@@ -173,7 +175,7 @@ def main():
             e, m, c = fc[speaker]; lo, hi = CROP["4:5"]
             if e < lo or c > hi: W(f"SETUP {k}: speaker {speaker}'s {'eyes' if e < lo else 'chin'} likely outside 4:5 (eyes {e:.0%}, chin {c:.0%}); change size, angle or posture")
             lo1, hi1 = CROP["1:1"]
-            if e < lo1 or c > hi1: notes.append(f"face partly outside 1:1 (noted only)")
+            if e < lo1 or c > hi1: W(f"SETUP {k}: speaker {speaker}'s {'eyes' if e < lo1 else 'chin'} outside 1:1 (eyes {e:.0%}, chin {c:.0%}), a visual fail (R25, L238); use MCU, more headroom or a wider shot")
         visible = [m for (e, m, c) in fc.values() if 0 <= m <= 1]
         if visible:
             low = max(visible); limit = CROP["1:1"][1] - SUB_MARGIN

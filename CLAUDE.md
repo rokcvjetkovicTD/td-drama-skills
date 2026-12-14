@@ -30,7 +30,7 @@ Then run `git pull --rebase` so you have the newest lessons.
 |---|---|---|---|
 | `.claude/skills/drama-ad/` | team (Luka) | **no** | the 10 stages of a drama ad, scripts, approved standards |
 | `.claude/skills/comfy-router/` | team (Matija) | **no** | every image and clip generation, money rules, cost log |
-| `.claude/skills/drama-lessons/` | us | **yes, through `lesson.py` and its own files** | our rulebook R1-R42, 10 standing steps, lessons store |
+| `.claude/skills/drama-lessons/` | us | **yes, through `lesson.py` and its own files** | our rulebook, 10 standing steps, lessons store |
 
 Load order for a drama ad: `drama-lessons/SKILL.md` first (its standing step 1), then `drama-ad/SKILL.md`, then
 `comfy-router/SKILL.md` once before the first generation. `docs/MAP.md` lists which file to open at which stage;

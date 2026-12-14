@@ -5,7 +5,7 @@ description: Our own additions to the team's drama-ad skill, with the core ruleb
 
 # Drama lessons
 
-Our additions on top of the team's drama-ad skill: a core rulebook (R1 to R42), 10 standing steps, and a store of
+Our additions on top of the team's drama-ad skill: a core rulebook, 10 standing steps, and a store of
 lessons that grows ad by ad. drama-ad holds the approved standards (decision_log.md, checklists.md,
 standing_rules.md); this skill holds what we learned on top of them.
 

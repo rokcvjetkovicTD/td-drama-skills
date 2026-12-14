@@ -161,7 +161,10 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   (L134); (3) a vowel is wrong: swap the whole word with `scripts/patch_match.py` (voice EQ from the speaker's lines in
   the clip against the take, brightness pulled to the replaced word, pitch shifted to it by at most 2 semitones, then
   wordpatch_at): ElevenLabs words are about 7 to 8 dB brighter above 3 kHz and at another pitch (L130). After any
-  repair: a tight transcription, and pitch and level compared with the original word.
+  repair: a tight transcription, and pitch and level compared with the original word. A word the model left out, with
+  silence where it belongs: `scripts/insert_word.py` puts the take's word into the gap in the speaker's voice.
+- Before finish_clip, `scripts/take_vs_clip.py <raw clip> <clip_id>` lists the clip's words with times, its cuts and
+  each speaker's voice against the take: the fastest way to find a swapped word or a voice that changed.
 - faster_whisper: decode with ffmpeg to 16 kHz mono float32 and pass the numpy array; a file path fails
   ('metadata_errors').
 - take_align.py can miss the last short line of a take (cov=0): transcribe the tail with the medium model and set the
