@@ -83,6 +83,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L229] *Candidate*: A text-only 1440x2560 exterior can come back composed sideways (horizon vertical): write 'an upright portrait-format still, taller than wide, the horizon perfectly level' in exterior 9:16 prompts.  
   Why: A rotated still is unusable as a reference.  
   Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN L10_A
+- [L234] *Candidate*: Seedream draws black luxury cars with a real brand's grille (a BMW-like kidney grille) unless told otherwise: every car prompt says 'a generic luxury sedan with a plain, wide horizontal grille, no badge or emblem, resembling no real car brand or model, no number plates'. A tailor's or fitting set lists exactly what lies on the counter (scissors, chalk, pincushion), because Seedream adds a measuring tape, a Meta body-focus item. A stone facade gets 'a plain stone band with no letters or inscription' or Seedream carves gibberish text over the door.  
+  Why: A real car brand, a measuring tape or carved text in a reference comes back in every clip of that place and breaks the brief or Meta policy.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG: L09 master (BMW-like grilles), L10 master (tape measure on the counter), L12 B (inscription over the door); fixed by edits.
 
 ## Voices
 - [L202] **Confirmed**: The name Coffee 2.0 is always spoken 'Coffee two point oh'. After recording and after every video generation check each spoken name: a transcript shows '2.0' either way, so transcribe the short phrase with the prompt 'Coffee two point oh. Coffee two point zero.' in English and look at the last word (zero = a long hiss after 'point' and two voiced humps). A 'zero' is swapped for the speaker's own 'two point oh' from another line.  

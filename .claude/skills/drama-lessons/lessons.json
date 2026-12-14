@@ -1,5 +1,5 @@
 {
- "next_id": 234,
+ "next_id": 235,
  "lessons": [
   {
    "id": 1,
@@ -5495,6 +5495,25 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20_EHEVERTRAG: loc_L09_master and loc_L02_A expired after the worker restart."
+    }
+   ]
+  },
+  {
+   "id": 234,
+   "stage": "locations",
+   "rule": "Seedream draws black luxury cars with a real brand's grille (a BMW-like kidney grille) unless told otherwise: every car prompt says 'a generic luxury sedan with a plain, wide horizontal grille, no badge or emblem, resembling no real car brand or model, no number plates'. A tailor's or fitting set lists exactly what lies on the counter (scissors, chalk, pincushion), because Seedream adds a measuring tape, a Meta body-focus item. A stone facade gets 'a plain stone band with no letters or inscription' or Seedream carves gibberish text over the door.",
+   "why": "A real car brand, a measuring tape or carved text in a reference comes back in every clip of that place and breaks the brief or Meta policy.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20_EHEVERTRAG: L09 master (BMW-like grilles), L10 master (tape measure on the counter), L12 B (inscription over the door); fixed by edits."
     }
    ]
   }
