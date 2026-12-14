@@ -17,7 +17,7 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L196] **Confirmed**: The cold-open hook can be the main character's emotional reaction alone: her close-up with her own line, without the other person's line that causes it. The cause plays later, when the whole scene is replayed at its story place.  
   Why: A face in shock with no explanation makes the viewer ask what happened; the rival's line first explains it away and the first second belongs to someone who is not the heroine.  
   Seen 1x (C20_TAILLE); last: C20_TAILLE, editor 2026-12-10: 'za začetni hook lahko ohranimo samo marijin odsek kjer ima emocionalen odziv brez govora druge ženske pred tem, bo bolj privabilo gledalce'. Hook = S01 frames 72-140 (2.9 s), the rival's last words muted and her subtitle removed (frames from the un-subtitled TV file).
-- [L242] **Confirmed**: When the brief's weeks montage asks for body-focus shots (her top flatter over her middle, jeans closing) and the editor picks 'as the brief' at the stage 1 flags, make it as the brief says: flag the Meta body-focus risk once, keep the clip prompts free of filter words, show it clothed and briefly, and name the risk in report.md.  
+- [L247] **Confirmed**: When the brief's weeks montage asks for body-focus shots (her top flatter over her middle, jeans closing) and the editor picks 'as the brief' at the stage 1 flags, make it as the brief says: flag the Meta body-focus risk once, keep the clip prompts free of filter words, show it clothed and briefly, and name the risk in report.md.  
   Why: Without the flag the editor does not know the ad may be refused; without the editor's pick we would silently replace a brief beat with the show-instead option.  
   Seen 1x (C20_EXWIFE); last: Stage 1 flags: editor chose 'Kot brief' over the show-instead option (face, cup, coat) for the Week 1/2/4 montage.
 
@@ -270,6 +270,12 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L190] *Candidate*: Judge whether a cut comes before the end of a line from the word and speech-energy times of the clip, never from the subtitle end time: subtitles stay up 0.2 to 0.3 s after the last word.  
   Why: A review item built on subtitle times reports early cuts that are not there and sends the editor to check a non-fault.  
   Seen 1x (C20_FUENFZIG); last: C20_FUENFZIG S12 review item 8: subtitle ends 4.11 and 14.97 against cuts 3.79 and 14.79 looked 0.3 s early; the words end at 3.9 and 14.78.
+- [L244] *Candidate*: After every Seedance clip, read the frame on both sides of every shot change it made itself: it sometimes cuts from a person to the same person in nearly the same framing (a jump cut inside one clip). Cover it with a 1.3 to 1.6 s picture insert from footage already paid for (product pouch, latte, an earlier callback insert such as the cortisol dial) while the sound runs on, or punch in to at least 120 percent on the second shot.  
+  Why: Inside-clip jump cuts are not caught by any check (speech, crop, voice, subtitles all pass).  
+  Seen 1x (C20_DRESS_EN); last: C20 S10b (Sarah MCU to MCU at 8.58, covered by the cortisol dial on 'my stress hormone'), S10d (two Sarah jumps, covered by pouch and latte), S10c (Charlotte, punch-in 122 percent)
+- [L245] *Candidate*: Check continuity of posture between a clip's wide shot and its close shots: Seedance can stand a seated character up in the wide. Fix without a new generation by putting the same setup's wide from a sibling clip of the same location over that stretch (faces are too small there for lips to read) and keep the sound.  
+  Why: A character who stands in the wide and sits in the close shots on both sides breaks the scene.  
+  Seen 1x (C20_DRESS_EN); last: C20 S06d 3.88-8.08: Emma standing in the wide, covered with the S06b wide (Emma seated), 1:1 pass
 
 ## Sound and edit
 - [L192] **Confirmed**: Sound design in the edit list goes through scripts/assemble_sync.py: spots for accents (place by the MOMENT minus the sound's own peak time), 'beds' for a looped tension bed ducked under the voices, rooms for tones. Measure every generated sound before it is placed: ElevenLabs booms, swells and drones come with all their energy under 150 Hz, which a phone speaker does not play; add harmonics of the low band in 170 to 1400 Hz (soft saturation without the fundamental, scripts/sfx_prep_example.py) until 150 to 400 Hz carries about a quarter of the energy, and even out a bed's level before it loops. After the build compare with the cut before: transcript the same at every accent, speech band level unchanged, and look for stretches of digital silence in the clips (a shot with no sound at all needs tone and life).  
@@ -317,6 +323,12 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L236] *Candidate*: finish_clip.sh's tail must cover the clip's last storyboard row: when a clip ends on a reaction row after the last word (a hit's CU), give tail = clip length minus the last word's end (about 2.5 to 3 s), not the default 1.5 s, or the reaction is cut to a few frames.  
   Why: R21 asks 1.5 to 3 s for every hit's reaction; a 1.5 s tail left 0.4 s of it.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG S01: tail 1.5 cut Thomas's reaction CU at 23.8 s; tail 2.8 kept it whole (25.1 s).
+- [L242] *Candidate*: Pause trims in the edit are planned from the subtitle rows (logs/<clip>_subs.log), not from silence in the sound: Seedance's generated audio fills every pause with ambience, breaths and gasps, so no pause is ever 26 dB quiet. Cut only at a shot change inside the pause, try every shot change in it and keep the one that removes most, keep 0.2 s after the line and 0.2 s before the next, and keep 1.2 to 2 s after a hit line.  
+  Why: An energy-based pause finder found almost nothing to trim in 20 clips; with subtitle rows it trimmed 13 pauses (up to 2.5 s) without clipping a word.  
+  Seen 1x (C20_DRESS_EN); last: C20 rough cut v2: S01 hit pause 4.9 s kept at 2.45 s, S10b 2.5 s pause cut to 0.4 s, sync 0.00 at all 35 joins
+- [L246] *Candidate*: When the last shot of one clip and the first shot of the next clip of the same location are the same person in the same setup (A to A), and neither can be cut off, punch in to about 122 percent (crop 0.82, top 0.03) on the first shot of the second clip: it reads as a push for emphasis, not a jump. Check 1:1 after it.  
+  Why: An A to A join in the same framing is a jump cut; the lines on both sides keep the shots from being cut away.  
+  Seen 1x (C20_DRESS_EN); last: C20 S06a to S06b and S06c to S06d (Emma MCU to Emma MCU), crop_span 0.82 0.03, 1:1 pass
 
 ## Costs and budget
 - [L141] *Candidate*: Higgsfield jobs are outside the router: log each one in costs_higgsfield.csv in the ad folder and in Command Center with td_aicc_cost tool higgsfield and credits (not usd); the router budget and the 50 USD alarm do not count them, so report the project as dollars on Comfy plus credits on Higgsfield.  
@@ -384,3 +396,6 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L233] *Candidate*: Comfy results expire 24 hours after the generation (HTTP 410 result_expired): a cc_comfy.py run that stops (a restarted cloud session, a closed laptop) must be run again the same day. An expired job is paid and lost; cc_comfy.py then stops the whole batch on it, so take expired jobs out of the batch file (their tmp/<clip>.cc.json holds an id without done) and ask before submitting them again.  
   Why: A session restart three days later lost two paid images and stopped the rest of the batch.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG: loc_L09_master and loc_L02_A expired after the worker restart.
+- [L243] *Candidate*: Edit-list in and out times are written with math.floor(frames/24*1e5)/1e5, never round(x, 4): a rounded-up out time makes assemble_sync take one frame of the next shot, a one-frame flash and a 1-frame sync offset at the join.  
+  Why: round(235/24, 4) = 9.7917 and ceil(9.7917*24) = 236, the first frame of the next shot.  
+  Seen 1x (C20_DRESS_EN); last: C20 rough cut v2 first build: 4 trim joins 0.04 s apart; after floor all 35 joins 0.00 s
