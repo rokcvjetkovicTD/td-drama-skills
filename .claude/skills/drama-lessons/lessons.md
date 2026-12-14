@@ -130,6 +130,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L225] **Confirmed**: German market: a married man's wedding band is on his RIGHT ring finger; write 'plain gold wedding band on his right ring finger' in every prompt it shows in, and give a ring scene its own close-up reference image.  
   Why: Germans wear the wedding ring on the right hand; the left hand looks foreign to the viewer.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG: the sheets showed it on the left; editor agreed to fix it in prompts and a ring reference.
+- [L249] **Confirmed**: Seedance may add a push-in that the prompt did not ask for (here when the speaker lifts the product), and when the clip then cuts away and back to the same setup, the return is wider again and reads as a jump back. Write held rows as 'one held shot, the camera locked off and perfectly still from the first to the last frame', never return to the same setup of the same person after a short cutaway inside one line, and check every shot's size at both ends before finishing; steady_shots removes shake and drift but not a push-in.  
+  Why: The editor saw the camera close in and then jump back in S11 and asked for smooth, intentional moves only.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG S11 16.6-24.5 s: E (MS Michael with the pouch) pushed in unasked, a 1.7 s reaction cut, then E again at the start size; fixed with a held patch shot.
 - [L21] *Candidate*: When a line is spoken by someone who 'looks at' another person, Seedance may show the POV (what she looks at) instead of the speaker. Write in the storyboard row: 'Vanessa is on screen, face visible, while she speaks; the POV of the belly comes only after her line'.  
   Why: The checklist needs the speaker on screen while speaking.  
   Seen 1x (C20_TAILLE); last: C20_TAILLE S01_t4: during Vanessa's line the clip showed Maria's belly and Thomas, never Vanessa.

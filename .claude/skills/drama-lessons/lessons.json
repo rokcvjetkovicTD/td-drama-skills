@@ -1,5 +1,5 @@
 {
- "next_id": 249,
+ "next_id": 250,
  "lessons": [
   {
    "id": 1,
@@ -5791,6 +5791,25 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20_EHEVERTRAG S04 ~6 s: patch at 6.86 s missed Seedance's word starting at 6.66 s; removed the name patch, kept the original."
+    }
+   ]
+  },
+  {
+   "id": 249,
+   "stage": "prompts",
+   "rule": "Seedance may add a push-in that the prompt did not ask for (here when the speaker lifts the product), and when the clip then cuts away and back to the same setup, the return is wider again and reads as a jump back. Write held rows as 'one held shot, the camera locked off and perfectly still from the first to the last frame', never return to the same setup of the same person after a short cutaway inside one line, and check every shot's size at both ends before finishing; steady_shots removes shake and drift but not a push-in.",
+   "why": "The editor saw the camera close in and then jump back in S11 and asked for smooth, intentional moves only.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20_EHEVERTRAG S11 16.6-24.5 s: E (MS Michael with the pouch) pushed in unasked, a 1.7 s reaction cut, then E again at the start size; fixed with a held patch shot."
     }
    ]
   }
