@@ -1,5 +1,5 @@
 {
- "next_id": 270,
+ "next_id": 273,
  "lessons": [
   {
    "id": 1,
@@ -3828,7 +3828,7 @@
    "rule": "With a TIMING line ('every line starts at the time the STORYBOARD names, no line later than written') Seedance keeps the take's speech times on Higgsfield and even runs 3 to 5 percent early, and cuts come 0.4 to 1.2 s before the row times: keep the line, and where the next shot shows another person end the row 1.0 s after the last word (not 0.5 s).",
    "why": "Without the line speech drifted up to 2 s late (S11b); with it a cut landed 0.3 s before the speaker's last word (S12) and on the last word (S13).",
    "status": "confirmed",
-   "seen": 3,
+   "seen": 4,
    "ads": [
     "C20_FUENFZIG_DE",
     "C20_EHEVERTRAG_DE"
@@ -3849,6 +3849,11 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "Comfy/BytePlus Seedance 2.5, no TIMING line: S14, S15 and S16 started speech about 2 s late (0.35 -> 2.4 s, 1.26 -> 2.2 s) and squeezed the rest, so Jens's question and Kai's line ends ran over the other person's shot; S19 resubmitted with the line"
+    },
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "S19 with the TIMING line kept the take's times (first word 0.78 s as written); S20 with the line but with 2 s of silence put before the take for an establishing shot still started speech 2.3 s late (2.35 -> 4.66 s): silence at the head of the audio is filled with a longer silent look, so build an establishing beat as its own silent shot or clip, not by padding the take"
     }
    ]
   },
@@ -6442,6 +6447,63 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20 EHEVERTRAG S17: line 64 (Thomas in profile on the podium) swapped whole, 113 Hz -> 82 Hz, fit 0.95, SPEECH OK, VOICE OK"
+    }
+   ]
+  },
+  {
+   "id": 270,
+   "stage": "voices",
+   "rule": "Lay a voice-over from a take by its real edges (10 ms energy and a recogniser pass on the take), never from takes/<Lxx>.mp3.align.json: the align times drift later in a long take and cut words off.",
+   "why": "The align file put line 82 at 37.14-42.14 s; the speech ran to 43.55 s, so 'Geld-zurueck-Garantie' was cut off and 'habe' and 'gewechselt' lost their ends.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20 EHEVERTRAG V21 (VO 79-84 from takes/L12.mp3): align ends 24.6, 29.12, 42.14 against real ends 24.9, 29.3, 43.55"
+    }
+   ]
+  },
+  {
+   "id": 271,
+   "stage": "scenes",
+   "rule": "Plan the silent clips under a closing voice-over from the take's real length: the sum of the VO lines, 0.2-0.3 s between them and 1.5 s after the last line is the picture the silent clips must cover; write that in plan.json silent_clips and size the clips to it (Seedance takes up to 15 s a clip).",
+   "why": "C20 EHEVERTRAG: 26 s of silent clips (X02-X04) under 34 s of VO 79-84; the gap was filled with three earlier product inserts and a 2.4 s freeze on the last frame.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20 EHEVERTRAG V21: VO 33.8 s + gaps + end beat = 35.9 s; X02 8 + X03 10 + X04 8 = 26 s"
+    }
+   ]
+  },
+  {
+   "id": 272,
+   "stage": "edit",
+   "rule": "Voice-over the editor wants dry and close (a narrator, not in the room): on the TV-treated file take the clip's own VO out in the VO spans (demucs no_vocals, 60 ms crossfades), lay the dry take there (high-pass 70 Hz, +1.5 dB at 3 kHz, light compression, about -15.5 LUFS like the dialogue) and burn the subtitles again with subs.py on that file; finish_clip's TV treatment would put the room back on the VO.",
+   "why": "Editor 2026-12-14: 'suh VO' for every voice-over line; the TV treatment puts a room on every voice.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20 EHEVERTRAG S01 (lines 1-2, with the hook re-cut), S02 line 7, S13 line 52, V21 (VO 79-84): speech OK, subtitles inside 1:1, VO -15.7 to -16.4 LUFS against dialogue -14.9 to -16.8"
     }
    ]
   }

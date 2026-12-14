@@ -65,6 +65,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L128] *Candidate*: Seedance raises this lead's pitch in crying lines well above the ElevenLabs take (plus 25 to 44 percent), while shouted and spoken lines stay within 12 percent; when voice_check flags only crying lines and the character's other clips match, treat it as the crying register, tell the editor once and do not regenerate for it.  
   Why: The flag repeats on every crying line; a regeneration would not change it and the take's low, choked delivery is not what the picture shows.  
   Seen 1x (C20_FUENFZIG_DE); last: C20_FUENFZIG_DE 2026-12-07: Maria S04 +44, S06 +25 percent on crying lines; S03 +11, S05a -4, S07 +1, S08 +3 on spoken lines; editor went on after listening.
+- [L270] *Candidate*: Lay a voice-over from a take by its real edges (10 ms energy and a recogniser pass on the take), never from takes/<Lxx>.mp3.align.json: the align times drift later in a long take and cut words off.  
+  Why: The align file put line 82 at 37.14-42.14 s; the speech ran to 43.55 s, so 'Geld-zurueck-Garantie' was cut off and 'habe' and 'gewechselt' lost their ends.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG V21 (VO 79-84 from takes/L12.mp3): align ends 24.6, 29.12, 42.14 against real ends 24.9, 29.3, 43.55
 
 ## Dialogue takes
 - [L61] *Candidate*: In 'spoken' (never in 'text'), write hard words the way they are said and stress the key word: 'Kordyzeps', 'Reischi', 'Pilz-Kaffee' (hyphen, after a pause when it follows the brand), and capitals for a word that carries the meaning ('Du starrst SIE ... an'). Check the result with an isolated transcription of a tight window around the word; a wide window lets the recogniser drift ('eines' for 'deines').  
@@ -78,11 +81,14 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L254] *Candidate*: Check the first 0.3 s of every clip for the tail of the previous clip's last word (an 's' of 'works' leaked from the take into the next scene's audio and was voiced again by Seedance): start the clip's edit entry after it (C20 S05b in at 0.25 s).  
   Why: Editor heard a repeated 's' at the start of S05b.  
   Seen 1x (C20_DRESS_EN); last: C20 S05b: 0.02-0.20 s high-band burst, entry from 0.25 s, whisper of the cut reads 'Nothing works. You are past forty'
+- [L271] *Candidate*: Plan the silent clips under a closing voice-over from the take's real length: the sum of the VO lines, 0.2-0.3 s between them and 1.5 s after the last line is the picture the silent clips must cover; write that in plan.json silent_clips and size the clips to it (Seedance takes up to 15 s a clip).  
+  Why: C20 EHEVERTRAG: 26 s of silent clips (X02-X04) under 34 s of VO 79-84; the gap was filled with three earlier product inserts and a 2.4 s freeze on the last frame.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG V21: VO 33.8 s + gaps + end beat = 35.9 s; X02 8 + X03 10 + X04 8 = 26 s
 
 ## Seedance prompts
 - [L153] **Confirmed**: With a TIMING line ('every line starts at the time the STORYBOARD names, no line later than written') Seedance keeps the take's speech times on Higgsfield and even runs 3 to 5 percent early, and cuts come 0.4 to 1.2 s before the row times: keep the line, and where the next shot shows another person end the row 1.0 s after the last word (not 0.5 s).  
   Why: Without the line speech drifted up to 2 s late (S11b); with it a cut landed 0.3 s before the speaker's last word (S12) and on the last word (S13).  
-  Seen 3x (C20_FUENFZIG_DE, C20_EHEVERTRAG_DE); last: Comfy/BytePlus Seedance 2.5, no TIMING line: S14, S15 and S16 started speech about 2 s late (0.35 -> 2.4 s, 1.26 -> 2.2 s) and squeezed the rest, so Jens's question and Kai's line ends ran over the other person's shot; S19 resubmitted with the line
+  Seen 4x (C20_FUENFZIG_DE, C20_EHEVERTRAG_DE); last: S19 with the TIMING line kept the take's times (first word 0.78 s as written); S20 with the line but with 2 s of silence put before the take for an establishing shot still started speech 2.3 s late (2.35 -> 4.66 s): silence at the head of the audio is filled with a longer silent look, so build an establishing beat as its own silent shot or clip, not by padding the take
 - [L21] *Candidate*: When a line is spoken by someone who 'looks at' another person, Seedance may show the POV (what she looks at) instead of the speaker. Write in the storyboard row: 'Vanessa is on screen, face visible, while she speaks; the POV of the belly comes only after her line'.  
   Why: The checklist needs the speaker on screen while speaking.  
   Seen 1x (C20_TAILLE); last: C20_TAILLE S01_t4: during Vanessa's line the clip showed Maria's belly and Thomas, never Vanessa.
@@ -252,6 +258,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L262] *Candidate*: Pause trims never take the silent first second of a shot whose face changes emotion (the reaction or collapse beat): mark such pauses as kept in the edit script (KEEP_PAUSE) and check every trimmed join for a face that jumps from one emotion to another.  
   Why: My v2 trim removed 9.83-10.83 s of S02's crying shot, its silent collapse; the editor saw the smile jump straight into tears and asked for the connection.  
   Seen 1x (C20_DRESS_EN); last: C20 rough cut v4: S02 untrimmed at 9.83, the collapse beat back, editor note resolved without a new clip
+- [L272] *Candidate*: Voice-over the editor wants dry and close (a narrator, not in the room): on the TV-treated file take the clip's own VO out in the VO spans (demucs no_vocals, 60 ms crossfades), lay the dry take there (high-pass 70 Hz, +1.5 dB at 3 kHz, light compression, about -15.5 LUFS like the dialogue) and burn the subtitles again with subs.py on that file; finish_clip's TV treatment would put the room back on the VO.  
+  Why: Editor 2026-12-14: 'suh VO' for every voice-over line; the TV treatment puts a room on every voice.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG S01 (lines 1-2, with the hook re-cut), S02 line 7, S13 line 52, V21 (VO 79-84): speech OK, subtitles inside 1:1, VO -15.7 to -16.4 LUFS against dialogue -14.9 to -16.8
 
 ## Costs and budget
 - [L141] *Candidate*: Higgsfield jobs are outside the router: log each one in costs_higgsfield.csv in the ad folder and in Command Center with td_aicc_cost tool higgsfield and credits (not usd); the router budget and the 50 USD alarm do not count them, so report the project as dollars on Comfy plus credits on Higgsfield.  
