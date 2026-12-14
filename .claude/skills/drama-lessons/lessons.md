@@ -8,6 +8,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
   Seen 1x (C20_TAILLE); last: C20_TAILLE 2026-12-09, batch 9 (S24 to S31): written after a compaction; the editor asked whether the skills were applied; the re-read found six gaps fixed before any spend: over-the-shoulder setups on long lines (L158), no fixed background per person (L143), no build-up before the after face (R36), the receiver looking at the bag (L154), no product lock line (R37), an ending planned for a CTA video that no longer exists (L175).
 
 ## Script
+- [L272] **Confirmed**: A brief's symbolic body cut-ins (an alarm light, a coloured glow around the belly) are split: the light is a generated prop insert next to the story objects, the glow and its colour change are an edit overlay over a clothed medium shot, never generated on the body.  
+  Why: A glow generated on the body draws anatomy and body focus that Meta refuses, and Seedance cannot hold a symbolic light steady across cuts.  
+  Seen 1x (C20_TRAKTOR_DE); last: Editor picked 'Lucka in sij v montazi' at the stage 1 flags, 2026-12-14 (lines 49 to 60, Sabine's kitchen).
 - [L260] *Candidate*: UK scripts: the GP idiom 'your bloods are fine' was changed by the editor to 'Your blood is fine'. Flag 'bloods' at stage 1; in a finished clip the speaker's own 'is' (from 'Everything is') replaced 'z are' with phoneme_fix.py, recognised at 0.98.  
   Why: Editor, C20 2026-12-14: 'S05a correction: your blood is fine'.  
   Seen 1x (C20_DRESS_EN); last: C20 S05a: whisper reads 'Your blood is fine, Sarah', no ElevenLabs voice inside the phrase
