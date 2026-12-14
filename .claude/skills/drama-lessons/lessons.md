@@ -16,6 +16,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
   Seen 1x (C20_DRESS_EN); last: C20 S05a: whisper reads 'Your blood is fine, Sarah', no ElevenLabs voice inside the phrase
 
 ## Characters and sheets
+- [L273] **Confirmed**: The after sheet's 10 out of 10 covers the body too: a sculpted feminine hourglass figure with a fuller bust, a defined waist and shapely hips, not only slim and toned; make it as an edit of the after sheet when the face and outfit already work, and name the Meta body-focus risk in report.md.  
+  Why: A slim but plain after figure reads as weight loss only; the editor wants a striking transformation in face and body.  
+  Seen 1x (C20_TRAKTOR_DE); last: Editor on Maria_after t1 (emerald dress), 2026-12-14: 'huda preobrazba ampak telo mora bit bolj 10/10 vecje prsi, lepa izklesana zenstvena postava'.
 - [L44] *Candidate*: Give every pair of characters of similar age and gender at least two clearly different visible features in the sheet prompt (beard or clean-shaven, bald or full hair, glasses, build, shirt colour), and compare all sheets side by side before approving.  
   Why: Seedream draws lean grey-haired men of 60 almost alike; a viewer would take the surgeon for the party guest.  
   Seen 1x (C20_FUENFZIG); last: C20_FUENFZIG batch A: Werner and Dr_Brandt t1 both lean, grey hair, blue eyes, light shirt; t2 written with white beard, bald top, tortoiseshell glasses, grey shirt.
@@ -331,3 +334,6 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L252] *Candidate*: A stray prop in a locked-off shot (a handbag on an empty chair) is removed without a new clip: one Seedream edit of one frame ('remove only the bag, change nothing else', about 0.04 dollars), then bag_fix.py <clip> <plate> <spans> puts the cleaned still back only where it differs from that frame (largest blob plus neighbours, soft edge, per-frame colour match from a ring). Check 'change inside the mask' stays under about 9 and look at a frame before and after; raise the mask with BAG_TH=28 when part of the prop is left.  
   Why: Editor: the bag on the empty chair makes no sense, remove it entirely; it hung in 5 cafe shots.  
   Seen 1x (C20_DRESS_EN); last: C20 S06b wide and two-shot, S06c wide, S06d two-shot, S06f wide: bag gone, 1:1 pass
+- [L274] *Candidate*: HappyWan (wan/happywan) is in the task's comfy.py: 2 to 45 s, 480p, image references, first and last frame, audio at the same price; the house script sends audio references only to Seedance, so a lip-synced HappyWan clip goes through the Command Center address with a body of its own (media type reference_audio). Command Center's free estimate ignores the duration (0.10 to 2.35 USD at 480P, 0.20 to 4.70 at 720P), which suggests about 0.052 USD per second at 480P: confirm with the first billed job.  
+  Why: Planning an ad on an untested model without knowing its inputs and price leads to a wrong budget and a blocked lip sync.  
+  Seen 1x (C20_TRAKTOR_DE); last: Schema and estimate fetched through Command Center on 2026-12-14 for task t_470ovjpo; nothing generated yet.

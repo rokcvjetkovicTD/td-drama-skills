@@ -1,5 +1,5 @@
 {
- "next_id": 273,
+ "next_id": 275,
  "lessons": [
   {
    "id": 1,
@@ -6508,6 +6508,44 @@
      "date": "2026-12-14",
      "ad": "C20_TRAKTOR_DE",
      "text": "Editor picked 'Lucka in sij v montazi' at the stage 1 flags, 2026-12-14 (lines 49 to 60, Sabine's kitchen)."
+    }
+   ]
+  },
+  {
+   "id": 273,
+   "stage": "characters",
+   "rule": "The after sheet's 10 out of 10 covers the body too: a sculpted feminine hourglass figure with a fuller bust, a defined waist and shapely hips, not only slim and toned; make it as an edit of the after sheet when the face and outfit already work, and name the Meta body-focus risk in report.md.",
+   "why": "A slim but plain after figure reads as weight loss only; the editor wants a striking transformation in face and body.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "Editor on Maria_after t1 (emerald dress), 2026-12-14: 'huda preobrazba ampak telo mora bit bolj 10/10 vecje prsi, lepa izklesana zenstvena postava'."
+    }
+   ]
+  },
+  {
+   "id": 274,
+   "stage": "tools",
+   "rule": "HappyWan (wan/happywan) is in the task's comfy.py: 2 to 45 s, 480p, image references, first and last frame, audio at the same price; the house script sends audio references only to Seedance, so a lip-synced HappyWan clip goes through the Command Center address with a body of its own (media type reference_audio). Command Center's free estimate ignores the duration (0.10 to 2.35 USD at 480P, 0.20 to 4.70 at 720P), which suggests about 0.052 USD per second at 480P: confirm with the first billed job.",
+   "why": "Planning an ad on an untested model without knowing its inputs and price leads to a wrong budget and a blocked lip sync.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "Schema and estimate fetched through Command Center on 2026-12-14 for task t_470ovjpo; nothing generated yet."
     }
    ]
   }
