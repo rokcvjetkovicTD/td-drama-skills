@@ -17,7 +17,7 @@ images/), the job in costs.csv (estimated price; Command Center writes the exact
 td_aicc_cost). Running the same batch again asks nothing twice: each clip keeps its request in tmp/<clip>.cc.json.
 Never prints the key. 480p only; stops at the project budget unless --over-budget.
 """
-import base64, csv, datetime as dt, json, mimetypes, os, re, shutil, sys, time, uuid
+import base64, csv, datetime as dt, json, mimetypes, os, re, shutil, subprocess, sys, time, uuid
 import urllib.error, urllib.parse, urllib.request
 
 CC = "https://command-center.tasty-dose.com/api/aicc/comfy"
@@ -190,6 +190,12 @@ def run_job(model, body, project, clip, lo, hi):
         req = urllib.request.Request(via, headers=tdkey())
         with urllib.request.urlopen(req, timeout=600) as r, open(dest + ".part", "wb") as f:
             shutil.copyfileobj(r, f)
+    # a download cut off mid-way (a restarted session, a dropped proxy connection) leaves a truncated file that looks
+    # finished: decode it once and refuse it, so the job is not marked done and the same batch can fetch it again
+    chk = subprocess.run(["ffmpeg", "-v", "error", "-i", dest + ".part", "-f", "null", "-"], capture_output=True, text=True)
+    if chk.returncode != 0 or chk.stderr.strip():
+        os.remove(dest + ".part")
+        return f"[{clip}] download incomplete or broken, not marked done: run the same batch again (within 24 h): {chk.stderr.strip()[:200]}"
     os.replace(dest + ".part", dest)
     os.makedirs(os.path.join(project, "logs"), exist_ok=True)
     json.dump({"model": model, "request_id": rid, "result": res}, open(os.path.join(project, "logs", f"{clip}.result.json"), "w"), indent=1)
