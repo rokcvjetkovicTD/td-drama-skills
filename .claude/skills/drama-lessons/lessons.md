@@ -184,6 +184,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L232] *Candidate*: A 3D animated pilot held with the full template in animated words: FORMAT 'a stylised 3D animated British feature film', LOOK 'exactly as the character sheets and @image4', the story prop as its own reference (@image5 the dress, cropped from the after sheet) with its hand-over times in KEY PROP, a hit reaction CU in the pause after the line, and a two-shot (MWS in depth) for a hit whose answer follows with no pause, so both reads are in one frame.  
   Why: Speech OK first try, every hit read, the prop moved hands exactly as written.  
   Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN S01_t1, 29 s, 10 rows
+- [L237] *Candidate*: A heavy lead who SITS (armchair, visitor's chair) comes back framed to the waist in an MCU, his belly in the middle of the frame (Meta body focus); at a desk it stays hidden. For a seated heavy lead use a CU setup ('close-up of his face, the frame ends just below his chin and collar') or keep a desk or table edge in the lower third, and write it in the row.  
+  Why: Two clips failed on body focus in the same way and need paid patch shots.  
+  Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG S04 rows B and E (visitor's chair) and S07 rows B (armchair): grey sweater over the belly filled the lower half; S01-S02 at the glass desk were fine.
 
 ## Checking clips (speech, picture, 4:5)
 - [L186] **Confirmed**: A self-review list is a list of candidates, not of faults: before any paid fix show the editor the old place and ask whether it needs fixing at all. A reverse shot of a person against the dark side of a night scene (garden behind her) is fine for the editor when the placement is right.  

@@ -1,5 +1,5 @@
 {
- "next_id": 237,
+ "next_id": 238,
  "lessons": [
   {
    "id": 1,
@@ -5558,6 +5558,25 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20_EHEVERTRAG S01: tail 1.5 cut Thomas's reaction CU at 23.8 s; tail 2.8 kept it whole (25.1 s)."
+    }
+   ]
+  },
+  {
+   "id": 237,
+   "stage": "prompts",
+   "rule": "A heavy lead who SITS (armchair, visitor's chair) comes back framed to the waist in an MCU, his belly in the middle of the frame (Meta body focus); at a desk it stays hidden. For a seated heavy lead use a CU setup ('close-up of his face, the frame ends just below his chin and collar') or keep a desk or table edge in the lower third, and write it in the row.",
+   "why": "Two clips failed on body focus in the same way and need paid patch shots.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20_EHEVERTRAG S04 rows B and E (visitor's chair) and S07 rows B (armchair): grey sweater over the belly filled the lower half; S01-S02 at the glass desk were fine."
     }
    ]
   }
