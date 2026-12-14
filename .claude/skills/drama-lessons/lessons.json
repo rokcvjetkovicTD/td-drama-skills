@@ -1,5 +1,5 @@
 {
- "next_id": 241,
+ "next_id": 242,
  "lessons": [
   {
    "id": 1,
@@ -5639,6 +5639,25 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20_EHEVERTRAG S04 rows B and E (visitor's chair) and S07 rows B (armchair): grey sweater over the belly filled the lower half; S01-S02 at the glass desk were fine."
+    }
+   ]
+  },
+  {
+   "id": 241,
+   "stage": "qa",
+   "rule": "After every clip measure each speaker's loudness (ebur128 on their spans): a speaker who stands behind another person comes back quiet and distant (Kai 4.5 LU under Maria in S05). Bring a speaker more than about 1.5 LU off the others up with a voice-only gain: demucs --two-stems=vocals, raise only the vocals in that span (about +3.5 dB, +2.5 dB at 3 kHz, +1.5 dB at 220 Hz), remix with no_vocals, remux; the room stays as it was.",
+   "why": "The editor heard it at once: a quiet, unfocused voice reads as standing far away and does not fit the scene.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-14",
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20_EHEVERTRAG S05: editor 'glas moskega ki stoji za bivso zeno pretih in ne fokusiran ... naj bo razlocen in v ospredju'; fixed from -19.6 to -15.2 LUFS (Maria -15.6)."
     }
    ]
   }
