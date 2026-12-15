@@ -6612,12 +6612,13 @@
   {
    "id": 276,
    "stage": "characters",
-   "rule": "The after sheet's 10 out of 10 covers the body too: a sculpted feminine hourglass figure with a fuller bust, a defined waist and shapely hips, not only slim and toned; make it as an edit of the after sheet when the face and outfit already work, and name the Meta body-focus risk in report.md.",
+   "rule": "The after sheet is an exaggerated beauty, a 10 out of 10 baddie for her age, in face and body, and still clearly the same person. Recipe that gave it on the first take: the layout image plus only a tight face crop of the before sheet, a fresh prompt that says 'an exaggerated, head-turning beauty, a ten out of ten glamorous bombshell for a woman in her forties, model-like, looking about 36, clearly the same person as in the second image'; face: sharply defined snatched jawline, high full cheekbones, luminous skin, long lashes and a soft smoky eye, full lips in a deep colour, full evening glam; hair: thick glossy salon blow-dry with big Hollywood waves over one shoulder, the same colour as before; body: 'a strikingly feminine, sculpted hourglass figure: a full bust, a small tightly defined waist, round shapely hips', standing tall, one hip slightly out; a figure-hugging dress in a rich warm colour with a flattering wrap V neckline, heels, a confident knowing smile in the large portrait; 'a healthy luminous glow' replaces the template's matte complexion. The example prompt and picture are reference/after_sheet_example.txt and assets/after_benchmark.jpg. Name the Meta body-focus risk in report.md; in clips the change still shows in MS and MCU only.",
    "why": "A slim but plain after figure reads as weight loss only; the editor wants a striking transformation in face and body.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_TRAKTOR_DE"
+    "C20_TRAKTOR_DE",
+    "C20_NAN_EN"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -6625,7 +6626,20 @@
      "date": "2026-12-14",
      "ad": "C20_TRAKTOR_DE",
      "text": "Editor on Maria_after t1 (emerald dress), 2026-12-14: 'huda preobrazba ampak telo mora bit bolj 10/10 vecje prsi, lepa izklesana zenstvena postava'."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN Claire_after t1, editor before generating, 2026-12-15: 'fokus na pretirano lepoto, izrazite zenstvene poteze, 10/10 baddie za njena leta'; prompt words that gave it first try: 'an exaggerated, head-turning beauty, a ten out of ten glamorous bombshell for a woman in her forties', full glam makeup, big Hollywood waves, 'a strikingly feminine, sculpted hourglass figure', a figure-hugging wrap velvet dress"
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "",
+     "text": "editor: Editor on Claire_after t1 (C20_NAN_EN), 2026-12-15: 'bravo! posodobi lekcijo za after sliko. Taksni morajo biti rezultati'"
     }
+   ],
+   "history": [
+    "The after sheet's 10 out of 10 covers the body too: a sculpted feminine hourglass figure with a fuller bust, a defined waist and shapely hips, not only slim and toned; make it as an edit of the after sheet when the face and outfit already work, and name the Meta body-focus risk in report.md."
    ]
   },
   {
