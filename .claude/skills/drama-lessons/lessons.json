@@ -1,5 +1,5 @@
 {
- "next_id": 337,
+ "next_id": 339,
  "lessons": [
   {
    "id": 1,
@@ -7910,6 +7910,44 @@
   },
   {
    "id": 336,
+   "stage": "qa",
+   "rule": "A word HappyWan says twice at the start of a crying line ('You, you helped me') is removed by muting the first one in the demucs voice stem (20 ms fades, the gap between the two found on the stem's level), not by cutting frames; name every doubled or stammered word of a clip to the editor even when the speech check passes, because the check accepts it.",
+   "why": "The speech check heard the sentence as correct and I passed the stammer on as a note; the editor wanted a clean sentence.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN S02a 2026-12-15, editor: 'dvakrat ponovi you you helped ..., odstrani prvi you da ostane lepa cista poved'; voice stem muted 4.70 to 5.16 s, recogniser then reads 'You helped me pick out that cake this morning', SPEECH OK."
+    }
+   ]
+  },
+  {
+   "id": 337,
+   "stage": "edit",
+   "rule": "A voice-over clip between dialogue clips keeps the clip's own generated room sound (music, crowd, room) under the dry ElevenLabs voice-over: clip sound at about 0.4, the voice-over at full level, mixed before finish_clip.sh. Never lay a voice-over on a silent picture between two clips that have room sound.",
+   "why": "A voice-over on silence drops out of the scene: the editor hears the cut as a hole between its neighbours.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S03 in rough cut v7 (picture only + voice-over): editor: 'S03 je VO ampak se ne povezuje z ostalimi rezi, VO ohrani ampak samo povezi s tiho muziko ozadja'. Rebuilt as raw/S03_t1.mp4's own hall sound x0.4 + the new take's lines 14-15; SPEECH OK, v8."
+    }
+   ]
+  },
+  {
+   "id": 338,
    "stage": "tools",
    "rule": "The task's comfy.py now takes audio references for HappyWan too ('audio': ['line.mp3'], at most 3 MP3 or WAV of 2 to 45 s, 45 s in total, needs ffprobe): read its usage text first; a lip-synced HappyWan clip may no longer need cc_comfy.py.",
    "why": "L281 and L277 say comfy.py sends HappyWan no audio, which sends spoken clips the long way round and skips the house cost notes.",
