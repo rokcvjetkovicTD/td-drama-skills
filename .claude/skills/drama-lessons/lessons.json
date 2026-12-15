@@ -1,5 +1,5 @@
 {
- "next_id": 306,
+ "next_id": 307,
  "lessons": [
   {
    "id": 1,
@@ -7221,6 +7221,25 @@
      "date": "2026-12-15",
      "ad": "C20_EXWIFE",
      "text": "C20_EXWIFE 2026-12-15, editor: 'podnapisi niso prilagojeni za sirino'. Cause: tools/subs_retime.py wrapped at 42 characters and returned a long sentence unwrapped, and its sentence split broke 'Coffee 2.0' into 'Coffee 2.' and '0'. Fixed with tools/subs_fit.py and all 16 clips burned again for free."
+    }
+   ]
+  },
+  {
+   "id": 306,
+   "stage": "qa",
+   "rule": "Before laying a word or a line from the ElevenLabs take into a clip, measure the pitch of the speaker in the clip around that place and of the take phrase (median f0 of the voiced frames): more than about 10 percent apart is heard as another voice. Crying and excited lines sit far above the take (here 267 Hz in the clip against 161 Hz in the take). Then repair with the speaker's own sound from the same clip (a missing '-er' from her own 'later', phoneme_fix.py), shift a whole laid-in line at most 2 semitones with the formants kept (ffmpeg rubberband, formant=preserved), or leave a one-word deviation that keeps the meaning.",
+   "why": "The editor hears the swap at once as a different voice, although the speech check passes.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EXWIFE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_EXWIFE",
+     "text": "C20_EXWIFE 2026-12-15, editor on S05b: 'gym voucher ni pravi glas'. 'voucher' from the take sat 66 percent below her crying voice; rebuilt as her own 'vouch' plus the '-er' of her 'later' (both recognisers hear 'voucher'). S08a 'your middle' (take 12 percent higher) reverted to the clip's 'our middle'; S09 'Excuse me for a second.' shifted 2 semitones up, 190 against 205 Hz."
     }
    ]
   }
