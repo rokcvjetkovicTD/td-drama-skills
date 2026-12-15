@@ -1,5 +1,5 @@
 {
- "next_id": 324,
+ "next_id": 327,
  "lessons": [
   {
    "id": 1,
@@ -7672,6 +7672,63 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "Editor on the pilot S01 of C20_NAN_EN with HappyWan's own sound, 2026-12-15: 'muzika v ozadju mora biti bolj dramaticna in za komercialno uporabo, gledalec mora biti upet z vecimi cuti, torej emocije vizualno, emocije skozi posluh'. Measured in the non-voice stem of S01_t1: tonal content from 4 to 12 s and a swell to -19 dB at 20 to 22 s (voice -18 dB), although the prompt and the negative prompt said no music."
+    }
+   ]
+  },
+  {
+   "id": 324,
+   "stage": "edit",
+   "rule": "Mix music and stings under a clip with scripts/mix_bed.py <clip> <music> <out> --under 10 --gap -2 sting=<file>@<start>:<gain>[:<fade out at>]: it holds the music a fixed distance under the voice frame by frame and prints the bed against the voice per second. A plain sidechain compressor is not enough: a low, growled line ('Get out.') sat 2 dB under the music and a riser peaked on it. Place a riser so its peak falls in a pause, and fade an impact's tail before the next line.",
+   "why": "The voice must always win, and a bed measured only as an average hides the one quiet line it buries.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN S01 demo 2026-12-15: sidechaincompress left 'Get out.' at -2.4 dB and 'Oh my God' at 3.7 dB over the bed; mix_bed.py gave 4 to 11 dB on every second with voice, speech OK, -15.8 LUFS, peak -2.6 dB. ElevenLabs Music 22 s in five chunks cost about 0.055 USD."
+    }
+   ]
+  },
+  {
+   "id": 325,
+   "stage": "qa",
+   "rule": "When HappyWan cuts away before a trailing line has ended and the next shot opens with glitch frames (a mouth with distorted teeth before the answer), remove those frames with their sound so the answer interrupts the line (frame-exact trim, a 30 ms audio crossfade), then rerun the speech check; it costs nothing and plays as an interruption.",
+   "why": "A regeneration for a quarter of a second costs the whole clip; the glitch sits exactly where the viewer looks.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN S02a_t1 2026-12-15: Becky's 'We didn't mean...' ran 0.26 s over the cut to Claire, whose mouth showed oversized teeth for 6 frames before 'Don't.'; frames 228 to 233 cut, heard 'We didn't mean, don't', SPEECH OK. In the same clip two shots sat 1 percent above the 1:1 limit and headroom.py (36 px) on those shots of the _TV file fixed them."
+    }
+   ]
+  },
+  {
+   "id": 326,
+   "stage": "prompts",
+   "rule": "When a run of attack lines has no pauses in the take, add the pauses to the scene audio itself before the clip is generated (1.5 to 2.2 s of silence after the hit lines, cut with ffmpeg, the line times in plan.json updated), so every hit gets its own reaction row; do not try to fit a reaction into a 0.7 s gap.",
+   "why": "The take runs the husband's five insults almost without a gap, and HappyWan starts lines up to 1.2 s late, so a reaction row squeezed into a short gap is overrun by the next line.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN S02b 2026-12-15: scene audio lengthened from 25 to 32 s with three silences; preflight then accepted two CU reaction rows and the crack before 'Then go.' (result of the clip pending)."
     }
    ]
   }
