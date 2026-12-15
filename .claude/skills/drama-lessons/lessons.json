@@ -1,5 +1,5 @@
 {
- "next_id": 319,
+ "next_id": 322,
  "lessons": [
   {
    "id": 1,
@@ -7439,9 +7439,10 @@
    "rule": "A voice the editor calls muffled is lifted with air, not with a mid boost: a presence boost at 1 to 3.5 kHz on a line that has almost nothing above 4 kHz gives a narrow telephone sound. Measure the line's bands on the finished audio (1-3.5 kHz, 3.5-8 kHz, 8-16 kHz, relative to the total) against the same speaker's good line in the clip and shape the voice stem towards that balance: a high shelf from 3.5 or 8 kHz plus a little exciter (ffmpeg aexciter) for the missing top, the mids left alone; check that the level above 6 kHz in the pauses has not risen.",
    "why": "The first fix made the line sound like a phone call although its level and its transcript were fine.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_EXWIFE"
+    "C20_EXWIFE",
+    "C20_TRAKTOR_DE"
    ],
    "created": "2026-12-15",
    "evidence": [
@@ -7449,6 +7450,11 @@
      "date": "2026-12-15",
      "ad": "C20_EXWIFE",
      "text": "C20_EXWIFE 2026-12-15, editor on the rough cut, 9 to 15 s: 'glas zarocenke je muffled, kot da bi bil po telefonu, ohrani njen naraven glas'. Sarah's 'You're kidding' had 1-3.5 kHz at -7 dB but 3.5-8 kHz at -19 and 8-16 kHz at -34 after the old presence lift; reshaped with tools/voice_shape.py to -6, -18, -21 against her good line at -9, -13, -12."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE test T_V1 (10 s quiet kitchen, HappyWan, second casting, calm tags, the model's own sound kept): SPEECH OK, Maria -1 %, Sabine +2 %, cuts as planned; editor: 'glasova sta naravna'. The robotic sound of S04 and S06 came with the first casting and the crying tags (Maria at 288 Hz), not from HappyWan as such."
     }
    ]
   },
@@ -7544,6 +7550,63 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "Editor after hearing the first takes of C20_NAN_EN, 2026-12-15: 'odzivi zene morajo biti dramaticni, emocionalni'. Takes L01, L02 and L04 re-recorded with crying and breaking tags on Claire's lines."
+    }
+   ]
+  },
+  {
+   "id": 319,
+   "stage": "qa",
+   "rule": "The 1:1 face check (crop_check.py <clip> 1:1, or the eye line per shot) runs on EVERY clip right after finish_clip, not only on the pilot batch: finish_clip itself checks 4:5 only. A shot whose highest eye line sits above 22.5 percent of the height gets more headroom at once (the picture moved down inside that shot, the top filled from its own blurred top rows), before subtitles are burned; and no subtitle position may be lower than 75 percent.",
+   "why": "At the final check 30 shots in 10 clips had eyes on or above the 1:1 edge, among them the reveal of the after face, and one clip had its subtitles at 82 percent, outside 1:1.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EXWIFE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_EXWIFE",
+     "text": "C20_EXWIFE final check 2026-12-15: batches 3 to 6 were finished with the 4:5 check only; fixed for free with tools/face_rows.py and tools/headroom_shots.py (shifts of 22 to 100 px), S08d subtitles moved from 1568 to 1267 of 1920."
+    }
+   ]
+  },
+  {
+   "id": 320,
+   "stage": "qa",
+   "rule": "A caption must not lie on the printed front of the product: in shots where a person holds the pouch to the camera, place the caption between the chin and the top of the pouch or below the pouch (a position per shot, inside 22 to 78 percent), and look at one frame of every such shot after burning.",
+   "why": "White caption text over the pouch's large 'Coffee 2.0' print makes both unreadable in the closing shots.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EXWIFE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_EXWIFE",
+     "text": "C20_EXWIFE final check 2026-12-15, S10a and S10b: the default 66 percent sat exactly on the print; per-shot positions (47, 51, 72 percent) through tmp/<clip>_subpos.json in tools/subs_fit.py."
+    }
+   ]
+  },
+  {
+   "id": 321,
+   "stage": "qa",
+   "rule": "A soft laugh or breath tag at the start of a line can come back from Seedance as a spoken extra word (a second 'just' before 'Just better sleep'), which the recogniser does not report: when two sound bursts sit before the first word of a line, mute the first in the voice stem and start the shot just before the real word.",
+   "why": "The editor hears the doubled word; the speech check passes because the transcript shows it once.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EXWIFE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_EXWIFE",
+     "text": "C20_EXWIFE 2026-12-15, editor on the final at 4:10: 'se ponovi just just, naj bo samo drugi just'. S07b line 44, bursts at 13.08 and 13.52 s; the first muted with tools/voice_shape.py (volume=0) and the shot started at 13.30 s."
     }
    ]
   }
