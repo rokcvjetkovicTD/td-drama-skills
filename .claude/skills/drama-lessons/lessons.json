@@ -1,5 +1,5 @@
 {
- "next_id": 319,
+ "next_id": 320,
  "lessons": [
   {
    "id": 1,
@@ -7527,6 +7527,25 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "Editor after hearing the first takes of C20_NAN_EN, 2026-12-15: 'odzivi zene morajo biti dramaticni, emocionalni'. Takes L01, L02 and L04 re-recorded with crying and breaking tags on Claire's lines."
+    }
+   ]
+  },
+  {
+   "id": 319,
+   "stage": "tools",
+   "rule": "The task's comfy.py (from td_task) carries a token that lasts 24 h, and in a cloud session the finished clip is downloaded with it. Before a batch, check the file's age: older than 22 h, call td_task again and run router.py script <project> <the link in comfy.script>. If a run still ends with '401 Unauthorized' at the download, refresh the file and run the same batch again: the job resumes by its request id and is fetched, not billed twice. cc_comfy.py run now stops before sending when the file is older than 22 h.",
+   "why": "A batch that crosses the 24th hour stops in the middle: the clip in work is billed but not downloaded and the clips after it never start, and the checks then run on old files.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE 2026-12-15: batch of six stopped at S04_t2 (comfy.py from 12-14 12:07, 401 at 12:10); after the refresh S04_t2 came down in 10 s (474.75 credits, once), S06 and S09 ran."
     }
    ]
   }
