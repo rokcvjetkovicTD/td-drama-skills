@@ -7259,7 +7259,7 @@
    "stage": "edit",
    "rule": "HappyWan gives the picture only: none of its sound (voice, music, room) goes into the cut. The speech is our ElevenLabs take laid untouched (never time-stretched, never mixed with the clip's own voice), room tone and effects come from the sound stage, music is made by us at the end. The take is still passed to the clip as reference audio so the mouths move on the words.",
    "why": "HappyWan re-performs each line with its own voice, so one character sounds different from clip to clip; one voice source for the whole ad is the only way to keep a character's voice the same in every scene.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_TRAKTOR_DE"
@@ -7275,6 +7275,11 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "Editor after hearing the takes stretched onto the clips (rough cut v5): 'novi glasovi so katastrofa, greva se enkrat ustvarit glasove likov in popolnoma sami urejat tudi glasbo na koncu, da ne ponavljamo generacij, naj bodo posnetki brez glasu in muzike'."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "",
+     "text": "retired: Editor 2026-12-15, after hearing both replacements and the Seedance comparison: 'ostani na happyWan verziji ne prime, torej greva kopirati nacin dela kot sva ga imela pri seedance'. On-screen dialogue keeps the voice the model makes with the picture (L313, L314); the ElevenLabs take is the reference, and is laid directly only for voice-over and single-word swaps."
     }
    ],
    "history": [
