@@ -63,6 +63,10 @@ with few buyers means check the hold; record the change and the new number as a 
 ## 2. Characters and the transformation
 - Cast for our viewer, middle-aged mothers: real everyday people, never like an actor, a real person or a stock photo.
   New script, new characters. An invented full name must not belong to a public figure.
+- Rivals (editor, 2026-12-15): the women the story sets against the lead (sister, cousin, the other woman) are cast
+  gorgeous and striking, never plain, and the lead's after look still clearly outshines them: the most glamour, the
+  richest colour and the strongest styling in the room are hers. Compare the after sheet with the rivals' sheets side by
+  side before any clip.
 - Accessories in positive words ("plain earlobes without jewellery", "bare ring finger"): a negated item gets drawn.
 - **The after sheet is the money shot** (editor, L62): a 10 out of 10 for her age, model-like, about 8 to 10 years
   younger, sculpted face, snatched jawline, very slim toned figure, polished glam hair and makeup, a figure-flattering

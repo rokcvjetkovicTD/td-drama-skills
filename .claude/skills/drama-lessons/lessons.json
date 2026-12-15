@@ -1,5 +1,5 @@
 {
- "next_id": 316,
+ "next_id": 321,
  "lessons": [
   {
    "id": 1,
@@ -7259,7 +7259,7 @@
    "stage": "edit",
    "rule": "HappyWan gives the picture only: none of its sound (voice, music, room) goes into the cut. The speech is our ElevenLabs take laid untouched (never time-stretched, never mixed with the clip's own voice), room tone and effects come from the sound stage, music is made by us at the end. The take is still passed to the clip as reference audio so the mouths move on the words.",
    "why": "HappyWan re-performs each line with its own voice, so one character sounds different from clip to clip; one voice source for the whole ad is the only way to keep a character's voice the same in every scene.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_TRAKTOR_DE"
@@ -7275,6 +7275,11 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "Editor after hearing the takes stretched onto the clips (rough cut v5): 'novi glasovi so katastrofa, greva se enkrat ustvarit glasove likov in popolnoma sami urejat tudi glasbo na koncu, da ne ponavljamo generacij, naj bodo posnetki brez glasu in muzike'."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "",
+     "text": "retired: Editor 2026-12-15, after hearing both replacements and the Seedance comparison: 'ostani na happyWan verziji ne prime, torej greva kopirati nacin dela kot sva ga imela pri seedance'. On-screen dialogue keeps the voice the model makes with the picture (L313, L314); the ElevenLabs take is the reference, and is laid directly only for voice-over and single-word swaps."
     }
    ],
    "history": [
@@ -7386,7 +7391,7 @@
    "stage": "tools",
    "rule": "To put a take on a clip whose mouths follow another timing (HappyWan's own re-performance, or a clip made before a new casting), run picture_fit.py <clip> <raw.mp4> <take_id> <take_first_line> <first> <last>: every line of the take is laid whole and untouched and the PICTURE is retimed phrase by phrase (0.80 to 1.25, phrases cut at pauses over 0.25 s, up to 0.3 s of held frames in a pause). Then finish_clip.sh on raw/<clip>_pf.mp4 with the laid audio as the scene audio, and move the edit points with the anchors in tmp/pf/<clip>.json. Voice-over clips: --vo.",
    "why": "The voice stays exactly as recorded, so it cannot sound processed, and no generation is repeated; what is left is a mouth that ends up to 0.3 s before or after the voice where the picture would need more than 25 percent of speed change.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TRAKTOR_DE"
@@ -7397,6 +7402,11 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE after the second casting: S01, S02a, S02b, S03, S04, S06 rebuilt without any HappyWan sound; all six SPEECH OK (the blurred 'Ach' and 'sie' of the Wan voice are gone), subtitles inside; S04 grew from 44.0 to 49.2 s because the new voices speak slower; editor has not yet judged the lips."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "",
+     "text": "retired: Editor on rough cut v6 (C20_TRAKTOR_DE): 'ne ustrezajo, deli clipa so kar upocasnjeni'. Retiming the picture to a voice the clip was not made for shows as slowed shots and loose lips. picture_fit.py stays only for voice-over clips (--vo)."
     }
    ]
   },
@@ -7406,9 +7416,10 @@
    "rule": "A voice the editor calls muffled is lifted with air, not with a mid boost: a presence boost at 1 to 3.5 kHz on a line that has almost nothing above 4 kHz gives a narrow telephone sound. Measure the line's bands on the finished audio (1-3.5 kHz, 3.5-8 kHz, 8-16 kHz, relative to the total) against the same speaker's good line in the clip and shape the voice stem towards that balance: a high shelf from 3.5 or 8 kHz plus a little exciter (ffmpeg aexciter) for the missing top, the mids left alone; check that the level above 6 kHz in the pauses has not risen.",
    "why": "The first fix made the line sound like a phone call although its level and its transcript were fine.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_EXWIFE"
+    "C20_EXWIFE",
+    "C20_TRAKTOR_DE"
    ],
    "created": "2026-12-15",
    "evidence": [
@@ -7416,11 +7427,111 @@
      "date": "2026-12-15",
      "ad": "C20_EXWIFE",
      "text": "C20_EXWIFE 2026-12-15, editor on the rough cut, 9 to 15 s: 'glas zarocenke je muffled, kot da bi bil po telefonu, ohrani njen naraven glas'. Sarah's 'You're kidding' had 1-3.5 kHz at -7 dB but 3.5-8 kHz at -19 and 8-16 kHz at -34 after the old presence lift; reshaped with tools/voice_shape.py to -6, -18, -21 against her good line at -9, -13, -12."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE test T_V1 (10 s quiet kitchen, HappyWan, second casting, calm tags, the model's own sound kept): SPEECH OK, Maria -1 %, Sabine +2 %, cuts as planned; editor: 'glasova sta naravna'. The robotic sound of S04 and S06 came with the first casting and the crying tags (Maria at 288 Hz), not from HappyWan as such."
     }
    ]
   },
   {
    "id": 314,
+   "stage": "workflow",
+   "rule": "On-screen dialogue only looks right when the voice and the picture are made in the same generation: that is how every Seedance ad was built (take as reference audio, the model's own voice and room sound kept, TV dialogue treatment per clip; ElevenLabs directly only for voice-over and single-word swaps; room tone, spot effects, hits and ElevenLabs music added in the edit). Never replace a whole dialogue clip's voice afterwards: neither stretching the voice nor retiming the picture is accepted. When a model's own voice is not good enough, test voices and models on a 10 s quiet two-person clip first, before any full clip.",
+   "why": "A voice laid on later never matches mouths made for another performance; two repair rounds (voice_fit, picture_fit) cost a day and were both rejected.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE on HappyWan: Wan's own voices judged robotic in quiet rooms (S04, S06), stretched takes 'katastrofa' (v5), retimed picture 'deli clipa so kar upocasnjeni' (v6). Seedance ads: team rule in L269/L290, final layers of C20_EHEVERTRAG_DE (picture with dialogue, ElevenLabs music, room sounds, hits, subtitles)."
+    }
+   ]
+  },
+  {
+   "id": 315,
+   "stage": "tools",
+   "rule": "HappyWan and HappyWan Prime take audio only as reference_audio: the model performs the lines again in its own voice. The only Wan model on the route that plays our audio untouched and makes the lips for it is wan/wan2.7-i2v with a driving_audio (2 to 15 s per clip, one first frame, 720P or 1080P only, audio must be a public URL). It is not HappyWan and not 480p, so using it needs the team's yes.",
+   "why": "Knowing which input keeps the voice decides the whole sound workflow before the pilot.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE: openapi of wan/happywan, wan/happywan-prime and wan/wan2.7-i2v read through Command Center on 2026-12-15; nothing generated with wan2.7-i2v yet."
+    }
+   ]
+  },
+  {
+   "id": 316,
+   "stage": "tools",
+   "rule": "In a bash while-read loop over 'id first last' rows, give every python or ffmpeg command inside it '< /dev/null' (or ffmpeg -nostdin): a tool that reads stdin eats the next rows and the following ids arrive cut ('02', '03', '46'). take_pitch.py and voice_continuity.py need librosa, which scripts/setup.sh now installs.",
+   "why": "Three takes were aligned under wrong ids and looked like 13 unspoken lines (cov 0.00) although every line was there; a missing librosa hid the pitch check.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN 2026-12-15: take_align.py in a while-read loop reported L02 as '02' with cov=0.00 for lines 9 to 21; rerun with < /dev/null gave cov 1.00 on all 13."
+    }
+   ]
+  },
+  {
+   "id": 317,
+   "stage": "characters",
+   "rule": "The rivals the story sets against the lead (the sister, the cousin, the other woman) are cast as gorgeous, striking women, not everyday faces, and the lead's after look must still clearly outshine them: more glamour, the richest colour and the strongest styling in the room go to her. Put the after sheet beside the rivals' sheets before any clip and strengthen whichever side breaks that order. Every other character stays an everyday face.",
+   "why": "Plain rivals make the husband's choice unbelievable, and an after look that does not beat them takes the triumph out of the ending.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "Editor on the first sheets and takes of C20_NAN_EN, 2026-12-15: 'odzivi zene morajo biti dramaticni, emocionalni, seste morajo biti cudovite lepe, a ona mora biti v after lepsa od njiju'. Sister_Becky t1 was attractive in a natural way, Cousin_Jess t1 plain; both sheets redone."
+    }
+   ]
+  },
+  {
+   "id": 318,
+   "stage": "dialogue",
+   "rule": "The lead's reactions are dramatic and emotional in voice as well as in picture: every hurt line of hers carries crying, breaking or shaking tags and the shout is a real scream; plainer tags (L307) are only for her calm lines, and pitch between takes is compared like with like, calm lines with calm lines. The last part is my reading of how the two rules fit together.",
+   "why": "A composed, quiet wife makes the betrayal and the insults land flat; the take drives the face in the clip.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "Editor after hearing the first takes of C20_NAN_EN, 2026-12-15: 'odzivi zene morajo biti dramaticni, emocionalni'. Takes L01, L02 and L04 re-recorded with crying and breaking tags on Claire's lines."
+    }
+   ]
+  },
+  {
+   "id": 319,
    "stage": "qa",
    "rule": "The 1:1 face check (crop_check.py <clip> 1:1, or the eye line per shot) runs on EVERY clip right after finish_clip, not only on the pilot batch: finish_clip itself checks 4:5 only. A shot whose highest eye line sits above 22.5 percent of the height gets more headroom at once (the picture moved down inside that shot, the top filled from its own blurred top rows), before subtitles are burned; and no subtitle position may be lower than 75 percent.",
    "why": "At the final check 30 shots in 10 clips had eyes on or above the 1:1 edge, among them the reveal of the after face, and one clip had its subtitles at 82 percent, outside 1:1.",
@@ -7439,7 +7550,7 @@
    ]
   },
   {
-   "id": 315,
+   "id": 320,
    "stage": "qa",
    "rule": "A caption must not lie on the printed front of the product: in shots where a person holds the pouch to the camera, place the caption between the chin and the top of the pouch or below the pouch (a position per shot, inside 22 to 78 percent), and look at one frame of every such shot after burning.",
    "why": "White caption text over the pouch's large 'Coffee 2.0' print makes both unreadable in the closing shots.",
