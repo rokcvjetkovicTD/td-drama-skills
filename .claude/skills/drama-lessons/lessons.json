@@ -1,5 +1,5 @@
 {
- "next_id": 345,
+ "next_id": 346,
  "lessons": [
   {
    "id": 1,
@@ -8087,6 +8087,25 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S07_t1: the wedding photo went face down into the drawer (my storyboard); editor: 'ko pobere dol sliko in jo polozi v predal bi ta morala biti pravilno obrnjena da se vidi kaj je gor'. Patch S07_p1 (4 s, drawer shot only) prepared."
+    }
+   ]
+  },
+  {
+   "id": 345,
+   "stage": "prompts",
+   "rule": "Several identical small objects (cups, glasses, jars) are never fetched, carried or set down in a clip: the model changes their number in the hands (two cups picked up became three on the table). Put them on the table from the first frame, in their final place, give a frame of them as a reference, and let the person only point at them or tap them. Name the count in KEY PROP, in RULES and in the negative prompt ('a fourth cup, two cups, cups in her hands').",
+   "why": "Counting objects in moving hands is where the model hallucinates; an action that is only there to bring a prop costs a regeneration of the whole clip.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S10_t1, shot 10.33-13.33: Sabine takes two cups from the worktop and three stand on the table; editor: 'halucinacija pri pobiranju salck ... lahko samo imamo 3 salcke ze na mizi pred njo namesto da se steguje po vseh treh na enkrat'. S10_t2 written with the cups on the table from the first frame."
     }
    ]
   }
