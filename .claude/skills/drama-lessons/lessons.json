@@ -6750,10 +6750,10 @@
   {
    "id": 283,
    "stage": "edit",
-   "rule": "A line that points at an object ('dafuer', 'das hier') needs that object on screen before the line: move the insert that shows it (a hand-over) in front of the line, picture only over the speaker's silent lead, and take it out of any later montage so it is not seen twice.",
+   "rule": "A line that points at something ('dafuer', 'das hier') needs a clear referent, but first check whether the speaker's own look already gives it (Jens looks the transformed Thomas up and down before 'und dafuer gibst du es aus?': the referent is his new body). Move an action such as a hand-over in front of the line only when it is motivated at that moment: a gift handed over on arrival, before any greeting, reads as a cut with no sense. Keep the hand-over where the scene leads to it (after the explanation, into the pitch).",
    "why": "Jens asked 'und dafuer gibst du es aus?' 17 s before the pouch appeared; the review found no referent and the editor agreed to move the hand-over.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_EHEVERTRAG_DE"
    ],
@@ -6763,7 +6763,15 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20 EHEVERTRAG S20: X02 hand-over 0.4-2.2 s laid over S20 2.63-4.46 (Jens silent), V21 rebuilt without it (X04 at 0.8x with optical flow to fill 2 s); editor 2026-12-14: 'premakni predajo'"
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "Editor 2026-12-15 on RC v5 (hand-over moved before Jens's line): 'ko pride Thomas iz sodišča ven in zagleda prijatelja se kar scena cut-ne na predajo kafe, ki pa nima sploh smisla v tistem trenutku'. Hand-over put back at the start of V21 after Jens's nod; S20 opens on Jens looking Thomas up and down."
     }
+   ],
+   "history": [
+    "A line that points at an object ('dafuer', 'das hier') needs that object on screen before the line: move the insert that shows it (a hand-over) in front of the line, picture only over the speaker's silent lead, and take it out of any later montage so it is not seen twice."
    ]
   },
   {
