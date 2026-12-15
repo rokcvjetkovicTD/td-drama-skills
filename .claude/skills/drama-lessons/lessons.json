@@ -1,5 +1,5 @@
 {
- "next_id": 303,
+ "next_id": 304,
  "lessons": [
   {
    "id": 1,
@@ -7164,6 +7164,25 @@
      "date": "2026-12-15",
      "ad": "C20_EXWIFE",
      "text": "C20_EXWIFE S08a t1 and t2, 2026-12-15, line 47; the swap passed the speech check both times"
+    }
+   ]
+  },
+  {
+   "id": 303,
+   "stage": "qa",
+   "rule": "Our own subtitle step must fit every line to the frame width by measuring it with the real font (Inter Medium at the style's size, at most 840 px of the 1080 wide frame), cut a long sentence into several captions of at most two lines, each timed on its own words, and never split inside a number such as 2.0 or 500,000. A character count per line is not enough, and with WrapStyle 2 a caption that cannot be wrapped runs out of the picture on both sides. After burning, look at the widest caption of every clip.",
+   "why": "The editor saw captions cut off at both edges in many clips; the vertical crop checks do not catch a line that is too wide.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EXWIFE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_EXWIFE",
+     "text": "C20_EXWIFE 2026-12-15, editor: 'podnapisi niso prilagojeni za sirino'. Cause: tools/subs_retime.py wrapped at 42 characters and returned a long sentence unwrapped, and its sentence split broke 'Coffee 2.0' into 'Coffee 2.' and '0'. Fixed with tools/subs_fit.py and all 16 clips burned again for free."
     }
    ]
   }
