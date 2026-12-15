@@ -1,5 +1,5 @@
 {
- "next_id": 341,
+ "next_id": 342,
  "lessons": [
   {
    "id": 1,
@@ -8011,6 +8011,25 @@
      "date": "2026-12-15",
      "ad": "C20_LEITER_DE",
      "text": "Maria_before_t4: edit of t2 'the long chunky cardigan hangs straight down in front of her body, its open front edge falling vertically past her stomach to her hips like a curtain' in the two side profiles only: dome gone, weight and outfit kept, approved"
+    }
+   ]
+  },
+  {
+   "id": 341,
+   "stage": "characters",
+   "rule": "The mid sheet must clearly start the change: a visibly younger, less puffy face (eyes open, jaw and chin showing) and a slightly slimmer figure, but not so much that the after loses its shock. An edit of the before or mid sheet barely moves the face; make the mid fresh from the layout, the before face crop as identity and the after face crop as the direction.",
+   "why": "A mid that looks like the before makes the weekly beats and the neighbour's 'I almost didn't recognise you' false, and one that is too slim spends the after reveal.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_LEITER_DE",
+     "text": "Editor, 2026-12-15, C20_LEITER_DE, on Maria_mid_t1 (edit of before, nearly unchanged): 'mid mora biti bolj izrazit, vsaj da zacne nakazovat spremembe, pomlajen obraz, malcek vitkejse telo a ne prevec, da je after res sok'. mid_t2 (stronger edit of mid_t1) still changed too little."
     }
    ]
   }
