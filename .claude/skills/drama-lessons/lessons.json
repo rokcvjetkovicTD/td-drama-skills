@@ -1,5 +1,5 @@
 {
- "next_id": 302,
+ "next_id": 304,
  "lessons": [
   {
    "id": 1,
@@ -7140,6 +7140,44 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S04_t1 line 18: 'zuzukriegt' for 'zugekriegt' (take was right); 4 of 20 grid candidates were heard as 'zugekriegt', the best (10.89-11.06 from 20.62-20.76) at 0.73 to 0.81 by small and medium; qa_gate SPEECH OK afterwards."
+    }
+   ]
+  },
+  {
+   "id": 302,
+   "stage": "qa",
+   "rule": "HappyWan voices in a quiet room (two people talking, no crowd) sound robotic to the editor even when speech, pitch and cuts all pass: listen to every quiet dialogue clip before showing it, and plan the voice replacement (voice_fit.py) for it from the start.",
+   "why": "The checks measure words and pitch, not how human a voice sounds; a crowd or loud room hides the synthetic tone, a quiet room does not.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S04 (cloakroom) and S06 (car): editor: 'odlični rezi, scene, vse je okej razen glasov od S04 dalje, so preveč robotski, nerealistični'; the hall clips S01 to S03 were fine."
+    }
+   ]
+  },
+  {
+   "id": 303,
+   "stage": "tools",
+   "rule": "To put our ElevenLabs take back on a HappyWan clip without touching the picture, run voice_fit.py <clip> <raw.mp4> <take.mp3> <first> <last>: it lays each take phrase on the span where the clip speaks it. Keep the stretch between 0.88 and 1.15, and re-record a line whose word is unclear in the take (--take2).",
+   "why": "A squeeze of 0.61 to 0.74 lost syllables (Kueche heard as Kirche, Rede as ede); held at 0.88 the phrase runs up to 0.3 s past the mouth, which is the smaller fault. ElevenLabs speech-to-speech would keep the lips exactly, but the cloud key has no speech_to_speech permission (HTTP 401).",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S04: 15 of 15 phrases, stretch 0.88 to 1.10, SPEECH OK, Sabine +1 %, Maria +2 %; S06: 7 of 7, 0.88 to 1.15, Thomas +7 %, Maria +1 %; editor has not yet listened."
     }
    ]
   }
