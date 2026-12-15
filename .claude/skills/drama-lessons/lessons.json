@@ -4041,9 +4041,10 @@
    "rule": "Before a rough cut goes out, check every join by numbers, not only by its two frames: the first and the last shot of every edit-list entry must run at least 1 s, or be cut off whole at the shot change (an in point just before a cut leaves a two-frame flash shot). And read the three shots around a join as a sequence: person A, person B, person A is fine; A to A (two shots of the same person from two clips) is a jump: drop the reaction close-up that ends the first clip when the next clip opens on the same person, also when a short other shot sits between them. A reaction stronger than the script's direction (sobbing where the line says 'tears standing in her eyes') is cut: the next shot cannot follow it.",
    "why": "The join looked fine on its end and start frames, but played as close-up, flash, close-up with heavy tears that were gone a second later.",
    "status": "retired",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_TAILLE_DE"
+    "C20_TAILLE_DE",
+    "C20_EXWIFE"
    ],
    "created": "2026-12-08",
    "evidence": [
@@ -4056,6 +4057,11 @@
      "date": "2026-12-09",
      "ad": "",
      "text": "retired: merged into R41 and process.md section 7 (Joins and trims)"
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "C20_EXWIFE",
+     "text": "C20_EXWIFE 2026-12-15, editor on the join S05b to S05c: the first clip ended on a red-faced sob with her hand over her mouth, the next opened on a calm wide two-shot ('uskladi da je povezano njeno stanje s prejsnjim koncem klipa'). Edit fix: the close-up ends before the hand rises (tearful face, slowed to 70 percent), a slow 12 percent push-in on the wide and her own sniff from another clip under its first second. For the prompt: when a clip ends on a strong silent reaction, the next clip of the scene must OPEN on that person in the same state (a close shot, the hand coming down), never on a wide."
     }
    ]
   },
