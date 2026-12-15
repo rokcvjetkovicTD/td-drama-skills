@@ -1,5 +1,5 @@
 {
- "next_id": 342,
+ "next_id": 348,
  "lessons": [
   {
    "id": 1,
@@ -4486,10 +4486,11 @@
    "rule": "Check the side views of an overweight lead's sheet before approving it: the stomach must sit low and wide with hips and thighs at least as wide (pear shape), never a forward dome over slim legs. A dome on the sheet comes back in every full-body shot and cannot be edited out of a frame afterwards; fix the sheet, with a body reference photo from the editor if words do not hold.",
    "why": "Wides read as a pregnant woman although close shots are fine, and frame edits cost money without changing the shape",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_FUENFZIG_DE",
-    "C20_TRAKTOR_DE"
+    "C20_TRAKTOR_DE",
+    "C20_LEITER_DE"
    ],
    "created": "2026-12-09",
    "evidence": [
@@ -4502,6 +4503,11 @@
      "date": "2026-12-14",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE Maria_before: a tight stretch velvet dress gave a forward ball in the side views in t1; an edit with garment and outline wording (t2) and a fresh sheet from the face crop with 'bust furthest forward, two low rolls' wording (t3) both kept it. The editor accepted t3 because the brief asks for a round belly in a tight dress. In a tight dress Seedream draws a dome whatever the words; choose a looser cut at stage 1 if the side view matters."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "C20_LEITER_DE",
+     "text": "Maria_before_t2: a heavier edit with the editor's body photo as reference made thighs and hips right but put a forward dome in both side profiles under a fitted top"
     }
    ]
   },
@@ -7986,6 +7992,125 @@
   },
   {
    "id": 340,
+   "stage": "characters",
+   "rule": "To take a forward dome out of a lead's side profiles, never turn her fitted top into a 'loose long tunic': keep the outfit and let an open long cardigan or coat fall straight in front of the stomach in the profiles, or keep the sheet and avoid full-body side views in the blocking.",
+   "why": "Seedream made a flared empire-waist tunic that reads as maternity wear, so the profile looks more pregnant, and it dropped the cardigan in the profiles, which breaks outfit continuity.",
+   "status": "candidate",
+   "seen": 2,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_LEITER_DE",
+     "text": "C20_LEITER_DE Maria_before_t3 (edit of t2 with L265 curtain wording applied to the top): flared tunic over a bump in both profiles, cardigan gone"
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "C20_LEITER_DE",
+     "text": "Maria_before_t4: edit of t2 'the long chunky cardigan hangs straight down in front of her body, its open front edge falling vertically past her stomach to her hips like a curtain' in the two side profiles only: dome gone, weight and outfit kept, approved"
+    }
+   ]
+  },
+  {
+   "id": 341,
+   "stage": "characters",
+   "rule": "The mid sheet must clearly start the change: a visibly younger, less puffy face (eyes open, jaw and chin showing) and a slightly slimmer figure, but not so much that the after loses its shock. An edit of the before or mid sheet barely moves the face; make the mid fresh from the layout, the before face crop as identity and the after face crop as the direction.",
+   "why": "A mid that looks like the before makes the weekly beats and the neighbour's 'I almost didn't recognise you' false, and one that is too slim spends the after reveal.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_LEITER_DE",
+     "text": "Editor, 2026-12-15, C20_LEITER_DE, on Maria_mid_t1 (edit of before, nearly unchanged): 'mid mora biti bolj izrazit, vsaj da zacne nakazovat spremembe, pomlajen obraz, malcek vitkejse telo a ne prevec, da je after res sok'. mid_t2 (stronger edit of mid_t1) still changed too little."
+    }
+   ]
+  },
+  {
+   "id": 342,
+   "stage": "tools",
+   "rule": "When a take is patched with a better line from another recording, cut both files at a silent point between words (the quietest 60 ms near the middle of the pause, found from word times), never at ElevenLabs' voice-segment times, and add a last line to the end of the file. Then run take_align.py and transcribe the joins; rebuild takes/<id>.json from the alignment so take_pitch.py still works.",
+   "why": "ElevenLabs segment ends fall inside words: a splice at them cut 'lässt er los', the end of 'Wintermantel wieder zu' and the whole end of the last line, and the alignment showed it only as a low cov.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE L05b (line 61 from P61c) and L08 (P70a + P73b): first splice left line 65 at cov 0.43 and line 71 at 0.67; second splice at silent points: all lines cov 0.85 or more, every word heard."
+    }
+   ]
+  },
+  {
+   "id": 343,
+   "stage": "qa",
+   "rule": "A medium shot where a person lays a hand on her own middle puts her face at the very top of the 1:1 crop when the camera pushes in (eyes at 21 to 22 percent). Fix it in the edit: enlarge that one shot by about 12 percent, anchored at the top centre, on the raw file before finish_clip.sh; then crop_check 1:1 again. For new prompts write the shot as a medium close-up with the hand at the lower edge of the frame.",
+   "why": "The editor wants every speaker's face inside 1:1; a regeneration for a framing fault costs the whole clip.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S10 shot 24.92-30.42 (Sabine, 'Genau hier, rund um den Bauch'): OUTSIDE CROP at 28.1-30.4 s; after the 12 percent enlargement (raw/S10_fix.mp4) 1:1 PASS, 4:5 PASS, subtitles inside."
+    }
+   ]
+  },
+  {
+   "id": 344,
+   "stage": "scenes",
+   "rule": "A story photo (or letter, ticket, drawing) that is put away, turned over or handed on stays readable for the viewer: it lies or is held with its picture side to the camera, the right way up, for at least a second before it disappears. Never 'face down' or 'the white back up' unless the script says so.",
+   "why": "The viewer must see what is being put away, or the beat is an empty gesture; a face-down photo costs a patch.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S07_t1: the wedding photo went face down into the drawer (my storyboard); editor: 'ko pobere dol sliko in jo polozi v predal bi ta morala biti pravilno obrnjena da se vidi kaj je gor'. Patch S07_p1 (4 s, drawer shot only) prepared."
+    }
+   ]
+  },
+  {
+   "id": 345,
+   "stage": "prompts",
+   "rule": "Several identical small objects (cups, glasses, jars) are never fetched, carried or set down in a clip: the model changes their number in the hands (two cups picked up became three on the table). Put them on the table from the first frame, in their final place, give a frame of them as a reference, and let the person only point at them or tap them. Name the count in KEY PROP, in RULES and in the negative prompt ('a fourth cup, two cups, cups in her hands').",
+   "why": "Counting objects in moving hands is where the model hallucinates; an action that is only there to bring a prop costs a regeneration of the whole clip.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S10_t1, shot 10.33-13.33: Sabine takes two cups from the worktop and three stand on the table; editor: 'halucinacija pri pobiranju salck ... lahko samo imamo 3 salcke ze na mizi pred njo namesto da se steguje po vseh treh na enkrat'. S10_t2 written with the cups on the table from the first frame."
+    }
+   ]
+  },
+  {
+   "id": 346,
    "stage": "prompts",
    "rule": "Our product held exactly on HappyWan on the first take with the 1600 px JPEG copy of the product file as a reference, the lock line word for word in KEY PROP, 'upright, front to camera' and the five-digit hand line: the pouch matched the reference in the insert, in the wide and in a rack focus. But a pouch that 'stands on the table from the first frame' only in KEY PROP was missing from the first wide: name the product and its place in every storyboard row that shows the table, the first one included.",
    "why": "A product that appears between two wides of one scene is a continuity fault in the first shot the viewer sees of the place.",
@@ -8004,7 +8129,7 @@
    ]
   },
   {
-   "id": 341,
+   "id": 347,
    "stage": "costs",
    "rule": "HappyWan queue times vary a lot within one day: a 22 s clip took about 8 minutes in the morning, a 13 s clip 35 minutes in the afternoon while the status stayed IN_PROGRESS. Run batches in the background, check the status address before assuming a fault, and keep free work (finishing, rough cut, next prompts) for the wait.",
    "why": "A slow queue looks like a hung job; cancelling or resubmitting would pay twice.",
