@@ -1,5 +1,5 @@
 {
- "next_id": 309,
+ "next_id": 312,
  "lessons": [
   {
    "id": 1,
@@ -4041,9 +4041,10 @@
    "rule": "Before a rough cut goes out, check every join by numbers, not only by its two frames: the first and the last shot of every edit-list entry must run at least 1 s, or be cut off whole at the shot change (an in point just before a cut leaves a two-frame flash shot). And read the three shots around a join as a sequence: person A, person B, person A is fine; A to A (two shots of the same person from two clips) is a jump: drop the reaction close-up that ends the first clip when the next clip opens on the same person, also when a short other shot sits between them. A reaction stronger than the script's direction (sobbing where the line says 'tears standing in her eyes') is cut: the next shot cannot follow it.",
    "why": "The join looked fine on its end and start frames, but played as close-up, flash, close-up with heavy tears that were gone a second later.",
    "status": "retired",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_TAILLE_DE"
+    "C20_TAILLE_DE",
+    "C20_EXWIFE"
    ],
    "created": "2026-12-08",
    "evidence": [
@@ -4056,6 +4057,11 @@
      "date": "2026-12-09",
      "ad": "",
      "text": "retired: merged into R41 and process.md section 7 (Joins and trims)"
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "C20_EXWIFE",
+     "text": "C20_EXWIFE 2026-12-15, editor on the join S05b to S05c: the first clip ended on a red-faced sob with her hand over her mouth, the next opened on a calm wide two-shot ('uskladi da je povezano njeno stanje s prejsnjim koncem klipa'). Edit fix: the close-up ends before the hand rises (tearful face, slowed to 70 percent), a slow 12 percent push-in on the wide and her own sniff from another clip under its first second. For the prompt: when a clip ends on a strong silent reaction, the next clip of the scene must OPEN on that person in the same state (a close shot, the hand coming down), never on a wide."
     }
    ]
   },
@@ -7282,6 +7288,63 @@
   },
   {
    "id": 308,
+   "stage": "qa",
+   "rule": "Before laying a word or a line from the ElevenLabs take into a clip, measure the pitch of the speaker in the clip around that place and of the take phrase (median f0 of the voiced frames): more than about 10 percent apart is heard as another voice. Crying and excited lines sit far above the take (here 267 Hz in the clip against 161 Hz in the take). Then repair with the speaker's own sound from the same clip (a missing '-er' from her own 'later', phoneme_fix.py), shift a whole laid-in line at most 2 semitones with the formants kept (ffmpeg rubberband, formant=preserved), or leave a one-word deviation that keeps the meaning.",
+   "why": "The editor hears the swap at once as a different voice, although the speech check passes.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EXWIFE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_EXWIFE",
+     "text": "C20_EXWIFE 2026-12-15, editor on S05b: 'gym voucher ni pravi glas'. 'voucher' from the take sat 66 percent below her crying voice; rebuilt as her own 'vouch' plus the '-er' of her 'later' (both recognisers hear 'voucher'). S08a 'your middle' (take 12 percent higher) reverted to the clip's 'our middle'; S09 'Excuse me for a second.' shifted 2 semitones up, 190 against 205 Hz."
+    }
+   ]
+  },
+  {
+   "id": 309,
+   "stage": "script",
+   "rule": "A bed scene the brief asks for (people in bed, implied only) is still flagged at stage 1 with its show-instead option; when the editor picks the brief's staging, make it covered: everyone under the duvet up to the shoulders and visibly wearing tops, seen once from the doorway in a short shot, and name the Meta risk in report.md. Without that pick people stay off the bed (L89).",
+   "why": "The cheating reveal is the hook of the story and the brief and the lines name the bed; a sofa or an empty bed would weaken it, and an unasked bed scene risks the ad on Meta.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "Editor at the stage 1 flags, 2026-12-15, asked how to show the husband in bed with her sister and cousin: picked 'Po briefu, pokriti' over 'Ob postelji, obleceni' and 'Kot v DE referenci'."
+    }
+   ]
+  },
+  {
+   "id": 310,
+   "stage": "prompts",
+   "rule": "When the brief or the script calls the drink a creamy latte, show it as a light brown creamy latte in the silver cup, the same shade in every shot; the dark brown-black coffee wording (L197) is for ads whose brief shows plain coffee. Flag the clash at stage 1 and ask.",
+   "why": "A dark black coffee under the line 'it tastes like a smooth, creamy latte' contradicts the words, and the brief asks for the latte.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "Editor at the stage 1 flags, 2026-12-15: picked 'Kremast latte (brief)' over 'Temna kava (L197)'; the brief says 'made as a creamy latte in her morning cup'."
+    }
+   ]
+  },
+  {
+   "id": 311,
    "stage": "voices",
    "rule": "After a complaint about voices, re-audition with the editor: one labelled listening file with the current voice and two new ones per character on a lightly tagged line (one plain emotion tag, no crying or shouting tags), and the editor picks. Do not pick alone in automatic mode a second time.",
    "why": "Heavy tags and the video model both colour a voice; only a plain audition shows the voice itself, and the editor is the one who hears 'robotic'.",
