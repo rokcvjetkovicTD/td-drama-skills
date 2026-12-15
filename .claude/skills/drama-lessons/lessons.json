@@ -1,5 +1,5 @@
 {
- "next_id": 334,
+ "next_id": 338,
  "lessons": [
   {
    "id": 1,
@@ -7719,7 +7719,7 @@
    "rule": "Mix music and stings under a clip with scripts/mix_bed.py <clip> <music> <out> --under 10 --gap -2 sting=<file>@<start>:<gain>[:<fade out at>]: it holds the music a fixed distance under the voice frame by frame and prints the bed against the voice per second. A plain sidechain compressor is not enough: a low, growled line ('Get out.') sat 2 dB under the music and a riser peaked on it. Place a riser so its peak falls in a pause, and fade an impact's tail before the next line.",
    "why": "The voice must always win, and a bed measured only as an average hides the one quiet line it buries.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NAN_EN"
    ],
@@ -7729,6 +7729,11 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN S01 demo 2026-12-15: sidechaincompress left 'Get out.' at -2.4 dB and 'Oh my God' at 3.7 dB over the bed; mix_bed.py gave 4 to 11 dB on every second with voice, speech OK, -15.8 LUFS, peak -2.6 dB. ElevenLabs Music 22 s in five chunks cost about 0.055 USD."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN S02b_t1 (32 s, 8 rows): both CU reaction rows and the crack before 'Then go.' came out as written, every line inside its own shot, all 7 cuts within 0.05 s, SPEECH OK, Mark +1 percent and Claire +1 percent against the cast voice; 337.6 credits = 1.60 USD"
     }
    ]
   },
@@ -7848,6 +7853,82 @@
   },
   {
    "id": 333,
+   "stage": "prompts",
+   "rule": "A frame of a person's approved angle passed as a reference carries its framing into the new clip, headroom included: when that shot needed headroom.py for the 1:1 crop, take the reference frame from the fixed _TV file (or crop it the same way) before passing it, or the new clip repeats the fault.",
+   "why": "The same shot failed the 1:1 check by one percent in two clips in a row and had to be fixed in the edit twice.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN: Mark's doorway shot, eyes at 22 percent in S02a_t1 and again in S02b_t1, whose @image7 was a frame of the S02a shot taken from the raw clip; headroom.py 36 px fixed both."
+    }
+   ]
+  },
+  {
+   "id": 334,
+   "stage": "tools",
+   "rule": "In a cloud session run drama-ad's ElevenLabs scripts with ELEVENLABS_API_KEY=dummy in front: the proxy replaces the header with the environment's real key, so the team script needs no edit.",
+   "why": "Without it setup_check fails and el_dialogue stops on an empty key, though api.elevenlabs.io is connected.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_LEITER_DE",
+     "text": "2026-12-15 setup: GET api.elevenlabs.io/v1/user with xi-api-key dummy answered 200"
+    }
+   ]
+  },
+  {
+   "id": 335,
+   "stage": "tools",
+   "rule": "The Google Drive connector downloads at most 10 MB, so a winner reference video (usually 50 to 900 MB) cannot be fetched in a cloud session: ask the editor at stage 0 to upload the 9:16 reference into the chat or the ad folder.",
+   "why": "Otherwise the hook is written without watching the reference, which td_task requires.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_LEITER_DE",
+     "text": "2026-12-15: CF_LM-MOM_Face_ST1_..._P27.5_S1_I1_9;16_DE.mp4 (75 MB) refused by download_file_content"
+    }
+   ]
+  },
+  {
+   "id": 336,
+   "stage": "qa",
+   "rule": "A word HappyWan says twice at the start of a crying line ('You, you helped me') is removed by muting the first one in the demucs voice stem (20 ms fades, the gap between the two found on the stem's level), not by cutting frames; name every doubled or stammered word of a clip to the editor even when the speech check passes, because the check accepts it.",
+   "why": "The speech check heard the sentence as correct and I passed the stammer on as a note; the editor wanted a clean sentence.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN S02a 2026-12-15, editor: 'dvakrat ponovi you you helped ..., odstrani prvi you da ostane lepa cista poved'; voice stem muted 4.70 to 5.16 s, recogniser then reads 'You helped me pick out that cake this morning', SPEECH OK."
+    }
+   ]
+  },
+  {
+   "id": 337,
    "stage": "edit",
    "rule": "A voice-over clip between dialogue clips keeps the clip's own generated room sound (music, crowd, room) under the dry ElevenLabs voice-over: clip sound at about 0.4, the voice-over at full level, mixed before finish_clip.sh. Never lay a voice-over on a silent picture between two clips that have room sound.",
    "why": "A voice-over on silence drops out of the scene: the editor hears the cut as a hole between its neighbours.",
