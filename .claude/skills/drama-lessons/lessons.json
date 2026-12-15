@@ -1,5 +1,5 @@
 {
- "next_id": 297,
+ "next_id": 298,
  "lessons": [
   {
    "id": 1,
@@ -7032,6 +7032,25 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S01_t1: the fall and the lift-up regenerated as ONE 38 s clip (11 shots, 6 lines, 7 reference images, the approved frame of the spot named as 'every shot of Maria is at this one spot'): the lift-up stayed at the wall under the window with the broken bench behind her, no table; all cuts within 0.1 s of the storyboard, every line spoken, 400.9 credits = 1.90 USD. The leading 'Ach' was spoken once line 1 had been re-recorded with a plain emotion tag."
+    }
+   ]
+  },
+  {
+   "id": 297,
+   "stage": "edit",
+   "rule": "HappyWan can put background music into a clip's sound although the prompt and the negative prompt say no music (heard by the editor in the dance hall clips; sustained notes measured in the non-voice stem of S02a). Its commercial licence is unconfirmed: before the final mix separate every clip's sound (demucs), keep the voice, rebuild the room from our own sound effects and add music only from the approved source after picture lock; ask whoever holds the Comfy contract before keeping any generated music. Check each clip's non-voice stem for sustained notes at stage 7.",
+   "why": "Generated music of unknown licence in a paid ad is a rights risk, and it changes at every cut.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "Editor, 2026-12-15, on the hall clips: 'sej muzika v ozadju. mi je vsec samo nevem ali se lahko komercialno uporablja'. Prompts for S01, S02a, S02b and S03 all said no music."
     }
    ]
   }
