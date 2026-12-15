@@ -1,5 +1,5 @@
 {
- "next_id": 323,
+ "next_id": 325,
  "lessons": [
   {
    "id": 1,
@@ -6648,10 +6648,11 @@
    "rule": "HappyWan (wan/happywan) is in the task's comfy.py: 2 to 45 s, 480p, image references, first and last frame, audio at the same price; the house script sends audio references only to Seedance, so a lip-synced HappyWan clip goes through the Command Center address with a body of its own (media type reference_audio). Command Center's free estimate ignores the duration (0.10 to 2.35 USD at 480P, 0.20 to 4.70 at 720P), which suggests about 0.052 USD per second at 480P: confirm with the first billed job.",
    "why": "Planning an ad on an untested model without knowing its inputs and price leads to a wrong budget and a blocked lip sync.",
    "status": "confirmed",
-   "seen": 3,
+   "seen": 4,
    "ads": [
     "C20_TRAKTOR_DE",
-    "C20_EXWIFE"
+    "C20_EXWIFE",
+    "C20_NAN_EN"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -6669,6 +6670,11 @@
      "date": "2026-12-14",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S01a_t1: 18 s at 480P billed 189.9 credits = 0.90 USD = 0.050 USD a second; the result sits on an aliyuncs.com host the cloud session cannot reach, cc_comfy.py fetched it through Command Center's file address."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN S01_t1: 22 s at 480P billed 232.1 credits = 1.10 USD = 0.050 USD a second"
     }
    ]
   },
@@ -6800,10 +6806,11 @@
    "rule": "HappyWan re-performs the reference audio instead of playing it: the voices stay but line starts drift 0.5 to 2.5 s from the storyboard times and a word ending can be lost. Time subtitles and cuts on the words spoken in the clip, leave at least 1 s of room after each line before the cut, and run the speech check on every clip.",
    "why": "A storyboard timed to the reference audio to 0.1 s gives cuts 0.06 s after the last word and long silences before late lines.",
    "status": "confirmed",
-   "seen": 4,
+   "seen": 5,
    "ads": [
     "C20_EXWIFE",
-    "C20_TRAKTOR_DE"
+    "C20_TRAKTOR_DE",
+    "C20_NAN_EN"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -6826,6 +6833,11 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S04_t1 (44 s, 12 lines, 16 shots, 0.6 s of room after each line) and S06_t1 (28 s, 6 lines): every line spoken and no word cut by a cut; one syllable wrong in S04 (zuzukriegt). Two neighbouring lines of the same speaker were spoken as one phrase without the written pause. 44 s billed 464.2 credits = 2.20 USD and took 911 s."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN S01_t1 (22 s, 8 rows, 8 lines, 7 images): all cuts within 0.1 s of the storyboard; line starts 0.0 to 1.2 s later than written (line 3 +1.2 s, line 5 +1.0 s), line 5 ended 0.06 s before its cut; speech OK"
     }
    ]
   },
@@ -7073,10 +7085,11 @@
    "stage": "edit",
    "rule": "HappyWan can put background music into a clip's sound although the prompt and the negative prompt say no music (heard by the editor in the dance hall clips; sustained notes measured in the non-voice stem of S02a). Its commercial licence is unconfirmed: before the final mix separate every clip's sound (demucs), keep the voice, rebuild the room from our own sound effects and add music only from the approved source after picture lock; ask whoever holds the Comfy contract before keeping any generated music. Check each clip's non-voice stem for sustained notes at stage 7.",
    "why": "Generated music of unknown licence in a paid ad is a rights risk, and it changes at every cut.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_TRAKTOR_DE"
+    "C20_TRAKTOR_DE",
+    "C20_NAN_EN"
    ],
    "created": "2026-12-15",
    "evidence": [
@@ -7084,6 +7097,11 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "Editor, 2026-12-15, on the hall clips: 'sej muzika v ozadju. mi je vsec samo nevem ali se lahko komercialno uporablja'. Prompts for S01, S02a, S02b and S03 all said no music."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN S01_t1: tonal bed in the non-voice stem (flatness 0.0001 to 0.002, harmonic share 0.5) from the reveal on, rising to -19 dB at the end; editor heard it as background music"
     }
    ]
   },
@@ -7190,7 +7208,7 @@
   {
    "id": 303,
    "stage": "qa",
-   "rule": "HappyWan voices in a quiet room (two people talking, no crowd) sound robotic to the editor even when speech, pitch and cuts all pass: listen to every quiet dialogue clip before showing it, and plan the voice replacement (voice_fit.py) for it from the start.",
+   "rule": "HappyWan voices in a quiet room (two people talking, no crowd) can sound robotic to the editor even when speech, pitch and cuts all pass: listen to every quiet dialogue clip before showing it and name it to the editor; a robotic clip is regenerated with the same references (priced and asked), never re-voiced with the take (L322).",
    "why": "The checks measure words and pitch, not how human a voice sounds; a crowd or loud room hides the synthetic tone, a quiet room does not.",
    "status": "confirmed",
    "seen": 1,
@@ -7204,6 +7222,9 @@
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S04 (cloakroom) and S06 (car): editor: 'odlični rezi, scene, vse je okej razen glasov od S04 dalje, so preveč robotski, nerealistični'; the hall clips S01 to S03 were fine."
     }
+   ],
+   "history": [
+    "HappyWan voices in a quiet room (two people talking, no crowd) sound robotic to the editor even when speech, pitch and cuts all pass: listen to every quiet dialogue clip before showing it, and plan the voice replacement (voice_fit.py) for it from the start."
    ]
   },
   {
@@ -7232,6 +7253,11 @@
      "date": "2026-12-15",
      "ad": "",
      "text": "retired: Editor rejected the result (C20_TRAKTOR_DE rough cut v5: 'novi glasovi so katastrofa'): 6 of 16 phrases were squeezed to the 0.88 limit and the stretched voice sat on the remains of the clip's own voice. The voice is never stretched; see L306."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "",
+     "text": "retired: replaced by L322: the take is no longer laid on clips with voice_fit.py (editor 2026-12-15)"
     }
    ]
   },
@@ -7260,9 +7286,10 @@
    "rule": "HappyWan gives the picture only: none of its sound (voice, music, room) goes into the cut. The speech is our ElevenLabs take laid untouched (never time-stretched, never mixed with the clip's own voice), room tone and effects come from the sound stage, music is made by us at the end. The take is still passed to the clip as reference audio so the mouths move on the words.",
    "why": "HappyWan re-performs each line with its own voice, so one character sounds different from clip to clip; one voice source for the whole ad is the only way to keep a character's voice the same in every scene.",
    "status": "retired",
-   "seen": 2,
+   "seen": 3,
    "ads": [
-    "C20_TRAKTOR_DE"
+    "C20_TRAKTOR_DE",
+    "C20_NAN_EN"
    ],
    "created": "2026-12-15",
    "evidence": [
@@ -7280,6 +7307,16 @@
      "date": "2026-12-15",
      "ad": "",
      "text": "retired: Editor 2026-12-15, after hearing both replacements and the Seedance comparison: 'ostani na happyWan verziji ne prime, torej greva kopirati nacin dela kot sva ga imela pri seedance'. On-screen dialogue keeps the voice the model makes with the picture (L313, L314); the ElevenLabs take is the reference, and is laid directly only for voice-over and single-word swaps."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN S01: voice_fit laid 8 of 8 phrases, stretch 0.88 to 1.15, speech OK, Claire -4 percent against the cast voice; 4 phrases noted where the laid voice is 0.07 to 0.37 s off the mouth span"
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "",
+     "text": "retired: replaced by L322: editor 2026-12-15 'ohrani glas happywana, eleven je za vodilo' and, asked about future ads, 'Vedno glas HappyWana'"
     }
    ],
    "history": [
@@ -7330,7 +7367,7 @@
    "rule": "A bed scene the brief asks for (people in bed, implied only) is still flagged at stage 1 with its show-instead option; when the editor picks the brief's staging, make it covered: everyone under the duvet up to the shoulders and visibly wearing tops, seen once from the doorway in a short shot, and name the Meta risk in report.md. Without that pick people stay off the bed (L89).",
    "why": "The cheating reveal is the hook of the story and the brief and the lines name the bed; a sofa or an empty bed would weaken it, and an unasked bed scene risks the ad on Meta.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NAN_EN"
    ],
@@ -7340,6 +7377,11 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "Editor at the stage 1 flags, 2026-12-15, asked how to show the husband in bed with her sister and cousin: picked 'Po briefu, pokriti' over 'Ob postelji, obleceni' and 'Kot v DE referenci'."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN S01_t1 on HappyWan, first take: 'sitting upright side by side against the headboard, the duvet pulled up high, to just under their shoulders', each top named with 'the sleeves above it', and 'bare shoulders, bare skin below the collarbones, people standing up from the bed' in the negative prompt: all three covered with tops on in every shot, nothing refused"
     }
    ]
   },
@@ -7589,6 +7631,52 @@
   },
   {
    "id": 322,
+   "stage": "qa",
+   "rule": "Keep the voice HappyWan generates in the clip, in every ad; the ElevenLabs take is the guide (the reference audio that drives the performance, the words and the lip sync), never the final voice, and it is not laid over the clip with voice_fit.py. Voice continuity between clips is kept by the same sheet file and the same take voice as reference and checked with voice_check.py; a clip whose voice drifts or sounds robotic is regenerated (priced and asked), not re-voiced. Single wrong words are still repaired the cheapest way (R27). The clip's voice is used as the demucs voice stem, because the sound HappyWan adds around it is rebuilt from our own sources (L323).",
+   "why": "A voice that runs past the mouth or starts before it is seen at once and breaks the scene; lip sync matters more to the editor than one studio voice.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "Editor on the pilot S01 of C20_NAN_EN with the take laid by voice_fit.py (4 of 8 phrases 0.07 to 0.37 s off the mouth span, stretch 0.88 to 1.15), 2026-12-15: 'glas se ne ujema z usti, ohrani glas happywana, eleven je za vodilo'. The same clip with HappyWan's own voice: speech OK, Claire 0 percent from the cast voice."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "",
+     "text": "editor: Editor 2026-12-15, asked whether this holds for future ads against L306: 'Vedno glas HappyWana'"
+    }
+   ],
+   "history": [
+    "Keep the voice HappyWan generates in the clip; the ElevenLabs take is the guide (the reference audio that drives the performance, the words and the lip sync), not the final voice. Do not lay the take over the clip with voice_fit.py when the laid voice leaves the mouth (any NOTE of 0.1 s or more is visible). This replaces L306 for C20_NAN_EN; whether it replaces it for every ad is asked of the editor. Voice continuity between clips is then kept by the same sheet and the same take voice as reference, checked with voice_check.py, and a clip whose voice drifts is regenerated, not re-voiced."
+   ]
+  },
+  {
+   "id": 323,
+   "stage": "edit",
+   "rule": "Emotion reaches the viewer through hearing as much as through the picture: every drama gets dramatic music from a commercially licensed source (ElevenLabs Music, L285) that follows the emotion of each beat (light before the hit, a hard dark turn on the reveal, aching strings under the hurt, a build under the rage, a hard stop on the cut), plus a sting or impact on every hit; sparse, restrained underscore is not enough. The sound HappyWan generates around the voice (it adds a tonal bed and swells by itself) is never kept: separate each clip with demucs, keep the voice stem, and rebuild room, effects and music from our own sources. Show the music on the pilot already, not only after picture lock.",
+   "why": "Music of unknown licence cannot go into a paid ad, and a scene that only shows emotion without sounding it leaves the viewer half engaged.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "Editor on the pilot S01 of C20_NAN_EN with HappyWan's own sound, 2026-12-15: 'muzika v ozadju mora biti bolj dramaticna in za komercialno uporabo, gledalec mora biti upet z vecimi cuti, torej emocije vizualno, emocije skozi posluh'. Measured in the non-voice stem of S01_t1: tonal content from 4 to 12 s and a swell to -19 dB at 20 to 22 s (voice -18 dB), although the prompt and the negative prompt said no music."
+    }
+   ]
+  },
+  {
+   "id": 324,
    "stage": "prompts",
    "rule": "In an explanation scene the listener's reactions are written small and closed-mouthed (listens closely, a slow nod, a small knowing smile, her lips stay closed); never 'laughs softly', 'laughs through a wince' or 'caught out' in a two-shot while the other person explains: Seedance turns it into a broad open laugh with sound. A laugh belongs only to a line whose tag asks for it.",
    "why": "A broad laugh in the middle of a serious explanation reads as random and breaks the scene; the editor wants the reaction attractive but fitting.",
