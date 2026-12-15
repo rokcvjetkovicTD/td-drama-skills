@@ -1,5 +1,5 @@
 {
- "next_id": 332,
+ "next_id": 334,
  "lessons": [
   {
    "id": 1,
@@ -7815,6 +7815,44 @@
   },
   {
    "id": 331,
+   "stage": "edit",
+   "rule": "A retouch that removes a small object (a ring, a logo, a mark) is keyed to the object's position frame by frame and changes only pixels inside a small disk around that position; never select by colour over the whole frame. After the retouch compare every frame with the original: the changed box must lie on the object, and nothing may change on a face or body. Sharp band across a finger: fill along the finger from the skin on both sides; blurred streak or glint: fill with the local median; do not copy grain from the object's own area.",
+   "why": "A colour mask over the whole frame also painted warm spots on the face and body; the editor saw strange pixels on the character at 2:45 after the final was uploaded.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EXWIFE_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_EXWIFE_EN",
+     "text": "C20_EXWIFE_EN S05d 7.7 to 9.6 s: ring_off patched face and body, redone with ring_fill (keyed positions, directional fill), frames checked at 5x zoom, final re-uploaded as video 6"
+    }
+   ]
+  },
+  {
+   "id": 332,
+   "stage": "prompts",
+   "rule": "A person never 'walks round the end' of a table or counter towards the camera: the model puts furniture in the path and she walks through it. Start her BESIDE the furniture (the whole table on one screen side of her), say that only empty floor lies between her and where she stops, name how many tables exist in the room ('exactly ONE table, against the back wall'), and put 'a table in front of her, a second table, a table in the foreground' in the negative prompt. Write the free path as a positive state, never as 'she never touches'.",
+   "why": "A walk through furniture is a visual fail the editor sees at once and costs a regeneration; preflight also warns on negated actions.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S02b_t2: two cake tables appeared and Maria walked through the front one (editor: 'gre marija kar skozi torto in mizo, prilagodi prostor da je pot nemotena'); S02b_t3 with the rewritten LAYOUT and first row: table beside her on screen-left, knife laid on its corner, she walks across empty floorboards; SPEECH OK, Maria -1 %."
+    }
+   ]
+  },
+  {
+   "id": 333,
    "stage": "prompts",
    "rule": "A frame of a person's approved angle passed as a reference carries its framing into the new clip, headroom included: when that shot needed headroom.py for the 1:1 crop, take the reference frame from the fixed _TV file (or crop it the same way) before passing it, or the new clip repeats the fault.",
    "why": "The same shot failed the 1:1 check by one percent in two clips in a row and had to be fixed in the edit twice.",
