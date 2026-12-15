@@ -1,5 +1,5 @@
 {
- "next_id": 322,
+ "next_id": 323,
  "lessons": [
   {
    "id": 1,
@@ -7584,6 +7584,25 @@
      "date": "2026-12-15",
      "ad": "C20_EXWIFE",
      "text": "C20_EXWIFE 2026-12-15, editor on the final at 4:10: 'se ponovi just just, naj bo samo drugi just'. S07b line 44, bursts at 13.08 and 13.52 s; the first muted with tools/voice_shape.py (volume=0) and the shot started at 13.30 s."
+    }
+   ]
+  },
+  {
+   "id": 322,
+   "stage": "prompts",
+   "rule": "In an explanation scene the listener's reactions are written small and closed-mouthed (listens closely, a slow nod, a small knowing smile, her lips stay closed); never 'laughs softly', 'laughs through a wince' or 'caught out' in a two-shot while the other person explains: Seedance turns it into a broad open laugh with sound. A laugh belongs only to a line whose tag asks for it.",
+   "why": "A broad laugh in the middle of a serious explanation reads as random and breaks the scene; the editor wants the reaction attractive but fitting.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EXWIFE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_EXWIFE",
+     "text": "C20_EXWIFE 2026-12-15, editor on the final: 'med resnim pogovorom o kavi se emma 2x umes randomly zasmeji, kar ni primerno za sceno'. S08c and S08d two-shots; repaired in the edit: the two-shot's picture replaced with the unused part of her own listening close-up of the same clip (stretched with frame interpolation to the exact frame count, the speaker heard off screen), the audible laugh in the pause cut or muted in the voice stem."
     }
    ]
   }
