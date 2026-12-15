@@ -57,7 +57,7 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
   Seen 1x (C20_EXWIFE); last: C20_EXWIFE Wife before: t1 ball over slim legs, t2 (stomach wording from the editor's photo reference) fixed front and back but kept the ball, t3 (garment wording) removed it.
 - [L340] *Candidate*: To take a forward dome out of a lead's side profiles, never turn her fitted top into a 'loose long tunic': keep the outfit and let an open long cardigan or coat fall straight in front of the stomach in the profiles, or keep the sheet and avoid full-body side views in the blocking.  
   Why: Seedream made a flared empire-waist tunic that reads as maternity wear, so the profile looks more pregnant, and it dropped the cardigan in the profiles, which breaks outfit continuity.  
-  Seen 1x (C20_LEITER_DE); last: C20_LEITER_DE Maria_before_t3 (edit of t2 with L265 curtain wording applied to the top): flared tunic over a bump in both profiles, cardigan gone
+  Seen 2x (C20_LEITER_DE); last: Maria_before_t4: edit of t2 'the long chunky cardigan hangs straight down in front of her body, its open front edge falling vertically past her stomach to her hips like a curtain' in the two side profiles only: dome gone, weight and outfit kept, approved
 
 ## Locations
 - [L51] *Candidate*: Before approving the stills of one house, put all its doors side by side: same panel layout, handle and frame in every room, and a door seen from the other side has its handle mirrored. Write the door in words in every prompt of that house (e.g. 'white six-panel door, brushed steel lever with key lock') and pass a crop of the approved door as a reference.  

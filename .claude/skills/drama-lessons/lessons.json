@@ -7996,7 +7996,7 @@
    "rule": "To take a forward dome out of a lead's side profiles, never turn her fitted top into a 'loose long tunic': keep the outfit and let an open long cardigan or coat fall straight in front of the stomach in the profiles, or keep the sheet and avoid full-body side views in the blocking.",
    "why": "Seedream made a flared empire-waist tunic that reads as maternity wear, so the profile looks more pregnant, and it dropped the cardigan in the profiles, which breaks outfit continuity.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_LEITER_DE"
    ],
@@ -8006,6 +8006,11 @@
      "date": "2026-12-15",
      "ad": "C20_LEITER_DE",
      "text": "C20_LEITER_DE Maria_before_t3 (edit of t2 with L265 curtain wording applied to the top): flared tunic over a bump in both profiles, cardigan gone"
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "C20_LEITER_DE",
+     "text": "Maria_before_t4: edit of t2 'the long chunky cardigan hangs straight down in front of her body, its open front edge falling vertically past her stomach to her hips like a curtain' in the two side profiles only: dome gone, weight and outfit kept, approved"
     }
    ]
   }
