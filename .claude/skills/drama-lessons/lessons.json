@@ -1,5 +1,5 @@
 {
- "next_id": 312,
+ "next_id": 313,
  "lessons": [
   {
    "id": 1,
@@ -7349,7 +7349,7 @@
    "rule": "After a complaint about voices, re-audition with the editor: one labelled listening file with the current voice and two new ones per character on a lightly tagged line (one plain emotion tag, no crying or shouting tags), and the editor picks. Do not pick alone in automatic mode a second time.",
    "why": "Heavy tags and the video model both colour a voice; only a plain audition shows the voice itself, and the editor is the one who hears 'robotic'.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_TRAKTOR_DE"
    ],
@@ -7359,6 +7359,30 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE: 21 auditions (7 characters, A current, B and C new) in out/..._avdicije_glasov_v2.mp4 after 'greva se enkrat ustvarit glasove likov'."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE: the editor picked from the labelled file in one message (Maria C, Sabine C, Thomas A, Petra B, Ingrid B, Uwe C, Lena B): six of seven voices changed from the automatic picks."
+    }
+   ]
+  },
+  {
+   "id": 312,
+   "stage": "tools",
+   "rule": "To put a take on a clip whose mouths follow another timing (HappyWan's own re-performance, or a clip made before a new casting), run picture_fit.py <clip> <raw.mp4> <take_id> <take_first_line> <first> <last>: every line of the take is laid whole and untouched and the PICTURE is retimed phrase by phrase (0.80 to 1.25, phrases cut at pauses over 0.25 s, up to 0.3 s of held frames in a pause). Then finish_clip.sh on raw/<clip>_pf.mp4 with the laid audio as the scene audio, and move the edit points with the anchors in tmp/pf/<clip>.json. Voice-over clips: --vo.",
+   "why": "The voice stays exactly as recorded, so it cannot sound processed, and no generation is repeated; what is left is a mouth that ends up to 0.3 s before or after the voice where the picture would need more than 25 percent of speed change.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE after the second casting: S01, S02a, S02b, S03, S04, S06 rebuilt without any HappyWan sound; all six SPEECH OK (the blurred 'Ach' and 'sie' of the Wan voice are gone), subtitles inside; S04 grew from 44.0 to 49.2 s because the new voices speak slower; editor has not yet judged the lips."
     }
    ]
   }
