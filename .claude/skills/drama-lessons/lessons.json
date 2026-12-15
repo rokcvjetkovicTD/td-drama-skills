@@ -1,5 +1,5 @@
 {
- "next_id": 338,
+ "next_id": 340,
  "lessons": [
   {
    "id": 1,
@@ -7943,6 +7943,44 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S03 in rough cut v7 (picture only + voice-over): editor: 'S03 je VO ampak se ne povezuje z ostalimi rezi, VO ohrani ampak samo povezi s tiho muziko ozadja'. Rebuilt as raw/S03_t1.mp4's own hall sound x0.4 + the new take's lines 14-15; SPEECH OK, v8."
+    }
+   ]
+  },
+  {
+   "id": 338,
+   "stage": "tools",
+   "rule": "When a take is patched with a better line from another recording, cut both files at a silent point between words (the quietest 60 ms near the middle of the pause, found from word times), never at ElevenLabs' voice-segment times, and add a last line to the end of the file. Then run take_align.py and transcribe the joins; rebuild takes/<id>.json from the alignment so take_pitch.py still works.",
+   "why": "ElevenLabs segment ends fall inside words: a splice at them cut 'lässt er los', the end of 'Wintermantel wieder zu' and the whole end of the last line, and the alignment showed it only as a low cov.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE L05b (line 61 from P61c) and L08 (P70a + P73b): first splice left line 65 at cov 0.43 and line 71 at 0.67; second splice at silent points: all lines cov 0.85 or more, every word heard."
+    }
+   ]
+  },
+  {
+   "id": 339,
+   "stage": "qa",
+   "rule": "A medium shot where a person lays a hand on her own middle puts her face at the very top of the 1:1 crop when the camera pushes in (eyes at 21 to 22 percent). Fix it in the edit: enlarge that one shot by about 12 percent, anchored at the top centre, on the raw file before finish_clip.sh; then crop_check 1:1 again. For new prompts write the shot as a medium close-up with the hand at the lower edge of the frame.",
+   "why": "The editor wants every speaker's face inside 1:1; a regeneration for a framing fault costs the whole clip.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S10 shot 24.92-30.42 (Sabine, 'Genau hier, rund um den Bauch'): OUTSIDE CROP at 28.1-30.4 s; after the 12 percent enlargement (raw/S10_fix.mp4) 1:1 PASS, 4:5 PASS, subtitles inside."
     }
    ]
   }
