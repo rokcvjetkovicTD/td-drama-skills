@@ -1,5 +1,5 @@
 {
- "next_id": 331,
+ "next_id": 332,
  "lessons": [
   {
    "id": 1,
@@ -7719,7 +7719,7 @@
    "rule": "Mix music and stings under a clip with scripts/mix_bed.py <clip> <music> <out> --under 10 --gap -2 sting=<file>@<start>:<gain>[:<fade out at>]: it holds the music a fixed distance under the voice frame by frame and prints the bed against the voice per second. A plain sidechain compressor is not enough: a low, growled line ('Get out.') sat 2 dB under the music and a riser peaked on it. Place a riser so its peak falls in a pause, and fade an impact's tail before the next line.",
    "why": "The voice must always win, and a bed measured only as an average hides the one quiet line it buries.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NAN_EN"
    ],
@@ -7729,6 +7729,11 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN S01 demo 2026-12-15: sidechaincompress left 'Get out.' at -2.4 dB and 'Oh my God' at 3.7 dB over the bed; mix_bed.py gave 4 to 11 dB on every second with voice, speech OK, -15.8 LUFS, peak -2.6 dB. ElevenLabs Music 22 s in five chunks cost about 0.055 USD."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN S02b_t1 (32 s, 8 rows): both CU reaction rows and the crack before 'Then go.' came out as written, every line inside its own shot, all 7 cuts within 0.05 s, SPEECH OK, Mark +1 percent and Claire +1 percent against the cast voice; 337.6 credits = 1.60 USD"
     }
    ]
   },
@@ -7805,6 +7810,25 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "Editor on the pilot and S02a of C20_NAN_EN with bold captions, 2026-12-15: 'podnapise menjaj z tv style kot za ostale realisticne drame'. subs_tv.py on S01 and S02a: all rows inside 1:1, starts within about 0.4 s of the spoken words (subs.py had 'Oh my God.' 2.7 s early)."
+    }
+   ]
+  },
+  {
+   "id": 331,
+   "stage": "prompts",
+   "rule": "A frame of a person's approved angle passed as a reference carries its framing into the new clip, headroom included: when that shot needed headroom.py for the 1:1 crop, take the reference frame from the fixed _TV file (or crop it the same way) before passing it, or the new clip repeats the fault.",
+   "why": "The same shot failed the 1:1 check by one percent in two clips in a row and had to be fixed in the edit twice.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN: Mark's doorway shot, eyes at 22 percent in S02a_t1 and again in S02b_t1, whose @image7 was a frame of the S02a shot taken from the raw clip; headroom.py 36 px fixed both."
     }
    ]
   }
