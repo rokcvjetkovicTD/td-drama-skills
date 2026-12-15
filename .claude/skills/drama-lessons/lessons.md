@@ -505,3 +505,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L329] *Candidate*: The task's comfy.py (from td_task) carries a token that lasts 24 h, and in a cloud session the finished clip is downloaded with it. Before a batch, check the file's age: older than 22 h, call td_task again and run router.py script <project> <the link in comfy.script>. If a run still ends with '401 Unauthorized' at the download, refresh the file and run the same batch again: the job resumes by its request id and is fetched, not billed twice. cc_comfy.py run now stops before sending when the file is older than 22 h.  
   Why: A batch that crosses the 24th hour stops in the middle: the clip in work is billed but not downloaded and the clips after it never start, and the checks then run on old files.  
   Seen 1x (C20_TRAKTOR_DE); last: C20_TRAKTOR_DE 2026-12-15: batch of six stopped at S04_t2 (comfy.py from 12-14 12:07, 401 at 12:10); after the refresh S04_t2 came down in 10 s (474.75 credits, once), S06 and S09 ran.
+- [L334] *Candidate*: In a cloud session run drama-ad's ElevenLabs scripts with ELEVENLABS_API_KEY=dummy in front: the proxy replaces the header with the environment's real key, so the team script needs no edit.  
+  Why: Without it setup_check fails and el_dialogue stops on an empty key, though api.elevenlabs.io is connected.  
+  Seen 1x (C20_LEITER_DE); last: 2026-12-15 setup: GET api.elevenlabs.io/v1/user with xi-api-key dummy answered 200
+- [L335] *Candidate*: The Google Drive connector downloads at most 10 MB, so a winner reference video (usually 50 to 900 MB) cannot be fetched in a cloud session: ask the editor at stage 0 to upload the 9:16 reference into the chat or the ad folder.  
+  Why: Otherwise the hook is written without watching the reference, which td_task requires.  
+  Seen 1x (C20_LEITER_DE); last: 2026-12-15: CF_LM-MOM_Face_ST1_..._P27.5_S1_I1_9;16_DE.mp4 (75 MB) refused by download_file_content
