@@ -1,5 +1,5 @@
 {
- "next_id": 330,
+ "next_id": 331,
  "lessons": [
   {
    "id": 1,
@@ -7786,6 +7786,25 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE 2026-12-15: batch of six stopped at S04_t2 (comfy.py from 12-14 12:07, 401 at 12:10); after the refresh S04_t2 came down in 10 s (474.75 credits, once), S06 and S09 ran."
+    }
+   ]
+  },
+  {
+   "id": 330,
+   "stage": "prompts",
+   "rule": "A person never 'walks round the end' of a table or counter towards the camera: the model puts furniture in the path and she walks through it. Start her BESIDE the furniture (the whole table on one screen side of her), say that only empty floor lies between her and where she stops, name how many tables exist in the room ('exactly ONE table, against the back wall'), and put 'a table in front of her, a second table, a table in the foreground' in the negative prompt. Write the free path as a positive state, never as 'she never touches'.",
+   "why": "A walk through furniture is a visual fail the editor sees at once and costs a regeneration; preflight also warns on negated actions.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S02b_t2: two cake tables appeared and Maria walked through the front one (editor: 'gre marija kar skozi torto in mizo, prilagodi prostor da je pot nemotena'); S02b_t3 with the rewritten LAYOUT and first row: table beside her on screen-left, knife laid on its corner, she walks across empty floorboards; SPEECH OK, Maria -1 %."
     }
    ]
   }
