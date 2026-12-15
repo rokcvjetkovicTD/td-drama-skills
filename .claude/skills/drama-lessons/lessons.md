@@ -511,3 +511,6 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L335] *Candidate*: The Google Drive connector downloads at most 10 MB, so a winner reference video (usually 50 to 900 MB) cannot be fetched in a cloud session: ask the editor at stage 0 to upload the 9:16 reference into the chat or the ad folder.  
   Why: Otherwise the hook is written without watching the reference, which td_task requires.  
   Seen 1x (C20_LEITER_DE); last: 2026-12-15: CF_LM-MOM_Face_ST1_..._P27.5_S1_I1_9;16_DE.mp4 (75 MB) refused by download_file_content
+- [L336] *Candidate*: The task's comfy.py now takes audio references for HappyWan too ('audio': ['line.mp3'], at most 3 MP3 or WAV of 2 to 45 s, 45 s in total, needs ffprobe): read its usage text first; a lip-synced HappyWan clip may no longer need cc_comfy.py.  
+  Why: L281 and L277 say comfy.py sends HappyWan no audio, which sends spoken clips the long way round and skips the house cost notes.  
+  Seen 1x (C20_LEITER_DE); last: 2026-12-15 C20_LEITER_DE setup: python3 comfy.py usage text for t_a6sstao7 lists 'audio' for Seedance or HappyWan
