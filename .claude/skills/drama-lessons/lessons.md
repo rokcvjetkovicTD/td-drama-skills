@@ -126,6 +126,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L274] *Candidate*: Plan the silent clips under a closing voice-over from the take's real length: the sum of the VO lines, 0.2-0.3 s between them and 1.5 s after the last line is the picture the silent clips must cover; write that in plan.json silent_clips and size the clips to it (Seedance takes up to 15 s a clip).  
   Why: C20 EHEVERTRAG: 26 s of silent clips (X02-X04) under 34 s of VO 79-84; the gap was filled with three earlier product inserts and a 2.4 s freeze on the last frame.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20 EHEVERTRAG V21: VO 33.8 s + gaps + end beat = 35.9 s; X02 8 + X03 10 + X04 8 = 26 s
+- [L344] *Candidate*: A story photo (or letter, ticket, drawing) that is put away, turned over or handed on stays readable for the viewer: it lies or is held with its picture side to the camera, the right way up, for at least a second before it disappears. Never 'face down' or 'the white back up' unless the script says so.  
+  Why: The viewer must see what is being put away, or the beat is an empty gesture; a face-down photo costs a patch.  
+  Seen 1x (C20_TRAKTOR_DE); last: C20_TRAKTOR_DE S07_t1: the wedding photo went face down into the drawer (my storyboard); editor: 'ko pobere dol sliko in jo polozi v predal bi ta morala biti pravilno obrnjena da se vidi kaj je gor'. Patch S07_p1 (4 s, drawer shot only) prepared.
 
 ## Seedance prompts
 - [L153] **Confirmed**: With a TIMING line ('every line starts at the time the STORYBOARD names, no line later than written') Seedance keeps the take's speech times on Higgsfield and even runs 3 to 5 percent early, and cuts come 0.4 to 1.2 s before the row times: keep the line, and where the next shot shows another person end the row 1.0 s after the last word (not 0.5 s).  

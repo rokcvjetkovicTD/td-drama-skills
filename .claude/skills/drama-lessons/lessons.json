@@ -1,5 +1,5 @@
 {
- "next_id": 344,
+ "next_id": 345,
  "lessons": [
   {
    "id": 1,
@@ -8068,6 +8068,25 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S10 shot 24.92-30.42 (Sabine, 'Genau hier, rund um den Bauch'): OUTSIDE CROP at 28.1-30.4 s; after the 12 percent enlargement (raw/S10_fix.mp4) 1:1 PASS, 4:5 PASS, subtitles inside."
+    }
+   ]
+  },
+  {
+   "id": 344,
+   "stage": "scenes",
+   "rule": "A story photo (or letter, ticket, drawing) that is put away, turned over or handed on stays readable for the viewer: it lies or is held with its picture side to the camera, the right way up, for at least a second before it disappears. Never 'face down' or 'the white back up' unless the script says so.",
+   "why": "The viewer must see what is being put away, or the beat is an empty gesture; a face-down photo costs a patch.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S07_t1: the wedding photo went face down into the drawer (my storyboard); editor: 'ko pobere dol sliko in jo polozi v predal bi ta morala biti pravilno obrnjena da se vidi kaj je gor'. Patch S07_p1 (4 s, drawer shot only) prepared."
     }
    ]
   }
