@@ -1,5 +1,5 @@
 {
- "next_id": 340,
+ "next_id": 342,
  "lessons": [
   {
    "id": 1,
@@ -7981,6 +7981,44 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN 2026-12-15: S01, S02a and S02b finished by hand with these steps; room tones measured -71.5 dB (bedroom), -72.1 (dining room), -66.4 (kitchen), -38.3 (rain)."
+    }
+   ]
+  },
+  {
+   "id": 340,
+   "stage": "prompts",
+   "rule": "Our product held exactly on HappyWan on the first take with the 1600 px JPEG copy of the product file as a reference, the lock line word for word in KEY PROP, 'upright, front to camera' and the five-digit hand line: the pouch matched the reference in the insert, in the wide and in a rack focus. But a pouch that 'stands on the table from the first frame' only in KEY PROP was missing from the first wide: name the product and its place in every storyboard row that shows the table, the first one included.",
+   "why": "A product that appears between two wides of one scene is a continuity fault in the first shot the viewer sees of the place.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN S05a_t1 2026-12-15 (30 s, 10 rows): insert at 24.8 s, wide at 13 to 18.5 s and rack focus at 28 s all show the Coffee 2.0 pouch as the reference (logo, name, seal); the opening wide at 0 to 2.7 s shows the table without it. Speech OK, Nan 0 percent from the cast voice, 316.5 credits = 1.50 USD."
+    }
+   ]
+  },
+  {
+   "id": 341,
+   "stage": "costs",
+   "rule": "HappyWan queue times vary a lot within one day: a 22 s clip took about 8 minutes in the morning, a 13 s clip 35 minutes in the afternoon while the status stayed IN_PROGRESS. Run batches in the background, check the status address before assuming a fault, and keep free work (finishing, rough cut, next prompts) for the wait.",
+   "why": "A slow queue looks like a hung job; cancelling or resubmitting would pay twice.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN 2026-12-15: S01 22 s in about 8 min at 11:40; batch of X0, S03, S04, S05a (58 s) took from 13:30 to 14:28, S04 alone about 35 min. Billed 0.050 USD a second throughout (612 credits for 58 s)."
     }
    ]
   }
