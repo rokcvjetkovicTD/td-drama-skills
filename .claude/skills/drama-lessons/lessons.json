@@ -1,5 +1,5 @@
 {
- "next_id": 307,
+ "next_id": 309,
  "lessons": [
   {
    "id": 1,
@@ -7192,7 +7192,7 @@
    "rule": "To put our ElevenLabs take back on a HappyWan clip without touching the picture, run voice_fit.py <clip> <raw.mp4> <take.mp3> <first> <last>: it lays each take phrase on the span where the clip speaks it. Keep the stretch between 0.88 and 1.15, and re-record a line whose word is unclear in the take (--take2).",
    "why": "A squeeze of 0.61 to 0.74 lost syllables (Kueche heard as Kirche, Rede as ede); held at 0.88 the phrase runs up to 0.3 s past the mouth, which is the smaller fault. ElevenLabs speech-to-speech would keep the lips exactly, but the cloud key has no speech_to_speech permission (HTTP 401).",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_TRAKTOR_DE"
    ],
@@ -7202,6 +7202,11 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S04: 15 of 15 phrases, stretch 0.88 to 1.10, SPEECH OK, Sabine +1 %, Maria +2 %; S06: 7 of 7, 0.88 to 1.15, Thomas +7 %, Maria +1 %; editor has not yet listened."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE: laid on all five dialogue clips (S01, S02a, S02b, S04, S06): every phrase placed, stretch 0.88 to 1.15, speech checks pass (S01 keeps two blurred words, S06 'hab/habe'); 'muttering' tag made 'Wenn' sound 'denn', line re-recorded and laid with --take2."
     }
    ]
   },
@@ -7226,6 +7231,44 @@
   },
   {
    "id": 306,
+   "stage": "edit",
+   "rule": "The speech in every finished clip comes from our ElevenLabs take, never from the voice HappyWan generated: after each dialogue clip run voice_fit.py to lay the take on the clip, in loud rooms too, and only then finish and check the clip.",
+   "why": "HappyWan re-performs each line with its own voice, so one character sounds different from clip to clip; one voice source for the whole ad is the only way to keep a character's voice the same in every scene.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE: editor: 'glas govora mora biti vedno iz elevenLabs nikoli ga ne pobiraj iz wana' and 'marijin glas v S04 ni enak glasu v S02, glasova morata ohranjati kontinuiteto'."
+    }
+   ]
+  },
+  {
+   "id": 307,
+   "stage": "dialogue",
+   "rule": "After every ElevenLabs take, measure each speaker's pitch (take_pitch.py) and compare it with the same speaker in the earlier takes; more than 20 percent apart, re-record with plainer tags. Tags such as 'voice cracking', 'fighting tears', 'defensive, sniffing' push a woman's voice far up; 'quiet, tired, hurt', 'flat', 'guarded' keep it in her normal range. After finishing the clips run voice_continuity.py over the cut list.",
+   "why": "eleven_v3 performs the tags with pitch: the same voice id sounded like another woman from one take to the next, and voice_check.py cannot see it because it compares a clip only with its own scene audio.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE: Maria 288 Hz in take L02 (cloakroom) against 215 Hz in L01 and 219 Hz in L03; editor: 'marijin glas v S04 ni enak glasu v S02, glasova morata ohranjati kontinuiteto'. Re-recorded as L02c: 210 Hz; across clips now S02b 230, S04 215, S06 234 Hz."
+    }
+   ]
+  },
+  {
+   "id": 308,
    "stage": "qa",
    "rule": "Before laying a word or a line from the ElevenLabs take into a clip, measure the pitch of the speaker in the clip around that place and of the take phrase (median f0 of the voiced frames): more than about 10 percent apart is heard as another voice. Crying and excited lines sit far above the take (here 267 Hz in the clip against 161 Hz in the take). Then repair with the speaker's own sound from the same clip (a missing '-er' from her own 'later', phoneme_fix.py), shift a whole laid-in line at most 2 semitones with the formants kept (ffmpeg rubberband, formant=preserved), or leave a one-word deviation that keeps the meaning.",
    "why": "The editor hears the swap at once as a different voice, although the speech check passes.",
