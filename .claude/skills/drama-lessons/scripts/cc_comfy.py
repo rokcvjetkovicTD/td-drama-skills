@@ -224,6 +224,14 @@ def main():
         sys.exit(__doc__)
     cmd, batch, project = a[0], json.load(open(a[1])), os.path.abspath(a[2])
     os.chdir(project); base()
+    # the task token inside comfy-<task>/comfy.py lasts 24 h and the result file is fetched with it: a batch that runs
+    # past that hour ends in "401 Unauthorized" at the download, with the job already billed (C20_TRAKTOR_DE S04_t2)
+    cp = os.path.join(project, f"comfy-{os.environ.get('TD_TASK', '')}", "comfy.py")
+    if cmd == "run" and os.path.exists(cp):
+        left = 24 - (time.time() - os.path.getmtime(cp)) / 3600
+        if left < 2:
+            sys.exit(f"The task's comfy.py is {24 - left:.1f} h old and its token lasts 24 h: get it again first (td_task, then router.py script "
+                     f"<project> <link in comfy.script>), then run this batch. Nothing was sent.")
     jobs = []; total_lo = total_hi = 0.0
     for j in batch:
         body = load_body(j["body"]); check_resolution(body); pr = price(j["model"], body)
