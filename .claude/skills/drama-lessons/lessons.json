@@ -1,5 +1,5 @@
 {
- "next_id": 301,
+ "next_id": 303,
  "lessons": [
   {
    "id": 1,
@@ -6780,7 +6780,7 @@
    "rule": "HappyWan re-performs the reference audio instead of playing it: the voices stay but line starts drift 0.5 to 2.5 s from the storyboard times and a word ending can be lost. Time subtitles and cuts on the words spoken in the clip, leave at least 1 s of room after each line before the cut, and run the speech check on every clip.",
    "why": "A storyboard timed to the reference audio to 0.1 s gives cuts 0.06 s after the last word and long silences before late lines.",
    "status": "confirmed",
-   "seen": 3,
+   "seen": 4,
    "ads": [
     "C20_EXWIFE",
     "C20_TRAKTOR_DE"
@@ -6801,6 +6801,11 @@
      "date": "2026-12-14",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE hook batch (S01b 20 s, S02a 28 s, S02b 10 s, S03 8 s silent): all four passed the speech check on the first take; cuts landed within 0.1 s of every storyboard time; lines began 0.3 to 1.4 s after the written times and ran shorter than the take; voices within 4 percent of the cast pitch (Ingrid +1, Petra -2, Thomas -4, Maria 0); with 1 s of room written after each line no word was cut. A 28 s clip with six lines and seven reference images held three people's positions, outfits and the set. Generation took 220 to 660 s a clip. Whisper hears phantom phrases ('Das war's fuer heute') in a clip with only ambience: not speech."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S04_t1 (44 s, 12 lines, 16 shots, 0.6 s of room after each line) and S06_t1 (28 s, 6 lines): every line spoken and no word cut by a cut; one syllable wrong in S04 (zuzukriegt). Two neighbouring lines of the same speaker were spoken as one phrase without the written pause. 44 s billed 464.2 credits = 2.20 USD and took 911 s."
     }
    ]
   },
@@ -7107,6 +7112,44 @@
   },
   {
    "id": 300,
+   "stage": "workflow",
+   "rule": "Uploading a finished drama through TD Editor Studio: (1) td_upload_link kind final with the full shot list: shots from the final's cuts plus the edit-list joins, each matched to its generation by its middle frame against 12 fps thumbnails of the candidate raw takes and patches, the storyboard row by the k-th raw shot (by time when the counts differ), the generation's STORYBOARD as prompt on its first shot, '[edit: ...]' in 'what' for crops, overlays, captions and reused shots; (2) the strip of middle frames, 144x256, 10 a row; (3) td_edit as a file: one clean master (the same edit list on the un-subtitled _TV clips, rooms silent, no spots or beds, each entry's out set frame-exact from the final's asm_starts, so it matches to the frame) instead of twenty clip uploads, plus music, room-tone and sting stems at the final levels, one ASS with every caption shifted to the video's time, and the edit captions as texts.",
+   "why": "The recipe lets the editor remove or change captions, music and effects; one clean master keeps it to six uploads, and frame-exact outs keep the layers in sync (the first clean master came out 0.3 s long: clips trimmed at their last frame against untrimmed _TV files, then one frame each from a rounded out).",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20 EHEVERTRAG 2026-12-15: video 4 with 133 shots of 31 generations, 133 pictures, recipe 18 KB accepted ('Video 4 has its edit')"
+    }
+   ]
+  },
+  {
+   "id": 301,
+   "stage": "qa",
+   "rule": "A word HappyWan speaks wrong by one syllable in an emotional line is repaired with phoneme_fix.py from the speaker's own syllable in the same clip, the donor being the same morpheme where there is one ('ge' of her own 'gelacht' for 'zu-ge-kriegt'): find the syllable on the demucs vocals stem by energy and zero crossings in 20 ms steps, try a small grid of boundaries and donors, and keep the one both recognisers hear as the script word in a tight and a wide window. Then ask the editor to listen.",
+   "why": "A word swap from the calm take is heard as another person in a crying line, and a regeneration of a 44 s clip costs 2.20 USD for one syllable.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S04_t1 line 18: 'zuzukriegt' for 'zugekriegt' (take was right); 4 of 20 grid candidates were heard as 'zugekriegt', the best (10.89-11.06 from 20.62-20.76) at 0.73 to 0.81 by small and medium; qa_gate SPEECH OK afterwards."
+    }
+   ]
+  },
+  {
+   "id": 302,
    "stage": "qa",
    "rule": "Seedance said 'right around our middle' for the take's 'right around your middle' in two takes in a row: when the same small word changes twice, do not regenerate for it; lay the phrase in from the take (word_swap) and rerun the speech check.",
    "why": "The change repeats with the same reference audio, so a new take costs the clip again and brings the same word.",
