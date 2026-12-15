@@ -1,5 +1,5 @@
 {
- "next_id": 296,
+ "next_id": 297,
  "lessons": [
   {
    "id": 1,
@@ -7008,6 +7008,25 @@
      "date": "2026-12-14",
      "ad": "C20_EXWIFE",
      "text": "C20_EXWIFE S05b 2026-12-14: 'gym vouch' at 17.9 s replaced with the take's 'voucher' (tools/word_swap.py of the ad), speech check then passed"
+    }
+   ]
+  },
+  {
+   "id": 296,
+   "stage": "prompts",
+   "rule": "A later clip of the same scene that shows a spot already on screen (where she fell, where they sat) takes that spot from a frame of the approved clip only: pass the frame as the place ('the shot opens exactly on @imageN'), name what is directly behind the people, keep the location master and the whole-room description out of that clip, and write 'the frame shows this wall only'. Where a continuous action fits, generate it as one clip (HappyWan takes up to 45 s) so there is no seam at all.",
+   "why": "With the hall master and a description of the whole hall attached, HappyWan rebuilt the wide from the master: the broken bench lay in the middle of the room in front of the cake table, although she had fallen against the wall under the window.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "Editor on rough cut v1, 2026-12-14: 'prelomljena kontinuiteta S01a in S01b: ko ona pade s klopi jo potem poberejo kar pred mizo, a pade pri steni brez mize v ozadju'. S01b_t1 lift-up shot 3.0 to 6.7 s; the approved frame was attached as image 5 but the master as image 4 and the hall text won."
     }
    ]
   }
