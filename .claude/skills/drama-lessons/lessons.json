@@ -1,5 +1,5 @@
 {
- "next_id": 307,
+ "next_id": 309,
  "lessons": [
   {
    "id": 1,
@@ -7240,6 +7240,44 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE: editor: 'glas govora mora biti vedno iz elevenLabs nikoli ga ne pobiraj iz wana' and 'marijin glas v S04 ni enak glasu v S02, glasova morata ohranjati kontinuiteto'."
+    }
+   ]
+  },
+  {
+   "id": 307,
+   "stage": "script",
+   "rule": "A bed scene the brief asks for (people in bed, implied only) is still flagged at stage 1 with its show-instead option; when the editor picks the brief's staging, make it covered: everyone under the duvet up to the shoulders and visibly wearing tops, seen once from the doorway in a short shot, and name the Meta risk in report.md. Without that pick people stay off the bed (L89).",
+   "why": "The cheating reveal is the hook of the story and the brief and the lines name the bed; a sofa or an empty bed would weaken it, and an unasked bed scene risks the ad on Meta.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "Editor at the stage 1 flags, 2026-12-15, asked how to show the husband in bed with her sister and cousin: picked 'Po briefu, pokriti' over 'Ob postelji, obleceni' and 'Kot v DE referenci'."
+    }
+   ]
+  },
+  {
+   "id": 308,
+   "stage": "prompts",
+   "rule": "When the brief or the script calls the drink a creamy latte, show it as a light brown creamy latte in the silver cup, the same shade in every shot; the dark brown-black coffee wording (L197) is for ads whose brief shows plain coffee. Flag the clash at stage 1 and ask.",
+   "why": "A dark black coffee under the line 'it tastes like a smooth, creamy latte' contradicts the words, and the brief asks for the latte.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "Editor at the stage 1 flags, 2026-12-15: picked 'Kremast latte (brief)' over 'Temna kava (L197)'; the brief says 'made as a creamy latte in her morning cup'."
     }
    ]
   }
