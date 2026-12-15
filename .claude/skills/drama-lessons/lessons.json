@@ -1,5 +1,5 @@
 {
- "next_id": 312,
+ "next_id": 313,
  "lessons": [
   {
    "id": 1,
@@ -7373,6 +7373,25 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE: 21 auditions (7 characters, A current, B and C new) in out/..._avdicije_glasov_v2.mp4 after 'greva se enkrat ustvarit glasove likov'."
+    }
+   ]
+  },
+  {
+   "id": 312,
+   "stage": "tools",
+   "rule": "In a bash while-read loop over 'id first last' rows, give every python or ffmpeg command inside it '< /dev/null' (or ffmpeg -nostdin): a tool that reads stdin eats the next rows and the following ids arrive cut ('02', '03', '46'). take_pitch.py and voice_continuity.py need librosa, which scripts/setup.sh now installs.",
+   "why": "Three takes were aligned under wrong ids and looked like 13 unspoken lines (cov 0.00) although every line was there; a missing librosa hid the pitch check.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN 2026-12-15: take_align.py in a while-read loop reported L02 as '02' with cov=0.00 for lines 9 to 21; rerun with < /dev/null gave cov 1.00 on all 13."
     }
    ]
   }
