@@ -7017,7 +7017,7 @@
    "rule": "A later clip of the same scene that shows a spot already on screen (where she fell, where they sat) takes that spot from a frame of the approved clip only: pass the frame as the place ('the shot opens exactly on @imageN'), name what is directly behind the people, keep the location master and the whole-room description out of that clip, and write 'the frame shows this wall only'. Where a continuous action fits, generate it as one clip (HappyWan takes up to 45 s) so there is no seam at all.",
    "why": "With the hall master and a description of the whole hall attached, HappyWan rebuilt the wide from the master: the broken bench lay in the middle of the room in front of the cake table, although she had fallen against the wall under the window.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_TRAKTOR_DE"
    ],
@@ -7027,6 +7027,11 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "Editor on rough cut v1, 2026-12-14: 'prelomljena kontinuiteta S01a in S01b: ko ona pade s klopi jo potem poberejo kar pred mizo, a pade pri steni brez mize v ozadju'. S01b_t1 lift-up shot 3.0 to 6.7 s; the approved frame was attached as image 5 but the master as image 4 and the hall text won."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S01_t1: the fall and the lift-up regenerated as ONE 38 s clip (11 shots, 6 lines, 7 reference images, the approved frame of the spot named as 'every shot of Maria is at this one spot'): the lift-up stayed at the wall under the window with the broken bench behind her, no table; all cuts within 0.1 s of the storyboard, every line spoken, 400.9 credits = 1.90 USD. The leading 'Ach' was spoken once line 1 had been re-recorded with a plain emotion tag."
     }
    ]
   }
