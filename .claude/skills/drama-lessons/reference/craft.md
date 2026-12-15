@@ -69,9 +69,13 @@ with few buyers means check the hold; record the change and the new number as a 
   outfit with a tasteful neckline, confident attitude. Check the logic of her life (no wedding ring after she filed for
   divorce). This is for the after sheet only; every other face stays everyday. In clips the change shows through face,
   hair, makeup, outfit, posture and confidence in MS and MCU, never body focus. It is not flagged at stage 1.
-- **After recipe** (L23): only a tight face crop of the before sheet as identity (plus the layout image), and a fresh
-  prompt: smiling large portrait, styled hair, makeup, glow, slim figure. The whole before sheet anchors the heavy
-  body, flat hair, light and neutral face.
+- **After recipe** (L23, L276): only a tight face crop of the before sheet as identity (plus the layout image), and a
+  fresh prompt: smiling large portrait, styled hair, makeup, glow, slim figure. The whole before sheet anchors the heavy
+  body, flat hair, light and neutral face. The benchmark the editor set (2026-12-15: "Takšni morajo biti rezultati") is
+  `assets/after_benchmark.jpg`, made on the first take with `reference/after_sheet_example.txt`: copy its wording
+  ("an exaggerated, head-turning beauty, a ten out of ten glamorous bombshell for a woman in her forties", full evening
+  glam, big Hollywood waves, "a strikingly feminine, sculpted hourglass figure", a figure-hugging wrap dress in a rich
+  warm colour, a confident knowing smile) and change only the person, the hair colour and the outfit of the story.
 - **Overweight, never pregnant** (editor, L92): weight over the whole body (fuller face, soft double chin, thick neck,
   full upper arms, broad soft back, wide hips, love handles). The stomach is soft and wide, fullest low below the
   navel, sagging over the waistband, wider from the front than it sticks out from the side. Never "round", "firm",

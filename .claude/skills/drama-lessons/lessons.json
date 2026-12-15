@@ -1,5 +1,5 @@
 {
- "next_id": 312,
+ "next_id": 314,
  "lessons": [
   {
    "id": 1,
@@ -6612,12 +6612,13 @@
   {
    "id": 276,
    "stage": "characters",
-   "rule": "The after sheet's 10 out of 10 covers the body too: a sculpted feminine hourglass figure with a fuller bust, a defined waist and shapely hips, not only slim and toned; make it as an edit of the after sheet when the face and outfit already work, and name the Meta body-focus risk in report.md.",
+   "rule": "The after sheet is an exaggerated beauty, a 10 out of 10 baddie for her age, in face and body, and still clearly the same person. Recipe that gave it on the first take: the layout image plus only a tight face crop of the before sheet, a fresh prompt that says 'an exaggerated, head-turning beauty, a ten out of ten glamorous bombshell for a woman in her forties, model-like, looking about 36, clearly the same person as in the second image'; face: sharply defined snatched jawline, high full cheekbones, luminous skin, long lashes and a soft smoky eye, full lips in a deep colour, full evening glam; hair: thick glossy salon blow-dry with big Hollywood waves over one shoulder, the same colour as before; body: 'a strikingly feminine, sculpted hourglass figure: a full bust, a small tightly defined waist, round shapely hips', standing tall, one hip slightly out; a figure-hugging dress in a rich warm colour with a flattering wrap V neckline, heels, a confident knowing smile in the large portrait; 'a healthy luminous glow' replaces the template's matte complexion. The example prompt and picture are reference/after_sheet_example.txt and assets/after_benchmark.jpg. Name the Meta body-focus risk in report.md; in clips the change still shows in MS and MCU only.",
    "why": "A slim but plain after figure reads as weight loss only; the editor wants a striking transformation in face and body.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_TRAKTOR_DE"
+    "C20_TRAKTOR_DE",
+    "C20_NAN_EN"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -6625,7 +6626,20 @@
      "date": "2026-12-14",
      "ad": "C20_TRAKTOR_DE",
      "text": "Editor on Maria_after t1 (emerald dress), 2026-12-14: 'huda preobrazba ampak telo mora bit bolj 10/10 vecje prsi, lepa izklesana zenstvena postava'."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN Claire_after t1, editor before generating, 2026-12-15: 'fokus na pretirano lepoto, izrazite zenstvene poteze, 10/10 baddie za njena leta'; prompt words that gave it first try: 'an exaggerated, head-turning beauty, a ten out of ten glamorous bombshell for a woman in her forties', full glam makeup, big Hollywood waves, 'a strikingly feminine, sculpted hourglass figure', a figure-hugging wrap velvet dress"
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "",
+     "text": "editor: Editor on Claire_after t1 (C20_NAN_EN), 2026-12-15: 'bravo! posodobi lekcijo za after sliko. Taksni morajo biti rezultati'"
     }
+   ],
+   "history": [
+    "The after sheet's 10 out of 10 covers the body too: a sculpted feminine hourglass figure with a fuller bust, a defined waist and shapely hips, not only slim and toned; make it as an edit of the after sheet when the face and outfit already work, and name the Meta body-focus risk in report.md."
    ]
   },
   {
@@ -7197,7 +7211,7 @@
    "stage": "tools",
    "rule": "To put our ElevenLabs take back on a HappyWan clip without touching the picture, run voice_fit.py <clip> <raw.mp4> <take.mp3> <first> <last>: it lays each take phrase on the span where the clip speaks it. Keep the stretch between 0.88 and 1.15, and re-record a line whose word is unclear in the take (--take2).",
    "why": "A squeeze of 0.61 to 0.74 lost syllables (Kueche heard as Kirche, Rede as ede); held at 0.88 the phrase runs up to 0.3 s past the mouth, which is the smaller fault. ElevenLabs speech-to-speech would keep the lips exactly, but the cloud key has no speech_to_speech permission (HTTP 401).",
-   "status": "candidate",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_TRAKTOR_DE"
@@ -7213,6 +7227,11 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE: laid on all five dialogue clips (S01, S02a, S02b, S04, S06): every phrase placed, stretch 0.88 to 1.15, speech checks pass (S01 keeps two blurred words, S06 'hab/habe'); 'muttering' tag made 'Wenn' sound 'denn', line re-recorded and laid with --take2."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "",
+     "text": "retired: Editor rejected the result (C20_TRAKTOR_DE rough cut v5: 'novi glasovi so katastrofa'): 6 of 16 phrases were squeezed to the 0.88 limit and the stretched voice sat on the remains of the clip's own voice. The voice is never stretched; see L306."
     }
    ]
   },
@@ -7238,10 +7257,10 @@
   {
    "id": 306,
    "stage": "edit",
-   "rule": "The speech in every finished clip comes from our ElevenLabs take, never from the voice HappyWan generated: after each dialogue clip run voice_fit.py to lay the take on the clip, in loud rooms too, and only then finish and check the clip.",
+   "rule": "HappyWan gives the picture only: none of its sound (voice, music, room) goes into the cut. The speech is our ElevenLabs take laid untouched (never time-stretched, never mixed with the clip's own voice), room tone and effects come from the sound stage, music is made by us at the end. The take is still passed to the clip as reference audio so the mouths move on the words.",
    "why": "HappyWan re-performs each line with its own voice, so one character sounds different from clip to clip; one voice source for the whole ad is the only way to keep a character's voice the same in every scene.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_TRAKTOR_DE"
    ],
@@ -7251,7 +7270,15 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE: editor: 'glas govora mora biti vedno iz elevenLabs nikoli ga ne pobiraj iz wana' and 'marijin glas v S04 ni enak glasu v S02, glasova morata ohranjati kontinuiteto'."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "Editor after hearing the takes stretched onto the clips (rough cut v5): 'novi glasovi so katastrofa, greva se enkrat ustvarit glasove likov in popolnoma sami urejat tudi glasbo na koncu, da ne ponavljamo generacij, naj bodo posnetki brez glasu in muzike'."
     }
+   ],
+   "history": [
+    "The speech in every finished clip comes from our ElevenLabs take, never from the voice HappyWan generated: after each dialogue clip run voice_fit.py to lay the take on the clip, in loud rooms too, and only then finish and check the clip."
    ]
   },
   {
@@ -7332,6 +7359,49 @@
   },
   {
    "id": 311,
+   "stage": "voices",
+   "rule": "After a complaint about voices, re-audition with the editor: one labelled listening file with the current voice and two new ones per character on a lightly tagged line (one plain emotion tag, no crying or shouting tags), and the editor picks. Do not pick alone in automatic mode a second time.",
+   "why": "Heavy tags and the video model both colour a voice; only a plain audition shows the voice itself, and the editor is the one who hears 'robotic'.",
+   "status": "candidate",
+   "seen": 2,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE: 21 auditions (7 characters, A current, B and C new) in out/..._avdicije_glasov_v2.mp4 after 'greva se enkrat ustvarit glasove likov'."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE: the editor picked from the labelled file in one message (Maria C, Sabine C, Thomas A, Petra B, Ingrid B, Uwe C, Lena B): six of seven voices changed from the automatic picks."
+    }
+   ]
+  },
+  {
+   "id": 312,
+   "stage": "tools",
+   "rule": "To put a take on a clip whose mouths follow another timing (HappyWan's own re-performance, or a clip made before a new casting), run picture_fit.py <clip> <raw.mp4> <take_id> <take_first_line> <first> <last>: every line of the take is laid whole and untouched and the PICTURE is retimed phrase by phrase (0.80 to 1.25, phrases cut at pauses over 0.25 s, up to 0.3 s of held frames in a pause). Then finish_clip.sh on raw/<clip>_pf.mp4 with the laid audio as the scene audio, and move the edit points with the anchors in tmp/pf/<clip>.json. Voice-over clips: --vo.",
+   "why": "The voice stays exactly as recorded, so it cannot sound processed, and no generation is repeated; what is left is a mouth that ends up to 0.3 s before or after the voice where the picture would need more than 25 percent of speed change.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE after the second casting: S01, S02a, S02b, S03, S04, S06 rebuilt without any HappyWan sound; all six SPEECH OK (the blurred 'Ach' and 'sie' of the Wan voice are gone), subtitles inside; S04 grew from 44.0 to 49.2 s because the new voices speak slower; editor has not yet judged the lips."
+    }
+   ]
+  },
+  {
+   "id": 313,
    "stage": "qa",
    "rule": "A voice the editor calls muffled is lifted with air, not with a mid boost: a presence boost at 1 to 3.5 kHz on a line that has almost nothing above 4 kHz gives a narrow telephone sound. Measure the line's bands on the finished audio (1-3.5 kHz, 3.5-8 kHz, 8-16 kHz, relative to the total) against the same speaker's good line in the clip and shape the voice stem towards that balance: a high shelf from 3.5 or 8 kHz plus a little exciter (ffmpeg aexciter) for the missing top, the mids left alone; check that the level above 6 kHz in the pauses has not risen.",
    "why": "The first fix made the line sound like a phone call although its level and its transcript were fine.",
