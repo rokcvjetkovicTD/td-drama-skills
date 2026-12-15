@@ -310,6 +310,12 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L302] *Candidate*: Seedance said 'right around our middle' for the take's 'right around your middle' in two takes in a row: when the same small word changes twice, do not regenerate for it; lay the phrase in from the take (word_swap) and rerun the speech check.  
   Why: The change repeats with the same reference audio, so a new take costs the clip again and brings the same word.  
   Seen 1x (C20_EXWIFE); last: C20_EXWIFE S08a t1 and t2, 2026-12-15, line 47; the swap passed the speech check both times
+- [L314] *Candidate*: The 1:1 face check (crop_check.py <clip> 1:1, or the eye line per shot) runs on EVERY clip right after finish_clip, not only on the pilot batch: finish_clip itself checks 4:5 only. A shot whose highest eye line sits above 22.5 percent of the height gets more headroom at once (the picture moved down inside that shot, the top filled from its own blurred top rows), before subtitles are burned; and no subtitle position may be lower than 75 percent.  
+  Why: At the final check 30 shots in 10 clips had eyes on or above the 1:1 edge, among them the reveal of the after face, and one clip had its subtitles at 82 percent, outside 1:1.  
+  Seen 1x (C20_EXWIFE); last: C20_EXWIFE final check 2026-12-15: batches 3 to 6 were finished with the 4:5 check only; fixed for free with tools/face_rows.py and tools/headroom_shots.py (shifts of 22 to 100 px), S08d subtitles moved from 1568 to 1267 of 1920.
+- [L315] *Candidate*: A caption must not lie on the printed front of the product: in shots where a person holds the pouch to the camera, place the caption between the chin and the top of the pouch or below the pouch (a position per shot, inside 22 to 78 percent), and look at one frame of every such shot after burning.  
+  Why: White caption text over the pouch's large 'Coffee 2.0' print makes both unreadable in the closing shots.  
+  Seen 1x (C20_EXWIFE); last: C20_EXWIFE final check 2026-12-15, S10a and S10b: the default 66 percent sat exactly on the print; per-shot positions (47, 51, 72 percent) through tmp/<clip>_subpos.json in tools/subs_fit.py.
 
 ## Sound and edit
 - [L282] **Confirmed**: Mark every time jump of a transformation story with a small caption in the edit ('WOCHE 3': a dark pill, white letter-spaced Inter SemiBold, about 1.9 s with 0.25 s fades, at about 23 percent height inside 1:1, or below the face at about 50 percent when the face sits high); without it the after-face reads as a new actor.  
