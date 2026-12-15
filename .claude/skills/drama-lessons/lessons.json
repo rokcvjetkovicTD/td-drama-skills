@@ -1,5 +1,5 @@
 {
- "next_id": 323,
+ "next_id": 324,
  "lessons": [
   {
    "id": 1,
@@ -7085,10 +7085,11 @@
    "stage": "edit",
    "rule": "HappyWan can put background music into a clip's sound although the prompt and the negative prompt say no music (heard by the editor in the dance hall clips; sustained notes measured in the non-voice stem of S02a). Its commercial licence is unconfirmed: before the final mix separate every clip's sound (demucs), keep the voice, rebuild the room from our own sound effects and add music only from the approved source after picture lock; ask whoever holds the Comfy contract before keeping any generated music. Check each clip's non-voice stem for sustained notes at stage 7.",
    "why": "Generated music of unknown licence in a paid ad is a rights risk, and it changes at every cut.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_TRAKTOR_DE"
+    "C20_TRAKTOR_DE",
+    "C20_NAN_EN"
    ],
    "created": "2026-12-15",
    "evidence": [
@@ -7096,6 +7097,11 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "Editor, 2026-12-15, on the hall clips: 'sej muzika v ozadju. mi je vsec samo nevem ali se lahko komercialno uporablja'. Prompts for S01, S02a, S02b and S03 all said no music."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN S01_t1: tonal bed in the non-voice stem (flatness 0.0001 to 0.002, harmonic share 0.5) from the reveal on, rising to -19 dB at the end; editor heard it as background music"
     }
    ]
   },
@@ -7626,6 +7632,25 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "Editor on the pilot S01 of C20_NAN_EN with the take laid by voice_fit.py (4 of 8 phrases 0.07 to 0.37 s off the mouth span, stretch 0.88 to 1.15), 2026-12-15: 'glas se ne ujema z usti, ohrani glas happywana, eleven je za vodilo'. The same clip with HappyWan's own voice: speech OK, Claire 0 percent from the cast voice."
+    }
+   ]
+  },
+  {
+   "id": 323,
+   "stage": "edit",
+   "rule": "Emotion reaches the viewer through hearing as much as through the picture: every drama gets dramatic music from a commercially licensed source (ElevenLabs Music, L285) that follows the emotion of each beat (light before the hit, a hard dark turn on the reveal, aching strings under the hurt, a build under the rage, a hard stop on the cut), plus a sting or impact on every hit; sparse, restrained underscore is not enough. The sound HappyWan generates around the voice (it adds a tonal bed and swells by itself) is never kept: separate each clip with demucs, keep the voice stem, and rebuild room, effects and music from our own sources. Show the music on the pilot already, not only after picture lock.",
+   "why": "Music of unknown licence cannot go into a paid ad, and a scene that only shows emotion without sounding it leaves the viewer half engaged.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "Editor on the pilot S01 of C20_NAN_EN with HappyWan's own sound, 2026-12-15: 'muzika v ozadju mora biti bolj dramaticna in za komercialno uporabo, gledalec mora biti upet z vecimi cuti, torej emocije vizualno, emocije skozi posluh'. Measured in the non-voice stem of S01_t1: tonal content from 4 to 12 s and a swell to -19 dB at 20 to 22 s (voice -18 dB), although the prompt and the negative prompt said no music."
     }
    ]
   }
