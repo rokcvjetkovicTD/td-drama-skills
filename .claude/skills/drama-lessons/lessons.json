@@ -1,5 +1,5 @@
 {
- "next_id": 297,
+ "next_id": 299,
  "lessons": [
   {
    "id": 1,
@@ -7027,6 +7027,44 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "Editor on rough cut v1, 2026-12-14: 'prelomljena kontinuiteta S01a in S01b: ko ona pade s klopi jo potem poberejo kar pred mizo, a pade pri steni brez mize v ozadju'. S01b_t1 lift-up shot 3.0 to 6.7 s; the approved frame was attached as image 5 but the master as image 4 and the hall text won."
+    }
+   ]
+  },
+  {
+   "id": 297,
+   "stage": "prompts",
+   "rule": "In a 30 s clip with ten or more rows Seedance runs the lines later and later and drops the last short line when no room is left: keep at least 2.5 s of free time after the last line, or put a short closing line where the speaker's back is to the camera, so it can be laid in from the take for free.",
+   "why": "The last line of a full clip disappears without any error, and it is often the line that leads into the next scene.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EXWIFE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_EXWIFE",
+     "text": "C20_EXWIFE S09_t1 2026-12-15: 12 rows in 30 s, lines 1.5 to 2 s late, 'Excuse me for a second.' never spoken; laid in from the take over the shot where she walks away, speech check passed"
+    }
+   ]
+  },
+  {
+   "id": 298,
+   "stage": "prompts",
+   "rule": "Two silver cups standing on a table between two seated people come out as steel mugs with handles although the lock line and the cup reference are passed, while one cup held in the hands in a close shot comes out right; a prop named only in words (a board with dried mushrooms) is replaced by what the approved clips of the place showed (a plate of biscuits). Before the first clip of such a scene make one still of the dressed table and pass it as a reference.",
+   "why": "The cup is the brand's product and the first clip of a scene sets the props for all its later clips.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EXWIFE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_EXWIFE",
+     "text": "C20_EXWIFE S08a_t1 2026-12-15: both cups with handles in every shot, biscuits instead of the mushroom board; S06c of the same batch, one cup in her hands, was egg-shaped with the engraved logo"
     }
    ]
   }
