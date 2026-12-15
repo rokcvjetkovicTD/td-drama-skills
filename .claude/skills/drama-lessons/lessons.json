@@ -1,5 +1,5 @@
 {
- "next_id": 316,
+ "next_id": 319,
  "lessons": [
   {
    "id": 1,
@@ -7470,6 +7470,63 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE: openapi of wan/happywan, wan/happywan-prime and wan/wan2.7-i2v read through Command Center on 2026-12-15; nothing generated with wan2.7-i2v yet."
+    }
+   ]
+  },
+  {
+   "id": 316,
+   "stage": "tools",
+   "rule": "In a bash while-read loop over 'id first last' rows, give every python or ffmpeg command inside it '< /dev/null' (or ffmpeg -nostdin): a tool that reads stdin eats the next rows and the following ids arrive cut ('02', '03', '46'). take_pitch.py and voice_continuity.py need librosa, which scripts/setup.sh now installs.",
+   "why": "Three takes were aligned under wrong ids and looked like 13 unspoken lines (cov 0.00) although every line was there; a missing librosa hid the pitch check.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN 2026-12-15: take_align.py in a while-read loop reported L02 as '02' with cov=0.00 for lines 9 to 21; rerun with < /dev/null gave cov 1.00 on all 13."
+    }
+   ]
+  },
+  {
+   "id": 317,
+   "stage": "characters",
+   "rule": "The rivals the story sets against the lead (the sister, the cousin, the other woman) are cast as gorgeous, striking women, not everyday faces, and the lead's after look must still clearly outshine them: more glamour, the richest colour and the strongest styling in the room go to her. Put the after sheet beside the rivals' sheets before any clip and strengthen whichever side breaks that order. Every other character stays an everyday face.",
+   "why": "Plain rivals make the husband's choice unbelievable, and an after look that does not beat them takes the triumph out of the ending.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "Editor on the first sheets and takes of C20_NAN_EN, 2026-12-15: 'odzivi zene morajo biti dramaticni, emocionalni, seste morajo biti cudovite lepe, a ona mora biti v after lepsa od njiju'. Sister_Becky t1 was attractive in a natural way, Cousin_Jess t1 plain; both sheets redone."
+    }
+   ]
+  },
+  {
+   "id": 318,
+   "stage": "dialogue",
+   "rule": "The lead's reactions are dramatic and emotional in voice as well as in picture: every hurt line of hers carries crying, breaking or shaking tags and the shout is a real scream; plainer tags (L307) are only for her calm lines, and pitch between takes is compared like with like, calm lines with calm lines. The last part is my reading of how the two rules fit together.",
+   "why": "A composed, quiet wife makes the betrayal and the insults land flat; the take drives the face in the clip.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "Editor after hearing the first takes of C20_NAN_EN, 2026-12-15: 'odzivi zene morajo biti dramaticni, emocionalni'. Takes L01, L02 and L04 re-recorded with crying and breaking tags on Claire's lines."
     }
    ]
   }
