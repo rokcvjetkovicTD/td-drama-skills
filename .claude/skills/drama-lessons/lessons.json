@@ -1,5 +1,5 @@
 {
- "next_id": 313,
+ "next_id": 315,
  "lessons": [
   {
    "id": 1,
@@ -7386,7 +7386,7 @@
    "stage": "tools",
    "rule": "To put a take on a clip whose mouths follow another timing (HappyWan's own re-performance, or a clip made before a new casting), run picture_fit.py <clip> <raw.mp4> <take_id> <take_first_line> <first> <last>: every line of the take is laid whole and untouched and the PICTURE is retimed phrase by phrase (0.80 to 1.25, phrases cut at pauses over 0.25 s, up to 0.3 s of held frames in a pause). Then finish_clip.sh on raw/<clip>_pf.mp4 with the laid audio as the scene audio, and move the edit points with the anchors in tmp/pf/<clip>.json. Voice-over clips: --vo.",
    "why": "The voice stays exactly as recorded, so it cannot sound processed, and no generation is repeated; what is left is a mouth that ends up to 0.3 s before or after the voice where the picture would need more than 25 percent of speed change.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TRAKTOR_DE"
@@ -7397,6 +7397,49 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE after the second casting: S01, S02a, S02b, S03, S04, S06 rebuilt without any HappyWan sound; all six SPEECH OK (the blurred 'Ach' and 'sie' of the Wan voice are gone), subtitles inside; S04 grew from 44.0 to 49.2 s because the new voices speak slower; editor has not yet judged the lips."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "",
+     "text": "retired: Editor on rough cut v6 (C20_TRAKTOR_DE): 'ne ustrezajo, deli clipa so kar upocasnjeni'. Retiming the picture to a voice the clip was not made for shows as slowed shots and loose lips. picture_fit.py stays only for voice-over clips (--vo)."
+    }
+   ]
+  },
+  {
+   "id": 313,
+   "stage": "workflow",
+   "rule": "On-screen dialogue only looks right when the voice and the picture are made in the same generation: that is how every Seedance ad was built (take as reference audio, the model's own voice and room sound kept, TV dialogue treatment per clip; ElevenLabs directly only for voice-over and single-word swaps; room tone, spot effects, hits and ElevenLabs music added in the edit). Never replace a whole dialogue clip's voice afterwards: neither stretching the voice nor retiming the picture is accepted. When a model's own voice is not good enough, test voices and models on a 10 s quiet two-person clip first, before any full clip.",
+   "why": "A voice laid on later never matches mouths made for another performance; two repair rounds (voice_fit, picture_fit) cost a day and were both rejected.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE on HappyWan: Wan's own voices judged robotic in quiet rooms (S04, S06), stretched takes 'katastrofa' (v5), retimed picture 'deli clipa so kar upocasnjeni' (v6). Seedance ads: team rule in L269/L290, final layers of C20_EHEVERTRAG_DE (picture with dialogue, ElevenLabs music, room sounds, hits, subtitles)."
+    }
+   ]
+  },
+  {
+   "id": 314,
+   "stage": "tools",
+   "rule": "HappyWan and HappyWan Prime take audio only as reference_audio: the model performs the lines again in its own voice. The only Wan model on the route that plays our audio untouched and makes the lips for it is wan/wan2.7-i2v with a driving_audio (2 to 15 s per clip, one first frame, 720P or 1080P only, audio must be a public URL). It is not HappyWan and not 480p, so using it needs the team's yes.",
+   "why": "Knowing which input keeps the voice decides the whole sound workflow before the pilot.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE: openapi of wan/happywan, wan/happywan-prime and wan/wan2.7-i2v read through Command Center on 2026-12-15; nothing generated with wan2.7-i2v yet."
     }
    ]
   }
