@@ -1,5 +1,5 @@
 {
- "next_id": 329,
+ "next_id": 330,
  "lessons": [
   {
    "id": 1,
@@ -7767,6 +7767,25 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN S02b 2026-12-15: scene audio lengthened from 25 to 32 s with three silences; preflight then accepted two CU reaction rows and the crack before 'Then go.' (result of the clip pending)."
+    }
+   ]
+  },
+  {
+   "id": 329,
+   "stage": "qa",
+   "rule": "Realistic (photoreal) dramas keep the team's TV-style subtitles (Inter Medium, sentence case, under the mouth); the bold upper-case word captions of subs_bold.py are only for ads where the editor asks for them (the animated C20_DRESS_EN). After finish_clip.sh run scripts/subs_tv.py <clip_id>: it keeps the TV style and the script words, starts every row on its own spoken words, moves rows under the 1:1 crop up to y 1467 and fits long rows to 840 px in two lines; then subs_11_check.py <clip_id> tmp/<clip_id>_tv.ass. Do not switch the style on your own because the timing or the position of the team rows is off: fix the rows.",
+   "why": "I burned the bold style on the pilot because the team rows were mistimed and two sat outside 1:1; the editor wants one subtitle style across the realistic dramas.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "Editor on the pilot and S02a of C20_NAN_EN with bold captions, 2026-12-15: 'podnapise menjaj z tv style kot za ostale realisticne drame'. subs_tv.py on S01 and S02a: all rows inside 1:1, starts within about 0.4 s of the spoken words (subs.py had 'Oh my God.' 2.7 s early)."
     }
    ]
   }
