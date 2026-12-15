@@ -1,5 +1,5 @@
 {
- "next_id": 315,
+ "next_id": 316,
  "lessons": [
   {
    "id": 1,
@@ -7407,6 +7407,25 @@
   },
   {
    "id": 313,
+   "stage": "qa",
+   "rule": "A voice the editor calls muffled is lifted with air, not with a mid boost: a presence boost at 1 to 3.5 kHz on a line that has almost nothing above 4 kHz gives a narrow telephone sound. Measure the line's bands on the finished audio (1-3.5 kHz, 3.5-8 kHz, 8-16 kHz, relative to the total) against the same speaker's good line in the clip and shape the voice stem towards that balance: a high shelf from 3.5 or 8 kHz plus a little exciter (ffmpeg aexciter) for the missing top, the mids left alone; check that the level above 6 kHz in the pauses has not risen.",
+   "why": "The first fix made the line sound like a phone call although its level and its transcript were fine.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EXWIFE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_EXWIFE",
+     "text": "C20_EXWIFE 2026-12-15, editor on the rough cut, 9 to 15 s: 'glas zarocenke je muffled, kot da bi bil po telefonu, ohrani njen naraven glas'. Sarah's 'You're kidding' had 1-3.5 kHz at -7 dB but 3.5-8 kHz at -19 and 8-16 kHz at -34 after the old presence lift; reshaped with tools/voice_shape.py to -6, -18, -21 against her good line at -9, -13, -12."
+    }
+   ]
+  },
+  {
+   "id": 314,
    "stage": "workflow",
    "rule": "On-screen dialogue only looks right when the voice and the picture are made in the same generation: that is how every Seedance ad was built (take as reference audio, the model's own voice and room sound kept, TV dialogue treatment per clip; ElevenLabs directly only for voice-over and single-word swaps; room tone, spot effects, hits and ElevenLabs music added in the edit). Never replace a whole dialogue clip's voice afterwards: neither stretching the voice nor retiming the picture is accepted. When a model's own voice is not good enough, test voices and models on a 10 s quiet two-person clip first, before any full clip.",
    "why": "A voice laid on later never matches mouths made for another performance; two repair rounds (voice_fit, picture_fit) cost a day and were both rejected.",
@@ -7425,7 +7444,7 @@
    ]
   },
   {
-   "id": 314,
+   "id": 315,
    "stage": "tools",
    "rule": "HappyWan and HappyWan Prime take audio only as reference_audio: the model performs the lines again in its own voice. The only Wan model on the route that plays our audio untouched and makes the lips for it is wan/wan2.7-i2v with a driving_audio (2 to 15 s per clip, one first frame, 720P or 1080P only, audio must be a public URL). It is not HappyWan and not 480p, so using it needs the team's yes.",
    "why": "Knowing which input keeps the voice decides the whole sound workflow before the pilot.",
