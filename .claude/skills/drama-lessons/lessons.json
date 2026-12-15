@@ -1,5 +1,5 @@
 {
- "next_id": 334,
+ "next_id": 335,
  "lessons": [
   {
    "id": 1,
@@ -7867,6 +7867,25 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN: Mark's doorway shot, eyes at 22 percent in S02a_t1 and again in S02b_t1, whose @image7 was a frame of the S02a shot taken from the raw clip; headroom.py 36 px fixed both."
+    }
+   ]
+  },
+  {
+   "id": 334,
+   "stage": "qa",
+   "rule": "A word HappyWan says twice at the start of a crying line ('You, you helped me') is removed by muting the first one in the demucs voice stem (20 ms fades, the gap between the two found on the stem's level), not by cutting frames; name every doubled or stammered word of a clip to the editor even when the speech check passes, because the check accepts it.",
+   "why": "The speech check heard the sentence as correct and I passed the stammer on as a note; the editor wanted a clean sentence.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN S02a 2026-12-15, editor: 'dvakrat ponovi you you helped ..., odstrani prvi you da ostane lepa cista poved'; voice stem muted 4.70 to 5.16 s, recogniser then reads 'You helped me pick out that cake this morning', SPEECH OK."
     }
    ]
   }
