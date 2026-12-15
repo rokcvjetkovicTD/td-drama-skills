@@ -1,5 +1,5 @@
 {
- "next_id": 300,
+ "next_id": 301,
  "lessons": [
   {
    "id": 1,
@@ -7097,6 +7097,25 @@
      "date": "2026-12-15",
      "ad": "C20_EXWIFE",
      "text": "C20_EXWIFE S08a_t1 2026-12-15: both cups with handles in every shot, biscuits instead of the mushroom board; S06c of the same batch, one cup in her hands, was egg-shaped with the engraved logo"
+    }
+   ]
+  },
+  {
+   "id": 300,
+   "stage": "workflow",
+   "rule": "Uploading a finished drama through TD Editor Studio: (1) td_upload_link kind final with the full shot list: shots from the final's cuts plus the edit-list joins, each matched to its generation by its middle frame against 12 fps thumbnails of the candidate raw takes and patches, the storyboard row by the k-th raw shot (by time when the counts differ), the generation's STORYBOARD as prompt on its first shot, '[edit: ...]' in 'what' for crops, overlays, captions and reused shots; (2) the strip of middle frames, 144x256, 10 a row; (3) td_edit as a file: one clean master (the same edit list on the un-subtitled _TV clips, rooms silent, no spots or beds, each entry's out set frame-exact from the final's asm_starts, so it matches to the frame) instead of twenty clip uploads, plus music, room-tone and sting stems at the final levels, one ASS with every caption shifted to the video's time, and the edit captions as texts.",
+   "why": "The recipe lets the editor remove or change captions, music and effects; one clean master keeps it to six uploads, and frame-exact outs keep the layers in sync (the first clean master came out 0.3 s long: clips trimmed at their last frame against untrimmed _TV files, then one frame each from a rounded out).",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_EHEVERTRAG_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_EHEVERTRAG_DE",
+     "text": "C20 EHEVERTRAG 2026-12-15: video 4 with 133 shots of 31 generations, 133 pictures, recipe 18 KB accepted ('Video 4 has its edit')"
     }
    ]
   }
