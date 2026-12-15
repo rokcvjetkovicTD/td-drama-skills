@@ -1,5 +1,5 @@
 {
- "next_id": 325,
+ "next_id": 326,
  "lessons": [
   {
    "id": 1,
@@ -7691,6 +7691,25 @@
      "date": "2026-12-15",
      "ad": "C20_EXWIFE",
      "text": "C20_EXWIFE 2026-12-15, editor on the final: 'med resnim pogovorom o kavi se emma 2x umes randomly zasmeji, kar ni primerno za sceno'. S08c and S08d two-shots; repaired in the edit: the two-shot's picture replaced with the unused part of her own listening close-up of the same clip (stretched with frame interpolation to the exact frame count, the speaker heard off screen), the audible laugh in the pause cut or muted in the voice stem."
+    }
+   ]
+  },
+  {
+   "id": 325,
+   "stage": "qa",
+   "rule": "When a listening shot replaces a two-shot in which the listener laughed aloud, the laugh is still in the voice stem UNDER the speaker's words: mute the whole stem over the phrase and lay the phrase in from the take, EQ-matched to the speaker's clip voice (average spectrum of the same words, third-octave) and level-matched; the speaker is off screen there, so the take's timing is free. First check the pitch (within 10 percent).",
+   "why": "Muting only the pauses leaves the laugh audible under the line.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EXWIFE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_EXWIFE",
+     "text": "C20_EXWIFE 2026-12-15, editor: 'popravek smeh 2 ostaja smeh v ozadju kot zvok'. S08d 13.5-16.8 s, Rachel's 'so the sweet cravings in the afternoon stop' from the take (222 against 229 to 239 Hz), tools/phrase_from_take.py."
     }
    ]
   }
