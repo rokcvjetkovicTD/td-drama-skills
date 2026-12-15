@@ -1,5 +1,5 @@
 {
- "next_id": 340,
+ "next_id": 341,
  "lessons": [
   {
    "id": 1,
@@ -7987,6 +7987,25 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN 2026-12-15: S01, S02a and S02b finished by hand with these steps; room tones measured -71.5 dB (bedroom), -72.1 (dining room), -66.4 (kitchen), -38.3 (rain)."
+    }
+   ]
+  },
+  {
+   "id": 340,
+   "stage": "characters",
+   "rule": "To take a forward dome out of a lead's side profiles, never turn her fitted top into a 'loose long tunic': keep the outfit and let an open long cardigan or coat fall straight in front of the stomach in the profiles, or keep the sheet and avoid full-body side views in the blocking.",
+   "why": "Seedream made a flared empire-waist tunic that reads as maternity wear, so the profile looks more pregnant, and it dropped the cardigan in the profiles, which breaks outfit continuity.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_LEITER_DE",
+     "text": "C20_LEITER_DE Maria_before_t3 (edit of t2 with L265 curtain wording applied to the top): flared tunic over a bump in both profiles, cardigan gone"
     }
    ]
   }
