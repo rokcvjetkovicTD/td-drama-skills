@@ -1,5 +1,5 @@
 {
- "next_id": 321,
+ "next_id": 322,
  "lessons": [
   {
    "id": 1,
@@ -7565,6 +7565,25 @@
      "date": "2026-12-15",
      "ad": "C20_EXWIFE",
      "text": "C20_EXWIFE final check 2026-12-15, S10a and S10b: the default 66 percent sat exactly on the print; per-shot positions (47, 51, 72 percent) through tmp/<clip>_subpos.json in tools/subs_fit.py."
+    }
+   ]
+  },
+  {
+   "id": 321,
+   "stage": "qa",
+   "rule": "A soft laugh or breath tag at the start of a line can come back from Seedance as a spoken extra word (a second 'just' before 'Just better sleep'), which the recogniser does not report: when two sound bursts sit before the first word of a line, mute the first in the voice stem and start the shot just before the real word.",
+   "why": "The editor hears the doubled word; the speech check passes because the transcript shows it once.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_EXWIFE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_EXWIFE",
+     "text": "C20_EXWIFE 2026-12-15, editor on the final at 4:10: 'se ponovi just just, naj bo samo drugi just'. S07b line 44, bursts at 13.08 and 13.52 s; the first muted with tools/voice_shape.py (volume=0) and the shot started at 13.30 s."
     }
    ]
   }
