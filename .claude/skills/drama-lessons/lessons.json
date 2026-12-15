@@ -7416,9 +7416,10 @@
    "rule": "A voice the editor calls muffled is lifted with air, not with a mid boost: a presence boost at 1 to 3.5 kHz on a line that has almost nothing above 4 kHz gives a narrow telephone sound. Measure the line's bands on the finished audio (1-3.5 kHz, 3.5-8 kHz, 8-16 kHz, relative to the total) against the same speaker's good line in the clip and shape the voice stem towards that balance: a high shelf from 3.5 or 8 kHz plus a little exciter (ffmpeg aexciter) for the missing top, the mids left alone; check that the level above 6 kHz in the pauses has not risen.",
    "why": "The first fix made the line sound like a phone call although its level and its transcript were fine.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_EXWIFE"
+    "C20_EXWIFE",
+    "C20_TRAKTOR_DE"
    ],
    "created": "2026-12-15",
    "evidence": [
@@ -7426,6 +7427,11 @@
      "date": "2026-12-15",
      "ad": "C20_EXWIFE",
      "text": "C20_EXWIFE 2026-12-15, editor on the rough cut, 9 to 15 s: 'glas zarocenke je muffled, kot da bi bil po telefonu, ohrani njen naraven glas'. Sarah's 'You're kidding' had 1-3.5 kHz at -7 dB but 3.5-8 kHz at -19 and 8-16 kHz at -34 after the old presence lift; reshaped with tools/voice_shape.py to -6, -18, -21 against her good line at -9, -13, -12."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE test T_V1 (10 s quiet kitchen, HappyWan, second casting, calm tags, the model's own sound kept): SPEECH OK, Maria -1 %, Sabine +2 %, cuts as planned; editor: 'glasova sta naravna'. The robotic sound of S04 and S06 came with the first casting and the crying tags (Maria at 288 Hz), not from HappyWan as such."
     }
    ]
   },
