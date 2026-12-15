@@ -1,5 +1,5 @@
 {
- "next_id": 305,
+ "next_id": 306,
  "lessons": [
   {
    "id": 1,
@@ -7202,6 +7202,25 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S04: 15 of 15 phrases, stretch 0.88 to 1.10, SPEECH OK, Sabine +1 %, Maria +2 %; S06: 7 of 7, 0.88 to 1.15, Thomas +7 %, Maria +1 %; editor has not yet listened."
+    }
+   ]
+  },
+  {
+   "id": 305,
+   "stage": "edit",
+   "rule": "The speech in every finished clip comes from our ElevenLabs take, never from the voice HappyWan generated: after each dialogue clip run voice_fit.py to lay the take on the clip, in loud rooms too, and only then finish and check the clip.",
+   "why": "HappyWan re-performs each line with its own voice, so one character sounds different from clip to clip; one voice source for the whole ad is the only way to keep a character's voice the same in every scene.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE: editor: 'glas govora mora biti vedno iz elevenLabs nikoli ga ne pobiraj iz wana' and 'marijin glas v S04 ni enak glasu v S02, glasova morata ohranjati kontinuiteto'."
     }
    ]
   }
