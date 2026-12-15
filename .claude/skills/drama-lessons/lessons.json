@@ -1,5 +1,5 @@
 {
- "next_id": 308,
+ "next_id": 309,
  "lessons": [
   {
    "id": 1,
@@ -7191,7 +7191,7 @@
    "stage": "tools",
    "rule": "To put our ElevenLabs take back on a HappyWan clip without touching the picture, run voice_fit.py <clip> <raw.mp4> <take.mp3> <first> <last>: it lays each take phrase on the span where the clip speaks it. Keep the stretch between 0.88 and 1.15, and re-record a line whose word is unclear in the take (--take2).",
    "why": "A squeeze of 0.61 to 0.74 lost syllables (Kueche heard as Kirche, Rede as ede); held at 0.88 the phrase runs up to 0.3 s past the mouth, which is the smaller fault. ElevenLabs speech-to-speech would keep the lips exactly, but the cloud key has no speech_to_speech permission (HTTP 401).",
-   "status": "candidate",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_TRAKTOR_DE"
@@ -7207,6 +7207,11 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE: laid on all five dialogue clips (S01, S02a, S02b, S04, S06): every phrase placed, stretch 0.88 to 1.15, speech checks pass (S01 keeps two blurred words, S06 'hab/habe'); 'muttering' tag made 'Wenn' sound 'denn', line re-recorded and laid with --take2."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "",
+     "text": "retired: Editor rejected the result (C20_TRAKTOR_DE rough cut v5: 'novi glasovi so katastrofa'): 6 of 16 phrases were squeezed to the 0.88 limit and the stretched voice sat on the remains of the clip's own voice. The voice is never stretched; see L306."
     }
    ]
   },
@@ -7232,10 +7237,10 @@
   {
    "id": 306,
    "stage": "edit",
-   "rule": "The speech in every finished clip comes from our ElevenLabs take, never from the voice HappyWan generated: after each dialogue clip run voice_fit.py to lay the take on the clip, in loud rooms too, and only then finish and check the clip.",
+   "rule": "HappyWan gives the picture only: none of its sound (voice, music, room) goes into the cut. The speech is our ElevenLabs take laid untouched (never time-stretched, never mixed with the clip's own voice), room tone and effects come from the sound stage, music is made by us at the end. The take is still passed to the clip as reference audio so the mouths move on the words.",
    "why": "HappyWan re-performs each line with its own voice, so one character sounds different from clip to clip; one voice source for the whole ad is the only way to keep a character's voice the same in every scene.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_TRAKTOR_DE"
    ],
@@ -7245,7 +7250,15 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE: editor: 'glas govora mora biti vedno iz elevenLabs nikoli ga ne pobiraj iz wana' and 'marijin glas v S04 ni enak glasu v S02, glasova morata ohranjati kontinuiteto'."
+    },
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "Editor after hearing the takes stretched onto the clips (rough cut v5): 'novi glasovi so katastrofa, greva se enkrat ustvarit glasove likov in popolnoma sami urejat tudi glasbo na koncu, da ne ponavljamo generacij, naj bodo posnetki brez glasu in muzike'."
     }
+   ],
+   "history": [
+    "The speech in every finished clip comes from our ElevenLabs take, never from the voice HappyWan generated: after each dialogue clip run voice_fit.py to lay the take on the clip, in loud rooms too, and only then finish and check the clip."
    ]
   },
   {
@@ -7264,6 +7277,25 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE: Maria 288 Hz in take L02 (cloakroom) against 215 Hz in L01 and 219 Hz in L03; editor: 'marijin glas v S04 ni enak glasu v S02, glasova morata ohranjati kontinuiteto'. Re-recorded as L02c: 210 Hz; across clips now S02b 230, S04 215, S06 234 Hz."
+    }
+   ]
+  },
+  {
+   "id": 308,
+   "stage": "voices",
+   "rule": "After a complaint about voices, re-audition with the editor: one labelled listening file with the current voice and two new ones per character on a lightly tagged line (one plain emotion tag, no crying or shouting tags), and the editor picks. Do not pick alone in automatic mode a second time.",
+   "why": "Heavy tags and the video model both colour a voice; only a plain audition shows the voice itself, and the editor is the one who hears 'robotic'.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE: 21 auditions (7 characters, A current, B and C new) in out/..._avdicije_glasov_v2.mp4 after 'greva se enkrat ustvarit glasove likov'."
     }
    ]
   }
