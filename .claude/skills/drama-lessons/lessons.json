@@ -1,5 +1,5 @@
 {
- "next_id": 376,
+ "next_id": 377,
  "lessons": [
   {
    "id": 1,
@@ -8820,6 +8820,25 @@
      "date": "2026-12-16",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN: VO take 76.9 s; align.json said line 59 starts 12.42 and line 62 starts 24.66, the voice starts at 11.95 and 25.25 (level of the take; the character times agree within 0.05 s). Block of 78 s: 33 shots (21 reused silent moments of the dialogue clips, 12 from six new silent clips), 0 flashes, faces and 24 captions inside 1:1."
+    }
+   ]
+  },
+  {
+   "id": 376,
+   "stage": "workflow",
+   "rule": "Uploading a finished AICC drama to Command Center ('naloži v CC') is four steps: (1) td_upload_link with kind final, the intro, and the whole shot list from 0 to the end with no gap, the first shot of every generation carrying its prompt (first 3000 characters), model, references and settings; the curl API takes it as a JSON file (--data-binary @file); (2) PUT the final file to the address it returns; (3) PUT the picture strip (one 144x256 frame from the middle of each shot, 10 in a row) to the 'pictures' address of that answer; (4) the recipe with td_edit: every clip without burned subtitles, one music stem, one effects stem (ASM_STEMS=<prefix> on assemble_sync.py writes it) and the combined .ass, each layer first sent with td_edit_file. td_edit and td_edit_file exist only in the connector, not in the curl API.",
+   "why": "The first answer of the upload names the next step each time; without the shot list the upload is refused, and without the recipe the editor cannot open the layers.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN, task t_mrqq9zcw: final 331.6 s, 128 shots (23 generations with prompts), 3 flags for kept blemishes; answered video 7 on Drive, strip of 128 pictures accepted, 20 layer files sent, recipe accepted ('Video 7 has its edit')."
     }
    ]
   }
