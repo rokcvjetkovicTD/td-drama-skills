@@ -8651,6 +8651,25 @@
      "text": "C20_TRAKTOR_DE S14 in rough cut v13: editor: 'top glas ampak manjkajo naravni zvocni efekti vrat in hoje na zacetku'. Door, five steps on the footfalls 0.50-1.83 s and a blanket rustle laid as edl spots at -20, -22 and -27 dB; the first steps effect had one clear step in 2 s, the second (detailed wording, prompt influence 0.75) five."
     }
    ]
+  },
+  {
+   "id": 368,
+   "stage": "edit",
+   "rule": "The narrator block is built with scripts/vo_block.py from a shot list (file, in, out): silent pictures cut frame-exact to the dry take's length, the take alone as sound, TV subtitles from the take's own character times (takes/VO.json). Do not time pictures or captions on take_align's line times for a long narrator take: measure where the voice starts (level of the take) or use the character times.",
+   "why": "take_align's line starts for the narrator were up to 0.7 s off the sound, so pictures and captions planned on them would have run ahead of the words.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN: VO take 76.9 s; align.json said line 59 starts 12.42 and line 62 starts 24.66, the voice starts at 11.95 and 25.25 (level of the take; the character times agree within 0.05 s). Block of 78 s: 33 shots (21 reused silent moments of the dialogue clips, 12 from six new silent clips), 0 flashes, faces and 24 captions inside 1:1."
+    }
+   ]
   }
  ]
 }
