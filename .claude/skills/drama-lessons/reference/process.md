@@ -154,12 +154,13 @@ drives the editor's open Blender and is only for adjusting a built set live and 
 - Engagement cut without asking, picture and edit only: trim silences before first words (Seedance often starts 2 to
   3 s late), tighten gaps that are not dramatic pauses, drop dragging tails, cut on words, start shots on a closer
   moment, reorder shots inside a scene. Never script words, never faster speech. Say in one line what was cut.
-- No music source is approved yet (R31). To research after the first two ads: Meta Sound Collection, a business
-  licence (Epidemic Sound Business, Artlist Max Business), ElevenLabs Music only with written confirmation for ads,
-  ACE-Step. Never YouTube, TikTok sounds or unlicensed tracks.
-- Until then deliver without music, write `music_cues.json` after picture lock (a lift under the hook, a low bed under
-  the problem, warm under the result, up under the last shot) and note in report.md that music waits. Later:
-  `scripts/music_mix.py out/<cut>.mp4 <music> out/<cut>_music.mp4 music_cues.json`, source and licence in report.md.
+- Music source: ElevenLabs Music (editor, 2026-12-14, R31), made after picture lock, priced and asked before
+  generating (recipe below, L208). Any other source (Meta Sound Collection, a business licence such as Epidemic Sound
+  Business or Artlist Max Business, ACE-Step) only with the editor's yes. Never YouTube, TikTok sounds or unlicensed
+  tracks.
+- Write `music_cues.json` after picture lock either way (a lift under the hook, a low bed under the problem, warm
+  under the result, up under the last shot). Mix with `scripts/music_mix.py out/<cut>.mp4 <music>
+  out/<cut>_music.mp4 music_cues.json` or music_sections_example.py (below); source and licence in report.md.
 
 - Pace pass when the drama drags (L201): pace_scan.py lists pauses, leads, tails and long stills; sort each pause by its
   frames: dead air (cut to 0.3 to 0.8 s), tension (keep the face after a hit, the breath before a decision), scene end
@@ -198,16 +199,20 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   single frames around any join the editor names (L162).
 
 ## 8. Tool fixes (read only when a tool fails)
-- Word repair ladder (R27), each repair inaudible: (1) an almost-right word with a missing or wrong unvoiced ending
-  (Face-li for Facelift): keep the clip's vowels and replace only the unvoiced consonants (f, s, t, k, p) from the take
-  with `scripts/consonant_patch.py` (L132); (2) a word wrong by one sound (verladen for verlassen): replace only that
-  sound with the same speaker's own sound from the same clip with `scripts/phoneme_fix.py` (demucs stems of the raw
-  clip, donor = the same sound between the same vowels, 10 ms crossfades, cover the first 10 ms of a plosive release)
-  (L134); (3) a vowel is wrong: swap the whole word with `scripts/patch_match.py` (voice EQ from the speaker's lines in
-  the clip against the take, brightness pulled to the replaced word, pitch shifted to it by at most 2 semitones, then
-  wordpatch_at): ElevenLabs words are about 7 to 8 dB brighter above 3 kHz and at another pitch (L130). After any
-  repair: a tight transcription, and pitch and level compared with the original word. A word the model left out, with
-  silence where it belongs: `scripts/insert_word.py` puts the take's word into the gap in the speaker's voice.
+- Word repair ladder (R27; editor, 2026-12-16: the start text's order, never ElevenLabs audio over a generated
+  mouth), each repair inaudible.
+  - On-screen speech: (1) a cut; (2) a word wrong by one sound (verladen for verlassen) or with a missing or wrong
+    ending (Face-li for Facelift): rebuild it from the same speaker's own sounds in the same clip with
+    `scripts/phoneme_fix.py` (demucs stems of the raw clip, donor = the same sound between the same vowels, 10 ms
+    crossfades, cover the first 10 ms of a plosive release) (L134); (3) a short silent insert over the approved
+    sound; (4) a short patch clip (Repairs below); (5) a rewritten line once the editor approves it; (6) a whole take.
+  - Speech whose mouth is not on screen (voice-over with closed lips, a speaker with the back to the camera, a line
+    under a listening shot) may still take the word from the take: only its unvoiced consonants (f, s, t, k, p) with
+    `scripts/consonant_patch.py` (L132); a whole word with `scripts/patch_match.py` (voice EQ from the speaker's
+    lines in the clip against the take, brightness pulled to the replaced word, pitch shifted to it by at most 2
+    semitones, then wordpatch_at): ElevenLabs words are about 7 to 8 dB brighter above 3 kHz and at another pitch
+    (L130); a word the model left out, with silence where it belongs, with `scripts/insert_word.py`.
+  - After any repair: a tight transcription, and pitch and level compared with the original word.
 - Before finish_clip, `scripts/take_vs_clip.py <raw clip> <clip_id>` lists the clip's words with times, its cuts and
   each speaker's voice against the take: the fastest way to find a swapped word or a voice that changed.
 - faster_whisper: decode with ffmpeg to 16 kHz mono float32 and pass the numpy array; a file path fails
@@ -224,8 +229,8 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   before calling it a fail; the recogniser can skip a clip's opening segment.
 - First subtitle stretched because the recogniser missed a short opening word ("Aber?"): fix the times in the .ass,
   re-burn on `tmp/<id>_TV.mp4` with the team font dir, trim to the same length.
-- A short line Seedance speaks much faster than the take: swap the whole line, sped up with ffmpeg atempo (ratio =
-  take line length / clip line length), not 2 or 3 words.
+- A short line Seedance speaks much faster than the take, its mouth not on screen (R27): swap the whole line, sped up
+  with ffmpeg atempo (ratio = take line length / clip line length), not 2 or 3 words.
 - wordpatch.py cannot swap a unit that starts at the first word of the reference audio (empty patch): give the
   reference the previous line too and shift i1 and i2. A word it cannot find at all: `scripts/wordpatch_at.py` with
   times found by hand.
@@ -282,6 +287,9 @@ people (checklist 3, decision log), so it waits for Luka's yes; the editor asked
 run it as test T12 on one location (set its status to open in test_bench.json) before it becomes a rule.
 
 ## 10. Comfy through Command Center (R42)
+- What the house script can make changes with Command Center: the start text of the day and `python3 comfy.py` say
+  it, and they win over the dated notes below (on 2026-12-16 the start text says it makes clips with sound and
+  spoken clips in lip sync from a job's "audio").
 - Every Comfy call goes through Command Center (https://command-center.tasty-dose.com/api/aicc/comfy/<task>/) with the
   TD key from the environment (header X-TD-Key, never printed or written, never a Comfy key, never api.comfy.org).
 - Start every ad chat with the check in the repo CLAUDE.md (locally also ~/.claude/CLAUDE.md) (curl the /api/aicc/start address). No 200: generate

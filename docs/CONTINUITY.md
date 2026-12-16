@@ -8,6 +8,9 @@
 4. Standing step 10 (end of the ad): every lesson of the ad is saved and pushed before the report.
 5. Every second ad: confirmed lessons are folded into the rulebook or a reference file and retired as merged;
    that is one commit, `fold: L.. into R..`.
+6. `scripts/lint_skill.py` (run by `save_lessons.sh`, or by hand with `--info`) lists every pointer that no longer
+   points anywhere after a fold, a rename or a retired test: a rule, lesson, script, section or test that is named
+   but gone, and a stage the stage card cannot fill.
 
 History of a rule: `git log -p -- .claude/skills/drama-lessons/lessons.json` or `git log --grep L176`.
 What an ad taught: `git log --grep <AD_CODE>`.
