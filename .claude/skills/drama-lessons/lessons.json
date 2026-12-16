@@ -8198,7 +8198,7 @@
    "stage": "voices",
    "rule": "Shortlist voices from the library's professional (PVC) studio voices only, mature and film-like, and measure every preview before the editor hears it: noise floor under about -75 dB, peak under -0.3 dB, no music; conversational agent, UGC and customer-care voices are out. The editor listens and picks; Command Center forbids generated auditions.",
    "why": "The editor rejected a first shortlist of casual and conversational library voices: the voices must sound like a professional film, clean and clear, fitted to the room and the situation, always realistic, with no hiss or static.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_LEITER_DE"
@@ -8209,6 +8209,11 @@
      "date": "2026-12-16",
      "ad": "C20_LEITER_DE",
      "text": "Editor, 2026-12-16, C20_LEITER_DE: 'naj so glasovi bolj zreli, kvalitetni. Glasovi morajo biti kot iz profesionalnega filma, cisti, jasni, prilagojeni prostoru in situaciji a vedno realisticni in brez sumenja statike'"
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "retired: merged into R14"
     }
    ]
   }

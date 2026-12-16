@@ -49,7 +49,7 @@ lesson (evidence in lessons.json), s = a step of the old SKILL.md, a file name =
 - **R13.** Fix a still or a sheet by editing it ("Edit the reference image. Keep everything exactly the same ... Change ONE thing only: ..."); regenerate only when the composition is wrong. [L53]
 
 ### Voices and takes (stages 3 and 4)
-- **R14.** Natural, everyday voices, never customer-care or announcer voices, also for service roles. Audition two per character on their most emotional line; pick the clearest transcript and keep pitch apart for characters who share scenes (craft.md 5). For the transforming lead offer at least one bright, appealing voice; the editor picks it over a lower, warmer one. [L16, L57, L220]
+- **R14.** Voices sound like a professional film (editor, 2026-12-16): mature, clean and clear, fitted to the room and the situation, always realistic, with no hiss or static; never customer-care, voice-agent, UGC or announcer voices, also for service roles. Shortlist only professional (PVC) library voices in the market language, two or more per character, and measure every existing preview first (noise floor under about -75 dB, peak under -0.3 dB, no music or other voices); the editor listens on headphones and picks, because Command Center forbids generated auditions. Keep pitch apart for characters who share scenes (craft.md 5). For the transforming lead offer at least one bright, appealing voice; the editor picks it over a lower, warmer one. [L16, L57, L220, L350]
 - **R15.** Hits must be heard: cruel tags on the attack, audible pain on the hurt answer, never flat-only tags. emotion_check.py checks it before recording. [s19, L87]
 - **R16.** Transcribe every line with cov under 0.9 on its own (medium model): ElevenLabs v3 drops half sentences in long lines and swallows an interjection right after a tag like [scoffs]. Put [pause] inside long lines and write an interjection after a plain emotion tag. Coffee 2.0 is always spoken "Coffee two point oh": check the last word of every spoken name (product_and_policy.md 3). [L17, L202]
 
@@ -115,7 +115,7 @@ subtitles show the script words, never lay the ElevenLabs track over Seedance, r
    the `blender` plugin and are copied back into the setups file (process.md 4, Live Blender). Then the photoreal master and the WS and MWS references
    (R10, process.md 3 and 4); small rooms and exteriors get 9:16 setup images. Give every story element its own
    reference image (R23). Check every still for object sense and logic before approving (R11 to R13).
-5. **Takes carry the emotion** (stages 3 and 4). Audition two voices per character first (R14). Before
+5. **Takes carry the emotion** (stages 3 and 4). Shortlist and measure professional voices, the editor listens and picks (R14). Before
    el_dialogue.py run emotion_check.py and fix every hit without audible pain (R15, craft.md 5). After recording,
    transcribe every weak line on its own (R16) and re-record a flat or broken line once, before any video is made: a
    take costs cents, a flat clip costs a regeneration.

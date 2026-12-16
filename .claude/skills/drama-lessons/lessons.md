@@ -95,9 +95,6 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
   Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG: L09 master (BMW-like grilles), L10 master (tape measure on the counter), L12 B (inscription over the door); fixed by edits.
 
 ## Voices
-- [L350] **Confirmed**: Shortlist voices from the library's professional (PVC) studio voices only, mature and film-like, and measure every preview before the editor hears it: noise floor under about -75 dB, peak under -0.3 dB, no music; conversational agent, UGC and customer-care voices are out. The editor listens and picks; Command Center forbids generated auditions.  
-  Why: The editor rejected a first shortlist of casual and conversational library voices: the voices must sound like a professional film, clean and clear, fitted to the room and the situation, always realistic, with no hiss or static.  
-  Seen 1x (C20_LEITER_DE); last: Editor, 2026-12-16, C20_LEITER_DE: 'naj so glasovi bolj zreli, kvalitetni. Glasovi morajo biti kot iz profesionalnega filma, cisti, jasni, prilagojeni prostoru in situaciji a vedno realisticni in brez sumenja statike'
 - [L128] *Candidate*: Seedance raises this lead's pitch in crying lines well above the ElevenLabs take (plus 25 to 44 percent), while shouted and spoken lines stay within 12 percent; when voice_check flags only crying lines and the character's other clips match, treat it as the crying register, tell the editor once and do not regenerate for it.  
   Why: The flag repeats on every crying line; a regeneration would not change it and the take's low, choked delivery is not what the picture shows.  
   Seen 1x (C20_FUENFZIG_DE); last: C20_FUENFZIG_DE 2026-12-07: Maria S04 +44, S06 +25 percent on crying lines; S03 +11, S05a -4, S07 +1, S08 +3 on spoken lines; editor went on after listening.
