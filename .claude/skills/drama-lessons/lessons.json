@@ -1,5 +1,5 @@
 {
- "next_id": 352,
+ "next_id": 353,
  "lessons": [
   {
    "id": 1,
@@ -8233,6 +8233,25 @@
      "date": "2026-12-16",
      "ad": "C20_NAN_EN",
      "text": "Editor on rough cut v2 of C20_NAN_EN, 2026-12-16: 'v ozadju je non stop neko sumenje kot statika televizije, to ne sme biti noter. Zvok dezja je kot bi bil posnet z nekim poceni mikrofonom ... S05a so glasovi slabo izgovorjeni, spet slaba kvaliteta glasu, izboljsaj kvaliteto, ohrani barvo vsakega posameznika'. Measured: room tones of -71 dB lifted by 27 dB and then treated left a floor only 30 dB under the voice; rain sat 3.7 dB under the voice with more energy above 4 kHz than below 1 kHz. After the change (v3): floor 59 dB under the voice in S05a, interiors 15 to 35 dB quieter between words, rain 9 dB lower from a new recording."
+    }
+   ]
+  },
+  {
+   "id": 352,
+   "stage": "tools",
+   "rule": "When take_align.py, qa_gate.py or any ffmpeg-based check runs inside a shell 'while read' loop, give each command </dev/null (or loop over a fixed list): ffmpeg reads stdin and eats the rest of the list, so later takes get cut names and every line reads cov 0.",
+   "why": "A batch of take checks then reports dropped lines that are really there, which would trigger needless re-recordings.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_LEITER_DE",
+     "text": "2026-12-16 C20_LEITER_DE: take check loop printed '== _VO' and '== 3b' with cov 0.00 for every line; the same takes aligned at cov 1.00 with </dev/null"
     }
    ]
   }

@@ -556,3 +556,6 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L349] *Candidate*: In a cloud session a voice library preview_url on api.us.elevenlabs.io is refused by the network; fetch the same path from api.elevenlabs.io (with an xi-api-key header, the proxy fills it). Previews on storage.googleapis.com download directly.  
   Why: Otherwise a third of the shortlisted voices cannot be heard and the editor gets fewer candidates.  
   Seen 1x (C20_LEITER_DE); last: 2026-12-16 C20_LEITER_DE: Carmen, Irene UGC and Mila previews 403 on api.us.elevenlabs.io, 200 on api.elevenlabs.io
+- [L352] *Candidate*: When take_align.py, qa_gate.py or any ffmpeg-based check runs inside a shell 'while read' loop, give each command </dev/null (or loop over a fixed list): ffmpeg reads stdin and eats the rest of the list, so later takes get cut names and every line reads cov 0.  
+  Why: A batch of take checks then reports dropped lines that are really there, which would trigger needless re-recordings.  
+  Seen 1x (C20_LEITER_DE); last: 2026-12-16 C20_LEITER_DE: take check loop printed '== _VO' and '== 3b' with cov 0.00 for every line; the same takes aligned at cov 1.00 with </dev/null
