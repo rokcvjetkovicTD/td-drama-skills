@@ -23,7 +23,7 @@ lessons > craft.md, with its toolbox ideas last. A new clash with a team rule: a
 a confirmed lesson.
 
 ## Core rulebook
-These 42 rules make a professional drama ad; the detail lives in the reference files and the lessons. Rule numbers
+These 45 rules make a professional drama ad; the detail lives in the reference files and the lessons. Rule numbers
 are fixed ids, not an order: a new rule takes the next free number and sits in its stage section. Sources: L =
 lesson (evidence in lessons.json), s = a step of the old SKILL.md, a file name = an old reference file (both in
 `reference/archive/`).
@@ -49,7 +49,7 @@ lesson (evidence in lessons.json), s = a step of the old SKILL.md, a file name =
 - **R13.** Fix a still or a sheet by editing it ("Edit the reference image. Keep everything exactly the same ... Change ONE thing only: ..."); regenerate only when the composition is wrong. [L53]
 
 ### Voices and takes (stages 3 and 4)
-- **R14.** Natural, everyday voices, never customer-care or announcer voices, also for service roles. Audition two per character on their most emotional line; pick the clearest transcript and keep pitch apart for characters who share scenes (craft.md 5). For the transforming lead offer at least one bright, appealing voice; the editor picks it over a lower, warmer one. [L16, L57, L220]
+- **R14.** Voices sound like a professional film (editor, 2026-12-16): mature, clean and clear, fitted to the room and the situation, always realistic, with no hiss or static; never customer-care, voice-agent, UGC or announcer voices, also for service roles. Shortlist only professional (PVC) library voices in the market language, two or more per character, and measure every existing preview first (noise floor under about -75 dB, peak under -0.3 dB, no music or other voices); the editor listens on headphones and picks, because Command Center forbids generated auditions. Keep pitch apart for characters who share scenes (craft.md 5). For the transforming lead offer at least one bright, appealing voice; the editor picks it over a lower, warmer one. [L16, L57, L220, L350]
 - **R15.** Hits must be heard: cruel tags on the attack, audible pain on the hurt answer, never flat-only tags. emotion_check.py checks it before recording. [s19, L87]
 - **R16.** Transcribe every line with cov under 0.9 on its own (medium model): ElevenLabs v3 drops half sentences in long lines and swallows an interjection right after a tag like [scoffs]. Put [pause] inside long lines and write an interjection after a plain emotion tag. Coffee 2.0 is always spoken "Coffee two point oh": check the last word of every spoken name (product_and_policy.md 3). [L17, L202]
 
@@ -72,6 +72,7 @@ lesson (evidence in lessons.json), s = a step of the old SKILL.md, a file name =
 - **R25.** After finish_clip run voice_check.py and subs_11_check.py: listen to any speaker over 12 percent and compare a character across clips; every subtitle sits inside 1:1 (21.9 to 78.1 percent of the height) and 4:5, or is moved up before the clip is shown. Every face also fits the 1:1 crop (editor 2026-12-14, our exception to the team's dropped 1:1 rule): crop_check.py clips/<id>.mp4 1:1 after every clip, a speaker's eyes or chin outside it is a visual fail; speakers' close shots are MCU (never a 'face filling the frame' CU), singles MWS, generous headroom in FRAMING without square or safe-zone words (team Never list). Measure each speaker's loudness and lift a quiet one with a voice-only gain (process.md 8). [s6, s7, L36, L38, L238, L241]
 - **R26.** Review every clip craft by craft and freeze every hit: the pain reads in one second with the sound off. A stoic face at a hit is a visual fail (craft.md 8). [s15, s19, L80, L87]
 - **R27.** Repair the cheapest way: the edit first, then a word swap for a word or a short phrase, and a regeneration only for picture faults or speech a swap cannot fix. Accept small deviations that do not hurt the story. A repair must be inaudible: an almost-right word gets only its unvoiced consonants from the take (consonant_patch.py), a word wrong by one sound gets the speaker's own sound from the same clip (phoneme_fix.py), a whole ElevenLabs word only when a vowel is wrong, matched in brightness and pitch (patch_match.py); compare pitch and level with the original (process.md 8). Our exception (L59): team decision log says regenerate first; exception pending Luka's agreement. A self-review list holds candidates: show the editor the place before any paid fix. Sound and patch-shot repairs follow process.md 8 (Repairs). [s12, L59, product_and_policy 6, L130, L132, L134, L168, L186, L187, L189, L203, L205, L209, L248, L259]
+- **R45.** The voice in a finished clip meets the cast standard of R14: clean, clear, realistic, nothing between the words. It is the clip's own generated voice (HappyWan re-performs the take; the take is the guide and is never laid over the mouths), cleaned with voice isolation and sent alone through the team's TV dialogue treatment; ambience, rain, effects and music are laid clean afterwards, in the edit, never a generated quiet-room tone, music at least 15 dB under the voice. A returning speaker gets a clean 2 to 8 s solo sample from their first approved clip as an extra audio reference, as Command Center's HappyWan workflow says. `scripts/finish_wan.sh` does the clip; every rough cut is measured before it goes out (quiet parts of an interior at least 45 dB under the loud parts) and the editor listens on headphones, because a meter or a transcript cannot approve a voice. [L322, L339, L351]
 - **R28.** After every batch run continuity_pair.py and fill the continuity sheet (blocking_template.md 7). [s17]
 - **R38.** State changes (glasses off, a ring off, a bag handed over) are written once in plan.json "continuity" and restated in every clip of their range (process.md 6; preflight checks). Objects, leans and emotional beats continue across every cut, and a change of people or of state is shown on screen (process.md 6). [colleague's skill, L163, L200, L210, L256, L257, L264, L267]
 
@@ -115,7 +116,7 @@ subtitles show the script words, never lay the ElevenLabs track over Seedance, r
    the `blender` plugin and are copied back into the setups file (process.md 4, Live Blender). Then the photoreal master and the WS and MWS references
    (R10, process.md 3 and 4); small rooms and exteriors get 9:16 setup images. Give every story element its own
    reference image (R23). Check every still for object sense and logic before approving (R11 to R13).
-5. **Takes carry the emotion** (stages 3 and 4). Audition two voices per character first (R14). Before
+5. **Takes carry the emotion** (stages 3 and 4). Shortlist and measure professional voices, the editor listens and picks (R14). Before
    el_dialogue.py run emotion_check.py and fix every hit without audible pain (R15, craft.md 5). After recording,
    transcribe every weak line on its own (R16) and re-record a flat or broken line once, before any video is made: a
    take costs cents, a flat clip costs a regeneration.
@@ -125,7 +126,8 @@ subtitles show the script words, never lay the ElevenLabs track over Seedance, r
    `python3 "<this skill's folder>/scripts/preflight.py" <clip_id> tmp/<clip_id>_t<k>.json`, fix every WARN or say
    why it stays, then price (R17). A changed prompt is shown whole, with one line on what changed. When a test from
    `test_bench.py list` fits a clip of this ad, offer it with its price next to the batch (R39, process.md 9).
-7. **After every clip** (stage 7). After finish_clip.sh, and after any extra subtitle pass, run
+7. **After every clip** (stage 7). A HappyWan clip is finished with `scripts/finish_wan.sh` (R45: clean own voice, TV
+   subtitles with subs_tv.py, all checks below in one run). After finish_clip.sh, and after any extra subtitle pass, run
    `voice_check.py <clip_id>` and `subs_11_check.py <clip_id> [file.ass]` from the ad folder (R25). Also run drama-ad's
    `crop_check.py clips/<id>.mp4 1:1`: a speaker's eyes or chin outside 1:1 is a visual fail (R25, L238). Review craft by craft with every hit frozen (R26, craft.md 8); run focus_check.py on every
    focus pull and tick the QA list in

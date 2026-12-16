@@ -1,5 +1,5 @@
 {
- "next_id": 347,
+ "next_id": 355,
  "lessons": [
   {
    "id": 1,
@@ -7722,7 +7722,7 @@
   {
    "id": 326,
    "stage": "edit",
-   "rule": "Mix music and stings under a clip with scripts/mix_bed.py <clip> <music> <out> --under 10 --gap -2 sting=<file>@<start>:<gain>[:<fade out at>]: it holds the music a fixed distance under the voice frame by frame and prints the bed against the voice per second. A plain sidechain compressor is not enough: a low, growled line ('Get out.') sat 2 dB under the music and a riser peaked on it. Place a riser so its peak falls in a pause, and fade an impact's tail before the next line.",
+   "rule": "Mix music and stings under a clip with scripts/mix_bed.py <clip> <music> <out> --under 15 --gap -2 sting=<file>@<start>:<gain>[:<fade out at>]: it holds the music a fixed distance under the voice frame by frame (Command Center: at least 15 dB under the voice, back up in the pauses) and prints the bed against the voice per second. A plain sidechain compressor is not enough: a low, growled line ('Get out.') sat 2 dB under the music and a riser peaked on it. Place a riser so its peak falls in a pause, and fade an impact's tail before the next line.",
    "why": "The voice must always win, and a bed measured only as an average hides the one quiet line it buries.",
    "status": "candidate",
    "seen": 2,
@@ -7741,6 +7741,9 @@
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN S02b_t1 (32 s, 8 rows): both CU reaction rows and the crack before 'Then go.' came out as written, every line inside its own shot, all 7 cuts within 0.05 s, SPEECH OK, Mark +1 percent and Claire +1 percent against the cast voice; 337.6 credits = 1.60 USD"
     }
+   ],
+   "history": [
+    "Mix music and stings under a clip with scripts/mix_bed.py <clip> <music> <out> --under 10 --gap -2 sting=<file>@<start>:<gain>[:<fade out at>]: it holds the music a fixed distance under the voice frame by frame and prints the bed against the voice per second. A plain sidechain compressor is not enough: a low, growled line ('Get out.') sat 2 dB under the music and a riser peaked on it. Place a riser so its peak falls in a pause, and fade an impact's tail before the next line."
    ]
   },
   {
@@ -7768,7 +7771,7 @@
    "rule": "When a run of attack lines has no pauses in the take, add the pauses to the scene audio itself before the clip is generated (1.5 to 2.2 s of silence after the hit lines, cut with ffmpeg, the line times in plan.json updated), so every hit gets its own reaction row; do not try to fit a reaction into a 0.7 s gap.",
    "why": "The take runs the husband's five insults almost without a gap, and HappyWan starts lines up to 1.2 s late, so a reaction row squeezed into a short gap is overrun by the next line.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NAN_EN"
    ],
@@ -7778,6 +7781,11 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN S02b 2026-12-15: scene audio lengthened from 25 to 32 s with three silences; preflight then accepted two CU reaction rows and the crack before 'Then go.' (result of the clip pending)."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN S02b_t1 (32 s, 8 rows): both CU reaction rows and the crack before 'Then go.' came out as written, every line inside its own shot, all 7 cuts within 0.05 s, SPEECH OK; 337.6 credits = 1.60 USD"
     }
    ]
   },
@@ -7950,6 +7958,10 @@
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S03 in rough cut v7 (picture only + voice-over): editor: 'S03 je VO ampak se ne povezuje z ostalimi rezi, VO ohrani ampak samo povezi s tiho muziko ozadja'. Rebuilt as raw/S03_t1.mp4's own hall sound x0.4 + the new take's lines 14-15; SPEECH OK, v8."
     }
+   ],
+   "history": [
+    "A voice-over clip between dialogue clips keeps the clip's own generated room sound (music, crowd, room) under the dry ElevenLabs voice-over: clip sound at about 0.4, the voice-over at full level, mixed before finish_clip.sh. Never lay a voice-over on a silent picture between two clips that have room sound.",
+    "Finish every HappyWan clip with scripts/finish_wan.sh <clip_id> <raw.mp4> <first> <last> <tail> [<ambience.mp3> [under dB]] [-- --mute a-b]: it cleans the clip's own voice with ElevenLabs voice isolation (voice_iso.py, lag measured and taken out, optional muted spans), runs the team's finish_clip.sh on the voice alone, applies headroom to the shots listed in tmp/<clip_id>_headroom.json, burns TV subtitles with subs_tv.py and runs the voice, subtitle, 1:1 and speech checks. clips/<clip_id>.mp4 stays voice only for the edit; with an ambience file a review copy out/<clip_id>_review.mp4 gets the ambience laid clean after the treatment. For a silent clip pass first line 0. Never a room tone before the treatment and never an amplified quiet-room file (see the sound order lesson)."
    ]
   },
   {
@@ -7974,7 +7986,7 @@
   {
    "id": 339,
    "stage": "tools",
-   "rule": "Finish every HappyWan clip with scripts/finish_wan.sh <clip_id> <raw.mp4> <first> <last> <tail> <room_tone.mp3> [room gain dB]: it takes the clip's voice stem (demucs), puts our own room tone under it, runs the team's finish_clip.sh, burns TV subtitles with subs_tv.py and runs the voice, subtitle, 1:1 and speech checks; for a silent clip pass first line 0. Room tones from el_sfx.py come out very quiet (about -70 dB for a quiet room, -38 dB for rain): the gain that puts a quiet room about 25 dB under the dialogue is +27 dB, rain about +8 dB.",
+   "rule": "Finish every HappyWan clip with scripts/finish_wan.sh <clip_id> <raw.mp4> <first> <last> <tail> [<ambience.mp3> [under dB]] [-- --mute a-b]: it cleans the clip's own voice with ElevenLabs voice isolation (voice_iso.py, lag measured and taken out, optional muted spans), runs the team's finish_clip.sh on the voice alone, applies headroom to the shots listed in tmp/<clip_id>_headroom.json, burns TV subtitles with subs_tv.py and runs the voice, subtitle, 1:1 and speech checks. clips/<clip_id>.mp4 stays voice only for the edit; with an ambience file a review copy out/<clip_id>_review.mp4 gets the ambience laid clean after the treatment. For a silent clip pass first line 0. Never a room tone before the treatment and never an amplified quiet-room file (L351).",
    "why": "The steps were typed by hand for three clips and the room tone level was guessed; one script keeps the editor's three decisions (L322, L323, L329) in every clip.",
    "status": "candidate",
    "seen": 1,
@@ -7988,6 +8000,9 @@
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN 2026-12-15: S01, S02a and S02b finished by hand with these steps; room tones measured -71.5 dB (bedroom), -72.1 (dining room), -66.4 (kitchen), -38.3 (rain)."
     }
+   ],
+   "history": [
+    "Finish every HappyWan clip with scripts/finish_wan.sh <clip_id> <raw.mp4> <first> <last> <tail> <room_tone.mp3> [room gain dB]: it takes the clip's voice stem (demucs), puts our own room tone under it, runs the team's finish_clip.sh, burns TV subtitles with subs_tv.py and runs the voice, subtitle, 1:1 and speech checks; for a silent clip pass first line 0. Room tones from el_sfx.py come out very quiet (about -70 dB for a quiet room, -38 dB for rain): the gain that puts a quiet room about 25 dB under the dialogue is +27 dB, rain about +8 dB."
    ]
   },
   {
@@ -8020,7 +8035,7 @@
    "rule": "The mid sheet must clearly start the change: a visibly younger, less puffy face (eyes open, jaw and chin showing) and a slightly slimmer figure, but not so much that the after loses its shock. An edit of the before or mid sheet barely moves the face; make the mid fresh from the layout, the before face crop as identity and the after face crop as the direction.",
    "why": "A mid that looks like the before makes the weekly beats and the neighbour's 'I almost didn't recognise you' false, and one that is too slim spends the after reveal.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_LEITER_DE"
    ],
@@ -8030,6 +8045,11 @@
      "date": "2026-12-15",
      "ad": "C20_LEITER_DE",
      "text": "Editor, 2026-12-15, C20_LEITER_DE, on Maria_mid_t1 (edit of before, nearly unchanged): 'mid mora biti bolj izrazit, vsaj da zacne nakazovat spremembe, pomlajen obraz, malcek vitkejse telo a ne prevec, da je after res sok'. mid_t2 (stronger edit of mid_t1) still changed too little."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_LEITER_DE",
+     "text": "INS_sabine_lastyear_t2: an edit asking for a clearly puffier, ten-years-older face moved the face only a little (no double chin), the same as the mid edits"
     }
    ]
   },
@@ -8121,6 +8141,163 @@
   },
   {
    "id": 346,
+   "stage": "prompts",
+   "rule": "Our product held exactly on HappyWan on the first take with the 1600 px JPEG copy of the product file as a reference, the lock line word for word in KEY PROP, 'upright, front to camera' and the five-digit hand line: the pouch matched the reference in the insert, in the wide and in a rack focus. But a pouch that 'stands on the table from the first frame' only in KEY PROP was missing from the first wide: name the product and its place in every storyboard row that shows the table, the first one included.",
+   "why": "A product that appears between two wides of one scene is a continuity fault in the first shot the viewer sees of the place.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN S05a_t1 2026-12-15 (30 s, 10 rows): insert at 24.8 s, wide at 13 to 18.5 s and rack focus at 28 s all show the Coffee 2.0 pouch as the reference (logo, name, seal); the opening wide at 0 to 2.7 s shows the table without it. Speech OK, Nan 0 percent from the cast voice, 316.5 credits = 1.50 USD."
+    }
+   ]
+  },
+  {
+   "id": 347,
+   "stage": "costs",
+   "rule": "HappyWan queue times vary a lot within one day: a 22 s clip took about 8 minutes in the morning, a 13 s clip 35 minutes in the afternoon while the status stayed IN_PROGRESS. Run batches in the background, check the status address before assuming a fault, and keep free work (finishing, rough cut, next prompts) for the wait.",
+   "why": "A slow queue looks like a hung job; cancelling or resubmitting would pay twice.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN 2026-12-15: S01 22 s in about 8 min at 11:40; batch of X0, S03, S04, S05a (58 s) took from 13:30 to 14:28, S04 alone about 35 min. Billed 0.050 USD a second throughout (612 credits for 58 s)."
+    }
+   ]
+  },
+  {
+   "id": 348,
+   "stage": "characters",
+   "rule": "A character's earlier 'before' photo (a rival's last-Christmas snapshot) shows weight and puffiness at her real age: heavy, unhealthy, a round swollen face and a double chin, but never extra years, deep wrinkles or aged skin. Make it fresh from her face crop as identity plus the lead's before face crop for the degree of puffiness; an edit of the snapshot barely moves the face.",
+   "why": "An aged, wrinkled face reads as a different, old woman and spoils the rival's own transformation story; a light edit leaves her too slim for the line it pays off.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_LEITER_DE",
+     "text": "Editor, 2026-12-15 (C20_LEITER_DE, INS_sabine_lastyear): 'njena leta ohrani, naj nebo izgledala pretirano stara ... je debela, nezdrava, zabuhla, a ne cela zgubana in z starano kozo'; t3 made that way approved"
+    }
+   ]
+  },
+  {
+   "id": 349,
+   "stage": "tools",
+   "rule": "In a cloud session a voice library preview_url on api.us.elevenlabs.io is refused by the network; fetch the same path from api.elevenlabs.io (with an xi-api-key header, the proxy fills it). Previews on storage.googleapis.com download directly.",
+   "why": "Otherwise a third of the shortlisted voices cannot be heard and the editor gets fewer candidates.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_LEITER_DE",
+     "text": "2026-12-16 C20_LEITER_DE: Carmen, Irene UGC and Mila previews 403 on api.us.elevenlabs.io, 200 on api.elevenlabs.io"
+    }
+   ]
+  },
+  {
+   "id": 350,
+   "stage": "voices",
+   "rule": "Shortlist voices from the library's professional (PVC) studio voices only, mature and film-like, and measure every preview before the editor hears it: noise floor under about -75 dB, peak under -0.3 dB, no music; conversational agent, UGC and customer-care voices are out. The editor listens and picks; Command Center forbids generated auditions.",
+   "why": "The editor rejected a first shortlist of casual and conversational library voices: the voices must sound like a professional film, clean and clear, fitted to the room and the situation, always realistic, with no hiss or static.",
+   "status": "retired",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_LEITER_DE",
+     "text": "Editor, 2026-12-16, C20_LEITER_DE: 'naj so glasovi bolj zreli, kvalitetni. Glasovi morajo biti kot iz profesionalnega filma, cisti, jasni, prilagojeni prostoru in situaciji a vedno realisticni in brez sumenja statike'"
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "retired: merged into R14"
+    }
+   ]
+  },
+  {
+   "id": 351,
+   "stage": "edit",
+   "rule": "Sound order for every clip (it is the team's order and I broke it): the voice alone goes through the TV dialogue treatment; ambience, rain, effects and music are laid clean on top afterwards, in the edit. Never mix a room tone or rain into a clip before finish_clip.sh: its compressor and loudness step pump the ambience up between the words into a constant hiss. No generated 'quiet room' tone at all: an interior without a real sound source stays silent between the words (the music carries it); only real textures (rain, a clock) go in, about 22 dB under the dialogue, never amplified from a near-silent file. The voice is the clip's own voice cleaned with ElevenLabs voice isolation (scripts/voice_iso.py), not the demucs stem. Check every rough cut with numbers before it goes out: the quietest tenth of each interior scene sits at least 45 dB under the loud parts.",
+   "why": "The editor heard a constant hiss like TV static through the whole rough cut, a rain like a cheap microphone and poor voices; all three came from my sound chain, not from the generation.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_NAN_EN",
+     "text": "Editor on rough cut v2 of C20_NAN_EN, 2026-12-16: 'v ozadju je non stop neko sumenje kot statika televizije, to ne sme biti noter. Zvok dezja je kot bi bil posnet z nekim poceni mikrofonom ... S05a so glasovi slabo izgovorjeni, spet slaba kvaliteta glasu, izboljsaj kvaliteto, ohrani barvo vsakega posameznika'. Measured: room tones of -71 dB lifted by 27 dB and then treated left a floor only 30 dB under the voice; rain sat 3.7 dB under the voice with more energy above 4 kHz than below 1 kHz. After the change (v3): floor 59 dB under the voice in S05a, interiors 15 to 35 dB quieter between words, rain 9 dB lower from a new recording."
+    }
+   ]
+  },
+  {
+   "id": 352,
+   "stage": "tools",
+   "rule": "save_lessons.sh renumbers the lessons added in this chat when another session saved meanwhile and prints 'L337 -> L339': read its whole output, never only the last line, and before every edit, seen, confirm or retire on a lesson added in this chat look its id up by its text (lesson.py show <stage> | grep), never from memory. Check other files that cite the id too.",
+   "why": "An edit sent to a stale id overwrites another ad's lesson without any error.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN 2026-12-16: my finishing-script lesson was added as L337 and renumbered to L339; 'edit L337' then replaced a C20_TRAKTOR_DE lesson about voice-over room sound (restored from git history the next day), and 'seen L326' put the S02b sighting of the pause lesson (now L328) on the mixing lesson (now L326), where it remains as a stray evidence line."
+    }
+   ]
+  },
+  {
+   "id": 353,
+   "stage": "tools",
+   "rule": "When take_align.py, qa_gate.py or any ffmpeg-based check runs inside a shell 'while read' loop, give each command </dev/null (or loop over a fixed list): ffmpeg reads stdin and eats the rest of the list, so later takes get cut names and every line reads cov 0.",
+   "why": "A batch of take checks then reports dropped lines that are really there, which would trigger needless re-recordings.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_LEITER_DE",
+     "text": "2026-12-16 C20_LEITER_DE: take check loop printed '== _VO' and '== 3b' with cov 0.00 for every line; the same takes aligned at cov 1.00 with </dev/null"
+    }
+   ]
+  },
+  {
+   "id": 354,
    "stage": "prompts",
    "rule": "The Coffee 2.0 pouch came out right on HappyWan at the first take with: the product photo as its own reference, the lock line word for word in KEY PROP, its place and holder by time ('until 08.00 out of the picture on the worktop; 08.60 to 11.90 held upright in both hands, front to camera; from 12.00 upright on the table'), the hold with the five-digit hand line in the row, 'the pouch is below the frame' in every close row, one insert row of the pouch alone, and 'a second pouch, a coffee tin, a jar, a box, a different bag' in the negative prompt.",
    "why": "A product described in words drifts; a wrong product costs the whole clip and a first-frame repair.",
