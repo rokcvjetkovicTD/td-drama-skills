@@ -8639,7 +8639,7 @@
    "rule": "After voice isolation every action that makes a sound needs its spot effect back before the clip is shown: doors, footsteps, a blanket, a cloth on glass (the clip's own effects go out with its sound). Make each with drama-ad's el_sfx.py with a concrete description ('a man walks five slow steps across a wooden parquet floor in soft house shoes, each step clearly heard'), find the single hits in the file by their level peaks and lay each one on the picture's own moment (footfalls read from 6 fps frames), then set the level in the edit list. Judge the level inside the full cut: a one-clip review cut is pumped up by the loudness step and shows effects as loud as a whisper.",
    "why": "A clean voice over a silent picture of a door opening and a man walking reads as broken sound; the editor heard it at once.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_TRAKTOR_DE"
    ],
@@ -8649,6 +8649,11 @@
      "date": "2026-12-16",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S14 in rough cut v13: editor: 'top glas ampak manjkajo naravni zvocni efekti vrat in hoje na zacetku'. Door, five steps on the footfalls 0.50-1.83 s and a blanket rustle laid as edl spots at -20, -22 and -27 dB; the first steps effect had one clear step in 2 s, the second (detailed wording, prompt influence 0.75) five."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE rough cut v15 (editor: 'da, naredi zvocne ucinke se za vse ostale klipe'): 27 spots on 14 clips; 14 effects made with el_sfx.py (about 24 s of sound) plus three library files. Moments read from 8 to 10 fps frame strips with burned-in times; the clip's discarded sound minus the isolated voice (tmp/fx_onsets.py) helps only in voice-over clips, in dialogue clips it is full of voice leftovers. A two-part hit (bench crack, then the landing) is cut into its parts and each laid on its own frame. In the hall the crowd bed (-22 dB) covers steps at -20 dB, as in a real room."
     }
    ]
   },
