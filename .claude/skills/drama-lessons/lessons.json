@@ -1,5 +1,5 @@
 {
- "next_id": 391,
+ "next_id": 393,
  "lessons": [
   {
    "id": 1,
@@ -8721,7 +8721,7 @@
   {
    "id": 368,
    "stage": "edit",
-   "rule": "After voice isolation every action that makes a sound needs its spot effect back before the clip is shown: doors, footsteps, a blanket, a cloth on glass (the clip's own effects go out with its sound). Make each with drama-ad's el_sfx.py with a concrete description ('a man walks five slow steps across a wooden parquet floor in soft house shoes, each step clearly heard'), find the single hits in the file by their level peaks and lay each one on the picture's own moment (footfalls read from 6 fps frames), then set the level in the edit list. Judge the level inside the full cut: a one-clip review cut is pumped up by the loudness step and shows effects as loud as a whisper.",
+   "rule": "After voice isolation, check clip by clip which actions really lost their sound before adding any effect: play the finished clip (or measure the isolated track at the action's moment) and add a spot effect only where it is silent. Loud actions (a bench crack, a clap, a cup set down) often survive the isolation; soft ones (a door, slippers on a floor, a blanket) and everything in a clip that is finished as picture plus dry voice-over do not. Make the missing ones with drama-ad's el_sfx.py with a concrete description, lay each hit on the picture's own moment (frames with burned-in times), set the level in the edit list, and judge it inside the full cut, never in a one-clip review cut. Never add a whole effects pass to clips the editor has not named.",
    "why": "A clean voice over a silent picture of a door opening and a man walking reads as broken sound; the editor heard it at once.",
    "status": "candidate",
    "seen": 3,
@@ -8747,8 +8747,7 @@
     }
    ],
    "history": [
-    "After voice isolation every action that makes a sound needs its spot effect back before the clip is shown: doors, footsteps, a blanket, a cloth on glass (the clip's own effects go out with its sound). Make each with drama-ad's el_sfx.py with a concrete description ('a man walks five slow steps across a wooden parquet floor in soft house shoes, each step clearly heard'), find the single hits in the file by their level peaks and lay each one on the picture's own moment (footfalls read from 6 fps frames), then set the level in the edit list. Judge the level inside the full cut: a one-clip review cut is pumped up by the loudness step and shows effects as loud as a whisper.",
-    "After voice isolation, check clip by clip which actions really lost their sound before adding any effect: play the finished clip (or measure the isolated track at the action's moment) and add a spot effect only where it is silent. Loud actions (a bench crack, a clap, a cup set down) often survive the isolation; soft ones (a door, slippers on a floor, a blanket) and everything in a clip that is finished as picture plus dry voice-over do not. Make the missing ones with drama-ad's el_sfx.py with a concrete description, lay each hit on the picture's own moment (frames with burned-in times), set the level in the edit list, and judge it inside the full cut, never in a one-clip review cut. Never add a whole effects pass to clips the editor has not named."
+    "After voice isolation every action that makes a sound needs its spot effect back before the clip is shown: doors, footsteps, a blanket, a cloth on glass (the clip's own effects go out with its sound). Make each with drama-ad's el_sfx.py with a concrete description ('a man walks five slow steps across a wooden parquet floor in soft house shoes, each step clearly heard'), find the single hits in the file by their level peaks and lay each one on the picture's own moment (footfalls read from 6 fps frames), then set the level in the edit list. Judge the level inside the full cut: a one-clip review cut is pumped up by the loudness step and shows effects as loud as a whisper."
    ]
   },
   {
@@ -8908,10 +8907,11 @@
    "stage": "workflow",
    "rule": "Uploading a finished AICC drama to Command Center ('naloži v CC') is four steps: (1) td_upload_link with kind final, the intro, and the whole shot list from 0 to the end with no gap, the first shot of every generation carrying its prompt (first 3000 characters), model, references and settings; the curl API takes it as a JSON file (--data-binary @file); (2) PUT the final file to the address it returns; (3) PUT the picture strip (one 144x256 frame from the middle of each shot, 10 in a row) to the 'pictures' address of that answer; (4) the recipe with td_edit: every clip without burned subtitles, one music stem, one effects stem (ASM_STEMS=<prefix> on assemble_sync.py writes it) and the combined .ass, each layer first sent with td_edit_file. td_edit and td_edit_file exist only in the connector, not in the curl API.",
    "why": "The first answer of the upload names the next step each time; without the shot list the upload is refused, and without the recipe the editor cannot open the layers.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_NAN_EN"
+    "C20_NAN_EN",
+    "C20_TRAKTOR_DE"
    ],
    "created": "2026-12-16",
    "evidence": [
@@ -8919,6 +8919,11 @@
      "date": "2026-12-16",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN, task t_mrqq9zcw: final 331.6 s, 128 shots (23 generations with prompts), 3 flags for kept blemishes; answered video 7 on Drive, strip of 128 pictures accepted, 20 layer files sent, recipe accepted ('Video 7 has its edit')."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE 2026-12-16: steps 1 to 3 worked through the curl API alone (shot list of 139 shots as a JSON file, PUT of the 89 MB final answered with the video number and the pictures address, strip PUT, then td_aicc_length); the shot fields are from, to, what and on a generation's first shot model, settings, prompt, refs; flags are from, to, why. A probe call with one dummy shot already returns a real address: do not probe, send the real list."
     }
    ]
   },
@@ -9152,6 +9157,44 @@
   },
   {
    "id": 390,
+   "stage": "edit",
+   "rule": "When a cut is frozen or a clip is approved, keep its un-subtitled finished version too (copy tmp/<clip>_TV.mp4 trimmed like the clip to clips_clean/<clip>.mp4) and its .ass file: the edit recipe for TD Editor Studio (td_edit) needs every clip without burned subtitles plus the captions file, and a later re-finish of the same clip overwrites tmp/<clip>_TV.mp4.",
+   "why": "Without them the recipe cannot be sent without rebuilding every approved clip from its raw take.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE: the R45 trial re-finished S01 to S14 and overwrote the _TV files of the frozen v12 clips; at submission the final went up with its shot list, but the td_edit recipe could not be built from what was on disk."
+    }
+   ]
+  },
+  {
+   "id": 391,
+   "stage": "tools",
+   "rule": "Print a td_task answer only through a filter that replaces every link (re.sub on https?://...) and hides the comfy part: its file, package and script addresses carry the person's task token. Walk the JSON by key names first, values second.",
+   "why": "A plain dump of the task record put tokenised package and product links into the session log.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE 2026-12-16: a field-by-field print of td_task for the submission rules showed the package and product download addresses unmasked in tool output (not in the chat, not in any file in the repo)."
+    }
+   ]
+  },
+  {
+   "id": 392,
    "stage": "voices",
    "rule": "A picked library voice must be in the workspace before any take: check each with GET /v1/voices/<id> (400 voice_not_found means it is not), keep public_owner_id from the shared-voices answer when shortlisting, and after the editor's yes add it with POST /v1/voices/add/<public_owner_id>/<voice_id> and a new_name (free, the voice id stays the same). Adding changes the company's shared workspace, so ask once together with the first take's credits.",
    "why": "A take with a voice that is not in the workspace fails at recording time, and the owner id is not in the pool data unless it was kept.",
