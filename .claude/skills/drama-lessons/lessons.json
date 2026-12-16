@@ -1,5 +1,5 @@
 {
- "next_id": 374,
+ "next_id": 375,
  "lessons": [
   {
    "id": 1,
@@ -8782,6 +8782,25 @@
      "date": "2026-12-16",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN rough cut v8: without --key the bed sat at -48 dB on the time card and -33 to -44 dB on Claire's reveal; with --key and a reveal section (under -12, gap +6) -20 and -22 dB. Dialogue scenes: music 19 to 23 dB under the body of the words, 4 to 19 percent of frames closer than 15 dB; transcript of the mix equal to the voices-only cut (483 words)."
+    }
+   ]
+  },
+  {
+   "id": 374,
+   "stage": "workflow",
+   "rule": "A rough cut the editor approved in this chat is frozen: keep its clips (clips_v<n>/), its edit list and its file, and build every new scene onto its end in the same sound chain. When a new rule or a new start text would change the sound of clips that are already approved (voice isolation, other subtitles, added effects), do not convert the cut: show ONE approved clip in the old and the new version side by side and let the editor choose for this ad; a yes to a paid step is not a yes to replacing the approved sound.",
+   "why": "Three passes over an approved cut (isolated voices, effects on every clip, effects taken out again) cost half a day and the editor lost track of which version had the right voices, effects and music.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE 2026-12-16, after v13 to v16 (R45 re-finish, 27 added effects): editor: 'nevem kdaj si zasel od ustreznih glasov in ucinov in glasbe ampak uporabi spet rez v12 in brez spreminjanja tega reza dodaj novo generirane prizore od konca tega reza dalje'. v17 = v12 (sound correlation 0.9996, picture identical) plus S13 and S14 finished the v12 way (the clip's own sound kept, narration over it at 0.4)."
     }
    ]
   }
