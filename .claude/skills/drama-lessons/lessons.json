@@ -4499,11 +4499,12 @@
    "rule": "Check the side views of an overweight lead's sheet before approving it: the stomach must sit low and wide with hips and thighs at least as wide (pear shape), never a forward dome over slim legs. A dome on the sheet comes back in every full-body shot and cannot be edited out of a frame afterwards; fix the sheet, with a body reference photo from the editor if words do not hold.",
    "why": "Wides read as a pregnant woman although close shots are fine, and frame edits cost money without changing the shape",
    "status": "confirmed",
-   "seen": 3,
+   "seen": 4,
    "ads": [
     "C20_FUENFZIG_DE",
     "C20_TRAKTOR_DE",
-    "C20_LEITER_DE"
+    "C20_LEITER_DE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-09",
    "evidence": [
@@ -4521,6 +4522,11 @@
      "date": "2026-12-15",
      "ad": "C20_LEITER_DE",
      "text": "Maria_before_t2: a heavier edit with the editor's body photo as reference made thighs and hips right but put a forward dome in both side profiles under a fitted top"
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN Sarah_before t1 (fresh Seedream sheet, words only: the R8 body wording plus L265's garment wording 'hangs straight down like a curtain ... no further forward than her bust', 0.043 USD billed): face, front and back views right, but both side profiles came back as a forward ball over slimmer legs. In a fresh prompt the words did not hold; the fix is an edit with the editor's body photo cropped from the neck down as proportions reference."
     }
    ]
   },
