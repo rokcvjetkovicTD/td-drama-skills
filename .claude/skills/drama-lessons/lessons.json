@@ -1,5 +1,5 @@
 {
- "next_id": 342,
+ "next_id": 348,
  "lessons": [
   {
    "id": 1,
@@ -8035,6 +8035,120 @@
      "date": "2026-12-16",
      "ad": "C20_LEITER_DE",
      "text": "INS_sabine_lastyear_t2: an edit asking for a clearly puffier, ten-years-older face moved the face only a little (no double chin), the same as the mid edits"
+    }
+   ]
+  },
+  {
+   "id": 342,
+   "stage": "tools",
+   "rule": "When a take is patched with a better line from another recording, cut both files at a silent point between words (the quietest 60 ms near the middle of the pause, found from word times), never at ElevenLabs' voice-segment times, and add a last line to the end of the file. Then run take_align.py and transcribe the joins; rebuild takes/<id>.json from the alignment so take_pitch.py still works.",
+   "why": "ElevenLabs segment ends fall inside words: a splice at them cut 'lässt er los', the end of 'Wintermantel wieder zu' and the whole end of the last line, and the alignment showed it only as a low cov.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE L05b (line 61 from P61c) and L08 (P70a + P73b): first splice left line 65 at cov 0.43 and line 71 at 0.67; second splice at silent points: all lines cov 0.85 or more, every word heard."
+    }
+   ]
+  },
+  {
+   "id": 343,
+   "stage": "qa",
+   "rule": "A medium shot where a person lays a hand on her own middle puts her face at the very top of the 1:1 crop when the camera pushes in (eyes at 21 to 22 percent). Fix it in the edit: enlarge that one shot by about 12 percent, anchored at the top centre, on the raw file before finish_clip.sh; then crop_check 1:1 again. For new prompts write the shot as a medium close-up with the hand at the lower edge of the frame.",
+   "why": "The editor wants every speaker's face inside 1:1; a regeneration for a framing fault costs the whole clip.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S10 shot 24.92-30.42 (Sabine, 'Genau hier, rund um den Bauch'): OUTSIDE CROP at 28.1-30.4 s; after the 12 percent enlargement (raw/S10_fix.mp4) 1:1 PASS, 4:5 PASS, subtitles inside."
+    }
+   ]
+  },
+  {
+   "id": 344,
+   "stage": "scenes",
+   "rule": "A story photo (or letter, ticket, drawing) that is put away, turned over or handed on stays readable for the viewer: it lies or is held with its picture side to the camera, the right way up, for at least a second before it disappears. Never 'face down' or 'the white back up' unless the script says so.",
+   "why": "The viewer must see what is being put away, or the beat is an empty gesture; a face-down photo costs a patch.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S07_t1: the wedding photo went face down into the drawer (my storyboard); editor: 'ko pobere dol sliko in jo polozi v predal bi ta morala biti pravilno obrnjena da se vidi kaj je gor'. Patch S07_p1 (4 s, drawer shot only) prepared."
+    }
+   ]
+  },
+  {
+   "id": 345,
+   "stage": "prompts",
+   "rule": "Several identical small objects (cups, glasses, jars) are never fetched, carried or set down in a clip: the model changes their number in the hands (two cups picked up became three on the table). Put them on the table from the first frame, in their final place, give a frame of them as a reference, and let the person only point at them or tap them. Name the count in KEY PROP, in RULES and in the negative prompt ('a fourth cup, two cups, cups in her hands').",
+   "why": "Counting objects in moving hands is where the model hallucinates; an action that is only there to bring a prop costs a regeneration of the whole clip.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S10_t1, shot 10.33-13.33: Sabine takes two cups from the worktop and three stand on the table; editor: 'halucinacija pri pobiranju salck ... lahko samo imamo 3 salcke ze na mizi pred njo namesto da se steguje po vseh treh na enkrat'. S10_t2 written with the cups on the table from the first frame."
+    }
+   ]
+  },
+  {
+   "id": 346,
+   "stage": "prompts",
+   "rule": "Our product held exactly on HappyWan on the first take with the 1600 px JPEG copy of the product file as a reference, the lock line word for word in KEY PROP, 'upright, front to camera' and the five-digit hand line: the pouch matched the reference in the insert, in the wide and in a rack focus. But a pouch that 'stands on the table from the first frame' only in KEY PROP was missing from the first wide: name the product and its place in every storyboard row that shows the table, the first one included.",
+   "why": "A product that appears between two wides of one scene is a continuity fault in the first shot the viewer sees of the place.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN S05a_t1 2026-12-15 (30 s, 10 rows): insert at 24.8 s, wide at 13 to 18.5 s and rack focus at 28 s all show the Coffee 2.0 pouch as the reference (logo, name, seal); the opening wide at 0 to 2.7 s shows the table without it. Speech OK, Nan 0 percent from the cast voice, 316.5 credits = 1.50 USD."
+    }
+   ]
+  },
+  {
+   "id": 347,
+   "stage": "costs",
+   "rule": "HappyWan queue times vary a lot within one day: a 22 s clip took about 8 minutes in the morning, a 13 s clip 35 minutes in the afternoon while the status stayed IN_PROGRESS. Run batches in the background, check the status address before assuming a fault, and keep free work (finishing, rough cut, next prompts) for the wait.",
+   "why": "A slow queue looks like a hung job; cancelling or resubmitting would pay twice.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-15",
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN 2026-12-15: S01 22 s in about 8 min at 11:40; batch of X0, S03, S04, S05a (58 s) took from 13:30 to 14:28, S04 alone about 35 min. Billed 0.050 USD a second throughout (612 credits for 58 s)."
     }
    ]
   }
