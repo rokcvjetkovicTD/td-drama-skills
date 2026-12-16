@@ -1,5 +1,5 @@
 {
- "next_id": 378,
+ "next_id": 380,
  "lessons": [
   {
    "id": 1,
@@ -6766,9 +6766,10 @@
    "rule": "Video clips are generated only with HappyWan (wan/happywan) at 480p from 2026-12-14; Seedance 2.5 is no longer used for new clips. Images stay on Seedream 5.5. The team's drama-ad template, comfy-router defaults and our Seedance lessons describe Seedance: for HappyWan the body is input.prompt plus input.media (reference_image up to 50, reference_audio up to 10 clips of 2 to 45 s, 45 s in total, inline data URLs allowed) and parameters (resolution 480P, ratio 9:16, duration 2 to 45, audio), references are named Image 1 and Audio 1 in the prompt, and a negative_prompt of up to 500 characters exists. The house comfy.py sends HappyWan no audio reference, so spoken clips go through cc_comfy.py. Every Seedance behaviour lesson is unproven on HappyWan until its pilot.",
    "why": "A prompt and body written for Seedance are refused or misread by HappyWan, and Seedance quirks we plan around may not exist while new ones do.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_TRAKTOR_DE"
+    "C20_TRAKTOR_DE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -6776,6 +6777,11 @@
      "date": "2026-12-14",
      "ad": "C20_TRAKTOR_DE",
      "text": "Editor, 2026-12-14: 'dobili smo navodilo da uporabljamo samo se happywan za generacijo video, 480p latest model'. Schema read through Command Center the same day; wan/happywan-prime also exists (estimate about 36 percent dearer), the task's comfy.py offers wan/happywan."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN, task t_fzxi85a5: the task's generation text names Seedance 2.5 with no generated sound and cuts on the voiceover; asked before stage 1, editor 2026-12-16: 'HappyWan' (lip sync). The house comfy.py now takes HappyWan with sound and audio references itself."
     }
    ]
   },
@@ -7427,9 +7433,10 @@
    "rule": "When the brief or the script calls the drink a creamy latte, show it as a light brown creamy latte in the silver cup, the same shade in every shot; the dark brown-black coffee wording (L197) is for ads whose brief shows plain coffee. Flag the clash at stage 1 and ask.",
    "why": "A dark black coffee under the line 'it tastes like a smooth, creamy latte' contradicts the words, and the brief asks for the latte.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_NAN_EN"
+    "C20_NAN_EN",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-15",
    "evidence": [
@@ -7437,6 +7444,11 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "Editor at the stage 1 flags, 2026-12-15: picked 'Kremast latte (brief)' over 'Temna kava (L197)'; the brief says 'made as a creamy latte in her morning cup'."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: script line 'Wait, this tastes like a latte'; flagged before stage 1, editor 2026-12-16: 'latte potrjen'."
     }
    ]
   },
@@ -8871,6 +8883,44 @@
      "date": "2026-12-16",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN, task t_mrqq9zcw: final 331.6 s, 128 shots (23 generations with prompts), 3 flags for kept blemishes; answered video 7 on Drive, strip of 128 pictures accepted, 20 layer files sent, recipe accepted ('Video 7 has its edit')."
+    }
+   ]
+  },
+  {
+   "id": 378,
+   "stage": "reference",
+   "rule": "A Command Center brief that says to follow the original video for scenes, camera angles and pacing, or a hook 'like the reference' shot by shot, is still made as our own version: story beats, pace and character types come from the reference, the shots, setups and the look (R46) are ours. Ask once at stage 0 and record the answer for the ad.",
+   "why": "Copying the reference shot by shot breaks the team rule 'our own version, not a copy' and leaves no room for the ad's own look; planning both ways wastes the stage 1 work.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN, task t_fzxi85a5 (UK adaptation of P31.5 S5 DE): the brief said 'Follow the original video for style, scenes, camera angles and pacing' and the hook 'like the reference'; editor 2026-12-16: 'naša verzija'."
+    }
+   ]
+  },
+  {
+   "id": 379,
+   "stage": "characters",
+   "rule": "When a brief describes the overweight lead with words R8 forbids ('a round, hard belly'), flag it at stage 0 or 1 and make her by R8: weight over the whole body, the stomach soft, wide and low. The brief's words never go into a sheet or clip prompt.",
+   "why": "Round and hard read as pregnant on the sheet and come back in every full-body shot.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN, task t_fzxi85a5: brief 'clearly overweight, a round, hard belly under a festive jumper'; editor 2026-12-16: 'naše pravilo za trebuh'."
     }
    ]
   }
