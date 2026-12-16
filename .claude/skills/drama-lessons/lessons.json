@@ -1,5 +1,5 @@
 {
- "next_id": 375,
+ "next_id": 377,
  "lessons": [
   {
    "id": 1,
@@ -8674,10 +8674,10 @@
   {
    "id": 368,
    "stage": "edit",
-   "rule": "After voice isolation every action that makes a sound needs its spot effect back before the clip is shown: doors, footsteps, a blanket, a cloth on glass (the clip's own effects go out with its sound). Make each with drama-ad's el_sfx.py with a concrete description ('a man walks five slow steps across a wooden parquet floor in soft house shoes, each step clearly heard'), find the single hits in the file by their level peaks and lay each one on the picture's own moment (footfalls read from 6 fps frames), then set the level in the edit list. Judge the level inside the full cut: a one-clip review cut is pumped up by the loudness step and shows effects as loud as a whisper.",
+   "rule": "After voice isolation, check clip by clip which actions really lost their sound before adding any effect: play the finished clip (or measure the isolated track at the action's moment) and add a spot effect only where it is silent. Loud actions (a bench crack, a clap, a cup set down) often survive the isolation; soft ones (a door, slippers on a floor, a blanket) and everything in a clip that is finished as picture plus dry voice-over do not. Make the missing ones with drama-ad's el_sfx.py with a concrete description, lay each hit on the picture's own moment (frames with burned-in times), set the level in the edit list, and judge it inside the full cut, never in a one-clip review cut. Never add a whole effects pass to clips the editor has not named.",
    "why": "A clean voice over a silent picture of a door opening and a man walking reads as broken sound; the editor heard it at once.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 3,
    "ads": [
     "C20_TRAKTOR_DE"
    ],
@@ -8687,7 +8687,20 @@
      "date": "2026-12-16",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S14 in rough cut v13: editor: 'top glas ampak manjkajo naravni zvocni efekti vrat in hoje na zacetku'. Door, five steps on the footfalls 0.50-1.83 s and a blanket rustle laid as edl spots at -20, -22 and -27 dB; the first steps effect had one clear step in 2 s, the second (detailed wording, prompt influence 0.75) five."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE rough cut v15 (editor: 'da, naredi zvocne ucinke se za vse ostale klipe'): 27 spots on 14 clips; 14 effects made with el_sfx.py (about 24 s of sound) plus three library files. Moments read from 8 to 10 fps frame strips with burned-in times; the clip's discarded sound minus the isolated voice (tmp/fx_onsets.py) helps only in voice-over clips, in dialogue clips it is full of voice leftovers. A two-part hit (bench crack, then the landing) is cut into its parts and each laid on its own frame. In the hall the crowd bed (-22 dB) covers steps at -20 dB, as in a real room."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE rough cut v15: I added 21 more effects to the other 12 clips; editor: 'pusti samo dodane ucinke v S13 in S14, ostali so bili dodani ze iz strani wana'. v16 keeps the four spots of S13 and S14 only; the rest (in tmp/edl_v15_all_spots.json) is out."
     }
+   ],
+   "history": [
+    "After voice isolation every action that makes a sound needs its spot effect back before the clip is shown: doors, footsteps, a blanket, a cloth on glass (the clip's own effects go out with its sound). Make each with drama-ad's el_sfx.py with a concrete description ('a man walks five slow steps across a wooden parquet floor in soft house shoes, each step clearly heard'), find the single hits in the file by their level peaks and lay each one on the picture's own moment (footfalls read from 6 fps frames), then set the level in the edit list. Judge the level inside the full cut: a one-clip review cut is pumped up by the loudness step and shows effects as loud as a whisper."
    ]
   },
   {
@@ -8787,6 +8800,44 @@
   },
   {
    "id": 374,
+   "stage": "prompts",
+   "rule": "Do not end a tilt-up from a prop on a face: the move overshoots and the eyes land at about 16 percent of the frame height with the hair cut off, which no headroom shift can repair (there is no background above the head to stretch). Frame the face as a medium close-up from the first frame, with the prop held just below the chin, and write 'her whole head in frame with a clear band of the room above her hair, her eyes a little above the middle of the frame'.",
+   "why": "The first take was unusable in 1:1 and cost a second generation.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN X1b: take 1 (tilt up from the cup to Claire's face) ended with eyes at 16 percent, 1:1 cut through her eyes; take 2 (medium close-up with the headroom sentence, cup under the chin) passed crop_check 1:1. The same sentence in V1 and V5 gave faces inside 1:1 on the first take."
+    }
+   ]
+  },
+  {
+   "id": 375,
+   "stage": "edit",
+   "rule": "The narrator block is built with scripts/vo_block.py from a shot list (file, in, out): silent pictures cut frame-exact to the dry take's length, the take alone as sound, TV subtitles from the take's own character times (takes/VO.json). Do not time pictures or captions on take_align's line times for a long narrator take: measure where the voice starts (level of the take) or use the character times.",
+   "why": "take_align's line starts for the narrator were up to 0.7 s off the sound, so pictures and captions planned on them would have run ahead of the words.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN: VO take 76.9 s; align.json said line 59 starts 12.42 and line 62 starts 24.66, the voice starts at 11.95 and 25.25 (level of the take; the character times agree within 0.05 s). Block of 78 s: 33 shots (21 reused silent moments of the dialogue clips, 12 from six new silent clips), 0 flashes, faces and 24 captions inside 1:1."
+    }
+   ]
+  },
+  {
+   "id": 376,
    "stage": "workflow",
    "rule": "A rough cut the editor approved in this chat is frozen: keep its clips (clips_v<n>/), its edit list and its file, and build every new scene onto its end in the same sound chain. When a new rule or a new start text would change the sound of clips that are already approved (voice isolation, other subtitles, added effects), do not convert the cut: show ONE approved clip in the old and the new version side by side and let the editor choose for this ad; a yes to a paid step is not a yes to replacing the approved sound.",
    "why": "Three passes over an approved cut (isolated voices, effects on every clip, effects taken out again) cost half a day and the editor lost track of which version had the right voices, effects and music.",
