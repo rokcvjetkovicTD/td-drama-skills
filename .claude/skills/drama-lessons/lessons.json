@@ -1,5 +1,5 @@
 {
- "next_id": 380,
+ "next_id": 383,
  "lessons": [
   {
    "id": 1,
@@ -4499,11 +4499,12 @@
    "rule": "Check the side views of an overweight lead's sheet before approving it: the stomach must sit low and wide with hips and thighs at least as wide (pear shape), never a forward dome over slim legs. A dome on the sheet comes back in every full-body shot and cannot be edited out of a frame afterwards; fix the sheet, with a body reference photo from the editor if words do not hold.",
    "why": "Wides read as a pregnant woman although close shots are fine, and frame edits cost money without changing the shape",
    "status": "confirmed",
-   "seen": 3,
+   "seen": 5,
    "ads": [
     "C20_FUENFZIG_DE",
     "C20_TRAKTOR_DE",
-    "C20_LEITER_DE"
+    "C20_LEITER_DE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-09",
    "evidence": [
@@ -4521,6 +4522,16 @@
      "date": "2026-12-15",
      "ad": "C20_LEITER_DE",
      "text": "Maria_before_t2: a heavier edit with the editor's body photo as reference made thighs and hips right but put a forward dome in both side profiles under a fitted top"
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN Sarah_before t1 (fresh Seedream sheet, words only: the R8 body wording plus L265's garment wording 'hangs straight down like a curtain ... no further forward than her bust', 0.043 USD billed): face, front and back views right, but both side profiles came back as a forward ball over slimmer legs. In a fresh prompt the words did not hold; the fix is an edit with the editor's body photo cropped from the neck down as proportions reference."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN Sarah_before t2 (Seedream edit of t1, images: the sheet as JPG plus the editor's body photo cropped from the neck down, 'use the second image ONLY for body proportions', 0.051 USD billed): hips, seat and thighs clearly heavier in all five full-body views, the back view pear-shaped, the left profile a shallow low curve; the right profile still reaches a little forward but sits low over heavy thighs. Face, hair, pyjamas and all portraits stayed identical. One edit with the body-only crop did what words could not."
     }
    ]
   },
@@ -6634,10 +6645,11 @@
    "rule": "The after sheet is an exaggerated beauty, a 10 out of 10 baddie for her age, in face and body, and still clearly the same person. Recipe that gave it on the first take: the layout image plus only a tight face crop of the before sheet, a fresh prompt that says 'an exaggerated, head-turning beauty, a ten out of ten glamorous bombshell for a woman in her forties, model-like, looking about 36, clearly the same person as in the second image'; face: sharply defined snatched jawline, high full cheekbones, luminous skin, long lashes and a soft smoky eye, full lips in a deep colour, full evening glam; hair: thick glossy salon blow-dry with big Hollywood waves over one shoulder, the same colour as before; body: 'a strikingly feminine, sculpted hourglass figure: a full bust, a small tightly defined waist, round shapely hips', standing tall, one hip slightly out; a figure-hugging dress in a rich warm colour with a flattering wrap V neckline, heels, a confident knowing smile in the large portrait; 'a healthy luminous glow' replaces the template's matte complexion. The example prompt and picture are reference/after_sheet_example.txt and assets/after_benchmark.jpg. Name the Meta body-focus risk in report.md; in clips the change still shows in MS and MCU only.",
    "why": "A slim but plain after figure reads as weight loss only; the editor wants a striking transformation in face and body.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_TRAKTOR_DE",
-    "C20_NAN_EN"
+    "C20_NAN_EN",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -6655,6 +6667,11 @@
      "date": "2026-12-15",
      "ad": "",
      "text": "editor: Editor on Claire_after t1 (C20_NAN_EN), 2026-12-15: 'bravo! posodobi lekcijo za after sliko. Taksni morajo biti rezultati'"
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN Sarah_after t1 (layout plus a tight face crop of the approved before sheet, the after_sheet_example wording with only eyes, hair colour, age 'about 38' and a wine-red satin-crepe wrap dress changed, 0.051 USD billed): first take approved; same eyes, nose and mouth as the before face, full glam, hourglass in all five body views."
     }
    ],
    "history": [
@@ -6766,9 +6783,10 @@
    "rule": "Video clips are generated only with HappyWan (wan/happywan) at 480p from 2026-12-14; Seedance 2.5 is no longer used for new clips. Images stay on Seedream 5.5. The team's drama-ad template, comfy-router defaults and our Seedance lessons describe Seedance: for HappyWan the body is input.prompt plus input.media (reference_image up to 50, reference_audio up to 10 clips of 2 to 45 s, 45 s in total, inline data URLs allowed) and parameters (resolution 480P, ratio 9:16, duration 2 to 45, audio), references are named Image 1 and Audio 1 in the prompt, and a negative_prompt of up to 500 characters exists. The house comfy.py sends HappyWan no audio reference, so spoken clips go through cc_comfy.py. Every Seedance behaviour lesson is unproven on HappyWan until its pilot.",
    "why": "A prompt and body written for Seedance are refused or misread by HappyWan, and Seedance quirks we plan around may not exist while new ones do.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_TRAKTOR_DE"
+    "C20_TRAKTOR_DE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -6776,6 +6794,11 @@
      "date": "2026-12-14",
      "ad": "C20_TRAKTOR_DE",
      "text": "Editor, 2026-12-14: 'dobili smo navodilo da uporabljamo samo se happywan za generacijo video, 480p latest model'. Schema read through Command Center the same day; wan/happywan-prime also exists (estimate about 36 percent dearer), the task's comfy.py offers wan/happywan."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN, task t_fzxi85a5: the task's generation text names Seedance 2.5 with no generated sound and cuts on the voiceover; asked before stage 1, editor 2026-12-16: 'HappyWan' (lip sync). The house comfy.py now takes HappyWan with sound and audio references itself."
     }
    ]
   },
@@ -6785,9 +6808,10 @@
    "rule": "Mark every time jump of a transformation story with a small caption in the edit ('WOCHE 3': a dark pill, white letter-spaced Inter SemiBold, about 1.9 s with 0.25 s fades, at about 23 percent height inside 1:1, or below the face at about 50 percent when the face sits high); without it the after-face reads as a new actor.",
    "why": "A review read S13 to S14 as a recast and the ring scene as minutes after Michael's speech; the editor said yes to captions.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_EHEVERTRAG_DE"
+    "C20_EHEVERTRAG_DE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -6795,6 +6819,11 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20 EHEVERTRAG RC v3: Woche 2 (S13 18.75 s), Woche 3 (S14, below Jens's face), Woche 4 (S15), Woche 6 (S17); editor 2026-12-14: 'dodaj napise tednov'"
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: the brief allows on-screen text only for its supplied card EIGHT WEEKS LATER; asked at stage 1 whether the six-week jump before the mirror gets its own caption; editor 2026-12-16: 'Da, majhen napis'. Our caption rule holds over a brief that supplies only some of the cards."
     }
    ]
   },
@@ -7427,9 +7456,10 @@
    "rule": "When the brief or the script calls the drink a creamy latte, show it as a light brown creamy latte in the silver cup, the same shade in every shot; the dark brown-black coffee wording (L197) is for ads whose brief shows plain coffee. Flag the clash at stage 1 and ask.",
    "why": "A dark black coffee under the line 'it tastes like a smooth, creamy latte' contradicts the words, and the brief asks for the latte.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_NAN_EN"
+    "C20_NAN_EN",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-15",
    "evidence": [
@@ -7437,6 +7467,11 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "Editor at the stage 1 flags, 2026-12-15: picked 'Kremast latte (brief)' over 'Temna kava (L197)'; the brief says 'made as a creamy latte in her morning cup'."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: script line 'Wait, this tastes like a latte'; flagged before stage 1, editor 2026-12-16: 'latte potrjen'."
     }
    ]
   },
@@ -8677,7 +8712,7 @@
    "rule": "After voice isolation, check clip by clip which actions really lost their sound before adding any effect: play the finished clip (or measure the isolated track at the action's moment) and add a spot effect only where it is silent. Loud actions (a bench crack, a clap, a cup set down) often survive the isolation; soft ones (a door, slippers on a floor, a blanket) and everything in a clip that is finished as picture plus dry voice-over do not. Make the missing ones with drama-ad's el_sfx.py with a concrete description, lay each hit on the picture's own moment (frames with burned-in times), set the level in the edit list, and judge it inside the full cut, never in a one-clip review cut. Never add a whole effects pass to clips the editor has not named.",
    "why": "A clean voice over a silent picture of a door opening and a man walking reads as broken sound; the editor heard it at once.",
    "status": "candidate",
-   "seen": 5,
+   "seen": 3,
    "ads": [
     "C20_TRAKTOR_DE"
    ],
@@ -8895,6 +8930,63 @@
   },
   {
    "id": 379,
+   "stage": "reference",
+   "rule": "A Command Center brief that says to follow the original video for scenes, camera angles and pacing, or a hook 'like the reference' shot by shot, is still made as our own version: story beats, pace and character types come from the reference, the shots, setups and the look (R46) are ours. Ask once at stage 0 and record the answer for the ad.",
+   "why": "Copying the reference shot by shot breaks the team rule 'our own version, not a copy' and leaves no room for the ad's own look; planning both ways wastes the stage 1 work.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN, task t_fzxi85a5 (UK adaptation of P31.5 S5 DE): the brief said 'Follow the original video for style, scenes, camera angles and pacing' and the hook 'like the reference'; editor 2026-12-16: 'naša verzija'."
+    }
+   ]
+  },
+  {
+   "id": 380,
+   "stage": "characters",
+   "rule": "When a brief describes the overweight lead with words R8 forbids ('a round, hard belly'), flag it at stage 0 or 1 and make her by R8: weight over the whole body, the stomach soft, wide and low. The brief's words never go into a sheet or clip prompt.",
+   "why": "Round and hard read as pregnant on the sheet and come back in every full-body shot.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN, task t_fzxi85a5: brief 'clearly overweight, a round, hard belly under a festive jumper'; editor 2026-12-16: 'naše pravilo za trebuh'."
+    }
+   ]
+  },
+  {
+   "id": 381,
+   "stage": "script",
+   "rule": "A pay-off the script only tells in words (he came for his last boxes and could not stop looking at her) is proposed at stage 1 as a short silent cut-in under that line, about 2 s, with its extra place named; it is an invented shot, so it waits for the editor's yes.",
+   "why": "A reference that never shows the pay-off leaves the story without its last picture; the viewer who stayed for the hook wants to see the husband's face.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN, line 54 ('He stood at the door and couldn't stop looking at me'): the reference never shows the husband after the corridor; proposed James at the front door with his last box; editor 2026-12-16: 'Da, tih vrez'."
+    }
+   ]
+  },
+  {
+   "id": 382,
    "stage": "workflow",
    "rule": "In automatic mode do not build and send a rough cut after every generation or regeneration: finish and check each clip, append it to the edit list, report the checks in a few lines and go on. Build a rough cut only at a milestone (a whole act or all clips done), when the editor asks, or when a fix must be heard or seen in context. Prepare the remaining clips in as large a priced batch as continuity allows, so one yes covers many jobs.",
    "why": "The editor wants the work to run autonomously; a rough cut per clip costs time and makes them review the same minutes again.",
