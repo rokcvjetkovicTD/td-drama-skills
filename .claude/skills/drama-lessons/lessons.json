@@ -1,5 +1,5 @@
 {
- "next_id": 367,
+ "next_id": 368,
  "lessons": [
   {
    "id": 1,
@@ -8021,7 +8021,7 @@
    "rule": "Finish every HappyWan clip with scripts/finish_wan.sh <clip_id> <raw.mp4> <first> <last> <tail> [<ambience.mp3> [under dB]] [-- --mute a-b]: it cleans the clip's own voice with ElevenLabs voice isolation (voice_iso.py, lag measured and taken out, optional muted spans), runs the team's finish_clip.sh on the voice alone, applies headroom to the shots listed in tmp/<clip_id>_headroom.json, burns TV subtitles with subs_tv.py and runs the voice, subtitle, 1:1 and speech checks. clips/<clip_id>.mp4 stays voice only for the edit; with an ambience file a review copy out/<clip_id>_review.mp4 gets the ambience laid clean after the treatment. For a silent clip pass first line 0. Never a room tone before the treatment and never an amplified quiet-room file (L351).",
    "why": "The steps were typed by hand for three clips and the room tone level was guessed; one script keeps the editor's three decisions (L322, L323, L329) in every clip.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_NAN_EN",
     "C20_TRAKTOR_DE"
@@ -8037,6 +8037,11 @@
      "date": "2026-12-16",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S12 shot 12.12-16.42 (Sabine with the cup and the pouch at the bottom of the frame, eyes at 19 to 21 percent): an enlargement would have pushed the products out, so the shot was moved DOWN by 5.5 percent and the gap above filled with the mirrored, blurred strip of the dark cabinets; 1:1 and 4:5 PASS, invisible on the frames. Use the shift when the top of the frame is dark or plain and the lower part must stay; S10_t2 needed the 12 percent enlargement again."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE rough cut v13 (14 clips finished with finish_wan.sh, isolated voices, clean ambience only in the hall and the cloakroom): editor: 'glas je top'."
     }
    ],
    "history": [
@@ -8585,7 +8590,7 @@
    "stage": "tools",
    "rule": "Re-finishing a whole ad the R45 way: (1) dialogue clips: finish_wan.sh <clip> <raw> <first> <last> <tail>, with tmp/<clip>_headroom.json for shots whose eyes sit above 22.5 percent; (2) voice-over clips: the picture with the dry take only (picture_fit.py --vo, or mux the picture with the VO wav padded to the picture's length, never -shortest on a shorter wav), then finish_clip.sh and subs_tv.py --fresh; (3) a voice-over line over a dialogue clip: voice_iso.py first, mix the line into raw/<clip>_clean.mp4, then finish_clip.sh with the wider line range and subs_tv.py; (4) the edit list needs a room for every loc: a silent bed file (-90 dB noise) for interiors without a sound source. Isolation is cached per clip, so a second pass costs nothing.",
    "why": "One script per case keeps fourteen clips identical; the cached isolation makes headroom and subtitle fixes free.",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 1,
    "ads": [
     "C20_TRAKTOR_DE"
@@ -8596,6 +8601,30 @@
      "date": "2026-12-16",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE 2026-12-16 (editor: 'da, zazeni izolacijo glasu za vse klipe'): 14 clips, 312.5 s of sound isolated, 167 credits for 10 s (about 1,000 a minute); every clip SPEECH OK or its known notes; floors between the words -49 to -87 dB; cut v13: car 48.6 dB, kitchens 66.5 dB between loud and quiet parts. S07 was first cut 0.6 s short by -shortest on the VO wav."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "editor: Editor on rough cut v13 of C20_TRAKTOR_DE, 2026-12-16, after the whole ad was re-finished with voice isolation: 'glas je top'."
+    }
+   ]
+  },
+  {
+   "id": 367,
+   "stage": "prompts",
+   "rule": "Before a prompt is priced, walk the LAYOUT as geometry: where the camera stands, which wall it looks at, and which way the person faces. A person who works on something in the wall the camera looks at (a window, a mirror, a shelf) has her back to the camera; to see her face the camera must look ALONG that wall, with the object at one edge of the frame. Write it as one camera position, give a frame of that spot as the only place reference (no room master, L296), and for a short voice-over clip use one continuous shot.",
+   "why": "'The camera looks towards the back wall with the window' plus 'Maria looks screen-left at the glass' put the window behind her: she wiped the air like an invisible mirror, and the second shot moved to another corner of the room.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S13_t1 (6 s): editor: 'S13 nima smisla, prvo brise neko namisljeno ogledalo, potem pa kar okno in je celoten prostor zamenjan'. S13_t2 written as one shot along the window wall, with a frame of the good second shot as the place."
     }
    ]
   }
