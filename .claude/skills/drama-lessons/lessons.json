@@ -1,5 +1,5 @@
 {
- "next_id": 351,
+ "next_id": 352,
  "lessons": [
   {
    "id": 1,
@@ -8195,6 +8195,25 @@
   },
   {
    "id": 350,
+   "stage": "voices",
+   "rule": "Shortlist voices from the library's professional (PVC) studio voices only, mature and film-like, and measure every preview before the editor hears it: noise floor under about -75 dB, peak under -0.3 dB, no music; conversational agent, UGC and customer-care voices are out. The editor listens and picks; Command Center forbids generated auditions.",
+   "why": "The editor rejected a first shortlist of casual and conversational library voices: the voices must sound like a professional film, clean and clear, fitted to the room and the situation, always realistic, with no hiss or static.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_LEITER_DE",
+     "text": "Editor, 2026-12-16, C20_LEITER_DE: 'naj so glasovi bolj zreli, kvalitetni. Glasovi morajo biti kot iz profesionalnega filma, cisti, jasni, prilagojeni prostoru in situaciji a vedno realisticni in brez sumenja statike'"
+    }
+   ]
+  },
+  {
+   "id": 351,
    "stage": "edit",
    "rule": "Sound order for every clip (it is the team's order and I broke it): the voice alone goes through the TV dialogue treatment; ambience, rain, effects and music are laid clean on top afterwards, in the edit. Never mix a room tone or rain into a clip before finish_clip.sh: its compressor and loudness step pump the ambience up between the words into a constant hiss. No generated 'quiet room' tone at all: an interior without a real sound source stays silent between the words (the music carries it); only real textures (rain, a clock) go in, about 22 dB under the dialogue, never amplified from a near-silent file. The voice is the clip's own voice cleaned with ElevenLabs voice isolation (scripts/voice_iso.py), not the demucs stem. Check every rough cut with numbers before it goes out: the quietest tenth of each interior scene sits at least 45 dB under the loud parts.",
    "why": "The editor heard a constant hiss like TV static through the whole rough cut, a rain like a cheap microphone and poor voices; all three came from my sound chain, not from the generation.",
