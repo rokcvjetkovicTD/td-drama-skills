@@ -1,5 +1,5 @@
 {
- "next_id": 374,
+ "next_id": 375,
  "lessons": [
   {
    "id": 1,
@@ -8782,6 +8782,25 @@
      "date": "2026-12-16",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN rough cut v8: without --key the bed sat at -48 dB on the time card and -33 to -44 dB on Claire's reveal; with --key and a reveal section (under -12, gap +6) -20 and -22 dB. Dialogue scenes: music 19 to 23 dB under the body of the words, 4 to 19 percent of frames closer than 15 dB; transcript of the mix equal to the voices-only cut (483 words)."
+    }
+   ]
+  },
+  {
+   "id": 374,
+   "stage": "prompts",
+   "rule": "Do not end a tilt-up from a prop on a face: the move overshoots and the eyes land at about 16 percent of the frame height with the hair cut off, which no headroom shift can repair (there is no background above the head to stretch). Frame the face as a medium close-up from the first frame, with the prop held just below the chin, and write 'her whole head in frame with a clear band of the room above her hair, her eyes a little above the middle of the frame'.",
+   "why": "The first take was unusable in 1:1 and cost a second generation.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN X1b: take 1 (tilt up from the cup to Claire's face) ended with eyes at 16 percent, 1:1 cut through her eyes; take 2 (medium close-up with the headroom sentence, cup under the chin) passed crop_check 1:1. The same sentence in V1 and V5 gave faces inside 1:1 on the first take."
     }
    ]
   }
