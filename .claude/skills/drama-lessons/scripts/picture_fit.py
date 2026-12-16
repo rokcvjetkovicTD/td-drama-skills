@@ -84,9 +84,27 @@ cap = cv2.VideoCapture(src); fps = cap.get(cv2.CAP_PROP_FPS); nf = int(cap.get(c
 log = {"clip": cid, "take": tid, "lines": {}, "pieces": []}; audio_at = []       # (out time, take a, take b, line)
 anch = [(0.0, 0.0)]                                                              # (clip time, out time), monotone
 if VO:
+    # ElevenLabs' segment ends are not always the line's ends (C20, S08: the segment of line 36 stopped after "Wochen"
+    # and the rest of the line was cut). Each line is taken from its own words in the whole take, out to the silence
+    # on both sides; a line whose words are not all found gets a WARN.
+    allph = phrases(tfirst, tfirst + len(segs) - 1); aw = wspans(words(take), allph)
+    ln = lambda pid: int(pid.split(".")[0]); hop = int(0.01 * SR)
+    en = np.array([rms(tk[i:i + hop]) for i in range(0, max(1, len(tk) - hop), hop)]); thr = max(en.max() * 10 ** (-45 / 20), 2e-4)
+    span = {n: (min(s for p, d in aw.items() if ln(p) == n for s, _ in d.values()), max(e for p, d in aw.items() if ln(p) == n for _, e in d.values())) for n in {ln(p) for p in aw}}
+    def vo_piece(n):
+        A, B = piece(n); want = sum(len(wl) for p, wl in allph if ln(p) == n); got = sum(len(d) for p, d in aw.items() if ln(p) == n)
+        if got < want: print(f"WARN {cid}: line {n}: {got} of {want} words found in the take; listen to tmp/pf/{cid}.wav against the script")
+        if n not in span: return A, B
+        a, b = span[n]; lo = max([span[m][1] for m in span if m < n] + [0.0]); hi = min([span[m][0] for m in span if m > n] + [len(tk) / SR])
+        i = int(a / 0.01); j = int(b / 0.01)
+        while i > 0 and i * 0.01 > lo + 0.05 and en[max(0, i - 8):i].max() > thr: i -= 1          # back to 80 ms of silence
+        while j < len(en) - 1 and j * 0.01 < hi - 0.05 and en[j:j + 8].max() > thr: j += 1         # on to 80 ms of silence
+        a2, b2 = max(lo, i * 0.01 - 0.04), min(hi, j * 0.01 + 0.06)
+        if a2 < A - 0.12 or b2 > B + 0.12: print(f"NOTE {cid}: line {n}: the take's segment is {A:.2f}-{B:.2f} s, the spoken line is {a2:.2f}-{b2:.2f} s; the spoken line is laid")
+        return min(A, a2) if A > lo else a2, b2 if b2 > B + 0.12 or B > hi else max(B, b2)
     t = 0.3
     for n in range(first, last + 1):
-        A, B = piece(n); audio_at.append((t, A, B, n)); log["lines"][n] = [round(t, 2), round(t + B - A, 2)]; t += (B - A) + (0.25 if n < last else 0)
+        A, B = vo_piece(n); audio_at.append((t, A, B, n)); log["lines"][n] = [round(t, 2), round(t + B - A, 2)]; t += (B - A) + (0.25 if n < last else 0)
     if t > dur - 0.2: print(f"WARN {cid}: the voice-over is {t:.1f} s, the picture {dur:.1f} s: the edit needs more picture")
     anch.append((dur, dur))
 else:

@@ -1,5 +1,5 @@
 {
- "next_id": 380,
+ "next_id": 381,
  "lessons": [
   {
    "id": 1,
@@ -8689,7 +8689,7 @@
    "rule": "After voice isolation, check clip by clip which actions really lost their sound before adding any effect: play the finished clip (or measure the isolated track at the action's moment) and add a spot effect only where it is silent. Loud actions (a bench crack, a clap, a cup set down) often survive the isolation; soft ones (a door, slippers on a floor, a blanket) and everything in a clip that is finished as picture plus dry voice-over do not. Make the missing ones with drama-ad's el_sfx.py with a concrete description, lay each hit on the picture's own moment (frames with burned-in times), set the level in the edit list, and judge it inside the full cut, never in a one-clip review cut. Never add a whole effects pass to clips the editor has not named.",
    "why": "A clean voice over a silent picture of a door opening and a man walking reads as broken sound; the editor heard it at once.",
    "status": "candidate",
-   "seen": 5,
+   "seen": 3,
    "ads": [
     "C20_TRAKTOR_DE"
    ],
@@ -8888,6 +8888,25 @@
   },
   {
    "id": 378,
+   "stage": "qa",
+   "rule": "A narration (voice-over) line laid in the edit is checked against the SCRIPT words, never against the scene audio cut from the same take: transcribe the finished clip and compare it with the line's text. ElevenLabs' segment marks are not the line's ends; picture_fit.py --vo now takes each line from its spoken words out to the silence and prints NOTE or WARN when the segment disagrees.",
+   "why": "The speech check compared the clip with an audio that was cut the same wrong way, so a cut-off sentence passed as SPEECH OK.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S08: the take's segment for line 36 ended after 'Noch sechs Wochen'; 'bis zum Winterball' was missing in rough cuts v9 to v17 until the editor heard it. Re-laid from the take's 10.12 to 12.20 s; picture_fit.py --vo fixed."
+    }
+   ]
+  },
+  {
+   "id": 379,
    "stage": "reference",
    "rule": "A Command Center brief that says to follow the original video for scenes, camera angles and pacing, or a hook 'like the reference' shot by shot, is still made as our own version: story beats, pace and character types come from the reference, the shots, setups and the look (R46) are ours. Ask once at stage 0 and record the answer for the ad.",
    "why": "Copying the reference shot by shot breaks the team rule 'our own version, not a copy' and leaves no room for the ad's own look; planning both ways wastes the stage 1 work.",
@@ -8906,7 +8925,7 @@
    ]
   },
   {
-   "id": 379,
+   "id": 380,
    "stage": "characters",
    "rule": "When a brief describes the overweight lead with words R8 forbids ('a round, hard belly'), flag it at stage 0 or 1 and make her by R8: weight over the whole body, the stomach soft, wide and low. The brief's words never go into a sheet or clip prompt.",
    "why": "Round and hard read as pregnant on the sheet and come back in every full-body shot.",
