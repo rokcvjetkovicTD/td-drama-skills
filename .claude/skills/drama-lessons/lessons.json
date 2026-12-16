@@ -1,5 +1,5 @@
 {
- "next_id": 355,
+ "next_id": 356,
  "lessons": [
   {
    "id": 1,
@@ -8318,6 +8318,28 @@
      "date": "2026-12-16",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S11_t1 (42 s, 443.1 credits): logo, 'Coffee 2.0' and the seal match the reference in the hold, in the insert and standing on the table beside the three cups; SPEECH OK except the recogniser's spelling of 'Reischi'."
+    }
+   ]
+  },
+  {
+   "id": 355,
+   "stage": "script",
+   "rule": "Every ad has its own look, decided at stage 1 in plan.json look: a one-sentence thesis from the story, three to five rules that follow from it, one planned break at the turn or the reveal, and a before shot whose setup and pose the after reveal repeats. Decisions follow the thinking order at the top of SKILL.md, and each stage is worked from its card (stage.py).",
+   "why": "The lens, movement and colour arcs were the same default for every ad, so every ad looked alike and no shot had a reason of its own; with this many rules, work from memory drops some of them.",
+   "status": "retired",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "Editor, 2026-12-16, after asking how the philosophy of well-known directors of photography can be built into the AI: 'zapiši kot prioritetno razmišljanje oz spet preglej git in ga optimiziraj da bo tebi najlažje razumet in izvajat toliko različnih področij in pravil'; then 'ja, združi v main'."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "retired: merged into R46, the thinking order in SKILL.md and craft.md 9"
     }
    ]
   }
