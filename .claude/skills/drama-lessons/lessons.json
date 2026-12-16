@@ -1,5 +1,5 @@
 {
- "next_id": 353,
+ "next_id": 356,
  "lessons": [
   {
    "id": 1,
@@ -8264,6 +8264,63 @@
      "date": "2026-12-16",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN 2026-12-16: my finishing-script lesson was added as L337 and renumbered to L339; 'edit L337' then replaced a C20_TRAKTOR_DE lesson about voice-over room sound (restored from git history the next day), and 'seen L326' put the S02b sighting of the pause lesson (now L328) on the mixing lesson (now L326), where it remains as a stray evidence line."
+    }
+   ]
+  },
+  {
+   "id": 353,
+   "stage": "qa",
+   "rule": "A subtitle never hangs over into the next shot: when a line runs late and its caption would cross a picture cut by up to 0.6 s, the caption ends two frames before the cut. subs_tv.py does this by itself (scene detection on the un-subtitled file); look at the first frame after every cut on the contact sheet anyway.",
+   "why": "A caption that stays on over the cut sits on the next person's body and reads as that person's words.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN S06a1: HappyWan spoke line 46 0.8 s late, its caption stayed 0.5 s on Claire's silent reaction shot, and 'wow.' stayed on Nan; after the change the captions end at 8.04 and 12.13 s, cuts at 8.12 and 12.21 s."
+    }
+   ]
+  },
+  {
+   "id": 354,
+   "stage": "voices",
+   "rule": "On HappyWan, a returning speaker gets a 2 to 8 s clean voice sample from an approved, voice-isolated clip as Audio 2 or 3 (house comfy.py --dialogue). With the sample the clip voice stays within about 2 percent of the cast pitch.",
+   "why": "Without a sample the model invents the timbre again in every clip and the same person sounds different from scene to scene.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN: S02a without a sample: Mark 15 percent lower than his cast voice. S06a1 with samples cut from raw/S04_clean and raw/S02b_clean: Linda -2 percent, Mark -1 percent, speech check clean apart from one whispered first word."
+    }
+   ]
+  },
+  {
+   "id": 355,
+   "stage": "prompts",
+   "rule": "A medium shot of a standing person puts the eyes at about 22 percent of the frame height, above the 1:1 crop, and the crop then centres on the chest. For the standing lead (the after reveal above all) plan headroom from the start: either frame her as a medium close-up, or give the shot 120 to 140 px of headroom with headroom_spans.py before the subtitles. A speaker who half rises needs about 60 px.",
+   "why": "The 1:1 crop cut the lead's forehead on her reveal and showed mostly neckline, which is also the Meta risk of this look.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN S06a1: Claire's two medium shots (frames 47-101, 195-232) had eyes at 22-23 percent; 135 px of headroom put her whole head inside 1:1. Mark half risen: eyes 22 percent, 60 px fixed it. crop_check 1:1 PASS after."
     }
    ]
   }

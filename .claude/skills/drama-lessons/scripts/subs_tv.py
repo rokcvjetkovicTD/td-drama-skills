@@ -12,7 +12,8 @@ tmp/words/<id>.json; --fresh redoes it) and sets its start to where the voice re
 sound, because a recogniser stretches a word that follows a pause) and its end 0.25 s after its last word. A row lower
 than the 1:1 crop moves up to y 1467. A row wider than 840 px (Inter Medium at the style's size, measured) is split into
 two lines, or into two captions timed on their own words when two lines are not enough; a number such as 2.0 or
-500,000 is never split. Writes tmp/<id>_tv.ass, burns it on tmp/<id>_TV.mp4 and cuts clips/<id>.mp4 to its length.
+500,000 is never split. A caption whose tail would cross a picture cut by up to 0.6 s ends two frames before the
+cut, so it never sits on the next person. Writes tmp/<id>_tv.ass, burns it on tmp/<id>_TV.mp4 and cuts clips/<id>.mp4 to its length.
 Prints every caption with its times; then run subs_11_check.py <clip_id> tmp/<id>_tv.ass."""
 import json, os, re, subprocess, sys, warnings
 warnings.filterwarnings("ignore")
@@ -126,6 +127,12 @@ for c in caps:
     if c["t1"] < c["t0"] + 0.5: c["t1"] = c["t0"] + 0.5
 for a, b in zip(caps, caps[1:]):
     if a["t1"] > b["t0"] - 0.03: a["t1"] = max(a["t0"] + 0.25, b["t0"] - 0.03)
+# a caption never hangs over into the next shot: when its tail crosses a picture cut by up to 0.6 s it ends two frames before the cut
+cut_log = subprocess.run(["ffmpeg", "-nostdin", "-i", tv, "-an", "-vf", "select='gt(scene,0.2)',showinfo", "-f", "null", "-"], capture_output=True, text=True).stderr
+cuts = [float(x) for x in re.findall(r"pts_time:([0-9.]+)", cut_log)]
+for c in caps:
+    for k in cuts:
+        if c["t0"] + 0.5 < k < c["t1"] <= k + 0.6: c["t1"] = round(k - 0.08, 2)
 dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", clip], capture_output=True, text=True).stdout)
 out = head[:]
 while out and out[-1] == "": out.pop()
