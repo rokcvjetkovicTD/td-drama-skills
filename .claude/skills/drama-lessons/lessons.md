@@ -64,6 +64,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L340] *Candidate*: To take a forward dome out of a lead's side profiles, never turn her fitted top into a 'loose long tunic': keep the outfit and let an open long cardigan or coat fall straight in front of the stomach in the profiles, or keep the sheet and avoid full-body side views in the blocking.  
   Why: Seedream made a flared empire-waist tunic that reads as maternity wear, so the profile looks more pregnant, and it dropped the cardigan in the profiles, which breaks outfit continuity.  
   Seen 2x (C20_LEITER_DE); last: Maria_before_t4: edit of t2 'the long chunky cardigan hangs straight down in front of her body, its open front edge falling vertically past her stomach to her hips like a curtain' in the two side profiles only: dome gone, weight and outfit kept, approved
+- [L356] *Candidate*: When an outfit detail must differ from the sheet (a higher neckline), fix the sheet first with an edit and pass the fixed sheet; the words in the clip prompt lose against the sheet image.  
+  Why: The model copied the sheet's deep wrap neckline into the clip although every prompt said 'closes high as a modest V' (a Meta body-focus risk).  
+  Seen 1x (C20_LEITER_DE); last: C20_LEITER_DE B11_t1: the week-four dress shot shows the deep V of Maria_after.png; the sheet edit to a higher neckline had failed and was skipped
 
 ## Locations
 - [L51] *Candidate*: Before approving the stills of one house, put all its doors side by side: same panel layout, handle and frame in every room, and a door seen from the other side has its handle mirrored. Write the door in words in every prompt of that house (e.g. 'white six-panel door, brushed steel lever with key lock') and pass a crop of the approved door as a reference.  
@@ -251,6 +254,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L354] *Candidate*: The Coffee 2.0 pouch came out right on HappyWan at the first take with: the product photo as its own reference, the lock line word for word in KEY PROP, its place and holder by time ('until 08.00 out of the picture on the worktop; 08.60 to 11.90 held upright in both hands, front to camera; from 12.00 upright on the table'), the hold with the five-digit hand line in the row, 'the pouch is below the frame' in every close row, one insert row of the pouch alone, and 'a second pouch, a coffee tin, a jar, a box, a different bag' in the negative prompt.  
   Why: A product described in words drifts; a wrong product costs the whole clip and a first-frame repair.  
   Seen 1x (C20_TRAKTOR_DE); last: C20_TRAKTOR_DE S11_t1 (42 s, 443.1 credits): logo, 'Coffee 2.0' and the seal match the reference in the hold, in the insert and standing on the table beside the three cups; SPEECH OK except the recogniser's spelling of 'Reischi'.
+- [L355] *Candidate*: A voice-over line passed inside a HappyWan clip's reference audio gets lip-synced onto the person in frame, whatever the prompt says ('does NOT move her mouth'): put voice-over lines in a silent clip (or a row where her mouth is hidden) and lay the take in the edit.  
+  Why: A moving mouth under a voice-over reads as a lip-sync fault and costs a regeneration.  
+  Seen 1x (C20_LEITER_DE); last: C20_LEITER_DE B10_t1: Maria's mouth moves at the bathroom mirror during VO line 102 (8.5 to 10.5 s) although the row said her lips stay closed
 
 ## Checking clips (speech, picture, 4:5)
 - [L142] **Confirmed**: A whole-word swap may be pitch-shifted at most 2 semitones (patch_match does that itself). Beyond that do NOT pre-shift the reference with rubberband -F: the median of the word matched the clip, but its first vowel sat 35 Hz below the original and 60 Hz below the neighbour word, and the editor heard another voice. For a larger gap rebuild the word from the speaker's own sounds (L134, phoneme_fix.py with donors from the same clip) or regenerate. Always measure the first vowel of a repaired word against the word before it, not only the median of the word.  
@@ -565,3 +571,6 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L353] *Candidate*: When take_align.py, qa_gate.py or any ffmpeg-based check runs inside a shell 'while read' loop, give each command </dev/null (or loop over a fixed list): ffmpeg reads stdin and eats the rest of the list, so later takes get cut names and every line reads cov 0.  
   Why: A batch of take checks then reports dropped lines that are really there, which would trigger needless re-recordings.  
   Seen 1x (C20_LEITER_DE); last: 2026-12-16 C20_LEITER_DE: take check loop printed '== _VO' and '== 3b' with cov 0.00 for every line; the same takes aligned at cov 1.00 with </dev/null
+- [L357] *Candidate*: A batch of HappyWan clips runs fastest split into about six cc_comfy.py runs started side by side, balanced by seconds: 18 clips (466 s) were made in about 35 minutes; one run with all of them would take hours.  
+  Why: Clips are generated one after another inside one run and each takes 10 to 20 minutes.  
+  Seen 1x (C20_LEITER_DE); last: C20_LEITER_DE 2026-12-16: six background runs of three clips each, all 18 ok, nothing billed twice

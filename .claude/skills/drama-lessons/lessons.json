@@ -1,5 +1,5 @@
 {
- "next_id": 355,
+ "next_id": 358,
  "lessons": [
   {
    "id": 1,
@@ -8318,6 +8318,63 @@
      "date": "2026-12-16",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S11_t1 (42 s, 443.1 credits): logo, 'Coffee 2.0' and the seal match the reference in the hold, in the insert and standing on the table beside the three cups; SPEECH OK except the recogniser's spelling of 'Reischi'."
+    }
+   ]
+  },
+  {
+   "id": 355,
+   "stage": "prompts",
+   "rule": "A voice-over line passed inside a HappyWan clip's reference audio gets lip-synced onto the person in frame, whatever the prompt says ('does NOT move her mouth'): put voice-over lines in a silent clip (or a row where her mouth is hidden) and lay the take in the edit.",
+   "why": "A moving mouth under a voice-over reads as a lip-sync fault and costs a regeneration.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_LEITER_DE",
+     "text": "C20_LEITER_DE B10_t1: Maria's mouth moves at the bathroom mirror during VO line 102 (8.5 to 10.5 s) although the row said her lips stay closed"
+    }
+   ]
+  },
+  {
+   "id": 356,
+   "stage": "characters",
+   "rule": "When an outfit detail must differ from the sheet (a higher neckline), fix the sheet first with an edit and pass the fixed sheet; the words in the clip prompt lose against the sheet image.",
+   "why": "The model copied the sheet's deep wrap neckline into the clip although every prompt said 'closes high as a modest V' (a Meta body-focus risk).",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_LEITER_DE",
+     "text": "C20_LEITER_DE B11_t1: the week-four dress shot shows the deep V of Maria_after.png; the sheet edit to a higher neckline had failed and was skipped"
+    }
+   ]
+  },
+  {
+   "id": 357,
+   "stage": "tools",
+   "rule": "A batch of HappyWan clips runs fastest split into about six cc_comfy.py runs started side by side, balanced by seconds: 18 clips (466 s) were made in about 35 minutes; one run with all of them would take hours.",
+   "why": "Clips are generated one after another inside one run and each takes 10 to 20 minutes.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_LEITER_DE",
+     "text": "C20_LEITER_DE 2026-12-16: six background runs of three clips each, all 18 ok, nothing billed twice"
     }
    ]
   }
