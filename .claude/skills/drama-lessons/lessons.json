@@ -1,5 +1,5 @@
 {
- "next_id": 368,
+ "next_id": 369,
  "lessons": [
   {
    "id": 1,
@@ -8615,7 +8615,7 @@
    "rule": "Before a prompt is priced, walk the LAYOUT as geometry: where the camera stands, which wall it looks at, and which way the person faces. A person who works on something in the wall the camera looks at (a window, a mirror, a shelf) has her back to the camera; to see her face the camera must look ALONG that wall, with the object at one edge of the frame. Write it as one camera position, give a frame of that spot as the only place reference (no room master, L296), and for a short voice-over clip use one continuous shot.",
    "why": "'The camera looks towards the back wall with the window' plus 'Maria looks screen-left at the glass' put the window behind her: she wiped the air like an invisible mirror, and the second shot moved to another corner of the room.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_TRAKTOR_DE"
    ],
@@ -8625,6 +8625,30 @@
      "date": "2026-12-16",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S13_t1 (6 s): editor: 'S13 nima smisla, prvo brise neko namisljeno ogledalo, potem pa kar okno in je celoten prostor zamenjan'. S13_t2 written as one shot along the window wall, with a frame of the good second shot as the place."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S13_t2 (6 s, one shot along the window wall, the frame of the spot as the only place reference): the cloth stays on the glass, no room change, then she stops and smiles; 1:1 PASS."
+    }
+   ]
+  },
+  {
+   "id": 368,
+   "stage": "edit",
+   "rule": "After voice isolation every action that makes a sound needs its spot effect back before the clip is shown: doors, footsteps, a blanket, a cloth on glass (the clip's own effects go out with its sound). Make each with drama-ad's el_sfx.py with a concrete description ('a man walks five slow steps across a wooden parquet floor in soft house shoes, each step clearly heard'), find the single hits in the file by their level peaks and lay each one on the picture's own moment (footfalls read from 6 fps frames), then set the level in the edit list. Judge the level inside the full cut: a one-clip review cut is pumped up by the loudness step and shows effects as loud as a whisper.",
+   "why": "A clean voice over a silent picture of a door opening and a man walking reads as broken sound; the editor heard it at once.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S14 in rough cut v13: editor: 'top glas ampak manjkajo naravni zvocni efekti vrat in hoje na zacetku'. Door, five steps on the footfalls 0.50-1.83 s and a blanket rustle laid as edl spots at -20, -22 and -27 dB; the first steps effect had one clear step in 2 s, the second (detailed wording, prompt influence 0.75) five."
     }
    ]
   }
