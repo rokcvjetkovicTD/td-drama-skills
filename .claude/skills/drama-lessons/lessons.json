@@ -1,5 +1,5 @@
 {
- "next_id": 390,
+ "next_id": 391,
  "lessons": [
   {
    "id": 1,
@@ -9147,6 +9147,25 @@
      "date": "2026-12-16",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN: first shortlist of 18 voices passed the floor limit (-76 to -91 dB); editor 2026-12-16: 'glasovi morajo biti studio grade brez cviljenja'. Re-measured 188 professional British previews: 23 pass; removed Blondie (290 / 415 Hz), Hermione (263 / 397 Hz), Michelle C (250 / 415 Hz, 14.4 kHz), Katie, Delilah, Ashley, Daniel Calder (12.5 kHz), Elliott (tail 0.46 s), Emily E. Audiobook (harsh)."
+    }
+   ]
+  },
+  {
+   "id": 390,
+   "stage": "voices",
+   "rule": "A picked library voice must be in the workspace before any take: check each with GET /v1/voices/<id> (400 voice_not_found means it is not), keep public_owner_id from the shared-voices answer when shortlisting, and after the editor's yes add it with POST /v1/voices/add/<public_owner_id>/<voice_id> and a new_name (free, the voice id stays the same). Adding changes the company's shared workspace, so ask once together with the first take's credits.",
+   "why": "A take with a voice that is not in the workspace fails at recording time, and the owner id is not in the pool data unless it was kept.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: 5 of the 6 picked voices answered voice_not_found; after the editor's 'dodaj' all five were added with 200 and answered GET 200 with unchanged ids; voice slots stayed at 115 of 30000."
     }
    ]
   }
