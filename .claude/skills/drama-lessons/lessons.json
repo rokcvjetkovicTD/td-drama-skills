@@ -1,5 +1,5 @@
 {
- "next_id": 359,
+ "next_id": 364,
  "lessons": [
   {
    "id": 1,
@@ -2891,7 +2891,7 @@
   {
    "id": 114,
    "stage": "qa",
-   "rule": "A shouted or crying hit line comes out much higher in pitch than the ElevenLabs take (plus 60 to 95 percent), also with 'every voice exactly as in @audio1, at the same pitch' in the prompt: treat it as performance and let the editor listen once; if it sounds like another voice, swap the line from the take instead of regenerating",
+   "rule": "A shouted or crying hit line comes out much higher in pitch than the ElevenLabs take (plus 60 to 95 percent), also with 'every voice exactly as in @audio1, at the same pitch' in the prompt: treat it as performance and let the editor listen once; if it sounds like another voice, repair it in the order of R27 (the speaker's own sounds, a patch clip), never with the take over the mouth.",
    "why": "voice_check flags it on every take, and a regeneration does not change it",
    "status": "candidate",
    "seen": 1,
@@ -2905,6 +2905,9 @@
      "ad": "C20_TAILLE_DE",
      "text": "C20_TAILLE_DE S01 line 2 'Raus aus meinem Haus': take 142 Hz, t1 276 Hz, t2 232 Hz"
     }
+   ],
+   "history": [
+    "A shouted or crying hit line comes out much higher in pitch than the ElevenLabs take (plus 60 to 95 percent), also with 'every voice exactly as in @audio1, at the same pitch' in the prompt: treat it as performance and let the editor listen once; if it sounds like another voice, swap the line from the take instead of regenerating"
    ]
   },
   {
@@ -2979,7 +2982,7 @@
    "stage": "qa",
    "rule": "When a swap fails because the take says the phrase much slower than the clip (fit under 0.6, the next word gets damaged), record that one line again with ElevenLabs at the clip's pace ('[angry, hurt, fast, in one breath]'), put a comma after the word that must be clear ('Du starrst sie, schon ...'), check the new file's words, pad it with 0.5 s of silence in front (L71) and patch the damaged phrase with wordpatch_at.py. ElevenLabs itself says 'starrst dich' in some takes: check the pronoun in the reference before patching.",
    "why": "Short swaps from a slow take overran the next word twice; a fast clean reference fixed it without a regeneration.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_FUENFZIG_DE"
@@ -2990,6 +2993,11 @@
      "date": "2026-12-07",
      "ad": "C20_FUENFZIG_DE",
      "text": "C20_FUENFZIG_DE S03_t1 2026-12-07: 'stolz dich' again although the words were named in DIALOGUE; take swap gave 'strichst' and blurred 'schon'; fast re-record v6 patched at 12.22-13.06 (fit 0.71): SPEECH OK."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "retired: superseded by R27 (editor 2026-12-16, L363): no ElevenLabs audio over a generated mouth, so a re-recorded phrase is not patched into on-screen speech"
     }
    ]
   },
@@ -3247,7 +3255,7 @@
    "stage": "qa",
    "rule": "A line full of technical terms (procedure names) comes out wrong in several words even when four are named in DIALOGUE: plan the repair instead of a regeneration: wordpatch from the take for plain words, wordpatch_at with the take's times for compounds it cannot find (Halsstraffung), and a brisk ElevenLabs re-record of the phrase when the take says the term much slower than the clip (Facelift). Check every patched phrase in a tight window afterwards.",
    "why": "Seven errors in one clip looked like a regeneration case, but all seven were fixed with swaps and the picture was right.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_FUENFZIG_DE"
@@ -3258,6 +3266,11 @@
      "date": "2026-12-07",
      "ad": "C20_FUENFZIG_DE",
      "text": "C20_FUENFZIG_DE S09_t1 2026-12-07 (24 s): Facelift, Halsstraffung, Eigenfett, Wangen, aussehe, Blutergüsse, zur all wrong; after 5 take swaps, 1 timed swap and 1 brisk re-record: SPEECH OK. The words are now in risky_words.json."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "retired: superseded by R27 (editor 2026-12-16, L363): on-screen words are rebuilt from the speaker's own sounds or fixed by a patch clip, never from the take"
     }
    ]
   },
@@ -7203,7 +7216,7 @@
    "stage": "qa",
    "rule": "Seedance said 'right around our middle' for the take's 'right around your middle' in two takes in a row: when the same small word changes twice, do not regenerate for it; lay the phrase in from the take (word_swap) and rerun the speech check.",
    "why": "The change repeats with the same reference audio, so a new take costs the clip again and brings the same word.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_EXWIFE"
@@ -7214,6 +7227,11 @@
      "date": "2026-12-15",
      "ad": "C20_EXWIFE",
      "text": "C20_EXWIFE S08a t1 and t2, 2026-12-15, line 47; the swap passed the speech check both times"
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "retired: superseded by R27 (editor 2026-12-16, L363): a phrase is not laid in from the take over a generated mouth"
     }
    ]
   },
@@ -7492,7 +7510,7 @@
   {
    "id": 314,
    "stage": "workflow",
-   "rule": "On-screen dialogue only looks right when the voice and the picture are made in the same generation: that is how every Seedance ad was built (take as reference audio, the model's own voice and room sound kept, TV dialogue treatment per clip; ElevenLabs directly only for voice-over and single-word swaps; room tone, spot effects, hits and ElevenLabs music added in the edit). Never replace a whole dialogue clip's voice afterwards: neither stretching the voice nor retiming the picture is accepted. When a model's own voice is not good enough, test voices and models on a 10 s quiet two-person clip first, before any full clip.",
+   "rule": "On-screen dialogue only looks right when the voice and the picture are made in the same generation: that is how every Seedance ad was built (take as reference audio, the model's own voice and room sound kept, TV dialogue treatment per clip; ElevenLabs directly only for speech whose mouth is not on screen, such as voice-over (R27); room tone, spot effects, hits and ElevenLabs music added in the edit). Never replace a whole dialogue clip's voice afterwards: neither stretching the voice nor retiming the picture is accepted. When a model's own voice is not good enough, test voices and models on a 10 s quiet two-person clip first, before any full clip.",
    "why": "A voice laid on later never matches mouths made for another performance; two repair rounds (voice_fit, picture_fit) cost a day and were both rejected.",
    "status": "confirmed",
    "seen": 1,
@@ -7506,6 +7524,9 @@
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE on HappyWan: Wan's own voices judged robotic in quiet rooms (S04, S06), stretched takes 'katastrofa' (v5), retimed picture 'deli clipa so kar upocasnjeni' (v6). Seedance ads: team rule in L269/L290, final layers of C20_EHEVERTRAG_DE (picture with dialogue, ElevenLabs music, room sounds, hits, subtitles)."
     }
+   ],
+   "history": [
+    "On-screen dialogue only looks right when the voice and the picture are made in the same generation: that is how every Seedance ad was built (take as reference audio, the model's own voice and room sound kept, TV dialogue treatment per clip; ElevenLabs directly only for voice-over and single-word swaps; room tone, spot effects, hits and ElevenLabs music added in the edit). Never replace a whole dialogue clip's voice afterwards: neither stretching the voice nor retiming the picture is accepted. When a model's own voice is not good enough, test voices and models on a 10 s quiet two-person clip first, before any full clip."
    ]
   },
   {
@@ -8397,6 +8418,116 @@
      "date": "2026-12-16",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN S06a1: Claire's two medium shots (frames 47-101, 195-232) had eyes at 22-23 percent; 135 px of headroom put her whole head inside 1:1. Mark half risen: eyes 22 percent, 60 px fixed it. crop_check 1:1 PASS after."
+    }
+   ]
+  },
+  {
+   "id": 359,
+   "stage": "characters",
+   "rule": "The after sheet keeps our recipe against the start text's 'a later look is an edit of the approved sheet': only a tight face crop of the before sheet as identity plus a fresh prompt (R7). The mid look stays an edit of the before sheet, as both say.",
+   "why": "An edit of the whole before sheet keeps the heavy body, flat hair and neutral face, so the after reads as a small change; the editor's benchmark after sheet was made with the face crop and a fresh prompt.",
+   "status": "retired",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "Editor, 2026-12-16, after reviewing the five clashes between Command Center's start text (AICC team lessons) and our rules: 'vsa pravila ostanejo naša razen 4 pravilo ostane od CC' (point 4 was the wrong word)."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "retired: merged into SKILL.md What wins (the session layer) and R7"
+    }
+   ]
+  },
+  {
+   "id": 360,
+   "stage": "prompts",
+   "rule": "Every element the story depends on keeps its own reference image (R23) against the start text's 'story props are painted into the location image; the product is the only object with its own reference'.",
+   "why": "The editor decided our rule stays; a story prop without its own reference changes between clips.",
+   "status": "retired",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "Editor, 2026-12-16, after reviewing the five clashes between Command Center's start text (AICC team lessons) and our rules: 'vsa pravila ostanejo naša razen 4 pravilo ostane od CC' (point 4 was the wrong word)."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "retired: merged into SKILL.md What wins (the session layer) and R23"
+    }
+   ]
+  },
+  {
+   "id": 361,
+   "stage": "edit",
+   "rule": "The cold open stays as R29 has it against the start text's 'each shot used once, no freeze frames': the hook shot may end on a short freeze, and the hook scene plays again in full at its place in the story.",
+   "why": "Without the replay the hook stays unexplained and the story jumps; the editor decided our rule stays.",
+   "status": "retired",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "Editor, 2026-12-16, after reviewing the five clashes between Command Center's start text (AICC team lessons) and our rules: 'vsa pravila ostanejo naša razen 4 pravilo ostane od CC' (point 4 was the wrong word)."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "retired: merged into SKILL.md What wins (the session layer) and R29"
+    }
+   ]
+  },
+  {
+   "id": 362,
+   "stage": "prompts",
+   "rule": "The cup rules stay ours against the start text's 'Coffee 2.0 in a plain white opaque mug': only the brushed silver egg-shaped handle-free Tasty Dose cup, nothing with a handle next to it, plain coffee in a white paper cup (product_and_policy.md 3).",
+   "why": "Two cup descriptions would put the wrong product on screen; the editor decided our rule stays.",
+   "status": "retired",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "Editor, 2026-12-16, after reviewing the five clashes between Command Center's start text (AICC team lessons) and our rules: 'vsa pravila ostanejo naša razen 4 pravilo ostane od CC' (point 4 was the wrong word)."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "retired: merged into SKILL.md What wins (the session layer) and product_and_policy.md 3"
+    }
+   ]
+  },
+  {
+   "id": 363,
+   "stage": "qa",
+   "rule": "A wrong word in on-screen speech is repaired in the start text's order: a cut; the word rebuilt from the same speaker's own sounds in the same clip, matched in pitch and loudness; a short silent insert over the approved sound; a short patch clip with the scene's approved setup and references; a rewritten line once the editor approves it; a whole take last. Never lay ElevenLabs audio over a generated mouth, not a word and not a consonant. The take-based swap tools (wordpatch, wordpatch_at, patch_match, consonant_patch, insert_word, auto_swap) are only for speech whose mouth is not on screen: voice-over with closed lips, a speaker with the back to the camera, a line under a listening shot.",
+   "why": "An ElevenLabs word over a generated mouth is brighter and at another pitch and was heard as another voice; the AICC team found the same and the editor chose its rule over our whole-word swap.",
+   "status": "retired",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "Editor, 2026-12-16, after reviewing the five clashes between Command Center's start text (AICC team lessons) and our rules: 'vsa pravila ostanejo naša razen 4 pravilo ostane od CC' (point 4 was the wrong word)."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "retired: merged into R27 and process.md 8 (word repair ladder)"
     }
    ]
   }
