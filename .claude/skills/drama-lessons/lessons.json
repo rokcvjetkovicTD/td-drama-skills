@@ -1,5 +1,5 @@
 {
- "next_id": 351,
+ "next_id": 352,
  "lessons": [
   {
    "id": 1,
@@ -8214,6 +8214,25 @@
      "date": "2026-12-16",
      "ad": "",
      "text": "retired: merged into R14"
+    }
+   ]
+  },
+  {
+   "id": 351,
+   "stage": "edit",
+   "rule": "Sound order for every clip (it is the team's order and I broke it): the voice alone goes through the TV dialogue treatment; ambience, rain, effects and music are laid clean on top afterwards, in the edit. Never mix a room tone or rain into a clip before finish_clip.sh: its compressor and loudness step pump the ambience up between the words into a constant hiss. No generated 'quiet room' tone at all: an interior without a real sound source stays silent between the words (the music carries it); only real textures (rain, a clock) go in, about 22 dB under the dialogue, never amplified from a near-silent file. The voice is the clip's own voice cleaned with ElevenLabs voice isolation (scripts/voice_iso.py), not the demucs stem. Check every rough cut with numbers before it goes out: the quietest tenth of each interior scene sits at least 45 dB under the loud parts.",
+   "why": "The editor heard a constant hiss like TV static through the whole rough cut, a rain like a cheap microphone and poor voices; all three came from my sound chain, not from the generation.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_NAN_EN",
+     "text": "Editor on rough cut v2 of C20_NAN_EN, 2026-12-16: 'v ozadju je non stop neko sumenje kot statika televizije, to ne sme biti noter. Zvok dezja je kot bi bil posnet z nekim poceni mikrofonom ... S05a so glasovi slabo izgovorjeni, spet slaba kvaliteta glasu, izboljsaj kvaliteto, ohrani barvo vsakega posameznika'. Measured: room tones of -71 dB lifted by 27 dB and then treated left a floor only 30 dB under the voice; rain sat 3.7 dB under the voice with more energy above 4 kHz than below 1 kHz. After the change (v3): floor 59 dB under the voice in S05a, interiors 15 to 35 dB quieter between words, rain 9 dB lower from a new recording."
     }
    ]
   }
