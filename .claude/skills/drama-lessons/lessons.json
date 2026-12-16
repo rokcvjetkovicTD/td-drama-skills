@@ -1,5 +1,5 @@
 {
- "next_id": 348,
+ "next_id": 349,
  "lessons": [
   {
    "id": 1,
@@ -8149,6 +8149,25 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN 2026-12-15: S01 22 s in about 8 min at 11:40; batch of X0, S03, S04, S05a (58 s) took from 13:30 to 14:28, S04 alone about 35 min. Billed 0.050 USD a second throughout (612 credits for 58 s)."
+    }
+   ]
+  },
+  {
+   "id": 348,
+   "stage": "characters",
+   "rule": "A character's earlier 'before' photo (a rival's last-Christmas snapshot) shows weight and puffiness at her real age: heavy, unhealthy, a round swollen face and a double chin, but never extra years, deep wrinkles or aged skin. Make it fresh from her face crop as identity plus the lead's before face crop for the degree of puffiness; an edit of the snapshot barely moves the face.",
+   "why": "An aged, wrinkled face reads as a different, old woman and spoils the rival's own transformation story; a light edit leaves her too slim for the line it pays off.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_LEITER_DE",
+     "text": "Editor, 2026-12-15 (C20_LEITER_DE, INS_sabine_lastyear): 'njena leta ohrani, naj nebo izgledala pretirano stara ... je debela, nezdrava, zabuhla, a ne cela zgubana in z starano kozo'; t3 made that way approved"
     }
    ]
   }
