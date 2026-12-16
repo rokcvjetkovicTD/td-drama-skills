@@ -1,5 +1,5 @@
 {
- "next_id": 356,
+ "next_id": 359,
  "lessons": [
   {
    "id": 1,
@@ -6654,11 +6654,12 @@
    "rule": "HappyWan (wan/happywan) is in the task's comfy.py: 2 to 45 s, 480p, image references, first and last frame, audio at the same price; the house script sends audio references only to Seedance, so a lip-synced HappyWan clip goes through the Command Center address with a body of its own (media type reference_audio). Command Center's free estimate ignores the duration (0.10 to 2.35 USD at 480P, 0.20 to 4.70 at 720P), which suggests about 0.052 USD per second at 480P: confirm with the first billed job.",
    "why": "Planning an ad on an untested model without knowing its inputs and price leads to a wrong budget and a blocked lip sync.",
    "status": "confirmed",
-   "seen": 4,
+   "seen": 5,
    "ads": [
     "C20_TRAKTOR_DE",
     "C20_EXWIFE",
-    "C20_NAN_EN"
+    "C20_NAN_EN",
+    "C20_LEITER_DE"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -6681,6 +6682,11 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN S01_t1: 22 s at 480P billed 232.1 credits = 1.10 USD = 0.050 USD a second"
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_LEITER_DE",
+     "text": "C20_LEITER_DE I1a_t1: a 37 s 480P HappyWan clip with 6 images and 1 audio billed 390.35 Comfy credits, about 1.85 USD, 0.050 USD a second"
     }
    ]
   },
@@ -8097,7 +8103,7 @@
    "rule": "A story photo (or letter, ticket, drawing) that is put away, turned over or handed on stays readable for the viewer: it lies or is held with its picture side to the camera, the right way up, for at least a second before it disappears. Never 'face down' or 'the white back up' unless the script says so.",
    "why": "The viewer must see what is being put away, or the beat is an empty gesture; a face-down photo costs a patch.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_TRAKTOR_DE"
    ],
@@ -8107,6 +8113,11 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S07_t1: the wedding photo went face down into the drawer (my storyboard); editor: 'ko pobere dol sliko in jo polozi v predal bi ta morala biti pravilno obrnjena da se vidi kaj je gor'. Patch S07_p1 (4 s, drawer shot only) prepared."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S07_p1 (4 s patch of the drawer shot, 42.2 credits): the photo lies picture side up and the bride is clearly seen before the drawer closes, but it lies turned a quarter (her head to screen-right) although the prompt asked for 'the right way up for the camera'; spliced at frame 160."
     }
    ]
   },
@@ -8116,7 +8127,7 @@
    "rule": "Several identical small objects (cups, glasses, jars) are never fetched, carried or set down in a clip: the model changes their number in the hands (two cups picked up became three on the table). Put them on the table from the first frame, in their final place, give a frame of them as a reference, and let the person only point at them or tap them. Name the count in KEY PROP, in RULES and in the negative prompt ('a fourth cup, two cups, cups in her hands').",
    "why": "Counting objects in moving hands is where the model hallucinates; an action that is only there to bring a prop costs a regeneration of the whole clip.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_TRAKTOR_DE"
    ],
@@ -8126,6 +8137,11 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S10_t1, shot 10.33-13.33: Sabine takes two cups from the worktop and three stand on the table; editor: 'halucinacija pri pobiranju salck ... lahko samo imamo 3 salcke ze na mizi pred njo namesto da se steguje po vseh treh na enkrat'. S10_t2 written with the cups on the table from the first frame."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S10_t2: the three cups stood on the table from the first frame with a frame of them as reference; Sabine only pointed and tapped; three cups in every shot, SPEECH OK, cuts on the storyboard times."
     }
    ]
   },
@@ -8269,6 +8285,66 @@
   },
   {
    "id": 353,
+   "stage": "tools",
+   "rule": "When take_align.py, qa_gate.py or any ffmpeg-based check runs inside a shell 'while read' loop, give each command </dev/null (or loop over a fixed list): ffmpeg reads stdin and eats the rest of the list, so later takes get cut names and every line reads cov 0.",
+   "why": "A batch of take checks then reports dropped lines that are really there, which would trigger needless re-recordings.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_LEITER_DE",
+     "text": "2026-12-16 C20_LEITER_DE: take check loop printed '== _VO' and '== 3b' with cov 0.00 for every line; the same takes aligned at cov 1.00 with </dev/null"
+    }
+   ]
+  },
+  {
+   "id": 354,
+   "stage": "prompts",
+   "rule": "The Coffee 2.0 pouch came out right on HappyWan at the first take with: the product photo as its own reference, the lock line word for word in KEY PROP, its place and holder by time ('until 08.00 out of the picture on the worktop; 08.60 to 11.90 held upright in both hands, front to camera; from 12.00 upright on the table'), the hold with the five-digit hand line in the row, 'the pouch is below the frame' in every close row, one insert row of the pouch alone, and 'a second pouch, a coffee tin, a jar, a box, a different bag' in the negative prompt.",
+   "why": "A product described in words drifts; a wrong product costs the whole clip and a first-frame repair.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S11_t1 (42 s, 443.1 credits): logo, 'Coffee 2.0' and the seal match the reference in the hold, in the insert and standing on the table beside the three cups; SPEECH OK except the recogniser's spelling of 'Reischi'."
+    }
+   ]
+  },
+  {
+   "id": 355,
+   "stage": "script",
+   "rule": "Every ad has its own look, decided at stage 1 in plan.json look: a one-sentence thesis from the story, three to five rules that follow from it, one planned break at the turn or the reveal, and a before shot whose setup and pose the after reveal repeats. Decisions follow the thinking order at the top of SKILL.md, and each stage is worked from its card (stage.py).",
+   "why": "The lens, movement and colour arcs were the same default for every ad, so every ad looked alike and no shot had a reason of its own; with this many rules, work from memory drops some of them.",
+   "status": "retired",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "Editor, 2026-12-16, after asking how the philosophy of well-known directors of photography can be built into the AI: 'zapiši kot prioritetno razmišljanje oz spet preglej git in ga optimiziraj da bo tebi najlažje razumet in izvajat toliko različnih področij in pravil'; then 'ja, združi v main'."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "retired: merged into R46, the thinking order in SKILL.md and craft.md 9"
+    }
+   ]
+  },
+  {
+   "id": 356,
    "stage": "qa",
    "rule": "A subtitle never hangs over into the next shot: when a line runs late and its caption would cross a picture cut by up to 0.6 s, the caption ends two frames before the cut. subs_tv.py does this by itself (scene detection on the un-subtitled file); look at the first frame after every cut on the contact sheet anyway.",
    "why": "A caption that stays on over the cut sits on the next person's body and reads as that person's words.",
@@ -8287,7 +8363,7 @@
    ]
   },
   {
-   "id": 354,
+   "id": 357,
    "stage": "voices",
    "rule": "On HappyWan, a returning speaker gets a 2 to 8 s clean voice sample from an approved, voice-isolated clip as Audio 2 or 3 (house comfy.py --dialogue). With the sample the clip voice stays within about 2 percent of the cast pitch.",
    "why": "Without a sample the model invents the timbre again in every clip and the same person sounds different from scene to scene.",
@@ -8306,7 +8382,7 @@
    ]
   },
   {
-   "id": 355,
+   "id": 358,
    "stage": "prompts",
    "rule": "A medium shot of a standing person puts the eyes at about 22 percent of the frame height, above the 1:1 crop, and the crop then centres on the chest. For the standing lead (the after reveal above all) plan headroom from the start: either frame her as a medium close-up, or give the shot 120 to 140 px of headroom with headroom_spans.py before the subtitles. A speaker who half rises needs about 60 px.",
    "why": "The 1:1 crop cut the lead's forehead on her reveal and showed mostly neckline, which is also the Meta risk of this look.",

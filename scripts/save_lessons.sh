@@ -6,6 +6,8 @@ cd "$(git rev-parse --show-toplevel)" || exit 1
 L=.claude/skills/drama-lessons
 msg="${1:?usage: scripts/save_lessons.sh \"<AD_CODE>: <what was learned>\"}"
 PY=python3; python3 -c 'import sys; sys.exit(sys.version_info < (3, 8))' 2>/dev/null || PY=~/.claude/oglasi-venv/bin/python3
+# Pointers that no longer point anywhere (a rule, lesson, script or section that is named but gone). Never stops the save.
+[ -f scripts/lint_skill.py ] && { $PY scripts/lint_skill.py 2>/dev/null | grep '^WARN' || true; }
 
 git add -A -- "$L"
 if ! git diff --cached --quiet -- "$L"; then
