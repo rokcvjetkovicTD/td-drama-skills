@@ -1,0 +1,59 @@
+"""The clean voice of a generated clip: ElevenLabs voice isolation of the clip's own sound, put back in sync.
+
+Why (editor, 2026-12-16, C20_NAN_EN rough cut v2: a constant hiss like TV static, voices of poor quality): the demucs
+voice stem keeps residue of the sound HappyWan adds, and any room tone mixed in before the team's TV dialogue treatment
+is pumped up between the words by its compressor. The isolated voice is the clip's own voice (same speaker, same timing)
+with nothing between the words; ambience is added only after the treatment, in the edit.
+
+    python3 voice_iso.py <clip_id> <raw.mp4> [--mute a-b ...]      run from the ad folder
+        -> tmp/iso/<clip_id>_iso.mp3 (cached answer of the service) and raw/<clip_id>_clean.mp4 (picture + clean voice)
+
+--mute a-b   seconds of the voice to silence (a doubled word, an extra syllable), with 20 ms fades.
+The isolated track comes back a few milliseconds late: the lag against the raw sound is measured and taken out.
+The key goes in the header from ELEVENLABS_API_KEY; in a cloud session the proxy replaces a dummy value.
+Prints the level of the voice, the floor between loud parts and the lag. Costs ElevenLabs credits by the minute of sound."""
+import os, subprocess, sys
+import numpy as np
+from scipy.io import wavfile
+
+cid, raw = sys.argv[1], sys.argv[2]
+mutes = []
+a = sys.argv[3:]
+while a:
+    x = a.pop(0)
+    if x == "--mute":
+        while a and not a[0].startswith("--"):
+            s, e = a.pop(0).split("-"); mutes.append((float(s), float(e)))
+SR = 48000
+def load(p):
+    return np.frombuffer(subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", p, "-vn", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout, np.float32).copy()
+os.makedirs("tmp/iso", exist_ok=True)
+iso = f"tmp/iso/{cid}_iso.mp3"; src = f"tmp/iso/{cid}_src.wav"
+subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", raw, "-vn", "-ac", "2", "-ar", "48000", "-c:a", "pcm_s16le", src], check=True)
+stamp = f"tmp/iso/{cid}_src.txt"; sig = f"{os.path.getsize(src)}"
+if not (os.path.exists(iso) and os.path.exists(stamp) and open(stamp).read() == sig):
+    key = os.environ.get("ELEVENLABS_API_KEY") or "proxy-injected"
+    code = subprocess.run(["curl", "-sS", "-m", "900", "-o", iso, "-w", "%{http_code}", "-X", "POST", "https://api.elevenlabs.io/v1/audio-isolation",
+                           "-H", "xi-api-key: " + key, "-F", f"audio=@{src};type=audio/wav"], capture_output=True, text=True).stdout.strip()
+    if code != "200": sys.exit(f"voice isolation failed: HTTP {code} {open(iso, 'rb').read()[:300]!r}")
+    open(stamp, "w").write(sig)
+r, v = load(raw), load(iso)
+# lag of the isolated track against the raw sound, from the loudest 6 s
+n = min(len(r), len(v)); H = SR // 10
+env = np.array([np.sqrt(np.mean(r[i:i + H] ** 2)) for i in range(0, n - H, H)])
+k = int(np.argmax(np.convolve(env, np.ones(60), mode="valid"))) if len(env) > 60 else 0
+s0, s1 = k * H, min(k * H + 6 * SR, n); M = SR // 10
+seg = r[s0:s1]; ref = np.pad(v, (M, M))[s0:s1 + 2 * M]
+cc = np.correlate(ref[::4], seg[::4], "valid"); lag = (int(np.argmax(cc)) * 4) - M          # samples the isolated track is late
+v = v[lag:] if lag > 0 else np.pad(v, (-lag, 0))
+v = np.pad(v, (0, max(0, len(r) - len(v))))[:len(r)]
+for a_, b_ in mutes:
+    i0, i1, f = int(a_ * SR), int(b_ * SR), int(0.02 * SR)
+    v[i0 - f:i0] *= np.linspace(1, 0, f); v[i0:i1] = 0; v[i1:i1 + f] *= np.linspace(0, 1, len(v[i1:i1 + f]))
+v = v + np.random.default_rng(0).normal(0, 10 ** (-90 / 20), len(v)).astype(np.float32)        # never exact digital silence (the AAC encoder hangs on it)
+wav = f"tmp/iso/{cid}_voice.wav"; wavfile.write(wav, SR, (np.clip(v, -1, 1) * 32767).astype(np.int16))
+out = f"raw/{cid}_clean.mp4"
+subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", raw, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", out], check=True)
+db = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)
+fr = np.array([db(v[i:i + H]) for i in range(0, len(v) - H, H)])
+print(f"{out}: voice {np.percentile(fr, 90):.0f} dB at its loud parts, {np.percentile(fr, 10):.0f} dB between them, lag taken out {lag / SR * 1000:.0f} ms" + (f", muted {mutes}" if mutes else ""))

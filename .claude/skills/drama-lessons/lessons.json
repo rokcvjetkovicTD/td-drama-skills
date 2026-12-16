@@ -7936,7 +7936,7 @@
   {
    "id": 337,
    "stage": "edit",
-   "rule": "A voice-over clip between dialogue clips keeps the clip's own generated room sound (music, crowd, room) under the dry ElevenLabs voice-over: clip sound at about 0.4, the voice-over at full level, mixed before finish_clip.sh. Never lay a voice-over on a silent picture between two clips that have room sound.",
+   "rule": "Finish every HappyWan clip with scripts/finish_wan.sh <clip_id> <raw.mp4> <first> <last> <tail> [<ambience.mp3> [under dB]] [-- --mute a-b]: it cleans the clip's own voice with ElevenLabs voice isolation (voice_iso.py, lag measured and taken out, optional muted spans), runs the team's finish_clip.sh on the voice alone, applies headroom to the shots listed in tmp/<clip_id>_headroom.json, burns TV subtitles with subs_tv.py and runs the voice, subtitle, 1:1 and speech checks. clips/<clip_id>.mp4 stays voice only for the edit; with an ambience file a review copy out/<clip_id>_review.mp4 gets the ambience laid clean after the treatment. For a silent clip pass first line 0. Never a room tone before the treatment and never an amplified quiet-room file (see the sound order lesson).",
    "why": "A voice-over on silence drops out of the scene: the editor hears the cut as a hole between its neighbours.",
    "status": "candidate",
    "seen": 1,
@@ -7950,6 +7950,9 @@
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S03 in rough cut v7 (picture only + voice-over): editor: 'S03 je VO ampak se ne povezuje z ostalimi rezi, VO ohrani ampak samo povezi s tiho muziko ozadja'. Rebuilt as raw/S03_t1.mp4's own hall sound x0.4 + the new take's lines 14-15; SPEECH OK, v8."
     }
+   ],
+   "history": [
+    "A voice-over clip between dialogue clips keeps the clip's own generated room sound (music, crowd, room) under the dry ElevenLabs voice-over: clip sound at about 0.4, the voice-over at full level, mixed before finish_clip.sh. Never lay a voice-over on a silent picture between two clips that have room sound."
    ]
   },
   {
