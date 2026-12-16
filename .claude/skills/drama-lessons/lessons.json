@@ -1,5 +1,5 @@
 {
- "next_id": 378,
+ "next_id": 379,
  "lessons": [
   {
    "id": 1,
@@ -8871,6 +8871,25 @@
      "date": "2026-12-16",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN, task t_mrqq9zcw: final 331.6 s, 128 shots (23 generations with prompts), 3 flags for kept blemishes; answered video 7 on Drive, strip of 128 pictures accepted, 20 layer files sent, recipe accepted ('Video 7 has its edit')."
+    }
+   ]
+  },
+  {
+   "id": 378,
+   "stage": "qa",
+   "rule": "A narration (voice-over) line laid in the edit is checked against the SCRIPT words, never against the scene audio cut from the same take: transcribe the finished clip and compare it with the line's text. ElevenLabs' segment marks are not the line's ends; picture_fit.py --vo now takes each line from its spoken words out to the silence and prints NOTE or WARN when the segment disagrees.",
+   "why": "The speech check compared the clip with an audio that was cut the same wrong way, so a cut-off sentence passed as SPEECH OK.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S08: the take's segment for line 36 ended after 'Noch sechs Wochen'; 'bis zum Winterball' was missing in rough cuts v9 to v17 until the editor heard it. Re-laid from the take's 10.12 to 12.20 s; picture_fit.py --vo fixed."
     }
    ]
   }

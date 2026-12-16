@@ -406,6 +406,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L356] *Candidate*: A subtitle never hangs over into the next shot: when a line runs late and its caption would cross a picture cut by up to 0.6 s, the caption ends two frames before the cut. subs_tv.py does this by itself (scene detection on the un-subtitled file); look at the first frame after every cut on the contact sheet anyway.  
   Why: A caption that stays on over the cut sits on the next person's body and reads as that person's words.  
   Seen 1x (C20_NAN_EN); last: C20_NAN_EN S06a1: HappyWan spoke line 46 0.8 s late, its caption stayed 0.5 s on Claire's silent reaction shot, and 'wow.' stayed on Nan; after the change the captions end at 8.04 and 12.13 s, cuts at 8.12 and 12.21 s.
+- [L378] *Candidate*: A narration (voice-over) line laid in the edit is checked against the SCRIPT words, never against the scene audio cut from the same take: transcribe the finished clip and compare it with the line's text. ElevenLabs' segment marks are not the line's ends; picture_fit.py --vo now takes each line from its spoken words out to the silence and prints NOTE or WARN when the segment disagrees.  
+  Why: The speech check compared the clip with an audio that was cut the same wrong way, so a cut-off sentence passed as SPEECH OK.  
+  Seen 1x (C20_TRAKTOR_DE); last: C20_TRAKTOR_DE S08: the take's segment for line 36 ended after 'Noch sechs Wochen'; 'bis zum Winterball' was missing in rough cuts v9 to v17 until the editor heard it. Re-laid from the take's 10.12 to 12.20 s; picture_fit.py --vo fixed.
 
 ## Sound and edit
 - [L282] **Confirmed**: Mark every time jump of a transformation story with a small caption in the edit ('WOCHE 3': a dark pill, white letter-spaced Inter SemiBold, about 1.9 s with 0.25 s fades, at about 23 percent height inside 1:1, or below the face at about 50 percent when the face sits high); without it the after-face reads as a new actor.  
