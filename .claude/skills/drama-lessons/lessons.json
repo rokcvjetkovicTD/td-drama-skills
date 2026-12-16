@@ -1,5 +1,5 @@
 {
- "next_id": 381,
+ "next_id": 382,
  "lessons": [
   {
    "id": 1,
@@ -6791,9 +6791,10 @@
    "rule": "Mark every time jump of a transformation story with a small caption in the edit ('WOCHE 3': a dark pill, white letter-spaced Inter SemiBold, about 1.9 s with 0.25 s fades, at about 23 percent height inside 1:1, or below the face at about 50 percent when the face sits high); without it the after-face reads as a new actor.",
    "why": "A review read S13 to S14 as a recast and the ring scene as minutes after Michael's speech; the editor said yes to captions.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_EHEVERTRAG_DE"
+    "C20_EHEVERTRAG_DE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -6801,6 +6802,11 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20 EHEVERTRAG RC v3: Woche 2 (S13 18.75 s), Woche 3 (S14, below Jens's face), Woche 4 (S15), Woche 6 (S17); editor 2026-12-14: 'dodaj napise tednov'"
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: the brief allows on-screen text only for its supplied card EIGHT WEEKS LATER; asked at stage 1 whether the six-week jump before the mirror gets its own caption; editor 2026-12-16: 'Da, majhen napis'. Our caption rule holds over a brief that supplies only some of the cards."
     }
    ]
   },
@@ -8940,6 +8946,25 @@
      "date": "2026-12-16",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN, task t_fzxi85a5: brief 'clearly overweight, a round, hard belly under a festive jumper'; editor 2026-12-16: 'naše pravilo za trebuh'."
+    }
+   ]
+  },
+  {
+   "id": 381,
+   "stage": "script",
+   "rule": "A pay-off the script only tells in words (he came for his last boxes and could not stop looking at her) is proposed at stage 1 as a short silent cut-in under that line, about 2 s, with its extra place named; it is an invented shot, so it waits for the editor's yes.",
+   "why": "A reference that never shows the pay-off leaves the story without its last picture; the viewer who stayed for the hook wants to see the husband's face.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN, line 54 ('He stood at the door and couldn't stop looking at me'): the reference never shows the husband after the corridor; proposed James at the front door with his last box; editor 2026-12-16: 'Da, tih vrez'."
     }
    ]
   }
