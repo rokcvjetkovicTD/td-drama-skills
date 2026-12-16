@@ -1,5 +1,5 @@
 {
- "next_id": 384,
+ "next_id": 385,
  "lessons": [
   {
    "id": 1,
@@ -9032,6 +9032,25 @@
      "date": "2026-12-16",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN: variants of Sarah_before as Seedream edits (0.043 USD each): cardigan clean; jumper and sports top showed the right profile as a ball; the wine-red dress over a top showed a ball from the front and both sides while its back view (open V, top visible) was exactly right. Panels covered locally with PIL; result on clips not yet seen."
+    }
+   ]
+  },
+  {
+   "id": 384,
+   "stage": "voices",
+   "rule": "Shortlist library voices from the whole pool, not from search words: page through shared-voices by language, accent, gender and age (page_size 100, no 'search' text), keep only category professional and the exact accent on our side, drop service and regional voices by their descriptions, then download every candidate's preview and measure it. For a character in her seventies look in the descriptions (older, mature, senior): the age filter 'old' holds almost no professional British women.",
+   "why": "A 'search' phrase returned no voices or mixed in high_quality and foreign-accent voices although category=professional was sent, so a clean professional voice is missed or a wrong one shortlisted.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN, UK cast: 'search' phrases gave 0 to 30 mixed results; the pool by gender and age gave 972 professional British voices (1 female 'old'); 74 previews measured, 18 shortlisted with noise floors from -76 to -91 dB. Previews on api.us.elevenlabs.io fetched from api.elevenlabs.io (L349)."
     }
    ]
   }
