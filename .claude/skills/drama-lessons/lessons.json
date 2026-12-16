@@ -1,5 +1,5 @@
 {
- "next_id": 373,
+ "next_id": 375,
  "lessons": [
   {
    "id": 1,
@@ -8744,6 +8744,44 @@
      "date": "2026-12-16",
      "ad": "C20_LEITER_DE",
      "text": "Editor, 2026-12-16, C20_LEITER_DE I1a (box hand-over at the van): 'naj se roke ne dotaknejo ob predaji skatle, da se izognemo napacni generaciji'"
+    }
+   ]
+  },
+  {
+   "id": 373,
+   "stage": "edit",
+   "rule": "A brief's animated mechanism cut-ins (water under the skin around the eyes and chin, draining away) can be made free in the edit: a still of the lead's approved face, its landmarks from drama-ad's face model, soft light-blue glow blobs screen-blended under the eyes and chin with a slow moving shimmer and a slow push-in, 2.4 to 3 s per insert (pooled, appearing, cream on top, draining down, gone), laid as cutaways over the explainer's lines on the clean clip before finish_clip so the subtitles stay on top. Opaque white or saturated glow reads as make-up; keep it soft and bluish.",
+   "why": "A generated cut-in would cost money and risk a see-through-skin Meta fault; painted wrong, the overlay looks like a bruise or white paint.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_LEITER_DE",
+     "text": "C20_LEITER_DE rough cut v2: M1 to M5 (tmp/mech/mech.py) over B06 lines 69, 71, 73 and B07 lines 78, 80; first versions read as white paint, then as bruises"
+    }
+   ]
+  },
+  {
+   "id": 374,
+   "stage": "tools",
+   "rule": "An overlay or insert laid into a clip with ffmpeg must sit on the 24 fps frame grid and end exactly on the clip's own shot change: start it at a whole frame (k/24), hold its last frame (tpad clone) when it is shorter than the gap, and run flash_check.py on the clip afterwards; every gap between an insert and a cut leaves a 1 to 11 frame flash.",
+   "why": "Off-grid starts and inserts shorter than their slot left five short shots in rough cut v2 (B06 7 and 11 frames, B10 11 frames, B11 1 frame, I1a 1 frame), each found only after a full rebuild.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_LEITER_DE",
+     "text": "C20_LEITER_DE 2026-12-16: X2 drain, M3 cream, the B10 mirror patch, the B11 crop window and the I1a hand-over splice"
     }
    ]
   }
