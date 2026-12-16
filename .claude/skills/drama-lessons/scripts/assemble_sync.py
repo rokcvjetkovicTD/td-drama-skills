@@ -80,6 +80,10 @@ for bd in edl.get('beds', []):
     env[:fi] = np.linspace(0, 1, fi); env[-fo:] = np.linspace(1, 0, fo)
     i0 = int(a0 * SR); duck = 10 ** (-bd.get('duck', 5) * speech[i0:i0 + L] / 20)
     fx[i0:i0 + L] += bed * env * duck * act * 10 ** (bd['db'] / 20)
+if os.environ.get('ASM_STEMS'):   # stems for the editor's recipe (td_edit): the clips' own sound and everything the edit added, on one scale
+    from scipy.io import wavfile as _w
+    for _n, _x in (('dia', dia), ('fx', fx)):
+        _w.write(f"{os.environ['ASM_STEMS']}_{_n}.wav", SR, _x[:int(total * SR)].astype(np.float32))
 mix = dia + fx; mix = mix[:int(total * SR)]; mix = mix / np.max(np.abs(mix)) * 0.8
 subprocess.run(['ffmpeg','-v','error','-y','-f','f64le','-ar',str(SR),'-ac','1','-i','-','-i',os.path.join(TMP, 'asm_v.mp4'),
   '-filter_complex','[0:a]loudnorm=I=-16:TP=-1.5:LRA=9,aformat=channel_layouts=stereo[a]','-map','1:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-shortest',out],input=mix.tobytes(),check=True)
