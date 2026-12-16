@@ -1,5 +1,5 @@
 {
- "next_id": 366,
+ "next_id": 367,
  "lessons": [
   {
    "id": 1,
@@ -8572,6 +8572,25 @@
      "date": "2026-12-16",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN L06 Christmas table: S06a1 (14 s, 6 cuts), S06a2 (23 s, 12 cuts, all within 0.1 s of the storyboard, pouch insert matching the reference), S06b (12 s, 5 cuts): speech check clean on a2 and b, voices within 7 percent, first takes used. A person at the left head of the table would have turned her back to the camera to look at the door, so the reacting people sit on the far side."
+    }
+   ]
+  },
+  {
+   "id": 366,
+   "stage": "edit",
+   "rule": "The narrator block is built with scripts/vo_block.py from a shot list (file, in, out): silent pictures cut frame-exact to the dry take's length, the take alone as sound, TV subtitles from the take's own character times (takes/VO.json). Do not time pictures or captions on take_align's line times for a long narrator take: measure where the voice starts (level of the take) or use the character times.",
+   "why": "take_align's line starts for the narrator were up to 0.7 s off the sound, so pictures and captions planned on them would have run ahead of the words.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN: VO take 76.9 s; align.json said line 59 starts 12.42 and line 62 starts 24.66, the voice starts at 11.95 and 25.25 (level of the take; the character times agree within 0.05 s). Block of 78 s: 33 shots (21 reused silent moments of the dialogue clips, 12 from six new silent clips), 0 flashes, faces and 24 captions inside 1:1."
     }
    ]
   }
