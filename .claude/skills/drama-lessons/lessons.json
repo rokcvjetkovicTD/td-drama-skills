@@ -1,5 +1,5 @@
 {
- "next_id": 383,
+ "next_id": 384,
  "lessons": [
   {
    "id": 1,
@@ -8999,6 +8999,25 @@
   },
   {
    "id": 382,
+   "stage": "workflow",
+   "rule": "In automatic mode do not build and send a rough cut after every generation or regeneration: finish and check each clip, append it to the edit list, report the checks in a few lines and go on. Build a rough cut only at a milestone (a whole act or all clips done), when the editor asks, or when a fix must be heard or seen in context. Prepare the remaining clips in as large a priced batch as continuity allows, so one yes covers many jobs.",
+   "why": "The editor wants the work to run autonomously; a rough cut per clip costs time and makes them review the same minutes again.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE, editor 2026-12-16 after rough cuts v17, v18, v19 came one per small batch: 'nerabiš delat rough cuta po vsaki ponovni generaciji, poskušamo doseči avtonomnost'."
+    }
+   ]
+  },
+  {
+   "id": 383,
    "stage": "characters",
    "rule": "Check both side profiles on EVERY outfit variant of an overweight lead, not only on the base sheet: a thinner or tighter top (a jumper, a sports top, a dress that is too small) brings the forward ball back in a profile the pyjama version only hinted at. Fix it for free: cover the bad profile panel on that sheet with the backdrop colour (keep the untouched file) and pass the covered sheet; for a dress that is too small keep only the back view and the portraits and stage the scene from behind and from the shoulders up.",
    "why": "The model reads the body from every panel of the sheet it gets; one domed profile panel is enough to bring the pregnant look into full-body shots, and every paid edit of a variant costs again.",
