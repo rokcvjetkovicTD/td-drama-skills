@@ -36,6 +36,14 @@ Load order for a drama ad: `drama-lessons/SKILL.md` first (its standing step 1),
 `comfy-router/SKILL.md` once before the first generation. `docs/MAP.md` lists which file to open at which stage;
 drama-lessons' "What to read when" table is the authority for stages, so do not read whole folders.
 
+At the start of every stage, and again after a context summary, print that stage's card:
+
+    python3 .claude/skills/drama-lessons/scripts/stage.py <stage 0..10>
+
+It shows the thinking order, the ad's look, the stage's standing steps, its rules, the sections to open and its
+lessons (confirmed first), read from the skill at that moment. With this many rules, work from the card and from the
+scripts' WARN lines, not from memory.
+
 **What wins when files disagree** is defined once, at the top of `drama-lessons/SKILL.md`. Do not restate or
 reorder it anywhere else.
 
@@ -53,7 +61,9 @@ reorder it anywhere else.
 - If the push to `main` is refused, the script pushes a branch instead and prints a link: give it to the editor to
   merge. Any `FAIL` line: tell the editor before the session ends.
 - Changes to the rulebook, the standing steps or reference files of drama-lessons follow the same path, with a commit
-  message saying which rule and why (`R12: ...`, `standing step 6: ...`).
+  message saying which rule and why (`R12: ...`, `standing step 6: ...`). `save_lessons.sh` runs
+  `scripts/lint_skill.py` first and prints a WARN for every pointer that no longer points anywhere (a rule, lesson,
+  script or section that is named but gone): fix your own, tell the editor about the rest.
 - Team skills: never edit them here. When the team publishes a new version, the update comes in one commit with
   `scripts/sync_team_skills.sh` (see `docs/CONTINUITY.md`). If a lesson says a team file is wrong, write a lesson
   and tell the editor; the team fixes its own skill.

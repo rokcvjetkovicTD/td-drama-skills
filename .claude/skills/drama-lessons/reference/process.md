@@ -154,12 +154,13 @@ drives the editor's open Blender and is only for adjusting a built set live and 
 - Engagement cut without asking, picture and edit only: trim silences before first words (Seedance often starts 2 to
   3 s late), tighten gaps that are not dramatic pauses, drop dragging tails, cut on words, start shots on a closer
   moment, reorder shots inside a scene. Never script words, never faster speech. Say in one line what was cut.
-- No music source is approved yet (R31). To research after the first two ads: Meta Sound Collection, a business
-  licence (Epidemic Sound Business, Artlist Max Business), ElevenLabs Music only with written confirmation for ads,
-  ACE-Step. Never YouTube, TikTok sounds or unlicensed tracks.
-- Until then deliver without music, write `music_cues.json` after picture lock (a lift under the hook, a low bed under
-  the problem, warm under the result, up under the last shot) and note in report.md that music waits. Later:
-  `scripts/music_mix.py out/<cut>.mp4 <music> out/<cut>_music.mp4 music_cues.json`, source and licence in report.md.
+- Music source: ElevenLabs Music (editor, 2026-12-14, R31), made after picture lock, priced and asked before
+  generating (recipe below, L208). Any other source (Meta Sound Collection, a business licence such as Epidemic Sound
+  Business or Artlist Max Business, ACE-Step) only with the editor's yes. Never YouTube, TikTok sounds or unlicensed
+  tracks.
+- Write `music_cues.json` after picture lock either way (a lift under the hook, a low bed under the problem, warm
+  under the result, up under the last shot). Mix with `scripts/music_mix.py out/<cut>.mp4 <music>
+  out/<cut>_music.mp4 music_cues.json` or music_sections_example.py (below); source and licence in report.md.
 
 - Pace pass when the drama drags (L201): pace_scan.py lists pauses, leads, tails and long stills; sort each pause by its
   frames: dead air (cut to 0.3 to 0.8 s), tension (keep the face after a hit, the breath before a decision), scene end
@@ -282,6 +283,9 @@ people (checklist 3, decision log), so it waits for Luka's yes; the editor asked
 run it as test T12 on one location (set its status to open in test_bench.json) before it becomes a rule.
 
 ## 10. Comfy through Command Center (R42)
+- What the house script can make changes with Command Center: the start text of the day and `python3 comfy.py` say
+  it, and they win over the dated notes below (on 2026-12-16 the start text says it makes clips with sound and
+  spoken clips in lip sync from a job's "audio").
 - Every Comfy call goes through Command Center (https://command-center.tasty-dose.com/api/aicc/comfy/<task>/) with the
   TD key from the environment (header X-TD-Key, never printed or written, never a Comfy key, never api.comfy.org).
 - Start every ad chat with the check in the repo CLAUDE.md (locally also ~/.claude/CLAUDE.md) (curl the /api/aicc/start address). No 200: generate

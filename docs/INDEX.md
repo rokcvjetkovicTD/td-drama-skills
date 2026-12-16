@@ -96,16 +96,19 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `SKILL.md` | Our own additions to the team's drama-ad skill, with the core rulebook for drama ads, the standing steps our editors add on top of the team skill (for example n |
 | `lessons.json` |  |
 | `lessons.md` | Drama ad lessons |
+| `assets/after_benchmark.jpg` |  |
 | `assets/shot_builder.html` |  |
+| `reference/after_sheet_example.txt` |  |
 | `reference/animated.md` | Animated dramas (3D animated feature-film look) |
 | `reference/blocking_template.md` | Location plan: space, cameras, movement, shots (one file per location visit) |
-| `reference/craft.md` | Craft: hook, characters, shots, light, performance, prompt fixes, rhythm, review |
+| `reference/craft.md` | Craft: hook, characters, shots, light, performance, prompt fixes, rhythm, review, the look of one ad |
 | `reference/process.md` | Process: figures, sources, references, Blender sets, reference videos, coverage, edit, tool fixes |
 | `reference/product_and_policy.md` | Product, Meta policy and filter rules |
 | `reference/risky_words.json` |  |
 | `reference/set_example.json` |  |
 | `reference/test_bench.json` |  |
 | `reference/archive/` | old versions, never read during an ad |
+| `scripts/arc_sheet.py` | Arc sheet: the whole cut as pictures, to read the ad's look without sound (R46, craft.md 9, standing step 8). |
 | `scripts/assemble_sync.py` | TV-drama assembly: trims each clip, hard cuts on picture, continuous room tone per location |
 | `scripts/auto_swap.py` | Prepare (and run) word swaps for every word qa_gate calls a REAL ERROR in a raw clip. |
 | `scripts/bag_fix.py` | Remove the handbag from a locked-off shot: the cleaned still (Seedream edit of one frame) is put back only where it |
@@ -120,15 +123,19 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/continuity_pair.py` | Continuity between clips (standing step 8, reference/process.md section 6): for every pair of consecutive |
 | `scripts/emotion_check.py` | Emotion check of the dialogue tags before the takes are recorded (reference/craft.md section 5). |
 | `scripts/f0_low.py` | Median pitch of a span by autocorrelation inside a given range (for low male voices the usual estimate jumps an octave). |
+| `scripts/finish_wan.sh` | Finish one HappyWan clip the way the editor decided (rule R45; lessons on the HappyWan voice, TV subtitles and sound order): |
 | `scripts/flash_check.py` | Flash frames in a cut: finds shots shorter than <min frames> (default 12 = 0.5 s) in an assembled video. |
 | `scripts/focus_check.py` | Check a focus pull (rack focus, craft.md section 3, R44): does sharpness move from target A to target B, and when? |
 | `scripts/headroom.py` | More headroom in a shot whose head sits too high for the 1:1 crop: the picture moves down by <px>, the band on top |
+| `scripts/headroom_spans.py` | Headroom on some shots of a clip's un-subtitled file, before the subtitles are burned (R25: every face inside 1:1). |
 | `scripts/hf_prompt.py` | Higgsfield version of a clip prompt: its guide forbids @tags; references are named by attachment order. |
 | `scripts/hf_put.py` | Upload local files to Higgsfield presigned URLs without retyping them. |
 | `scripts/hook_pick.py` | Hook pick (standing step 3, reference/craft.md section 1): list every complete sentence of the script as a |
 | `scripts/insert_pics.py` | insert_pics.py <clip> t0:t1:SRC:src_t0 [...]: picture-only inserts into tmp/<clip>_TV.mp4 (sound stays), frame exact. |
 | `scripts/insert_word.py` | Insert a short word of the approved take into a SILENT gap of a clip (a word the model left out). |
 | `scripts/lesson.py` | Lessons store for drama ads. Source: ../lessons.json; readable copy: ../lessons.md (rewritten on every change). |
+| `scripts/match_luma.py` | Even out a generated shot's exposure to a target mean luma, frame by frame (gamma per frame, smoothed), sound kept. |
+| `scripts/mix_bed.py` | Mix music and stings under a finished clip so the voice always wins (C20_NAN_EN, L323). |
 | `scripts/mk_music_example.py` | Music for C20_TAILLE with ElevenLabs Music (editor chose this source on 2026-12-10), three instrumental tracks whose |
 | `scripts/music_mix.py` | Music as the last layer (standing step 9, reference/process.md section 7). The ad is cut and mixed without |
 | `scripts/music_sections_example.py` | Lay the three ElevenLabs music tracks under the cut (run from the ad folder): |
@@ -139,6 +146,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/pace_subs_fix_example.py` | After mk_pace.py: move subtitles that sit below the 1:1 crop up to y=1467 and burn them again on the paced file |
 | `scripts/patch_match.py` | Word swaps that cannot be heard: match the ElevenLabs word to the voice Seedance gave the speaker in this clip, |
 | `scripts/phoneme_fix.py` | Repair ONE sound inside a word with the speaker's own sound from the same clip (pitch, tone and loudness of the |
+| `scripts/picture_fit.py` | Lay our ElevenLabs take UNTOUCHED on a HappyWan clip and move the PICTURE to it (editor, C20: the voice is never |
 | `scripts/preflight.py` | Preflight: find the problems that caused regenerations BEFORE a clip is generated (standing step 6, rule R17). |
 | `scripts/ref_crops.py` | Location references for every camera setup, cut from one 16:9 master still (standing step 4, |
 | `scripts/roughcut.py` | Rough cut for the editor's review, in one step (run from the ad folder): |
@@ -148,12 +156,20 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/slit_scan.py` | Slit-scan: see camera shake with your own eyes before steadying a shot. |
 | `scripts/sound_profile.py` | Sound profile of a stretch of speech in 20 ms steps: level, spectral centroid, voicing and pitch. |
 | `scripts/splice_patch.py` | Splice a regenerated patch shot over a span of a clip's _TV file, picture only, aligned to the clip's own speech. |
+| `scripts/stage.py` | Stage card: everything one stage of a drama ad needs, in one print (standing step 2). |
 | `scripts/steady_shots.py` | Steady the camera of chosen shots of a clip without generating again: the background of each shot is tracked |
 | `scripts/subs_11_check.py` | Check that every burned-in subtitle of a finished clip sits fully inside the 1:1 view (and the 4:5 view). |
 | `scripts/subs_bold.py` | Bold reference-style subtitles for a finished clip (editor's choice B, C20_DRESS_EN, 2026-12-14; lesson in lessons.json). |
 | `scripts/subs_fix.py` | Move subtitles that sit below the 1:1 crop up to y=1467 and split a two-line one into two single lines at the |
+| `scripts/subs_tv.py` | TV-style subtitles (the team's style) retimed to the words spoken in the clip, inside 1:1 and fitted to the width. |
 | `scripts/swap_audit.py` | Audit of word swaps: does every swapped stretch still sit at the speaker's own pitch? |
+| `scripts/take_pitch.py` | Median pitch of every line and every speaker in one ElevenLabs dialogue take (takes/<take>.json voice segments). |
 | `scripts/take_vs_clip.py` | Raw clip against its take, before finish_clip: words with times, cuts, and each speaker's voice. |
 | `scripts/test_bench.py` | Test bench: turn an untested technique into a lesson with a cheap A/B pair (process.md section 9). |
 | `scripts/voice_check.py` | Voice check: does each speaker in a finished clip still sound like their cast voice? |
+| `scripts/voice_continuity.py` | Is each character's voice the same from clip to clip? voice_check.py compares a clip with its own scene audio, so it |
+| `scripts/voice_fit.py` | Give a generated clip the natural voices of our ElevenLabs take, fitted phrase by phrase to the clip's own speech. |
+| `scripts/voice_iso.py` | The clean voice of a generated clip: ElevenLabs voice isolation of the clip's own sound, put back in sync. |
+| `scripts/voice_swap.py` | Replace the voices of a generated clip with the cast's ElevenLabs voices, keeping the clip's own performance. |
+| `scripts/wan_body.py` | HappyWan body from a clip's Seedance-style body (editor, 2026-12-14: video only on HappyWan, L281). |
 | `scripts/wordpatch_at.py` | Word swap at given times: the same method as drama-ad's wordpatch.py (Seedance background under the patch, length |

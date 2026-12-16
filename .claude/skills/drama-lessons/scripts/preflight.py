@@ -34,6 +34,7 @@ Checks, each from a failure we already paid for:
   sealed   nothing points at another clip ("previous clip", "as above", scene or clip numbers) unless an attached @image
   product  a frother without its reference image, a held product without the five-digit hand line, "reads the label"
   contin.  plan.json "continuity" states (glasses off, a bag handed over) restated in every clip of their range
+  look     the first clip of the ad (the pilot): plan.json "look" with a thesis, three to five rules and one break (R46)
 Prints WARN lines with the fix; 'PREFLIGHT OK' when nothing is found. Fix every WARN or say why it stays."""
 import json, os, re, sys
 
@@ -380,6 +381,15 @@ if cid == opening and rows:
     nw = len(re.findall(r"[\w'’-]+", s0))
     if nw > 15:
         W("hook", f"the opening sentence has {nw} words{' (a reading task)' if nw > 20 else ''}: '{s0[:70]}'; open on a shorter complete script sentence with a person and a conflict (hook_pick.py)")
+
+# ---- the ad's look (R46, craft.md 9): asked once, on the pilot, before the first clip fixes the picture ----
+if cid == next((c["id"] for l_ in plan["locations"] for c in l_.get("clips", [])), None):
+    lk = plan.get("look") or {}
+    miss = [k for k in ("thesis", "rules", "break") if not lk.get(k)]
+    if miss:
+        W("look", f"plan.json \"look\" has no {', '.join(miss)}: write the thesis, three to five rules and the one break before the pilot (R46, craft.md 9)")
+    elif not 3 <= len(lk["rules"]) <= 5:
+        W("look", f"plan.json \"look\" has {len(lk['rules'])} rule(s); three to five, each from one lever of craft.md 9")
 
 print("\n".join(warn) if warn else "", end="\n" if warn else "")
 print(f"{cid}: " + (f"PREFLIGHT {len(warn)} WARNING(S): fix them or say why they stay" if warn else "PREFLIGHT OK"))
