@@ -1,5 +1,5 @@
 {
- "next_id": 365,
+ "next_id": 366,
  "lessons": [
   {
    "id": 1,
@@ -7973,7 +7973,7 @@
    "stage": "edit",
    "rule": "A voice-over clip between dialogue clips keeps the clip's own generated room sound (music, crowd, room) under the dry ElevenLabs voice-over: clip sound at about 0.4, the voice-over at full level, mixed before finish_clip.sh. Never lay a voice-over on a silent picture between two clips that have room sound.",
    "why": "A voice-over on silence drops out of the scene: the editor hears the cut as a hole between its neighbours.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TRAKTOR_DE"
@@ -7984,6 +7984,11 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S03 in rough cut v7 (picture only + voice-over): editor: 'S03 je VO ampak se ne povezuje z ostalimi rezi, VO ohrani ampak samo povezi s tiho muziko ozadja'. Rebuilt as raw/S03_t1.mp4's own hall sound x0.4 + the new take's lines 14-15; SPEECH OK, v8."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "retired: Replaced by R45 and the sound-order lesson (editor 2026-12-16): the sound HappyWan generates is never kept, also not under a voice-over; a voice-over clip is the picture plus the dry take, and ambience and music are laid clean in the edit."
     }
    ],
    "history": [
@@ -8553,6 +8558,25 @@
      "date": "2026-12-16",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S12_t1 (28 s, 295.4 credits), editor agreed to the ready-made cup: the cup stays handle-free and silver in the hold, on the table and at the sip; pouch unchanged; SPEECH OK, Maria +2 %, Sabine 0 %."
+    }
+   ]
+  },
+  {
+   "id": 365,
+   "stage": "tools",
+   "rule": "Re-finishing a whole ad the R45 way: (1) dialogue clips: finish_wan.sh <clip> <raw> <first> <last> <tail>, with tmp/<clip>_headroom.json for shots whose eyes sit above 22.5 percent; (2) voice-over clips: the picture with the dry take only (picture_fit.py --vo, or mux the picture with the VO wav padded to the picture's length, never -shortest on a shorter wav), then finish_clip.sh and subs_tv.py --fresh; (3) a voice-over line over a dialogue clip: voice_iso.py first, mix the line into raw/<clip>_clean.mp4, then finish_clip.sh with the wider line range and subs_tv.py; (4) the edit list needs a room for every loc: a silent bed file (-90 dB noise) for interiors without a sound source. Isolation is cached per clip, so a second pass costs nothing.",
+   "why": "One script per case keeps fourteen clips identical; the cached isolation makes headroom and subtitle fixes free.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE 2026-12-16 (editor: 'da, zazeni izolacijo glasu za vse klipe'): 14 clips, 312.5 s of sound isolated, 167 credits for 10 s (about 1,000 a minute); every clip SPEECH OK or its known notes; floors between the words -49 to -87 dB; cut v13: car 48.6 dB, kitchens 66.5 dB between loud and quiet parts. S07 was first cut 0.6 s short by -shortest on the VO wav."
     }
    ]
   }
