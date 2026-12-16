@@ -199,16 +199,20 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   single frames around any join the editor names (L162).
 
 ## 8. Tool fixes (read only when a tool fails)
-- Word repair ladder (R27), each repair inaudible: (1) an almost-right word with a missing or wrong unvoiced ending
-  (Face-li for Facelift): keep the clip's vowels and replace only the unvoiced consonants (f, s, t, k, p) from the take
-  with `scripts/consonant_patch.py` (L132); (2) a word wrong by one sound (verladen for verlassen): replace only that
-  sound with the same speaker's own sound from the same clip with `scripts/phoneme_fix.py` (demucs stems of the raw
-  clip, donor = the same sound between the same vowels, 10 ms crossfades, cover the first 10 ms of a plosive release)
-  (L134); (3) a vowel is wrong: swap the whole word with `scripts/patch_match.py` (voice EQ from the speaker's lines in
-  the clip against the take, brightness pulled to the replaced word, pitch shifted to it by at most 2 semitones, then
-  wordpatch_at): ElevenLabs words are about 7 to 8 dB brighter above 3 kHz and at another pitch (L130). After any
-  repair: a tight transcription, and pitch and level compared with the original word. A word the model left out, with
-  silence where it belongs: `scripts/insert_word.py` puts the take's word into the gap in the speaker's voice.
+- Word repair ladder (R27; editor, 2026-12-16: the start text's order, never ElevenLabs audio over a generated
+  mouth), each repair inaudible.
+  - On-screen speech: (1) a cut; (2) a word wrong by one sound (verladen for verlassen) or with a missing or wrong
+    ending (Face-li for Facelift): rebuild it from the same speaker's own sounds in the same clip with
+    `scripts/phoneme_fix.py` (demucs stems of the raw clip, donor = the same sound between the same vowels, 10 ms
+    crossfades, cover the first 10 ms of a plosive release) (L134); (3) a short silent insert over the approved
+    sound; (4) a short patch clip (Repairs below); (5) a rewritten line once the editor approves it; (6) a whole take.
+  - Speech whose mouth is not on screen (voice-over with closed lips, a speaker with the back to the camera, a line
+    under a listening shot) may still take the word from the take: only its unvoiced consonants (f, s, t, k, p) with
+    `scripts/consonant_patch.py` (L132); a whole word with `scripts/patch_match.py` (voice EQ from the speaker's
+    lines in the clip against the take, brightness pulled to the replaced word, pitch shifted to it by at most 2
+    semitones, then wordpatch_at): ElevenLabs words are about 7 to 8 dB brighter above 3 kHz and at another pitch
+    (L130); a word the model left out, with silence where it belongs, with `scripts/insert_word.py`.
+  - After any repair: a tight transcription, and pitch and level compared with the original word.
 - Before finish_clip, `scripts/take_vs_clip.py <raw clip> <clip_id>` lists the clip's words with times, its cuts and
   each speaker's voice against the take: the fastest way to find a swapped word or a voice that changed.
 - faster_whisper: decode with ffmpeg to 16 kHz mono float32 and pass the numpy array; a file path fails
@@ -225,8 +229,8 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   before calling it a fail; the recogniser can skip a clip's opening segment.
 - First subtitle stretched because the recogniser missed a short opening word ("Aber?"): fix the times in the .ass,
   re-burn on `tmp/<id>_TV.mp4` with the team font dir, trim to the same length.
-- A short line Seedance speaks much faster than the take: swap the whole line, sped up with ffmpeg atempo (ratio =
-  take line length / clip line length), not 2 or 3 words.
+- A short line Seedance speaks much faster than the take, its mouth not on screen (R27): swap the whole line, sped up
+  with ffmpeg atempo (ratio = take line length / clip line length), not 2 or 3 words.
 - wordpatch.py cannot swap a unit that starts at the first word of the reference audio (empty patch): give the
   reference the previous line too and shift i1 and i2. A word it cannot find at all: `scripts/wordpatch_at.py` with
   times found by hand.

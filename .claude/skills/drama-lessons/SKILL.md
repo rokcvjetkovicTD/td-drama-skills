@@ -18,7 +18,10 @@ readable copy the script rewrites. Never edit either by hand.
 ## What wins when things disagree
 **This session first.** The editor's message in this chat wins on its own point; the price is still asked before
 every generation. Next comes Command Center's start text of the day (repo CLAUDE.md, section 1): its AICC team
-lessons "win over a skill's habit", ours included.
+lessons "win over a skill's habit", ours included, except on the points the editor decided for our rule
+(2026-12-16): the after look (R7, L359), story props with their own reference (R23, L360), the cold open with its
+freeze and replay (R29, L361) and the cup (product_and_policy.md 3, L362). On repairing a wrong word the editor
+chose the start text's rule (R27, L363).
 
 **Then this ladder; the higher line wins:**
 1. Money rules and 480p.
@@ -27,7 +30,8 @@ lessons "win over a skill's habit", ours included.
 4. Editor-confirmed exceptions. Each wins on its own point only, also over lines 2 and 3; everywhere else the
    ladder holds:
    - L28: urgency already in the script (R1).
-   - L59: word swap first (R27); the team decision log says regenerate first; exception pending Luka's agreement.
+   - L59: a word is repaired before a regeneration (R27); the team decision log says regenerate first; exception
+     pending Luka's agreement.
    - L62: the 10/10 after look (R6).
    - L78: local currency (R1).
    - L87: strong emotion at hits (R21).
@@ -38,18 +42,8 @@ lessons "win over a skill's habit", ours included.
 5. This rulebook and the other lessons.
 6. craft.md, with its toolbox ideas last.
 
-A new clash with a team rule: ask the editor and record the answer as a confirmed lesson.
-
-**Open clashes with the start text of 2026-12-16** (its AICC team lessons, numbered as on that day). Each waits for
-the editor's answer: ask before the first paid call that depends on it, record the answer as a confirmed lesson,
-then delete its row.
-| Point | Here | Start text |
-|---|---|---|
-| The after look | R7: a tight face crop of the before sheet plus a fresh prompt | 12: an edit of the approved sheet naming only what changes |
-| Story props | R23: every element the story depends on has its own reference image | 14: props are painted into the location image; only the product has its own reference |
-| Cold open | R29: a freeze, and the hook scene plays again in full | 21: each shot used once, no freeze frames |
-| A wrong word | R27: a whole ElevenLabs word when a vowel is wrong | 7 and 19: never an ElevenLabs take over the generated mouths; the speaker's own sounds, a patch clip, a rewritten line |
-| The coffee's cup | product_and_policy.md 3: the silver cup, nothing with a handle, plain coffee in a white paper cup | 17: Coffee 2.0 in a plain white opaque mug |
+A new clash with a team rule or with the start text: ask the editor before the first paid call that depends on it
+and record the answer as a confirmed lesson.
 
 ## Think in this order
 The method behind every decision, from the first read of the script to the last cut. It is how the rules are applied,
@@ -120,7 +114,7 @@ lesson (evidence in lessons.json), s = a step of the old SKILL.md, a file name =
 ### Checks (stage 7)
 - **R25.** After finish_clip run voice_check.py and subs_11_check.py: listen to any speaker over 12 percent and compare a character across clips; every subtitle sits inside 1:1 (21.9 to 78.1 percent of the height) and 4:5, or is moved up before the clip is shown. Every face also fits the 1:1 crop (editor 2026-12-14, our exception to the team's dropped 1:1 rule): crop_check.py clips/<id>.mp4 1:1 after every clip, a speaker's eyes or chin outside it is a visual fail; speakers' close shots are MCU (never a 'face filling the frame' CU), singles MWS, generous headroom in FRAMING without square or safe-zone words (team Never list). Measure each speaker's loudness and lift a quiet one with a voice-only gain (process.md 8). [s6, s7, L36, L38, L238, L241]
 - **R26.** Review every clip craft by craft and freeze every hit: the pain reads in one second with the sound off. A stoic face at a hit is a visual fail (craft.md 8). [s15, s19, L80, L87]
-- **R27.** Repair the cheapest way: the edit first, then a word swap for a word or a short phrase, and a regeneration only for picture faults or speech a swap cannot fix. Accept small deviations that do not hurt the story. A repair must be inaudible: an almost-right word gets only its unvoiced consonants from the take (consonant_patch.py), a word wrong by one sound gets the speaker's own sound from the same clip (phoneme_fix.py), a whole ElevenLabs word only when a vowel is wrong, matched in brightness and pitch (patch_match.py); compare pitch and level with the original (process.md 8). Our exception (L59): team decision log says regenerate first; exception pending Luka's agreement. A self-review list holds candidates: show the editor the place before any paid fix. Sound and patch-shot repairs follow process.md 8 (Repairs). [s12, L59, product_and_policy 6, L130, L132, L134, L168, L186, L187, L189, L203, L205, L209, L248, L259]
+- **R27.** Repair the cheapest way, in the start text's order (editor 2026-12-16, L363): a cut in the edit; a word rebuilt from the same speaker's own sounds in the same clip, matched in pitch and loudness (phoneme_fix.py); a short silent insert over the approved sound; a short patch clip with the scene's approved setup and references; a rewritten line once the editor approves it; a whole take last. Never lay ElevenLabs audio over a generated mouth, not a word and not a consonant: the generated speech stays. The take-based swap tools (wordpatch, wordpatch_at, patch_match, consonant_patch, insert_word, auto_swap) are only for speech whose mouth is not on screen: voice-over with closed lips, a speaker with the back to the camera, a line under a listening shot. Accept small deviations that do not hurt the story. A repair must be inaudible: compare pitch and level with the original (process.md 8). Our exception (L59): a word is repaired before a regeneration; the team decision log says regenerate first; exception pending Luka's agreement. A self-review list holds candidates: show the editor the place before any paid fix. Sound and patch-shot repairs follow process.md 8 (Repairs). [s12, L59, product_and_policy 6, L130, L132, L134, L168, L186, L187, L189, L203, L205, L209, L248, L259, L363]
 - **R45.** The voice in a finished clip meets the cast standard of R14: clean, clear, realistic, nothing between the words. It is the clip's own generated voice (HappyWan re-performs the take; the take is the guide and is never laid over the mouths), cleaned with voice isolation and sent alone through the team's TV dialogue treatment; ambience, rain, effects and music are laid clean afterwards, in the edit, never a generated quiet-room tone, music at least 15 dB under the voice. A returning speaker gets a clean 2 to 8 s solo sample from their first approved clip as an extra audio reference, as Command Center's HappyWan workflow says. `scripts/finish_wan.sh` does the clip; every rough cut is measured before it goes out (quiet parts of an interior at least 45 dB under the loud parts) and the editor listens on headphones, because a meter or a transcript cannot approve a voice. [L322, L339, L351]
 - **R28.** After every batch run continuity_pair.py and fill the continuity sheet (blocking_template.md 7). [s17]
 - **R38.** State changes (glasses off, a ring off, a bag handed over) are written once in plan.json "continuity" and restated in every clip of their range (process.md 6; preflight checks). Objects, leans and emotional beats continue across every cut, and a change of people or of state is shown on screen (process.md 6). [colleague's skill, L163, L200, L210, L256, L257, L264, L267]
@@ -183,8 +177,8 @@ subtitles show the script words, never lay the ElevenLabs track over Seedance, r
    `voice_check.py <clip_id>` and `subs_11_check.py <clip_id> [file.ass]` from the ad folder (R25). Also run drama-ad's
    `crop_check.py clips/<id>.mp4 1:1`: a speaker's eyes or chin outside 1:1 is a visual fail (R25, L238). Review craft by craft with every hit frozen (R26, craft.md 8); run focus_check.py on every
    focus pull and tick the QA list in
-   product_and_policy.md. Repair the cheapest way (R27); for a word wordpatch cannot find, use
-   scripts/wordpatch_at.py (process.md 8).
+   product_and_policy.md. Repair the cheapest way, never with ElevenLabs audio over a generated mouth (R27,
+   process.md 8).
 8. **After every batch** (stages 7 to 9). Run continuity_pair.py and fill the continuity sheet (R28). Build each rough cut with
    `python3 "<this skill's folder>/scripts/roughcut.py" edl.json out/<AD_CODE>_RoughCut_v<n>.mp4` (R33): it assembles
    frame-exact, checks flash frames and sync at every join, writes the labelled copy `..._oznake.mp4` (clip id and the
