@@ -1,5 +1,5 @@
 {
- "next_id": 386,
+ "next_id": 390,
  "lessons": [
   {
    "id": 1,
@@ -8721,7 +8721,7 @@
   {
    "id": 368,
    "stage": "edit",
-   "rule": "After voice isolation, check clip by clip which actions really lost their sound before adding any effect: play the finished clip (or measure the isolated track at the action's moment) and add a spot effect only where it is silent. Loud actions (a bench crack, a clap, a cup set down) often survive the isolation; soft ones (a door, slippers on a floor, a blanket) and everything in a clip that is finished as picture plus dry voice-over do not. Make the missing ones with drama-ad's el_sfx.py with a concrete description, lay each hit on the picture's own moment (frames with burned-in times), set the level in the edit list, and judge it inside the full cut, never in a one-clip review cut. Never add a whole effects pass to clips the editor has not named.",
+   "rule": "After voice isolation every action that makes a sound needs its spot effect back before the clip is shown: doors, footsteps, a blanket, a cloth on glass (the clip's own effects go out with its sound). Make each with drama-ad's el_sfx.py with a concrete description ('a man walks five slow steps across a wooden parquet floor in soft house shoes, each step clearly heard'), find the single hits in the file by their level peaks and lay each one on the picture's own moment (footfalls read from 6 fps frames), then set the level in the edit list. Judge the level inside the full cut: a one-clip review cut is pumped up by the loudness step and shows effects as loud as a whisper.",
    "why": "A clean voice over a silent picture of a door opening and a man walking reads as broken sound; the editor heard it at once.",
    "status": "candidate",
    "seen": 3,
@@ -8747,7 +8747,8 @@
     }
    ],
    "history": [
-    "After voice isolation every action that makes a sound needs its spot effect back before the clip is shown: doors, footsteps, a blanket, a cloth on glass (the clip's own effects go out with its sound). Make each with drama-ad's el_sfx.py with a concrete description ('a man walks five slow steps across a wooden parquet floor in soft house shoes, each step clearly heard'), find the single hits in the file by their level peaks and lay each one on the picture's own moment (footfalls read from 6 fps frames), then set the level in the edit list. Judge the level inside the full cut: a one-clip review cut is pumped up by the loudness step and shows effects as loud as a whisper."
+    "After voice isolation every action that makes a sound needs its spot effect back before the clip is shown: doors, footsteps, a blanket, a cloth on glass (the clip's own effects go out with its sound). Make each with drama-ad's el_sfx.py with a concrete description ('a man walks five slow steps across a wooden parquet floor in soft house shoes, each step clearly heard'), find the single hits in the file by their level peaks and lay each one on the picture's own moment (footfalls read from 6 fps frames), then set the level in the edit list. Judge the level inside the full cut: a one-clip review cut is pumped up by the loudness step and shows effects as loud as a whisper.",
+    "After voice isolation, check clip by clip which actions really lost their sound before adding any effect: play the finished clip (or measure the isolated track at the action's moment) and add a spot effect only where it is silent. Loud actions (a bench crack, a clap, a cup set down) often survive the isolation; soft ones (a door, slippers on a floor, a blanket) and everything in a clip that is finished as picture plus dry voice-over do not. Make the missing ones with drama-ad's el_sfx.py with a concrete description, lay each hit on the picture's own moment (frames with burned-in times), set the level in the edit list, and judge it inside the full cut, never in a one-clip review cut. Never add a whole effects pass to clips the editor has not named."
    ]
   },
   {
@@ -9056,6 +9057,82 @@
   },
   {
    "id": 385,
+   "stage": "edit",
+   "rule": "A brief's animated mechanism cut-ins (water under the skin around the eyes and chin, draining away) can be made free in the edit: a still of the lead's approved face, its landmarks from drama-ad's face model, soft light-blue glow blobs screen-blended under the eyes and chin with a slow moving shimmer and a slow push-in, 2.4 to 3 s per insert (pooled, appearing, cream on top, draining down, gone), laid as cutaways over the explainer's lines on the clean clip before finish_clip so the subtitles stay on top. Opaque white or saturated glow reads as make-up; keep it soft and bluish.",
+   "why": "A generated cut-in would cost money and risk a see-through-skin Meta fault; painted wrong, the overlay looks like a bruise or white paint.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_LEITER_DE",
+     "text": "C20_LEITER_DE rough cut v2: M1 to M5 (tmp/mech/mech.py) over B06 lines 69, 71, 73 and B07 lines 78, 80; first versions read as white paint, then as bruises"
+    }
+   ]
+  },
+  {
+   "id": 386,
+   "stage": "tools",
+   "rule": "An overlay or insert laid into a clip with ffmpeg must sit on the 24 fps frame grid and end exactly on the clip's own shot change: start it at a whole frame (k/24), hold its last frame (tpad clone) when it is shorter than the gap, and run flash_check.py on the clip afterwards; every gap between an insert and a cut leaves a 1 to 11 frame flash.",
+   "why": "Off-grid starts and inserts shorter than their slot left five short shots in rough cut v2 (B06 7 and 11 frames, B10 11 frames, B11 1 frame, I1a 1 frame), each found only after a full rebuild.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_LEITER_DE",
+     "text": "C20_LEITER_DE 2026-12-16: X2 drain, M3 cream, the B10 mirror patch, the B11 crop window and the I1a hand-over splice"
+    }
+   ]
+  },
+  {
+   "id": 387,
+   "stage": "scenes",
+   "rule": "When the closing narration alternates between two places (kitchen, dance, kitchen, dance), generate each place once as one longer clip whose rows follow the narration parts in order, and split it at its planned cut in the edit (S23 = 0-18 s and 18-31 s, S24 = 0-7 s and 7-16 s). The person, the product and the room then match across the intercut without a frame reference, and one job replaces two.",
+   "why": "Two separate clips of the same place need a frame of the first as reference, so they cannot go in one batch, and the product or the look can still drift between them.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE closing: S23 (31 s, pouch and silver cup the same in all six shots) and S24 (16 s, same hall, dress and guests) passed on the first take and were split at 18.00 s and 7.04 s; price the same as four short clips."
+    }
+   ]
+  },
+  {
+   "id": 388,
+   "stage": "edit",
+   "rule": "A narration line laid on a clip must end at least 0.4 s before the picture ends: finish_clip fades the last 0.15 s, so a last word that runs to the cut loses its ending. When picture_fit.py --vo warns that the voice-over is as long as the picture, lay it again with --lead=0.1 --gap=0.12 (first line earlier, shorter pauses) instead of cutting words or asking for a longer clip.",
+   "why": "The default lay (0.3 s lead, 0.25 s pauses) filled an 18 s and a 7 s part to the last frame.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S23a (last word at 17.84 of 18.0 s) and S24a (6.94 of 7.04 s): re-laid with --lead=0.1 --gap=0.12, last words now end at 17.1 and 6.5 s."
+    }
+   ]
+  },
+  {
+   "id": 389,
    "stage": "voices",
    "rule": "Voices are studio grade with no squeal (editor 2026-12-16): before a voice is shortlisted run scripts/voice_studio.py on its raw library preview and keep only PASS. A clean noise floor is not enough; the check also fails a sample under 5 s, a band under 15 kHz, a steady tone above 2.5 kHz, harsh mids or top, and a pitch that squeaks (a woman's median above 232 Hz or peaks above 330 Hz), and it ranks by how dry the recording is. A bright, appealing voice for the lead is offered only inside these limits. The editor still listens and picks.",
    "why": "A shortlist measured only by its noise floor offered three women whose pitch peaked near 400 Hz; on crying and shouted lines such a voice squeals, and the video model copies it into every clip.",
