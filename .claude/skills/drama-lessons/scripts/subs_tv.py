@@ -6,13 +6,15 @@ other without gaps, L249) and puts some rows under the 1:1 crop (R25), and a lon
 
 Run from the ad folder AFTER drama-ad's finish_clip.sh made clips/<id>.mp4:
     python3 subs_tv.py <clip_id> [--fresh]
+    python3 subs_tv.py <clip_id> --burn      burn tmp/<id>_tv.ass after a correction by hand
 It reads the rows subs.py wrote (tmp/<id>_subs_full.mp4.ass: script words, TV style, each with its height under the
 mouth), finds each row's words in the clip (faster-whisper medium on the un-subtitled tmp/<id>_TV.mp4, cached in
 tmp/words/<id>.json; --fresh redoes it) and sets its start to where the voice really starts (the level of the clip's
 sound, because a recogniser stretches a word that follows a pause) and its end 0.25 s after its last word. A row lower
 than the 1:1 crop moves up to y 1467. A row wider than 840 px (Inter Medium at the style's size, measured) is split into
 two lines, or into two captions timed on their own words when two lines are not enough; a number such as 2.0 or
-500,000 is never split. Writes tmp/<id>_tv.ass, burns it on tmp/<id>_TV.mp4 and cuts clips/<id>.mp4 to its length.
+500,000 is never split. A caption whose tail would cross a picture cut by up to 0.6 s ends two frames before the
+cut, so it never sits on the next person. Writes tmp/<id>_tv.ass, burns it on tmp/<id>_TV.mp4 and cuts clips/<id>.mp4 to its length.
 Prints every caption with its times; then run subs_11_check.py <clip_id> tmp/<id>_tv.ass."""
 import json, os, re, subprocess, sys, warnings
 warnings.filterwarnings("ignore")
@@ -24,6 +26,15 @@ cid = sys.argv[1]; fresh = "--fresh" in sys.argv
 ass_in, tv, clip = f"tmp/{cid}_subs_full.mp4.ass", f"tmp/{cid}_TV.mp4", f"clips/{cid}.mp4"
 FONTS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "drama-ad/assets/fonts")
 YMAX, WMAX = 1467, 840
+def burn(ass, dur):
+    tmp = f"tmp/{cid}_tvsub.mp4"
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", tv, "-vf", f"ass={ass}:fontsdir={FONTS}", "-t", f"{dur:.2f}",
+                    "-af", f"afade=t=out:st={dur - 0.15:.2f}:d=0.15", "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-c:a", "aac", "-b:a", "192k", tmp], check=True)
+    os.replace(tmp, clip)
+if "--burn" in sys.argv:   # tmp/<id>_tv.ass was corrected by hand (a caption's words or times): burn it as it is
+    d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", clip], capture_output=True, text=True).stdout)
+    burn(f"tmp/{cid}_tv.ass", d); print(f"{clip}: tmp/{cid}_tv.ass burned as it is, {d:.2f} s"); sys.exit(0)
+
 def sec(t): h, m, s = t.split(":"); return int(h) * 3600 + int(m) * 60 + float(s)
 def fmt(x): return f"{int(x // 3600)}:{int(x % 3600 // 60):02d}:{x % 60:05.2f}"
 def nw(w): return re.sub(r"[^\w]", "", w.lower().replace("’", "'").replace("'", ""))
@@ -126,6 +137,12 @@ for c in caps:
     if c["t1"] < c["t0"] + 0.5: c["t1"] = c["t0"] + 0.5
 for a, b in zip(caps, caps[1:]):
     if a["t1"] > b["t0"] - 0.03: a["t1"] = max(a["t0"] + 0.25, b["t0"] - 0.03)
+# a caption never hangs over into the next shot: when its tail crosses a picture cut by up to 0.6 s it ends two frames before the cut
+cut_log = subprocess.run(["ffmpeg", "-nostdin", "-i", tv, "-an", "-vf", "select='gt(scene,0.2)',showinfo", "-f", "null", "-"], capture_output=True, text=True).stderr
+cuts = [float(x) for x in re.findall(r"pts_time:([0-9.]+)", cut_log)]
+for c in caps:
+    for k in cuts:
+        if c["t0"] + 0.5 < k < c["t1"] <= k + 0.6: c["t1"] = round(k - 0.08, 2)
 dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", clip], capture_output=True, text=True).stdout)
 out = head[:]
 while out and out[-1] == "": out.pop()
@@ -134,8 +151,5 @@ for c in caps:
     out.append(f"Dialogue: 0,{fmt(c['t0'])},{fmt(c['t1'])},TV,,0,0,0,,{{\\an2\\pos(540,{c['y']})}}{c['text']}")
     print(f"  {c['t0']:6.2f}-{c['t1']:6.2f}  y={c['y'] / 19.2:.0f}%  w={max(width(t) for t in c['text'].split(chr(92) + 'N')):.0f}px  {c['text']}")
 ass = f"tmp/{cid}_tv.ass"; open(ass, "w", encoding="utf-8").write("\n".join(out) + "\n")
-tmp = f"tmp/{cid}_tvsub.mp4"
-subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", tv, "-vf", f"ass={ass}:fontsdir={FONTS}", "-t", f"{dur:.2f}",
-                "-af", f"afade=t=out:st={dur - 0.15:.2f}:d=0.15", "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-c:a", "aac", "-b:a", "192k", tmp], check=True)
-os.replace(tmp, clip)
+burn(ass, dur)
 print(f"{clip}: TV subtitles, {len(caps)} captions, {dur:.2f} s; next: python3 subs_11_check.py {cid} {ass}")

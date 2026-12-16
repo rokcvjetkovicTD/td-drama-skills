@@ -15,15 +15,57 @@ they belong to the team and are updated centrally. Everything we add goes into t
 `$L` = `python3 "<this skill's folder>/scripts/lesson.py"`. Lessons live in `lessons.json`; `lessons.md` is the
 readable copy the script rewrites. Never edit either by hand.
 
-**What wins when things disagree:** money rules and 480p > the team's Never list and standing rules > Luka's decision
-log and the Seedance template > editor-confirmed exceptions, each on its own point only (L28 urgency already in the
-script, R1; L59 word swap first, R27, team decision log says regenerate first; exception pending Luka's agreement;
-L62 the 10/10 after look, R6; L78 local currency, R1; L87 strong emotion at hits, R21; L156 a steady camera: the template's "slight natural drift" is replaced by "the frame perfectly steady", craft.md 3; L110 over budget allowed for quality, R35; L238 every face fits 1:1 too in every drama, animated or photoreal, R25) > this rulebook and the other
-lessons > craft.md, with its toolbox ideas last. A new clash with a team rule: ask the editor and record the answer as
-a confirmed lesson.
+## What wins when things disagree
+**This session first.** The editor's message in this chat wins on its own point; the price is still asked before
+every generation. Next comes Command Center's start text of the day (repo CLAUDE.md, section 1): its AICC team
+lessons "win over a skill's habit", ours included, except on the points the editor decided for our rule
+(2026-12-16): the after look (R7, L359), story props with their own reference (R23, L360), the cold open with its
+freeze and replay (R29, L361) and the cup (product_and_policy.md 3, L362). On repairing a wrong word the editor
+chose the start text's rule (R27, L363).
+
+**Then this ladder; the higher line wins:**
+1. Money rules and 480p.
+2. The team's Never list and standing rules.
+3. Luka's decision log and the Seedance template.
+4. Editor-confirmed exceptions. Each wins on its own point only, also over lines 2 and 3; everywhere else the
+   ladder holds:
+   - L28: urgency already in the script (R1).
+   - L59: a word is repaired before a regeneration (R27); the team decision log says regenerate first; exception
+     pending Luka's agreement.
+   - L62: the 10/10 after look (R6).
+   - L78: local currency (R1).
+   - L87: strong emotion at hits (R21).
+   - L156: a steady camera: the template's "slight natural drift" is replaced by "the frame perfectly steady"
+     (craft.md 3).
+   - L110: over budget allowed for quality (R35).
+   - L238: every face fits 1:1 too in every drama, animated or photoreal (R25).
+5. This rulebook and the other lessons.
+6. craft.md, with its toolbox ideas last.
+
+A new clash with a team rule or with the start text: ask the editor before the first paid call that depends on it
+and record the answer as a confirmed lesson.
+
+## Think in this order
+The method behind every decision, from the first read of the script to the last cut. It is how the rules are applied,
+not a rank among them: the ladder above still decides who wins.
+1. **The beat.** Before any picture, sound or cut, one line: what the character feels, who holds the power, what the
+   viewer must feel or learn now. A choice with no reason in that line is left out.
+2. **The limits.** Money and 480p, Meta policy, the script's words (R1, R5). They are never weighed against craft.
+3. **Who decides.** The ladder above. A clash it does not settle is asked, never settled silently.
+4. **The ad's look.** plan.json "look" (R46): the thesis, its rules, its one break. A shot is chosen inside it.
+5. **A closed vocabulary, in physical words.** Sizes, moves, lenses and light come from the tables of craft.md 3 and
+   4, written as source, direction, ratio, Kelvin, distance and lens; never as an adjective ("cinematic") or a name.
+6. **Nothing extra, and contrast.** One focal point, one light source, one move per row, no object the story does not
+   need. Left alone, a video model tends to light evenly, centre the person and make everything pretty: name the
+   shadow side, the off-centre place and the hold where the beat asks for them. A strong moment is made by what
+   stands next to it (a hold beside a move, shadow beside light).
+7. **Proof.** A rule that has a script is run, not remembered (stage.py, shot_spec, preflight, the checks). What only
+   an eye can judge is looked at: sound off, the frame frozen, where the eye lands first. Nothing is called done
+   from its prompt.
+8. **Keep it.** The editor's yes or no, with its why, becomes a lesson at once (standing step 2).
 
 ## Core rulebook
-These 45 rules make a professional drama ad; the detail lives in the reference files and the lessons. Rule numbers
+These 46 rules make a professional drama ad; the detail lives in the reference files and the lessons. Rule numbers
 are fixed ids, not an order: a new rule takes the next free number and sits in its stage section. Sources: L =
 lesson (evidence in lessons.json), s = a step of the old SKILL.md, a file name = an old reference file (both in
 `reference/archive/`).
@@ -35,6 +77,7 @@ lesson (evidence in lessons.json), s = a step of the old SKILL.md, a file name =
 - **R4.** Mark every hit in plan.json "hits": insult, betrayal, humiliation, rejection, shocking reveal, and the after triumph. [s19, L87]
 - **R36.** An emotional swing at least every 20 to 30 s: a stretch without a hit gets a visible swing in picture and edit (reaction CU, reveal insert, sting, tighter cut); at every hit plan both reads, the hurt face and the attacker's contrasting face; before the after face, build up from behind, clothes, hands and eyes (craft.md 1 and 5; emotion_check.py lists the stretches). [colleague's comfy-short-drama-screenwriter skill, L163]
 - **R5.** At stage 1, before any image, flag in one line each: risky claims, Meta-forbidden scenes with their show-instead option, and anything a shot would have to invent (action, prop, place, light source). Ask, also in automatic mode. Objects on a bed are fine; people never. Body-focus beats or a sexier after outfit only on the editor's explicit pick, made as product_and_policy.md 4 says, the Meta risk named in report.md. [s13, L76, L89, L98, L219, L247]
+- **R46.** Every ad has its own look, decided at stage 1 and written in plan.json "look": a thesis in one sentence (what the picture does to the lead, and how that turns), three to five rules that follow from it (distance and lens, room in the frame, light and shadow, when the camera moves, colour), one planned break of one rule at the turn or the reveal, and the pair (a before shot whose setup and pose the after reveal repeats). The arcs of craft.md 3 and 4 are the fallback, never the answer: say in one line where this ad departs from them and why. The brief's places and light still rule (R2, R11), every choice stays inside the allowed vocabulary (craft.md 3 and 4), and the hook still opens the ad (R3, R29). Setups, prompts and every rough cut are read against it (craft.md 9; preflight warns on the pilot without it; arc_sheet.py shows the arc of a cut). [editor 2026-12-16, L355]
 
 ### Characters (stage 2)
 - **R6.** Cast for our viewer, middle-aged mothers, with everyday faces. Only the after look is a striking 10/10 for her age, clearly the same person, and the rivals the story sets against her (sister, cousin, the other woman) are gorgeous too, with the after lead clearly outshining them (craft.md 2); show the change through face, hair, makeup, outfit and confidence, never body focus (craft.md 2). A male lead's after is exaggerated beauty too (craft.md 2). [L62, L77, decision_log "Transforming lead", L224]
@@ -71,7 +114,7 @@ lesson (evidence in lessons.json), s = a step of the old SKILL.md, a file name =
 ### Checks (stage 7)
 - **R25.** After finish_clip run voice_check.py and subs_11_check.py: listen to any speaker over 12 percent and compare a character across clips; every subtitle sits inside 1:1 (21.9 to 78.1 percent of the height) and 4:5, or is moved up before the clip is shown. Every face also fits the 1:1 crop (editor 2026-12-14, our exception to the team's dropped 1:1 rule): crop_check.py clips/<id>.mp4 1:1 after every clip, a speaker's eyes or chin outside it is a visual fail; speakers' close shots are MCU (never a 'face filling the frame' CU), singles MWS, generous headroom in FRAMING without square or safe-zone words (team Never list). Measure each speaker's loudness and lift a quiet one with a voice-only gain (process.md 8). [s6, s7, L36, L38, L238, L241]
 - **R26.** Review every clip craft by craft and freeze every hit: the pain reads in one second with the sound off. A stoic face at a hit is a visual fail (craft.md 8). [s15, s19, L80, L87]
-- **R27.** Repair the cheapest way: the edit first, then a word swap for a word or a short phrase, and a regeneration only for picture faults or speech a swap cannot fix. Accept small deviations that do not hurt the story. A repair must be inaudible: an almost-right word gets only its unvoiced consonants from the take (consonant_patch.py), a word wrong by one sound gets the speaker's own sound from the same clip (phoneme_fix.py), a whole ElevenLabs word only when a vowel is wrong, matched in brightness and pitch (patch_match.py); compare pitch and level with the original (process.md 8). Our exception (L59): team decision log says regenerate first; exception pending Luka's agreement. A self-review list holds candidates: show the editor the place before any paid fix. Sound and patch-shot repairs follow process.md 8 (Repairs). [s12, L59, product_and_policy 6, L130, L132, L134, L168, L186, L187, L189, L203, L205, L209, L248, L259]
+- **R27.** Repair the cheapest way, in the start text's order (editor 2026-12-16, L363): a cut in the edit; a word rebuilt from the same speaker's own sounds in the same clip, matched in pitch and loudness (phoneme_fix.py); a short silent insert over the approved sound; a short patch clip with the scene's approved setup and references; a rewritten line once the editor approves it; a whole take last. Never lay ElevenLabs audio over a generated mouth, not a word and not a consonant: the generated speech stays. The take-based swap tools (wordpatch, wordpatch_at, patch_match, consonant_patch, insert_word, auto_swap) are only for speech whose mouth is not on screen: voice-over with closed lips, a speaker with the back to the camera, a line under a listening shot. Accept small deviations that do not hurt the story. A repair must be inaudible: compare pitch and level with the original (process.md 8). Our exception (L59): a word is repaired before a regeneration; the team decision log says regenerate first; exception pending Luka's agreement. A self-review list holds candidates: show the editor the place before any paid fix. Sound and patch-shot repairs follow process.md 8 (Repairs). [s12, L59, product_and_policy 6, L130, L132, L134, L168, L186, L187, L189, L203, L205, L209, L248, L259, L363]
 - **R45.** The voice in a finished clip meets the cast standard of R14: clean, clear, realistic, nothing between the words. It is the clip's own generated voice (HappyWan re-performs the take; the take is the guide and is never laid over the mouths), cleaned with voice isolation and sent alone through the team's TV dialogue treatment; ambience, rain, effects and music are laid clean afterwards, in the edit, never a generated quiet-room tone, music at least 15 dB under the voice. A returning speaker gets a clean 2 to 8 s solo sample from their first approved clip as an extra audio reference, as Command Center's HappyWan workflow says. `scripts/finish_wan.sh` does the clip; every rough cut is measured before it goes out (quiet parts of an interior at least 45 dB under the loud parts) and the editor listens on headphones, because a meter or a transcript cannot approve a voice. [L322, L339, L351]
 - **R28.** After every batch run continuity_pair.py and fill the continuity sheet (blocking_template.md 7). [s17]
 - **R38.** State changes (glasses off, a ring off, a bag handed over) are written once in plan.json "continuity" and restated in every clip of their range (process.md 6; preflight checks). Objects, leans and emotional beats continue across every cut, and a change of people or of state is shown on screen (process.md 6). [colleague's skill, L163, L200, L210, L256, L257, L264, L267]
@@ -86,7 +129,7 @@ lesson (evidence in lessons.json), s = a step of the old SKILL.md, a file name =
 
 - **R39.** An untested technique is tried once as a cheap A/B pair on the test bench (two 4 to 6 s clips, about 1 USD, priced and asked like any job) before it is used in a full clip; the result becomes a lesson (process.md 9, test_bench.py). The in-room close-up start frame (test T12) waits for Luka's yes. [L166]
 
-### Money and workflow
+### Money and workflow (stage 0, and they hold from then on)
 - **R34.** First action: name the chat exactly as the Command Center task. Then work in automatic mode with no creative approvals (still ask the price before every generation), keep updates short, and end each one with a highlighted block of only what changes the editor's decisions. Name characters by role first in everything the editor sees (Wife_Emma); lines, voices and prompts keep first names. [L88, L14, L96, L261]
 - **R42.** Every Comfy call goes through Command Center (header X-TD-Key from the environment, never printed, never a Comfy key): start every ad chat with the check in the repo CLAUDE.md (locally also ~/.claude/CLAUDE.md), and with no 200 generate nothing and say so in one sentence. Run jobs with the comfy.py td_task gives (read it first) or, for spoken lip-synced clips while the router lacks TD_TASK support, scripts/cc_comfy.py with TD_TASK=<task id>; before each generation step ask how (lip sync or voiceover, which model) with the price. td_aicc_cost only for Higgsfield (process.md 10). Submitting a finished drama and file-host fallbacks: process.md 10. [L172, L177, L207, L216]
 - **R43.** Animated dramas (a 3D animated brief, winner or file name) keep every rule of this skill and drama-ad; only their style words, character recipe and location masters follow reference/animated.md. Photoreal ads ignore that file. [L212, L216, editor 2026-12-11]
@@ -96,23 +139,26 @@ The team skill already covers: price and ask before every generation, 480p only,
 subtitles show the script words, never lay the ElevenLabs track over Seedance, remix never copies.
 
 ## Standing steps (on top of drama-ad, in every ad)
-1. **Name the chat, then load.** First action in every ad chat, new or resumed: set the title to the Command Center
+1. **Name the chat, then load** (stage 0). First action in every ad chat, new or resumed: set the title to the Command Center
    task name exactly (for example `PACK 30.5 S7 C-MOM / Cortisol belly · DE`; from td_tasks or td_task "title", or ask
    the editor). In the Claude app use the session title tool (`set_session_title`, session "self"); without one, ask
    the editor to rename the chat. One chat per ad; the project folder keeps its `<AD_CODE>_<LANG>` name. Then read
    this SKILL.md, run `$L show workflow` (R34) and the Command Center start check from the repo CLAUDE.md (R42).
-2. **Lessons in, lessons out.** Before each stage run `$L show <stage>` and open only that stage's file sections
-   (What to read when). Right after an editor decision, a regeneration that fixed something, a failed check likely to
+2. **Lessons in, lessons out** (every stage). Before each stage run
+   `python3 "<this skill's folder>/scripts/stage.py" <stage number>`: one card with the stage's standing steps, its
+   rules, the file sections to open and its lessons, confirmed first (`$L show <stage>` prints the lessons alone).
+   Open only the sections the card names. Right after an editor decision, a regeneration that fixed something, a failed check likely to
    repeat, an approved pilot, a cost fact or a tool fix, run `$L add` (Lessons below), but only when the rulebook does
    not already say it. Candidates are followed too; when one drives a visible decision, say so in one line.
-3. **Script pass at stage 1.** Map every brief beat and VO onto its shot (R2). Run hook_pick.py, fill the Drama /
+3. **Script pass** (stage 1). Map every brief beat and VO onto its shot (R2). Run hook_pick.py, fill the Drama /
    Context / Promise table in hook.md and record plan.json "hook" (R3, craft.md 1). Mark plan.json "hits" (R4) and the state changes in plan.json "continuity" (R38); emotion_check.py shows stretches without a swing (R36). Flag
    in one line each: risky claims, Meta scenes with their show-instead option, invented elements, urgency wording and
-   a foreign currency (R1, R5, product_and_policy.md 4 and 6). Ask before any image, also in automatic mode.
+   a foreign currency (R1, R5, product_and_policy.md 4 and 6). Ask before any image, also in automatic mode. Write
+   plan.json "look" (R46, craft.md 9) and give the editor its thesis in one line with the flags.
 4. **Plan each location before its stills** (stage 2, refined at stage 5 with the clip times). Write
    `blocking/<Lxx>.md` from blocking_template.md, the setups file through shot_spec.py and the Blender set through
-   blender_set.py, and fix every WARN (R9, craft.md 3). Give every setup its camera intention and lens from the beat
-   (R44, craft.md 3: movement, lens and focus). Live adjustments in the editor's open Blender go through
+   blender_set.py, and fix every WARN (R9, craft.md 3). Give every setup its camera intention and lens from the beat,
+   inside the ad's look (R44, R46, craft.md 3: movement, lens and focus). Live adjustments in the editor's open Blender go through
    the `blender` plugin and are copied back into the setups file (process.md 4, Live Blender). Then the photoreal master and the WS and MWS references
    (R10, process.md 3 and 4); small rooms and exteriors get 9:16 setup images. Give every story element its own
    reference image (R23). Check every still for object sense and logic before approving (R11 to R13).
@@ -131,19 +177,21 @@ subtitles show the script words, never lay the ElevenLabs track over Seedance, r
    `voice_check.py <clip_id>` and `subs_11_check.py <clip_id> [file.ass]` from the ad folder (R25). Also run drama-ad's
    `crop_check.py clips/<id>.mp4 1:1`: a speaker's eyes or chin outside 1:1 is a visual fail (R25, L238). Review craft by craft with every hit frozen (R26, craft.md 8); run focus_check.py on every
    focus pull and tick the QA list in
-   product_and_policy.md. Repair the cheapest way (R27); for a word wordpatch cannot find, use
-   scripts/wordpatch_at.py (process.md 8).
-8. **After every batch.** Run continuity_pair.py and fill the continuity sheet (R28). Build each rough cut with
+   product_and_policy.md. Repair the cheapest way, never with ElevenLabs audio over a generated mouth (R27,
+   process.md 8).
+8. **After every batch** (stages 7 to 9). Run continuity_pair.py and fill the continuity sheet (R28). Build each rough cut with
    `python3 "<this skill's folder>/scripts/roughcut.py" edl.json out/<AD_CODE>_RoughCut_v<n>.mp4` (R33): it assembles
    frame-exact, checks flash frames and sync at every join, writes the labelled copy `..._oznake.mp4` (clip id and the
    time inside the clip, top left) and opens that copy in QuickTime, in front (images: Preview). Do not build or open
    the web placement player; make the three views (9:16, 4:5, 1:1) only when the editor explicitly asks for them.
-   Also send the file when the editor may be on another device.
+   Also send the file when the editor may be on another device. Then
+   `python3 "<this skill's folder>/scripts/arc_sheet.py" out/<AD_CODE>_RoughCut_v<n>.mp4 --turn <seconds>` and read
+   its sheet against the look with the sound off (R46, craft.md 9).
 9. **Edit for hook and hold** (stages 8 to 10). Build the hook in the edit: the strongest moment in the first 2 to 3
    s, a cold open linked back within 25 percent (R29, craft.md 1 and 7). Make the engagement cut without asking
    (R30, process.md 7). Add stings, whooshes, a drone bed and edit accents with drama-ad's el_sfx.py (R31). Coffee 2.0
    ends on its last clip, without a CTA video (R32). Music from ElevenLabs Music after picture lock, priced and asked first (R31). Say in one line what hook you built.
-10. **End of the ad.** In drama-ad stage 10, before the report, go through every regeneration, word swap and editor
+10. **End of the ad** (stage 10). In drama-ad stage 10, before the report, go through every regeneration, word swap and editor
     answer of this ad and make sure each one that taught something is a lesson. List the added or confirmed ids in
     report.md under "Lessons", tell the editor how many in one line, and end with the highlighted summary (R34).
     Every second ad: fold confirmed lessons into the rulebook or a file and retire them as merged (Lessons below).
@@ -155,13 +203,13 @@ as a confirmed lesson with their words.
 | When | Read |
 |---|---|
 | Stage 0 | this SKILL.md, `$L show workflow`, the Command Center start check; process.md 10 before the first generation |
-| Stage 1 (script) | `$L show script`; product_and_policy.md 1, 4 and 6; craft.md 1 (hook pick) and 5 (hits) |
+| Stage 1 (script) | `$L show script`; product_and_policy.md 1, 4 and 6; craft.md 1 (hook pick), 5 (hits) and 9 (the look) |
 | Stage 2 (sheets, stills) | `$L show characters`, `$L show locations`; craft.md 2 and 3; blocking_template.md; process.md 3 and 4; set_example.json |
 | Stages 3 and 4 (voices, takes) | `$L show voices`, `$L show dialogue`; craft.md 5 |
-| Stage 5 (scene plan) | `$L show scenes`; craft.md 1 (first second), 3, 4 and 7; process.md 6 |
+| Stage 5 (scene plan) | `$L show scenes`; craft.md 1 (first second), 3, 4, 7 and 9; process.md 6 |
 | Stage 6 (prompts) | `$L show prompts`; craft.md 5 and 6; product_and_policy.md 3 to 5; process.md 9 (test bench) |
 | Stage 7 (checks) | `$L show qa`; craft.md 8; the QA list in product_and_policy.md |
-| Stages 8 to 10 (edit) | `$L show edit`; craft.md 7; process.md 7 |
+| Stages 8 to 10 (edit) | `$L show edit`; craft.md 7 and 9 (reading the cut); process.md 7 |
 | A reference video | `$L show reference`; process.md 5 |
 | An animated (3D) ad | reference/animated.md before stage 2, then at stages 2, 5 and 6 |
 | Costs, a tool fails | `$L show costs`, `$L show tools`; process.md 1 or 8 |

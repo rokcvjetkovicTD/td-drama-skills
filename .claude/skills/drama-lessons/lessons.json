@@ -1,5 +1,5 @@
 {
- "next_id": 358,
+ "next_id": 372,
  "lessons": [
   {
    "id": 1,
@@ -2891,7 +2891,7 @@
   {
    "id": 114,
    "stage": "qa",
-   "rule": "A shouted or crying hit line comes out much higher in pitch than the ElevenLabs take (plus 60 to 95 percent), also with 'every voice exactly as in @audio1, at the same pitch' in the prompt: treat it as performance and let the editor listen once; if it sounds like another voice, swap the line from the take instead of regenerating",
+   "rule": "A shouted or crying hit line comes out much higher in pitch than the ElevenLabs take (plus 60 to 95 percent), also with 'every voice exactly as in @audio1, at the same pitch' in the prompt: treat it as performance and let the editor listen once; if it sounds like another voice, repair it in the order of R27 (the speaker's own sounds, a patch clip), never with the take over the mouth.",
    "why": "voice_check flags it on every take, and a regeneration does not change it",
    "status": "candidate",
    "seen": 1,
@@ -2905,6 +2905,9 @@
      "ad": "C20_TAILLE_DE",
      "text": "C20_TAILLE_DE S01 line 2 'Raus aus meinem Haus': take 142 Hz, t1 276 Hz, t2 232 Hz"
     }
+   ],
+   "history": [
+    "A shouted or crying hit line comes out much higher in pitch than the ElevenLabs take (plus 60 to 95 percent), also with 'every voice exactly as in @audio1, at the same pitch' in the prompt: treat it as performance and let the editor listen once; if it sounds like another voice, swap the line from the take instead of regenerating"
    ]
   },
   {
@@ -2979,7 +2982,7 @@
    "stage": "qa",
    "rule": "When a swap fails because the take says the phrase much slower than the clip (fit under 0.6, the next word gets damaged), record that one line again with ElevenLabs at the clip's pace ('[angry, hurt, fast, in one breath]'), put a comma after the word that must be clear ('Du starrst sie, schon ...'), check the new file's words, pad it with 0.5 s of silence in front (L71) and patch the damaged phrase with wordpatch_at.py. ElevenLabs itself says 'starrst dich' in some takes: check the pronoun in the reference before patching.",
    "why": "Short swaps from a slow take overran the next word twice; a fast clean reference fixed it without a regeneration.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_FUENFZIG_DE"
@@ -2990,6 +2993,11 @@
      "date": "2026-12-07",
      "ad": "C20_FUENFZIG_DE",
      "text": "C20_FUENFZIG_DE S03_t1 2026-12-07: 'stolz dich' again although the words were named in DIALOGUE; take swap gave 'strichst' and blurred 'schon'; fast re-record v6 patched at 12.22-13.06 (fit 0.71): SPEECH OK."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "retired: superseded by R27 (editor 2026-12-16, L363): no ElevenLabs audio over a generated mouth, so a re-recorded phrase is not patched into on-screen speech"
     }
    ]
   },
@@ -3247,7 +3255,7 @@
    "stage": "qa",
    "rule": "A line full of technical terms (procedure names) comes out wrong in several words even when four are named in DIALOGUE: plan the repair instead of a regeneration: wordpatch from the take for plain words, wordpatch_at with the take's times for compounds it cannot find (Halsstraffung), and a brisk ElevenLabs re-record of the phrase when the take says the term much slower than the clip (Facelift). Check every patched phrase in a tight window afterwards.",
    "why": "Seven errors in one clip looked like a regeneration case, but all seven were fixed with swaps and the picture was right.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_FUENFZIG_DE"
@@ -3258,6 +3266,11 @@
      "date": "2026-12-07",
      "ad": "C20_FUENFZIG_DE",
      "text": "C20_FUENFZIG_DE S09_t1 2026-12-07 (24 s): Facelift, Halsstraffung, Eigenfett, Wangen, aussehe, Blutergüsse, zur all wrong; after 5 take swaps, 1 timed swap and 1 brisk re-record: SPEECH OK. The words are now in risky_words.json."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "retired: superseded by R27 (editor 2026-12-16, L363): on-screen words are rebuilt from the speaker's own sounds or fixed by a patch clip, never from the take"
     }
    ]
   },
@@ -7203,7 +7216,7 @@
    "stage": "qa",
    "rule": "Seedance said 'right around our middle' for the take's 'right around your middle' in two takes in a row: when the same small word changes twice, do not regenerate for it; lay the phrase in from the take (word_swap) and rerun the speech check.",
    "why": "The change repeats with the same reference audio, so a new take costs the clip again and brings the same word.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_EXWIFE"
@@ -7214,6 +7227,11 @@
      "date": "2026-12-15",
      "ad": "C20_EXWIFE",
      "text": "C20_EXWIFE S08a t1 and t2, 2026-12-15, line 47; the swap passed the speech check both times"
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "retired: superseded by R27 (editor 2026-12-16, L363): a phrase is not laid in from the take over a generated mouth"
     }
    ]
   },
@@ -7492,7 +7510,7 @@
   {
    "id": 314,
    "stage": "workflow",
-   "rule": "On-screen dialogue only looks right when the voice and the picture are made in the same generation: that is how every Seedance ad was built (take as reference audio, the model's own voice and room sound kept, TV dialogue treatment per clip; ElevenLabs directly only for voice-over and single-word swaps; room tone, spot effects, hits and ElevenLabs music added in the edit). Never replace a whole dialogue clip's voice afterwards: neither stretching the voice nor retiming the picture is accepted. When a model's own voice is not good enough, test voices and models on a 10 s quiet two-person clip first, before any full clip.",
+   "rule": "On-screen dialogue only looks right when the voice and the picture are made in the same generation: that is how every Seedance ad was built (take as reference audio, the model's own voice and room sound kept, TV dialogue treatment per clip; ElevenLabs directly only for speech whose mouth is not on screen, such as voice-over (R27); room tone, spot effects, hits and ElevenLabs music added in the edit). Never replace a whole dialogue clip's voice afterwards: neither stretching the voice nor retiming the picture is accepted. When a model's own voice is not good enough, test voices and models on a 10 s quiet two-person clip first, before any full clip.",
    "why": "A voice laid on later never matches mouths made for another performance; two repair rounds (voice_fit, picture_fit) cost a day and were both rejected.",
    "status": "confirmed",
    "seen": 1,
@@ -7506,6 +7524,9 @@
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE on HappyWan: Wan's own voices judged robotic in quiet rooms (S04, S06), stretched takes 'katastrofa' (v5), retimed picture 'deli clipa so kar upocasnjeni' (v6). Seedance ads: team rule in L269/L290, final layers of C20_EHEVERTRAG_DE (picture with dialogue, ElevenLabs music, room sounds, hits, subtitles)."
     }
+   ],
+   "history": [
+    "On-screen dialogue only looks right when the voice and the picture are made in the same generation: that is how every Seedance ad was built (take as reference audio, the model's own voice and room sound kept, TV dialogue treatment per clip; ElevenLabs directly only for voice-over and single-word swaps; room tone, spot effects, hits and ElevenLabs music added in the edit). Never replace a whole dialogue clip's voice afterwards: neither stretching the voice nor retiming the picture is accepted. When a model's own voice is not good enough, test voices and models on a 10 s quiet two-person clip first, before any full clip."
    ]
   },
   {
@@ -7952,7 +7973,7 @@
    "stage": "edit",
    "rule": "A voice-over clip between dialogue clips keeps the clip's own generated room sound (music, crowd, room) under the dry ElevenLabs voice-over: clip sound at about 0.4, the voice-over at full level, mixed before finish_clip.sh. Never lay a voice-over on a silent picture between two clips that have room sound.",
    "why": "A voice-over on silence drops out of the scene: the editor hears the cut as a hole between its neighbours.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TRAKTOR_DE"
@@ -7963,6 +7984,11 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S03 in rough cut v7 (picture only + voice-over): editor: 'S03 je VO ampak se ne povezuje z ostalimi rezi, VO ohrani ampak samo povezi s tiho muziko ozadja'. Rebuilt as raw/S03_t1.mp4's own hall sound x0.4 + the new take's lines 14-15; SPEECH OK, v8."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "retired: Replaced by R45 and the sound-order lesson (editor 2026-12-16): the sound HappyWan generates is never kept, also not under a voice-over; a voice-over clip is the picture plus the dry take, and ambience and music are laid clean in the edit."
     }
    ],
    "history": [
@@ -7994,10 +8020,11 @@
    "stage": "tools",
    "rule": "Finish every HappyWan clip with scripts/finish_wan.sh <clip_id> <raw.mp4> <first> <last> <tail> [<ambience.mp3> [under dB]] [-- --mute a-b]: it cleans the clip's own voice with ElevenLabs voice isolation (voice_iso.py, lag measured and taken out, optional muted spans), runs the team's finish_clip.sh on the voice alone, applies headroom to the shots listed in tmp/<clip_id>_headroom.json, burns TV subtitles with subs_tv.py and runs the voice, subtitle, 1:1 and speech checks. clips/<clip_id>.mp4 stays voice only for the edit; with an ambience file a review copy out/<clip_id>_review.mp4 gets the ambience laid clean after the treatment. For a silent clip pass first line 0. Never a room tone before the treatment and never an amplified quiet-room file (L351).",
    "why": "The steps were typed by hand for three clips and the room tone level was guessed; one script keeps the editor's three decisions (L322, L323, L329) in every clip.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 3,
    "ads": [
-    "C20_NAN_EN"
+    "C20_NAN_EN",
+    "C20_TRAKTOR_DE"
    ],
    "created": "2026-12-15",
    "evidence": [
@@ -8005,6 +8032,16 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN 2026-12-15: S01, S02a and S02b finished by hand with these steps; room tones measured -71.5 dB (bedroom), -72.1 (dining room), -66.4 (kitchen), -38.3 (rain)."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S12 shot 12.12-16.42 (Sabine with the cup and the pouch at the bottom of the frame, eyes at 19 to 21 percent): an enlargement would have pushed the products out, so the shot was moved DOWN by 5.5 percent and the gap above filled with the mirrored, blurred strip of the dark cabinets; 1:1 and 4:5 PASS, invisible on the frames. Use the shift when the top of the frame is dark or plain and the lower part must stay; S10_t2 needed the 12 percent enlargement again."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE rough cut v13 (14 clips finished with finish_wan.sh, isolated voices, clean ambience only in the hall and the cloakroom): editor: 'glas je top'."
     }
    ],
    "history": [
@@ -8323,6 +8360,319 @@
   },
   {
    "id": 355,
+   "stage": "script",
+   "rule": "Every ad has its own look, decided at stage 1 in plan.json look: a one-sentence thesis from the story, three to five rules that follow from it, one planned break at the turn or the reveal, and a before shot whose setup and pose the after reveal repeats. Decisions follow the thinking order at the top of SKILL.md, and each stage is worked from its card (stage.py).",
+   "why": "The lens, movement and colour arcs were the same default for every ad, so every ad looked alike and no shot had a reason of its own; with this many rules, work from memory drops some of them.",
+   "status": "retired",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "Editor, 2026-12-16, after asking how the philosophy of well-known directors of photography can be built into the AI: 'zapiši kot prioritetno razmišljanje oz spet preglej git in ga optimiziraj da bo tebi najlažje razumet in izvajat toliko različnih področij in pravil'; then 'ja, združi v main'."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "retired: merged into R46, the thinking order in SKILL.md and craft.md 9"
+    }
+   ]
+  },
+  {
+   "id": 356,
+   "stage": "qa",
+   "rule": "A subtitle never hangs over into the next shot: when a line runs late and its caption would cross a picture cut by up to 0.6 s, the caption ends two frames before the cut. subs_tv.py does this by itself (scene detection on the un-subtitled file); look at the first frame after every cut on the contact sheet anyway.",
+   "why": "A caption that stays on over the cut sits on the next person's body and reads as that person's words.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN S06a1: HappyWan spoke line 46 0.8 s late, its caption stayed 0.5 s on Claire's silent reaction shot, and 'wow.' stayed on Nan; after the change the captions end at 8.04 and 12.13 s, cuts at 8.12 and 12.21 s."
+    }
+   ]
+  },
+  {
+   "id": 357,
+   "stage": "voices",
+   "rule": "On HappyWan, a returning speaker gets a 2 to 8 s clean voice sample from an approved, voice-isolated clip as Audio 2 or 3 (house comfy.py --dialogue). With the sample the clip voice stays within about 2 percent of the cast pitch.",
+   "why": "Without a sample the model invents the timbre again in every clip and the same person sounds different from scene to scene.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN: S02a without a sample: Mark 15 percent lower than his cast voice. S06a1 with samples cut from raw/S04_clean and raw/S02b_clean: Linda -2 percent, Mark -1 percent, speech check clean apart from one whispered first word."
+    }
+   ]
+  },
+  {
+   "id": 358,
+   "stage": "prompts",
+   "rule": "A medium shot of a standing person puts the eyes at about 22 percent of the frame height, above the 1:1 crop, and the crop then centres on the chest. For the standing lead (the after reveal above all) plan headroom from the start: either frame her as a medium close-up, or give the shot 120 to 140 px of headroom with headroom_spans.py before the subtitles. A speaker who half rises needs about 60 px.",
+   "why": "The 1:1 crop cut the lead's forehead on her reveal and showed mostly neckline, which is also the Meta risk of this look.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN S06a1: Claire's two medium shots (frames 47-101, 195-232) had eyes at 22-23 percent; 135 px of headroom put her whole head inside 1:1. Mark half risen: eyes 22 percent, 60 px fixed it. crop_check 1:1 PASS after."
+    }
+   ]
+  },
+  {
+   "id": 359,
+   "stage": "characters",
+   "rule": "The after sheet keeps our recipe against the start text's 'a later look is an edit of the approved sheet': only a tight face crop of the before sheet as identity plus a fresh prompt (R7). The mid look stays an edit of the before sheet, as both say.",
+   "why": "An edit of the whole before sheet keeps the heavy body, flat hair and neutral face, so the after reads as a small change; the editor's benchmark after sheet was made with the face crop and a fresh prompt.",
+   "status": "retired",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "Editor, 2026-12-16, after reviewing the five clashes between Command Center's start text (AICC team lessons) and our rules: 'vsa pravila ostanejo naša razen 4 pravilo ostane od CC' (point 4 was the wrong word)."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "retired: merged into SKILL.md What wins (the session layer) and R7"
+    }
+   ]
+  },
+  {
+   "id": 360,
+   "stage": "prompts",
+   "rule": "Every element the story depends on keeps its own reference image (R23) against the start text's 'story props are painted into the location image; the product is the only object with its own reference'.",
+   "why": "The editor decided our rule stays; a story prop without its own reference changes between clips.",
+   "status": "retired",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "Editor, 2026-12-16, after reviewing the five clashes between Command Center's start text (AICC team lessons) and our rules: 'vsa pravila ostanejo naša razen 4 pravilo ostane od CC' (point 4 was the wrong word)."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "retired: merged into SKILL.md What wins (the session layer) and R23"
+    }
+   ]
+  },
+  {
+   "id": 361,
+   "stage": "edit",
+   "rule": "The cold open stays as R29 has it against the start text's 'each shot used once, no freeze frames': the hook shot may end on a short freeze, and the hook scene plays again in full at its place in the story.",
+   "why": "Without the replay the hook stays unexplained and the story jumps; the editor decided our rule stays.",
+   "status": "retired",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "Editor, 2026-12-16, after reviewing the five clashes between Command Center's start text (AICC team lessons) and our rules: 'vsa pravila ostanejo naša razen 4 pravilo ostane od CC' (point 4 was the wrong word)."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "retired: merged into SKILL.md What wins (the session layer) and R29"
+    }
+   ]
+  },
+  {
+   "id": 362,
+   "stage": "prompts",
+   "rule": "The cup rules stay ours against the start text's 'Coffee 2.0 in a plain white opaque mug': only the brushed silver egg-shaped handle-free Tasty Dose cup, nothing with a handle next to it, plain coffee in a white paper cup (product_and_policy.md 3).",
+   "why": "Two cup descriptions would put the wrong product on screen; the editor decided our rule stays.",
+   "status": "retired",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "Editor, 2026-12-16, after reviewing the five clashes between Command Center's start text (AICC team lessons) and our rules: 'vsa pravila ostanejo naša razen 4 pravilo ostane od CC' (point 4 was the wrong word)."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "retired: merged into SKILL.md What wins (the session layer) and product_and_policy.md 3"
+    }
+   ]
+  },
+  {
+   "id": 363,
+   "stage": "qa",
+   "rule": "A wrong word in on-screen speech is repaired in the start text's order: a cut; the word rebuilt from the same speaker's own sounds in the same clip, matched in pitch and loudness; a short silent insert over the approved sound; a short patch clip with the scene's approved setup and references; a rewritten line once the editor approves it; a whole take last. Never lay ElevenLabs audio over a generated mouth, not a word and not a consonant. The take-based swap tools (wordpatch, wordpatch_at, patch_match, consonant_patch, insert_word, auto_swap) are only for speech whose mouth is not on screen: voice-over with closed lips, a speaker with the back to the camera, a line under a listening shot.",
+   "why": "An ElevenLabs word over a generated mouth is brighter and at another pitch and was heard as another voice; the AICC team found the same and the editor chose its rule over our whole-word swap.",
+   "status": "retired",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "Editor, 2026-12-16, after reviewing the five clashes between Command Center's start text (AICC team lessons) and our rules: 'vsa pravila ostanejo naša razen 4 pravilo ostane od CC' (point 4 was the wrong word)."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "retired: merged into R27 and process.md 8 (word repair ladder)"
+    }
+   ]
+  },
+  {
+   "id": 364,
+   "stage": "prompts",
+   "rule": "A drink that is prepared in the story stands ready-made on the table from the first shot that shows the table (the silver cup full of coffee beside the pouch); the person only lifts it in both hands, sets it down and the other one drinks. No scooping, pouring or stirring on camera. Give the cup its own reference image and lock line, name 'a second silver cup, a mug, a cup with a handle, a spoon in the cup, milk, pouring' in the negative prompt.",
+   "why": "Preparation is several small objects in moving hands, where the model changes counts and shapes (L345); a ready-made cup costs nothing and the viewer does not miss the pouring.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S12_t1 (28 s, 295.4 credits), editor agreed to the ready-made cup: the cup stays handle-free and silver in the hold, on the table and at the sip; pouch unchanged; SPEECH OK, Maria +2 %, Sabine 0 %."
+    }
+   ]
+  },
+  {
+   "id": 365,
+   "stage": "prompts",
+   "rule": "A table scene with more than two speakers is built as a chain on HappyWan: split at two speakers per clip, generate the first clip from the empty location still plus the character sheets, then give every next clip a wide frame and each person's close angle cut from the finished clip before it (after headroom), plus the last frame of the previous clip for where people ended up. Seat everyone so the people who react sit on the far side facing the camera and the person they look at stands at one end.",
+   "why": "Six people in one room kept their seats, clothes and faces across three clips, and the model held every planned cut, because each clip saw the previous one's frames instead of inventing the room again.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN L06 Christmas table: S06a1 (14 s, 6 cuts), S06a2 (23 s, 12 cuts, all within 0.1 s of the storyboard, pouch insert matching the reference), S06b (12 s, 5 cuts): speech check clean on a2 and b, voices within 7 percent, first takes used. A person at the left head of the table would have turned her back to the camera to look at the door, so the reacting people sit on the far side."
+    }
+   ]
+  },
+  {
+   "id": 366,
+   "stage": "tools",
+   "rule": "Re-finishing a whole ad the R45 way: (1) dialogue clips: finish_wan.sh <clip> <raw> <first> <last> <tail>, with tmp/<clip>_headroom.json for shots whose eyes sit above 22.5 percent; (2) voice-over clips: the picture with the dry take only (picture_fit.py --vo, or mux the picture with the VO wav padded to the picture's length, never -shortest on a shorter wav), then finish_clip.sh and subs_tv.py --fresh; (3) a voice-over line over a dialogue clip: voice_iso.py first, mix the line into raw/<clip>_clean.mp4, then finish_clip.sh with the wider line range and subs_tv.py; (4) the edit list needs a room for every loc: a silent bed file (-90 dB noise) for interiors without a sound source. Isolation is cached per clip, so a second pass costs nothing.",
+   "why": "One script per case keeps fourteen clips identical; the cached isolation makes headroom and subtitle fixes free.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE 2026-12-16 (editor: 'da, zazeni izolacijo glasu za vse klipe'): 14 clips, 312.5 s of sound isolated, 167 credits for 10 s (about 1,000 a minute); every clip SPEECH OK or its known notes; floors between the words -49 to -87 dB; cut v13: car 48.6 dB, kitchens 66.5 dB between loud and quiet parts. S07 was first cut 0.6 s short by -shortest on the VO wav."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "",
+     "text": "editor: Editor on rough cut v13 of C20_TRAKTOR_DE, 2026-12-16, after the whole ad was re-finished with voice isolation: 'glas je top'."
+    }
+   ]
+  },
+  {
+   "id": 367,
+   "stage": "prompts",
+   "rule": "Before a prompt is priced, walk the LAYOUT as geometry: where the camera stands, which wall it looks at, and which way the person faces. A person who works on something in the wall the camera looks at (a window, a mirror, a shelf) has her back to the camera; to see her face the camera must look ALONG that wall, with the object at one edge of the frame. Write it as one camera position, give a frame of that spot as the only place reference (no room master, L296), and for a short voice-over clip use one continuous shot.",
+   "why": "'The camera looks towards the back wall with the window' plus 'Maria looks screen-left at the glass' put the window behind her: she wiped the air like an invisible mirror, and the second shot moved to another corner of the room.",
+   "status": "candidate",
+   "seen": 2,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S13_t1 (6 s): editor: 'S13 nima smisla, prvo brise neko namisljeno ogledalo, potem pa kar okno in je celoten prostor zamenjan'. S13_t2 written as one shot along the window wall, with a frame of the good second shot as the place."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S13_t2 (6 s, one shot along the window wall, the frame of the spot as the only place reference): the cloth stays on the glass, no room change, then she stops and smiles; 1:1 PASS."
+    }
+   ]
+  },
+  {
+   "id": 368,
+   "stage": "edit",
+   "rule": "After voice isolation every action that makes a sound needs its spot effect back before the clip is shown: doors, footsteps, a blanket, a cloth on glass (the clip's own effects go out with its sound). Make each with drama-ad's el_sfx.py with a concrete description ('a man walks five slow steps across a wooden parquet floor in soft house shoes, each step clearly heard'), find the single hits in the file by their level peaks and lay each one on the picture's own moment (footfalls read from 6 fps frames), then set the level in the edit list. Judge the level inside the full cut: a one-clip review cut is pumped up by the loudness step and shows effects as loud as a whisper.",
+   "why": "A clean voice over a silent picture of a door opening and a man walking reads as broken sound; the editor heard it at once.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S14 in rough cut v13: editor: 'top glas ampak manjkajo naravni zvocni efekti vrat in hoje na zacetku'. Door, five steps on the footfalls 0.50-1.83 s and a blanket rustle laid as edl spots at -20, -22 and -27 dB; the first steps effect had one clear step in 2 s, the second (detailed wording, prompt influence 0.75) five."
+    }
+   ]
+  },
+  {
+   "id": 368,
+   "stage": "edit",
+   "rule": "The narrator block is built with scripts/vo_block.py from a shot list (file, in, out): silent pictures cut frame-exact to the dry take's length, the take alone as sound, TV subtitles from the take's own character times (takes/VO.json). Do not time pictures or captions on take_align's line times for a long narrator take: measure where the voice starts (level of the take) or use the character times.",
+   "why": "take_align's line starts for the narrator were up to 0.7 s off the sound, so pictures and captions planned on them would have run ahead of the words.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN: VO take 76.9 s; align.json said line 59 starts 12.42 and line 62 starts 24.66, the voice starts at 11.95 and 25.25 (level of the take; the character times agree within 0.05 s). Block of 78 s: 33 shots (21 reused silent moments of the dialogue clips, 12 from six new silent clips), 0 flashes, faces and 24 captions inside 1:1."
+    }
+   ]
+  },
+  {
+   "id": 369,
    "stage": "prompts",
    "rule": "A voice-over line passed inside a HappyWan clip's reference audio gets lip-synced onto the person in frame, whatever the prompt says ('does NOT move her mouth'): put voice-over lines in a silent clip (or a row where her mouth is hidden) and lay the take in the edit.",
    "why": "A moving mouth under a voice-over reads as a lip-sync fault and costs a regeneration.",
@@ -8341,7 +8691,7 @@
    ]
   },
   {
-   "id": 356,
+   "id": 370,
    "stage": "characters",
    "rule": "When an outfit detail must differ from the sheet (a higher neckline), fix the sheet first with an edit and pass the fixed sheet; the words in the clip prompt lose against the sheet image.",
    "why": "The model copied the sheet's deep wrap neckline into the clip although every prompt said 'closes high as a modest V' (a Meta body-focus risk).",
@@ -8360,7 +8710,7 @@
    ]
   },
   {
-   "id": 357,
+   "id": 371,
    "stage": "tools",
    "rule": "A batch of HappyWan clips runs fastest split into about six cc_comfy.py runs started side by side, balanced by seconds: 18 clips (466 s) were made in about 35 minutes; one run with all of them would take hours.",
    "why": "Clips are generated one after another inside one run and each takes 10 to 20 minutes.",

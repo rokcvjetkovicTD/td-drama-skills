@@ -18,6 +18,10 @@ in na Macu: sejo odpreš **v tem repoju** in Claude sam naloži skille iz `.clau
 - Kaj je naučila ena drama: `git log --grep <AD_CODE>`; zgodovina pravila: `git log --grep L176`.
 - Če dve seji hkrati dodata lekcije, jih skripta združi sama po številki lekcije.
 - Ekipne skille posodobiš z enim commitom: `scripts/sync_team_skills.sh <mapa z novo verzijo>`.
+- `python3 scripts/lint_skill.py` preveri, da vse, na kar se naš skill sklicuje (pravila, lekcije, skripte, razdelki,
+  testi), še obstaja; `save_lessons.sh` ga požene pred vsakim shranjevanjem.
+- Kartica faze: `python3 .claude/skills/drama-lessons/scripts/stage.py <0..10>` izpiše korake, pravila, kaj brati in
+  lekcije za eno fazo oglasa.
 
 ## Nastavitev okolja claude.ai/code (enkrat)
 1. Repo `rokcvjetkovicTD/td-drama-skills` izbereš ob novi seji (gumb Repo; prej Connect GitHub). Če repo kdaj

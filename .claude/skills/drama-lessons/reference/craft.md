@@ -1,4 +1,4 @@
-# Craft: hook, characters, shots, light, performance, prompt fixes, rhythm, review
+# Craft: hook, characters, shots, light, performance, prompt fixes, rhythm, review, the look of one ad
 
 Built on 7 Dec 2026 from the course "Directing the Shot", the Hook and Hold Maxxing workshops, the team's Shot
 Builder tool, two public Seedance prompt skills and our lessons (originals in `archive/`). It ranks below the
@@ -366,7 +366,8 @@ stayed for the hook gets the whole moment and its aftermath; in the edit list th
 of the same clip (editor, L159). Joins between clips follow R41 (process.md 7).
 
 Effects: stings on reveals, cruel lines and decisions; whooshes only on cold-open and flash transitions; under tense
-scenes a low drone or sound-effect bed, never music until a source is approved; push-ins, freezes and flash cuts made
+scenes a low drone or sound-effect bed; music only from ElevenLabs Music after picture lock, priced and asked first
+(R31); push-ins, freezes and flash cuts made
 in the edit. Sounds from drama-ad's el_sfx.py, kept in `sfx/`, listed in the edit list.
 
 Mix: the voice always wins. The bed sits about 28 to 32 dB under the dialogue, dipped around 2 to 5 kHz, never masking
@@ -385,3 +386,52 @@ Every clip after checklist 6 and every rough cut, one craft at a time:
 | Rhythm | cuts on words, no two similar shots in a row, a close first frame |
 | Sound | voice clear, effects audible, a silence before the turn |
 | Hook and hold | the three hold checks (section 1) |
+
+## 9. The look of one ad (R46)
+Where it comes from: how directors of photography work. They agree on a few rules for one film before the first shot,
+give every choice a reason in the story, and let the picture change with the character. Their names never go into a
+prompt (section 6); their reasons become our plan. Everything in this section is (untested) until its first ad is
+recorded as a lesson.
+
+**The thesis**, one sentence at stage 1: what the picture does to the lead, and how that turns.
+- "The room presses on her until she decides; then she fills the frame."
+- "Everyone looks past her until the reveal; then every look lands on her."
+- "She is always seen through something until she speaks up; then nothing stands between her and the lens."
+
+**Three to five rules** that follow from the thesis, at most one per lever, all inside sections 3 and 4:
+| Lever | The question | For "the room presses on her" |
+|---|---|---|
+| Distance and lens | how near are we, and when does that change | before the turn 35 mm from across the room; after it 85 mm |
+| Room in the frame | how much space is around her, where does she sit in it | before small and off-centre; after she fills the frame, centred |
+| Light and shadow | which side is dark, and what stays dark | before the camera on the shadow side, 4:1; after 2:1, butterfly |
+| Movement | what does the camera do to her | before it closes in on her (slow push-ins); after it travels with her (lead, tilt up) |
+| Colour | which colour is hers after | muted cool rooms; the warm colour appears first on her after outfit |
+
+**The break**: one rule is broken once, on purpose, at the turn or the reveal, with a means sections 3 and 4 allow:
+the first warm light, the first time she is centred, the first shot that travels with her, the first long lens on her
+face. One break only; a second one is a new rule.
+
+**The pair**: one before shot and the after reveal share setup and pose (the match cut of section 7). Choose the
+before shot at stage 1, so its setup exists when the after is planned.
+
+plan.json: `"look": {"thesis": "...", "rules": ["...", "...", "..."], "break": {"clip": "S07", "rule": 3, "how": "..."},
+"pair": {"before": "S02 SETUP C", "after": "S09 SETUP C"}, "departs": "where it leaves the default arcs, and why"}`.
+
+**What the model does by itself.** Left alone, a video model tends to light evenly, centre the person, beautify and
+keep the camera slightly moving. So the rules name what it would not do: the shadow side, the off-centre place, the
+dark part of the room, the locked-off hold (in positive words, section 6).
+
+**Limits.** It is a phone ad at 480p: a dark frame must still read on a small screen, so a face keeps a lit side and
+the eyes stay visible. The brief's light and places win (section 4, R11), the hook data wins the first three seconds
+(section 1), and no banned move becomes allowed (section 3).
+
+**Reading it back.**
+- Per clip, after the craft review of section 8, one question: which rule of the look does this shot show? None
+  means the shot is generic.
+- Per cut: `scripts/arc_sheet.py out/<cut>.mp4 [--turn <seconds>]` writes one frame per shot in story order
+  (`tmp/<name>_arc.png`) and measures brightness, warmth, colour and contrast per shot and for the parts before and
+  after the turn. Look at the sheet with the sound off: does the thesis show in the pictures alone, is the break
+  visible as a break, does the pair read as the same person? Its WARN only says that the measured direction runs
+  against the colour arc of section 4; the eye decides.
+- Test bench: light is the least proven part of this file. When a clip fits, offer T03 (shadow side), T08 (butterfly
+  after) or T10 (colour as material) first (process.md 9).
