@@ -11,12 +11,15 @@ inside a line between 0.4 and 2.5 (plus up to 0.3 s of held frames); a phrase is
 room). Frames are repeated or dropped, never blended. Writes raw/<clip_id>_pf.mp4 (voice only, no room sound: room tone
 and effects are added in the edit) and tmp/pf/<clip_id>.json (where every line now starts and ends, and each piece's
 speed). --vo: the clip is voice-over (no mouths): the lines are laid from 0.3 s with the take's own gaps and the picture
-is not retimed.
+is not retimed. With --vo, --lead=<s> and --gap=<s> move the first line and the pause between lines (0.3 and 0.25 s by
+default) when the narration must end well before the picture does.
 WARN lines name a phrase that stays more than 0.12 s off its mouth: look at it before showing the clip."""
 import difflib, json, os, re, subprocess, sys
 import numpy as np
 SR = 44100
-a = [x for x in sys.argv[1:] if x != "--vo"]; VO = "--vo" in sys.argv
+a = [x for x in sys.argv[1:] if not x.startswith("--")]; VO = "--vo" in sys.argv
+OPT = dict(x[2:].split("=", 1) for x in sys.argv[1:] if x.startswith("--") and "=" in x)
+VO_LEAD, VO_GAP = float(OPT.get("lead", 0.3)), float(OPT.get("gap", 0.25))   # --vo only: where the first line starts, the pause between lines
 if len(a) < 6: sys.exit(__doc__)
 cid, src, tid, tfirst, first, last = a[0], a[1], a[2], int(a[3]), int(a[4]), int(a[5])
 take = f"takes/{tid}.mp3"; segs = {tfirst + s["dialogue_input_index"]: (s["start_time_seconds"], s["end_time_seconds"]) for s in json.load(open(f"takes/{tid}.json"))["voice_segments"]}
@@ -102,9 +105,9 @@ if VO:
         a2, b2 = max(lo, i * 0.01 - 0.04), min(hi, j * 0.01 + 0.06)
         if a2 < A - 0.12 or b2 > B + 0.12: print(f"NOTE {cid}: line {n}: the take's segment is {A:.2f}-{B:.2f} s, the spoken line is {a2:.2f}-{b2:.2f} s; the spoken line is laid")
         return min(A, a2) if A > lo else a2, b2 if b2 > B + 0.12 or B > hi else max(B, b2)
-    t = 0.3
+    t = VO_LEAD
     for n in range(first, last + 1):
-        A, B = vo_piece(n); audio_at.append((t, A, B, n)); log["lines"][n] = [round(t, 2), round(t + B - A, 2)]; t += (B - A) + (0.25 if n < last else 0)
+        A, B = vo_piece(n); audio_at.append((t, A, B, n)); log["lines"][n] = [round(t, 2), round(t + B - A, 2)]; t += (B - A) + (VO_GAP if n < last else 0)
     if t > dur - 0.2: print(f"WARN {cid}: the voice-over is {t:.1f} s, the picture {dur:.1f} s: the edit needs more picture")
     anch.append((dur, dur))
 else:

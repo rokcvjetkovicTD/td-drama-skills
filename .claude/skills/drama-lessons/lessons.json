@@ -1,5 +1,5 @@
 {
- "next_id": 383,
+ "next_id": 385,
  "lessons": [
   {
    "id": 1,
@@ -9001,6 +9001,44 @@
      "date": "2026-12-16",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE, editor 2026-12-16 after rough cuts v17, v18, v19 came one per small batch: 'nerabiš delat rough cuta po vsaki ponovni generaciji, poskušamo doseči avtonomnost'."
+    }
+   ]
+  },
+  {
+   "id": 383,
+   "stage": "scenes",
+   "rule": "When the closing narration alternates between two places (kitchen, dance, kitchen, dance), generate each place once as one longer clip whose rows follow the narration parts in order, and split it at its planned cut in the edit (S23 = 0-18 s and 18-31 s, S24 = 0-7 s and 7-16 s). The person, the product and the room then match across the intercut without a frame reference, and one job replaces two.",
+   "why": "Two separate clips of the same place need a frame of the first as reference, so they cannot go in one batch, and the product or the look can still drift between them.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE closing: S23 (31 s, pouch and silver cup the same in all six shots) and S24 (16 s, same hall, dress and guests) passed on the first take and were split at 18.00 s and 7.04 s; price the same as four short clips."
+    }
+   ]
+  },
+  {
+   "id": 384,
+   "stage": "edit",
+   "rule": "A narration line laid on a clip must end at least 0.4 s before the picture ends: finish_clip fades the last 0.15 s, so a last word that runs to the cut loses its ending. When picture_fit.py --vo warns that the voice-over is as long as the picture, lay it again with --lead=0.1 --gap=0.12 (first line earlier, shorter pauses) instead of cutting words or asking for a longer clip.",
+   "why": "The default lay (0.3 s lead, 0.25 s pauses) filled an 18 s and a 7 s part to the last frame.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S23a (last word at 17.84 of 18.0 s) and S24a (6.94 of 7.04 s): re-laid with --lead=0.1 --gap=0.12, last words now end at 17.1 and 6.5 s."
     }
    ]
   }
