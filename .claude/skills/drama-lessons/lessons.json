@@ -4499,7 +4499,7 @@
    "rule": "Check the side views of an overweight lead's sheet before approving it: the stomach must sit low and wide with hips and thighs at least as wide (pear shape), never a forward dome over slim legs. A dome on the sheet comes back in every full-body shot and cannot be edited out of a frame afterwards; fix the sheet, with a body reference photo from the editor if words do not hold.",
    "why": "Wides read as a pregnant woman although close shots are fine, and frame edits cost money without changing the shape",
    "status": "confirmed",
-   "seen": 4,
+   "seen": 5,
    "ads": [
     "C20_FUENFZIG_DE",
     "C20_TRAKTOR_DE",
@@ -4527,6 +4527,11 @@
      "date": "2026-12-16",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN Sarah_before t1 (fresh Seedream sheet, words only: the R8 body wording plus L265's garment wording 'hangs straight down like a curtain ... no further forward than her bust', 0.043 USD billed): face, front and back views right, but both side profiles came back as a forward ball over slimmer legs. In a fresh prompt the words did not hold; the fix is an edit with the editor's body photo cropped from the neck down as proportions reference."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN Sarah_before t2 (Seedream edit of t1, images: the sheet as JPG plus the editor's body photo cropped from the neck down, 'use the second image ONLY for body proportions', 0.051 USD billed): hips, seat and thighs clearly heavier in all five full-body views, the back view pear-shaped, the left profile a shallow low curve; the right profile still reaches a little forward but sits low over heavy thighs. Face, hair, pyjamas and all portraits stayed identical. One edit with the body-only crop did what words could not."
     }
    ]
   },
