@@ -56,7 +56,7 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
   Seen 1x (C20_NAN_EN); last: Editor on the first sheets and takes of C20_NAN_EN, 2026-12-15: 'odzivi zene morajo biti dramaticni, emocionalni, seste morajo biti cudovite lepe, a ona mora biti v after lepsa od njiju'. Sister_Becky t1 was attractive in a natural way, Cousin_Jess t1 plain; both sheets redone.
 - [L341] **Confirmed**: The mid sheet must clearly start the change: a visibly younger, less puffy face (eyes open, jaw and chin showing) and a slightly slimmer figure, but not so much that the after loses its shock. An edit of the before or mid sheet barely moves the face; make the mid fresh from the layout, the before face crop as identity and the after face crop as the direction.  
   Why: A mid that looks like the before makes the weekly beats and the neighbour's 'I almost didn't recognise you' false, and one that is too slim spends the after reveal.  
-  Seen 2x (C20_LEITER_DE); last: INS_sabine_lastyear_t2: an edit asking for a clearly puffier, ten-years-older face moved the face only a little (no double chin), the same as the mid edits
+  Seen 3x (C20_LEITER_DE, C20_GIFTTAG_EN); last: C20_GIFTTAG_EN Sarah_mid t1 (fresh from the layout, the before face crop as identity and the after face crop as direction, 'only about a third of the way there'): first take approved; eyes more open, jaw showing, a little slimmer, clearly the before woman and not yet the after.
 - [L348] **Confirmed**: A character's earlier 'before' photo (a rival's last-Christmas snapshot) shows weight and puffiness at her real age: heavy, unhealthy, a round swollen face and a double chin, but never extra years, deep wrinkles or aged skin. Make it fresh from her face crop as identity plus the lead's before face crop for the degree of puffiness; an edit of the snapshot barely moves the face.  
   Why: An aged, wrinkled face reads as a different, old woman and spoils the rival's own transformation story; a light edit leaves her too slim for the line it pays off.  
   Seen 1x (C20_LEITER_DE); last: Editor, 2026-12-15 (C20_LEITER_DE, INS_sabine_lastyear): 'njena leta ohrani, naj nebo izgledala pretirano stara ... je debela, nezdrava, zabuhla, a ne cela zgubana in z starano kozo'; t3 made that way approved
@@ -84,6 +84,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L370] *Candidate*: When an outfit detail must differ from the sheet (a higher neckline), fix the sheet first with an edit and pass the fixed sheet; the words in the clip prompt lose against the sheet image.  
   Why: The model copied the sheet's deep wrap neckline into the clip although every prompt said 'closes high as a modest V' (a Meta body-focus risk).  
   Seen 1x (C20_LEITER_DE); last: C20_LEITER_DE B11_t1: the week-four dress shot shows the deep V of Maria_after.png; the sheet edit to a higher neckline had failed and was skipped
+- [L382] *Candidate*: Check both side profiles on EVERY outfit variant of an overweight lead, not only on the base sheet: a thinner or tighter top (a jumper, a sports top, a dress that is too small) brings the forward ball back in a profile the pyjama version only hinted at. Fix it for free: cover the bad profile panel on that sheet with the backdrop colour (keep the untouched file) and pass the covered sheet; for a dress that is too small keep only the back view and the portraits and stage the scene from behind and from the shoulders up.  
+  Why: The model reads the body from every panel of the sheet it gets; one domed profile panel is enough to bring the pregnant look into full-body shots, and every paid edit of a variant costs again.  
+  Seen 1x (C20_GIFTTAG_EN); last: C20_GIFTTAG_EN: variants of Sarah_before as Seedream edits (0.043 USD each): cardigan clean; jumper and sports top showed the right profile as a ball; the wine-red dress over a top showed a ball from the front and both sides while its back view (open V, top visible) was exactly right. Panels covered locally with PIL; result on clips not yet seen.
 
 ## Locations
 - [L51] *Candidate*: Before approving the stills of one house, put all its doors side by side: same panel layout, handle and frame in every room, and a door seen from the other side has its handle mirrored. Write the door in words in every prompt of that house (e.g. 'white six-panel door, brushed steel lever with key lock') and pass a crop of the approved door as a reference.  
@@ -505,12 +508,12 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
   Seen 1x (C20_NAN_EN); last: C20_NAN_EN: VO take 76.9 s; align.json said line 59 starts 12.42 and line 62 starts 24.66, the voice starts at 11.95 and 25.25 (level of the take; the character times agree within 0.05 s). Block of 78 s: 33 shots (21 reused silent moments of the dialogue clips, 12 from six new silent clips), 0 flashes, faces and 24 captions inside 1:1.
 
 ## Costs and budget
+- [L228] **Confirmed**: Seedream 5.5 at 3840x2160 is billed 18.36 credits (about 0.087 USD), twice a 2K image; a text-only 1440x2560 image 7.39 credits (0.035), with one reference 9.07 (0.043), with two 10.76 (0.051).  
+  Why: Quoting 4K masters at the 2K price under-quotes the batch.  
+  Seen 2x (C20_DRESS_EN, C20_GIFTTAG_EN); last: C20_GIFTTAG_EN Sarah_mid t1 (2560x1440, three reference images: layout, before face crop, after face crop): billed 12.45 credits, about 0.059 USD; one reference 9.07, two 10.76 as before. Each extra reference adds about 1.69 credits.
 - [L141] *Candidate*: Higgsfield jobs are outside the router: log each one in costs_higgsfield.csv in the ad folder and in Command Center with td_aicc_cost tool higgsfield and credits (not usd); the router budget and the 50 USD alarm do not count them, so report the project as dollars on Comfy plus credits on Higgsfield.  
   Why: Otherwise the cost of the ad is under-reported and the editor's budget alarm is wrong.  
   Seen 1x (C20_TAILLE_DE); last: C20 TAILLE 2026-12-08: S18 test 51 credits, logged by hand.
-- [L228] *Candidate*: Seedream 5.5 at 3840x2160 is billed 18.36 credits (about 0.087 USD), twice a 2K image; a text-only 1440x2560 image 7.39 credits (0.035), with one reference 9.07 (0.043), with two 10.76 (0.051).  
-  Why: Quoting 4K masters at the 2K price under-quotes the batch.  
-  Seen 1x (C20_DRESS_EN); last: C20_DRESS_EN location round 1
 - [L230] *Candidate*: A Seedream 5.5 image at 3840x2160 (the 16:9 location master) is billed about twice a 2K image: 18.36 credits (about 0.087 USD) against 9.07 (0.043 USD; 10.76 with two references); cc_comfy.py estimate shows 0.04 for both, so price 4K masters at about 0.09 USD by hand.  
   Why: The estimate shown to the editor was too low for masters; R35 asks to ask again when a re-check differs.  
   Seen 1x (C20_EHEVERTRAG_DE); last: C20_EHEVERTRAG loc_L01_master: 18.36 credits; sheets 9.07 / 10.76.

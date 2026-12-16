@@ -1,5 +1,5 @@
 {
- "next_id": 382,
+ "next_id": 383,
  "lessons": [
   {
    "id": 1,
@@ -5628,10 +5628,11 @@
    "stage": "costs",
    "rule": "Seedream 5.5 at 3840x2160 is billed 18.36 credits (about 0.087 USD), twice a 2K image; a text-only 1440x2560 image 7.39 credits (0.035), with one reference 9.07 (0.043), with two 10.76 (0.051).",
    "why": "Quoting 4K masters at the 2K price under-quotes the batch.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_DRESS_EN"
+    "C20_DRESS_EN",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-11",
    "evidence": [
@@ -5639,6 +5640,11 @@
      "date": "2026-12-11",
      "ad": "C20_DRESS_EN",
      "text": "C20_DRESS_EN location round 1"
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN Sarah_mid t1 (2560x1440, three reference images: layout, before face crop, after face crop): billed 12.45 credits, about 0.059 USD; one reference 9.07, two 10.76 as before. Each extra reference adds about 1.69 credits."
     }
    ]
   },
@@ -8119,9 +8125,10 @@
    "rule": "The mid sheet must clearly start the change: a visibly younger, less puffy face (eyes open, jaw and chin showing) and a slightly slimmer figure, but not so much that the after loses its shock. An edit of the before or mid sheet barely moves the face; make the mid fresh from the layout, the before face crop as identity and the after face crop as the direction.",
    "why": "A mid that looks like the before makes the weekly beats and the neighbour's 'I almost didn't recognise you' false, and one that is too slim spends the after reveal.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
-    "C20_LEITER_DE"
+    "C20_LEITER_DE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-15",
    "evidence": [
@@ -8134,6 +8141,11 @@
      "date": "2026-12-16",
      "ad": "C20_LEITER_DE",
      "text": "INS_sabine_lastyear_t2: an edit asking for a clearly puffier, ten-years-older face moved the face only a little (no double chin), the same as the mid edits"
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN Sarah_mid t1 (fresh from the layout, the before face crop as identity and the after face crop as direction, 'only about a third of the way there'): first take approved; eyes more open, jaw showing, a little slimmer, clearly the before woman and not yet the after."
     }
    ]
   },
@@ -8982,6 +8994,25 @@
      "date": "2026-12-16",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN, line 54 ('He stood at the door and couldn't stop looking at me'): the reference never shows the husband after the corridor; proposed James at the front door with his last box; editor 2026-12-16: 'Da, tih vrez'."
+    }
+   ]
+  },
+  {
+   "id": 382,
+   "stage": "characters",
+   "rule": "Check both side profiles on EVERY outfit variant of an overweight lead, not only on the base sheet: a thinner or tighter top (a jumper, a sports top, a dress that is too small) brings the forward ball back in a profile the pyjama version only hinted at. Fix it for free: cover the bad profile panel on that sheet with the backdrop colour (keep the untouched file) and pass the covered sheet; for a dress that is too small keep only the back view and the portraits and stage the scene from behind and from the shoulders up.",
+   "why": "The model reads the body from every panel of the sheet it gets; one domed profile panel is enough to bring the pregnant look into full-body shots, and every paid edit of a variant costs again.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: variants of Sarah_before as Seedream edits (0.043 USD each): cardigan clean; jumper and sports top showed the right profile as a ball; the wine-red dress over a top showed a ball from the front and both sides while its back view (open V, top visible) was exactly right. Panels covered locally with PIL; result on clips not yet seen."
     }
    ]
   }
