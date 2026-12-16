@@ -1,5 +1,5 @@
 #!/bin/bash
-# Finish one HappyWan clip the way the editor decided (L322, L323, L329, and the sound order of 2026-12-16):
+# Finish one HappyWan clip the way the editor decided (rule R45; lessons on the HappyWan voice, TV subtitles and sound order):
 #   1. the clip's own voice, cleaned with ElevenLabs voice isolation (voice_iso.py): nothing between the words;
 #   2. the team's finish_clip.sh on that voice alone (TV dialogue treatment, trim, 4:5 check, speech check);
 #   3. headroom on the shots listed in tmp/<clip_id>_headroom.json, if that file exists ([[first_frame, end_frame, px], ...]);
