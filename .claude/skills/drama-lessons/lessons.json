@@ -1,5 +1,5 @@
 {
- "next_id": 372,
+ "next_id": 373,
  "lessons": [
   {
    "id": 1,
@@ -8725,6 +8725,25 @@
      "date": "2026-12-16",
      "ad": "C20_LEITER_DE",
      "text": "C20_LEITER_DE 2026-12-16: six background runs of three clips each, all 18 ok, nothing billed twice"
+    }
+   ]
+  },
+  {
+   "id": 372,
+   "stage": "prompts",
+   "rule": "A hand-over of an object between two people is staged without touching hands: the giver puts it down (on a ledge, a table, the van's loading floor) and steps back, then the receiver picks it up with both hands; write that their hands never meet.",
+   "why": "Where both hold the object at once the model moves the giver's hands away illogically or merges hands and fingers.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_LEITER_DE",
+     "text": "Editor, 2026-12-16, C20_LEITER_DE I1a (box hand-over at the van): 'naj se roke ne dotaknejo ob predaji skatle, da se izognemo napacni generaciji'"
     }
    ]
   }
