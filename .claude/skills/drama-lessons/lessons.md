@@ -48,7 +48,7 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 ## Reference video (remix)
 - [L379] **Confirmed**: A Command Center brief that says to follow the original video for scenes, camera angles and pacing, or a hook 'like the reference' shot by shot, is still made as our own version: story beats, pace and character types come from the reference, the shots, setups and the look (R46) are ours. Ask once at stage 0 and record the answer for the ad.  
   Why: Copying the reference shot by shot breaks the team rule 'our own version, not a copy' and leaves no room for the ad's own look; planning both ways wastes the stage 1 work.  
-  Seen 1x (C20_GIFTTAG_EN); last: C20_GIFTTAG_EN, task t_fzxi85a5 (UK adaptation of P31.5 S5 DE): the brief said 'Follow the original video for style, scenes, camera angles and pacing' and the hook 'like the reference'; editor 2026-12-16: 'naša verzija'.
+  Seen 2x (C20_GIFTTAG_EN, C20_NEIGHBOUR_EN); last: UK 2.5 S1 (2026-12-17): editor chose the hook 1:1 shot by shot like the reference ('like the original'), the body our own version with the reference's places, beats and callbacks
 
 ## Characters and sheets
 - [L180] **Confirmed**: Check the side views of an overweight lead's sheet before approving it: the stomach must sit low and wide with hips and thighs at least as wide (pear shape), never a forward dome over slim legs. A dome on the sheet comes back in every full-body shot and cannot be edited out of a frame afterwards; fix the sheet, with a body reference photo from the editor if words do not hold.  
@@ -173,6 +173,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
   Seen 2x (C20_GIFTTAG_EN); last: C20_GIFTTAG_EN, 2026-12-17, correction of my own reading: the 'tones near 590 Hz' in the first takes of lines 1 and 3 were the pitch tracker's ceiling on breathy sound (they moved with fmax; frame periodicity 0.17 to 0.29, a voiced vowel is over 0.6). By periodicity the first takes of lines 1 and 3 pass; only line 2 was truly whispered (41 percent voiced, pitch 21 percent from Danny's preview). The re-records with plain tags all pass (65 to 69 percent voiced) and line 1 fell from 11.9 s to 8.0 s. voice_studio.py no longer hangs a limit on pitch peaks.
 
 ## Scene plan
+- [L407] **Confirmed**: Join scenes with a cinematic transition planned at stage 1 (a match cut on an action that crosses into the next place, a cut through a closing and opening door, a dip to black with a title card, a dissolve through out-of-focus lights), each with a whoosh or sting, and keep the shots that make up one action continuous: a clip that continues an action starts on the last frame of the clip before, with the same screen side, eyeline, prop in the same hand and the same stage of the movement.  
+  Why: Plain hard cuts between places read as separate videos, and an action that jumps between two generations breaks the drama.  
+  Seen 1x (C20_NEIGHBOUR_EN); last: Editor 2026-12-17 on UK 2.5 S1: 'Med scenami uporabi filmske prehode in pazi, da se kadri, ki sestavljajo isto dejanje, zvezno nadaljujejo.'
 - [L254] *Candidate*: Check the first 0.3 s of every clip for the tail of the previous clip's last word (an 's' of 'works' leaked from the take into the next scene's audio and was voiced again by Seedance): start the clip's edit entry after it (C20 S05b in at 0.25 s).  
   Why: Editor heard a repeated 's' at the start of S05b.  
   Seen 1x (C20_DRESS_EN); last: C20 S05b: 0.02-0.20 s high-band burst, entry from 0.25 s, whisper of the cut reads 'Nothing works. You are past forty'
