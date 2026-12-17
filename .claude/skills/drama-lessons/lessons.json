@@ -1,5 +1,5 @@
 {
- "next_id": 437,
+ "next_id": 440,
  "lessons": [
   {
    "id": 1,
@@ -7151,10 +7151,11 @@
    "stage": "qa",
    "rule": "finish_clip.sh trims the clip a fixed tail after the last spoken word: for a clip that ends on a silent reaction, a focus pull or a product shot, pass the length of that silent ending as the tail, or the ending is cut off.",
    "why": "A planned silent ending (the reaction that carries the beat) disappears without any warning.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_EXWIFE"
+    "C20_EXWIFE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -7162,6 +7163,11 @@
      "date": "2026-12-14",
      "ad": "C20_EXWIFE",
      "text": "C20_EXWIFE batch 3 2026-12-14: tail 0.4 removed the crying close-up of S05b, the friend's reaction of S05c and the rack focus onto the pouch of S05e; rerun with tails 2.6, 1.9 and 2.2"
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S04b: I passed tail 5.0 s although the clip ended on a 5.7 s silent exit; finish_clip.sh cut it at 16.5 s in the middle of Sarah's climb. Re-run from raw/S04b_clean.mp4 with tail 9.6 s: 21.1 s, the climb complete; voice_iso.py caches the isolation answer, so the re-run billed nothing."
     }
    ]
   },
@@ -9944,7 +9950,7 @@
    "rule": "Change the shot only where the change underlines an action or an emotion: a blow and the reaction to it, a gesture with a prop, a character's turn (ashamed to cold), a move through the room; never only to keep the picture lively. A line without such a point stays in one shot with a slow push-in, also when it runs 6 to 8 s (the rhythm WARN of preflight stays, with that reason). Tighten the sizes as the tension rises, keep one setup per person until that person changes, go back to the two-shot when an action involves both, and end a location on the wide. Write the FORMAT line as 'a new shot only at the points the shot list names, each one for a blow, an action or a change of speaker', not 'every shot a different angle'. Plan the clip seams the same way: a clip never opens on the person and size the clip before it ended on.",
    "why": "The editor's words (2026-12-17): change the shot when it underlines the action or the emotion, not just for variety; mind continuity between clips and film-like transitions between shots.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -9954,6 +9960,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN hallway, lines 7 to 15 planned as four clips: Sarah's single with a push-in for 'Like a year?', James over her shoulder for his answers until he turns cold (then a low single for 'Before the belly'), a fast push-in on her for each blow, the two-shot when she lifts the present at him, the wide when she climbs the stairs."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S04b: 'tighten the sizes as the tension rises' went wrong as a cut between two singles of Sarah from the same side (jump cut, editor saw it); see the jump-cut lesson: tighten with the push-in or with a reverse between."
     }
    ]
   },
@@ -10023,7 +10034,7 @@
    "rule": "On HappyWan the second speaker's first word lands about 2.3 to 2.5 s after the cut to him, whatever lead the audio and the row give: place his line in Audio 1 about 2.2 s after the cut (the heard start is then about 0.4 s late, like the first speaker's), end his row 1 s after the planned last word, and start the reaction row there. A pause inside his line grows by about 1.2 s: cut the pause in the line's audio to about 0.7 s when 2 s is wanted on screen. The silence before his first word is cut in the edit at the shot change, leaving about 1 s.",
    "why": "The cut times hold within 0.1 s but speech does not; a reaction row placed by the audio times starts 2 s late or the hit word runs over it.",
    "status": "candidate",
-   "seen": 3,
+   "seen": 5,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -10043,6 +10054,16 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S02p (one shot, James alone, his line placed 1.2 s into the clip): first word heard at 4.0 s, 2.8 s late, the pauses of 0.7 s grew to 0.9 and 0.8 s. The wait before his first word also applies when the clip opens on him: for a one-shot patch of his line place it about 3 s in and plan 1.2 s of tail."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN, seven one-shot patches with the line placed 1.2 s in: first word heard at 2.4 to 4.6 s (median about 3.1 s); a 0.7 s pause in the audio became 2.5 s ('Probably. … Maybe five.') and 1.5 s ('…the old you. Before the belly.')."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S04b: Sarah's line split in two across her own cut (MS to a tighter MCU on the same axis): the first part started on time (0.25 s), the second 0.9 s late (planned 7.3, heard 8.2) and its last word ended 1.0 s before the cut to James's reaction, as planned."
     }
    ]
   },
@@ -10079,7 +10100,7 @@
    "rule": "A small light the model adds beside a prop (a fairy-light dot on the stairs next to the present) is removed in the un-subtitled _TV file by following its bright core from a known frame (the brightest pixel in a 6 px window, frame by frame) and inpainting a 20 px disc cut off on the prop's side; a colour or contrast mask over the area smudges the prop's edge and ribbon. In the next prompts say what the background holds and where the only warm light is ('the staircase is bare: carpet, spindles and handrail only; the one warm light is the glow behind the door glass'). Subtitles: a line with a pause before its hit word gets one caption per part, so the hit word is not on screen before it is spoken.",
    "why": "The first approved clip of the place had no such light; a new light source between two clips is a continuity fault.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -10094,6 +10115,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S03c, S03d, S03e: with 'the staircase is bare: carpet, spindles and handrail only; the one warm light is the glow behind the door glass' in BACKGROUNDS none of the three clips showed the light again."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S04b: the recogniser put the verdict in one caption 'We smile, and the day after, you're gone.' from 8.26 s although 'and the day after' starts 1.5 s later; split into two captions."
     }
    ]
   },
@@ -10127,10 +10153,10 @@
   {
    "id": 427,
    "stage": "costs",
-   "rule": "ElevenLabs voice isolation moved the workspace counter by about 45 to 75 credits per second of clip in three measurements, not the 1,000 credits a minute (17 a second) quoted before: quote 75 credits per second of clip for the cleaning step, read the counter before and after every batch and tell the editor the difference, saying that the counter is shared by the team.",
+   "rule": "The ElevenLabs workspace counter is shared by the team: a reading before and after a step shows our use only while nobody else generates. Quote from the price list (eleven_v3 takes 0.5 credit per character, voice isolation 1,000 credits per minute of audio), read the counter before and after every batch, and report the difference as an upper bound, saying that it is shared; never turn one large reading into a new price.",
    "why": "Three quotes in a row were three to four times too low.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 4,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -10140,7 +10166,21 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN: S03a 12 s about 860 credits, S03b 18 s 803, the batch S03c, S03d, S03e, S04a (66 s) 4,871; quoted 300, 300 and 1,100."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: my first version of this lesson (75 credits per second of isolation) was wrong. Three readings during the afternoon were three to four times the quote (860, 803 and 4,871 credits), but a quiet reading in the evening gave 269 credits for a 190-character take plus 11 s of isolation, exactly the price list. The large readings held other people's use."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN voice swap: counter +1,505 for 1,098 characters of takes (about 550 at the price list) and 57 s of isolation (about 950): the price list held."
     }
+   ],
+   "history": [
+    "ElevenLabs voice isolation moved the workspace counter by about 45 to 75 credits per second of clip in three measurements, not the 1,000 credits a minute (17 a second) quoted before: quote 75 credits per second of clip for the cleaning step, read the counter before and after every batch and tell the editor the difference, saying that the counter is shared by the team.",
+    "The ElevenLabs workspace counter is shared by the team: a reading before and after a step shows our use only while nobody else generates. Quote from the price list (eleven_v3 takes 0.5 credit per character, voice isolation 1,000 credits per minute of audio), read the counter before and after every batch, and report the difference as an upper bound, saying that it is shared; never turn one large reading into a new price."
    ]
   },
   {
@@ -10307,6 +10347,63 @@
   },
   {
    "id": 436,
+   "stage": "edit",
+   "rule": "When the editor rejects one speaker's voice after clips are finished, replace only that speaker's own shots, never the whole clips: one priced batch of one-shot patches, each opening exactly on a frame of the old shot (taken from the un-subtitled _TV file after any headroom fix) with a mid-shot frame of it as a second reference, the new library voice's preview as his identity sample, his line from a new dialogue take placed 1.2 s in and the clip ceil(5.4 + line length) seconds long. Silence the cleaned patch voice outside his words, then scripts/swap_shot.py puts the patch in place of the old shot by frames (pre and post margins around his words), matches his word level to the old shot's, splices the clip's approved bed on the same time map and maps the stings. The other speaker's approved shots, voice and subtitles stay untouched. Take the first and last word from the cleaned voice's own onset, not from the recogniser: its first-word start came 0.4 to 1.3 s early in five of seven patches.",
+   "why": "Regenerating whole clips for one voice would put every approved performance of the other speaker at risk and cost two to three times as much.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN, 2026-12-17: seven patches (57 s, 2.85 USD, about 1,500 ElevenLabs credits) all right on the first take: every word, one shot each, framing, light and background matching the old shots at every join; the clips came out 0.3 to 1.3 s shorter or longer, no shot under 12 frames, all at -16.0 to -16.8 LUFS."
+    }
+   ]
+  },
+  {
+   "id": 437,
+   "stage": "scenes",
+   "rule": "Never cut between two singles of the same person from the same side at nearly the same size: it reads as the camera skipping. A medium shot with a push-in that ends at a medium close-up, followed by a medium close-up from the same angle, is such a jump. To tighten on a speaker at a turn of her line, either keep her in one shot and let the push-in do it, change the angle by about 30 degrees, change the size by two steps, or put the other person's silent shot (a listening reverse, about 0.7 s in her pause) between the two. preflight.py now warns (cut).",
+   "why": "The editor saw the camera jump at that cut; a clip that does not cut cleanly breaks the film feeling the ad depends on.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S04b, editor 2026-12-17: 'kamera kar preskoči'. I had planned B (Sarah MS, push-in to MCU) then F (Sarah MCU, same side) to tighten on her verdict; the picture changed only about 15 percent in size. Fixed free in the edit: 0.71 s of James listening, lips closed, from the untrimmed file of his evening shot (the finished clip was trimmed 1 s after his word and held only 2 frames of it), put into her pause."
+    }
+   ]
+  },
+  {
+   "id": 438,
+   "stage": "edit",
+   "rule": "When clips are regenerated after the editor cleaned the voices outside the session, keep his cleaned voice track and move it line by line onto the new clips (tmp/retime_voice.py in C20: lines split at pauses of 0.15 s, each cross-correlated on a 10 ms energy envelope with the new clip's own voice within +-0.45 s, weak or short lines take the nearest strong line's shift, subtitle rows move with their line; then picture-only splice and the same music and stings). HappyWan with the same reference audio and storyboard times still spoke lines up to 0.3 s off the old clip (B02a +0.17 to +0.28 s, B04b one line -0.45 s), which shows on the lips if the old track is laid unchanged. Keep inserts from the old clip's insert file and burn the new subtitle rows over them.",
+   "why": "The new lips follow the new clip's own voice, not the old one; the editor's cleaned voices are worth keeping.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v7/v8: residual lag mostly within 30 ms, a few 3 s windows 0.1 to 0.2 s"
+    }
+   ]
+  },
+  {
+   "id": 439,
    "stage": "locations",
    "rule": "Build every location as a Blender set, exteriors included, so that space, eyelines and continuity are fixed before any clip (editor 2026-12-17). For an exterior: lay out the whole place (both sides of a street, the vehicle, the ladder) in blender_set.py with interior false and open walls, give every setup cam and aim by hand, keep all cameras of a conversation on one side of the line, draw a top-down map with the cameras for the editor, then make each shot's 9:16 photoreal still as a Seedream image with the empty blockout as image 1 (camera, perspective, positions) and the approved location stills as the look, and pass that still as the place of its shot in the clip prompt.",
    "why": "The pilot made from location stills alone mixed up the street: the eyeline from the ladder pointed away from the van, the van moved to the wrong kerb and the box jumped back into the giver's hands.",
