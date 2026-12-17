@@ -1,5 +1,5 @@
 {
- "next_id": 387,
+ "next_id": 388,
  "lessons": [
   {
    "id": 1,
@@ -9090,6 +9090,25 @@
      "date": "2026-12-16",
      "ad": "C20_LEITER_DE",
      "text": "C20_LEITER_DE 2026-12-16: X2 drain, M3 cream, the B10 mirror patch, the B11 crop window and the I1a hand-over splice"
+    }
+   ]
+  },
+  {
+   "id": 387,
+   "stage": "tools",
+   "rule": "A word the video model left out, or one consonant it dropped, is put back into the clip's isolated voice without generating: cut the take's own word or consonant (its edges from 10 ms low and high band energies), level it by the vowel next to it in take and clip, splice it in with 10 ms fades (trim the vowel before it when there is no gap), and take the same length out of the next silent pause, so the picture stays in sync after the pause. Check it with a tight medium transcription.",
+   "why": "Regenerating a whole clip for one missing word costs money and risks the performance; a short drift of 0.1 to 0.15 s over half a line is not seen.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_LEITER_DE",
+     "text": "C20_LEITER_DE B02b line 35 'So sehe (ich) jeden Morgen aus' (net shift 0.145 s) and B03 line 44 'der (F)rau' (0.095 s): both heard at 1.00 afterwards (tmp/insert_fix.py)"
     }
    ]
   }
