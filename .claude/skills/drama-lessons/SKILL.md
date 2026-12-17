@@ -191,6 +191,8 @@ subtitles show the script words, never lay the ElevenLabs track over Seedance, r
    s, a cold open linked back within 25 percent (R29, craft.md 1 and 7). Make the engagement cut without asking
    (R30, process.md 7). Add stings, whooshes, a drone bed and edit accents with drama-ad's el_sfx.py (R31). Coffee 2.0
    ends on its last clip, without a CTA video (R32). Music from ElevenLabs Music after picture lock, priced and asked first (R31). Say in one line what hook you built.
+   When the editor says a voice is not okay at any of these stages, propose a cleaner pass in Auphonic on the voices
+   layer and wait for the answer (R45); never run a cleaner unasked.
 10. **End of the ad** (stage 10). In drama-ad stage 10, before the report, go through every regeneration, word swap and editor
     answer of this ad and make sure each one that taught something is a lesson. List the added or confirmed ids in
     report.md under "Lessons", tell the editor how many in one line, and end with the highlighted summary (R34).
