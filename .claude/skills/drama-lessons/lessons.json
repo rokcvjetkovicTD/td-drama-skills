@@ -1,5 +1,5 @@
 {
- "next_id": 440,
+ "next_id": 441,
  "lessons": [
   {
    "id": 1,
@@ -10418,6 +10418,25 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S01_t1 -> street set L01/L01h; editor: 'pazi na pravilno razumevanje prostora in likov, uporabi blender za popolne kadre in kontinuiteto'; 5 of 6 setup stills came back right on the first take (the sixth had people because its prompt mentioned them, L419)."
+    }
+   ]
+  },
+  {
+   "id": 440,
+   "stage": "tools",
+   "rule": "voice_iso.py now recognises its cached isolation by a hash of the clip's sound, not by the file size: a regenerated take of the same length has the same size, and the size key laid the old take's cleaned voice under the new picture without any warning. After any finish of a new take, check that the cleaned voice belongs to it (envelope correlation of tmp/iso/<id>_voice.wav with the raw clip near 1).",
+   "why": "A finished clip with the previous take's voice is out of lip sync and would have been shown as the new pilot.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S01_t2: the cleaned voice correlated 0.74 with t1 and 0.37 with t2; after the fix 0.99 with t2 and the speech check passed."
     }
    ]
   }
