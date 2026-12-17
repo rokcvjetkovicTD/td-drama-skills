@@ -1,5 +1,5 @@
 {
- "next_id": 403,
+ "next_id": 404,
  "lessons": [
   {
    "id": 1,
@@ -9451,6 +9451,25 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN: shortlist v2 kept the 23 of 188 previews that passed the lab limits; four of the six voices picked from it were sold as 'Warm & Elegant Narrator', 'High-End Advertisement', 'Storytelling, Narration' and 'Gentle, Clear & Reassuring' narration. Pilot S01_t1 on HappyWan: editor 2026-12-17 'glasovi so katastrofa, popolnoma nenaravno, robotsko, posneto', then 'pozabi vse kar je bilo z glasovi in začni od začetka'. Of 117 conversational British voices only 6 passed the same lab limits (75 have previews under 5 s, 55 a floor above -70 dB). That the narrator voices caused the verdict is my reading: the raw clip was also shown unfinished."
+    }
+   ]
+  },
+  {
+   "id": 403,
+   "stage": "voices",
+   "rule": "The editor wants every character voice realistic and close, as if spoken into a studio microphone from near; a voice whose library sample sounds far away is brought closer or replaced. How near a voice sounds is judged by the editor's ear only: two blind measures tried here (the fall time after a word, and a modulation ratio in the manner of SRMR) ranked the sample he heard as distant among the closest. Offer the picked previews as an 'original, then close' pair made free with a local chain (dereverb, proximity EQ, gentle expander and compression) so the direction is approved by ear before any take.",
+   "why": "A distant-sounding voice reads as a recording from another room, and a number that claims closeness would have told the editor the opposite of what he heard.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN, restart cast: editor 2026-12-17: 'dejva izbrat prvega od vsakega ampak jih približaj da so realistični, torej kot da govorijo s studio mic in od blizu, ker glas 4 se sliši kot bi bilo od daleč' (voice 4: Chloe, the pick for Olivia). My modulation score put Chloe at 41.5, the highest of the five, and fell after the close treatment on every voice."
     }
    ]
   }
