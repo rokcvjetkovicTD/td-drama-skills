@@ -10018,7 +10018,7 @@
    "rule": "On HappyWan the second speaker's first word lands about 2.3 to 2.5 s after the cut to him, whatever lead the audio and the row give: place his line in Audio 1 about 2.2 s after the cut (the heard start is then about 0.4 s late, like the first speaker's), end his row 1 s after the planned last word, and start the reaction row there. A pause inside his line grows by about 1.2 s: cut the pause in the line's audio to about 0.7 s when 2 s is wanted on screen. The silence before his first word is cut in the edit at the shot change, leaving about 1 s.",
    "why": "The cut times hold within 0.1 s but speech does not; a reaction row placed by the audio times starts 2 s late or the hit word runs over it.",
    "status": "candidate",
-   "seen": 4,
+   "seen": 5,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -10043,6 +10043,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN, seven one-shot patches with the line placed 1.2 s in: first word heard at 2.4 to 4.6 s (median about 3.1 s); a 0.7 s pause in the audio became 2.5 s ('Probably. … Maybe five.') and 1.5 s ('…the old you. Before the belly.')."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S04b: Sarah's line split in two across her own cut (MS to a tighter MCU on the same axis): the first part started on time (0.25 s), the second 0.9 s late (planned 7.3, heard 8.2) and its last word ended 1.0 s before the cut to James's reaction, as planned."
     }
    ]
   },
@@ -10079,7 +10084,7 @@
    "rule": "A small light the model adds beside a prop (a fairy-light dot on the stairs next to the present) is removed in the un-subtitled _TV file by following its bright core from a known frame (the brightest pixel in a 6 px window, frame by frame) and inpainting a 20 px disc cut off on the prop's side; a colour or contrast mask over the area smudges the prop's edge and ribbon. In the next prompts say what the background holds and where the only warm light is ('the staircase is bare: carpet, spindles and handrail only; the one warm light is the glow behind the door glass'). Subtitles: a line with a pause before its hit word gets one caption per part, so the hit word is not on screen before it is spoken.",
    "why": "The first approved clip of the place had no such light; a new light source between two clips is a continuity fault.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -10094,6 +10099,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S03c, S03d, S03e: with 'the staircase is bare: carpet, spindles and handrail only; the one warm light is the glow behind the door glass' in BACKGROUNDS none of the three clips showed the light again."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S04b: the recogniser put the verdict in one caption 'We smile, and the day after, you're gone.' from 8.26 s although 'and the day after' starts 1.5 s later; split into two captions."
     }
    ]
   },
