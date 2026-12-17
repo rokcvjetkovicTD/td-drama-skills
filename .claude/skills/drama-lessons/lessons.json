@@ -1,5 +1,5 @@
 {
- "next_id": 428,
+ "next_id": 429,
  "lessons": [
   {
    "id": 1,
@@ -10057,6 +10057,25 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN: clean but short: Charmion (3.6 s, band 14.6 kHz), Laura (2.5 s), Claire Berry (3.0 s), Aryia (2.6 s); men passing in full: Captain Bramble, Jim, Bill."
+    }
+   ]
+  },
+  {
+   "id": 428,
+   "stage": "locations",
+   "rule": "Exterior shot/reverse-shot conversation (two people on a pavement): build the street in blender_set.py, but make the photoreal plates only for the two directions the cameras look (a wide view behind person A, a wide view behind person B, each a Seedream edit of its own blockout with tight crops of the real houses as appearance references), then cut each close setup's background out of its wide plate. Seedream edits of the empty MS and MCU blockouts plus the old street photo as style reference copied the old photo's composition in 6 of 7 views and ignored the blockout. Place the two people so each reverse looks at the place the story needs behind that person (here: Sabine house side with her house behind, Maria kerb side with her own house across the street behind); that fixed the screen sides (Sabine left, Maria right).",
+   "why": "A featureless close blockout gives the edit nothing to keep, so it copies the style image; a crop of one consistent wide plate cannot drift.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 L02: images/L02_set_B..H_t1 copies of L01_street; L02_set_R_t1 + A_t3 consistent"
     }
    ]
   }
