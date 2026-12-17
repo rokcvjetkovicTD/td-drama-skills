@@ -1,5 +1,5 @@
 {
- "next_id": 388,
+ "next_id": 395,
  "lessons": [
   {
    "id": 1,
@@ -8721,7 +8721,7 @@
   {
    "id": 368,
    "stage": "edit",
-   "rule": "After voice isolation every action that makes a sound needs its spot effect back before the clip is shown: doors, footsteps, a blanket, a cloth on glass (the clip's own effects go out with its sound). Make each with drama-ad's el_sfx.py with a concrete description ('a man walks five slow steps across a wooden parquet floor in soft house shoes, each step clearly heard'), find the single hits in the file by their level peaks and lay each one on the picture's own moment (footfalls read from 6 fps frames), then set the level in the edit list. Judge the level inside the full cut: a one-clip review cut is pumped up by the loudness step and shows effects as loud as a whisper.",
+   "rule": "After voice isolation, check clip by clip which actions really lost their sound before adding any effect: play the finished clip (or measure the isolated track at the action's moment) and add a spot effect only where it is silent. Loud actions (a bench crack, a clap, a cup set down) often survive the isolation; soft ones (a door, slippers on a floor, a blanket) and everything in a clip that is finished as picture plus dry voice-over do not. Make the missing ones with drama-ad's el_sfx.py with a concrete description, lay each hit on the picture's own moment (frames with burned-in times), set the level in the edit list, and judge it inside the full cut, never in a one-clip review cut. Never add a whole effects pass to clips the editor has not named.",
    "why": "A clean voice over a silent picture of a door opening and a man walking reads as broken sound; the editor heard it at once.",
    "status": "candidate",
    "seen": 3,
@@ -8747,8 +8747,7 @@
     }
    ],
    "history": [
-    "After voice isolation every action that makes a sound needs its spot effect back before the clip is shown: doors, footsteps, a blanket, a cloth on glass (the clip's own effects go out with its sound). Make each with drama-ad's el_sfx.py with a concrete description ('a man walks five slow steps across a wooden parquet floor in soft house shoes, each step clearly heard'), find the single hits in the file by their level peaks and lay each one on the picture's own moment (footfalls read from 6 fps frames), then set the level in the edit list. Judge the level inside the full cut: a one-clip review cut is pumped up by the loudness step and shows effects as loud as a whisper.",
-    "After voice isolation, check clip by clip which actions really lost their sound before adding any effect: play the finished clip (or measure the isolated track at the action's moment) and add a spot effect only where it is silent. Loud actions (a bench crack, a clap, a cup set down) often survive the isolation; soft ones (a door, slippers on a floor, a blanket) and everything in a clip that is finished as picture plus dry voice-over do not. Make the missing ones with drama-ad's el_sfx.py with a concrete description, lay each hit on the picture's own moment (frames with burned-in times), set the level in the edit list, and judge it inside the full cut, never in a one-clip review cut. Never add a whole effects pass to clips the editor has not named."
+    "After voice isolation every action that makes a sound needs its spot effect back before the clip is shown: doors, footsteps, a blanket, a cloth on glass (the clip's own effects go out with its sound). Make each with drama-ad's el_sfx.py with a concrete description ('a man walks five slow steps across a wooden parquet floor in soft house shoes, each step clearly heard'), find the single hits in the file by their level peaks and lay each one on the picture's own moment (footfalls read from 6 fps frames), then set the level in the edit list. Judge the level inside the full cut: a one-clip review cut is pumped up by the loudness step and shows effects as loud as a whisper."
    ]
   },
   {
@@ -8908,10 +8907,11 @@
    "stage": "workflow",
    "rule": "Uploading a finished AICC drama to Command Center ('naloži v CC') is four steps: (1) td_upload_link with kind final, the intro, and the whole shot list from 0 to the end with no gap, the first shot of every generation carrying its prompt (first 3000 characters), model, references and settings; the curl API takes it as a JSON file (--data-binary @file); (2) PUT the final file to the address it returns; (3) PUT the picture strip (one 144x256 frame from the middle of each shot, 10 in a row) to the 'pictures' address of that answer; (4) the recipe with td_edit: every clip without burned subtitles, one music stem, one effects stem (ASM_STEMS=<prefix> on assemble_sync.py writes it) and the combined .ass, each layer first sent with td_edit_file. td_edit and td_edit_file exist only in the connector, not in the curl API.",
    "why": "The first answer of the upload names the next step each time; without the shot list the upload is refused, and without the recipe the editor cannot open the layers.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_NAN_EN"
+    "C20_NAN_EN",
+    "C20_TRAKTOR_DE"
    ],
    "created": "2026-12-16",
    "evidence": [
@@ -8919,6 +8919,11 @@
      "date": "2026-12-16",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN, task t_mrqq9zcw: final 331.6 s, 128 shots (23 generations with prompts), 3 flags for kept blemishes; answered video 7 on Drive, strip of 128 pictures accepted, 20 layer files sent, recipe accepted ('Video 7 has its edit')."
+    },
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE 2026-12-16: steps 1 to 3 worked through the curl API alone (shot list of 139 shots as a JSON file, PUT of the 89 MB final answered with the video number and the pictures address, strip PUT, then td_aicc_length); the shot fields are from, to, what and on a generation's first shot model, settings, prompt, refs; flags are from, to, why. A probe call with one dummy shot already returns a real address: do not probe, send the real list."
     }
    ]
   },
@@ -9095,6 +9100,139 @@
   },
   {
    "id": 387,
+   "stage": "scenes",
+   "rule": "When the closing narration alternates between two places (kitchen, dance, kitchen, dance), generate each place once as one longer clip whose rows follow the narration parts in order, and split it at its planned cut in the edit (S23 = 0-18 s and 18-31 s, S24 = 0-7 s and 7-16 s). The person, the product and the room then match across the intercut without a frame reference, and one job replaces two.",
+   "why": "Two separate clips of the same place need a frame of the first as reference, so they cannot go in one batch, and the product or the look can still drift between them.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE closing: S23 (31 s, pouch and silver cup the same in all six shots) and S24 (16 s, same hall, dress and guests) passed on the first take and were split at 18.00 s and 7.04 s; price the same as four short clips."
+    }
+   ]
+  },
+  {
+   "id": 388,
+   "stage": "edit",
+   "rule": "A narration line laid on a clip must end at least 0.4 s before the picture ends: finish_clip fades the last 0.15 s, so a last word that runs to the cut loses its ending. When picture_fit.py --vo warns that the voice-over is as long as the picture, lay it again with --lead=0.1 --gap=0.12 (first line earlier, shorter pauses) instead of cutting words or asking for a longer clip.",
+   "why": "The default lay (0.3 s lead, 0.25 s pauses) filled an 18 s and a 7 s part to the last frame.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S23a (last word at 17.84 of 18.0 s) and S24a (6.94 of 7.04 s): re-laid with --lead=0.1 --gap=0.12, last words now end at 17.1 and 6.5 s."
+    }
+   ]
+  },
+  {
+   "id": 389,
+   "stage": "voices",
+   "rule": "Voices are studio grade with no squeal (editor 2026-12-16): before a voice is shortlisted run scripts/voice_studio.py on its raw library preview and keep only PASS. A clean noise floor is not enough; the check also fails a sample under 5 s, a band under 15 kHz, a steady tone above 2.5 kHz, harsh mids or top, and a pitch that squeaks (a woman's median above 232 Hz or peaks above 330 Hz), and it ranks by how dry the recording is. A bright, appealing voice for the lead is offered only inside these limits. The editor still listens and picks.",
+   "why": "A shortlist measured only by its noise floor offered three women whose pitch peaked near 400 Hz; on crying and shouted lines such a voice squeals, and the video model copies it into every clip.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: first shortlist of 18 voices passed the floor limit (-76 to -91 dB); editor 2026-12-16: 'glasovi morajo biti studio grade brez cviljenja'. Re-measured 188 professional British previews: 23 pass; removed Blondie (290 / 415 Hz), Hermione (263 / 397 Hz), Michelle C (250 / 415 Hz, 14.4 kHz), Katie, Delilah, Ashley, Daniel Calder (12.5 kHz), Elliott (tail 0.46 s), Emily E. Audiobook (harsh)."
+    }
+   ]
+  },
+  {
+   "id": 390,
+   "stage": "edit",
+   "rule": "When a cut is frozen or a clip is approved, keep its un-subtitled finished version too (copy tmp/<clip>_TV.mp4 trimmed like the clip to clips_clean/<clip>.mp4) and its .ass file: the edit recipe for TD Editor Studio (td_edit) needs every clip without burned subtitles plus the captions file, and a later re-finish of the same clip overwrites tmp/<clip>_TV.mp4.",
+   "why": "Without them the recipe cannot be sent without rebuilding every approved clip from its raw take.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE: the R45 trial re-finished S01 to S14 and overwrote the _TV files of the frozen v12 clips; at submission the final went up with its shot list, but the td_edit recipe could not be built from what was on disk."
+    }
+   ]
+  },
+  {
+   "id": 391,
+   "stage": "tools",
+   "rule": "Print a td_task answer only through a filter that replaces every link (re.sub on https?://...) and hides the comfy part: its file, package and script addresses carry the person's task token. Walk the JSON by key names first, values second.",
+   "why": "A plain dump of the task record put tokenised package and product links into the session log.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE 2026-12-16: a field-by-field print of td_task for the submission rules showed the package and product download addresses unmasked in tool output (not in the chat, not in any file in the repo)."
+    }
+   ]
+  },
+  {
+   "id": 392,
+   "stage": "voices",
+   "rule": "A picked library voice must be in the workspace before any take: check each with GET /v1/voices/<id> (400 voice_not_found means it is not), keep public_owner_id from the shared-voices answer when shortlisting, and after the editor's yes add it with POST /v1/voices/add/<public_owner_id>/<voice_id> and a new_name (free, the voice id stays the same). Adding changes the company's shared workspace, so ask once together with the first take's credits.",
+   "why": "A take with a voice that is not in the workspace fails at recording time, and the owner id is not in the pool data unless it was kept.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: 5 of the 6 picked voices answered voice_not_found; after the editor's 'dodaj' all five were added with 200 and answered GET 200 with unchanged ids; voice slots stayed at 115 of 30000."
+    }
+   ]
+  },
+  {
+   "id": 393,
+   "stage": "dialogue",
+   "rule": "After every take, measure the pitch word by word and the share of voiced frames, not only the line's median: a stretch above about 400 Hz in a woman's line (300 Hz in a man's) that lasts over 0.3 s is a squeak, and a line with under about 25 percent voiced frames is whispered. Tags such as 'shaky breath', 'voice trembling, fighting tears', 'voice faltering', 'barely a whisper', 'panicked, desperate, under his breath' and a trailing '…' before a quote produce them on eleven_v3; re-record with plain tags that keep the natural register ('low, hurt, voice tight', 'quiet, stunned', 'low, alarmed') and listen before any video.",
+   "why": "The video model copies a squeak or a whisper from the take into the clip, and the editor rejects squealing voices (L389); the words transcribe correctly either way, so the speech check does not catch it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN takes line01 to line03 (eleven_v3, one take per line, all words right): line 1 held a 0.9 s tone near 590 Hz between 'for…' and 'to Emma' and whispered the last two words; line 2 (James) was 9 percent voiced with tones near 530 Hz; line 3 opened with a breath that peaked near 600 Hz. Line 4 ('sighs, low, ashamed') stayed at 75 to 117 Hz."
+    }
+   ]
+  },
+  {
+   "id": 394,
    "stage": "tools",
    "rule": "A word the video model left out, or one consonant it dropped, is put back into the clip's isolated voice without generating: cut the take's own word or consonant (its edges from 10 ms low and high band energies), level it by the vowel next to it in take and clip, splice it in with 10 ms fades (trim the vowel before it when there is no gap), and take the same length out of the next silent pause, so the picture stays in sync after the pause. Check it with a tight medium transcription.",
    "why": "Regenerating a whole clip for one missing word costs money and risks the performance; a short drift of 0.1 to 0.15 s over half a line is not seen.",
