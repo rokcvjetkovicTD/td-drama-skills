@@ -1,7 +1,7 @@
 """Mix music and stings under a finished clip so the voice always wins (C20_NAN_EN, L323).
 usage: mix_bed.py <clip.mp4> <music.mp3> <out.mp4> [--under 10] [--gap -2] sting=<file>@<start_s>:<gain_dB>[:<fade_out_at_s>] ...
 The music is held <under> dB below the voice wherever the voice sounds (50 ms frames, smoothed), and at <gap> dB of its
-own level in the gaps; stings are laid at their times. Then loudnorm to -16 LUFS, true peak -1.5 dB. Prints the bed
+own level in the gaps; stings are laid at their times. Then one fixed gain to -16 LUFS (measured, never dynamic loudnorm) and a limiter that keeps the encoded peak under -1.5 dB. Prints the bed
 against the voice per second where the voice sounds."""
 import sys, subprocess, numpy as np
 from scipy.io import wavfile
@@ -35,9 +35,17 @@ for s in stings:
         if 0 < fo < len(x): x[fo:fo + L] *= np.linspace(1, 0, len(x[fo:fo + L])); x[fo + L:] = 0
     i0 = int(t0 * SR); x = x[:max(0, n - i0)]; bed[i0:i0 + len(x)] += x
 wavfile.write(out + ".bed.wav", SR, (np.clip(bed, -1, 1) * 32767).astype(np.int16))
+# One fixed gain for the whole clip, measured first: one-pass loudnorm is dynamic and lifts a stretch without voice
+# (an opening, a silent reaction) up to the level of the lines (C20_GIFTTAG_EN S03a: a 3 s opening at -16 dB).
+MIX = "[0:a][1:a]amix=inputs=2:normalize=0:duration=first"
+import re
+r = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", clip, "-i", out + ".bed.wav", "-filter_complex", MIX + ",ebur128[a]",
+                    "-map", "[a]", "-f", "null", "-"], capture_output=True, text=True).stderr
+I = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1]); gain = -16.0 - I
 subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", clip, "-i", out + ".bed.wav", "-filter_complex",
-                "[0:a][1:a]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-16:TP=-1.5:LRA=11[a]", "-map", "0:v", "-map", "[a]",
+                MIX + f",volume={gain:.2f}dB,alimiter=limit=0.81:level=false[a]", "-map", "0:v", "-map", "[a]",
                 "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", out], check=True)
+print(f"  loudness: {I:.1f} LUFS before, fixed gain {gain:+.1f} dB (limiter at -1.8 dB, so the AAC peak stays under -1.5)")
 bdb = fdb(bed)
 for s in range(0, nf // 20):
     sl = slice(s * 20, (s + 1) * 20); sp = vdb[sl] > -38
