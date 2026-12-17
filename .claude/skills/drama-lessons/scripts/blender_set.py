@@ -11,7 +11,9 @@ from the camera side into the room, z up; the room is centred on 0, 0; all camer
   "furniture": [{"name": "table", "x": 0, "y": 0.3, "w": 1.2, "d": 0.7, "h": 0.74, "rot": 0, "desc": "an oak dining table",
                  "color": "wood"}]                   color: wood | fabric | white | dark | [r, g, b]
   "positions": {"Maria": {"x": -0.85, "y": 0.3, "face": "Thomas"}}   face: a person's name or degrees (0 = away from
-                 the camera side, 180 = towards it); posture comes from "people" (standing | sitting)
+                 the camera side, 180 = towards it); posture comes from "people" (standing | sitting);
+                 optional "z": metres above the ground (standing on a ladder rung or a step), "look": where the head
+                 turns, like "face" (a person on a ladder faces the tree and looks back over the shoulder at the street)
   "light" (as for shot_spec) may add "pos": [x, y, z]; otherwise a source that names a window lights from the first
   window, one that names a lamp from the furniture item named "lamp", else a sun from the given side.
 Per setup, optional: "cam": [x, y, z] and "aim": [x, y, z] to place a camera by hand; "target": a furniture name or
@@ -145,7 +147,9 @@ FURN = {}
 for f in D.get("furniture", []):
     rgb = f.get("color", (0.6, 0.6, 0.6)); rgb = COLORS.get(rgb, (0.6, 0.6, 0.6)) if isinstance(rgb, str) else tuple(rgb)
     hh = f.get("h", 0.75); z0 = f.get("z", 0.0)
-    box(f["name"], (f["x"], f["y"], z0 + hh / 2), (f.get("w", 0.5), f.get("d", 0.5), hh), rgb, f.get("rot", 0))
+    o = box(f["name"], (f["x"], f["y"], z0 + hh / 2), (f.get("w", 0.5), f.get("d", 0.5), hh), rgb, f.get("rot", 0))
+    if f.get("tilt"):   # degrees about the item's own x axis: a ladder leaning towards +y (positive) or -y; x, y is its centre
+        o.rotation_euler = (math.radians(-f["tilt"]), 0, math.radians(f.get("rot", 0)))
     FURN[f["name"]] = f
 
 # ---- people (grey mannequins with a nose that shows where they face) -----------------------------------------------
@@ -153,14 +157,16 @@ people_col = bpy.data.collections.new("people"); SC.collection.children.link(peo
 POS, POST = D.get("positions", {}), {n: (v if isinstance(v, str) else "standing") for n, v in D.get("people", {}).items()}
 
 
-def facing_angle(name):
-    p = POS[name]; f = p.get("face", 180)
+def facing_angle(name, key="face"):
+    """The body's facing ("face"), or with key="look" where the head turns (a person on a ladder facing the tree who looks
+    back over the shoulder at the street); "look" falls back to "face"."""
+    p = POS[name]; f = p.get(key, p.get("face", 180))
     if isinstance(f, str) and f in POS: return math.atan2(POS[f]["x"] - p["x"], POS[f]["y"] - p["y"])
     return math.radians(float(f)) if not isinstance(f, str) else math.pi
 
 
 def eye(name):
-    p = POS[name]; return Vector((p["x"], p["y"], EYE_Z[POST.get(name, "standing")]))
+    p = POS[name]; return Vector((p["x"], p["y"], EYE_Z[POST.get(name, "standing")] + p.get("z", 0.0)))   # "z": standing on a rung, a step, a stage
 
 
 for i, (n, p) in enumerate(POS.items()):
@@ -172,13 +178,14 @@ for i, (n, p) in enumerate(POS.items()):
         objs.append(box(f"{n}_legs", (p["x"] + fwd.x * 0.2, p["y"] + fwd.y * 0.2, 0.5), (0.32, 0.45, 0.14), rgb, math.degrees(-a)))
         torso_z = 0.78
     else:
-        objs.append(box(f"{n}_legs", (p["x"], p["y"], 0.44), (0.30, 0.20, 0.88), rgb, math.degrees(-a)))
-        torso_z = 1.18
+        objs.append(box(f"{n}_legs", (p["x"], p["y"], 0.44 + p.get("z", 0.0)), (0.30, 0.20, 0.88), rgb, math.degrees(-a)))
+        torso_z = 1.18 + p.get("z", 0.0)
     objs.append(box(f"{n}_body", (p["x"], p["y"], torso_z), (0.40, 0.24, 0.60), rgb, math.degrees(-a)))
     objs.append(box(f"{n}_neck", (p["x"], p["y"], e.z - 0.13), (0.10, 0.10, 0.10), (0.85, 0.70, 0.60)))
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.09, location=(p["x"], p["y"], e.z + 0.03)); hd = bpy.context.object
     hd.name = f"{n}_head"; hd.data.materials.append(mat((0.85, 0.70, 0.60))); bpy.ops.object.shade_smooth(); objs.append(hd)
-    objs.append(box(f"{n}_nose", (p["x"] + fwd.x * 0.09, p["y"] + fwd.y * 0.09, e.z - 0.01), (0.03, 0.03, 0.04), (0.75, 0.55, 0.45)))
+    al = facing_angle(n, "look"); lk = Vector((math.sin(al), math.cos(al), 0))
+    objs.append(box(f"{n}_nose", (p["x"] + lk.x * 0.09, p["y"] + lk.y * 0.09, e.z - 0.01), (0.03, 0.03, 0.04), (0.75, 0.55, 0.45)))
     for o in objs:
         for c in list(o.users_collection): c.objects.unlink(o)
         people_col.objects.link(o)
@@ -270,7 +277,7 @@ def place(k, st):
             else:
                 Dd = d; v = rot_toward_camera_side(u, 30)
         else:
-            a = facing_angle(sp); v = rot_toward_camera_side(Vector((math.sin(a), math.cos(a), 0)), 15); Dd = d
+            a = facing_angle(sp, "look"); v = rot_toward_camera_side(Vector((math.sin(a), math.cos(a), 0)), 15); Dd = d
         pos = S + v * Dd; pos.z = S.z + off
         tops = S.z + 0.12
         aim = Vector((S.x, S.y, (tops + 0.08 * h + 0.02 - h / 2) if h < 1.8 else pos.z - off))
@@ -359,7 +366,7 @@ for k, st in setups.items():
             side = "left" if ex < 0.5 else "right"
             if len(fr) > 1 and abs(ex - 0.5) > 0.08 and n in sides and sides[n] != side:
                 WARN(f"SETUP {k}: {n} lands screen-{side}, the plan says screen-{sides[n]}: the camera crossed the line")
-            a_ = facing_angle(n); nx, ny, nz = where(cam, e + Vector((math.sin(a_), math.cos(a_), 0)) * 0.15)
+            a_ = facing_angle(n, "look"); nx, ny, nz = where(cam, e + Vector((math.sin(a_), math.cos(a_), 0)) * 0.15)
             look = "right" if nx - ex > 0.01 else "left" if nx - ex < -0.01 else None
             if len(fr) == 1 and st.get("look") and look and look != st["look"]:
                 WARN(f"SETUP {k}: {n} looks screen-{look} from this camera, the plan says screen-{st['look']}: the eyeline breaks, move the camera to the other side of {n}'s gaze")

@@ -12,7 +12,7 @@ with nothing between the words; ambience is added only after the treatment, in t
 The isolated track comes back a few milliseconds late: the lag against the raw sound is measured and taken out.
 The key goes in the header from ELEVENLABS_API_KEY; in a cloud session the proxy replaces a dummy value.
 Prints the level of the voice, the floor between loud parts and the lag. Costs ElevenLabs credits by the minute of sound."""
-import os, subprocess, sys
+import hashlib, os, subprocess, sys
 import numpy as np
 from scipy.io import wavfile
 
@@ -30,7 +30,10 @@ def load(p):
 os.makedirs("tmp/iso", exist_ok=True)
 iso = f"tmp/iso/{cid}_iso.mp3"; src = f"tmp/iso/{cid}_src.wav"
 subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", raw, "-vn", "-ac", "2", "-ar", "48000", "-c:a", "pcm_s16le", src], check=True)
-stamp = f"tmp/iso/{cid}_src.txt"; sig = f"{os.path.getsize(src)}"
+stamp = f"tmp/iso/{cid}_src.txt"
+# the cache is the same sound only when its content is the same: a regenerated take of the same length has the same
+# file size, and a size-only key laid the old take's cleaned voice under the new picture (C20_NEIGHBOUR_EN S01_t2)
+sig = hashlib.sha1(open(src, "rb").read()).hexdigest()
 if not (os.path.exists(iso) and os.path.exists(stamp) and open(stamp).read() == sig):
     key = os.environ.get("ELEVENLABS_API_KEY") or "proxy-injected"
     code = subprocess.run(["curl", "-sS", "-m", "900", "-o", iso, "-w", "%{http_code}", "-X", "POST", "https://api.elevenlabs.io/v1/audio-isolation",
