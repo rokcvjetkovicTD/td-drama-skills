@@ -435,6 +435,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L378] *Candidate*: A narration (voice-over) line laid in the edit is checked against the SCRIPT words, never against the scene audio cut from the same take: transcribe the finished clip and compare it with the line's text. ElevenLabs' segment marks are not the line's ends; picture_fit.py --vo now takes each line from its spoken words out to the silence and prints NOTE or WARN when the segment disagrees.  
   Why: The speech check compared the clip with an audio that was cut the same wrong way, so a cut-off sentence passed as SPEECH OK.  
   Seen 1x (C20_TRAKTOR_DE); last: C20_TRAKTOR_DE S08: the take's segment for line 36 ended after 'Noch sechs Wochen'; 'bis zum Winterball' was missing in rough cuts v9 to v17 until the editor heard it. Re-laid from the take's 10.12 to 12.20 s; picture_fit.py --vo fixed.
+- [L392] *Candidate*: A product name with a number (Coffee 2.0) is checked by its sound, not by the recogniser's text: transcribe the take, every clip and every narration spot where it is said with a prompt that writes numbers as words (or in a second language) and compare the readings with each other; they must be the same everywhere. The speech gate writes 'zwei Punkt null' and 'Two Point Oh' both as '2.0' and passes them.  
+  Why: HappyWan re-performs the reference audio and may read the name its own way; the mismatch reached the editor's final review.  
+  Seen 1x (C20_TRAKTOR_DE); last: C20_TRAKTOR_DE S11: the take said 'Coffee Two Point Oh', the clip 'Coffee zwei Punkt null', the closing narration 'Two Point Oh'; qa_gate passed all three. Found by the editor on the final.
 
 ## Sound and edit
 - [L282] **Confirmed**: Mark every time jump of a transformation story with a small caption in the edit ('WOCHE 3': a dark pill, white letter-spaced Inter SemiBold, about 1.9 s with 0.25 s fades, at about 23 percent height inside 1:1, or below the face at about 50 percent when the face sits high); without it the after-face reads as a new actor.  
@@ -527,6 +530,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L390] *Candidate*: When a cut is frozen or a clip is approved, keep its un-subtitled finished version too (copy tmp/<clip>_TV.mp4 trimmed like the clip to clips_clean/<clip>.mp4) and its .ass file: the edit recipe for TD Editor Studio (td_edit) needs every clip without burned subtitles plus the captions file, and a later re-finish of the same clip overwrites tmp/<clip>_TV.mp4.  
   Why: Without them the recipe cannot be sent without rebuilding every approved clip from its raw take.  
   Seen 1x (C20_TRAKTOR_DE); last: C20_TRAKTOR_DE: the R45 trial re-finished S01 to S14 and overwrote the _TV files of the frozen v12 clips; at submission the final went up with its shot list, but the td_edit recipe could not be built from what was on disk.
+- [L393] *Candidate*: A wrongly read product name in a model-voiced clip is fixed without a generation: swap the WHOLE name from the speaker's take with patch_match.py (voice EQ, nopitch), each word group fitted onto the original word times (at most x1.25), then put only that window of the patched mid signal back into the clip's original stereo sound and copy the picture. Swapping only part of the name leaves a junction the recogniser hears as an extra sound ('Coffees').  
+  Why: The rest of an approved clip stays sample-identical and the mouth keeps fitting.  
+  Seen 1x (C20_TRAKTOR_DE); last: C20_TRAKTOR_DE S11: 'zwei Punkt null' alone swapped gave 'Coffees 2.0' in the gate; 'Coffee' x1.24 plus 'Two Point Oh' x1.12 read clean, onsets within 0.07 s of the mouth, final v21 identical to v20 outside 1.7 s.
 
 ## Costs and budget
 - [L228] **Confirmed**: Seedream 5.5 at 3840x2160 is billed 18.36 credits (about 0.087 USD), twice a 2K image; a text-only 1440x2560 image 7.39 credits (0.035), with one reference 9.07 (0.043), with two 10.76 (0.051).  

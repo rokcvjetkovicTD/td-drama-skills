@@ -1,5 +1,5 @@
 {
- "next_id": 392,
+ "next_id": 394,
  "lessons": [
   {
    "id": 1,
@@ -9190,6 +9190,44 @@
      "date": "2026-12-16",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE 2026-12-16: a field-by-field print of td_task for the submission rules showed the package and product download addresses unmasked in tool output (not in the chat, not in any file in the repo)."
+    }
+   ]
+  },
+  {
+   "id": 392,
+   "stage": "qa",
+   "rule": "A product name with a number (Coffee 2.0) is checked by its sound, not by the recogniser's text: transcribe the take, every clip and every narration spot where it is said with a prompt that writes numbers as words (or in a second language) and compare the readings with each other; they must be the same everywhere. The speech gate writes 'zwei Punkt null' and 'Two Point Oh' both as '2.0' and passes them.",
+   "why": "HappyWan re-performs the reference audio and may read the name its own way; the mismatch reached the editor's final review.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S11: the take said 'Coffee Two Point Oh', the clip 'Coffee zwei Punkt null', the closing narration 'Two Point Oh'; qa_gate passed all three. Found by the editor on the final."
+    }
+   ]
+  },
+  {
+   "id": 393,
+   "stage": "edit",
+   "rule": "A wrongly read product name in a model-voiced clip is fixed without a generation: swap the WHOLE name from the speaker's take with patch_match.py (voice EQ, nopitch), each word group fitted onto the original word times (at most x1.25), then put only that window of the patched mid signal back into the clip's original stereo sound and copy the picture. Swapping only part of the name leaves a junction the recogniser hears as an extra sound ('Coffees').",
+   "why": "The rest of an approved clip stays sample-identical and the mouth keeps fitting.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S11: 'zwei Punkt null' alone swapped gave 'Coffees 2.0' in the gate; 'Coffee' x1.24 plus 'Two Point Oh' x1.12 read clean, onsets within 0.07 s of the mouth, final v21 identical to v20 outside 1.7 s."
     }
    ]
   }
