@@ -1,5 +1,5 @@
 {
- "next_id": 437,
+ "next_id": 438,
  "lessons": [
   {
    "id": 1,
@@ -9945,7 +9945,7 @@
    "rule": "Change the shot only where the change underlines an action or an emotion: a blow and the reaction to it, a gesture with a prop, a character's turn (ashamed to cold), a move through the room; never only to keep the picture lively. A line without such a point stays in one shot with a slow push-in, also when it runs 6 to 8 s (the rhythm WARN of preflight stays, with that reason). Tighten the sizes as the tension rises, keep one setup per person until that person changes, go back to the two-shot when an action involves both, and end a location on the wide. Write the FORMAT line as 'a new shot only at the points the shot list names, each one for a blow, an action or a change of speaker', not 'every shot a different angle'. Plan the clip seams the same way: a clip never opens on the person and size the clip before it ended on.",
    "why": "The editor's words (2026-12-17): change the shot when it underlines the action or the emotion, not just for variety; mind continuity between clips and film-like transitions between shots.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -9955,6 +9955,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN hallway, lines 7 to 15 planned as four clips: Sarah's single with a push-in for 'Like a year?', James over her shoulder for his answers until he turns cold (then a low single for 'Before the belly'), a fast push-in on her for each blow, the two-shot when she lifts the present at him, the wide when she climbs the stairs."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S04b: 'tighten the sizes as the tension rises' went wrong as a cut between two singles of Sarah from the same side (jump cut, editor saw it); see the jump-cut lesson: tighten with the push-in or with a reverse between."
     }
    ]
   },
@@ -10350,6 +10355,25 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN, 2026-12-17: seven patches (57 s, 2.85 USD, about 1,500 ElevenLabs credits) all right on the first take: every word, one shot each, framing, light and background matching the old shots at every join; the clips came out 0.3 to 1.3 s shorter or longer, no shot under 12 frames, all at -16.0 to -16.8 LUFS."
+    }
+   ]
+  },
+  {
+   "id": 437,
+   "stage": "scenes",
+   "rule": "Never cut between two singles of the same person from the same side at nearly the same size: it reads as the camera skipping. A medium shot with a push-in that ends at a medium close-up, followed by a medium close-up from the same angle, is such a jump. To tighten on a speaker at a turn of her line, either keep her in one shot and let the push-in do it, change the angle by about 30 degrees, change the size by two steps, or put the other person's silent shot (a listening reverse, about 0.7 s in her pause) between the two. preflight.py now warns (cut).",
+   "why": "The editor saw the camera jump at that cut; a clip that does not cut cleanly breaks the film feeling the ad depends on.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S04b, editor 2026-12-17: 'kamera kar preskoči'. I had planned B (Sarah MS, push-in to MCU) then F (Sarah MCU, same side) to tighten on her verdict; the picture changed only about 15 percent in size. Fixed free in the edit: 0.71 s of James listening, lips closed, from the untrimmed file of his evening shot (the finished clip was trimmed 1 s after his word and held only 2 frames of it), put into her pause."
     }
    ]
   }
