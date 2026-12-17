@@ -1,5 +1,5 @@
 {
- "next_id": 428,
+ "next_id": 430,
  "lessons": [
   {
    "id": 1,
@@ -10054,6 +10054,44 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN: clean but short: Charmion (3.6 s, band 14.6 kHz), Laura (2.5 s), Claire Berry (3.0 s), Aryia (2.6 s); men passing in full: Captain Bramble, Jim, Bill."
+    }
+   ]
+  },
+  {
+   "id": 428,
+   "stage": "tools",
+   "rule": "Never pip install deepfilternet (or another package that pins numpy below 2) in the ad environment: it downgrades numpy and breaks librosa, which take_pitch, voice_studio and the checks need. If it happened: pip install --break-system-packages 'numpy>=2.3' and uninstall the package.",
+   "why": "A free local voice cleaner test left every librosa-based check broken until numpy was restored.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN: deepfilternet 0.5.6 installed numpy 1.26.4; librosa 1.1.0 needs numpy>=2.3; restored to 2.5.5."
+    }
+   ]
+  },
+  {
+   "id": 429,
+   "stage": "dialogue",
+   "rule": "Hiss baked into a library voice's recordings (the editor heard it on the women) is not removed by ffmpeg afftdn (no measurable change); ElevenLabs audio isolation of the takes (POST /v1/audio-isolation, the same service as voice_iso.py) lowered the floor by 3 to 5 dB and the 4 to 14 kHz hiss by 2 to 6 dB at about 1,000 credits a minute, kept every word (checked line by line on isolated windows) and comes back within 8 ms; a take under 4.6 s is refused, so pad it with silence and trim after. Clean the takes before they become Audio 1.",
+   "why": "Without it the guide takes carry the hiss into HappyWan's references, and a meter on the whole take cannot show the change.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN: editor 'ženski glas šumi, očisti glasove da bodo čisti'; afftdn on Emma's lines 43-48: hiss -49.4 to -49.5 dB; isolation of 7.9 min: 7,974 credits; L02 quiet-frame hiss -71.8 to -77.7 dB."
     }
    ]
   }
