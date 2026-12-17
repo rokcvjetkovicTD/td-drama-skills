@@ -1,5 +1,5 @@
 {
- "next_id": 433,
+ "next_id": 434,
  "lessons": [
   {
    "id": 1,
@@ -10211,6 +10211,25 @@
      "date": "2026-12-17",
      "ad": "C20_LEITER_DE",
      "text": "C20 L02: images/L02_set_B..H_t1 copies of L01_street; L02_set_R_t1 + A_t3 consistent"
+    }
+   ]
+  },
+  {
+   "id": 433,
+   "stage": "edit",
+   "rule": "When clips are regenerated after the editor cleaned the voices outside the session, keep his cleaned voice track and move it line by line onto the new clips (tmp/retime_voice.py in C20: lines split at pauses of 0.15 s, each cross-correlated on a 10 ms energy envelope with the new clip's own voice within +-0.45 s, weak or short lines take the nearest strong line's shift, subtitle rows move with their line; then picture-only splice and the same music and stings). HappyWan with the same reference audio and storyboard times still spoke lines up to 0.3 s off the old clip (B02a +0.17 to +0.28 s, B04b one line -0.45 s), which shows on the lips if the old track is laid unchanged. Keep inserts from the old clip's insert file and burn the new subtitle rows over them.",
+   "why": "The new lips follow the new clip's own voice, not the old one; the editor's cleaned voices are worth keeping.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v7/v8: residual lag mostly within 30 ms, a few 3 s windows 0.1 to 0.2 s"
     }
    ]
   }
