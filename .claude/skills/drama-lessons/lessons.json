@@ -1,5 +1,5 @@
 {
- "next_id": 434,
+ "next_id": 435,
  "lessons": [
   {
    "id": 1,
@@ -10012,7 +10012,7 @@
    "rule": "On HappyWan the second speaker's first word lands about 2.3 to 2.5 s after the cut to him, whatever lead the audio and the row give: place his line in Audio 1 about 2.2 s after the cut (the heard start is then about 0.4 s late, like the first speaker's), end his row 1 s after the planned last word, and start the reaction row there. A pause inside his line grows by about 1.2 s: cut the pause in the line's audio to about 0.7 s when 2 s is wanted on screen. The silence before his first word is cut in the edit at the shot change, leaving about 1 s.",
    "why": "The cut times hold within 0.1 s but speech does not; a reaction row placed by the audio times starts 2 s late or the hit word runs over it.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -10027,6 +10027,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN batch of four: with his line placed 2.2 s after the cut James was heard 0.25 s late (S03c), 0.5 s early (S03d), 0.45 s late (S03e) and on time (S04a); every hit line ended 0.5 to 0.9 s before the cut to the reaction row. The pause before 'Before the belly.' was 0.7 s in the audio and 1.5 s in the clip."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S02p (one shot, James alone, his line placed 1.2 s into the clip): first word heard at 4.0 s, 2.8 s late, the pauses of 0.7 s grew to 0.9 and 0.8 s. The wait before his first word also applies when the clip opens on him: for a one-shot patch of his line place it about 3 s in and plan 1.2 s of tail."
     }
    ]
   },
@@ -10084,6 +10089,33 @@
   {
    "id": 427,
    "stage": "costs",
+   "rule": "The ElevenLabs workspace counter is shared by the team: a reading before and after a step shows our use only while nobody else generates. Quote from the price list (eleven_v3 takes 0.5 credit per character, voice isolation 1,000 credits per minute of audio), read the counter before and after every batch, and report the difference as an upper bound, saying that it is shared; never turn one large reading into a new price.",
+   "why": "Three quotes in a row were three to four times too low.",
+   "status": "candidate",
+   "seen": 2,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: S03a 12 s about 860 credits, S03b 18 s 803, the batch S03c, S03d, S03e, S04a (66 s) 4,871; quoted 300, 300 and 1,100."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: my first version of this lesson (75 credits per second of isolation) was wrong. Three readings during the afternoon were three to four times the quote (860, 803 and 4,871 credits), but a quiet reading in the evening gave 269 credits for a 190-character take plus 11 s of isolation, exactly the price list. The large readings held other people's use."
+    }
+   ],
+   "history": [
+    "ElevenLabs voice isolation moved the workspace counter by about 45 to 75 credits per second of clip in three measurements, not the 1,000 credits a minute (17 a second) quoted before: quote 75 credits per second of clip for the cleaning step, read the counter before and after every batch and tell the editor the difference, saying that the counter is shared by the team."
+   ]
+  },
+  {
+   "id": 427,
+   "stage": "costs",
    "rule": "ElevenLabs voice isolation moved the workspace counter by about 45 to 75 credits per second of clip in three measurements, not the 1,000 credits a minute (17 a second) quoted before: quote 75 credits per second of clip for the cleaning step, read the counter before and after every batch and tell the editor the difference, saying that the counter is shared by the team.",
    "why": "Three quotes in a row were three to four times too low.",
    "status": "candidate",
@@ -10101,31 +10133,12 @@
    ]
   },
   {
-   "id": 427,
-   "stage": "voices",
-   "rule": "British female voices in their fifties to sixties are scarce in the natural, conversational professional pool: of 33 previews (conversational, characters, social, entertainment, informative; narrators and ad voices left out) none passed every voice_studio.py limit; most failed on a noise floor of -50 to -74 dB, a band under 15 kHz or harsh sibilants. A preview under 5 s is not a defect but cannot be confirmed: keep such a voice when every other measure is clean, say so, and let the editor's headphones decide.",
-   "why": "The editor asked whether the shortlist met the studio standard; most of the first shortlist did not, and saying so before the takes saves a recast.",
-   "status": "candidate",
-   "seen": 1,
-   "ads": [
-    "C20_NEIGHBOUR_EN"
-   ],
-   "created": "2026-12-17",
-   "evidence": [
-    {
-     "date": "2026-12-17",
-     "ad": "C20_NEIGHBOUR_EN",
-     "text": "C20_NEIGHBOUR_EN: clean but short: Charmion (3.6 s, band 14.6 kHz), Laura (2.5 s), Claire Berry (3.0 s), Aryia (2.6 s); men passing in full: Captain Bramble, Jim, Bill."
-    }
-   ]
-  },
-  {
    "id": 428,
    "stage": "voices",
    "rule": "In an ad for a named accent (UK) never let HappyWan choose a speaker's voice. With no identity sample at the first appearance the model invents the voice, its age and its pronunciation, and the route then hands that invented voice to every later clip as the speaker's sample: the library voice we cast is heard nowhere, it only drives words, timing and emotion. So: give every speaker a 2 to 8 s clean sample of the cast library voice from the first clip on; cast a man of fifty from voices whose description names where the speaker is from (South of England, Southern Standard British) and whose preview pitch is about 85 to 110 Hz; and in the voice test ask the editor about EACH speaker by name on three points: accent, age, closeness. A test approved for closeness says nothing about accent. When a voice is changed after clips exist, patch that speaker's own shots (his singles) with the new voice; the other speaker's approved shots stay.",
    "why": "The editor's words (2026-12-17): James's voice does not sound naturally British, as if he had a foreign accent; replace it with a more mature voice with a natural British accent.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -10135,6 +10148,16 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN: James was cast as 'Jim - British' (library labels british, middle_aged, casual; preview 116 Hz), but the approved test variant A had no identity sample, HappyWan voiced him itself at 98 Hz and that 3.2 s of the model's own voice (id_James_VT.wav) went into eight clips as his sample (88 to 113 Hz). The editor chose A for closeness ('različica A je top') and named the accent only after six more clips. Why the voice failed, as far as it is known: it was not the British library voice but the model's own, and it was younger and lighter than a husband of fifty. That the accent comes from the model's own voice is my reading; the next test (a British library sample as his identity) has to prove it."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN test S02p: James's shot regenerated with the library preview of 'Bill' (neutral southern British, 6.5 s) as Audio 2 and a new take in that voice: the clip voice came out at 75 to 81 Hz (take 78 Hz; the model's own James was 98 Hz), all words right, one shot as asked. Sent to the editor inside S02 for his ear on accent and age."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: the editor approved the test by ear ('Bill je dober'): with the library preview of a southern British voice as the identity sample from the first shot, the accent problem was gone. This proves the reading in the lesson: the foreign accent came from the voice the model invented, not from the take."
     }
    ]
   },
@@ -10197,6 +10220,25 @@
   },
   {
    "id": 432,
+   "stage": "locations",
+   "rule": "Exterior shot/reverse-shot conversation (two people on a pavement): build the street in blender_set.py, but make the photoreal plates only for the two directions the cameras look (a wide view behind person A, a wide view behind person B, each a Seedream edit of its own blockout with tight crops of the real houses as appearance references), then cut each close setup's background out of its wide plate. Seedream edits of the empty MS and MCU blockouts plus the old street photo as style reference copied the old photo's composition in 6 of 7 views and ignored the blockout. Place the two people so each reverse looks at the place the story needs behind that person (here: Sabine house side with her house behind, Maria kerb side with her own house across the street behind); that fixed the screen sides (Sabine left, Maria right).",
+   "why": "A featureless close blockout gives the edit nothing to keep, so it copies the style image; a crop of one consistent wide plate cannot drift.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 L02: images/L02_set_B..H_t1 copies of L01_street; L02_set_R_t1 + A_t3 consistent"
+    }
+   ]
+  },
+  {
+   "id": 433,
    "stage": "tools",
    "rule": "When one voice speaks several lines in a row in a text-to-dialogue take (a recast character recorded alone), the response's voice_segments drift by whole lines; cut the lines from the recogniser's word timings instead: transcribe the take with word timestamps, match the script words of all lines in order (difflib on normalised words, numbers as words) and take each line from its first to its last matched word, plus a margin up to the midpoint of the neighbouring gap.",
    "why": "Cutting by voice_segments put the wrong words in 35 of 48 line files.",
@@ -10215,7 +10257,7 @@
    ]
   },
   {
-   "id": 433,
+   "id": 434,
    "stage": "costs",
    "rule": "A recast character's lines recorded alone and voice-isolated cost more than half a credit per character: Jane (a high-quality, not professional, library voice), 3,127 characters of takes plus 3.4 minutes of isolation and a 16 s excerpt were billed 7,771 credits against an estimate of about 5,250; price a recast at one credit per character plus 1,000 a minute of isolation.",
    "why": "The editor was quoted about 4,900 plus 350 credits and the bill came out about 2,500 higher.",
