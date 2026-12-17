@@ -1,5 +1,5 @@
 {
- "next_id": 441,
+ "next_id": 442,
  "lessons": [
   {
    "id": 1,
@@ -10437,6 +10437,25 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S01_t2: the cleaned voice correlated 0.74 with t1 and 0.37 with t2; after the fix 0.99 with t2 and the speech check passed."
+    }
+   ]
+  },
+  {
+   "id": 441,
+   "stage": "locations",
+   "rule": "Every set piece a character uses (a ladder, a tree, a garden wall, a gate) gets one fixed position, size and orientation in the Blender set, measured from the approved location still, and the same in every shot: the ladder leans on the same side of the same trunk, the tree keeps its height, the wall its height with a real gate or path for the way out. Plan the action through the set before any prompt: where the person stands on it, what they can see from there without an obstacle in between, and the whole path down and out (stepping off onto the ground, through the gate), shown on screen when the script implies it. Check each shot's still against the others for these pieces before generating.",
+   "why": "A pilot where the ladder turned from the street to the house between shots, the tree shrank, James looked through the tree and walked over a wall of the wrong height was rejected as completely wrong.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S01_t2, editor 2026-12-17: 'Pilot S01_t2 je popolnoma zgrešen. Lestev je najprej obrnjena proti ulici ... potem pa je kar obrnjena proti hiši. Sploh ne vidimo, kako stopi z lestve. Pri sestopu gre kar čez zid, ki je napačne višine, drevo pa je manjše kot v prvotnem kadru.'"
     }
    ]
   }
