@@ -1,5 +1,5 @@
 {
- "next_id": 409,
+ "next_id": 410,
  "lessons": [
   {
    "id": 1,
@@ -9603,6 +9603,25 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S01_t2: between the two lines (9.2 to 15.2 s, three silent rows) the isolated voice held a tone near 590 Hz at -11 dB for half a second after Sarah's last word and unvoiced noise up to -14 dB in the children's shot; the spoken lines sat at -15 to -18 dB. Silenced from 9.28 to 15.10 s; the rows carry our rustle, an impact and the music."
+    }
+   ]
+  },
+  {
+   "id": 409,
+   "stage": "edit",
+   "rule": "Tension is made with clean pitched sound, never with noise: in a tense moment (a reveal, a silent reaction, a held look) lay no rustle, hiss, air, paper, cloth or other noise-like effect, even when the picture shows the action. Use a heartbeat, a held low tone and a clean boom, and lift them into the range a phone plays. Measure the tense stretch of the mix before it goes out: next to nothing above 2 kHz and at least a third of the energy between 200 Hz and 2 kHz; a drone or boom that sits under 200 Hz is silent on a phone and leaves the noise as the only thing heard.",
+   "why": "A paper-rustle effect under a silent reaction read to the editor as hiss, and because the drone under it was all below 200 Hz the rustle was the loudest audible layer of the tense moment.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN pilot S01 v2: editor 2026-12-17: 'šumenje v napetih trenutkih mi ni všeč. Zamenjaj ga z drugim zvokom, ki bo poudaril napetost brez šumenja.' Measured in the tense rows (9.3 to 15.1 s): 96.7 percent of the energy under 200 Hz, the paper rustle with 80 percent of its energy above 2 kHz. v3: rustle removed, the drone lifted one and two octaves, a synthesised heartbeat and clean booms: 64 percent between 200 Hz and 2 kHz, 0.01 percent above 2 kHz, the words unchanged. The editor's verdict on v3 is still open."
     }
    ]
   }
