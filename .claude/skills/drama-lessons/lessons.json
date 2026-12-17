@@ -9452,7 +9452,7 @@
   {
    "id": 401,
    "stage": "qa",
-   "rule": "The approver can reject a finished drama for its voices alone, although every clip passed our checks (speech, pitch, nothing between the words): the first final was sent back as a technical defect, 'audio very bad', and was approved after the editor ran the voices layer through a voice cleaner and nothing else changed. Before a final goes to approval, compare the voices layer's balance on the words: energy at 8 to 12 kHz against 500 to 1000 Hz. Ours sat at -9 dB (bright, hissy on the consonants); the approved one at about -16 dB. If it is brighter than about -14 dB, say so to the editor and offer the stems before uploading. Which cleaner the editor used and its settings are not known yet: ask and add them here.",
+   "rule": "The approver can reject a finished drama for its voices alone, although every clip passed our checks (speech, pitch, nothing between the words): the first final was sent back as a technical defect, 'audio very bad', and was approved after the editor ran the voices layer through Auphonic (auphonic.com) and nothing else changed. Before a final goes to approval, compare the voices layer's balance on the words: energy at 8 to 12 kHz against 500 to 1000 Hz. Ours sat at -9 dB (bright, hissy on the consonants); the approved one at about -16 dB. If it is brighter than about -14 dB, say so to the editor and offer the stems before uploading; the cleaner itself is the editor's call (see the lesson on proposing Auphonic). The Auphonic settings used are not known.",
    "why": "Two days of clips were approved one by one on a phone-size review and the fault was only named at approval; the check that would have caught it is a single measurement.",
    "status": "candidate",
    "seen": 1,
@@ -9466,6 +9466,9 @@
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN: video 7 rejected ('I1: Technical defect: ... voice cleaner ker je audio ful slab'), video 10 approved (editor: 'odobreno!'). Editor's cleaned voices against ours, on the words: 4-8 kHz -3.5 dB, 8-12 kHz -6.9 dB, 12-16 kHz -8.1 dB, below 2 kHz within 1 dB; between the words -121 dB against -81 dB; the family's murmurs and laughter in the Christmas scenes gone (speech-frame level there -19 dB); timing identical (lag 0, correlation 0.92 to 0.97). The reading that the highs were the fault is mine, from these numbers."
     }
+   ],
+   "history": [
+    "The approver can reject a finished drama for its voices alone, although every clip passed our checks (speech, pitch, nothing between the words): the first final was sent back as a technical defect, 'audio very bad', and was approved after the editor ran the voices layer through a voice cleaner and nothing else changed. Before a final goes to approval, compare the voices layer's balance on the words: energy at 8 to 12 kHz against 500 to 1000 Hz. Ours sat at -9 dB (bright, hissy on the consonants); the approved one at about -16 dB. If it is brighter than about -14 dB, say so to the editor and offer the stems before uploading. Which cleaner the editor used and its settings are not known yet: ask and add them here."
    ]
   },
   {
@@ -9652,6 +9655,25 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN pilot S01 v2: editor 2026-12-17: 'šumenje v napetih trenutkih mi ni všeč. Zamenjaj ga z drugim zvokom, ki bo poudaril napetost brez šumenja.' Measured in the tense rows (9.3 to 15.1 s): 96.7 percent of the energy under 200 Hz, the paper rustle with 80 percent of its energy above 2 kHz. v3: rustle removed, the drone lifted one and two octaves, a synthesised heartbeat and clean booms: 64 percent between 200 Hz and 2 kHz, 0.01 percent above 2 kHz, the words unchanged. The editor's verdict on v3 is still open."
+    }
+   ]
+  },
+  {
+   "id": 410,
+   "stage": "qa",
+   "rule": "When the editor says the voice is not okay, propose a voice cleaner pass in Auphonic (auphonic.com) on the voices layer, and wait for the answer: it is a recommendation, never a step run by itself. Offer it in one line with what it needs: the voices layer as an MP3 of exactly the video's length (the mix and the effects and music layers beside it), the editor runs it through Auphonic and sends the file back, and only the voices layer is swapped in the mix. No cleaner of any kind (Auphonic, another service, a second isolation pass) is run on finished voices unasked.",
+   "why": "The editor's own Auphonic pass turned a rejected final into an approved one, and the editor wants to decide each time whether a voice needs it.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN, editor 2026-12-17: 'vpiši Auphonic v skill kot priporočilo za čiščenje glasov. Ko ti povem, da glas ni okej, mi ga predlagaj, ne uporabi ga avtomatsko.' Video 7 was rejected for the voices, video 10 with the Auphonic-cleaned voices layer approved. Auphonic has an API (bearer API key, free plan 2 hours a month), but this environment does not allow auphonic.com and the editor declined to save a key on 2026-12-17: the editor runs it on the website."
     }
    ]
   }
