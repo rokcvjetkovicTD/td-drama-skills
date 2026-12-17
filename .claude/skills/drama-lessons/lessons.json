@@ -1,5 +1,5 @@
 {
- "next_id": 407,
+ "next_id": 408,
  "lessons": [
   {
    "id": 1,
@@ -7583,7 +7583,7 @@
    "rule": "On-screen dialogue only looks right when the voice and the picture are made in the same generation: that is how every Seedance ad was built (take as reference audio, the model's own voice and room sound kept, TV dialogue treatment per clip; ElevenLabs directly only for speech whose mouth is not on screen, such as voice-over (R27); room tone, spot effects, hits and ElevenLabs music added in the edit). Never replace a whole dialogue clip's voice afterwards: neither stretching the voice nor retiming the picture is accepted. When a model's own voice is not good enough, test voices and models on a 10 s quiet two-person clip first, before any full clip.",
    "why": "A voice laid on later never matches mouths made for another performance; two repair rounds (voice_fit, picture_fit) cost a day and were both rejected.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_TRAKTOR_DE",
     "C20_GIFTTAG_EN"
@@ -7599,6 +7599,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN: I went from the voice pick straight to a 20 s pilot without the short quiet two-person voice test this lesson asks for; the pilot's voices were rejected ('katastrofa, nenaravno, robotsko') and 1.00 USD plus the takes were lost. At the restart the voice route is tested first."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: the 12 s two-person voice test (two variants, 1.20 USD) was run before the new pilot and gave an approved route on the first try: 'različica A je top'."
     }
    ],
    "history": [
@@ -9543,6 +9548,25 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN, restart cast: editor 2026-12-17: 'dejva izbrat prvega od vsakega ampak jih približaj da so realistični, torej kot da govorijo s studio mic in od blizu, ker glas 4 se sliši kot bi bilo od daleč' (voice 4: Chloe, the pick for Olivia). My modulation score put Chloe at 41.5, the highest of the five, and fell after the close treatment on every voice."
+    }
+   ]
+  },
+  {
+   "id": 407,
+   "stage": "voices",
+   "rule": "The voice route the editor approved by ear on a finished 12 s test ('različica A je top'): HappyWan with sound; ONE ElevenLabs dialogue-mode take for the scene with both speakers (eleven_v3, natural conversational library voices, tags as a person in the moment), split per line for the house dialogue block; at a first appearance no voice sample, so the model voices the line itself; then the clip's own voice through voice isolation and scripts/close_mic.py (dry and near, no room tail) and shown finished. Giving the model the library previews as voice samples (Audio 2 and 3) at a first appearance lost against it. Run this test before the pilot of every ad and show it finished.",
+   "why": "The same model with narrator voices, one take per line and raw sound was rejected as robotic a few hours earlier; the test cost 1.20 USD and settled the route before any full clip.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN voice test, lines 3 and 4 (Jo and Jim): A without samples, B with close-treated previews as samples; both 126.6 credits (0.60 USD), words right, finished at -16 LUFS, brightness -15.5 and -16.3 dB. Editor 2026-12-17: 'različica A je top'. Which of the changes made the difference (voices, one take, the finishing, no raw sound) is not separated: all changed at once against the rejected pilot."
     }
    ]
   }
