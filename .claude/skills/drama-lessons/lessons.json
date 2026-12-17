@@ -8873,7 +8873,7 @@
   {
    "id": 372,
    "stage": "prompts",
-   "rule": "A hand-over of an object between two people is staged without touching hands: the giver puts it down (on a ledge, a table, the van's loading floor) and steps back, then the receiver picks it up with both hands; write that their hands never meet.",
+   "rule": "A hand-over of an object between two people goes straight from hand to hand, as the editor asked on C20: the receiver slides both hands flat under the bottom of the object and takes its weight; the giver keeps her hands on its sides and lets go only once he is holding it, then lowers her hands and steps back. Write the times of each phase in KEY PROP, keep the receiver's hands under the object and the giver's on its sides, and write that the hands never cross, overlap or pass through each other or the object. Only if this fails twice, fall back to putting the object down (van loading floor, ledge) and the other picking it up.",
    "why": "Where both hold the object at once the model moves the giver's hands away illogically or merges hands and fingers.",
    "status": "confirmed",
    "seen": 1,
@@ -8887,6 +8887,9 @@
      "ad": "C20_LEITER_DE",
      "text": "Editor, 2026-12-16, C20_LEITER_DE I1a (box hand-over at the van): 'naj se roke ne dotaknejo ob predaji skatle, da se izognemo napacni generaciji'"
     }
+   ],
+   "history": [
+    "A hand-over of an object between two people is staged without touching hands: the giver puts it down (on a ledge, a table, the van's loading floor) and steps back, then the receiver picks it up with both hands; write that their hands never meet."
    ]
   },
   {
