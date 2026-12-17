@@ -6690,12 +6690,13 @@
    "rule": "HappyWan (wan/happywan) is in the task's comfy.py: 2 to 45 s, 480p, image references, first and last frame, audio at the same price; the house script sends audio references only to Seedance, so a lip-synced HappyWan clip goes through the Command Center address with a body of its own (media type reference_audio). Command Center's free estimate ignores the duration (0.10 to 2.35 USD at 480P, 0.20 to 4.70 at 720P), which suggests about 0.052 USD per second at 480P: confirm with the first billed job.",
    "why": "Planning an ad on an untested model without knowing its inputs and price leads to a wrong budget and a blocked lip sync.",
    "status": "confirmed",
-   "seen": 5,
+   "seen": 6,
    "ads": [
     "C20_TRAKTOR_DE",
     "C20_EXWIFE",
     "C20_NAN_EN",
-    "C20_LEITER_DE"
+    "C20_LEITER_DE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -6723,6 +6724,11 @@
      "date": "2026-12-16",
      "ad": "C20_LEITER_DE",
      "text": "C20_LEITER_DE I1a_t1: a 37 s 480P HappyWan clip with 6 images and 1 audio billed 390.35 Comfy credits, about 1.85 USD, 0.050 USD a second"
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S01_t1 (house comfy.py, happywan, 480p, 20 s, sound on, 6 reference images and one 18 s reference audio): billed 211 credits, about 1.00 USD, so 10.55 credits or 0.050 USD a second with sound; made in about 5 minutes at 05:30 UTC. The estimate address still answers 0.10 to 2.35 whatever the length."
     }
    ]
   },
@@ -6866,11 +6872,12 @@
    "rule": "HappyWan re-performs the reference audio instead of playing it: the voices stay but line starts drift 0.5 to 2.5 s from the storyboard times and a word ending can be lost. Time subtitles and cuts on the words spoken in the clip, leave at least 1 s of room after each line before the cut, and run the speech check on every clip.",
    "why": "A storyboard timed to the reference audio to 0.1 s gives cuts 0.06 s after the last word and long silences before late lines.",
    "status": "confirmed",
-   "seen": 5,
+   "seen": 6,
    "ads": [
     "C20_EXWIFE",
     "C20_TRAKTOR_DE",
-    "C20_NAN_EN"
+    "C20_NAN_EN",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -6898,6 +6905,11 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN S01_t1 (22 s, 8 rows, 8 lines, 7 images): all cuts within 0.1 s of the storyboard; line starts 0.0 to 1.2 s later than written (line 3 +1.2 s, line 5 +1.0 s), line 5 ended 0.06 s before its cut; speech OK"
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S01_t1 (20 s, 7 rows, 2 lines, the house dialogue block with one cue per line and no quoted words in the rows): all six cuts landed within 0.06 s of the row times; the words were complete; phrases inside line 1 came 0.7 s later than in Audio 1 after its first pause, line 2 started 0.35 s late. The insert row with no face in frame absorbed the drift. HappyWan also put a sustained tonal sting on the two silent reaction rows (9.0 to 11.9 s, up to -15 dB) although the prompt says no music: the gap is replaced in finishing."
     }
    ]
   },
