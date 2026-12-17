@@ -1,5 +1,5 @@
 {
- "next_id": 439,
+ "next_id": 440,
  "lessons": [
   {
    "id": 1,
@@ -10286,7 +10286,7 @@
   {
    "id": 433,
    "stage": "tools",
-   "rule": "When one voice speaks several lines in a row in a text-to-dialogue take (a recast character recorded alone), the response's voice_segments drift by whole lines; cut the lines from the recogniser's word timings instead: transcribe the take with word timestamps, match the script words of all lines in order (difflib on normalised words, numbers as words) and take each line from its first to its last matched word, plus a margin up to the midpoint of the neighbouring gap.",
+   "rule": "When clips are regenerated after the editor cleaned the voices outside the session, keep his cleaned voice track but move it WORD by word onto the new clips, never line by line: the new clip speaks the same line with a different inner rhythm (C20 B03: inside one line -0.40 s at the start and +0.48 s five words later, so a per-line shift left words up to 0.96 s off and the editor saw the lips lag). Method (tmp/word_voice.py in C20): faster-whisper medium word times on the new clip's own voice and on the cleaned track, words matched by sequence, outliers replaced by the neighbours' median, the track cut at the quietest point of every pause; each piece is fitted to its new length first by cutting or padding its quiet parts, then by stretching only the speech (ffmpeg rubberband, rate at most 1.4, up to 1.8 under inserts where no lips show). Run a second pass on the result, then check with the recogniser (median under 20 ms, 90 % under 60-120 ms) and with the 50 ms energy envelope against the raw clip for the worst words: the recogniser's word times move with the window, so fix the last few words by hand on the envelope. Subtitle rows move with their words; inserts come from the old insert file with the new rows burned over them.",
    "why": "Cutting by voice_segments put the wrong words in 35 of 48 line files.",
    "status": "candidate",
    "seen": 1,
@@ -10300,6 +10300,9 @@
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN Sarah recast with Jane: voice_segments cuts matched the script in 13 of 48 lines; word-timing cuts in 48 of 48 (each line transcribed on its own at 0.90 or more)."
     }
+   ],
+   "history": [
+    "When one voice speaks several lines in a row in a text-to-dialogue take (a recast character recorded alone), the response's voice_segments drift by whole lines; cut the lines from the recogniser's word timings instead: transcribe the take with word timestamps, match the script words of all lines in order (difflib on normalised words, numbers as words) and take each line from its first to its last matched word, plus a margin up to the midpoint of the neighbouring gap."
    ]
   },
   {
@@ -10394,6 +10397,25 @@
      "date": "2026-12-17",
      "ad": "C20_LEITER_DE",
      "text": "C20 v7/v8: residual lag mostly within 30 ms, a few 3 s windows 0.1 to 0.2 s"
+    }
+   ]
+  },
+  {
+   "id": 439,
+   "stage": "prompts",
+   "rule": "A character whose hands hold something (a tray, a box, a baby) makes no hand gestures in that shot: no counting on fingers, no pointing, no hand to the face (editor, C20: 'Roke so med držanjem zasedene, zato kretnje z njimi niso naravno mogoče'). Write in every such shot that both hands stay on the object, and that a list or an emphasis is carried by the voice and the face only (a small nod per item); for a listing line prefer an MCU with the hands below the frame. A gesture the story needs comes only after the object is put down or handed over.",
+   "why": "HappyWan follows 'counts on the fingers of one hand under the tray' literally: the hand creeps out under the tray and reads as unnatural.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 B03_t2 10.9-17.5 counting under the tray, B04a_t2 22.0 free-hand gesture with the tray in the other hand"
     }
    ]
   }
