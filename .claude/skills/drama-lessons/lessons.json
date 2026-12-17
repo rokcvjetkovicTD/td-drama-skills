@@ -1,5 +1,5 @@
 {
- "next_id": 424,
+ "next_id": 428,
  "lessons": [
   {
    "id": 1,
@@ -6599,10 +6599,11 @@
    "stage": "voices",
    "rule": "Lay a voice-over from a take by its real edges (10 ms energy and a recogniser pass on the take), never from takes/<Lxx>.mp3.align.json: the align times drift later in a long take and cut words off.",
    "why": "The align file put line 82 at 37.14-42.14 s; the speech ran to 43.55 s, so 'Geld-zurueck-Garantie' was cut off and 'habe' and 'gewechselt' lost their ends.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_EHEVERTRAG_DE"
+    "C20_EHEVERTRAG_DE",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -6610,6 +6611,11 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20 EHEVERTRAG V21 (VO 79-84 from takes/L12.mp3): align ends 24.6, 29.12, 42.14 against real ends 24.9, 29.3, 43.55"
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN L03 (161 s take): take_pitch.py gave Sarah 109-113 Hz on lines 86-89 from the drifted align times; measured on the real stretch she is 186-216 Hz"
     }
    ]
   },
@@ -6878,7 +6884,7 @@
    "rule": "HappyWan re-performs the reference audio instead of playing it: the voices stay but line starts drift 0.5 to 2.5 s from the storyboard times and a word ending can be lost. Time subtitles and cuts on the words spoken in the clip, leave at least 1 s of room after each line before the cut, and run the speech check on every clip.",
    "why": "A storyboard timed to the reference audio to 0.1 s gives cuts 0.06 s after the last word and long silences before late lines.",
    "status": "confirmed",
-   "seen": 9,
+   "seen": 10,
    "ads": [
     "C20_EXWIFE",
     "C20_TRAKTOR_DE",
@@ -6931,6 +6937,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S03a (12 s, three rows, no action written before a line): the first line started on time (planned 2.90 s, heard 3.05 s), the second speaker's line 2.05 s late (planned 7.70 s, heard 9.75 s) and ended 1.3 s before the clip's end; 0.8 s of his silence was cut at the shot change."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S03b (18 s, three rows): cuts at 8.00 and 15.79 s as written; Sarah's line 0.45 s late, James's line 0.4 s late against an audio that already placed it 2.1 s after the cut."
     }
    ]
   },
@@ -6983,10 +6994,11 @@
    "stage": "dialogue",
    "rule": "A line's first word that is an interjection ('Ach,', 'Oh,') never follows a laugh, scoff or breath tag in the spoken text: ElevenLabs v3 swallows it, the video model then cannot speak it, and Whisper (small and medium) does not transcribe a leading 'Ach' even when it is there, so the take's cov of 0.90 was the only sign. Put a plain emotion tag before it, check any line that starts with an interjection by its energy in the first 0.5 s, and when it is missing in a clip insert it from a separate recording with insert_word.py and ask the editor to listen, because the recogniser cannot confirm the repair.",
    "why": "The speech check reports a missing script word and the repair cannot be verified by transcription.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_TRAKTOR_DE"
+    "C20_TRAKTOR_DE",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -6994,6 +7006,11 @@
      "date": "2026-12-14",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE line 1 '[out of breath, embarrassed little laugh] Ach, mir geht's gut': take L01 cov 0.90 without 'Ach'; HappyWan S01a_t1 spoke 'Mir geht's gut'; 'Ach' recorded alone and inserted at 6.05 s, heard by neither recogniser at three levels."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN line 91: '[dismissive chuckle] Mince pies.' came out as 'and spies' (cov 0.80); '[dismissive, amused] Mince pies. [chuckles] She's always last.' re-recorded at cov 1.00 - a laugh tag swallows the first consonant of a word too, not only an interjection"
     }
    ]
   },
@@ -9626,7 +9643,7 @@
    "rule": "After voice isolation, silence the clip's voice track in every stretch where no script word is spoken (the silent reaction rows, a cutaway, the tail), with 30 ms fades, and put our own sound there. Isolation keeps what the model voiced by itself in those rows as loud as the speech: a high gasp or whine, a doubled breath, the children's paper noise. Find them by the level of the cleaned voice between the spoken words; a breath the scene needs is laid from our own effects.",
    "why": "The cleaned voice goes through compression and is the loudest layer of the mix: an invented gasp at speech level in a silent reaction is exactly the squealing the editor rejects, and the speech check does not see it because it holds no words.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -9641,6 +9658,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S02: the cleaned voice held -9 to -14 dB of sobbing and steps through the whole silent reaction and the exit (13.5 to 20 s), as loud as the lines, and a breath at -16 dB in the pause before the second speaker; both stretches silenced."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S03b: voice silenced before the first word, in the 2.5 s before James's line and through the silent reaction."
     }
    ]
   },
@@ -9959,6 +9981,82 @@
      "date": "2026-12-17",
      "ad": "C20_LEITER_DE",
      "text": "C20 I1a WS: van beside the front path; B02a WS: two identical vans; B02a_p1 with the one-van wording: one van at the right house"
+    }
+   ]
+  },
+  {
+   "id": 424,
+   "stage": "prompts",
+   "rule": "On HappyWan the second speaker's first word lands about 2.3 to 2.5 s after the cut to him, whatever lead the audio and the row give: place his line in Audio 1 about 2.2 s after the cut (the heard start is then about 0.4 s late, like the first speaker's), end his row 1 s after the planned last word, and start the reaction row there. A pause inside his line grows by about 1.2 s: cut the pause in the line's audio to about 0.7 s when 2 s is wanted on screen. The silence before his first word is cut in the edit at the shot change, leaving about 1 s.",
+   "why": "The cut times hold within 0.1 s but speech does not; a reaction row placed by the audio times starts 2 s late or the hit word runs over it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: S03a line placed 0.28 s after the cut was heard 2.33 s after it; S03b line placed 1.2 s after the cut (first word 2.1 s after it, behind a sigh) was heard 2.5 s after it; the pause before 'Maybe five.' was 1.0 s in the audio and 2.2 s in the clip. Sarah's lines started 0.4 s late in both."
+    }
+   ]
+  },
+  {
+   "id": 425,
+   "stage": "qa",
+   "rule": "The tone of a HappyWan voice changes from clip to clip also with the same voice samples (bright on a quiet line, without any top on a shouted or a low one): after close_mic.py measure each speaker with scripts/voice_balance.py against the clips the editor approved and move each speaker's span to that balance with one shelf (ffmpeg treble with enable='between(t,a,b)'), before the mix. Keep the ad's reference values in plan.json.",
+   "why": "The editor hears a voice that changes colour between two clips of one scene as another microphone.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S03b: Sarah's 8-12 kHz sat 13 dB under 0.5-1 kHz (approved clips 19 to 28), James's 3.5-8 kHz 18 dB under (approved 5 to 10): Sarah -5 dB from 4 kHz, James +8 dB from 3.5 kHz brought them to -18 and -12."
+    }
+   ]
+  },
+  {
+   "id": 426,
+   "stage": "qa",
+   "rule": "A small light the model adds beside a prop (a fairy-light dot on the stairs next to the present) is removed in the un-subtitled _TV file by following its bright core from a known frame (the brightest pixel in a 6 px window, frame by frame) and inpainting a 20 px disc cut off on the prop's side; a colour or contrast mask over the area smudges the prop's edge and ribbon. In the next prompts say what the background holds and where the only warm light is ('the staircase is bare: carpet, spindles and handrail only; the one warm light is the glow behind the door glass'). Subtitles: a line with a pause before its hit word gets one caption per part, so the hit word is not on screen before it is spoken.",
+   "why": "The first approved clip of the place had no such light; a new light source between two clips is a continuity fault.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S03b: a warm dot beside the present in both of Sarah's shots, not in S03a; painted out over frames 0-131 and 379-394, a soft glow left at the frame edge. subs_tv.py had put 'Probably. Maybe five.' in one caption 2.7 s before the hit word."
+    }
+   ]
+  },
+  {
+   "id": 427,
+   "stage": "voices",
+   "rule": "British female voices in their fifties to sixties are scarce in the natural, conversational professional pool: of 33 previews (conversational, characters, social, entertainment, informative; narrators and ad voices left out) none passed every voice_studio.py limit; most failed on a noise floor of -50 to -74 dB, a band under 15 kHz or harsh sibilants. A preview under 5 s is not a defect but cannot be confirmed: keep such a voice when every other measure is clean, say so, and let the editor's headphones decide.",
+   "why": "The editor asked whether the shortlist met the studio standard; most of the first shortlist did not, and saying so before the takes saves a recast.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN: clean but short: Charmion (3.6 s, band 14.6 kHz), Laura (2.5 s), Claire Berry (3.0 s), Aryia (2.6 s); men passing in full: Captain Bramble, Jim, Bill."
     }
    ]
   }
