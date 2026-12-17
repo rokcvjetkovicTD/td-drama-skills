@@ -655,6 +655,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L427] *Candidate*: ElevenLabs voice isolation moved the workspace counter by about 45 to 75 credits per second of clip in three measurements, not the 1,000 credits a minute (17 a second) quoted before: quote 75 credits per second of clip for the cleaning step, read the counter before and after every batch and tell the editor the difference, saying that the counter is shared by the team.  
   Why: Three quotes in a row were three to four times too low.  
   Seen 1x (C20_GIFTTAG_EN); last: C20_GIFTTAG_EN: S03a 12 s about 860 credits, S03b 18 s 803, the batch S03c, S03d, S03e, S04a (66 s) 4,871; quoted 300, 300 and 1,100.
+- [L433] *Candidate*: A recast character's lines recorded alone and voice-isolated cost more than half a credit per character: Jane (a high-quality, not professional, library voice), 3,127 characters of takes plus 3.4 minutes of isolation and a 16 s excerpt were billed 7,771 credits against an estimate of about 5,250; price a recast at one credit per character plus 1,000 a minute of isolation.  
+  Why: The editor was quoted about 4,900 plus 350 credits and the bill came out about 2,500 higher.  
+  Seen 1x (C20_NEIGHBOUR_EN); last: C20_NEIGHBOUR_EN 2026-12-17, workspace character counter before and after the recast.
 
 ## Tools and downloads
 - [L277] **Confirmed**: HappyWan (wan/happywan) is in the task's comfy.py: 2 to 45 s, 480p, image references, first and last frame, audio at the same price; the house script sends audio references only to Seedance, so a lip-synced HappyWan clip goes through the Command Center address with a body of its own (media type reference_audio). Command Center's free estimate ignores the duration (0.10 to 2.35 USD at 480P, 0.20 to 4.70 at 720P), which suggests about 0.052 USD per second at 480P: confirm with the first billed job.  
@@ -774,3 +777,6 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L429] *Candidate*: Never pip install deepfilternet (or another package that pins numpy below 2) in the ad environment: it downgrades numpy and breaks librosa, which take_pitch, voice_studio and the checks need. If it happened: pip install --break-system-packages 'numpy>=2.3' and uninstall the package.  
   Why: A free local voice cleaner test left every librosa-based check broken until numpy was restored.  
   Seen 1x (C20_NEIGHBOUR_EN); last: C20_NEIGHBOUR_EN: deepfilternet 0.5.6 installed numpy 1.26.4; librosa 1.1.0 needs numpy>=2.3; restored to 2.5.5.
+- [L432] *Candidate*: When one voice speaks several lines in a row in a text-to-dialogue take (a recast character recorded alone), the response's voice_segments drift by whole lines; cut the lines from the recogniser's word timings instead: transcribe the take with word timestamps, match the script words of all lines in order (difflib on normalised words, numbers as words) and take each line from its first to its last matched word, plus a margin up to the midpoint of the neighbouring gap.  
+  Why: Cutting by voice_segments put the wrong words in 35 of 48 line files.  
+  Seen 1x (C20_NEIGHBOUR_EN); last: C20_NEIGHBOUR_EN Sarah recast with Jane: voice_segments cuts matched the script in 13 of 48 lines; word-timing cuts in 48 of 48 (each line transcribed on its own at 0.90 or more).

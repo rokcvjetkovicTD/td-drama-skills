@@ -1,5 +1,5 @@
 {
- "next_id": 432,
+ "next_id": 434,
  "lessons": [
   {
    "id": 1,
@@ -10192,6 +10192,44 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN, editor 2026-12-17: 'Hrešči glas 1, Sarah. Zamenjaj samo njen glas in v skill zapiši, zakaj ta ni ustrezal.' Charmion's preview: 3.6 s, band 14.6 kHz (FAIL band, short), described 'Soft and husky'; takes: HF 6-14k -35 dB under the voice, clicks 4.8 per s, no clipping, like the others."
+    }
+   ]
+  },
+  {
+   "id": 432,
+   "stage": "tools",
+   "rule": "When one voice speaks several lines in a row in a text-to-dialogue take (a recast character recorded alone), the response's voice_segments drift by whole lines; cut the lines from the recogniser's word timings instead: transcribe the take with word timestamps, match the script words of all lines in order (difflib on normalised words, numbers as words) and take each line from its first to its last matched word, plus a margin up to the midpoint of the neighbouring gap.",
+   "why": "Cutting by voice_segments put the wrong words in 35 of 48 line files.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN Sarah recast with Jane: voice_segments cuts matched the script in 13 of 48 lines; word-timing cuts in 48 of 48 (each line transcribed on its own at 0.90 or more)."
+    }
+   ]
+  },
+  {
+   "id": 433,
+   "stage": "costs",
+   "rule": "A recast character's lines recorded alone and voice-isolated cost more than half a credit per character: Jane (a high-quality, not professional, library voice), 3,127 characters of takes plus 3.4 minutes of isolation and a 16 s excerpt were billed 7,771 credits against an estimate of about 5,250; price a recast at one credit per character plus 1,000 a minute of isolation.",
+   "why": "The editor was quoted about 4,900 plus 350 credits and the bill came out about 2,500 higher.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN 2026-12-17, workspace character counter before and after the recast."
     }
    ]
   }
