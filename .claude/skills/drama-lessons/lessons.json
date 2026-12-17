@@ -7151,10 +7151,11 @@
    "stage": "qa",
    "rule": "finish_clip.sh trims the clip a fixed tail after the last spoken word: for a clip that ends on a silent reaction, a focus pull or a product shot, pass the length of that silent ending as the tail, or the ending is cut off.",
    "why": "A planned silent ending (the reaction that carries the beat) disappears without any warning.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_EXWIFE"
+    "C20_EXWIFE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -7162,6 +7163,11 @@
      "date": "2026-12-14",
      "ad": "C20_EXWIFE",
      "text": "C20_EXWIFE batch 3 2026-12-14: tail 0.4 removed the crying close-up of S05b, the friend's reaction of S05c and the rack focus onto the pouch of S05e; rerun with tails 2.6, 1.9 and 2.2"
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S04b: I passed tail 5.0 s although the clip ended on a 5.7 s silent exit; finish_clip.sh cut it at 16.5 s in the middle of Sarah's climb. Re-run from raw/S04b_clean.mp4 with tail 9.6 s: 21.1 s, the climb complete; voice_iso.py caches the isolation answer, so the re-run billed nothing."
     }
    ]
   },
