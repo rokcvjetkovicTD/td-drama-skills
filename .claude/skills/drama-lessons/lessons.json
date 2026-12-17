@@ -1,5 +1,5 @@
 {
- "next_id": 420,
+ "next_id": 422,
  "lessons": [
   {
    "id": 1,
@@ -9880,6 +9880,44 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "L04_tree t2 (edit 'remove every person') and L01_pov t2 (no viewer described, 'nobody anywhere in the frame and no ladder in the frame') both came back clean"
+    }
+   ]
+  },
+  {
+   "id": 420,
+   "stage": "scenes",
+   "rule": "Change the shot only where the change underlines an action or an emotion: a blow and the reaction to it, a gesture with a prop, a character's turn (ashamed to cold), a move through the room; never only to keep the picture lively. A line without such a point stays in one shot with a slow push-in, also when it runs 6 to 8 s (the rhythm WARN of preflight stays, with that reason). Tighten the sizes as the tension rises, keep one setup per person until that person changes, go back to the two-shot when an action involves both, and end a location on the wide. Write the FORMAT line as 'a new shot only at the points the shot list names, each one for a blow, an action or a change of speaker', not 'every shot a different angle'. Plan the clip seams the same way: a clip never opens on the person and size the clip before it ended on.",
+   "why": "The editor's words (2026-12-17): change the shot when it underlines the action or the emotion, not just for variety; mind continuity between clips and film-like transitions between shots.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN hallway, lines 7 to 15 planned as four clips: Sarah's single with a push-in for 'Like a year?', James over her shoulder for his answers until he turns cold (then a low single for 'Before the belly'), a fast push-in on her for each blow, the two-shot when she lifts the present at him, the wide when she climbs the stairs."
+    }
+   ]
+  },
+  {
+   "id": 421,
+   "stage": "workflow",
+   "rule": "When the editor allows several clips at once, send the clips of an approved location as one batch on one priced yes, but in this order: re-read the stage card before the batch, generate and review the first clip, find the cause of every new fault, change the prompts of the clips not yet sent, then send the rest together. Build the clips of one location from one template file so LAYOUT, BACKGROUNDS, KEY PROP, CHARACTERS and LOOK are word for word the same, and pass every clip the same three frames of the first approved clip (the wide, each person's close angle).",
+   "why": "The editor's words (2026-12-17): you may generate several clips at once; check the skills first and use the lessons from earlier faults; when a review shows a new fault, find why and apply it to the next clips.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN hallway: S03b sent alone first with a changed lead for James's line, S03c to S03e built from tmp/build_L02.py and held back until S03b was reviewed."
     }
    ]
   }
