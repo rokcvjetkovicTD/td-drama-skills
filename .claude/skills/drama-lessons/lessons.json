@@ -1,5 +1,5 @@
 {
- "next_id": 418,
+ "next_id": 419,
  "lessons": [
   {
    "id": 1,
@@ -9835,6 +9835,25 @@
      "date": "2026-12-17",
      "ad": "C20_LEITER_DE",
      "text": "C20_LEITER_DE v5 I1a: landings at 2.27, 3.15, 3.78, 4.24 s from the green jacket's centre, slip 6.66 s and landing 7.02 s; editor asked for steps that follow the rungs and stay quiet under the dialogue"
+    }
+   ]
+  },
+  {
+   "id": 418,
+   "stage": "edit",
+   "rule": "The final loudness of a clip mix is set with ONE fixed gain measured on the whole mix (ebur128, then volume and a limiter), never with one-pass loudnorm: that filter is dynamic and lifts every stretch without voice (an opening before the first line, a silent reaction) up to the level of the lines. mix_bed.py does this itself now; leave the limiter at -1.8 dB so the AAC peak stays under -1.5 dB. Then read the level per half second: the bed in the silent stretches about 10 to 15 dB under the lines, as in the approved pilot.",
+   "why": "A loud bed in a voiceless opening reads as noise and buries the first line; the editor approved the pilot with quiet gaps.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S03a: a 3 s opening without voice came out at -16 dB, as loud as the lines (-13 LUFS for the clip); with the fixed gain the opening sits at -22 to -26 dB, the lines at -11 to -16 dB, -16.2 LUFS, peak -1.5 dB. The pilot S01 v3 the editor approved has its silent tense rows at -18 to -27 dB."
     }
    ]
   }
