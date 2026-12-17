@@ -9924,7 +9924,7 @@
   {
    "id": 422,
    "stage": "prompts",
-   "rule": "A hand-to-hand hand-over on HappyWan where the receiver slides his hands under the bottom while the giver holds the sides came out wrong in 2 of 2 takes: their hands meet under the box and clasp like holding hands, and the box changes size. Keep the two people's hands a full box height apart: the giver carries it from below, the receiver grips the two upright sides high up and lifts it off her palms; negative: holding hands, hands touching, interlocked fingers, box changing size.",
+   "rule": "A hand-to-hand hand-over on HappyWan: never write the receiver's hands under the bottom while the giver holds the sides (C20 I1a_p2: 2 of 2 takes clasped hands under the box like holding hands, the box changed size). Write instead: the giver carries it from below, the receiver grips the two upright sides high up and lifts it off her palms, she slides her hands out only after he holds it; negative: holding hands, hands touching, interlocked fingers, box changing size. With that (I1a_p3) 1 of 2 takes was clean (he ends with a hand under his corner, hers stays under the far corner, released at 2.4 s); the other still touched fingertips: order 2 takes.",
    "why": "Hands written next to each other at the same height are drawn as one gesture.",
    "status": "candidate",
    "seen": 1,
@@ -9938,6 +9938,9 @@
      "ad": "C20_LEITER_DE",
      "text": "C20 I1a_p2_t1 0.9-1.6 s and t2 1.2-2.4 s: hands clasped under the box"
     }
+   ],
+   "history": [
+    "A hand-to-hand hand-over on HappyWan where the receiver slides his hands under the bottom while the giver holds the sides came out wrong in 2 of 2 takes: their hands meet under the box and clasp like holding hands, and the box changes size. Keep the two people's hands a full box height apart: the giver carries it from below, the receiver grips the two upright sides high up and lifts it off her palms; negative: holding hands, hands touching, interlocked fingers, box changing size."
    ]
   },
   {
