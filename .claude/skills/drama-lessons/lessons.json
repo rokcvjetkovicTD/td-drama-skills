@@ -1,5 +1,5 @@
 {
- "next_id": 438,
+ "next_id": 439,
  "lessons": [
   {
    "id": 1,
@@ -10374,6 +10374,25 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S04b, editor 2026-12-17: 'kamera kar preskoči'. I had planned B (Sarah MS, push-in to MCU) then F (Sarah MCU, same side) to tighten on her verdict; the picture changed only about 15 percent in size. Fixed free in the edit: 0.71 s of James listening, lips closed, from the untrimmed file of his evening shot (the finished clip was trimmed 1 s after his word and held only 2 frames of it), put into her pause."
+    }
+   ]
+  },
+  {
+   "id": 438,
+   "stage": "locations",
+   "rule": "In a kitchen or bathroom still write 'no scales' and name what stands on each worktop: Seedream adds small dark devices on empty worktop ends, and a flat dark square on a worktop can read as kitchen scales, which Meta treats as body focus in a weight-loss ad.",
+   "why": "A scale in the background of a weight-loss ad is a Meta policy risk that nobody asked for.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN L03 kitchen master: a flat dark device at the left end of the oak worktop; the next two stills, with the worktop's objects named and 'no dark device, no scales', came out without it."
     }
    ]
   }
