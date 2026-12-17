@@ -1,5 +1,5 @@
 {
- "next_id": 436,
+ "next_id": 437,
  "lessons": [
   {
    "id": 1,
@@ -9915,7 +9915,7 @@
    "rule": "In a people-free location still, describe only the space and the camera height, never who would stand there or who is looking ('where a group of neighbours could stand for a photo', 'as seen by a man at the top of a ladder'): Seedream draws those people, and the ladder, although the same prompt says the scene is completely empty of people.",
    "why": "Two of fourteen stills came back with strangers in them and need a paid edit; a local inpaint of a group or a man on a ladder leaves a visible smear.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -9930,6 +9930,11 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "L04_tree t2 (edit 'remove every person') and L01_pov t2 (no viewer described, 'nobody anywhere in the frame and no ladder in the frame') both came back clean"
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN Blender setup still A: 'open pavement ... where two people could stand' brought two strangers by the van; the five setup stills that described only the place came back empty"
     }
    ]
   },
@@ -10297,6 +10302,25 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN, editor 2026-12-17, asked before the pilot: 'Z vzorcem' (James line 6, Sarah line 50 as samples in S01)."
+    }
+   ]
+  },
+  {
+   "id": 436,
+   "stage": "locations",
+   "rule": "Build every location as a Blender set, exteriors included, so that space, eyelines and continuity are fixed before any clip (editor 2026-12-17). For an exterior: lay out the whole place (both sides of a street, the vehicle, the ladder) in blender_set.py with interior false and open walls, give every setup cam and aim by hand, keep all cameras of a conversation on one side of the line, draw a top-down map with the cameras for the editor, then make each shot's 9:16 photoreal still as a Seedream image with the empty blockout as image 1 (camera, perspective, positions) and the approved location stills as the look, and pass that still as the place of its shot in the clip prompt.",
+   "why": "The pilot made from location stills alone mixed up the street: the eyeline from the ladder pointed away from the van, the van moved to the wrong kerb and the box jumped back into the giver's hands.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S01_t1 -> street set L01/L01h; editor: 'pazi na pravilno razumevanje prostora in likov, uporabi blender za popolne kadre in kontinuiteto'; 5 of 6 setup stills came back right on the first take (the sixth had people because its prompt mentioned them, L419)."
     }
    ]
   }
