@@ -18,6 +18,7 @@ Checks, each from a failure we already paid for:
            scene words (body focus, bed, mirror, medicine, creams), generator filter words, negated accessories
            ('no earrings'), 'no @ELEMENT', the retired black tumbler, handles or foreign cups next to the silver cup, frother switched on,
            milk, laptop and phone wording
+  cut      a jump cut: two singles of the same person in a row from the same side at nearly the same size
   camera   craft.md section 3: no zoom, crane, arc, handheld, dutch or extreme angles, no extreme close-up, no body-part
            framing, no camera or film brands
   intent   R44: a clip of 8 s or more with fewer than two intentional moves or focus pulls; a hit line whose row and
@@ -218,6 +219,31 @@ if os.path.exists(spath):
     if so.get("light") and so["light"] not in P: W("setup", "the LIGHT line from shot_spec is missing in LOOK; copy it word for word")
 elif os.path.isdir("blocking"):
     W("setup", f"no {spath}: write blocking/{loc['id']}_setups.json and run shot_spec.py (standing step 4)")
+
+# ---- jump cuts: two singles of the same person in a row, from the same side (craft.md 7; C20_GIFTTAG_EN S04b) -------
+# A cut between two shots of one person from the same angle needs a clear change of size (two steps) or of angle; a
+# push-in that ends at the next shot's size turns the cut into a skip of the camera. Fix it in the plan: put the other
+# person's shot (a silent listening shot) between them, change the angle, or keep one shot with its push-in.
+SIZES = {"wide shot": 0, "medium wide shot": 1, "medium shot": 2, "medium close-up": 3, "close-up": 4}
+def setup_info(letter):
+    m = re.search(rf"^SETUP {letter}: (.*)$", P, re.M)
+    if not m: return None
+    t = m.group(1); head = t.split(",")[0]
+    size = next((v for k, v in sorted(SIZES.items(), key=lambda kv: -len(kv[0])) if t.startswith(k)), None)
+    who = re.search(r" of ([A-Z][a-z]+)$", head) or re.search(r" of ([A-Z][a-z]+)(?:,| over)", t)
+    side = re.search(r"screen-(left|right), looking screen-(left|right)", t)
+    return dict(size=size, who=who.group(1) if who else None, single=" and " not in head, side=side.groups() if side else None,
+                push=bool(re.search(r"push(?:es)?[- ]in|glides (?:slowly )?forward", t)), over=" over " in t)
+for (a1, b1, t1), (a2, b2, t2) in zip(rows, rows[1:]):
+    m1, m2 = re.search(r"\bSETUP ([A-Z])\b", t1), re.search(r"\bSETUP ([A-Z])\b", t2)
+    if not (m1 and m2): continue
+    i1, i2 = setup_info(m1.group(1)), setup_info(m2.group(1))
+    if not (i1 and i2 and i1["who"] and i1["who"] == i2["who"] and i1["single"] and i2["single"]): continue
+    if i1["over"] != i2["over"] or i1["side"] != i2["side"] or i1["size"] is None or i2["size"] is None: continue
+    end1 = min(4, i1["size"] + (1 if i1["push"] else 0))
+    if abs(i2["size"] - end1) <= 1:
+        W("cut", f"{b1:05.2f}: SETUP {m1.group(1)} to SETUP {m2.group(1)} are two singles of {i1['who']} from the same side at nearly the same size"
+                 f"{' (the push-in of the first ends at the second size)' if i1['push'] else ''}: the cut reads as a skip of the camera; put the other person's shot between them, change the angle, or keep one shot")
 
 # ---- coverage: long clips need more than two setups (process.md section 6) --------------------
 used_setups = [m.group(1) for m in (re.search(r"\bSETUP ([A-Z])\b", t) for a, b, t in rows) if m]
