@@ -10344,10 +10344,11 @@
    "stage": "edit",
    "rule": "When the editor rejects one speaker's voice after clips are finished, replace only that speaker's own shots, never the whole clips: one priced batch of one-shot patches, each opening exactly on a frame of the old shot (taken from the un-subtitled _TV file after any headroom fix) with a mid-shot frame of it as a second reference, the new library voice's preview as his identity sample, his line from a new dialogue take placed 1.2 s in and the clip ceil(5.4 + line length) seconds long. Silence the cleaned patch voice outside his words, then scripts/swap_shot.py puts the patch in place of the old shot by frames (pre and post margins around his words), matches his word level to the old shot's, splices the clip's approved bed on the same time map and maps the stings. The other speaker's approved shots, voice and subtitles stay untouched. Take the first and last word from the cleaned voice's own onset, not from the recogniser: its first-word start came 0.4 to 1.3 s early in five of seven patches.",
    "why": "Regenerating whole clips for one voice would put every approved performance of the other speaker at risk and cost two to three times as much.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_GIFTTAG_EN"
+    "C20_GIFTTAG_EN",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-17",
    "evidence": [
@@ -10355,6 +10356,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN, 2026-12-17: seven patches (57 s, 2.85 USD, about 1,500 ElevenLabs credits) all right on the first take: every word, one shot each, framing, light and background matching the old shots at every join; the clips came out 0.3 to 1.3 s shorter or longer, no shot under 12 frames, all at -16.0 to -16.8 LUFS."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S01_t4 approved by the editor ('Pilot OK') after the street was rebuilt in Blender with a fixed ladder, tree, wall and open gate, a setup still per shot and the action path planned on the map"
     }
    ]
   },
