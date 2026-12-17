@@ -1,5 +1,5 @@
 {
- "next_id": 413,
+ "next_id": 414,
  "lessons": [
   {
    "id": 1,
@@ -9718,6 +9718,25 @@
      "date": "2026-12-17",
      "ad": "C20_LEITER_DE",
      "text": "Editor, 2026-12-17, C20_LEITER_DE, after v3 was uploaded as video 9 on 'popravi se Frau in ich, potem dokoncaj oglas': 'kar nekaj popravkov je se potrebnih pri tej drami, ne nalagaj nic v CC dokler ne potrdim koncne verzije'"
+    }
+   ]
+  },
+  {
+   "id": 413,
+   "stage": "edit",
+   "rule": "A voice track the editor cleaned in an outside tool comes back with that tool's own additions (Auphonic free adds a spoken intro and outro, 8.08 s and 7.4 s): find the offset by cross-correlating the cleaned file with the exported voice track (10 ms envelopes, then samples), check it at the start, middle and end (no drift), cut exactly the cut's length from that offset, and transcribe the cut-off parts to make sure only the tool's additions went.",
+   "why": "A file laid in from 0 would put every voice 8 s late; trimming by ear risks cutting the first or last line.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_LEITER_DE",
+     "text": "C20_LEITER_DE v4: glasovi_cleaned.mp3 573.14 s against 557.71 s, offset 8.0806 s at 2, 200 and 500 s (corr 0.91 to 0.93); cut parts 'Free Audio Post Production by auphonic.com' and 'Auphonic. Sounds good.'"
     }
    ]
   }
