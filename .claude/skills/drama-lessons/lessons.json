@@ -1,5 +1,5 @@
 {
- "next_id": 394,
+ "next_id": 396,
  "lessons": [
   {
    "id": 1,
@@ -9240,6 +9240,44 @@
    ],
    "history": [
     "After every take, measure the pitch word by word and the share of voiced frames, not only the line's median: a stretch above about 400 Hz in a woman's line (300 Hz in a man's) that lasts over 0.3 s is a squeak, and a line with under about 25 percent voiced frames is whispered. Tags such as 'shaky breath', 'voice trembling, fighting tears', 'voice faltering', 'barely a whisper', 'panicked, desperate, under his breath' and a trailing '…' before a quote produce them on eleven_v3; re-record with plain tags that keep the natural register ('low, hurt, voice tight', 'quiet, stunned', 'low, alarmed') and listen before any video."
+   ]
+  },
+  {
+   "id": 394,
+   "stage": "tools",
+   "rule": "A word the video model left out, or one consonant it dropped, is put back into the clip's isolated voice without generating: cut the take's own word or consonant (its edges from 10 ms low and high band energies), level it by the vowel next to it in take and clip, splice it in with 10 ms fades (trim the vowel before it when there is no gap), and take the same length out of the next silent pause, so the picture stays in sync after the pause. Check it with a tight medium transcription.",
+   "why": "Regenerating a whole clip for one missing word costs money and risks the performance; a short drift of 0.1 to 0.15 s over half a line is not seen.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_LEITER_DE",
+     "text": "C20_LEITER_DE B02b line 35 'So sehe (ich) jeden Morgen aus' (net shift 0.145 s) and B03 line 44 'der (F)rau' (0.095 s): both heard at 1.00 afterwards (tmp/insert_fix.py)"
+    }
+   ]
+  },
+  {
+   "id": 395,
+   "stage": "qa",
+   "rule": "HappyWan can perform a breath or laugh tag of the take twice before a line (two identical inhales about 0.5 s apart where the take has one): after voice isolation compare each pause before a tagged line with the take and silence the extra breath in the clean voice (volume 0 over it) before finish_clip.",
+   "why": "A doubled inhale reads as a glitch to the editor, and the clean voice makes it louder because nothing covers it.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_LEITER_DE",
+     "text": "Editor, 2026-12-17, C20_LEITER_DE rough cut v2 at 2:00 (B02b, Sabine before 'Leider bin das ich', tag [rueful little laugh]): 'udahne sogovorka 2x na enkrat, kar je nepravilno'; breaths at 2.15-2.40 and 2.65-2.90 s, the take has one; the first silenced in v3"
+    }
    ]
   }
  ]
