@@ -1,5 +1,5 @@
 {
- "next_id": 428,
+ "next_id": 429,
  "lessons": [
   {
    "id": 1,
@@ -9164,7 +9164,7 @@
    "rule": "Shortlist library voices from the whole pool, not from search words: page through shared-voices by language, accent, gender and age (page_size 100, no 'search' text), keep only category professional and the exact accent on our side, drop service and regional voices by their descriptions, then download every candidate's preview and measure it. For a character in her seventies look in the descriptions (older, mature, senior): the age filter 'old' holds almost no professional British women.",
    "why": "A 'search' phrase returned no voices or mixed in high_quality and foreign-accent voices although category=professional was sent, so a clean professional voice is missed or a wrong one shortlisted.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -9174,6 +9174,11 @@
      "date": "2026-12-16",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN, UK cast: 'search' phrases gave 0 to 30 mixed results; the pool by gender and age gave 972 professional British voices (1 female 'old'); 74 previews measured, 18 shortlisted with noise floors from -76 to -91 dB. Previews on api.us.elevenlabs.io fetched from api.elevenlabs.io (L349)."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN, British men of middle and older age: 950 voices in the pool with accent=british, among them a French actor, a Korean, a Dutch, a German and a Castilian Spanish voice by their own descriptions; 172 left after dropping narrators, advert voices, regional accents and foreign descriptions; of 18 previews with a fitting description 6 passed voice_studio.py."
     }
    ]
   },
@@ -9631,7 +9636,7 @@
    "rule": "The voice route the editor approved by ear on a finished 12 s test ('različica A je top'): HappyWan with sound; ONE ElevenLabs dialogue-mode take for the scene with both speakers (eleven_v3, natural conversational library voices, tags as a person in the moment), split per line for the house dialogue block; at a first appearance no voice sample, so the model voices the line itself; then the clip's own voice through voice isolation and scripts/close_mic.py (dry and near, no room tail) and shown finished. Giving the model the library previews as voice samples (Audio 2 and 3) at a first appearance lost against it. Run this test before the pilot of every ad and show it finished.",
    "why": "The same model with narrator voices, one take per line and raw sound was rejected as robotic a few hours earlier; the test cost 1.20 USD and settled the route before any full clip.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -9646,6 +9651,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN pilot S01 (23 s, seven rows): made by this route, James with a 3.2 s sample from the approved test clip, Sarah without a sample; finished with voice isolation and close_mic.py, the voice silenced where no word is spoken; approved by the editor in its third sound version."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: the weak point of this route: 'no voice sample at a first appearance' let the model invent James's voice and accent; the editor rejected it after eight clips (foreign accent, not mature enough). The route stands for the take, the cleaning and the close treatment; the identity sample must come from the cast library voice from the first clip."
     }
    ]
   },
@@ -10106,6 +10116,25 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN: clean but short: Charmion (3.6 s, band 14.6 kHz), Laura (2.5 s), Claire Berry (3.0 s), Aryia (2.6 s); men passing in full: Captain Bramble, Jim, Bill."
+    }
+   ]
+  },
+  {
+   "id": 428,
+   "stage": "voices",
+   "rule": "In an ad for a named accent (UK) never let HappyWan choose a speaker's voice. With no identity sample at the first appearance the model invents the voice, its age and its pronunciation, and the route then hands that invented voice to every later clip as the speaker's sample: the library voice we cast is heard nowhere, it only drives words, timing and emotion. So: give every speaker a 2 to 8 s clean sample of the cast library voice from the first clip on; cast a man of fifty from voices whose description names where the speaker is from (South of England, Southern Standard British) and whose preview pitch is about 85 to 110 Hz; and in the voice test ask the editor about EACH speaker by name on three points: accent, age, closeness. A test approved for closeness says nothing about accent. When a voice is changed after clips exist, patch that speaker's own shots (his singles) with the new voice; the other speaker's approved shots stay.",
+   "why": "The editor's words (2026-12-17): James's voice does not sound naturally British, as if he had a foreign accent; replace it with a more mature voice with a natural British accent.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: James was cast as 'Jim - British' (library labels british, middle_aged, casual; preview 116 Hz), but the approved test variant A had no identity sample, HappyWan voiced him itself at 98 Hz and that 3.2 s of the model's own voice (id_James_VT.wav) went into eight clips as his sample (88 to 113 Hz). The editor chose A for closeness ('različica A je top') and named the accent only after six more clips. Why the voice failed, as far as it is known: it was not the British library voice but the model's own, and it was younger and lighter than a husband of fifty. That the accent comes from the model's own voice is my reading; the next test (a British library sample as his identity) has to prove it."
     }
    ]
   }
