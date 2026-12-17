@@ -1,5 +1,5 @@
 {
- "next_id": 422,
+ "next_id": 424,
  "lessons": [
   {
    "id": 1,
@@ -9918,6 +9918,44 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN hallway: S03b sent alone first with a changed lead for James's line, S03c to S03e built from tmp/build_L02.py and held back until S03b was reviewed."
+    }
+   ]
+  },
+  {
+   "id": 422,
+   "stage": "prompts",
+   "rule": "A hand-to-hand hand-over on HappyWan where the receiver slides his hands under the bottom while the giver holds the sides came out wrong in 2 of 2 takes: their hands meet under the box and clasp like holding hands, and the box changes size. Keep the two people's hands a full box height apart: the giver carries it from below, the receiver grips the two upright sides high up and lifts it off her palms; negative: holding hands, hands touching, interlocked fingers, box changing size.",
+   "why": "Hands written next to each other at the same height are drawn as one gesture.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 I1a_p2_t1 0.9-1.6 s and t2 1.2-2.4 s: hands clasped under the box"
+    }
+   ]
+  },
+  {
+   "id": 423,
+   "stage": "prompts",
+   "rule": "A street location with a parked vehicle: write in every shot's prompt that there is exactly one van, parked at the kerb of a named house exactly where it stands in the location reference, and that no vehicle stands near the camera; never write that a person stands 'at the back of the van' in a wide shot.",
+   "why": "A wide shot that sends a person to the van creates a new van next to them, at the wrong house or as a duplicate.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 I1a WS: van beside the front path; B02a WS: two identical vans; B02a_p1 with the one-van wording: one van at the right house"
     }
    ]
   }
