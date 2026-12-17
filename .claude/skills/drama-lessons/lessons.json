@@ -1,5 +1,5 @@
 {
- "next_id": 397,
+ "next_id": 398,
  "lessons": [
   {
    "id": 1,
@@ -9308,6 +9308,25 @@
      "date": "2026-12-17",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN: mix and three layers of 15,916,000 samples (7958 frames); stems were 239 samples ahead of the final, gain estimate 0.05 before aligning and 0.79 after (correlation 0.994). The editor's corrected voices: same sample count, lag 0, 0.7 dB quieter; new final -16.0 LUFS, music a median 22 dB under the words, uploaded as video 10 with a one-file picture layer rebuilt frame for frame (assemble_sync adds one frame per entry when a source is longer than the clip it replaces: set each out to the last frame minus a hair)."
+    }
+   ]
+  },
+  {
+   "id": 397,
+   "stage": "costs",
+   "rule": "ElevenLabs eleven_v3 takes (text-to-dialogue) are billed at half a credit per character of the spoken text, tags included, and the workspace counter moves only some minutes after the call: read character_count before the takes and again after the next step, never right after. The counter is shared by the whole company, so a difference over hours says nothing about one chat.",
+   "why": "A quote of one credit per character is twice too high, and a reading taken straight after the call shows 0 and looks like a free take.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: three takes with 304 characters; the counter read 104758891 before and straight after, and 104759043 twenty minutes later (+152, exactly half). A reading a day apart had shown +14782 with only 472 characters of ours."
     }
    ]
   }
