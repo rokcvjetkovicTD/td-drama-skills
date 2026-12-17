@@ -1,5 +1,5 @@
 {
- "next_id": 447,
+ "next_id": 448,
  "lessons": [
   {
    "id": 1,
@@ -10557,6 +10557,25 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S01_t2 and t3 failed with 'the box stays in James's arms below the frame'; t4 with the hair tuck and @image9 limited to shots 2 to 5 kept her hands empty."
+    }
+   ]
+  },
+  {
+   "id": 447,
+   "stage": "tools",
+   "rule": "Never give faster-whisper the script text as initial_prompt when checking a take or a line: it treats the prompt as words already spoken and transcribes only what seems to follow, so complete lines read as cut at the start. Check without a prompt, and judge a line's first word by the energy onset of the take.",
+   "why": "A check with the script as prompt flagged 12 complete line files as cut; only one was really cut.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN takes/lines: with initial_prompt 12 suspects, without it 1 (line 16, 'Oliver!' lost because the take alignment put the line start 0.5 s late; the shout began at 51.38 s, the cut at 51.76 s)."
     }
    ]
   }
