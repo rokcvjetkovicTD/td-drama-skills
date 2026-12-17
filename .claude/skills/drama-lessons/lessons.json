@@ -1,5 +1,5 @@
 {
- "next_id": 396,
+ "next_id": 397,
  "lessons": [
   {
    "id": 1,
@@ -9289,6 +9289,25 @@
      "date": "2026-12-17",
      "ad": "C20_LEITER_DE",
      "text": "Editor, 2026-12-17, C20_LEITER_DE rough cut v2 at 2:00 (B02b, Sabine before 'Leider bin das ich', tag [rueful little laugh]): 'udahne sogovorka 2x na enkrat, kar je nepravilno'; breaths at 2.15-2.40 and 2.65-2.90 s, the take has one; the first silenced in v3"
+    }
+   ]
+  },
+  {
+   "id": 396,
+   "stage": "edit",
+   "rule": "When the editor wants to correct the sound outside the session, hand over MP3s that decode to exactly the video's sample count (frames / 24 x 48000 at 48 kHz): the whole mix, and the voices, effects and music as three layers on the mix's own scale and timing. A corrected layer that comes back is checked against the old one (sample count, lag by cross-correlation, level, every script word still there) and then replaces only that layer: new voices plus the unchanged effects and music, one gain to -16 LUFS, the picture copied. A layer rebuilt from the edit's stems sits a few milliseconds off the encoded mix: measure the lag before computing any gain between them.",
+   "why": "The editor fixed the voices himself and needed a file that drops under the picture without drifting; a 5 ms offset between my stems and the final made the first gain estimate 26 dB wrong.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN: mix and three layers of 15,916,000 samples (7958 frames); stems were 239 samples ahead of the final, gain estimate 0.05 before aligning and 0.79 after (correlation 0.994). The editor's corrected voices: same sample count, lag 0, 0.7 dB quieter; new final -16.0 LUFS, music a median 22 dB under the words, uploaded as video 10 with a one-file picture layer rebuilt frame for frame (assemble_sync adds one frame per entry when a source is longer than the clip it replaces: set each out to the last frame minus a hair)."
     }
    ]
   }
