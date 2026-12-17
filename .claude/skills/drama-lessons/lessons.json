@@ -6605,10 +6605,11 @@
    "stage": "voices",
    "rule": "Lay a voice-over from a take by its real edges (10 ms energy and a recogniser pass on the take), never from takes/<Lxx>.mp3.align.json: the align times drift later in a long take and cut words off.",
    "why": "The align file put line 82 at 37.14-42.14 s; the speech ran to 43.55 s, so 'Geld-zurueck-Garantie' was cut off and 'habe' and 'gewechselt' lost their ends.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_EHEVERTRAG_DE"
+    "C20_EHEVERTRAG_DE",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -6616,6 +6617,11 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20 EHEVERTRAG V21 (VO 79-84 from takes/L12.mp3): align ends 24.6, 29.12, 42.14 against real ends 24.9, 29.3, 43.55"
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN L03 (161 s take): take_pitch.py gave Sarah 109-113 Hz on lines 86-89 from the drifted align times; measured on the real stretch she is 186-216 Hz"
     }
    ]
   },
@@ -6994,10 +7000,11 @@
    "stage": "dialogue",
    "rule": "A line's first word that is an interjection ('Ach,', 'Oh,') never follows a laugh, scoff or breath tag in the spoken text: ElevenLabs v3 swallows it, the video model then cannot speak it, and Whisper (small and medium) does not transcribe a leading 'Ach' even when it is there, so the take's cov of 0.90 was the only sign. Put a plain emotion tag before it, check any line that starts with an interjection by its energy in the first 0.5 s, and when it is missing in a clip insert it from a separate recording with insert_word.py and ask the editor to listen, because the recogniser cannot confirm the repair.",
    "why": "The speech check reports a missing script word and the repair cannot be verified by transcription.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_TRAKTOR_DE"
+    "C20_TRAKTOR_DE",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -7005,6 +7012,11 @@
      "date": "2026-12-14",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE line 1 '[out of breath, embarrassed little laugh] Ach, mir geht's gut': take L01 cov 0.90 without 'Ach'; HappyWan S01a_t1 spoke 'Mir geht's gut'; 'Ach' recorded alone and inserted at 6.05 s, heard by neither recogniser at three levels."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN line 91: '[dismissive chuckle] Mince pies.' came out as 'and spies' (cov 0.80); '[dismissive, amused] Mince pies. [chuckles] She's always last.' re-recorded at cov 1.00 - a laugh tag swallows the first consonant of a word too, not only an interjection"
     }
    ]
   },
@@ -9946,7 +9958,7 @@
   {
    "id": 422,
    "stage": "prompts",
-   "rule": "A hand-to-hand hand-over on HappyWan where the receiver slides his hands under the bottom while the giver holds the sides came out wrong in 2 of 2 takes: their hands meet under the box and clasp like holding hands, and the box changes size. Keep the two people's hands a full box height apart: the giver carries it from below, the receiver grips the two upright sides high up and lifts it off her palms; negative: holding hands, hands touching, interlocked fingers, box changing size.",
+   "rule": "A hand-to-hand hand-over on HappyWan: never write the receiver's hands under the bottom while the giver holds the sides (C20 I1a_p2: 2 of 2 takes clasped hands under the box like holding hands, the box changed size). Write instead: the giver carries it from below, the receiver grips the two upright sides high up and lifts it off her palms, she slides her hands out only after he holds it; negative: holding hands, hands touching, interlocked fingers, box changing size. With that (I1a_p3) 1 of 2 takes was clean (he ends with a hand under his corner, hers stays under the far corner, released at 2.4 s); the other still touched fingertips: order 2 takes.",
    "why": "Hands written next to each other at the same height are drawn as one gesture.",
    "status": "candidate",
    "seen": 1,
@@ -9960,6 +9972,9 @@
      "ad": "C20_LEITER_DE",
      "text": "C20 I1a_p2_t1 0.9-1.6 s and t2 1.2-2.4 s: hands clasped under the box"
     }
+   ],
+   "history": [
+    "A hand-to-hand hand-over on HappyWan where the receiver slides his hands under the bottom while the giver holds the sides came out wrong in 2 of 2 takes: their hands meet under the box and clasp like holding hands, and the box changes size. Keep the two people's hands a full box height apart: the giver carries it from below, the receiver grips the two upright sides high up and lifts it off her palms; negative: holding hands, hands touching, interlocked fingers, box changing size."
    ]
   },
   {
@@ -10072,6 +10087,25 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN: S03a 12 s about 860 credits, S03b 18 s 803, the batch S03c, S03d, S03e, S04a (66 s) 4,871; quoted 300, 300 and 1,100."
+    }
+   ]
+  },
+  {
+   "id": 427,
+   "stage": "voices",
+   "rule": "British female voices in their fifties to sixties are scarce in the natural, conversational professional pool: of 33 previews (conversational, characters, social, entertainment, informative; narrators and ad voices left out) none passed every voice_studio.py limit; most failed on a noise floor of -50 to -74 dB, a band under 15 kHz or harsh sibilants. A preview under 5 s is not a defect but cannot be confirmed: keep such a voice when every other measure is clean, say so, and let the editor's headphones decide.",
+   "why": "The editor asked whether the shortlist met the studio standard; most of the first shortlist did not, and saying so before the takes saves a recast.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN: clean but short: Charmion (3.6 s, band 14.6 kHz), Laura (2.5 s), Claire Berry (3.0 s), Aryia (2.6 s); men passing in full: Captain Bramble, Jim, Bill."
     }
    ]
   }
