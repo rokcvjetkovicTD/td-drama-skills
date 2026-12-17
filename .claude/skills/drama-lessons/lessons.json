@@ -1,5 +1,5 @@
 {
- "next_id": 398,
+ "next_id": 402,
  "lessons": [
   {
    "id": 1,
@@ -8926,7 +8926,7 @@
    "rule": "Uploading a finished AICC drama to Command Center ('naloži v CC') is four steps: (1) td_upload_link with kind final, the intro, and the whole shot list from 0 to the end with no gap, the first shot of every generation carrying its prompt (first 3000 characters), model, references and settings; the curl API takes it as a JSON file (--data-binary @file); (2) PUT the final file to the address it returns; (3) PUT the picture strip (one 144x256 frame from the middle of each shot, 10 in a row) to the 'pictures' address of that answer; (4) the recipe with td_edit: every clip without burned subtitles, one music stem, one effects stem (ASM_STEMS=<prefix> on assemble_sync.py writes it) and the combined .ass, each layer first sent with td_edit_file. td_edit and td_edit_file exist only in the connector, not in the curl API.",
    "why": "The first answer of the upload names the next step each time; without the shot list the upload is refused, and without the recipe the editor cannot open the layers.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_NAN_EN",
     "C20_TRAKTOR_DE"
@@ -8942,6 +8942,11 @@
      "date": "2026-12-16",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE 2026-12-16: steps 1 to 3 worked through the curl API alone (shot list of 139 shots as a JSON file, PUT of the 89 MB final answered with the video number and the pictures address, strip PUT, then td_aicc_length); the shot fields are from, to, what and on a generation's first shot model, settings, prompt, refs; flags are from, to, why. A probe call with one dummy shot already returns a real address: do not probe, send the real list."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN: the same four steps worked a second time for the corrected version (video 10), which was then approved; with one voices file for the whole ad the recipe's picture is one file cut at the clip joins."
     }
    ]
   },
@@ -9303,7 +9308,7 @@
    "stage": "edit",
    "rule": "When the editor wants to correct the sound outside the session, hand over MP3s that decode to exactly the video's sample count (frames / 24 x 48000 at 48 kHz): the whole mix, and the voices, effects and music as three layers on the mix's own scale and timing. A corrected layer that comes back is checked against the old one (sample count, lag by cross-correlation, level, every script word still there) and then replaces only that layer: new voices plus the unchanged effects and music, one gain to -16 LUFS, the picture copied. A layer rebuilt from the edit's stems sits a few milliseconds off the encoded mix: measure the lag before computing any gain between them.",
    "why": "The editor fixed the voices himself and needed a file that drops under the picture without drifting; a 5 ms offset between my stems and the final made the first gain estimate 26 dB wrong.",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 1,
    "ads": [
     "C20_NAN_EN"
@@ -9314,6 +9319,11 @@
      "date": "2026-12-17",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN: mix and three layers of 15,916,000 samples (7958 frames); stems were 239 samples ahead of the final, gain estimate 0.05 before aligning and 0.79 after (correlation 0.994). The editor's corrected voices: same sample count, lag 0, 0.7 dB quieter; new final -16.0 LUFS, music a median 22 dB under the words, uploaded as video 10 with a one-file picture layer rebuilt frame for frame (assemble_sync adds one frame per entry when a source is longer than the clip it replaces: set each out to the last frame minus a hair)."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "",
+     "text": "editor: odobreno! (video 10: the editor's cleaned voices with the unchanged effects and music, approved in Command Center on 2026-12-17)"
     }
    ]
   },
@@ -9333,6 +9343,82 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN: three takes with 304 characters; the counter read 104758891 before and straight after, and 104759043 twenty minutes later (+152, exactly half). A reading a day apart had shown +14782 with only 472 characters of ours."
+    }
+   ]
+  },
+  {
+   "id": 398,
+   "stage": "qa",
+   "rule": "A product name with a number (Coffee 2.0) is checked by its sound, not by the recogniser's text: transcribe the take, every clip and every narration spot where it is said with a prompt that writes numbers as words (or in a second language) and compare the readings with each other; they must be the same everywhere. The speech gate writes 'zwei Punkt null' and 'Two Point Oh' both as '2.0' and passes them.",
+   "why": "HappyWan re-performs the reference audio and may read the name its own way; the mismatch reached the editor's final review.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S11: the take said 'Coffee Two Point Oh', the clip 'Coffee zwei Punkt null', the closing narration 'Two Point Oh'; qa_gate passed all three. Found by the editor on the final."
+    }
+   ]
+  },
+  {
+   "id": 399,
+   "stage": "edit",
+   "rule": "A wrongly read product name in a model-voiced clip is fixed without a generation: swap the WHOLE name from the speaker's take with patch_match.py (voice EQ, nopitch), each word group fitted onto the original word times (at most x1.25), then put only that window of the patched mid signal back into the clip's original stereo sound and copy the picture. Swapping only part of the name leaves a junction the recogniser hears as an extra sound ('Coffees').",
+   "why": "The rest of an approved clip stays sample-identical and the mouth keeps fitting.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S11: 'zwei Punkt null' alone swapped gave 'Coffees 2.0' in the gate; 'Coffee' x1.24 plus 'Two Point Oh' x1.12 read clean, onsets within 0.07 s of the mouth, final v21 identical to v20 outside 1.7 s."
+    }
+   ]
+  },
+  {
+   "id": 400,
+   "stage": "edit",
+   "rule": "After a word swap in a model-voiced clip, prove that nothing of the old word is left: separate the clip (demucs), subtract the new words and read the rest of the swapped window in 40 ms steps; it must sit at room level everywhere. Two places keep old sound: consonants (a 'kt', an 's') that the separation leaves in the room stem, and the last 60 ms of the old word after the patch's fade-out. Build the window from the room stem with the leaked stretch replaced by quiet room sound, plus only the new words, up to the next cut.",
+   "why": "wordpatch_at.py lays the new word on the separated room stem and fades back to the original; both can carry the old word, and the speech gate does not hear it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S11: after the first swap the editor still heard part of 'zwei Punkt null'; the room stem held the 'kt' of Punkt at -25 dB and the original returned for the end of 'null'. Rebuilt, the rest is -51 dB or lower and the recogniser no longer adds a sound to 'Coffee'."
+    }
+   ]
+  },
+  {
+   "id": 401,
+   "stage": "qa",
+   "rule": "The approver can reject a finished drama for its voices alone, although every clip passed our checks (speech, pitch, nothing between the words): the first final was sent back as a technical defect, 'audio very bad', and was approved after the editor ran the voices layer through a voice cleaner and nothing else changed. Before a final goes to approval, compare the voices layer's balance on the words: energy at 8 to 12 kHz against 500 to 1000 Hz. Ours sat at -9 dB (bright, hissy on the consonants); the approved one at about -16 dB. If it is brighter than about -14 dB, say so to the editor and offer the stems before uploading. Which cleaner the editor used and its settings are not known yet: ask and add them here.",
+   "why": "Two days of clips were approved one by one on a phone-size review and the fault was only named at approval; the check that would have caught it is a single measurement.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN: video 7 rejected ('I1: Technical defect: ... voice cleaner ker je audio ful slab'), video 10 approved (editor: 'odobreno!'). Editor's cleaned voices against ours, on the words: 4-8 kHz -3.5 dB, 8-12 kHz -6.9 dB, 12-16 kHz -8.1 dB, below 2 kHz within 1 dB; between the words -121 dB against -81 dB; the family's murmurs and laughter in the Christmas scenes gone (speech-frame level there -19 dB); timing identical (lag 0, correlation 0.92 to 0.97). The reading that the highs were the fault is mine, from these numbers."
     }
    ]
   }
