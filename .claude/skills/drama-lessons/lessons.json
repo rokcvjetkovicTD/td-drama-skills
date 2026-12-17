@@ -1,5 +1,5 @@
 {
- "next_id": 421,
+ "next_id": 422,
  "lessons": [
   {
    "id": 1,
@@ -8884,7 +8884,7 @@
   {
    "id": 372,
    "stage": "prompts",
-   "rule": "A hand-over of an object between two people is staged without touching hands: the giver puts it down (on a ledge, a table, the van's loading floor) and steps back, then the receiver picks it up with both hands; write that their hands never meet.",
+   "rule": "A hand-over of an object between two people goes straight from hand to hand, as the editor asked on C20: the receiver slides both hands flat under the bottom of the object and takes its weight; the giver keeps her hands on its sides and lets go only once he is holding it, then lowers her hands and steps back. Write the times of each phase in KEY PROP, keep the receiver's hands under the object and the giver's on its sides, and write that the hands never cross, overlap or pass through each other or the object. Only if this fails twice, fall back to putting the object down (van loading floor, ledge) and the other picking it up.",
    "why": "Where both hold the object at once the model moves the giver's hands away illogically or merges hands and fingers.",
    "status": "confirmed",
    "seen": 1,
@@ -8898,6 +8898,9 @@
      "ad": "C20_LEITER_DE",
      "text": "Editor, 2026-12-16, C20_LEITER_DE I1a (box hand-over at the van): 'naj se roke ne dotaknejo ob predaji skatle, da se izognemo napacni generaciji'"
     }
+   ],
+   "history": [
+    "A hand-over of an object between two people is staged without touching hands: the giver puts it down (on a ledge, a table, the van's loading floor) and steps back, then the receiver picks it up with both hands; write that their hands never meet."
    ]
   },
   {
@@ -9702,8 +9705,7 @@
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN pilot S01 v2: editor 2026-12-17: 'šumenje v napetih trenutkih mi ni všeč. Zamenjaj ga z drugim zvokom, ki bo poudaril napetost brez šumenja.' Measured in the tense rows (9.3 to 15.1 s): 96.7 percent of the energy under 200 Hz, the paper rustle with 80 percent of its energy above 2 kHz. v3: rustle removed, the drone lifted one and two octaves, a synthesised heartbeat and clean booms: 64 percent between 200 Hz and 2 kHz, 0.01 percent above 2 kHz, the words unchanged. The editor's verdict on v3 is still open."
     }
-   ],
-   "history": []
+   ]
   },
   {
    "id": 411,
@@ -9859,6 +9861,25 @@
   },
   {
    "id": 419,
+   "stage": "locations",
+   "rule": "In a people-free location still, describe only the space and the camera height, never who would stand there or who is looking ('where a group of neighbours could stand for a photo', 'as seen by a man at the top of a ladder'): Seedream draws those people, and the ladder, although the same prompt says the scene is completely empty of people.",
+   "why": "Two of fourteen stills came back with strangers in them and need a paid edit; a local inpaint of a group or a man on a ladder leaves a visible smear.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN L04_tree t1 (ten people under the tree) and L01_pov t1 (a man on a ladder at the bottom), both prompts said 'completely empty of people'; cv2 inpaint of both smeared."
+    }
+   ]
+  },
+  {
+   "id": 420,
    "stage": "scenes",
    "rule": "Change the shot only where the change underlines an action or an emotion: a blow and the reaction to it, a gesture with a prop, a character's turn (ashamed to cold), a move through the room; never only to keep the picture lively. A line without such a point stays in one shot with a slow push-in, also when it runs 6 to 8 s (the rhythm WARN of preflight stays, with that reason). Tighten the sizes as the tension rises, keep one setup per person until that person changes, go back to the two-shot when an action involves both, and end a location on the wide. Write the FORMAT line as 'a new shot only at the points the shot list names, each one for a blow, an action or a change of speaker', not 'every shot a different angle'. Plan the clip seams the same way: a clip never opens on the person and size the clip before it ended on.",
    "why": "The editor's words (2026-12-17): change the shot when it underlines the action or the emotion, not just for variety; mind continuity between clips and film-like transitions between shots.",
@@ -9877,7 +9898,7 @@
    ]
   },
   {
-   "id": 420,
+   "id": 421,
    "stage": "workflow",
    "rule": "When the editor allows several clips at once, send the clips of an approved location as one batch on one priced yes, but in this order: re-read the stage card before the batch, generate and review the first clip, find the cause of every new fault, change the prompts of the clips not yet sent, then send the rest together. Build the clips of one location from one template file so LAYOUT, BACKGROUNDS, KEY PROP, CHARACTERS and LOOK are word for word the same, and pass every clip the same three frames of the first approved clip (the wide, each person's close angle).",
    "why": "The editor's words (2026-12-17): you may generate several clips at once; check the skills first and use the lessons from earlier faults; when a review shows a new fault, find why and apply it to the next clips.",
