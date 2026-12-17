@@ -1,5 +1,5 @@
 {
- "next_id": 446,
+ "next_id": 448,
  "lessons": [
   {
    "id": 1,
@@ -10456,7 +10456,7 @@
   {
    "id": 442,
    "stage": "locations",
-   "rule": "Every set piece a character uses (a ladder, a tree, a garden wall, a gate) gets one fixed position, size and orientation in the Blender set, measured from the approved location still, and the same in every shot: the ladder leans on the same side of the same trunk, the tree keeps its height, the wall its height with a real gate or path for the way out. Plan the action through the set before any prompt: where the person stands on it, what they can see from there without an obstacle in between, and the whole path down and out (stepping off onto the ground, through the gate), shown on screen when the script implies it. Check each shot's still against the others for these pieces before generating.",
+   "rule": "Name what is inside every cupboard, shelf or fridge that opens on screen: plain packages, boxes and tins in soft pastel colours (pale pink, mint green, powder blue, ivory, lilac) with no writing, no pictures and no labels (the editor's choice, 2026-12-17), and add to RULES that no packaging with printed words or pictures appears anywhere: a location still with closed doors tells the model nothing about what is inside, and it fills open cupboards with branded groceries with readable names. A label that got in is never blurred or painted out: the clip is regenerated with the contents named (priced and asked); the editor rejects blurred cupboards.",
    "why": "A pilot where the ladder turned from the street to the house between shots, the tree shrank, James looked through the tree and walked over a wall of the wrong height was rejected as completely wrong.",
    "status": "confirmed",
    "seen": 1,
@@ -10469,13 +10469,21 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S01_t2, editor 2026-12-17: 'Pilot S01_t2 je popolnoma zgrešen. Lestev je najprej obrnjena proti ulici ... potem pa je kar obrnjena proti hiši. Sploh ne vidimo, kako stopi z lestve. Pri sestopu gre kar čez zid, ki je napačne višine, drevo pa je manjše kot v prvotnem kadru.'"
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "",
+     "text": "editor: Editor 2026-12-17: 'izdelke v omari zamenjaj za embaleže ali pakunge različnih nežnih barv in brez napisov, generiraj sam ne pa meglit omare'."
     }
+   ],
+   "history": [
+    "Every set piece a character uses (a ladder, a tree, a garden wall, a gate) gets one fixed position, size and orientation in the Blender set, measured from the approved location still, and the same in every shot: the ladder leans on the same side of the same trunk, the tree keeps its height, the wall its height with a real gate or path for the way out. Plan the action through the set before any prompt: where the person stands on it, what they can see from there without an obstacle in between, and the whole path down and out (stepping off onto the ground, through the gate), shown on screen when the script implies it. Check each shot's still against the others for these pieces before generating."
    ]
   },
   {
    "id": 443,
    "stage": "prompts",
-   "rule": "Name what is inside every cupboard, shelf or fridge that opens on screen, as plain and unlabelled ('inside every open cupboard only plain unlabelled glass jars of pasta, rice and oats and plain white tins without labels'), and add to RULES that no packaging with printed words or pictures appears anywhere: a location still with closed doors tells the model nothing about what is inside, and it fills open cupboards with branded groceries with readable names. A label that got in is blurred in the edit by its saturation inside the cupboard region (tmp/label_blur.py in C20_GIFTTAG_EN), never left in.",
+   "rule": "After a story object changes state (a present unwrapped, a glass emptied, a ring taken off), no reference passed to a later clip may still show the old state: the location still with the wrapped present on the table brought the present back in the close shot after it had been torn open. Pass a frame from the clip after the change (an insert of the table as it is now, the person's last approved angle), never the still with the old state, and write the new state in KEY PROP (the table holds only the cup and the pouch; nothing gold anywhere). A prop that came back is not painted out: the editor sees the smear; regenerate the clip (priced). Write every state change into plan.json 'continuity' in preflight's format ({who, from, until, text}) so preflight restates it.",
    "why": "A real brand name in the picture is a legal and Meta risk, and our ads show no brand but ours.",
    "status": "candidate",
    "seen": 1,
@@ -10489,6 +10497,9 @@
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S05a: the open wall cupboard held a yellow 'Free From Flapjack' bag and a red-labelled jar for 4 s; blurred in 117 frames. S05c to S05e, made after adding the plain contents to BACKGROUNDS and RULES, showed none."
     }
+   ],
+   "history": [
+    "Name what is inside every cupboard, shelf or fridge that opens on screen, as plain and unlabelled ('inside every open cupboard only plain unlabelled glass jars of pasta, rice and oats and plain white tins without labels'), and add to RULES that no packaging with printed words or pictures appears anywhere: a location still with closed doors tells the model nothing about what is inside, and it fills open cupboards with branded groceries with readable names. A label that got in is blurred in the edit by its saturation inside the cupboard region (tmp/label_blur.py in C20_GIFTTAG_EN), never left in."
    ]
   },
   {
@@ -10526,6 +10537,44 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S05b: 13 s with sound off billed 137.15 credits, exactly 13 x 10.55."
+    }
+   ]
+  },
+  {
+   "id": 446,
+   "stage": "edit",
+   "rule": "A voice-over must never play over a shot in which the speaker's face is visible with her mouth closed: the editor hears and sees it as broken lip-sync. Plan the pictures under a voice-over without a visible mouth: hands and objects, her back to the camera, a place without her; start and end the voice-over exactly on cuts into and out of those shots, never as a pre-lap over her face, and give the voice-over's last sentence its own faceless shot.",
+   "why": "The editor's words (2026-12-17): 'lipsync ni usklajen'. My reading: the voice-over over her face read as her lips not following her voice; the measured lip-sync of the spoken shots was close to that of approved clips except S05a.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN kitchen v1: the voice-over of line 19 started 0.6 s before the cut over her silent face, ran over two flashback shots of her face (the gym, drinking the shake) and ended over 4 s of her silent face at the cupboard; the lip-sync scan marked these stretches as voice over a closed mouth. Remade as a 19 s flashback clip of hands, objects and her back, the last shot her hand in the cupboard for 'And I couldn't find it.'"
+    }
+   ]
+  },
+  {
+   "id": 447,
+   "stage": "qa",
+   "rule": "Check the lip-sync of every spoken clip before it is shown: scripts/lip_offset.py <clip> <cleaned voice> <spans> correlates the mouth opening with the voice; on clips the editor approved r was 0.5 to 0.76 (S03b, S05e), a clip at 0.3 or less is looked at with scripts/mouth_sheet.py (mouth crops every 0.2 s with the voice marked). Our finishing does not move the voice (0 to 5 ms against the model's own sound at every step), so a bad result is the model's: HappyWan spoke a 6.5 s line with long stammer pauses in 4.4 s and its lips stopped following (S05a, r=0.21); write 'speaks at exactly the pace of @audio1, with every pause' and keep stammer pauses short in the audio.",
+   "why": "The editor saw broken lip-sync that the speech and subtitle checks do not catch.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN kitchen v1: S05a r=0.21, S05c 0.15, S05d 0.28 (looked right on the mouth sheet), S05e 0.76; approved S03b 0.75, S04b 0.59."
     }
    ]
   }
