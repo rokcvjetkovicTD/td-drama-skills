@@ -9574,7 +9574,7 @@
    "rule": "The voice route the editor approved by ear on a finished 12 s test ('različica A je top'): HappyWan with sound; ONE ElevenLabs dialogue-mode take for the scene with both speakers (eleven_v3, natural conversational library voices, tags as a person in the moment), split per line for the house dialogue block; at a first appearance no voice sample, so the model voices the line itself; then the clip's own voice through voice isolation and scripts/close_mic.py (dry and near, no room tail) and shown finished. Giving the model the library previews as voice samples (Audio 2 and 3) at a first appearance lost against it. Run this test before the pilot of every ad and show it finished.",
    "why": "The same model with narrator voices, one take per line and raw sound was rejected as robotic a few hours earlier; the test cost 1.20 USD and settled the route before any full clip.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -9584,6 +9584,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN voice test, lines 3 and 4 (Jo and Jim): A without samples, B with close-treated previews as samples; both 126.6 credits (0.60 USD), words right, finished at -16 LUFS, brightness -15.5 and -16.3 dB. Editor 2026-12-17: 'različica A je top'. Which of the changes made the difference (voices, one take, the finishing, no raw sound) is not separated: all changed at once against the rejected pilot."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN pilot S01 (23 s, seven rows): made by this route, James with a 3.2 s sample from the approved test clip, Sarah without a sample; finished with voice isolation and close_mic.py, the voice silenced where no word is spoken; approved by the editor in its third sound version."
     }
    ]
   },
@@ -9611,10 +9616,11 @@
    "stage": "tools",
    "rule": "router.py report rewrites report.md from scratch with the cost report. Write the ad's own report (stage 10) to ad_report.md and append it to report.md after the LAST run of router.py report; never run router.py report again after that without appending it again.",
    "why": "The second run of the cost report wiped the whole ad report that had been appended after the first.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_TRAKTOR_DE"
+    "C20_TRAKTOR_DE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-17",
    "evidence": [
@@ -9622,6 +9628,11 @@
      "date": "2026-12-17",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE 2026-12-17: router.py report run again after the final upload left report.md with 13 lines of costs; the ad report was rewritten from the session and is now kept in ad_report.md as well."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN pilot S01 v3 (no rustle; the drone lifted one and two octaves, a synthesised heartbeat that quickens through the silent rows, clean booms): editor 2026-12-17: 'Potrdi pilot v3'."
     }
    ]
   },
