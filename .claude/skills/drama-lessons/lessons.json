@@ -1,5 +1,5 @@
 {
- "next_id": 415,
+ "next_id": 416,
  "lessons": [
   {
    "id": 1,
@@ -6872,7 +6872,7 @@
    "rule": "HappyWan re-performs the reference audio instead of playing it: the voices stay but line starts drift 0.5 to 2.5 s from the storyboard times and a word ending can be lost. Time subtitles and cuts on the words spoken in the clip, leave at least 1 s of room after each line before the cut, and run the speech check on every clip.",
    "why": "A storyboard timed to the reference audio to 0.1 s gives cuts 0.06 s after the last word and long silences before late lines.",
    "status": "confirmed",
-   "seen": 7,
+   "seen": 8,
    "ads": [
     "C20_EXWIFE",
     "C20_TRAKTOR_DE",
@@ -6915,6 +6915,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN voice test (12 s, two rows, two lines, house dialogue block): the first line started 1.05 s late in both variants and the second 2.3 to 2.5 s late; in the variant without voice samples the last word began 0.24 s before the clip ended. The cut still landed on its row time (3.04 for 3.00). Plan at least 3 s after the last line of a clip, not 1.7 s."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S02 (22 s, four rows): the second speaker's line started 3.2 s late (6.8 s for 3.6 s) and still ended 0.57 s before the next cut, because its row had 10.4 s; the cuts landed within 0.07 s. The 2.75 s of silence this left before his first word was cut in the edit at the shot change."
     }
    ]
   },
@@ -9607,7 +9612,7 @@
    "rule": "After voice isolation, silence the clip's voice track in every stretch where no script word is spoken (the silent reaction rows, a cutaway, the tail), with 30 ms fades, and put our own sound there. Isolation keeps what the model voiced by itself in those rows as loud as the speech: a high gasp or whine, a doubled breath, the children's paper noise. Find them by the level of the cleaned voice between the spoken words; a breath the scene needs is laid from our own effects.",
    "why": "The cleaned voice goes through compression and is the loudest layer of the mix: an invented gasp at speech level in a silent reaction is exactly the squealing the editor rejects, and the speech check does not see it because it holds no words.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -9617,6 +9622,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S01_t2: between the two lines (9.2 to 15.2 s, three silent rows) the isolated voice held a tone near 590 Hz at -11 dB for half a second after Sarah's last word and unvoiced noise up to -14 dB in the children's shot; the spoken lines sat at -15 to -18 dB. Silenced from 9.28 to 15.10 s; the rows carry our rustle, an impact and the music."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S02: the cleaned voice held -9 to -14 dB of sobbing and steps through the whole silent reaction and the exit (13.5 to 20 s), as loud as the lines, and a breath at -16 dB in the pause before the second speaker; both stretches silenced."
     }
    ]
   },
@@ -9681,7 +9691,8 @@
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN pilot S01 v2: editor 2026-12-17: 'šumenje v napetih trenutkih mi ni všeč. Zamenjaj ga z drugim zvokom, ki bo poudaril napetost brez šumenja.' Measured in the tense rows (9.3 to 15.1 s): 96.7 percent of the energy under 200 Hz, the paper rustle with 80 percent of its energy above 2 kHz. v3: rustle removed, the drone lifted one and two octaves, a synthesised heartbeat and clean booms: 64 percent between 200 Hz and 2 kHz, 0.01 percent above 2 kHz, the words unchanged. The editor's verdict on v3 is still open."
     }
-   ]
+   ],
+   "history": []
   },
   {
    "id": 411,
@@ -9742,6 +9753,25 @@
   },
   {
    "id": 414,
+   "stage": "locations",
+   "rule": "A second camera angle of a small room made from its blockout plus the approved first view can move a story object to the wrong side: check where every light source and every door leads before using it (the tree's glow belongs behind the living-room door, not behind the front door). For a hallway or another narrow room one approved wide view and its evening edit are enough; close shots take their background in words and from frames of approved clips.",
+   "why": "A reference that contradicts the approved view breaks the logic of the house in every clip it is passed to.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN L02 hallway: the wide 9:16 view (blockout plus the living-room master, 0.051 USD) and its evening edit (0.043 USD) came out right on the first take; the second angle (0.051 USD) showed the Christmas tree glowing through the front door at the end of the hall and a plain door where the glazed one should be. Not used."
+    }
+   ]
+  },
+  {
+   "id": 415,
    "stage": "characters",
    "rule": "When the editor picks a sexier after look (R5), the sheet wording that delivered it on the first take: 'a ten out of ten glamorous bombshell for a woman in her sixties, sultry and seductive, looking about 50', 'a strikingly feminine, sculpted hourglass figure: a full, voluptuous bust, a small tightly defined waist', a figure-hugging wrap dress 'with a deep plunging V neckline that shows a hint of cleavage', and 'a smouldering, seductive gaze, her chin slightly lowered and her eyes looking up into the lens through her lashes, a slow knowing half smile; a magnetic, seductive presence'; made fresh from the layout and the before face crop, not as an edit.",
    "why": "A glamorous but merely smiling after (red coat, wrap dress, red lips) was sent back by the editor as not stunning enough.",
