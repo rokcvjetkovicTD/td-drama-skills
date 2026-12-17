@@ -1,5 +1,5 @@
 {
- "next_id": 401,
+ "next_id": 402,
  "lessons": [
   {
    "id": 1,
@@ -9384,6 +9384,25 @@
      "date": "2026-12-17",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S11: after the first swap the editor still heard part of 'zwei Punkt null'; the room stem held the 'kt' of Punkt at -25 dB and the original returned for the end of 'null'. Rebuilt, the rest is -51 dB or lower and the recogniser no longer adds a sound to 'Coffee'."
+    }
+   ]
+  },
+  {
+   "id": 401,
+   "stage": "workflow",
+   "rule": "Upload a final (or a corrected final) to Command Center only after the editor has approved that exact version in the chat: send the fixed spot or the cut here first, wait for the yes, then upload. One 'submit to Command Center' covers one version; a fix after review is a new version and needs its own yes. Keep build and upload in separate commands, so a build can never run on into an upload.",
+   "why": "Each unapproved upload adds a video to the task that the editor and the reviewer then see; three fix attempts became three videos.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE, editor 2026-12-17: 'nestoj nalagat v CC dokler ne odobrim končne verzije', after two corrected finals (videos 11 and 12) were uploaded without asking and a third was about to follow; the chained command was stopped before its upload step."
     }
    ]
   }
