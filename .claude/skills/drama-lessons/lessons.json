@@ -1,5 +1,5 @@
 {
- "next_id": 402,
+ "next_id": 404,
  "lessons": [
   {
    "id": 1,
@@ -7294,9 +7294,10 @@
    "rule": "HappyWan voices in a quiet room (two people talking, no crowd) can sound robotic to the editor even when speech, pitch and cuts all pass: listen to every quiet dialogue clip before showing it and name it to the editor; a robotic clip is regenerated with the same references (priced and asked), never re-voiced with the take (L322).",
    "why": "The checks measure words and pitch, not how human a voice sounds; a crowd or loud room hides the synthetic tone, a quiet room does not.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_TRAKTOR_DE"
+    "C20_TRAKTOR_DE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-15",
    "evidence": [
@@ -7304,6 +7305,11 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S04 (cloakroom) and S06 (car): editor: 'odlični rezi, scene, vse je okej razen glasov od S04 dalje, so preveč robotski, nerealistični'; the hall clips S01 to S03 were fine."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S01_t1 pilot (HappyWan, house dialogue block, both speakers at first appearance with no voice sample, so the block tells the model that Audio 1 is 'not voice identity'; takes from two dry studio library voices, eleven_v3, plain tags): editor 2026-12-17: 'glasovi so katastrofa, popolnoma nenaravno, robotsko, posneto'. Every measurement had passed: words, pitch within 9 percent of the take, no squeak, no whisper, pitch spread and top end like the take. No meter here can tell a natural voice from a robotic one; before the next paid clip the editor must say whether the ElevenLabs track alone already sounds like that, and the voice route is tested on a short clip first (L314)."
     }
    ],
    "history": [
@@ -7572,9 +7578,10 @@
    "rule": "On-screen dialogue only looks right when the voice and the picture are made in the same generation: that is how every Seedance ad was built (take as reference audio, the model's own voice and room sound kept, TV dialogue treatment per clip; ElevenLabs directly only for speech whose mouth is not on screen, such as voice-over (R27); room tone, spot effects, hits and ElevenLabs music added in the edit). Never replace a whole dialogue clip's voice afterwards: neither stretching the voice nor retiming the picture is accepted. When a model's own voice is not good enough, test voices and models on a 10 s quiet two-person clip first, before any full clip.",
    "why": "A voice laid on later never matches mouths made for another performance; two repair rounds (voice_fit, picture_fit) cost a day and were both rejected.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_TRAKTOR_DE"
+    "C20_TRAKTOR_DE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-15",
    "evidence": [
@@ -7582,6 +7589,11 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE on HappyWan: Wan's own voices judged robotic in quiet rooms (S04, S06), stretched takes 'katastrofa' (v5), retimed picture 'deli clipa so kar upocasnjeni' (v6). Seedance ads: team rule in L269/L290, final layers of C20_EHEVERTRAG_DE (picture with dialogue, ElevenLabs music, room sounds, hits, subtitles)."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: I went from the voice pick straight to a 20 s pilot without the short quiet two-person voice test this lesson asks for; the pilot's voices were rejected ('katastrofa, nenaravno, robotsko') and 1.00 USD plus the takes were lost. At the restart the voice route is tested first."
     }
    ],
    "history": [
@@ -7754,9 +7766,10 @@
    "rule": "Emotion reaches the viewer through hearing as much as through the picture: every drama gets dramatic music from a commercially licensed source (ElevenLabs Music, L285) that follows the emotion of each beat (light before the hit, a hard dark turn on the reveal, aching strings under the hurt, a build under the rage, a hard stop on the cut), plus a sting or impact on every hit; sparse, restrained underscore is not enough. The sound HappyWan generates around the voice (it adds a tonal bed and swells by itself) is never kept: separate each clip with demucs, keep the voice stem, and rebuild room, effects and music from our own sources. Show the music on the pilot already, not only after picture lock.",
    "why": "Music of unknown licence cannot go into a paid ad, and a scene that only shows emotion without sounding it leaves the viewer half engaged.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_NAN_EN"
+    "C20_NAN_EN",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-15",
    "evidence": [
@@ -7764,6 +7777,11 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "Editor on the pilot S01 of C20_NAN_EN with HappyWan's own sound, 2026-12-15: 'muzika v ozadju mora biti bolj dramaticna in za komercialno uporabo, gledalec mora biti upet z vecimi cuti, torej emocije vizualno, emocije skozi posluh'. Measured in the non-voice stem of S01_t1: tonal content from 4 to 12 s and a swell to -19 dB at 20 to 22 s (voice -18 dB), although the prompt and the negative prompt said no music."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: the pilot went to the editor raw: the model's own room sound and its tonal sting still in it, no voice isolation, no TV treatment, no music. A voice verdict was asked on unfinished sound. A pilot is shown finished: cleaned voice, treatment, our own spots and music."
     }
    ]
   },
@@ -8920,7 +8938,7 @@
    "rule": "Uploading a finished AICC drama to Command Center ('naloži v CC') is four steps: (1) td_upload_link with kind final, the intro, and the whole shot list from 0 to the end with no gap, the first shot of every generation carrying its prompt (first 3000 characters), model, references and settings; the curl API takes it as a JSON file (--data-binary @file); (2) PUT the final file to the address it returns; (3) PUT the picture strip (one 144x256 frame from the middle of each shot, 10 in a row) to the 'pictures' address of that answer; (4) the recipe with td_edit: every clip without burned subtitles, one music stem, one effects stem (ASM_STEMS=<prefix> on assemble_sync.py writes it) and the combined .ass, each layer first sent with td_edit_file. td_edit and td_edit_file exist only in the connector, not in the curl API.",
    "why": "The first answer of the upload names the next step each time; without the shot list the upload is refused, and without the recipe the editor cannot open the layers.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_NAN_EN",
     "C20_TRAKTOR_DE"
@@ -8936,6 +8954,11 @@
      "date": "2026-12-16",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE 2026-12-16: steps 1 to 3 worked through the curl API alone (shot list of 139 shots as a JSON file, PUT of the 89 MB final answered with the video number and the pictures address, strip PUT, then td_aicc_length); the shot fields are from, to, what and on a generation's first shot model, settings, prompt, refs; flags are from, to, why. A probe call with one dummy shot already returns a real address: do not probe, send the real list."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN: the same four steps worked a second time for the corrected version (video 10), which was then approved; with one voices file for the whole ad the recipe's picture is one file cut at the clip joins."
     }
    ]
   },
@@ -9151,7 +9174,7 @@
   {
    "id": 389,
    "stage": "voices",
-   "rule": "Voices are studio grade with no squeal (editor 2026-12-16): before a voice is shortlisted run scripts/voice_studio.py on its raw library preview and keep only PASS. A clean noise floor is not enough; the check also fails a sample under 5 s, a band under 15 kHz, a steady tone above 2.5 kHz, harsh mids or top, and a high voice (a woman's median pitch above 232 Hz, a man's above 140 Hz), and it ranks by how dry the recording is. A bright, appealing voice for the lead is offered only inside these limits. The editor still listens and picks.",
+   "rule": "Voices are studio grade with no squeal (editor 2026-12-16). That is the bar for the voice the viewer hears in the finished clip. For shortlisting, scripts/voice_studio.py is run on every raw library preview only to drop defects (music, a steady tone above 2.5 kHz, heavy noise, a woman's median pitch above about 240 Hz or a man's above 145 Hz); it is not a gate for a dry studio sound and never a ranking, because that selects narrator voices (L402). The editor listens and picks.",
    "why": "A shortlist measured only by its noise floor offered three women whose pitch peaked near 400 Hz; on crying and shouted lines such a voice squeals, and the video model copies it into every clip.",
    "status": "confirmed",
    "seen": 1,
@@ -9167,7 +9190,8 @@
     }
    ],
    "history": [
-    "Voices are studio grade with no squeal (editor 2026-12-16): before a voice is shortlisted run scripts/voice_studio.py on its raw library preview and keep only PASS. A clean noise floor is not enough; the check also fails a sample under 5 s, a band under 15 kHz, a steady tone above 2.5 kHz, harsh mids or top, and a pitch that squeaks (a woman's median above 232 Hz or peaks above 330 Hz), and it ranks by how dry the recording is. A bright, appealing voice for the lead is offered only inside these limits. The editor still listens and picks."
+    "Voices are studio grade with no squeal (editor 2026-12-16): before a voice is shortlisted run scripts/voice_studio.py on its raw library preview and keep only PASS. A clean noise floor is not enough; the check also fails a sample under 5 s, a band under 15 kHz, a steady tone above 2.5 kHz, harsh mids or top, and a pitch that squeaks (a woman's median above 232 Hz or peaks above 330 Hz), and it ranks by how dry the recording is. A bright, appealing voice for the lead is offered only inside these limits. The editor still listens and picks.",
+    "Voices are studio grade with no squeal (editor 2026-12-16): before a voice is shortlisted run scripts/voice_studio.py on its raw library preview and keep only PASS. A clean noise floor is not enough; the check also fails a sample under 5 s, a band under 15 kHz, a steady tone above 2.5 kHz, harsh mids or top, and a high voice (a woman's median pitch above 232 Hz, a man's above 140 Hz), and it ranks by how dry the recording is. A bright, appealing voice for the lead is offered only inside these limits. The editor still listens and picks."
    ]
   },
   {
@@ -9297,7 +9321,7 @@
    "stage": "edit",
    "rule": "When the editor wants to correct the sound outside the session, hand over MP3s that decode to exactly the video's sample count (frames / 24 x 48000 at 48 kHz): the whole mix, and the voices, effects and music as three layers on the mix's own scale and timing. A corrected layer that comes back is checked against the old one (sample count, lag by cross-correlation, level, every script word still there) and then replaces only that layer: new voices plus the unchanged effects and music, one gain to -16 LUFS, the picture copied. A layer rebuilt from the edit's stems sits a few milliseconds off the encoded mix: measure the lag before computing any gain between them.",
    "why": "The editor fixed the voices himself and needed a file that drops under the picture without drifting; a 5 ms offset between my stems and the final made the first gain estimate 26 dB wrong.",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 1,
    "ads": [
     "C20_NAN_EN"
@@ -9308,6 +9332,11 @@
      "date": "2026-12-17",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN: mix and three layers of 15,916,000 samples (7958 frames); stems were 239 samples ahead of the final, gain estimate 0.05 before aligning and 0.79 after (correlation 0.994). The editor's corrected voices: same sample count, lag 0, 0.7 dB quieter; new final -16.0 LUFS, music a median 22 dB under the words, uploaded as video 10 with a one-file picture layer rebuilt frame for frame (assemble_sync adds one frame per entry when a source is longer than the clip it replaces: set each out to the last frame minus a hair)."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "",
+     "text": "editor: odobreno! (video 10: the editor's cleaned voices with the unchanged effects and music, approved in Command Center on 2026-12-17)"
     }
    ]
   },
@@ -9389,6 +9418,44 @@
   },
   {
    "id": 401,
+   "stage": "qa",
+   "rule": "The approver can reject a finished drama for its voices alone, although every clip passed our checks (speech, pitch, nothing between the words): the first final was sent back as a technical defect, 'audio very bad', and was approved after the editor ran the voices layer through a voice cleaner and nothing else changed. Before a final goes to approval, compare the voices layer's balance on the words: energy at 8 to 12 kHz against 500 to 1000 Hz. Ours sat at -9 dB (bright, hissy on the consonants); the approved one at about -16 dB. If it is brighter than about -14 dB, say so to the editor and offer the stems before uploading. Which cleaner the editor used and its settings are not known yet: ask and add them here.",
+   "why": "Two days of clips were approved one by one on a phone-size review and the fault was only named at approval; the check that would have caught it is a single measurement.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN: video 7 rejected ('I1: Technical defect: ... voice cleaner ker je audio ful slab'), video 10 approved (editor: 'odobreno!'). Editor's cleaned voices against ours, on the words: 4-8 kHz -3.5 dB, 8-12 kHz -6.9 dB, 12-16 kHz -8.1 dB, below 2 kHz within 1 dB; between the words -121 dB against -81 dB; the family's murmurs and laughter in the Christmas scenes gone (speech-frame level there -19 dB); timing identical (lag 0, correlation 0.92 to 0.97). The reading that the highs were the fault is mine, from these numbers."
+    }
+   ]
+  },
+  {
+   "id": 402,
+   "stage": "voices",
+   "rule": "Cast on-screen characters only from natural, conversational library voices (use cases conversational, characters, entertainment, social media) and read every description: a voice sold as narrator, audiobook, storytelling, advertising or commercial is out for a character, however clean its preview is. Use scripts/voice_studio.py only to drop defects (music, a steady tone, heavy noise, a squeaking pitch) and never to rank: its limits for a dry studio recording are passed almost only by narrator and advertising voices. Narrator voices are for the off-screen voice-over alone.",
+   "why": "A shortlist ranked by lab cleanliness gave the editor a cast of read, studio-sounding voices; the pilot made with them was rejected as unnatural, robotic and 'recorded', and the whole voice work was thrown away.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: shortlist v2 kept the 23 of 188 previews that passed the lab limits; four of the six voices picked from it were sold as 'Warm & Elegant Narrator', 'High-End Advertisement', 'Storytelling, Narration' and 'Gentle, Clear & Reassuring' narration. Pilot S01_t1 on HappyWan: editor 2026-12-17 'glasovi so katastrofa, popolnoma nenaravno, robotsko, posneto', then 'pozabi vse kar je bilo z glasovi in začni od začetka'. Of 117 conversational British voices only 6 passed the same lab limits (75 have previews under 5 s, 55 a floor above -70 dB). That the narrator voices caused the verdict is my reading: the raw clip was also shown unfinished."
+    }
+   ]
+  },
+  {
+   "id": 403,
    "stage": "workflow",
    "rule": "Upload a final (or a corrected final) to Command Center only after the editor has approved that exact version in the chat: send the fixed spot or the cut here first, wait for the yes, then upload. One 'submit to Command Center' covers one version; a fix after review is a new version and needs its own yes. Keep build and upload in separate commands, so a build can never run on into an upload.",
    "why": "Each unapproved upload adds a video to the task that the editor and the reviewer then see; three fix attempts became three videos.",
