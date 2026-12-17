@@ -1,5 +1,5 @@
 {
- "next_id": 418,
+ "next_id": 419,
  "lessons": [
   {
    "id": 1,
@@ -3713,10 +3713,11 @@
    "stage": "qa",
    "rule": "When a person holds the product in the subtitle zone, move that line's subtitle to just above the product (still inside 1:1 and well below the mouth) in an extra subtitle pass, instead of leaving it at 66 percent on the product's logo; say so in the report.",
    "why": "A subtitle across the bag hides the brand in the one shot made to show it.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_FUENFZIG_DE"
+    "C20_FUENFZIG_DE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-08",
    "evidence": [
@@ -3724,6 +3725,11 @@
      "date": "2026-12-08",
      "ad": "C20_FUENFZIG_DE",
      "text": "C20_FUENFZIG S11b: Sabine holds the Coffee 2.0 bag at chest height; the standard 66 percent subtitle sat on the bag's top with the logo, moved to 54 percent (tmp/S11b_subs_v2.ass); editor's verdict pending."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S03a: Sarah holds the gold present at chest height and the caption at 66 percent sat on the gold paper; both her captions moved above the present to y 1120 (58 percent), still inside 1:1 and under the mouth, burned with subs_tv.py --burn."
     }
    ]
   },
@@ -6872,7 +6878,7 @@
    "rule": "HappyWan re-performs the reference audio instead of playing it: the voices stay but line starts drift 0.5 to 2.5 s from the storyboard times and a word ending can be lost. Time subtitles and cuts on the words spoken in the clip, leave at least 1 s of room after each line before the cut, and run the speech check on every clip.",
    "why": "A storyboard timed to the reference audio to 0.1 s gives cuts 0.06 s after the last word and long silences before late lines.",
    "status": "confirmed",
-   "seen": 8,
+   "seen": 9,
    "ads": [
     "C20_EXWIFE",
     "C20_TRAKTOR_DE",
@@ -6920,6 +6926,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S02 (22 s, four rows): the second speaker's line started 3.2 s late (6.8 s for 3.6 s) and still ended 0.57 s before the next cut, because its row had 10.4 s; the cuts landed within 0.07 s. The 2.75 s of silence this left before his first word was cut in the edit at the shot change."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S03a (12 s, three rows, no action written before a line): the first line started on time (planned 2.90 s, heard 3.05 s), the second speaker's line 2.05 s late (planned 7.70 s, heard 9.75 s) and ended 1.3 s before the clip's end; 0.8 s of his silence was cut at the shot change."
     }
    ]
   },
@@ -9827,6 +9838,25 @@
      "date": "2026-12-17",
      "ad": "C20_LEITER_DE",
      "text": "C20_LEITER_DE v5 I1a: landings at 2.27, 3.15, 3.78, 4.24 s from the green jacket's centre, slip 6.66 s and landing 7.02 s; editor asked for steps that follow the rungs and stay quiet under the dialogue"
+    }
+   ]
+  },
+  {
+   "id": 418,
+   "stage": "edit",
+   "rule": "The final loudness of a clip mix is set with ONE fixed gain measured on the whole mix (ebur128, then volume and a limiter), never with one-pass loudnorm: that filter is dynamic and lifts every stretch without voice (an opening before the first line, a silent reaction) up to the level of the lines. mix_bed.py does this itself now; leave the limiter at -1.8 dB so the AAC peak stays under -1.5 dB. Then read the level per half second: the bed in the silent stretches about 10 to 15 dB under the lines, as in the approved pilot.",
+   "why": "A loud bed in a voiceless opening reads as noise and buries the first line; the editor approved the pilot with quiet gaps.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S03a: a 3 s opening without voice came out at -16 dB, as loud as the lines (-13 LUFS for the clip); with the fixed gain the opening sits at -22 to -26 dB, the lines at -11 to -16 dB, -16.2 LUFS, peak -1.5 dB. The pilot S01 v3 the editor approved has its silent tense rows at -18 to -27 dB."
     }
    ]
   }
