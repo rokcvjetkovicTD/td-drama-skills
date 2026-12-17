@@ -9865,7 +9865,7 @@
    "rule": "In a people-free location still, describe only the space and the camera height, never who would stand there or who is looking ('where a group of neighbours could stand for a photo', 'as seen by a man at the top of a ladder'): Seedream draws those people, and the ladder, although the same prompt says the scene is completely empty of people.",
    "why": "Two of fourteen stills came back with strangers in them and need a paid edit; a local inpaint of a group or a man on a ladder leaves a visible smear.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -9875,6 +9875,11 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN L04_tree t1 (ten people under the tree) and L01_pov t1 (a man on a ladder at the bottom), both prompts said 'completely empty of people'; cv2 inpaint of both smeared."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "L04_tree t2 (edit 'remove every person') and L01_pov t2 (no viewer described, 'nobody anywhere in the frame and no ladder in the frame') both came back clean"
     }
    ]
   }
