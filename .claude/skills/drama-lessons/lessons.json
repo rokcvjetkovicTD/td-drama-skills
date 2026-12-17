@@ -1,5 +1,5 @@
 {
- "next_id": 410,
+ "next_id": 411,
  "lessons": [
   {
    "id": 1,
@@ -9608,6 +9608,25 @@
   },
   {
    "id": 409,
+   "stage": "tools",
+   "rule": "router.py report rewrites report.md from scratch with the cost report. Write the ad's own report (stage 10) to ad_report.md and append it to report.md after the LAST run of router.py report; never run router.py report again after that without appending it again.",
+   "why": "The second run of the cost report wiped the whole ad report that had been appended after the first.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE 2026-12-17: router.py report run again after the final upload left report.md with 13 lines of costs; the ad report was rewritten from the session and is now kept in ad_report.md as well."
+    }
+   ]
+  },
+  {
+   "id": 410,
    "stage": "edit",
    "rule": "Tension is made with clean pitched sound, never with noise: in a tense moment (a reveal, a silent reaction, a held look) lay no rustle, hiss, air, paper, cloth or other noise-like effect, even when the picture shows the action. Use a heartbeat, a held low tone and a clean boom, and lift them into the range a phone plays. Measure the tense stretch of the mix before it goes out: next to nothing above 2 kHz and at least a third of the energy between 200 Hz and 2 kHz; a drone or boom that sits under 200 Hz is silent on a phone and leaves the noise as the only thing heard.",
    "why": "A paper-rustle effect under a silent reaction read to the editor as hiss, and because the drone under it was all below 200 Hz the rustle was the loudest audible layer of the tense moment.",
