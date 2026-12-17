@@ -1,5 +1,5 @@
 {
- "next_id": 439,
+ "next_id": 442,
  "lessons": [
   {
    "id": 1,
@@ -9921,7 +9921,7 @@
    "rule": "In a people-free location still, describe only the space and the camera height, never who would stand there or who is looking ('where a group of neighbours could stand for a photo', 'as seen by a man at the top of a ladder'): Seedream draws those people, and the ladder, although the same prompt says the scene is completely empty of people.",
    "why": "Two of fourteen stills came back with strangers in them and need a paid edit; a local inpaint of a group or a man on a ladder leaves a visible smear.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -9936,6 +9936,11 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "L04_tree t2 (edit 'remove every person') and L01_pov t2 (no viewer described, 'nobody anywhere in the frame and no ladder in the frame') both came back clean"
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN Blender setup still A: 'open pavement ... where two people could stand' brought two strangers by the van; the five setup stills that described only the place came back empty"
     }
    ]
   },
@@ -10151,7 +10156,7 @@
    "rule": "The ElevenLabs workspace counter is shared by the team: a reading before and after a step shows our use only while nobody else generates. Quote from the price list (eleven_v3 takes 0.5 credit per character, voice isolation 1,000 credits per minute of audio), read the counter before and after every batch, and report the difference as an upper bound, saying that it is shared; never turn one large reading into a new price.",
    "why": "Three quotes in a row were three to four times too low.",
    "status": "candidate",
-   "seen": 3,
+   "seen": 4,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -10174,7 +10179,8 @@
     }
    ],
    "history": [
-    "ElevenLabs voice isolation moved the workspace counter by about 45 to 75 credits per second of clip in three measurements, not the 1,000 credits a minute (17 a second) quoted before: quote 75 credits per second of clip for the cleaning step, read the counter before and after every batch and tell the editor the difference, saying that the counter is shared by the team."
+    "ElevenLabs voice isolation moved the workspace counter by about 45 to 75 credits per second of clip in three measurements, not the 1,000 credits a minute (17 a second) quoted before: quote 75 credits per second of clip for the cleaning step, read the counter before and after every batch and tell the editor the difference, saying that the counter is shared by the team.",
+    "The ElevenLabs workspace counter is shared by the team: a reading before and after a step shows our use only while nobody else generates. Quote from the price list (eleven_v3 takes 0.5 credit per character, voice isolation 1,000 credits per minute of audio), read the counter before and after every batch, and report the difference as an upper bound, saying that it is shared; never turn one large reading into a new price."
    ]
   },
   {
@@ -10379,6 +10385,63 @@
   },
   {
    "id": 438,
+   "stage": "edit",
+   "rule": "When clips are regenerated after the editor cleaned the voices outside the session, keep his cleaned voice track and move it line by line onto the new clips (tmp/retime_voice.py in C20: lines split at pauses of 0.15 s, each cross-correlated on a 10 ms energy envelope with the new clip's own voice within +-0.45 s, weak or short lines take the nearest strong line's shift, subtitle rows move with their line; then picture-only splice and the same music and stings). HappyWan with the same reference audio and storyboard times still spoke lines up to 0.3 s off the old clip (B02a +0.17 to +0.28 s, B04b one line -0.45 s), which shows on the lips if the old track is laid unchanged. Keep inserts from the old clip's insert file and burn the new subtitle rows over them.",
+   "why": "The new lips follow the new clip's own voice, not the old one; the editor's cleaned voices are worth keeping.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v7/v8: residual lag mostly within 30 ms, a few 3 s windows 0.1 to 0.2 s"
+    }
+   ]
+  },
+  {
+   "id": 439,
+   "stage": "locations",
+   "rule": "Build every location as a Blender set, exteriors included, so that space, eyelines and continuity are fixed before any clip (editor 2026-12-17). For an exterior: lay out the whole place (both sides of a street, the vehicle, the ladder) in blender_set.py with interior false and open walls, give every setup cam and aim by hand, keep all cameras of a conversation on one side of the line, draw a top-down map with the cameras for the editor, then make each shot's 9:16 photoreal still as a Seedream image with the empty blockout as image 1 (camera, perspective, positions) and the approved location stills as the look, and pass that still as the place of its shot in the clip prompt.",
+   "why": "The pilot made from location stills alone mixed up the street: the eyeline from the ladder pointed away from the van, the van moved to the wrong kerb and the box jumped back into the giver's hands.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S01_t1 -> street set L01/L01h; editor: 'pazi na pravilno razumevanje prostora in likov, uporabi blender za popolne kadre in kontinuiteto'; 5 of 6 setup stills came back right on the first take (the sixth had people because its prompt mentioned them, L419)."
+    }
+   ]
+  },
+  {
+   "id": 440,
+   "stage": "tools",
+   "rule": "voice_iso.py now recognises its cached isolation by a hash of the clip's sound, not by the file size: a regenerated take of the same length has the same size, and the size key laid the old take's cleaned voice under the new picture without any warning. After any finish of a new take, check that the cleaned voice belongs to it (envelope correlation of tmp/iso/<id>_voice.wav with the raw clip near 1).",
+   "why": "A finished clip with the previous take's voice is out of lip sync and would have been shown as the new pilot.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S01_t2: the cleaned voice correlated 0.74 with t1 and 0.37 with t2; after the fix 0.99 with t2 and the speech check passed."
+    }
+   ]
+  },
+  {
+   "id": 441,
    "stage": "locations",
    "rule": "In a kitchen or bathroom still write 'no scales' and name what stands on each worktop: Seedream adds small dark devices on empty worktop ends, and a flat dark square on a worktop can read as kitchen scales, which Meta treats as body focus in a weight-loss ad.",
    "why": "A scale in the background of a weight-loss ad is a Meta policy risk that nobody asked for.",
