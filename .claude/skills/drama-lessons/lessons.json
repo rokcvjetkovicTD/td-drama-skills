@@ -9139,7 +9139,7 @@
   {
    "id": 389,
    "stage": "voices",
-   "rule": "Voices are studio grade with no squeal (editor 2026-12-16): before a voice is shortlisted run scripts/voice_studio.py on its raw library preview and keep only PASS. A clean noise floor is not enough; the check also fails a sample under 5 s, a band under 15 kHz, a steady tone above 2.5 kHz, harsh mids or top, and a pitch that squeaks (a woman's median above 232 Hz or peaks above 330 Hz), and it ranks by how dry the recording is. A bright, appealing voice for the lead is offered only inside these limits. The editor still listens and picks.",
+   "rule": "Voices are studio grade with no squeal (editor 2026-12-16): before a voice is shortlisted run scripts/voice_studio.py on its raw library preview and keep only PASS. A clean noise floor is not enough; the check also fails a sample under 5 s, a band under 15 kHz, a steady tone above 2.5 kHz, harsh mids or top, and a high voice (a woman's median pitch above 232 Hz, a man's above 140 Hz), and it ranks by how dry the recording is. A bright, appealing voice for the lead is offered only inside these limits. The editor still listens and picks.",
    "why": "A shortlist measured only by its noise floor offered three women whose pitch peaked near 400 Hz; on crying and shouted lines such a voice squeals, and the video model copies it into every clip.",
    "status": "confirmed",
    "seen": 1,
@@ -9153,6 +9153,9 @@
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN: first shortlist of 18 voices passed the floor limit (-76 to -91 dB); editor 2026-12-16: 'glasovi morajo biti studio grade brez cviljenja'. Re-measured 188 professional British previews: 23 pass; removed Blondie (290 / 415 Hz), Hermione (263 / 397 Hz), Michelle C (250 / 415 Hz, 14.4 kHz), Katie, Delilah, Ashley, Daniel Calder (12.5 kHz), Elliott (tail 0.46 s), Emily E. Audiobook (harsh)."
     }
+   ],
+   "history": [
+    "Voices are studio grade with no squeal (editor 2026-12-16): before a voice is shortlisted run scripts/voice_studio.py on its raw library preview and keep only PASS. A clean noise floor is not enough; the check also fails a sample under 5 s, a band under 15 kHz, a steady tone above 2.5 kHz, harsh mids or top, and a pitch that squeaks (a woman's median above 232 Hz or peaks above 330 Hz), and it ranks by how dry the recording is. A bright, appealing voice for the lead is offered only inside these limits. The editor still listens and picks."
    ]
   },
   {
@@ -9215,10 +9218,10 @@
   {
    "id": 393,
    "stage": "dialogue",
-   "rule": "After every take, measure the pitch word by word and the share of voiced frames, not only the line's median: a stretch above about 400 Hz in a woman's line (300 Hz in a man's) that lasts over 0.3 s is a squeak, and a line with under about 25 percent voiced frames is whispered. Tags such as 'shaky breath', 'voice trembling, fighting tears', 'voice faltering', 'barely a whisper', 'panicked, desperate, under his breath' and a trailing '…' before a quote produce them on eleven_v3; re-record with plain tags that keep the natural register ('low, hurt, voice tight', 'quiet, stunned', 'low, alarmed') and listen before any video.",
+   "rule": "After every take run scripts/take_squeak.py on it (with --ref, a calm sample of the same voice): it compares the heard words with the script and measures how the line is voiced by the periodicity of each frame, so it finds a whispered or breathy line (under 45 percent voiced), a real squeak (0.25 s or more of clearly periodic sound above 300 Hz for a man, 400 Hz for a woman) and a pitch more than 20 percent from the reference. Never judge a squeak from a pitch tracker's peaks alone: on breaths and whispers it reports a pitch at its own upper limit. Tags such as 'panicked, desperate, under his breath' give a whispered line on eleven_v3; plain tags ('low, alarmed', 'quiet, stunned', 'low, hurt, voice tight') keep the natural register. The editor still listens before the clip.",
    "why": "The video model copies a squeak or a whisper from the take into the clip, and the editor rejects squealing voices (L389); the words transcribe correctly either way, so the speech check does not catch it.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -9228,7 +9231,15 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN takes line01 to line03 (eleven_v3, one take per line, all words right): line 1 held a 0.9 s tone near 590 Hz between 'for…' and 'to Emma' and whispered the last two words; line 2 (James) was 9 percent voiced with tones near 530 Hz; line 3 opened with a breath that peaked near 600 Hz. Line 4 ('sighs, low, ashamed') stayed at 75 to 117 Hz."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN, 2026-12-17, correction of my own reading: the 'tones near 590 Hz' in the first takes of lines 1 and 3 were the pitch tracker's ceiling on breathy sound (they moved with fmax; frame periodicity 0.17 to 0.29, a voiced vowel is over 0.6). By periodicity the first takes of lines 1 and 3 pass; only line 2 was truly whispered (41 percent voiced, pitch 21 percent from Danny's preview). The re-records with plain tags all pass (65 to 69 percent voiced) and line 1 fell from 11.9 s to 8.0 s. voice_studio.py no longer hangs a limit on pitch peaks."
     }
+   ],
+   "history": [
+    "After every take, measure the pitch word by word and the share of voiced frames, not only the line's median: a stretch above about 400 Hz in a woman's line (300 Hz in a man's) that lasts over 0.3 s is a squeak, and a line with under about 25 percent voiced frames is whispered. Tags such as 'shaky breath', 'voice trembling, fighting tears', 'voice faltering', 'barely a whisper', 'panicked, desperate, under his breath' and a trailing '…' before a quote produce them on eleven_v3; re-record with plain tags that keep the natural register ('low, hurt, voice tight', 'quiet, stunned', 'low, alarmed') and listen before any video."
    ]
   }
  ]
