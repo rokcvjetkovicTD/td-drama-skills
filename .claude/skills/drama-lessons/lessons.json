@@ -1,5 +1,5 @@
 {
- "next_id": 409,
+ "next_id": 410,
  "lessons": [
   {
    "id": 1,
@@ -6987,10 +6987,11 @@
    "rule": "ElevenLabs Music (music_v2_5) ends every track with its own fade over the last 6 to 8 s and can start the next one quietly: measure each track's loudness in 5 s steps before the mix, and where a fade or a quiet start falls on a moment that needs music, move the next track's start earlier (crossfade there) or give the last chunk 8 s more and write 'no ending, no fade-out' in its styles. Then measure the music against the dialogue per cue (dense dialogue 22-25 dB under, voice-over montage 15-17, reveals 12-17) and adjust music_cues.json.",
    "why": "C20 EHEVERTRAG: T2's last 8 s fell from -14 to -46 LUFS exactly under the ring-off smile; T3 was moved 5.8 s earlier to cover it, which also put its release on 'Alles.'",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_EHEVERTRAG_DE",
-    "C20_NAN_EN"
+    "C20_NAN_EN",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -7003,6 +7004,11 @@
      "date": "2026-12-16",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN: T4's first 5 s measured -61 to -34 dB and T5's first 15 s -32 to -29 dB against -15 dB in the body of the track (5 s steps); covered by the previous track's 8 s 'Sustain' chunk running under the start, and by a positive gap on the narrator's recap."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: a 20 s music_v2_5 chunk with 'no ending, no fade-out' in its styles still fell from -18 dB to -31 dB after 7.5 s and to -65 dB at the end; its first 7.3 s were looped with 1.5 s crossfades to carry 15 s. A 10 s bright chunk played 6 s and faded. Ask for chunks about three times longer than the stretch they must fill, or loop the loud part."
     }
    ]
   },
@@ -7838,10 +7844,11 @@
    "stage": "edit",
    "rule": "Mix music and stings under a clip with scripts/mix_bed.py <clip> <music> <out> --under 15 --gap -2 sting=<file>@<start>:<gain>[:<fade out at>]: it holds the music a fixed distance under the voice frame by frame (Command Center: at least 15 dB under the voice, back up in the pauses) and prints the bed against the voice per second. A plain sidechain compressor is not enough: a low, growled line ('Get out.') sat 2 dB under the music and a riser peaked on it. Place a riser so its peak falls in a pause, and fade an impact's tail before the next line.",
    "why": "The voice must always win, and a bed measured only as an average hides the one quiet line it buries.",
-   "status": "candidate",
-   "seen": 2,
+   "status": "confirmed",
+   "seen": 3,
    "ads": [
-    "C20_NAN_EN"
+    "C20_NAN_EN",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-15",
    "evidence": [
@@ -7854,6 +7861,11 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN S02b_t1 (32 s, 8 rows): both CU reaction rows and the crack before 'Then go.' came out as written, every line inside its own shot, all 7 cuts within 0.05 s, SPEECH OK, Mark +1 percent and Claire +1 percent against the cast voice; 337.6 credits = 1.60 USD"
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S01: mix_bed.py with --under 15 left the bed only 10 to 12 dB under the voice in four seconds of a quiet, breathy line; with --under 21 --gap -4 the worst second measured 15.4 dB under. For a quiet or emotional line set --under about 6 dB above the limit and read the printed table."
     }
    ],
    "history": [
@@ -9577,6 +9589,25 @@
   },
   {
    "id": 408,
+   "stage": "edit",
+   "rule": "After voice isolation, silence the clip's voice track in every stretch where no script word is spoken (the silent reaction rows, a cutaway, the tail), with 30 ms fades, and put our own sound there. Isolation keeps what the model voiced by itself in those rows as loud as the speech: a high gasp or whine, a doubled breath, the children's paper noise. Find them by the level of the cleaned voice between the spoken words; a breath the scene needs is laid from our own effects.",
+   "why": "The cleaned voice goes through compression and is the loudest layer of the mix: an invented gasp at speech level in a silent reaction is exactly the squealing the editor rejects, and the speech check does not see it because it holds no words.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S01_t2: between the two lines (9.2 to 15.2 s, three silent rows) the isolated voice held a tone near 590 Hz at -11 dB for half a second after Sarah's last word and unvoiced noise up to -14 dB in the children's shot; the spoken lines sat at -15 to -18 dB. Silenced from 9.28 to 15.10 s; the rows carry our rustle, an impact and the music."
+    }
+   ]
+  },
+  {
+   "id": 409,
    "stage": "tools",
    "rule": "router.py report rewrites report.md from scratch with the cost report. Write the ad's own report (stage 10) to ad_report.md and append it to report.md after the LAST run of router.py report; never run router.py report again after that without appending it again.",
    "why": "The second run of the cost report wiped the whole ad report that had been appended after the first.",
