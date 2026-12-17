@@ -1,5 +1,5 @@
 {
- "next_id": 429,
+ "next_id": 433,
  "lessons": [
   {
    "id": 1,
@@ -10153,6 +10153,82 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN test S02p: James's shot regenerated with the library preview of 'Bill' (neutral southern British, 6.5 s) as Audio 2 and a new take in that voice: the clip voice came out at 75 to 81 Hz (take 78 Hz; the model's own James was 98 Hz), all words right, one shot as asked. Sent to the editor inside S02 for his ear on accent and age."
+    }
+   ]
+  },
+  {
+   "id": 429,
+   "stage": "tools",
+   "rule": "Never pip install deepfilternet (or another package that pins numpy below 2) in the ad environment: it downgrades numpy and breaks librosa, which take_pitch, voice_studio and the checks need. If it happened: pip install --break-system-packages 'numpy>=2.3' and uninstall the package.",
+   "why": "A free local voice cleaner test left every librosa-based check broken until numpy was restored.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN: deepfilternet 0.5.6 installed numpy 1.26.4; librosa 1.1.0 needs numpy>=2.3; restored to 2.5.5."
+    }
+   ]
+  },
+  {
+   "id": 430,
+   "stage": "dialogue",
+   "rule": "Hiss baked into a library voice's recordings (the editor heard it on the women) is not removed by ffmpeg afftdn (no measurable change); ElevenLabs audio isolation of the takes (POST /v1/audio-isolation, the same service as voice_iso.py) lowered the floor by 3 to 5 dB and the 4 to 14 kHz hiss by 2 to 6 dB at about 1,000 credits a minute, kept every word (checked line by line on isolated windows) and comes back within 8 ms; a take under 4.6 s is refused, so pad it with silence and trim after. Clean the takes before they become Audio 1.",
+   "why": "Without it the guide takes carry the hiss into HappyWan's references, and a meter on the whole take cannot show the change.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN: editor 'ženski glas šumi, očisti glasove da bodo čisti'; afftdn on Emma's lines 43-48: hiss -49.4 to -49.5 dB; isolation of 7.9 min: 7,974 credits; L02 quiet-frame hiss -71.8 to -77.7 dB."
+    }
+   ]
+  },
+  {
+   "id": 431,
+   "stage": "voices",
+   "rule": "Never cast a voice whose library preview fails any voice_studio.py limit other than the length (a band under 15 kHz included), nor one sold as husky, raspy, hoarse, gravelly or smoky: Charmion - Soft and husky (lUCNYQh2kqW2wiie85Qk) crackled in every eleven_v3 take and still did after voice isolation. Only the ear catches this: high-band noise, creak, clicks, clipping and band of her takes measured like the other voices. So before the full set, play the editor a short excerpt of each newly cast voice from its first take.",
+   "why": "The editor heard Sarah crackle only after all five takes and their isolation were paid; recasting her meant re-recording and re-cleaning her lines.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN, editor 2026-12-17: 'Hrešči glas 1, Sarah. Zamenjaj samo njen glas in v skill zapiši, zakaj ta ni ustrezal.' Charmion's preview: 3.6 s, band 14.6 kHz (FAIL band, short), described 'Soft and husky'; takes: HF 6-14k -35 dB under the voice, clicks 4.8 per s, no clipping, like the others."
+    }
+   ]
+  },
+  {
+   "id": 432,
+   "stage": "locations",
+   "rule": "Exterior shot/reverse-shot conversation (two people on a pavement): build the street in blender_set.py, but make the photoreal plates only for the two directions the cameras look (a wide view behind person A, a wide view behind person B, each a Seedream edit of its own blockout with tight crops of the real houses as appearance references), then cut each close setup's background out of its wide plate. Seedream edits of the empty MS and MCU blockouts plus the old street photo as style reference copied the old photo's composition in 6 of 7 views and ignored the blockout. Place the two people so each reverse looks at the place the story needs behind that person (here: Sabine house side with her house behind, Maria kerb side with her own house across the street behind); that fixed the screen sides (Sabine left, Maria right).",
+   "why": "A featureless close blockout gives the edit nothing to keep, so it copies the style image; a crop of one consistent wide plate cannot drift.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 L02: images/L02_set_B..H_t1 copies of L01_street; L02_set_R_t1 + A_t3 consistent"
     }
    ]
   }
