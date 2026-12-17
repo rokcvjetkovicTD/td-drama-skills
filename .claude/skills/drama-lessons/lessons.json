@@ -1,5 +1,5 @@
 {
- "next_id": 435,
+ "next_id": 436,
  "lessons": [
   {
    "id": 1,
@@ -9636,9 +9636,10 @@
    "rule": "The voice route the editor approved by ear on a finished 12 s test ('različica A je top'): HappyWan with sound; ONE ElevenLabs dialogue-mode take for the scene with both speakers (eleven_v3, natural conversational library voices, tags as a person in the moment), split per line for the house dialogue block; at a first appearance no voice sample, so the model voices the line itself; then the clip's own voice through voice isolation and scripts/close_mic.py (dry and near, no room tail) and shown finished. Giving the model the library previews as voice samples (Audio 2 and 3) at a first appearance lost against it. Run this test before the pilot of every ad and show it finished.",
    "why": "The same model with narrator voices, one take per line and raw sound was rejected as robotic a few hours earlier; the test cost 1.20 USD and settled the route before any full clip.",
    "status": "confirmed",
-   "seen": 3,
+   "seen": 4,
    "ads": [
-    "C20_GIFTTAG_EN"
+    "C20_GIFTTAG_EN",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-17",
    "evidence": [
@@ -9656,6 +9657,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN: the weak point of this route: 'no voice sample at a first appearance' let the model invent James's voice and accent; the editor rejected it after eight clips (foreign accent, not mature enough). The route stands for the take, the cleaning and the close treatment; the identity sample must come from the cast library voice from the first clip."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN: editor chose 'Pilot je test': the 16 s pilot S01 doubles as the voice-route test, finished fully and shown before any other clip"
     }
    ]
   },
@@ -10272,6 +10278,25 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN 2026-12-17, workspace character counter before and after the recast."
+    }
+   ]
+  },
+  {
+   "id": 435,
+   "stage": "dialogue",
+   "rule": "On HappyWan every speaker gets a 5 to 6 s clean sample of the cast voice (the voice-isolated ElevenLabs line of that character) as Audio 2 or 3 from the first clip on, also at a first appearance; this is the editor's exception to the start text's 'no voice sample at a first appearance'. After an approved clip, the sample may come from that clip as the start text says.",
+   "why": "Without a sample at the first appearance the model invented a voice and accent that the editor rejected after eight clips (C20_GIFTTAG_EN).",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN, editor 2026-12-17, asked before the pilot: 'Z vzorcem' (James line 6, Sarah line 50 as samples in S01)."
     }
    ]
   }
