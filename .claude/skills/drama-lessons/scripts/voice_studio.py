@@ -62,7 +62,8 @@ def verdict(s):
     return ("PASS" + note) if not bad else "FAIL: " + ", ".join(bad)
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    jout = sys.argv[sys.argv.index("--json") + 1] if "--json" in sys.argv else None
+    args = [a for a in sys.argv[1:] if not a.startswith("--") and a != jout]
     if not args: sys.exit(__doc__)
     files = []
     for a in args: files += sorted(glob.glob(os.path.join(a, "*.mp3")) + glob.glob(os.path.join(a, "*.wav"))) if os.path.isdir(a) else [a]
@@ -72,4 +73,4 @@ if __name__ == "__main__":
         except Exception as ex: print(f"{os.path.basename(p)}: could not read ({ex})"); continue
         s["verdict"] = verdict(s); out[p] = s
         print(f"{os.path.basename(p)[:40]:40s} {s['dur']:5} s  floor {s['floor']:6}  band {s['bw'] / 1000:4.1f}k  whine {s['whine']:4}%  shrill {s['shrill']:6}  sib {s['sib']:6}  pitch {s['f0']:3}/{s['f0_95']:3}  tail {s['tail']:4}  {s['verdict']}")
-    if "--json" in sys.argv: json.dump(out, open(sys.argv[sys.argv.index("--json") + 1], "w"), indent=1)
+    if jout: json.dump(out, open(jout, "w"), indent=1)

@@ -1,5 +1,5 @@
 {
- "next_id": 402,
+ "next_id": 403,
  "lessons": [
   {
    "id": 1,
@@ -7578,9 +7578,10 @@
    "rule": "On-screen dialogue only looks right when the voice and the picture are made in the same generation: that is how every Seedance ad was built (take as reference audio, the model's own voice and room sound kept, TV dialogue treatment per clip; ElevenLabs directly only for speech whose mouth is not on screen, such as voice-over (R27); room tone, spot effects, hits and ElevenLabs music added in the edit). Never replace a whole dialogue clip's voice afterwards: neither stretching the voice nor retiming the picture is accepted. When a model's own voice is not good enough, test voices and models on a 10 s quiet two-person clip first, before any full clip.",
    "why": "A voice laid on later never matches mouths made for another performance; two repair rounds (voice_fit, picture_fit) cost a day and were both rejected.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_TRAKTOR_DE"
+    "C20_TRAKTOR_DE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-15",
    "evidence": [
@@ -7588,6 +7589,11 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE on HappyWan: Wan's own voices judged robotic in quiet rooms (S04, S06), stretched takes 'katastrofa' (v5), retimed picture 'deli clipa so kar upocasnjeni' (v6). Seedance ads: team rule in L269/L290, final layers of C20_EHEVERTRAG_DE (picture with dialogue, ElevenLabs music, room sounds, hits, subtitles)."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: I went from the voice pick straight to a 20 s pilot without the short quiet two-person voice test this lesson asks for; the pilot's voices were rejected ('katastrofa, nenaravno, robotsko') and 1.00 USD plus the takes were lost. At the restart the voice route is tested first."
     }
    ],
    "history": [
@@ -7760,9 +7766,10 @@
    "rule": "Emotion reaches the viewer through hearing as much as through the picture: every drama gets dramatic music from a commercially licensed source (ElevenLabs Music, L285) that follows the emotion of each beat (light before the hit, a hard dark turn on the reveal, aching strings under the hurt, a build under the rage, a hard stop on the cut), plus a sting or impact on every hit; sparse, restrained underscore is not enough. The sound HappyWan generates around the voice (it adds a tonal bed and swells by itself) is never kept: separate each clip with demucs, keep the voice stem, and rebuild room, effects and music from our own sources. Show the music on the pilot already, not only after picture lock.",
    "why": "Music of unknown licence cannot go into a paid ad, and a scene that only shows emotion without sounding it leaves the viewer half engaged.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_NAN_EN"
+    "C20_NAN_EN",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-15",
    "evidence": [
@@ -7770,6 +7777,11 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "Editor on the pilot S01 of C20_NAN_EN with HappyWan's own sound, 2026-12-15: 'muzika v ozadju mora biti bolj dramaticna in za komercialno uporabo, gledalec mora biti upet z vecimi cuti, torej emocije vizualno, emocije skozi posluh'. Measured in the non-voice stem of S01_t1: tonal content from 4 to 12 s and a swell to -19 dB at 20 to 22 s (voice -18 dB), although the prompt and the negative prompt said no music."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: the pilot went to the editor raw: the model's own room sound and its tonal sting still in it, no voice isolation, no TV treatment, no music. A voice verdict was asked on unfinished sound. A pilot is shown finished: cleaned voice, treatment, our own spots and music."
     }
    ]
   },
@@ -9419,6 +9431,25 @@
      "date": "2026-12-17",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN: video 7 rejected ('I1: Technical defect: ... voice cleaner ker je audio ful slab'), video 10 approved (editor: 'odobreno!'). Editor's cleaned voices against ours, on the words: 4-8 kHz -3.5 dB, 8-12 kHz -6.9 dB, 12-16 kHz -8.1 dB, below 2 kHz within 1 dB; between the words -121 dB against -81 dB; the family's murmurs and laughter in the Christmas scenes gone (speech-frame level there -19 dB); timing identical (lag 0, correlation 0.92 to 0.97). The reading that the highs were the fault is mine, from these numbers."
+    }
+   ]
+  },
+  {
+   "id": 402,
+   "stage": "voices",
+   "rule": "Cast on-screen characters only from natural, conversational library voices (use cases conversational, characters, entertainment, social media) and read every description: a voice sold as narrator, audiobook, storytelling, advertising or commercial is out for a character, however clean its preview is. Use scripts/voice_studio.py only to drop defects (music, a steady tone, heavy noise, a squeaking pitch) and never to rank: its limits for a dry studio recording are passed almost only by narrator and advertising voices. Narrator voices are for the off-screen voice-over alone.",
+   "why": "A shortlist ranked by lab cleanliness gave the editor a cast of read, studio-sounding voices; the pilot made with them was rejected as unnatural, robotic and 'recorded', and the whole voice work was thrown away.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: shortlist v2 kept the 23 of 188 previews that passed the lab limits; four of the six voices picked from it were sold as 'Warm & Elegant Narrator', 'High-End Advertisement', 'Storytelling, Narration' and 'Gentle, Clear & Reassuring' narration. Pilot S01_t1 on HappyWan: editor 2026-12-17 'glasovi so katastrofa, popolnoma nenaravno, robotsko, posneto', then 'pozabi vse kar je bilo z glasovi in začni od začetka'. Of 117 conversational British voices only 6 passed the same lab limits (75 have previews under 5 s, 55 a floor above -70 dB). That the narrator voices caused the verdict is my reading: the raw clip was also shown unfinished."
     }
    ]
   }
