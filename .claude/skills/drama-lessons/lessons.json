@@ -1,5 +1,5 @@
 {
- "next_id": 413,
+ "next_id": 414,
  "lessons": [
   {
    "id": 1,
@@ -9666,20 +9666,20 @@
   },
   {
    "id": 410,
-   "stage": "qa",
-   "rule": "When the editor says the voice is not okay, propose a voice cleaner pass in Auphonic (auphonic.com) on the voices layer, and wait for the answer: it is a recommendation, never a step run by itself. Offer it in one line with what it needs: the voices layer as an MP3 of exactly the video's length (the mix and the effects and music layers beside it), the editor runs it through Auphonic and sends the file back, and only the voices layer is swapped in the mix. No cleaner of any kind (Auphonic, another service, a second isolation pass) is run on finished voices unasked.",
-   "why": "The editor's own Auphonic pass turned a rejected final into an approved one, and the editor wants to decide each time whether a voice needs it.",
+   "stage": "edit",
+   "rule": "Tension is made with clean pitched sound, never with noise: in a tense moment (a reveal, a silent reaction, a held look) lay no rustle, hiss, air, paper, cloth or other noise-like effect, even when the picture shows the action. Use a heartbeat, a held low tone and a clean boom, and lift them into the range a phone plays. Measure the tense stretch of the mix before it goes out: next to nothing above 2 kHz and at least a third of the energy between 200 Hz and 2 kHz; a drone or boom that sits under 200 Hz is silent on a phone and leaves the noise as the only thing heard.",
+   "why": "A paper-rustle effect under a silent reaction read to the editor as hiss, and because the drone under it was all below 200 Hz the rustle was the loudest audible layer of the tense moment.",
    "status": "confirmed",
    "seen": 1,
    "ads": [
-    "C20_NAN_EN"
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-17",
    "evidence": [
     {
      "date": "2026-12-17",
-     "ad": "C20_NAN_EN",
-     "text": "C20_NAN_EN, editor 2026-12-17: 'vpiši Auphonic v skill kot priporočilo za čiščenje glasov. Ko ti povem, da glas ni okej, mi ga predlagaj, ne uporabi ga avtomatsko.' Video 7 was rejected for the voices, video 10 with the Auphonic-cleaned voices layer approved. Auphonic has an API (bearer API key, free plan 2 hours a month), but this environment does not allow auphonic.com and the editor declined to save a key on 2026-12-17: the editor runs it on the website."
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN pilot S01 v2: editor 2026-12-17: 'šumenje v napetih trenutkih mi ni všeč. Zamenjaj ga z drugim zvokom, ki bo poudaril napetost brez šumenja.' Measured in the tense rows (9.3 to 15.1 s): 96.7 percent of the energy under 200 Hz, the paper rustle with 80 percent of its energy above 2 kHz. v3: rustle removed, the drone lifted one and two octaves, a synthesised heartbeat and clean booms: 64 percent between 200 Hz and 2 kHz, 0.01 percent above 2 kHz, the words unchanged. The editor's verdict on v3 is still open."
     }
    ]
   },
@@ -9704,6 +9704,25 @@
   },
   {
    "id": 412,
+   "stage": "workflow",
+   "rule": "Upload a finished drama to Command Center (td_upload_link, kind final) only after the editor has explicitly approved that exact final version; 'finish the ad' or an approved rough cut is not that approval. Until then send review copies in the chat only.",
+   "why": "An early upload puts an unapproved version on Drive and in TD Editor Studio, and every later fix needs a new upload.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_LEITER_DE",
+     "text": "Editor, 2026-12-17, C20_LEITER_DE, after v3 was uploaded as video 9 on 'popravi se Frau in ich, potem dokoncaj oglas': 'kar nekaj popravkov je se potrebnih pri tej drami, ne nalagaj nic v CC dokler ne potrdim koncne verzije'"
+    }
+   ]
+  },
+  {
+   "id": 413,
    "stage": "tools",
    "rule": "A Seedream 5.5 body through Command Center carries only prompt, image, size, watermark and output_format: sequential_image_generation (and its options) is refused for 5.5 with invalid_input ('parameter not supported by the current model'). After such a refusal move tmp/<clip>.cc.json aside before resending, or cc_comfy.py fetches the failed request again.",
    "why": "All five sheets of a batch were refused at once and the rerun would only refetch the failed requests.",
