@@ -1,5 +1,5 @@
 {
- "next_id": 406,
+ "next_id": 408,
  "lessons": [
   {
    "id": 1,
@@ -6872,7 +6872,7 @@
    "rule": "HappyWan re-performs the reference audio instead of playing it: the voices stay but line starts drift 0.5 to 2.5 s from the storyboard times and a word ending can be lost. Time subtitles and cuts on the words spoken in the clip, leave at least 1 s of room after each line before the cut, and run the speech check on every clip.",
    "why": "A storyboard timed to the reference audio to 0.1 s gives cuts 0.06 s after the last word and long silences before late lines.",
    "status": "confirmed",
-   "seen": 6,
+   "seen": 7,
    "ads": [
     "C20_EXWIFE",
     "C20_TRAKTOR_DE",
@@ -6910,6 +6910,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S01_t1 (20 s, 7 rows, 2 lines, the house dialogue block with one cue per line and no quoted words in the rows): all six cuts landed within 0.06 s of the row times; the words were complete; phrases inside line 1 came 0.7 s later than in Audio 1 after its first pause, line 2 started 0.35 s late. The insert row with no face in frame absorbed the drift. HappyWan also put a sustained tonal sting on the two silent reaction rows (9.0 to 11.9 s, up to -15 dB) although the prompt says no music: the gap is replaced in finishing."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN voice test (12 s, two rows, two lines, house dialogue block): the first line started 1.05 s late in both variants and the second 2.3 to 2.5 s late; in the variant without voice samples the last word began 0.24 s before the clip ended. The cut still landed on its row time (3.04 for 3.00). Plan at least 3 s after the last line of a clip, not 1.7 s."
     }
    ]
   },
@@ -7578,7 +7583,7 @@
    "rule": "On-screen dialogue only looks right when the voice and the picture are made in the same generation: that is how every Seedance ad was built (take as reference audio, the model's own voice and room sound kept, TV dialogue treatment per clip; ElevenLabs directly only for speech whose mouth is not on screen, such as voice-over (R27); room tone, spot effects, hits and ElevenLabs music added in the edit). Never replace a whole dialogue clip's voice afterwards: neither stretching the voice nor retiming the picture is accepted. When a model's own voice is not good enough, test voices and models on a 10 s quiet two-person clip first, before any full clip.",
    "why": "A voice laid on later never matches mouths made for another performance; two repair rounds (voice_fit, picture_fit) cost a day and were both rejected.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_TRAKTOR_DE",
     "C20_GIFTTAG_EN"
@@ -7594,6 +7599,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN: I went from the voice pick straight to a 20 s pilot without the short quiet two-person voice test this lesson asks for; the pilot's voices were rejected ('katastrofa, nenaravno, robotsko') and 1.00 USD plus the takes were lost. At the restart the voice route is tested first."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: the 12 s two-person voice test (two variants, 1.20 USD) was run before the new pilot and gave an approved route on the first try: 'različica A je top'."
     }
    ],
    "history": [
@@ -8078,10 +8088,11 @@
    "stage": "tools",
    "rule": "The task's comfy.py now takes audio references for HappyWan too ('audio': ['line.mp3'], at most 3 MP3 or WAV of 2 to 45 s, 45 s in total, needs ffprobe): read its usage text first; a lip-synced HappyWan clip may no longer need cc_comfy.py.",
    "why": "L281 and L277 say comfy.py sends HappyWan no audio, which sends spoken clips the long way round and skips the house cost notes.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_LEITER_DE"
+    "C20_LEITER_DE",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-15",
    "evidence": [
@@ -8089,6 +8100,11 @@
      "date": "2026-12-15",
      "ad": "C20_LEITER_DE",
      "text": "2026-12-15 C20_LEITER_DE setup: python3 comfy.py usage text for t_a6sstao7 lists 'audio' for Seedance or HappyWan"
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "2026-12-17 kit for t_bswm0uni: usage text lists 'audio' for HappyWan (Audio 1 dialogue, Audio 2/3 voice samples) and --dialogue plan.json"
     }
    ]
   },
@@ -9518,6 +9534,44 @@
      "date": "2026-12-17",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE patch S11_p1_t1 (2026-12-17): with the quote 'Das ist Coffee Two Point Oh.' and the DIALOGUE line 'the product name is spoken in ENGLISH, exactly as in @audio1' HappyWan said the English name on the first take; the editor: 'odlično'. The 6 s patch (0.30 USD) opened on the first frame of the original shot and replaced it between the original cuts with its own sound."
+    }
+   ]
+  },
+  {
+   "id": 406,
+   "stage": "voices",
+   "rule": "The editor wants every character voice realistic and close, as if spoken into a studio microphone from near; a voice whose library sample sounds far away is brought closer or replaced. How near a voice sounds is judged by the editor's ear only: two blind measures tried here (the fall time after a word, and a modulation ratio in the manner of SRMR) ranked the sample he heard as distant among the closest. Offer the picked previews as an 'original, then close' pair made free with a local chain (dereverb, proximity EQ, gentle expander and compression) so the direction is approved by ear before any take.",
+   "why": "A distant-sounding voice reads as a recording from another room, and a number that claims closeness would have told the editor the opposite of what he heard.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN, restart cast: editor 2026-12-17: 'dejva izbrat prvega od vsakega ampak jih približaj da so realistični, torej kot da govorijo s studio mic in od blizu, ker glas 4 se sliši kot bi bilo od daleč' (voice 4: Chloe, the pick for Olivia). My modulation score put Chloe at 41.5, the highest of the five, and fell after the close treatment on every voice."
+    }
+   ]
+  },
+  {
+   "id": 407,
+   "stage": "voices",
+   "rule": "The voice route the editor approved by ear on a finished 12 s test ('različica A je top'): HappyWan with sound; ONE ElevenLabs dialogue-mode take for the scene with both speakers (eleven_v3, natural conversational library voices, tags as a person in the moment), split per line for the house dialogue block; at a first appearance no voice sample, so the model voices the line itself; then the clip's own voice through voice isolation and scripts/close_mic.py (dry and near, no room tail) and shown finished. Giving the model the library previews as voice samples (Audio 2 and 3) at a first appearance lost against it. Run this test before the pilot of every ad and show it finished.",
+   "why": "The same model with narrator voices, one take per line and raw sound was rejected as robotic a few hours earlier; the test cost 1.20 USD and settled the route before any full clip.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN voice test, lines 3 and 4 (Jo and Jim): A without samples, B with close-treated previews as samples; both 126.6 credits (0.60 USD), words right, finished at -16 LUFS, brightness -15.5 and -16.3 dB. Editor 2026-12-17: 'različica A je top'. Which of the changes made the difference (voices, one take, the finishing, no raw sound) is not separated: all changed at once against the rejected pilot."
     }
    ]
   }
