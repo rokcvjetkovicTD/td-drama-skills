@@ -1,5 +1,5 @@
 {
- "next_id": 393,
+ "next_id": 394,
  "lessons": [
   {
    "id": 1,
@@ -9209,6 +9209,25 @@
      "date": "2026-12-16",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN: 5 of the 6 picked voices answered voice_not_found; after the editor's 'dodaj' all five were added with 200 and answered GET 200 with unchanged ids; voice slots stayed at 115 of 30000."
+    }
+   ]
+  },
+  {
+   "id": 393,
+   "stage": "dialogue",
+   "rule": "After every take, measure the pitch word by word and the share of voiced frames, not only the line's median: a stretch above about 400 Hz in a woman's line (300 Hz in a man's) that lasts over 0.3 s is a squeak, and a line with under about 25 percent voiced frames is whispered. Tags such as 'shaky breath', 'voice trembling, fighting tears', 'voice faltering', 'barely a whisper', 'panicked, desperate, under his breath' and a trailing '…' before a quote produce them on eleven_v3; re-record with plain tags that keep the natural register ('low, hurt, voice tight', 'quiet, stunned', 'low, alarmed') and listen before any video.",
+   "why": "The video model copies a squeak or a whisper from the take into the clip, and the editor rejects squealing voices (L389); the words transcribe correctly either way, so the speech check does not catch it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN takes line01 to line03 (eleven_v3, one take per line, all words right): line 1 held a 0.9 s tone near 590 Hz between 'for…' and 'to Emma' and whispered the last two words; line 2 (James) was 9 percent voiced with tones near 530 Hz; line 3 opened with a breath that peaked near 600 Hz. Line 4 ('sighs, low, ashamed') stayed at 75 to 117 Hz."
     }
    ]
   }
