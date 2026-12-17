@@ -1,5 +1,5 @@
 {
- "next_id": 412,
+ "next_id": 413,
  "lessons": [
   {
    "id": 1,
@@ -9699,6 +9699,25 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "Editor 2026-12-17 on UK 2.5 S1: 'Med scenami uporabi filmske prehode in pazi, da se kadri, ki sestavljajo isto dejanje, zvezno nadaljujejo.'"
+    }
+   ]
+  },
+  {
+   "id": 412,
+   "stage": "tools",
+   "rule": "A Seedream 5.5 body through Command Center carries only prompt, image, size, watermark and output_format: sequential_image_generation (and its options) is refused for 5.5 with invalid_input ('parameter not supported by the current model'). After such a refusal move tmp/<clip>.cc.json aside before resending, or cc_comfy.py fetches the failed request again.",
+   "why": "All five sheets of a batch were refused at once and the rerun would only refetch the failed requests.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN batch_sheets1: 5 of 5 invalid_input with sequential_image_generation disabled; without it all 5 made at 9.07 credits each."
     }
    ]
   }
