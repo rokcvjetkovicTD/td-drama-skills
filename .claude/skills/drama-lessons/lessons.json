@@ -1,5 +1,5 @@
 {
- "next_id": 433,
+ "next_id": 434,
  "lessons": [
   {
    "id": 1,
@@ -10012,7 +10012,7 @@
    "rule": "On HappyWan the second speaker's first word lands about 2.3 to 2.5 s after the cut to him, whatever lead the audio and the row give: place his line in Audio 1 about 2.2 s after the cut (the heard start is then about 0.4 s late, like the first speaker's), end his row 1 s after the planned last word, and start the reaction row there. A pause inside his line grows by about 1.2 s: cut the pause in the line's audio to about 0.7 s when 2 s is wanted on screen. The silence before his first word is cut in the edit at the shot change, leaving about 1 s.",
    "why": "The cut times hold within 0.1 s but speech does not; a reaction row placed by the audio times starts 2 s late or the hit word runs over it.",
    "status": "candidate",
-   "seen": 3,
+   "seen": 4,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -10032,6 +10032,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S02p (one shot, James alone, his line placed 1.2 s into the clip): first word heard at 4.0 s, 2.8 s late, the pauses of 0.7 s grew to 0.9 and 0.8 s. The wait before his first word also applies when the clip opens on him: for a one-shot patch of his line place it about 3 s in and plan 1.2 s of tail."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN, seven one-shot patches with the line placed 1.2 s in: first word heard at 2.4 to 4.6 s (median about 3.1 s); a 0.7 s pause in the audio became 2.5 s ('Probably. … Maybe five.') and 1.5 s ('…the old you. Before the belly.')."
     }
    ]
   },
@@ -10092,7 +10097,7 @@
    "rule": "The ElevenLabs workspace counter is shared by the team: a reading before and after a step shows our use only while nobody else generates. Quote from the price list (eleven_v3 takes 0.5 credit per character, voice isolation 1,000 credits per minute of audio), read the counter before and after every batch, and report the difference as an upper bound, saying that it is shared; never turn one large reading into a new price.",
    "why": "Three quotes in a row were three to four times too low.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -10107,6 +10112,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN: my first version of this lesson (75 credits per second of isolation) was wrong. Three readings during the afternoon were three to four times the quote (860, 803 and 4,871 credits), but a quiet reading in the evening gave 269 credits for a 190-character take plus 11 s of isolation, exactly the price list. The large readings held other people's use."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN voice swap: counter +1,505 for 1,098 characters of takes (about 550 at the price list) and 57 s of isolation (about 950): the price list held."
     }
    ],
    "history": [
@@ -10234,6 +10244,25 @@
      "date": "2026-12-17",
      "ad": "C20_LEITER_DE",
      "text": "C20 L02: images/L02_set_B..H_t1 copies of L01_street; L02_set_R_t1 + A_t3 consistent"
+    }
+   ]
+  },
+  {
+   "id": 433,
+   "stage": "edit",
+   "rule": "When the editor rejects one speaker's voice after clips are finished, replace only that speaker's own shots, never the whole clips: one priced batch of one-shot patches, each opening exactly on a frame of the old shot (taken from the un-subtitled _TV file after any headroom fix) with a mid-shot frame of it as a second reference, the new library voice's preview as his identity sample, his line from a new dialogue take placed 1.2 s in and the clip ceil(5.4 + line length) seconds long. Silence the cleaned patch voice outside his words, then scripts/swap_shot.py puts the patch in place of the old shot by frames (pre and post margins around his words), matches his word level to the old shot's, splices the clip's approved bed on the same time map and maps the stings. The other speaker's approved shots, voice and subtitles stay untouched. Take the first and last word from the cleaned voice's own onset, not from the recogniser: its first-word start came 0.4 to 1.3 s early in five of seven patches.",
+   "why": "Regenerating whole clips for one voice would put every approved performance of the other speaker at risk and cost two to three times as much.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN, 2026-12-17: seven patches (57 s, 2.85 USD, about 1,500 ElevenLabs credits) all right on the first take: every word, one shot each, framing, light and background matching the old shots at every join; the clips came out 0.3 to 1.3 s shorter or longer, no shot under 12 frames, all at -16.0 to -16.8 LUFS."
     }
    ]
   }
