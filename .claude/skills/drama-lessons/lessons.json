@@ -1,5 +1,5 @@
 {
- "next_id": 400,
+ "next_id": 401,
  "lessons": [
   {
    "id": 1,
@@ -9365,6 +9365,25 @@
      "date": "2026-12-17",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S11: 'zwei Punkt null' alone swapped gave 'Coffees 2.0' in the gate; 'Coffee' x1.24 plus 'Two Point Oh' x1.12 read clean, onsets within 0.07 s of the mouth, final v21 identical to v20 outside 1.7 s."
+    }
+   ]
+  },
+  {
+   "id": 400,
+   "stage": "edit",
+   "rule": "After a word swap in a model-voiced clip, prove that nothing of the old word is left: separate the clip (demucs), subtract the new words and read the rest of the swapped window in 40 ms steps; it must sit at room level everywhere. Two places keep old sound: consonants (a 'kt', an 's') that the separation leaves in the room stem, and the last 60 ms of the old word after the patch's fade-out. Build the window from the room stem with the leaked stretch replaced by quiet room sound, plus only the new words, up to the next cut.",
+   "why": "wordpatch_at.py lays the new word on the separated room stem and fades back to the original; both can carry the old word, and the speech gate does not hear it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S11: after the first swap the editor still heard part of 'zwei Punkt null'; the room stem held the 'kt' of Punkt at -25 dB and the original returned for the end of 'null'. Rebuilt, the rest is -51 dB or lower and the recogniser no longer adds a sound to 'Coffee'."
     }
    ]
   }
