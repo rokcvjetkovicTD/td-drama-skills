@@ -1,5 +1,5 @@
 {
- "next_id": 443,
+ "next_id": 444,
  "lessons": [
   {
    "id": 1,
@@ -10439,10 +10439,11 @@
    "stage": "locations",
    "rule": "In a kitchen or bathroom still write 'no scales' and name what stands on each worktop: Seedream adds small dark devices on empty worktop ends, and a flat dark square on a worktop can read as kitchen scales, which Meta treats as body focus in a weight-loss ad.",
    "why": "A scale in the background of a weight-loss ad is a Meta policy risk that nobody asked for.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_GIFTTAG_EN"
+    "C20_GIFTTAG_EN",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-17",
    "evidence": [
@@ -10450,6 +10451,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN L03 kitchen master: a flat dark device at the left end of the oak worktop; the next two stills, with the worktop's objects named and 'no dark device, no scales', came out without it."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S01_t4: with the gate standing open in the place still (an edit of the approved still) and the shot cut as James reaches the gateway, he walked through the gate instead of over the wall; t3 with a closed gate and 'pulls it open' had him step past the closed gate"
     }
    ]
   },
@@ -10469,6 +10475,25 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S01_t2, editor 2026-12-17: 'Pilot S01_t2 je popolnoma zgrešen. Lestev je najprej obrnjena proti ulici ... potem pa je kar obrnjena proti hiši. Sploh ne vidimo, kako stopi z lestve. Pri sestopu gre kar čez zid, ki je napačne višine, drevo pa je manjše kot v prvotnem kadru.'"
+    }
+   ]
+  },
+  {
+   "id": 443,
+   "stage": "prompts",
+   "rule": "A prop that has changed hands must not be named in the shots after the hand-over: describe the giver's hands doing something visible instead (she tucks a strand of hair behind her ear and lets the hand drop) and give the prop's reference only to the shots before; naming it, even as 'held by him below the frame', puts it back in her hands.",
+   "why": "Twice the box came back in front of Sarah in the over-the-shoulder shot after James had taken it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S01_t2 and t3 failed with 'the box stays in James's arms below the frame'; t4 with the hair tuck and @image9 limited to shots 2 to 5 kept her hands empty."
     }
    ]
   }
