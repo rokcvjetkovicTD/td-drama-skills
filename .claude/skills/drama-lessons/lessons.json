@@ -1,5 +1,5 @@
 {
- "next_id": 434,
+ "next_id": 437,
  "lessons": [
   {
    "id": 1,
@@ -9636,9 +9636,10 @@
    "rule": "The voice route the editor approved by ear on a finished 12 s test ('različica A je top'): HappyWan with sound; ONE ElevenLabs dialogue-mode take for the scene with both speakers (eleven_v3, natural conversational library voices, tags as a person in the moment), split per line for the house dialogue block; at a first appearance no voice sample, so the model voices the line itself; then the clip's own voice through voice isolation and scripts/close_mic.py (dry and near, no room tail) and shown finished. Giving the model the library previews as voice samples (Audio 2 and 3) at a first appearance lost against it. Run this test before the pilot of every ad and show it finished.",
    "why": "The same model with narrator voices, one take per line and raw sound was rejected as robotic a few hours earlier; the test cost 1.20 USD and settled the route before any full clip.",
    "status": "confirmed",
-   "seen": 3,
+   "seen": 4,
    "ads": [
-    "C20_GIFTTAG_EN"
+    "C20_GIFTTAG_EN",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-17",
    "evidence": [
@@ -9656,6 +9657,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN: the weak point of this route: 'no voice sample at a first appearance' let the model invent James's voice and accent; the editor rejected it after eight clips (foreign accent, not mature enough). The route stands for the take, the cleaning and the close treatment; the identity sample must come from the cast library voice from the first clip."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN: editor chose 'Pilot je test': the 16 s pilot S01 doubles as the voice-route test, finished fully and shown before any other clip"
     }
    ]
   },
@@ -10097,6 +10103,33 @@
    "rule": "The ElevenLabs workspace counter is shared by the team: a reading before and after a step shows our use only while nobody else generates. Quote from the price list (eleven_v3 takes 0.5 credit per character, voice isolation 1,000 credits per minute of audio), read the counter before and after every batch, and report the difference as an upper bound, saying that it is shared; never turn one large reading into a new price.",
    "why": "Three quotes in a row were three to four times too low.",
    "status": "candidate",
+   "seen": 2,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: S03a 12 s about 860 credits, S03b 18 s 803, the batch S03c, S03d, S03e, S04a (66 s) 4,871; quoted 300, 300 and 1,100."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: my first version of this lesson (75 credits per second of isolation) was wrong. Three readings during the afternoon were three to four times the quote (860, 803 and 4,871 credits), but a quiet reading in the evening gave 269 credits for a 190-character take plus 11 s of isolation, exactly the price list. The large readings held other people's use."
+    }
+   ],
+   "history": [
+    "ElevenLabs voice isolation moved the workspace counter by about 45 to 75 credits per second of clip in three measurements, not the 1,000 credits a minute (17 a second) quoted before: quote 75 credits per second of clip for the cleaning step, read the counter before and after every batch and tell the editor the difference, saying that the counter is shared by the team."
+   ]
+  },
+  {
+   "id": 427,
+   "stage": "costs",
+   "rule": "The ElevenLabs workspace counter is shared by the team: a reading before and after a step shows our use only while nobody else generates. Quote from the price list (eleven_v3 takes 0.5 credit per character, voice isolation 1,000 credits per minute of audio), read the counter before and after every batch, and report the difference as an upper bound, saying that it is shared; never turn one large reading into a new price.",
+   "why": "Three quotes in a row were three to four times too low.",
+   "status": "candidate",
    "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -10121,25 +10154,6 @@
    ],
    "history": [
     "ElevenLabs voice isolation moved the workspace counter by about 45 to 75 credits per second of clip in three measurements, not the 1,000 credits a minute (17 a second) quoted before: quote 75 credits per second of clip for the cleaning step, read the counter before and after every batch and tell the editor the difference, saying that the counter is shared by the team."
-   ]
-  },
-  {
-   "id": 427,
-   "stage": "voices",
-   "rule": "British female voices in their fifties to sixties are scarce in the natural, conversational professional pool: of 33 previews (conversational, characters, social, entertainment, informative; narrators and ad voices left out) none passed every voice_studio.py limit; most failed on a noise floor of -50 to -74 dB, a band under 15 kHz or harsh sibilants. A preview under 5 s is not a defect but cannot be confirmed: keep such a voice when every other measure is clean, say so, and let the editor's headphones decide.",
-   "why": "The editor asked whether the shortlist met the studio standard; most of the first shortlist did not, and saying so before the takes saves a recast.",
-   "status": "candidate",
-   "seen": 1,
-   "ads": [
-    "C20_NEIGHBOUR_EN"
-   ],
-   "created": "2026-12-17",
-   "evidence": [
-    {
-     "date": "2026-12-17",
-     "ad": "C20_NEIGHBOUR_EN",
-     "text": "C20_NEIGHBOUR_EN: clean but short: Charmion (3.6 s, band 14.6 kHz), Laura (2.5 s), Claire Berry (3.0 s), Aryia (2.6 s); men passing in full: Captain Bramble, Jim, Bill."
-    }
    ]
   },
   {
@@ -10249,6 +10263,63 @@
   },
   {
    "id": 433,
+   "stage": "tools",
+   "rule": "When one voice speaks several lines in a row in a text-to-dialogue take (a recast character recorded alone), the response's voice_segments drift by whole lines; cut the lines from the recogniser's word timings instead: transcribe the take with word timestamps, match the script words of all lines in order (difflib on normalised words, numbers as words) and take each line from its first to its last matched word, plus a margin up to the midpoint of the neighbouring gap.",
+   "why": "Cutting by voice_segments put the wrong words in 35 of 48 line files.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN Sarah recast with Jane: voice_segments cuts matched the script in 13 of 48 lines; word-timing cuts in 48 of 48 (each line transcribed on its own at 0.90 or more)."
+    }
+   ]
+  },
+  {
+   "id": 434,
+   "stage": "costs",
+   "rule": "A recast character's lines recorded alone and voice-isolated cost more than half a credit per character: Jane (a high-quality, not professional, library voice), 3,127 characters of takes plus 3.4 minutes of isolation and a 16 s excerpt were billed 7,771 credits against an estimate of about 5,250; price a recast at one credit per character plus 1,000 a minute of isolation.",
+   "why": "The editor was quoted about 4,900 plus 350 credits and the bill came out about 2,500 higher.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN 2026-12-17, workspace character counter before and after the recast."
+    }
+   ]
+  },
+  {
+   "id": 435,
+   "stage": "dialogue",
+   "rule": "On HappyWan every speaker gets a 5 to 6 s clean sample of the cast voice (the voice-isolated ElevenLabs line of that character) as Audio 2 or 3 from the first clip on, also at a first appearance; this is the editor's exception to the start text's 'no voice sample at a first appearance'. After an approved clip, the sample may come from that clip as the start text says.",
+   "why": "Without a sample at the first appearance the model invented a voice and accent that the editor rejected after eight clips (C20_GIFTTAG_EN).",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN, editor 2026-12-17, asked before the pilot: 'Z vzorcem' (James line 6, Sarah line 50 as samples in S01)."
+    }
+   ]
+  },
+  {
+   "id": 436,
    "stage": "edit",
    "rule": "When the editor rejects one speaker's voice after clips are finished, replace only that speaker's own shots, never the whole clips: one priced batch of one-shot patches, each opening exactly on a frame of the old shot (taken from the un-subtitled _TV file after any headroom fix) with a mid-shot frame of it as a second reference, the new library voice's preview as his identity sample, his line from a new dialogue take placed 1.2 s in and the clip ceil(5.4 + line length) seconds long. Silence the cleaned patch voice outside his words, then scripts/swap_shot.py puts the patch in place of the old shot by frames (pre and post margins around his words), matches his word level to the old shot's, splices the clip's approved bed on the same time map and maps the stings. The other speaker's approved shots, voice and subtitles stay untouched. Take the first and last word from the cleaned voice's own onset, not from the recogniser: its first-word start came 0.4 to 1.3 s early in five of seven patches.",
    "why": "Regenerating whole clips for one voice would put every approved performance of the other speaker at risk and cost two to three times as much.",
