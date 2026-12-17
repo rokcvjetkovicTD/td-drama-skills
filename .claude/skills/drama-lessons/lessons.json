@@ -8083,10 +8083,11 @@
    "stage": "tools",
    "rule": "The task's comfy.py now takes audio references for HappyWan too ('audio': ['line.mp3'], at most 3 MP3 or WAV of 2 to 45 s, 45 s in total, needs ffprobe): read its usage text first; a lip-synced HappyWan clip may no longer need cc_comfy.py.",
    "why": "L281 and L277 say comfy.py sends HappyWan no audio, which sends spoken clips the long way round and skips the house cost notes.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_LEITER_DE"
+    "C20_LEITER_DE",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-15",
    "evidence": [
@@ -8094,6 +8095,11 @@
      "date": "2026-12-15",
      "ad": "C20_LEITER_DE",
      "text": "2026-12-15 C20_LEITER_DE setup: python3 comfy.py usage text for t_a6sstao7 lists 'audio' for Seedance or HappyWan"
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "2026-12-17 kit for t_bswm0uni: usage text lists 'audio' for HappyWan (Audio 1 dialogue, Audio 2/3 voice samples) and --dialogue plan.json"
     }
    ]
   },
