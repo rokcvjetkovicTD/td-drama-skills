@@ -7294,9 +7294,10 @@
    "rule": "HappyWan voices in a quiet room (two people talking, no crowd) can sound robotic to the editor even when speech, pitch and cuts all pass: listen to every quiet dialogue clip before showing it and name it to the editor; a robotic clip is regenerated with the same references (priced and asked), never re-voiced with the take (L322).",
    "why": "The checks measure words and pitch, not how human a voice sounds; a crowd or loud room hides the synthetic tone, a quiet room does not.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_TRAKTOR_DE"
+    "C20_TRAKTOR_DE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-15",
    "evidence": [
@@ -7304,6 +7305,11 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S04 (cloakroom) and S06 (car): editor: 'odlični rezi, scene, vse je okej razen glasov od S04 dalje, so preveč robotski, nerealistični'; the hall clips S01 to S03 were fine."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S01_t1 pilot (HappyWan, house dialogue block, both speakers at first appearance with no voice sample, so the block tells the model that Audio 1 is 'not voice identity'; takes from two dry studio library voices, eleven_v3, plain tags): editor 2026-12-17: 'glasovi so katastrofa, popolnoma nenaravno, robotsko, posneto'. Every measurement had passed: words, pitch within 9 percent of the take, no squeak, no whisper, pitch spread and top end like the take. No meter here can tell a natural voice from a robotic one; before the next paid clip the editor must say whether the ElevenLabs track alone already sounds like that, and the voice route is tested on a short clip first (L314)."
     }
    ],
    "history": [
