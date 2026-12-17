@@ -1,5 +1,5 @@
 {
- "next_id": 414,
+ "next_id": 415,
  "lessons": [
   {
    "id": 1,
@@ -9737,6 +9737,25 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN batch_sheets1: 5 of 5 invalid_input with sequential_image_generation disabled; without it all 5 made at 9.07 credits each."
+    }
+   ]
+  },
+  {
+   "id": 414,
+   "stage": "characters",
+   "rule": "When the editor picks a sexier after look (R5), the sheet wording that delivered it on the first take: 'a ten out of ten glamorous bombshell for a woman in her sixties, sultry and seductive, looking about 50', 'a strikingly feminine, sculpted hourglass figure: a full, voluptuous bust, a small tightly defined waist', a figure-hugging wrap dress 'with a deep plunging V neckline that shows a hint of cleavage', and 'a smouldering, seductive gaze, her chin slightly lowered and her eyes looking up into the lens through her lashes, a slow knowing half smile; a magnetic, seductive presence'; made fresh from the layout and the before face crop, not as an edit.",
+   "why": "A glamorous but merely smiling after (red coat, wrap dress, red lips) was sent back by the editor as not stunning enough.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN Emma_after t1 -> t2, editor: 'emma after mora bit še bolj stunning, večje prsi, sexy pogled, zapeljiv presence'; t2 made at 10.76 credits."
     }
    ]
   }
