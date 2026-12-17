@@ -20,6 +20,8 @@ python3 -c "import docopt" 2>/dev/null || "${pip[@]}" docopt-ng 2>&1 | tail -2
 python3 -c "import num2words" 2>/dev/null || "${pip[@]}" --no-deps num2words 2>&1 | tail -2
 # librosa: drama-lessons' take_pitch.py and voice_continuity.py (pitch per speaker across takes) need it.
 python3 -c "import librosa" 2>/dev/null || "${pip[@]}" librosa 2>&1 | tail -2
+# nara_wpe: drama-lessons' close_mic.py (dereverb for the close-microphone voice treatment).
+python3 -c "import nara_wpe" 2>/dev/null || "${pip[@]}" nara_wpe 2>&1 | tail -2
 # Blender for drama-lessons' blender_set.py, and libEGL for mediapipe (finish_clip.sh's face check). A Mac uses /Applications/Blender.app. A Linux cloud session has no display:
 # install Blender with a virtual display and put a wrapper named `blender` first on PATH (blender_set.py finds it).
 if [ "$(uname)" = Linux ] && { ! grep -qs xvfb-run /usr/local/bin/blender || ! ldconfig -p | grep -q libEGL.so.1 || ! fc-list | grep -q 'Montserrat Black'; }; then
