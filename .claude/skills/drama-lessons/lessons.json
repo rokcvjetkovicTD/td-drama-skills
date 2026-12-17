@@ -1,5 +1,5 @@
 {
- "next_id": 395,
+ "next_id": 396,
  "lessons": [
   {
    "id": 1,
@@ -9247,6 +9247,25 @@
      "date": "2026-12-17",
      "ad": "C20_LEITER_DE",
      "text": "C20_LEITER_DE B02b line 35 'So sehe (ich) jeden Morgen aus' (net shift 0.145 s) and B03 line 44 'der (F)rau' (0.095 s): both heard at 1.00 afterwards (tmp/insert_fix.py)"
+    }
+   ]
+  },
+  {
+   "id": 395,
+   "stage": "qa",
+   "rule": "HappyWan can perform a breath or laugh tag of the take twice before a line (two identical inhales about 0.5 s apart where the take has one): after voice isolation compare each pause before a tagged line with the take and silence the extra breath in the clean voice (volume 0 over it) before finish_clip.",
+   "why": "A doubled inhale reads as a glitch to the editor, and the clean voice makes it louder because nothing covers it.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_LEITER_DE",
+     "text": "Editor, 2026-12-17, C20_LEITER_DE rough cut v2 at 2:00 (B02b, Sabine before 'Leider bin das ich', tag [rueful little laugh]): 'udahne sogovorka 2x na enkrat, kar je nepravilno'; breaths at 2.15-2.40 and 2.65-2.90 s, the take has one; the first silenced in v3"
     }
    ]
   }
