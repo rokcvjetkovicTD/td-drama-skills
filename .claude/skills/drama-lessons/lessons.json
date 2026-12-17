@@ -10012,7 +10012,7 @@
    "rule": "On HappyWan the second speaker's first word lands about 2.3 to 2.5 s after the cut to him, whatever lead the audio and the row give: place his line in Audio 1 about 2.2 s after the cut (the heard start is then about 0.4 s late, like the first speaker's), end his row 1 s after the planned last word, and start the reaction row there. A pause inside his line grows by about 1.2 s: cut the pause in the line's audio to about 0.7 s when 2 s is wanted on screen. The silence before his first word is cut in the edit at the shot change, leaving about 1 s.",
    "why": "The cut times hold within 0.1 s but speech does not; a reaction row placed by the audio times starts 2 s late or the hit word runs over it.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -10027,6 +10027,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN batch of four: with his line placed 2.2 s after the cut James was heard 0.25 s late (S03c), 0.5 s early (S03d), 0.45 s late (S03e) and on time (S04a); every hit line ended 0.5 to 0.9 s before the cut to the reaction row. The pause before 'Before the belly.' was 0.7 s in the audio and 1.5 s in the clip."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S02p (one shot, James alone, his line placed 1.2 s into the clip): first word heard at 4.0 s, 2.8 s late, the pauses of 0.7 s grew to 0.9 and 0.8 s. The wait before his first word also applies when the clip opens on him: for a one-shot patch of his line place it about 3 s in and plan 1.2 s of tail."
     }
    ]
   },
@@ -10084,10 +10089,10 @@
   {
    "id": 427,
    "stage": "costs",
-   "rule": "ElevenLabs voice isolation moved the workspace counter by about 45 to 75 credits per second of clip in three measurements, not the 1,000 credits a minute (17 a second) quoted before: quote 75 credits per second of clip for the cleaning step, read the counter before and after every batch and tell the editor the difference, saying that the counter is shared by the team.",
+   "rule": "The ElevenLabs workspace counter is shared by the team: a reading before and after a step shows our use only while nobody else generates. Quote from the price list (eleven_v3 takes 0.5 credit per character, voice isolation 1,000 credits per minute of audio), read the counter before and after every batch, and report the difference as an upper bound, saying that it is shared; never turn one large reading into a new price.",
    "why": "Three quotes in a row were three to four times too low.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -10097,7 +10102,15 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN: S03a 12 s about 860 credits, S03b 18 s 803, the batch S03c, S03d, S03e, S04a (66 s) 4,871; quoted 300, 300 and 1,100."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: my first version of this lesson (75 credits per second of isolation) was wrong. Three readings during the afternoon were three to four times the quote (860, 803 and 4,871 credits), but a quiet reading in the evening gave 269 credits for a 190-character take plus 11 s of isolation, exactly the price list. The large readings held other people's use."
     }
+   ],
+   "history": [
+    "ElevenLabs voice isolation moved the workspace counter by about 45 to 75 credits per second of clip in three measurements, not the 1,000 credits a minute (17 a second) quoted before: quote 75 credits per second of clip for the cleaning step, read the counter before and after every batch and tell the editor the difference, saying that the counter is shared by the team."
    ]
   },
   {
@@ -10125,7 +10138,7 @@
    "rule": "In an ad for a named accent (UK) never let HappyWan choose a speaker's voice. With no identity sample at the first appearance the model invents the voice, its age and its pronunciation, and the route then hands that invented voice to every later clip as the speaker's sample: the library voice we cast is heard nowhere, it only drives words, timing and emotion. So: give every speaker a 2 to 8 s clean sample of the cast library voice from the first clip on; cast a man of fifty from voices whose description names where the speaker is from (South of England, Southern Standard British) and whose preview pitch is about 85 to 110 Hz; and in the voice test ask the editor about EACH speaker by name on three points: accent, age, closeness. A test approved for closeness says nothing about accent. When a voice is changed after clips exist, patch that speaker's own shots (his singles) with the new voice; the other speaker's approved shots stay.",
    "why": "The editor's words (2026-12-17): James's voice does not sound naturally British, as if he had a foreign accent; replace it with a more mature voice with a natural British accent.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -10135,6 +10148,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN: James was cast as 'Jim - British' (library labels british, middle_aged, casual; preview 116 Hz), but the approved test variant A had no identity sample, HappyWan voiced him itself at 98 Hz and that 3.2 s of the model's own voice (id_James_VT.wav) went into eight clips as his sample (88 to 113 Hz). The editor chose A for closeness ('različica A je top') and named the accent only after six more clips. Why the voice failed, as far as it is known: it was not the British library voice but the model's own, and it was younger and lighter than a husband of fifty. That the accent comes from the model's own voice is my reading; the next test (a British library sample as his identity) has to prove it."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN test S02p: James's shot regenerated with the library preview of 'Bill' (neutral southern British, 6.5 s) as Audio 2 and a new take in that voice: the clip voice came out at 75 to 81 Hz (take 78 Hz; the model's own James was 98 Hz), all words right, one shot as asked. Sent to the editor inside S02 for his ear on accent and age."
     }
    ]
   }
