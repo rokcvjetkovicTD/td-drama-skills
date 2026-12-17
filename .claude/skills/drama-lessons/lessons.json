@@ -9503,7 +9503,7 @@
    "rule": "Write a product name with a number in the storyboard quote the way it must be SPOKEN ('Das ist Coffee Two Point Oh.'), and say in DIALOGUE that the name is spoken in English exactly as in the audio. HappyWan re-performs the reference audio and reads a numeral in the quote in the language of the sentence ('Coffee 2.0' became 'Coffee zwei Punkt null' although the take and a DIALOGUE note said 'two point oh'). The print on the pouch keeps its real spelling in KEY PROP.",
    "why": "The quoted line is what the model speaks; a note elsewhere in the prompt did not outweigh the numeral in the quote.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_TRAKTOR_DE"
    ],
@@ -9513,6 +9513,11 @@
      "date": "2026-12-17",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S11_t1: quote 'Das ist Coffee 2.0.' with the note 'Coffee 2.0 is spoken as Coffee two point oh' and an English take gave 'zwei Punkt null'; found by the editor on the final. Patch S11_p1 writes the words out (result pending)."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE patch S11_p1_t1 (2026-12-17): with the quote 'Das ist Coffee Two Point Oh.' and the DIALOGUE line 'the product name is spoken in ENGLISH, exactly as in @audio1' HappyWan said the English name on the first take; the editor: 'odlično'. The 6 s patch (0.30 USD) opened on the first frame of the original shot and replaced it between the original cuts with its own sound."
     }
    ]
   }
