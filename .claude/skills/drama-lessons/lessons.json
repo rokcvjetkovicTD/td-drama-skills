@@ -1,5 +1,5 @@
 {
- "next_id": 394,
+ "next_id": 400,
  "lessons": [
   {
    "id": 1,
@@ -6690,12 +6690,13 @@
    "rule": "HappyWan (wan/happywan) is in the task's comfy.py: 2 to 45 s, 480p, image references, first and last frame, audio at the same price; the house script sends audio references only to Seedance, so a lip-synced HappyWan clip goes through the Command Center address with a body of its own (media type reference_audio). Command Center's free estimate ignores the duration (0.10 to 2.35 USD at 480P, 0.20 to 4.70 at 720P), which suggests about 0.052 USD per second at 480P: confirm with the first billed job.",
    "why": "Planning an ad on an untested model without knowing its inputs and price leads to a wrong budget and a blocked lip sync.",
    "status": "confirmed",
-   "seen": 5,
+   "seen": 6,
    "ads": [
     "C20_TRAKTOR_DE",
     "C20_EXWIFE",
     "C20_NAN_EN",
-    "C20_LEITER_DE"
+    "C20_LEITER_DE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -6723,6 +6724,11 @@
      "date": "2026-12-16",
      "ad": "C20_LEITER_DE",
      "text": "C20_LEITER_DE I1a_t1: a 37 s 480P HappyWan clip with 6 images and 1 audio billed 390.35 Comfy credits, about 1.85 USD, 0.050 USD a second"
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S01_t1 (house comfy.py, happywan, 480p, 20 s, sound on, 6 reference images and one 18 s reference audio): billed 211 credits, about 1.00 USD, so 10.55 credits or 0.050 USD a second with sound; made in about 5 minutes at 05:30 UTC. The estimate address still answers 0.10 to 2.35 whatever the length."
     }
    ]
   },
@@ -6866,11 +6872,12 @@
    "rule": "HappyWan re-performs the reference audio instead of playing it: the voices stay but line starts drift 0.5 to 2.5 s from the storyboard times and a word ending can be lost. Time subtitles and cuts on the words spoken in the clip, leave at least 1 s of room after each line before the cut, and run the speech check on every clip.",
    "why": "A storyboard timed to the reference audio to 0.1 s gives cuts 0.06 s after the last word and long silences before late lines.",
    "status": "confirmed",
-   "seen": 5,
+   "seen": 6,
    "ads": [
     "C20_EXWIFE",
     "C20_TRAKTOR_DE",
-    "C20_NAN_EN"
+    "C20_NAN_EN",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -6898,6 +6905,11 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN S01_t1 (22 s, 8 rows, 8 lines, 7 images): all cuts within 0.1 s of the storyboard; line starts 0.0 to 1.2 s later than written (line 3 +1.2 s, line 5 +1.0 s), line 5 ended 0.06 s before its cut; speech OK"
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S01_t1 (20 s, 7 rows, 2 lines, the house dialogue block with one cue per line and no quoted words in the rows): all six cuts landed within 0.06 s of the row times; the words were complete; phrases inside line 1 came 0.7 s later than in Audio 1 after its first pause, line 2 started 0.35 s late. The insert row with no face in frame absorbed the drift. HappyWan also put a sustained tonal sting on the two silent reaction rows (9.0 to 11.9 s, up to -15 dB) although the prompt says no music: the gap is replaced in finishing."
     }
    ]
   },
@@ -9139,7 +9151,7 @@
   {
    "id": 389,
    "stage": "voices",
-   "rule": "Voices are studio grade with no squeal (editor 2026-12-16): before a voice is shortlisted run scripts/voice_studio.py on its raw library preview and keep only PASS. A clean noise floor is not enough; the check also fails a sample under 5 s, a band under 15 kHz, a steady tone above 2.5 kHz, harsh mids or top, and a pitch that squeaks (a woman's median above 232 Hz or peaks above 330 Hz), and it ranks by how dry the recording is. A bright, appealing voice for the lead is offered only inside these limits. The editor still listens and picks.",
+   "rule": "Voices are studio grade with no squeal (editor 2026-12-16): before a voice is shortlisted run scripts/voice_studio.py on its raw library preview and keep only PASS. A clean noise floor is not enough; the check also fails a sample under 5 s, a band under 15 kHz, a steady tone above 2.5 kHz, harsh mids or top, and a high voice (a woman's median pitch above 232 Hz, a man's above 140 Hz), and it ranks by how dry the recording is. A bright, appealing voice for the lead is offered only inside these limits. The editor still listens and picks.",
    "why": "A shortlist measured only by its noise floor offered three women whose pitch peaked near 400 Hz; on crying and shouted lines such a voice squeals, and the video model copies it into every clip.",
    "status": "confirmed",
    "seen": 1,
@@ -9153,6 +9165,9 @@
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN: first shortlist of 18 voices passed the floor limit (-76 to -91 dB); editor 2026-12-16: 'glasovi morajo biti studio grade brez cviljenja'. Re-measured 188 professional British previews: 23 pass; removed Blondie (290 / 415 Hz), Hermione (263 / 397 Hz), Michelle C (250 / 415 Hz, 14.4 kHz), Katie, Delilah, Ashley, Daniel Calder (12.5 kHz), Elliott (tail 0.46 s), Emily E. Audiobook (harsh)."
     }
+   ],
+   "history": [
+    "Voices are studio grade with no squeal (editor 2026-12-16): before a voice is shortlisted run scripts/voice_studio.py on its raw library preview and keep only PASS. A clean noise floor is not enough; the check also fails a sample under 5 s, a band under 15 kHz, a steady tone above 2.5 kHz, harsh mids or top, and a pitch that squeaks (a woman's median above 232 Hz or peaks above 330 Hz), and it ranks by how dry the recording is. A bright, appealing voice for the lead is offered only inside these limits. The editor still listens and picks."
    ]
   },
   {
@@ -9195,6 +9210,128 @@
   },
   {
    "id": 392,
+   "stage": "voices",
+   "rule": "A picked library voice must be in the workspace before any take: check each with GET /v1/voices/<id> (400 voice_not_found means it is not), keep public_owner_id from the shared-voices answer when shortlisting, and after the editor's yes add it with POST /v1/voices/add/<public_owner_id>/<voice_id> and a new_name (free, the voice id stays the same). Adding changes the company's shared workspace, so ask once together with the first take's credits.",
+   "why": "A take with a voice that is not in the workspace fails at recording time, and the owner id is not in the pool data unless it was kept.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-16",
+   "evidence": [
+    {
+     "date": "2026-12-16",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: 5 of the 6 picked voices answered voice_not_found; after the editor's 'dodaj' all five were added with 200 and answered GET 200 with unchanged ids; voice slots stayed at 115 of 30000."
+    }
+   ]
+  },
+  {
+   "id": 393,
+   "stage": "dialogue",
+   "rule": "After every take run scripts/take_squeak.py on it (with --ref, a calm sample of the same voice): it compares the heard words with the script and measures how the line is voiced by the periodicity of each frame, so it finds a whispered or breathy line (under 45 percent voiced), a real squeak (0.25 s or more of clearly periodic sound above 300 Hz for a man, 400 Hz for a woman) and a pitch more than 20 percent from the reference. Never judge a squeak from a pitch tracker's peaks alone: on breaths and whispers it reports a pitch at its own upper limit. Tags such as 'panicked, desperate, under his breath' give a whispered line on eleven_v3; plain tags ('low, alarmed', 'quiet, stunned', 'low, hurt, voice tight') keep the natural register. The editor still listens before the clip.",
+   "why": "The video model copies a squeak or a whisper from the take into the clip, and the editor rejects squealing voices (L389); the words transcribe correctly either way, so the speech check does not catch it.",
+   "status": "candidate",
+   "seen": 2,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN takes line01 to line03 (eleven_v3, one take per line, all words right): line 1 held a 0.9 s tone near 590 Hz between 'for…' and 'to Emma' and whispered the last two words; line 2 (James) was 9 percent voiced with tones near 530 Hz; line 3 opened with a breath that peaked near 600 Hz. Line 4 ('sighs, low, ashamed') stayed at 75 to 117 Hz."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN, 2026-12-17, correction of my own reading: the 'tones near 590 Hz' in the first takes of lines 1 and 3 were the pitch tracker's ceiling on breathy sound (they moved with fmax; frame periodicity 0.17 to 0.29, a voiced vowel is over 0.6). By periodicity the first takes of lines 1 and 3 pass; only line 2 was truly whispered (41 percent voiced, pitch 21 percent from Danny's preview). The re-records with plain tags all pass (65 to 69 percent voiced) and line 1 fell from 11.9 s to 8.0 s. voice_studio.py no longer hangs a limit on pitch peaks."
+    }
+   ],
+   "history": [
+    "After every take, measure the pitch word by word and the share of voiced frames, not only the line's median: a stretch above about 400 Hz in a woman's line (300 Hz in a man's) that lasts over 0.3 s is a squeak, and a line with under about 25 percent voiced frames is whispered. Tags such as 'shaky breath', 'voice trembling, fighting tears', 'voice faltering', 'barely a whisper', 'panicked, desperate, under his breath' and a trailing '…' before a quote produce them on eleven_v3; re-record with plain tags that keep the natural register ('low, hurt, voice tight', 'quiet, stunned', 'low, alarmed') and listen before any video."
+   ]
+  },
+  {
+   "id": 394,
+   "stage": "tools",
+   "rule": "A word the video model left out, or one consonant it dropped, is put back into the clip's isolated voice without generating: cut the take's own word or consonant (its edges from 10 ms low and high band energies), level it by the vowel next to it in take and clip, splice it in with 10 ms fades (trim the vowel before it when there is no gap), and take the same length out of the next silent pause, so the picture stays in sync after the pause. Check it with a tight medium transcription.",
+   "why": "Regenerating a whole clip for one missing word costs money and risks the performance; a short drift of 0.1 to 0.15 s over half a line is not seen.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_LEITER_DE",
+     "text": "C20_LEITER_DE B02b line 35 'So sehe (ich) jeden Morgen aus' (net shift 0.145 s) and B03 line 44 'der (F)rau' (0.095 s): both heard at 1.00 afterwards (tmp/insert_fix.py)"
+    }
+   ]
+  },
+  {
+   "id": 395,
+   "stage": "qa",
+   "rule": "HappyWan can perform a breath or laugh tag of the take twice before a line (two identical inhales about 0.5 s apart where the take has one): after voice isolation compare each pause before a tagged line with the take and silence the extra breath in the clean voice (volume 0 over it) before finish_clip.",
+   "why": "A doubled inhale reads as a glitch to the editor, and the clean voice makes it louder because nothing covers it.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_LEITER_DE",
+     "text": "Editor, 2026-12-17, C20_LEITER_DE rough cut v2 at 2:00 (B02b, Sabine before 'Leider bin das ich', tag [rueful little laugh]): 'udahne sogovorka 2x na enkrat, kar je nepravilno'; breaths at 2.15-2.40 and 2.65-2.90 s, the take has one; the first silenced in v3"
+    }
+   ]
+  },
+  {
+   "id": 396,
+   "stage": "edit",
+   "rule": "When the editor wants to correct the sound outside the session, hand over MP3s that decode to exactly the video's sample count (frames / 24 x 48000 at 48 kHz): the whole mix, and the voices, effects and music as three layers on the mix's own scale and timing. A corrected layer that comes back is checked against the old one (sample count, lag by cross-correlation, level, every script word still there) and then replaces only that layer: new voices plus the unchanged effects and music, one gain to -16 LUFS, the picture copied. A layer rebuilt from the edit's stems sits a few milliseconds off the encoded mix: measure the lag before computing any gain between them.",
+   "why": "The editor fixed the voices himself and needed a file that drops under the picture without drifting; a 5 ms offset between my stems and the final made the first gain estimate 26 dB wrong.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN: mix and three layers of 15,916,000 samples (7958 frames); stems were 239 samples ahead of the final, gain estimate 0.05 before aligning and 0.79 after (correlation 0.994). The editor's corrected voices: same sample count, lag 0, 0.7 dB quieter; new final -16.0 LUFS, music a median 22 dB under the words, uploaded as video 10 with a one-file picture layer rebuilt frame for frame (assemble_sync adds one frame per entry when a source is longer than the clip it replaces: set each out to the last frame minus a hair)."
+    }
+   ]
+  },
+  {
+   "id": 397,
+   "stage": "costs",
+   "rule": "ElevenLabs eleven_v3 takes (text-to-dialogue) are billed at half a credit per character of the spoken text, tags included, and the workspace counter moves only some minutes after the call: read character_count before the takes and again after the next step, never right after. The counter is shared by the whole company, so a difference over hours says nothing about one chat.",
+   "why": "A quote of one credit per character is twice too high, and a reading taken straight after the call shows 0 and looks like a free take.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: three takes with 304 characters; the counter read 104758891 before and straight after, and 104759043 twenty minutes later (+152, exactly half). A reading a day apart had shown +14782 with only 472 characters of ours."
+    }
+   ]
+  },
+  {
+   "id": 398,
    "stage": "qa",
    "rule": "A product name with a number (Coffee 2.0) is checked by its sound, not by the recogniser's text: transcribe the take, every clip and every narration spot where it is said with a prompt that writes numbers as words (or in a second language) and compare the readings with each other; they must be the same everywhere. The speech gate writes 'zwei Punkt null' and 'Two Point Oh' both as '2.0' and passes them.",
    "why": "HappyWan re-performs the reference audio and may read the name its own way; the mismatch reached the editor's final review.",
@@ -9213,7 +9350,7 @@
    ]
   },
   {
-   "id": 393,
+   "id": 399,
    "stage": "edit",
    "rule": "A wrongly read product name in a model-voiced clip is fixed without a generation: swap the WHOLE name from the speaker's take with patch_match.py (voice EQ, nopitch), each word group fitted onto the original word times (at most x1.25), then put only that window of the patched mid signal back into the clip's original stereo sound and copy the picture. Swapping only part of the name leaves a junction the recogniser hears as an extra sound ('Coffees').",
    "why": "The rest of an approved clip stays sample-identical and the mouth keeps fitting.",
