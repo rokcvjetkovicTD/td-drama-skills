@@ -1,5 +1,5 @@
 {
- "next_id": 396,
+ "next_id": 397,
  "lessons": [
   {
    "id": 1,
@@ -9266,6 +9266,25 @@
      "date": "2026-12-17",
      "ad": "C20_LEITER_DE",
      "text": "Editor, 2026-12-17, C20_LEITER_DE rough cut v2 at 2:00 (B02b, Sabine before 'Leider bin das ich', tag [rueful little laugh]): 'udahne sogovorka 2x na enkrat, kar je nepravilno'; breaths at 2.15-2.40 and 2.65-2.90 s, the take has one; the first silenced in v3"
+    }
+   ]
+  },
+  {
+   "id": 396,
+   "stage": "workflow",
+   "rule": "Upload a finished drama to Command Center (td_upload_link, kind final) only after the editor has explicitly approved that exact final version; 'finish the ad' or an approved rough cut is not that approval. Until then send review copies in the chat only.",
+   "why": "An early upload puts an unapproved version on Drive and in TD Editor Studio, and every later fix needs a new upload.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_LEITER_DE",
+     "text": "Editor, 2026-12-17, C20_LEITER_DE, after v3 was uploaded as video 9 on 'popravi se Frau in ich, potem dokoncaj oglas': 'kar nekaj popravkov je se potrebnih pri tej drami, ne nalagaj nic v CC dokler ne potrdim koncne verzije'"
     }
    ]
   }
