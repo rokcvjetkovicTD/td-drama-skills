@@ -1,5 +1,5 @@
 {
- "next_id": 425,
+ "next_id": 427,
  "lessons": [
   {
    "id": 1,
@@ -9875,7 +9875,7 @@
    "rule": "In a people-free location still, describe only the space and the camera height, never who would stand there or who is looking ('where a group of neighbours could stand for a photo', 'as seen by a man at the top of a ladder'): Seedream draws those people, and the ladder, although the same prompt says the scene is completely empty of people.",
    "why": "Two of fourteen stills came back with strangers in them and need a paid edit; a local inpaint of a group or a man on a ladder leaves a visible smear.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -9885,6 +9885,11 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN L04_tree t1 (ten people under the tree) and L01_pov t1 (a man on a ladder at the bottom), both prompts said 'completely empty of people'; cv2 inpaint of both smeared."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "L04_tree t2 (edit 'remove every person') and L01_pov t2 (no viewer described, 'nobody anywhere in the frame and no ladder in the frame') both came back clean"
     }
    ]
   },
@@ -9929,6 +9934,44 @@
   {
    "id": 422,
    "stage": "prompts",
+   "rule": "A hand-to-hand hand-over on HappyWan where the receiver slides his hands under the bottom while the giver holds the sides came out wrong in 2 of 2 takes: their hands meet under the box and clasp like holding hands, and the box changes size. Keep the two people's hands a full box height apart: the giver carries it from below, the receiver grips the two upright sides high up and lifts it off her palms; negative: holding hands, hands touching, interlocked fingers, box changing size.",
+   "why": "Hands written next to each other at the same height are drawn as one gesture.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 I1a_p2_t1 0.9-1.6 s and t2 1.2-2.4 s: hands clasped under the box"
+    }
+   ]
+  },
+  {
+   "id": 423,
+   "stage": "prompts",
+   "rule": "A street location with a parked vehicle: write in every shot's prompt that there is exactly one van, parked at the kerb of a named house exactly where it stands in the location reference, and that no vehicle stands near the camera; never write that a person stands 'at the back of the van' in a wide shot.",
+   "why": "A wide shot that sends a person to the van creates a new van next to them, at the wrong house or as a duplicate.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 I1a WS: van beside the front path; B02a WS: two identical vans; B02a_p1 with the one-van wording: one van at the right house"
+    }
+   ]
+  },
+  {
+   "id": 424,
+   "stage": "prompts",
    "rule": "On HappyWan the second speaker's first word lands about 2.3 to 2.5 s after the cut to him, whatever lead the audio and the row give: place his line in Audio 1 about 2.2 s after the cut (the heard start is then about 0.4 s late, like the first speaker's), end his row 1 s after the planned last word, and start the reaction row there. A pause inside his line grows by about 1.2 s: cut the pause in the line's audio to about 0.7 s when 2 s is wanted on screen. The silence before his first word is cut in the edit at the shot change, leaving about 1 s.",
    "why": "The cut times hold within 0.1 s but speech does not; a reaction row placed by the audio times starts 2 s late or the hit word runs over it.",
    "status": "candidate",
@@ -9946,7 +9989,7 @@
    ]
   },
   {
-   "id": 423,
+   "id": 425,
    "stage": "qa",
    "rule": "The tone of a HappyWan voice changes from clip to clip also with the same voice samples (bright on a quiet line, without any top on a shouted or a low one): after close_mic.py measure each speaker with scripts/voice_balance.py against the clips the editor approved and move each speaker's span to that balance with one shelf (ffmpeg treble with enable='between(t,a,b)'), before the mix. Keep the ad's reference values in plan.json.",
    "why": "The editor hears a voice that changes colour between two clips of one scene as another microphone.",
@@ -9965,7 +10008,7 @@
    ]
   },
   {
-   "id": 424,
+   "id": 426,
    "stage": "qa",
    "rule": "A small light the model adds beside a prop (a fairy-light dot on the stairs next to the present) is removed in the un-subtitled _TV file by following its bright core from a known frame (the brightest pixel in a 6 px window, frame by frame) and inpainting a 20 px disc cut off on the prop's side; a colour or contrast mask over the area smudges the prop's edge and ribbon. In the next prompts say what the background holds and where the only warm light is ('the staircase is bare: carpet, spindles and handrail only; the one warm light is the glow behind the door glass'). Subtitles: a line with a pause before its hit word gets one caption per part, so the hit word is not on screen before it is spoken.",
    "why": "The first approved clip of the place had no such light; a new light source between two clips is a continuity fault.",
