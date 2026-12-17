@@ -49,6 +49,8 @@ W = lambda kind, msg: warn.append(f"WARN {kind:7s} {msg}")
 
 # ---- timing ------------------------------------------------------------------------------------
 rows = [(float(a), float(b), t) for a, b, t in re.findall(r"^(\d\d\.\d\d)-(\d\d\.\d\d) \|(.*)$", P, re.M)]
+# ---- template leftovers: a prompt built from a template must not carry {...} (C20_GIFTTAG_EN S05: a note sent as "{c.get('note','')}")
+for m in re.findall(r"\{[^{}\n]{0,60}\}", P): W("rules", f"a template leftover is still in the prompt: {m}")
 lt = {int(k): v for k, v in clip.get("line_times", {}).items()}
 for a, b, t in rows:
     m = re.search(r"At (\d\d\.\d\d) (?:\w+ )?(?:says|continues)", t)

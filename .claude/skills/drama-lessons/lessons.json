@@ -1,5 +1,5 @@
 {
- "next_id": 442,
+ "next_id": 445,
  "lessons": [
   {
    "id": 1,
@@ -10456,6 +10456,63 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN L03 kitchen master: a flat dark device at the left end of the oak worktop; the next two stills, with the worktop's objects named and 'no dark device, no scales', came out without it."
+    }
+   ]
+  },
+  {
+   "id": 442,
+   "stage": "prompts",
+   "rule": "Name what is inside every cupboard, shelf or fridge that opens on screen, as plain and unlabelled ('inside every open cupboard only plain unlabelled glass jars of pasta, rice and oats and plain white tins without labels'), and add to RULES that no packaging with printed words or pictures appears anywhere: a location still with closed doors tells the model nothing about what is inside, and it fills open cupboards with branded groceries with readable names. A label that got in is blurred in the edit by its saturation inside the cupboard region (tmp/label_blur.py in C20_GIFTTAG_EN), never left in.",
+   "why": "A real brand name in the picture is a legal and Meta risk, and our ads show no brand but ours.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S05a: the open wall cupboard held a yellow 'Free From Flapjack' bag and a red-labelled jar for 4 s; blurred in 117 frames. S05c to S05e, made after adding the plain contents to BACKGROUNDS and RULES, showed none."
+    }
+   ]
+  },
+  {
+   "id": 443,
+   "stage": "prompts",
+   "rule": "After a story object changes state (a present unwrapped, a glass emptied, a ring taken off), no reference passed to a later clip may still show the old state: the location still with the wrapped present on the table brought the present back in the close shot after it had been torn open. Pass a frame from the clip after the change, or an edit of the still without the object, and write the new state in the prompt (the table holds only the cup and the pouch). Write every state change into plan.json 'continuity' in preflight's format ({who, from, until, text}) so preflight restates it.",
+   "why": "A prop that comes back after it was destroyed breaks the story's logic and is costly to remove in post.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S05e: the gold present reappeared at the edge of the close shot for 3.4 s although S05d had torn it open; the kitchen master with the present was among the references and the prompt did not say it was gone. Painted out by tracking its red ribbon (81 frames); the plan's continuity entries had used keys preflight does not read."
+    }
+   ]
+  },
+  {
+   "id": 444,
+   "stage": "costs",
+   "rule": "A silent HappyWan clip (sound off, no audio) is billed the same 10.55 credits a second as one with sound: price silent inserts and flashbacks like spoken clips.",
+   "why": "Planning silent clips as a saving is wrong on this model.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S05b: 13 s with sound off billed 137.15 credits, exactly 13 x 10.55."
     }
    ]
   }
