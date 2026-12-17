@@ -1,5 +1,5 @@
 {
- "next_id": 427,
+ "next_id": 428,
  "lessons": [
   {
    "id": 1,
@@ -5864,10 +5864,11 @@
    "stage": "prompts",
    "rule": "For 1:1 keep singles at eye level: a medium wide or medium shot 'slightly from below' put the head at the top of the 9:16 frame (eyes 16 to 18 percent, outside 1:1) in three of three clips; 'slightly from above' is safe. A finished shot like that is fixed in the edit by cropping in on the top 62 percent of the frame on the _TV file (eyes move to about 26 percent), then burning the subtitles again.",
    "why": "A low-angle reveal looks heroic in 9:16 but loses the face in the square placement.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_DRESS_EN"
+    "C20_DRESS_EN",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -5875,6 +5876,11 @@
      "date": "2026-12-14",
      "ad": "C20_DRESS_EN",
      "text": "C20_DRESS_EN S08 6.9-9.0 s, S09a 4.3-6.3 s, S09b 2.0-4.5 s, all cropped, 1:1 PASS after"
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S03e: James's single 'slightly below his eye height' put his eyes at 19 percent (outside 1:1) for the whole cruel line; 55 px of headroom with headroom_spans.py before the subtitles fixed it. I planned the low angle for his turn to cold although this lesson warns against it: for a low-angle single give the headroom json from the start."
     }
    ]
   },
@@ -8555,10 +8561,11 @@
    "stage": "prompts",
    "rule": "A medium shot of a standing person puts the eyes at about 22 percent of the frame height, above the 1:1 crop, and the crop then centres on the chest. For the standing lead (the after reveal above all) plan headroom from the start: either frame her as a medium close-up, or give the shot 120 to 140 px of headroom with headroom_spans.py before the subtitles. A speaker who half rises needs about 60 px.",
    "why": "The 1:1 crop cut the lead's forehead on her reveal and showed mostly neckline, which is also the Meta risk of this look.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_NAN_EN"
+    "C20_NAN_EN",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-16",
    "evidence": [
@@ -8566,6 +8573,11 @@
      "date": "2026-12-16",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN S06a1: Claire's two medium shots (frames 47-101, 195-232) had eyes at 22-23 percent; 135 px of headroom put her whole head inside 1:1. Mark half risen: eyes 22 percent, 60 px fixed it. crop_check 1:1 PASS after."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S04a: an eye-level medium shot of standing Sarah and the over-the-shoulder MCU of James had the eyes at 22 and 23 percent, flagged by crop_check; 30 px of headroom on each row passed."
     }
    ]
   },
@@ -9975,7 +9987,7 @@
    "rule": "On HappyWan the second speaker's first word lands about 2.3 to 2.5 s after the cut to him, whatever lead the audio and the row give: place his line in Audio 1 about 2.2 s after the cut (the heard start is then about 0.4 s late, like the first speaker's), end his row 1 s after the planned last word, and start the reaction row there. A pause inside his line grows by about 1.2 s: cut the pause in the line's audio to about 0.7 s when 2 s is wanted on screen. The silence before his first word is cut in the edit at the shot change, leaving about 1 s.",
    "why": "The cut times hold within 0.1 s but speech does not; a reaction row placed by the audio times starts 2 s late or the hit word runs over it.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -9985,16 +9997,21 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN: S03a line placed 0.28 s after the cut was heard 2.33 s after it; S03b line placed 1.2 s after the cut (first word 2.1 s after it, behind a sigh) was heard 2.5 s after it; the pause before 'Maybe five.' was 1.0 s in the audio and 2.2 s in the clip. Sarah's lines started 0.4 s late in both."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN batch of four: with his line placed 2.2 s after the cut James was heard 0.25 s late (S03c), 0.5 s early (S03d), 0.45 s late (S03e) and on time (S04a); every hit line ended 0.5 to 0.9 s before the cut to the reaction row. The pause before 'Before the belly.' was 0.7 s in the audio and 1.5 s in the clip."
     }
    ]
   },
   {
    "id": 425,
    "stage": "qa",
-   "rule": "The tone of a HappyWan voice changes from clip to clip also with the same voice samples (bright on a quiet line, without any top on a shouted or a low one): after close_mic.py measure each speaker with scripts/voice_balance.py against the clips the editor approved and move each speaker's span to that balance with one shelf (ffmpeg treble with enable='between(t,a,b)'), before the mix. Keep the ad's reference values in plan.json.",
+   "rule": "Before changing the tone of a HappyWan voice, measure it on VOWEL frames only with scripts/voice_balance.py (loud frames whose 100 Hz-1 kHz energy is 10 dB or more above 4-12 kHz) against the clips the editor approved: a line full of s and sh sounds reads 10 to 20 dB brighter than the same voice on other words, and a shelf chosen from an all-frames number makes one clip sharp and another dull. Move a speaker's span with one shelf (ffmpeg treble, enable='between(t,a,b)') only when the vowels differ by 5 dB or more; on this ad's six clips they never did (Sarah 3.5-8 kHz -20 to -29 dB, James -17 to -23 dB under 0.5-1 kHz), so no clip needs a shelf. Keep the ad's vowel values in plan.json.",
    "why": "The editor hears a voice that changes colour between two clips of one scene as another microphone.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -10004,7 +10021,15 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S03b: Sarah's 8-12 kHz sat 13 dB under 0.5-1 kHz (approved clips 19 to 28), James's 3.5-8 kHz 18 dB under (approved 5 to 10): Sarah -5 dB from 4 kHz, James +8 dB from 3.5 kHz brought them to -18 and -12."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: my first version of this lesson was wrong. S03b went out with Sarah -5 dB and James +8 dB above 3.5 kHz from an all-frames measurement; S03d ('She's older than me, Sarah') then read 21 dB brighter after a +7 dB shelf because its s sounds took over the loud frames. On vowels all clips already matched; S03b was rebuilt without shelves and sent again."
     }
+   ],
+   "history": [
+    "The tone of a HappyWan voice changes from clip to clip also with the same voice samples (bright on a quiet line, without any top on a shouted or a low one): after close_mic.py measure each speaker with scripts/voice_balance.py against the clips the editor approved and move each speaker's span to that balance with one shelf (ffmpeg treble with enable='between(t,a,b)'), before the mix. Keep the ad's reference values in plan.json."
    ]
   },
   {
@@ -10012,6 +10037,30 @@
    "stage": "qa",
    "rule": "A small light the model adds beside a prop (a fairy-light dot on the stairs next to the present) is removed in the un-subtitled _TV file by following its bright core from a known frame (the brightest pixel in a 6 px window, frame by frame) and inpainting a 20 px disc cut off on the prop's side; a colour or contrast mask over the area smudges the prop's edge and ribbon. In the next prompts say what the background holds and where the only warm light is ('the staircase is bare: carpet, spindles and handrail only; the one warm light is the glow behind the door glass'). Subtitles: a line with a pause before its hit word gets one caption per part, so the hit word is not on screen before it is spoken.",
    "why": "The first approved clip of the place had no such light; a new light source between two clips is a continuity fault.",
+   "status": "candidate",
+   "seen": 2,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S03b: a warm dot beside the present in both of Sarah's shots, not in S03a; painted out over frames 0-131 and 379-394, a soft glow left at the frame edge. subs_tv.py had put 'Probably. Maybe five.' in one caption 2.7 s before the hit word."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S03c, S03d, S03e: with 'the staircase is bare: carpet, spindles and handrail only; the one warm light is the glow behind the door glass' in BACKGROUNDS none of the three clips showed the light again."
+    }
+   ]
+  },
+  {
+   "id": 427,
+   "stage": "costs",
+   "rule": "ElevenLabs voice isolation moved the workspace counter by about 45 to 75 credits per second of clip in three measurements, not the 1,000 credits a minute (17 a second) quoted before: quote 75 credits per second of clip for the cleaning step, read the counter before and after every batch and tell the editor the difference, saying that the counter is shared by the team.",
+   "why": "Three quotes in a row were three to four times too low.",
    "status": "candidate",
    "seen": 1,
    "ads": [
@@ -10022,7 +10071,7 @@
     {
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
-     "text": "C20_GIFTTAG_EN S03b: a warm dot beside the present in both of Sarah's shots, not in S03a; painted out over frames 0-131 and 379-394, a soft glow left at the frame edge. subs_tv.py had put 'Probably. Maybe five.' in one caption 2.7 s before the hit word."
+     "text": "C20_GIFTTAG_EN: S03a 12 s about 860 credits, S03b 18 s 803, the batch S03c, S03d, S03e, S04a (66 s) 4,871; quoted 300, 300 and 1,100."
     }
    ]
   }
