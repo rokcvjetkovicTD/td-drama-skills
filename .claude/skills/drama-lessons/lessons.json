@@ -1,5 +1,5 @@
 {
- "next_id": 478,
+ "next_id": 479,
  "lessons": [
   {
    "id": 1,
@@ -12367,6 +12367,25 @@
      "date": "2026-12-18",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S06, 2026-12-18: the scoop, a tired sip, the latte in a pale sun, a fresher face with a small smile, the wide sunny kitchen in the grey cardigan; right on the first take, cuts within 0.07 s of the rows (1.67, 3.83, 5.21, 7.42 against 1.60, 3.80, 5.20, 7.40), 105.5 credits."
+    }
+   ]
+  },
+  {
+   "id": 478,
+   "stage": "tools",
+   "rule": "After new takes (a recast or a re-record), write the new line times into plan.json (locations[].clips[].line_times and the clip's duration) from the clip's dialogue plan before running preflight: its timing, speaker-on-screen and hit-reaction checks read those times, and stale ones give false warnings and hide real ones.",
+   "why": "With the old takes' times in plan.json, preflight reported a silent row inside a line, a hit with no reaction row and a 14 s clip that was 17 s, all false.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S02-S05 v2 (James recast to Arthur), 2026-12-18: 9 timing and emotion warnings disappeared once the v2 dialogue times were written into plan.json; S05 then passed preflight."
     }
    ]
   }
