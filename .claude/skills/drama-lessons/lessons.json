@@ -1,5 +1,5 @@
 {
- "next_id": 458,
+ "next_id": 459,
  "lessons": [
   {
    "id": 1,
@@ -10114,10 +10114,10 @@
   {
    "id": 427,
    "stage": "costs",
-   "rule": "The ElevenLabs workspace counter is shared by the team: a reading before and after a step shows our use only while nobody else generates. Quote from the price list (eleven_v3 takes 0.5 credit per character, voice isolation 1,000 credits per minute of audio), read the counter before and after every batch, and report the difference as an upper bound, saying that it is shared; never turn one large reading into a new price.",
+   "rule": "The ElevenLabs workspace counter is shared by the team: a reading before and after a step shows our use only while nobody else generates. Quote from the price list (eleven_v3 takes 0.5 credit per character, voice isolation 1,000 credits per minute of audio, a sound effect with a set duration 40 credits per second), read the counter before and a few minutes after every batch (right after a sound effect it had not moved yet), and report the difference as an upper bound, saying that it is shared; never turn one large or small reading into a new price.",
    "why": "Three quotes in a row were three to four times too low.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -10132,10 +10132,17 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN: my first version of this lesson (75 credits per second of isolation) was wrong. Three readings during the afternoon were three to four times the quote (860, 803 and 4,871 credits), but a quiet reading in the evening gave 269 credits for a 190-character take plus 11 s of isolation, exactly the price list. The large readings held other people's use."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN kitchen room tone, 2026-12-18: one 22 s sound effect quoted at 880 credits from the price list (40 per second); the counter rose by 220 and stayed there (read right after and again 10 minutes later). The quote stays the price list; the reading is reported beside it."
     }
    ],
    "history": [
-    "ElevenLabs voice isolation moved the workspace counter by about 45 to 75 credits per second of clip in three measurements, not the 1,000 credits a minute (17 a second) quoted before: quote 75 credits per second of clip for the cleaning step, read the counter before and after every batch and tell the editor the difference, saying that the counter is shared by the team."
+    "ElevenLabs voice isolation moved the workspace counter by about 45 to 75 credits per second of clip in three measurements, not the 1,000 credits a minute (17 a second) quoted before: quote 75 credits per second of clip for the cleaning step, read the counter before and after every batch and tell the editor the difference, saying that the counter is shared by the team.",
+    "The ElevenLabs workspace counter is shared by the team: a reading before and after a step shows our use only while nobody else generates. Quote from the price list (eleven_v3 takes 0.5 credit per character, voice isolation 1,000 credits per minute of audio), read the counter before and after every batch, and report the difference as an upper bound, saying that it is shared; never turn one large reading into a new price.",
+    "The ElevenLabs workspace counter is shared by the team: a reading before and after a step shows our use only while nobody else generates. Quote from the price list (eleven_v3 takes 0.5 credit per character, voice isolation 1,000 credits per minute of audio, a sound effect with a set duration 40 credits per second), read the counter before and after every batch, and report the difference as an upper bound, saying that it is shared; never turn one large or small reading into a new price."
    ]
   },
   {
@@ -10786,6 +10793,25 @@
    ],
    "history": [
     "Never join clips with ffmpeg's concat demuxer (-f concat) when their sound differs in sample rate or channels: a 44.1 kHz part (a silent picture given anullsrc=r=44100) among 48 kHz clips is decoded as 48 kHz, its sound shrinks by 8 percent, and every clip after it speaks early by 8 percent of that part's length, although each clip on its own is in sync. Build scene sequences and rough cuts with roughcut.py (assemble_sync.py decodes every clip's sound at 48 kHz and places it by its frames), or give every part the same sound (-ar 48000 -ac 1) before the join; then cross-correlate each clip's own sound with the joined file at its start time: under 40 ms at every clip, not only the first."
+   ]
+  },
+  {
+   "id": 458,
+   "stage": "edit",
+   "rule": "A room tone from ElevenLabs (el_sfx.py) is high-passed at 80 Hz (4 poles) before it is levelled: a 'quiet kitchen' tone came out with 72 percent of its energy under 40 Hz, rumble that no phone plays, that inflated its level and cost 0.4 dB of peak headroom (the mix peaked at -1.2 dBFS). Then set it 25 LU (quiet room) to 22 LU (street, cafe) under the scene's voice track in LUFS, loop it with 1.5 s crossfades, lay it clean as a mix_bed.py sting at 0 dB (a bed that is never ducked), and only under the place's own shots: out over 0.5 s at a cut to a flashback or another place, back in with the shot that returns. mix_bed.py's 'at least n dB under the voice' line then counts music, stings and room tone together: read the music alone from a run without them (at least 15 dB).",
+   "why": "The new rule asks every scene for the place's bed (R45, process.md 7 Levels); without the high-pass the inaudible rumble would set the level and the peak, and the editor reviews on headphones, where rumble reads as pressure, not as a room.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN kitchen v4: raw room tone -46.4 LUFS, peak -30.8, 72 percent under 40 Hz; high-passed it measured -55.0 LUFS and was lifted 11.6 dB to -43.5 against the voice at -18.4; mix -16.4 LUFS, peak -1.8 with the usual limiter, dead air 0.4 -> 0.0 percent, the silent reveal unchanged (32.5 percent 200 Hz-2 kHz, 0.01 percent above 2 kHz), the quiet ends 0.14-0.31 percent above 2 kHz; the bed line read 14.9 dB (11.2 before the high-pass) with the music alone at 15.9."
+    }
    ]
   }
  ]
