@@ -6,8 +6,8 @@
 3. Right after: `scripts/save_lessons.sh "<AD_CODE>: <what was learned>"` → commit + push to `main`.
    - Push refused → the script pushes `lessons/<AD_CODE>`; the editor merges the pull request on GitHub.
 4. Standing step 10 (end of the ad): every lesson of the ad is saved and pushed before the report.
-5. Every second ad: confirmed lessons are folded into the rulebook or a reference file and retired as merged;
-   that is one commit, `fold: L.. into R..`.
+5. At the end of every ad: confirmed lessons are folded into the rulebook or a reference file and retired as merged,
+   and tool notes move into `reference/tools.md`; that is one commit, `fold: L.. into R..`.
 6. `scripts/lint_skill.py` (run by `save_lessons.sh`, or by hand with `--info`) lists every pointer that no longer
    points anywhere after a fold, a rename or a retired test: a rule, lesson, script, section or test that is named
    but gone, and a stage the stage card cannot fill.

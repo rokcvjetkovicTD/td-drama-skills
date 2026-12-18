@@ -102,6 +102,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `reference/animated.md` | Animated dramas (3D animated feature-film look) |
 | `reference/blocking_template.md` | Location plan: space, cameras, movement, shots (one file per location visit) |
 | `reference/craft.md` | Craft: hook, characters, shots, light, performance, prompt fixes, rhythm, review, the look of one ad |
+| `reference/models.md` | Video models: which one, how its call looks, how it behaves |
 | `reference/overrides.md` | Overrides: every team line this skill replaces |
 | `reference/process.md` | Process: figures, sources, references, Blender sets, reference videos, coverage, edit, tool fixes |
 | `reference/product_and_policy.md` | Product, Meta policy and filter rules |

@@ -154,7 +154,9 @@ conversation is two people talking to each other: face to face, covered in over-
 two-shots, never both side by side towards the camera with one lecturing into the lens; the speaker's own singles
 stay for the lines about the product, with the other person kept in the scene through reactions (L255). At a
 worktop, counter or desk against a wall or window, LAYOUT names the room side and puts the person on it with the
-worktop between her and the wall; check the first frame (L194).
+worktop between her and the wall; check the first frame (L194). Every person stands on visible ground, and whatever they
+stand at or lean on is whole in the wide (its own 9:16 reference, process.md 3); when the first approved clip of a
+location shows another layout, that clip becomes the layout (process.md 6).
 
 Composition: one focal point per shot; the product wins it in its shot, with the gaze, hands and head turned to the
 bag on its line. Centred for the product and the result, off-centre and tighter for the hook and the problem. One
@@ -337,6 +339,20 @@ Realism words: "real tears, wet eyes with red rims, natural skin". Not "rosy flu
 A stoic, flat or grimacing reaction at a hit is a visual fail: try the edit (hold, push-in, another take's moment),
 then regenerate with stronger physical wording (cap 2).
 
+Voices (R14): shortlist only professional (PVC) library voices in the market language, two or more per character, and
+measure every existing preview first for defects only (music, other voices, a steady tone, heavy noise, clipping, a
+voice so high that it squeaks: scripts/voice_studio.py prints them). Never rank by how dry or clean a preview is (that
+puts narrator and advertising voices on top): an on-screen character is cast only from natural, conversational
+voices. Keep pitch apart for characters who share scenes. For the transforming lead offer at least one bright,
+appealing voice; the editor picks it over a lower, warmer one. An older man sounds mature, masculine and decisive, with
+clear, clean diction, never generic or young (editor 2026-12-18).
+
+Takes (R16): ElevenLabs v3 drops half sentences in long lines and swallows an interjection right after a tag like
+[scoffs]: put [pause] inside long lines and write an interjection after a plain emotion tag. Transcribe every line with
+cov under 0.9 on its own (medium model). Coffee 2.0 is always spoken "Coffee two point oh": check the last word of
+every spoken name (product_and_policy.md 3). Hiss baked into a voice is not removed by ffmpeg afftdn; audio isolation
+(voice_iso.py) removes it, so every take is cleaned before it becomes Audio 1 (L430).
+
 ## 6. Prompt fixes by problem (the toolbox)
 Open before the pilot and every regeneration. Ideas from two public Seedance skills and the course, added inside the
 template's blocks, never as a new structure. Say in one line when one drives a decision; record the result.
@@ -382,6 +398,10 @@ lens or director names; video-to-video edits of a reference.
 - Every cut changes size, angle, place or action; never the same SETUP twice in a row. Cut on stressed words; the
   product appears on its word.
 - Short shots at the hook, longer holds on the product and the end. A row over about 7 s stalls: change size at a pause.
+- The speaker's row ends 0.5 s after the last word ("the next shot starts only after the last syllable", R20).
+- Last words running up to about 0.6 s over a silent insert of a hand or the product are an L-cut, not an automatic
+  regeneration: show it with the times and the priced options. Product and ingredient inserts the brief asks for while
+  a character names them may run 1 to 2 s as voice-over cutaways, the speaker back for the line's last words (R20).
 - Hard cut by default; smash cut for the hook and the turn; a match cut for the transformation (the after reveal in the
   same setup and pose as a before shot); J and L cuts between scenes. A half-second silence before the turn.
 
@@ -417,6 +437,12 @@ Every clip after checklist 6 and every rough cut, one craft at a time:
 | Rhythm | cuts on words, no two similar shots in a row, a close first frame |
 | Sound | voice clear, effects audible, a silence before the turn |
 | Hook and hold | the three hold checks (section 1) |
+
+1:1 and voices (R25, overrides.md O18): every subtitle sits inside 1:1 (21.9 to 78.1 percent of the height) and 4:5, or
+is moved up before the clip is shown; a speaker's eyes or chin outside 1:1 (crop_check.py clips/<id>.mp4 1:1) is a
+visual fail. Speakers' close shots are MCU (never a face-filling CU), singles MWS, generous headroom in FRAMING without
+square or safe-zone words. voice_check.py: listen to any speaker over 12 percent and compare a character across clips;
+measure each speaker's loudness and lift a quiet one with a voice-only gain (process.md 8).
 
 ## 9. The look of one ad (R46)
 Where it comes from: how directors of photography work. They agree on a few rules for one film before the first shot,

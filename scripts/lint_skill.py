@@ -75,7 +75,7 @@ imported = {m + ".py" for x in ours if x.endswith(".py")
 unnamed = sorted(x for x in ours if x not in named and x not in lesson_text and x not in imported)
 
 # ---- sections ---------------------------------------------------------------------------------------
-for f in ("craft", "process", "product_and_policy", "blocking_template", "animated"):
+for f in ("craft", "process", "product_and_policy", "blocking_template", "animated", "models"):
     path = os.path.join(S, "reference", f + ".md")
     if not os.path.exists(path): continue
     secs = set(re.findall(r"^## (\d+)\.", rd(path), re.M))

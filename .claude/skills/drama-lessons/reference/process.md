@@ -33,6 +33,8 @@ Built on 7 Dec 2026 from the AI CC meeting of 4 Dec 2026 and the cost, source an
   shows each view beside its still). A close single's start frame comes from that person's sheet and at most the
   plate behind them, never from the wide master (start text). Passing the master plus words for close setups (L105)
   is retired.
+- An empty grey view means the model invents the background: every setup's still has the set built behind the person
+  (R23). A later state always wins: no reference shows a prop, a garment or a place in an older state (L444, L446).
 - Rooms under about 3 x 3 m and exteriors fail as 16:9 masters: make those views as 9:16 setup images (L103).
 - Fallback without a Blender set: `scripts/ref_crops.py blocking/<Lxx>_setups.json locations/<Lxx>_master.png` cuts
   9:16 references; a crop under 900 px tall is too soft, so make that view as an edit of the crop.
@@ -68,6 +70,13 @@ backlight, crossed lines, wrong gaze, a camera moved because the room is small).
   wall cabinets, kettle, fruit bowl, table and chairs), or it renders as an empty rental flat. A celebration table is
   in use: wine with blank labels, glasses partly filled, used plates, finger food, a cheese board, bread, flowers,
   candles in small lanterns, gifts and cards; never a bare cloth with only the cake.
+- Every object answers who put it there and why now: story props are in their story state, nothing decorative the
+  brief does not need, no light source the brief does not name (craft.md 4); furniture and props are used as real
+  people use them, never placed symbolically to illustrate a line (R11).
+- Logic in every still (R12; the LOGIC line in every still prompt): doors fully closed or clearly open, light only
+  from a visible source, every object in one clear state. One house shares walls, floors, woodwork and doors (pass
+  another room's still: "same house, a new view"); plain ceilings, no photos with strangers' faces, outside things only
+  where they can be seen. Zoom on doors, lamps, edges, text and bent wall surfaces before approving.
 - Run from the ad folder: `python3 "<this skill's folder>/scripts/blender_set.py" blocking/<Lxx>_setups.json`
   (`--quick` while blocking). Fix every WARN. When the editor moves things in `blocking/<Lxx>_set.blend`, copy the
   positions back (or give a setup "cam" and "aim").
@@ -139,6 +148,13 @@ drives the editor's open Blender and is only for adjusting a built set live and 
 - State changes are written once in plan.json `"continuity"`: `[{"who": "Maria", "from": "S03", "until": "S05",
   "text": "her glasses are off"}]` (until is optional). preflight warns when a clip in that range does not say it:
   video models forget a dropped pair of glasses or a handed-over bag between clips unless every prompt states it.
+- The states at every cut (where each person stands and whom they face, what is in their hands, what they wear down
+  to gloves and glasses, the set pieces) are written in plan.json "states" and checked by scene_check.py pre (R23).
+- A clip that continues a conversation opens exactly on the last frame of the clip before it: nobody walks in again,
+  and a push-in moves only the camera (editor 2026-12-18, L468).
+- Movable props are planned in plan.json "props" before any generation: where each one is, who holds it, and the one
+  action on screen that moves it; between cuts nothing appears, disappears or moves without that action (editor
+  2026-12-18, L467).
 - When the first approved clip of a location shows a layout that differs from the blocking (sides, who stands where),
   the clip becomes the layout: rewrite LAYOUT and the setups file from it, extract its frames as references, and fix
   earlier clips the cheap way (a short clip regenerated mirrored, a stray background person cropped) instead of
@@ -215,6 +231,23 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   same sound chain. When a new rule or start text would change the sound of approved clips, show one approved clip old
   and new side by side and let the editor choose; a yes to a paid step is not a yes to replacing approved sound (L376).
 
+### Voice chain (R45)
+- One chain per ad, chosen by ear on the pilot with the listening ladder (take, raw clip, isolated, finished; L453) and
+  written in plan.json "voice_chain": the clip's own generated voice (HappyWan re-performs the take; the take is the
+  guide and is never laid over the mouths), cleaned with voice isolation, then either the team's TV dialogue treatment
+  ("tv") or scripts/close_mic.py ("close", the editor's close studio sound, 2026-12-17), never both.
+- After isolation only the sounds the model invented at speech level are muted; the breaths next to a line stay (L408).
+- The scene's bed (room tone or the place's ambience, then foley) is laid after the treatment, clean and never
+  amplified, at the levels below: a bed mixed in before the compressor pumps up into hiss (L351), and a clip without
+  one is dead air and reads as a dub (L453). No clip is reviewed dry: finish_wan.sh takes the bed from plan.json
+  "sound". A voice heard from a distance (a wide, a shout across a street) gets distance in level and air.
+- Voice samples follow the editor's choice for the ad, asked at the pilot (L435 with a cast sample from the first
+  clip; L407 without one at a first appearance).
+- `scripts/finish_wan.sh` does all of it and ends with scene_check.py clip (end beat, shot lengths, speech
+  naturalness, dead air). The editor listens on headphones: a meter or a transcript cannot approve a voice. When the
+  editor says a voice is not okay, propose Auphonic on the voices layer and wait (L454); no cleaner is run on finished
+  voices unasked.
+
 ### Levels (one table for every mix; R45, R31)
 Every other level in these files points here (cleanup 2026-12-18: four different numbers for the bed had grown in).
 
@@ -248,7 +281,9 @@ Sources: the team's sound_and_edit.md (bed and effects), L326 (music), L453 (dea
 
 ## 8. Tool fixes (read only when a tool fails)
 - Word repair ladder (R27; editor, 2026-12-16: the start text's order, never ElevenLabs audio over a generated
-  mouth), each repair inaudible.
+  mouth), each repair inaudible. Accept small deviations that do not hurt the story; a self-review list holds the
+  candidates, and the editor sees the place before any paid fix. Voice-over with every mouth closed (the narrator) may
+  be the dry ElevenLabs take laid whole (L290, overrides.md O21).
   - On-screen speech: (1) a cut; (2) a word wrong by one sound (verladen for verlassen) or with a missing or wrong
     ending (Face-li for Facelift): rebuild it from the same speaker's own sounds in the same clip with
     `scripts/phoneme_fix.py` (demucs stems of the raw clip, donor = the same sound between the same vowels, 10 ms
