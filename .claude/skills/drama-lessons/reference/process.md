@@ -133,8 +133,11 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   the product moment); write `ref/details.md`: framing, light and time of day, wardrobe, props, how the conflict is
   shown, pacing and cuts.
 - Then `ref/improve.md`: three to five concrete ways ours will be better, checked against craft.md section 1.
-- The reference sets people types, places and feel; our blocking and editing rules decide the shots. Never copy
-  shots (team decision log: "our own version, not a copy"); if an editor asks for the same shots, point to it.
+- The reference sets people types, places and feel; our blocking and editing rules decide the shots. How closely the
+  shots follow the reference (the hook shot by shot, or more) is the editor's choice, asked once at stage 0 when the
+  brief asks to follow the original, and recorded for the ad (editor 2026-12-17 and 2026-12-18, L379; overrides.md
+  O22). Never taken: a frame or a likeness of a reference person, the actors' names, the reference's brand, product,
+  logos or text (drama-ad Never).
 - Cut every reference place frame so no person is in it before using it as a style input; where people fill every
   shot, describe the place in words.
 
@@ -194,8 +197,8 @@ drives the editor's open Blender and is only for adjusting a built set live and 
 - Engagement cut without asking, picture and edit only: trim silences before first words (the video model often
   starts a line late, models.md 2 and 3), tighten gaps that are not dramatic pauses, drop dragging tails, cut on
   words, start shots on a closer moment, reorder shots inside a scene. Never script words, never faster speech. Say in one line what was cut.
-- Music source: ElevenLabs Music (editor, 2026-12-14, R31), made after picture lock, priced and asked before
-  generating (recipe below, L208). Any other source (Meta Sound Collection, a business licence such as Epidemic Sound
+- Music source: ElevenLabs Music (editor, 2026-12-14, R31), the full music made after picture lock and a short
+  sketch under the pilot (L323), each priced and asked before generating (recipe below, L208). Any other source (Meta Sound Collection, a business licence such as Epidemic Sound
   Business or Artlist Max Business, ACE-Step) only with the editor's yes. Never YouTube, TikTok sounds or unlicensed
   tracks.
 - Write `music_cues.json` after picture lock either way (a lift under the hook, a low bed under the problem, warm
@@ -243,8 +246,12 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   amplified, at the levels below: a bed mixed in before the compressor pumps up into hiss (L351), and a clip without
   one is dead air and reads as a dub (L453). No clip is reviewed dry: finish_wan.sh takes the bed from plan.json
   "sound". A voice heard from a distance (a wide, a shout across a street) gets distance in level and air.
-- Voice samples follow the editor's choice for the ad, asked at the pilot (L435 with a cast sample from the first
-  clip; L407 without one at a first appearance).
+- Voice samples: every speaker gets a 5 to 6 s clean sample of the cast voice (the voice-isolated ElevenLabs line of
+  that character) as Audio 2 or 3 from the first clip on, also at a first appearance, unless the editor says otherwise
+  at the pilot; after an approved clip the sample may come from that clip, as the start text says (editor 2026-12-18,
+  L435, L428).
+- Voice-over gets the ad's voice chain like every other voice, unless the narrator is the dry ElevenLabs take laid
+  whole (L290, overrides.md O21; editor 2026-12-18, L481).
 - `scripts/finish_wan.sh` does all of it and ends with scene_check.py clip (end beat, shot lengths, speech
   naturalness, dead air). The editor listens on headphones: a meter or a transcript cannot approve a voice. When the
   editor says a voice is not okay, propose Auphonic on the voices layer and wait (L454); no cleaner is run on finished
@@ -298,7 +305,9 @@ Sources: the team's sound_and_edit.md (bed and effects), L326 (music), L453 (dea
     `scripts/consonant_patch.py` (L132); a whole word with `scripts/patch_match.py` (voice EQ from the speaker's
     lines in the clip against the take, brightness pulled to the replaced word, pitch shifted to it by at most 2
     semitones, then wordpatch_at): ElevenLabs words are about 7 to 8 dB brighter above 3 kHz and at another pitch
-    (L130); a word the model left out, with silence where it belongs, with `scripts/insert_word.py`.
+    (L130); a word the model left out, with silence where it belongs, with `scripts/insert_word.py`. A swapped word
+    may be fitted to the length of its slot within the tools' fit limits; the speed of a line or a voice is never
+    changed (R30, start text; editor 2026-12-18, L480).
   - After any repair: a tight transcription, and pitch and level compared with the original word; measure the first
     vowel of a repaired word against the word before it, not only the median of the word (L142).
 - A short line the model speaks much faster than the take, its mouth not on screen (R27): record the line again at

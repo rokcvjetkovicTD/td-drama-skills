@@ -92,10 +92,11 @@ with few buyers means check the hold; record the change and the new number as a 
   least as wide (a pear), never a forward dome over slim legs. A dome on the sheet comes back in every full-body shot
   and cannot be edited out of a frame: fix the sheet, with a body reference photo from the editor if words do not hold
   (L180).
-- **The mid look** (L11, L93): a gradual change gets before, mid and after sheets. Default mid: a Seedream edit of the
-  approved before sheet as the only image; hips, thighs, back and the soft low stomach stay; only the face a little
-  slimmer, the arms a little thinner, a new top. Never thin everywhere with the stomach unchanged (it read as
-  pregnant). Option the editor may pick (L63): after a more glamorous redo, the earlier softer after becomes the mid.
+- **The mid look** (L11, L93, L341): a gradual change gets before, mid and after sheets. The mid is made fresh from the
+  layout, the before face crop as identity and the after face crop as the direction, about a third of the way there: a
+  visibly younger, less puffy face (eyes open, jaw and chin showing) and a slightly slimmer figure, the after still a
+  shock; an edit of the before sheet barely moves the face (editor 2026-12-18, L341). Never thin everywhere with the
+  stomach unchanged (it read as pregnant, L93). Option the editor may pick (L63): after a more glamorous redo, the earlier softer after becomes the mid.
 - Wardrobe by story day (editor, L126): every new day of the story and every special activity (sport, sleep, party,
   cooking) gets its own outfit variant; scenes of the same day without one keep the outfit. Write the wardrobe table
   (day, clips, outfit per character) at stage 1 and make all variants at stage 2, before any clip, for every
@@ -140,7 +141,9 @@ the lens only crops. shot_spec.py does the arithmetic and writes the SETUP lines
 - The template's LOOK ("shallow depth of field") and FRAMING sizes stay unchanged; shot_spec's SETUP line wins for its
   own shot (WS deep focus, CU, INSERT, 85 mm). Record the first result as a lesson.
 - Angle: eye level by default ("camera at <Name>'s eye height"); slightly high ("camera slightly above ... looking
-  slightly down") for the before lead under attack; slightly low for the after reveal and the antagonist's power. No
+  slightly down") for the before lead under attack; slightly low only in an MWS or wider, for the after reveal and the
+  antagonist's power: in a single (MS and closer) "slightly from below" put the eyes at 16 to 19 percent, outside 1:1,
+  every time, so singles stay at eye level or slightly above (editor 2026-12-18, L239). No
   bird's eye, worm's eye or dutch angle; top-down only for an INSERT of the preparation.
 
 Staging, one rule: side by side needs MWS or wider, face to face in profile a WS. Stage a conversation on a shallow
@@ -187,7 +190,7 @@ reaction (slow push-in, fast push-in, or a named hold); every reveal (the after 
 the doorway) has one. Contrast makes a move land: alternate moving and held rows, and keep the strongest move for the
 strongest beat. Plan a movement arc per act, as for colour: the problem creeps (slow push-ins, slightly high, the
 lead small in wider frames), the turn brings the first steady pull-back or slide, the result moves with her (lead,
-tilt up, slow push-in on the after face, slightly low). preflight warns when a clip or a hit has no intention.
+tilt up, slow push-in on the after face, at eye level in a single). preflight warns when a clip or a hit has no intention.
 
 Wording in the prompt (one move per shot, written as a timed event):
 - One move per storyboard row; never two moves in one row. A compound move becomes two rows in sequence.
@@ -250,7 +253,7 @@ Focus pull (rack_focus): the focus moves from one subject to another inside one 
 | The lead takes the hit | MS or MCU 85 mm, slightly high, 4:1 light | fast push-in to MCU, or slow push-in on the silent reaction |
 | The attacker leaves | MWS 35 mm, the lead small in the room | slow pull-back |
 | The decision | MS 85 mm | slow push-in to MCU, or rack focus from the product to her face |
-| The after reveal | MS, then MCU 85 mm (CU only while she is silent), slightly low, soft 2:1 warm light | lead, or an MCU from the first frame with the cup just below her chin, then slow push-in (L374) |
+| The after reveal | MS, then MCU 85 mm (CU only while she is silent), at eye level (slightly low only in a wider frame, L239), soft 2:1 warm light | lead, or an MCU from the first frame with the cup just below her chin, then slow push-in (L374) |
 | The product | INSERT 100 mm, front side, real size, soft light | slow slide or slow push-in |
 
 Shot Builder (`assets/shot_builder.html`) stays unchanged: for a picture, serve it locally, run the object
@@ -339,8 +342,11 @@ A stoic, flat or grimacing reaction at a hit is a visual fail: try the edit (hol
 then regenerate with stronger physical wording (cap 2).
 
 Voices (R14): shortlist only professional (PVC) library voices in the market language, two or more per character, and
-measure every existing preview first for defects only (music, other voices, a steady tone, heavy noise, clipping, a
-voice so high that it squeaks: scripts/voice_studio.py prints them). Never rank by how dry or clean a preview is (that
+measure every existing preview first: voice_studio.py's defects (music, other voices, a steady tone, heavy noise,
+clipping, a voice so high that it squeaks) exclude a voice, while its band and length limits only mark a preview to
+hear first (as gates they removed all 33 suitable voices of one pool, L455). Never cast a voice sold as husky, raspy,
+hoarse, gravelly or smoky: it crackled in every take, also after isolation; play the editor a short excerpt of each
+newly cast voice from its first take before the full set is recorded (editor 2026-12-18, L431). Never rank by how dry or clean a preview is (that
 puts narrator and advertising voices on top): an on-screen character is cast only from natural, conversational
 voices. Keep pitch apart for characters who share scenes. For the transforming lead offer at least one bright,
 appealing voice; the editor picks it over a lower, warmer one. An older man sounds mature, masculine and decisive, with
@@ -350,7 +356,11 @@ Takes (R16): ElevenLabs v3 drops half sentences in long lines and swallows an in
 [scoffs]: put [pause] inside long lines and write an interjection after a plain emotion tag. Transcribe every line with
 cov under 0.9 on its own (medium model). Coffee 2.0 is always spoken "Coffee two point oh": check the last word of
 every spoken name (product_and_policy.md 3). Hiss baked into a voice is not removed by ffmpeg afftdn; audio isolation
-(voice_iso.py) removes it, so every take is cleaned before it becomes Audio 1 (L430).
+(voice_iso.py) removes it, so every take is cleaned before it becomes Audio 1 (L430). After every take measure each
+speaker's pitch (take_pitch.py) against the same speaker's earlier takes, like with like: calm lines with calm lines,
+hurt lines with hurt lines. A calm line more than 20 percent apart is re-recorded with plainer tags ("quiet, tired,
+hurt", "flat", "guarded"); hurt lines keep their crying, breaking or shaking tags (R15). After the clips,
+voice_continuity.py runs over the cut list (editor 2026-12-18, L307, L318).
 
 ## 6. Prompt fixes by problem (the toolbox)
 Open before the pilot and every regeneration. Ideas from two public Seedance skills and the course, added inside the
@@ -376,6 +386,7 @@ the set and the named people". The model still cut 0.55 s early (0.9 s without t
 | Lens words ignored | field of view in degrees: 47 medium, 29 bust, 18 portrait (untested) |
 | Melted hands, plastic skin | simple grips or a cut; "natural skin texture" |
 | Hands reach for an object they should keep off | give the hands their own part of the frame in positive words ("the left hand works only in the left fifth of the frame; the middle three fifths show only ..."), and stop naming the object they must avoid; a place outside the frame cannot hold them (L211) |
+| A hand-over of an object | the hands never touch (editor 2026-12-16): the giver carries it from below, the receiver grips its upright sides high up and lifts it off her palms, and she slides her hands out only after he holds it; the times of each phase in KEY PROP, and "holding hands, hands touching, interlocked fingers, the object changing size" in the negative prompt. After two failures the object is put down and picked up (editor 2026-12-18, L372, L422) |
 | Slow-motion drift | "real-time speed, natural pace" |
 | A hard word comes out wrong (the video model re-voices the take) | in DIALOGUE, a pronunciation note without quotes (a word in quotes outside the quoted line gets spoken, start text): a tiny pause of 0.2 seconds just before the word cortisol, spoken as KOR-ti-sol, stress on KOR, calm pace. Phonetics only in that note, the quoted line keeps the spelling; no brisk pace in that note. Then check the word alone and for a doubled word (tested by a colleague on cortisol, belly, drainage, Rhodiola, Reishi; the phonetic note without the pause failed at a brisk pace). Numbers and the product name are written in the quote as spoken ("Coffee Two Point Oh"); the pouch print keeps its spelling in KEY PROP (L405, start text) |
 | A clip must open exactly on a frame (continuity from the last clip, a fixed product hold) | pass the still as a reference image and write "The shot opens exactly on @imageN" (tested by a colleague; untested for us) |
@@ -401,8 +412,13 @@ lens or director names; video-to-video edits of a reference.
 - Last words running up to about 0.6 s over a silent insert of a hand or the product are an L-cut, not an automatic
   regeneration: show it with the times and the priced options. Product and ingredient inserts the brief asks for while
   a character names them may run 1 to 2 s as voice-over cutaways, the speaker back for the line's last words (R20).
-- Hard cut by default; smash cut for the hook and the turn; a match cut for the transformation (the after reveal in the
-  same setup and pose as a before shot); J and L cuts between scenes. A half-second silence before the turn.
+- Inside a scene a hard cut by default; smash cut for the hook and the turn; a match cut for the transformation (the
+  after reveal in the same setup and pose as a before shot). A half-second silence before the turn.
+- Between scenes (a new place or time) a cinematic transition planned at stage 1: a match cut on an action that crosses
+  into the next place, a cut through a closing and opening door, a dip to black with a title card, or a dissolve
+  through out-of-focus lights, each with a whoosh or sting, and J and L cuts in the sound. A clip that continues an
+  action starts on the last frame of the clip before, with the same screen side, eyeline, hand and stage of the
+  movement (editor 2026-12-17 and 2026-12-18, L411).
 
 Cold open (L50): move the hook line's shot to the front and end it on a short freeze while her last syllable plays,
 with a boom sting; then a 4-frame white flash with a whoosh into the chronological start. The hook scene plays again
@@ -410,9 +426,11 @@ in full at its place in the story, right after the scene that leads to it, so th
 stayed for the hook gets the whole moment and its aftermath; in the edit list the hook and the replay are two entries
 of the same clip (editor, L159). Joins between clips follow R41 (process.md 7).
 
-Effects: stings on reveals, cruel lines and decisions; whooshes only on cold-open and flash transitions; under tense
-scenes a low drone or sound-effect bed; music only from ElevenLabs Music after picture lock, priced and asked first
-(R31); push-ins, freezes and flash cuts made
+Effects: stings on reveals, cruel lines and decisions; whooshes on cold-open, flash and scene transitions; under tense
+scenes a low drone or sound-effect bed. Dramatic music from ElevenLabs Music follows every beat (light before the hit,
+a hard dark turn on the reveal, aching strings under the hurt, a build under the rage, a hard stop on the cut): a short
+sketch under the pilot, the full music after picture lock, each priced and asked first (editor, R31, L323); push-ins,
+freezes and flash cuts made
 in the edit. Sounds from drama-ad's el_sfx.py, kept in `sfx/`, listed in the edit list.
 
 Tension is made with clean pitched sound, never noise: in a reveal, a silent reaction or a held look lay no rustle,

@@ -1,5 +1,5 @@
 {
- "next_id": 480,
+ "next_id": 482,
  "lessons": [
   {
    "id": 1,
@@ -2437,7 +2437,7 @@
    "stage": "characters",
    "rule": "Make the dieting mid look as a Seedream EDIT of the approved before sheet (only image), not a new sheet: keep the hips, thighs, broad back and the soft low stomach exactly as before, make only the face a little slimmer (less double chin) and the arms a little thinner, and change the top. Never describe the mid as thin everywhere with the stomach unchanged.",
    "why": "A slim body with one remaining stomach reads as pregnant, and a fresh sheet also drifts the face away from the lead",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TAILLE_DE"
@@ -2448,6 +2448,11 @@
      "date": "2026-12-07",
      "ad": "C20_TAILLE_DE",
      "text": "C20_TAILLE_DE Maria_mid_t1 (fresh sheet from the face crop, 'face and arms thin, stomach unchanged'): slim legs and hips plus a round stomach looked pregnant and the face no longer matched; rejected"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: superseded by L341 (editor 2026-12-18): the mid is made fresh; its warning (never thin everywhere with the stomach unchanged) is in craft.md 2"
     }
    ]
   },
@@ -6204,7 +6209,7 @@
    "stage": "prompts",
    "rule": "For 1:1 keep singles at eye level: a medium wide or medium shot 'slightly from below' put the head at the top of the 9:16 frame (eyes 16 to 18 percent, outside 1:1) in three of three clips; 'slightly from above' is safe. A finished shot like that is fixed in the edit by cropping in on the top 62 percent of the frame on the _TV file (eyes move to about 26 percent), then burning the subtitles again.",
    "why": "A low-angle reveal looks heroic in 9:16 but loses the face in the square placement.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_DRESS_EN",
@@ -6221,6 +6226,16 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S03e: James's single 'slightly below his eye height' put his eyes at 19 percent (outside 1:1) for the whole cruel line; 55 px of headroom with headroom_spans.py before the subtitles fixed it. I planned the low angle for his turn to cold although this lesson warns against it: for a low-angle single give the headroom json from the start."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "editor: editor 2026-12-18: 'Sprejmi vsa priporočila' (the 13 recommendations on the conflicts between lessons and rules); recommendation 8: slightly low only in an MWS or wider, singles at eye level"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: merged into craft.md 3 (Angle, the movement arc, the after reveal row) (editor 2026-12-18)"
     }
    ]
   },
@@ -8056,7 +8071,7 @@
    "stage": "dialogue",
    "rule": "After every ElevenLabs take, measure each speaker's pitch (take_pitch.py) and compare it with the same speaker in the earlier takes; more than 20 percent apart, re-record with plainer tags. Tags such as 'voice cracking', 'fighting tears', 'defensive, sniffing' push a woman's voice far up; 'quiet, tired, hurt', 'flat', 'guarded' keep it in her normal range. After finishing the clips run voice_continuity.py over the cut list.",
    "why": "eleven_v3 performs the tags with pitch: the same voice id sounded like another woman from one take to the next, and voice_check.py cannot see it because it compares a clip only with its own scene audio.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TRAKTOR_DE"
@@ -8067,6 +8082,16 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE: Maria 288 Hz in take L02 (cloakroom) against 215 Hz in L01 and 219 Hz in L03; editor: 'marijin glas v S04 ni enak glasu v S02, glasova morata ohranjati kontinuiteto'. Re-recorded as L02c: 210 Hz; across clips now S02b 230, S04 215, S06 234 Hz."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "editor: editor 2026-12-18: 'Sprejmi vsa priporočila' (the 13 recommendations on the conflicts between lessons and rules); recommendation 5: pitch compared like with like, plainer tags only on calm lines"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: merged into craft.md 5 (Takes) (editor 2026-12-18)"
     }
    ]
   },
@@ -8099,7 +8124,7 @@
    "stage": "script",
    "rule": "A bed scene the brief asks for (people in bed, implied only) is still flagged at stage 1 with its show-instead option; when the editor picks the brief's staging, make it covered: everyone under the duvet up to the shoulders and visibly wearing tops, seen once from the doorway in a short shot, and name the Meta risk in report.md. Without that pick people stay off the bed (L89).",
    "why": "The cheating reveal is the hook of the story and the brief and the lines name the bed; a sofa or an empty bed would weaken it, and an unasked bed scene risks the ad on Meta.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_NAN_EN"
@@ -8115,6 +8140,16 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN S01_t1 on HappyWan, first take: 'sitting upright side by side against the headboard, the duvet pulled up high, to just under their shoulders', each top named with 'the sleeves above it', and 'bare shoulders, bare skin below the collarbones, people standing up from the bed' in the negative prompt: all three covered with tops on in every shot, nothing refused"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "editor: editor 2026-12-18: 'Sprejmi vsa priporočila' (the 13 recommendations on the conflicts between lessons and rules); recommendation 1: people in bed only on the editor's pick, covered"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: merged into R5 and product_and_policy.md 4 (bed row) (editor 2026-12-18)"
     }
    ]
   },
@@ -8123,7 +8158,7 @@
    "stage": "prompts",
    "rule": "When the brief or the script calls the drink a creamy latte, show it as a light brown creamy latte in the silver cup, the same shade in every shot; the dark brown-black coffee wording (L197) is for ads whose brief shows plain coffee. Flag the clash at stage 1 and ask.",
    "why": "A dark black coffee under the line 'it tastes like a smooth, creamy latte' contradicts the words, and the brief asks for the latte.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_NAN_EN",
@@ -8140,6 +8175,16 @@
      "date": "2026-12-16",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN: script line 'Wait, this tastes like a latte'; flagged before stage 1, editor 2026-12-16: 'latte potrjen'."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "editor: editor 2026-12-18: 'Sprejmi vsa priporočila' (the 13 recommendations on the conflicts between lessons and rules); recommendation 9: a creamy latte when the brief calls it one"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: merged into R24 and product_and_policy.md 3 (editor 2026-12-18)"
     }
    ]
   },
@@ -8483,7 +8528,7 @@
    "stage": "edit",
    "rule": "Emotion reaches the viewer through hearing as much as through the picture: every drama gets dramatic music from a commercially licensed source (ElevenLabs Music, L285) that follows the emotion of each beat (light before the hit, a hard dark turn on the reveal, aching strings under the hurt, a build under the rage, a hard stop on the cut), plus a sting or impact on every hit; sparse, restrained underscore is not enough. The sound HappyWan generates around the voice (it adds a tonal bed and swells by itself) is never kept: separate each clip with demucs, keep the voice stem, and rebuild room, effects and music from our own sources. Show the music on the pilot already, not only after picture lock.",
    "why": "Music of unknown licence cannot go into a paid ad, and a scene that only shows emotion without sounding it leaves the viewer half engaged.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_NAN_EN",
@@ -8500,6 +8545,16 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN: the pilot went to the editor raw: the model's own room sound and its tonal sting still in it, no voice isolation, no TV treatment, no music. A voice verdict was asked on unfinished sound. A pilot is shown finished: cleaned voice, treatment, our own spots and music."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "editor: editor 2026-12-18: 'Sprejmi vsa priporočila' (the 13 recommendations on the conflicts between lessons and rules); recommendation 10: the pilot finished with a short music sketch, the full music after picture lock"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: merged into R31, craft.md 7 and process.md 7 (editor 2026-12-18)"
     }
    ]
   },
@@ -8944,7 +8999,7 @@
    "stage": "characters",
    "rule": "The mid sheet must clearly start the change: a visibly younger, less puffy face (eyes open, jaw and chin showing) and a slightly slimmer figure, but not so much that the after loses its shock. An edit of the before or mid sheet barely moves the face; make the mid fresh from the layout, the before face crop as identity and the after face crop as the direction.",
    "why": "A mid that looks like the before makes the weekly beats and the neighbour's 'I almost didn't recognise you' false, and one that is too slim spends the after reveal.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_LEITER_DE",
@@ -8966,6 +9021,16 @@
      "date": "2026-12-16",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN Sarah_mid t1 (fresh from the layout, the before face crop as identity and the after face crop as direction, 'only about a third of the way there'): first take approved; eyes more open, jaw showing, a little slimmer, clearly the before woman and not yet the after."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "editor: editor 2026-12-18: 'Sprejmi vsa priporočila' (the 13 recommendations on the conflicts between lessons and rules); recommendation 3: the mid made fresh"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: merged into craft.md 2 (The mid look), R7 and What wins (ours over the start text) (editor 2026-12-18)"
     }
    ]
   },
@@ -9702,7 +9767,7 @@
    "stage": "prompts",
    "rule": "A hand-over of an object between two people goes straight from hand to hand, as the editor asked on C20: the receiver slides both hands flat under the bottom of the object and takes its weight; the giver keeps her hands on its sides and lets go only once he is holding it, then lowers her hands and steps back. Write the times of each phase in KEY PROP, keep the receiver's hands under the object and the giver's on its sides, and write that the hands never cross, overlap or pass through each other or the object. Only if this fails twice, fall back to putting the object down (van loading floor, ledge) and the other picking it up.",
    "why": "Where both hold the object at once the model moves the giver's hands away illogically or merges hands and fingers.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_LEITER_DE"
@@ -9713,6 +9778,16 @@
      "date": "2026-12-16",
      "ad": "C20_LEITER_DE",
      "text": "Editor, 2026-12-16, C20_LEITER_DE I1a (box hand-over at the van): 'naj se roke ne dotaknejo ob predaji skatle, da se izognemo napacni generaciji'"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "editor: editor 2026-12-18: 'Sprejmi vsa priporočila' (the 13 recommendations on the conflicts between lessons and rules); recommendation 11: in a hand-over the hands never touch"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: merged into craft.md 6 (toolbox row) with L422 (editor 2026-12-18)"
     }
    ],
    "history": [
@@ -9879,7 +9954,7 @@
    "stage": "reference",
    "rule": "A Command Center brief that says to follow the original video for scenes, camera angles and pacing, or a hook 'like the reference' shot by shot, is still made as our own version: story beats, pace and character types come from the reference, the shots, setups and the look (R46) are ours. Ask once at stage 0 and record the answer for the ad.",
    "why": "Copying the reference shot by shot breaks the team rule 'our own version, not a copy' and leaves no room for the ad's own look; planning both ways wastes the stage 1 work.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN",
@@ -9896,6 +9971,16 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "UK 2.5 S1 (2026-12-17): editor chose the hook 1:1 shot by shot like the reference ('like the original'), the body our own version with the reference's places, beats and callbacks"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "editor: editor 2026-12-18: 'Sprejmi vsa priporočila' (the 13 recommendations on the conflicts between lessons and rules); recommendation 2: how closely a remix follows the reference is the editor's choice per ad"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: merged into process.md 5, overrides.md O22 and the What wins remix row (editor 2026-12-18)"
     }
    ]
   },
@@ -10701,7 +10786,7 @@
    "stage": "scenes",
    "rule": "Join scenes with a cinematic transition planned at stage 1 (a match cut on an action that crosses into the next place, a cut through a closing and opening door, a dip to black with a title card, a dissolve through out-of-focus lights), each with a whoosh or sting, and keep the shots that make up one action continuous: a clip that continues an action starts on the last frame of the clip before, with the same screen side, eyeline, prop in the same hand and the same stage of the movement.",
    "why": "Plain hard cuts between places read as separate videos, and an action that jumps between two generations breaks the drama.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -10712,6 +10797,16 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "Editor 2026-12-17 on UK 2.5 S1: 'Med scenami uporabi filmske prehode in pazi, da se kadri, ki sestavljajo isto dejanje, zvezno nadaljujejo.'"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "editor: editor 2026-12-18: 'Sprejmi vsa priporočila' (the 13 recommendations on the conflicts between lessons and rules); recommendation 7: cinematic transitions between scenes, hard cuts inside a scene, for every ad"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: merged into craft.md 7 (editor 2026-12-18)"
     }
    ]
   },
@@ -10969,7 +11064,7 @@
    "stage": "prompts",
    "rule": "A hand-to-hand hand-over on HappyWan: never write the receiver's hands under the bottom while the giver holds the sides (C20 I1a_p2: 2 of 2 takes clasped hands under the box like holding hands, the box changed size). Write instead: the giver carries it from below, the receiver grips the two upright sides high up and lifts it off her palms, she slides her hands out only after he holds it; negative: holding hands, hands touching, interlocked fingers, box changing size. With that (I1a_p3) 1 of 2 takes was clean (he ends with a hand under his corner, hers stays under the far corner, released at 2.4 s); the other still touched fingertips: order 2 takes.",
    "why": "Hands written next to each other at the same height are drawn as one gesture.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_LEITER_DE"
@@ -10980,6 +11075,11 @@
      "date": "2026-12-17",
      "ad": "C20_LEITER_DE",
      "text": "C20 I1a_p2_t1 0.9-1.6 s and t2 1.2-2.4 s: hands clasped under the box"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: merged into craft.md 6 (the hand-over row) with L372 (editor 2026-12-18)"
     }
    ],
    "history": [
@@ -11170,7 +11270,7 @@
    "stage": "voices",
    "rule": "In an ad for a named accent (UK) never let HappyWan choose a speaker's voice. With no identity sample at the first appearance the model invents the voice, its age and its pronunciation, and the route then hands that invented voice to every later clip as the speaker's sample: the library voice we cast is heard nowhere, it only drives words, timing and emotion. So: give every speaker a 2 to 8 s clean sample of the cast library voice from the first clip on; cast a man of fifty from voices whose description names where the speaker is from (South of England, Southern Standard British) and whose preview pitch is about 85 to 110 Hz; and in the voice test ask the editor about EACH speaker by name on three points: accent, age, closeness. A test approved for closeness says nothing about accent. When a voice is changed after clips exist, patch that speaker's own shots (his singles) with the new voice; the other speaker's approved shots stay.",
    "why": "The editor's words (2026-12-17): James's voice does not sound naturally British, as if he had a foreign accent; replace it with a more mature voice with a natural British accent.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -11191,6 +11291,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN: the editor approved the test by ear ('Bill je dober'): with the library preview of a southern British voice as the identity sample from the first shot, the accent problem was gone. This proves the reading in the lesson: the foreign accent came from the voice the model invented, not from the take."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: merged into process.md 7 (Voice chain) with L435 (editor 2026-12-18)"
     }
    ]
   },
@@ -11247,7 +11352,7 @@
    "stage": "voices",
    "rule": "Never cast a voice whose library preview fails any voice_studio.py limit other than the length (a band under 15 kHz included), nor one sold as husky, raspy, hoarse, gravelly or smoky: Charmion - Soft and husky (lUCNYQh2kqW2wiie85Qk) crackled in every eleven_v3 take and still did after voice isolation. Only the ear catches this: high-band noise, creak, clicks, clipping and band of her takes measured like the other voices. So before the full set, play the editor a short excerpt of each newly cast voice from its first take.",
    "why": "The editor heard Sarah crackle only after all five takes and their isolation were paid; recasting her meant re-recording and re-cleaning her lines.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -11258,6 +11363,16 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN, editor 2026-12-17: 'Hrešči glas 1, Sarah. Zamenjaj samo njen glas in v skill zapiši, zakaj ta ni ustrezal.' Charmion's preview: 3.6 s, band 14.6 kHz (FAIL band, short), described 'Soft and husky'; takes: HF 6-14k -35 dB under the voice, clicks 4.8 per s, no clipping, like the others."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "editor: editor 2026-12-18: 'Sprejmi vsa priporočila' (the 13 recommendations on the conflicts between lessons and rules); recommendation 4: defects exclude, band and length only flag, no husky voices, first-take excerpt"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: merged into craft.md 5 (Voices) and R14 (editor 2026-12-18)"
     }
    ]
   },
@@ -11341,7 +11456,7 @@
    "stage": "dialogue",
    "rule": "On HappyWan every speaker gets a 5 to 6 s clean sample of the cast voice (the voice-isolated ElevenLabs line of that character) as Audio 2 or 3 from the first clip on, also at a first appearance; this is the editor's exception to the start text's 'no voice sample at a first appearance'. After an approved clip, the sample may come from that clip as the start text says.",
    "why": "Without a sample at the first appearance the model invented a voice and accent that the editor rejected after eight clips (C20_GIFTTAG_EN).",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -11352,6 +11467,16 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN, editor 2026-12-17, asked before the pilot: 'Z vzorcem' (James line 6, Sarah line 50 as samples in S01)."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "editor: editor 2026-12-18: 'Sprejmi vsa priporočila' (the 13 recommendations on the conflicts between lessons and rules); recommendation 6: a cast-voice sample from the first clip, unless the editor says otherwise at the pilot"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: merged into process.md 7 (Voice chain), R45 and What wins (ours over the start text) (editor 2026-12-18)"
     }
    ]
   },
@@ -12070,7 +12195,7 @@
    "stage": "prompts",
    "rule": "On HappyWan, 'she takes one sip' came out as the cup held upright under her nose with no tilt, which reads as smelling, not drinking. Write a sip as drinking you can see: 'she raises the cup to her mouth, tips it towards her and drinks one small sip: her lips on the rim, the cup tilted up, then she swallows', with its own time before the line, and check the frames of every sip, bite or taste before a line that names the taste. Never swap the spoken word to fit the picture instead ('tastes' to 'smells'): the lips already say the old word (an /m/ needs closed lips), and the taste is the product's claim.",
    "why": "The editor saw Sarah sniff the coffee and then say 'this tastes like a latte': an action that contradicts the line breaks the scene, and the line carries the product's promise (it tastes like a creamy latte).",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -12091,6 +12216,11 @@
      "date": "2026-12-18",
      "ad": "",
      "text": "editor: 'Drugače ponovno generiraj kader, da naredi majhen požirek, preden spregovori.' Then, on kitchen v5 with the new sip: 'Potrdi kuhinjo v5' (C20_GIFTTAG_EN, 2026-12-18)"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: merged into models.md 2 (Picture: a sip written as visible drinking) (2026-12-18)"
     }
    ]
   },
@@ -12137,7 +12267,7 @@
    "stage": "voices",
    "rule": "Cast every voice for the character's apparent age and look, not only for a clean sound: an older man (James, about 68) gets a mature, masculine, decisive voice with clear, clean diction, never a generic or young-sounding voice on an older face. When shortlisting, write the character's age, build and manner beside each preview and drop every voice that reads younger, softer or more neutral than the face; the editor picks from the previews on headphones (R14).",
    "why": "A voice that does not match the face breaks the character in every scene he speaks, and the editor hears a generic voice as fake.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -12153,6 +12283,11 @@
      "date": "2026-12-18",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN 2026-12-18: of 18 library previews (mature British men; most failed on room noise or a man's pitch over 140 Hz), three were clean: John North (warm, slightly gruff, 115 Hz), Arthur - Distinguished and Steady (deep, steady, 82 Hz, a 4 s preview) and Steve (RP, clear, 119 Hz, 2 s); the editor picked Arthur for James (68) over the current Captain Bramble."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: merged into R14 and craft.md 5 (Voices: an older man sounds mature, masculine and decisive) (2026-12-18)"
     }
    ]
   },
@@ -12161,7 +12296,7 @@
    "stage": "scenes",
    "rule": "Before any generation, plan every movable prop of a scene in plan.json 'props': each prop by name (the box Sarah carries, the boxes inside the van, the tray, the phone), where it is and who holds it at the start and the end of every clip, and the one action on screen that moves it. Between cuts no prop appears, disappears or moves unless that action is in the storyboard; the stills show the props exactly as planned (edit out any extra the model adds), and every prompt names each visible prop's place or holder. scene_check.py pre checks the props at every cut.",
    "why": "The boxes moved between shots without a reason: none on the ground when James took the box, then a stack he set it on that had not been there, and in Emma's crossing a different stack in another place; the editor reads it as careless and the place as fake.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -12172,6 +12307,11 @@
      "date": "2026-12-18",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S01-S05, editor 2026-12-18: 'Tudi škatle se med kadri premikajo brez razloga. Ko prevzame škatlo, na tleh ni drugih. Potem jo v istem pogovoru odloži na kup, ki ga prej ni bilo. Ko se Emma odpravi proti sosedi, so škatle spet drugače postavljene in na drugi lokaciji. Že v prvotnem planu pred generacijo določi, katere škatle so kje, kdo katero drži in kdaj jo odloži. Med rezi naj se postavitev spremeni samo, če to izhaja iz dejanja.'"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: merged into R38 and process.md 6 (movable props in plan.json \"props\") (2026-12-18)"
     }
    ]
   },
@@ -12180,7 +12320,7 @@
    "stage": "prompts",
    "rule": "A clip that continues a conversation opens exactly on the last frame of the clip before it, with everyone where they stand in that frame: nobody walks in again. Read both people's places from that last frame (not from the plan) before writing the next prompt, write them into its first row, and make every push-in a camera move only ('the camera glides closer; James stays where he stands, his feet still'). Generate the clips of one conversation one after another so that each can open on the frame before it, and judge them in the joined sequence, never shot by shot.",
    "why": "S03 opened with James walking towards Sarah again although S02 had ended with both standing in place in mid-conversation: the push-in on James was read by the model as James walking.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -12191,6 +12331,11 @@
      "date": "2026-12-18",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN, editor 2026-12-18: 'Pri 36 s se že pogovarjata na mestu, potem pa James kar spet začne hodit proti njej. Preveri, kje sta oba tik pred rezom, in nadaljuj pogovor od tam. Glej celo zaporedje, ne samo posameznega kadra.' Frames 35.3 and 36.2 s of the sequence: James from waist-up to close-up in 0.9 s, the box in his arms."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: merged into R23 and process.md 6 (a continued conversation opens on the last frame) (2026-12-18)"
     }
    ]
   },
@@ -12405,6 +12550,50 @@
      "date": "2026-12-18",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN kitchen v2 to v6 and out/C20_GIFTTAG_EN_kitchen_to_mirror_v1.mp4 (2026-12-18): tension_bed.py shaped by gain only, from the search to the latte; no cupboard, scoop, pour or cup sounds. Editor: 'potrjujem montažo, težave pa vidim v zvoku, ta ominous music ne paše pousod, sound design je zelo pomemben in morava biti extremno premišljena in intencionalna pri glasbi ozadja in zvokih'."
+    }
+   ]
+  },
+  {
+   "id": 480,
+   "stage": "qa",
+   "rule": "A word swapped in from the take where no mouth is on screen may be fitted to the length of its slot within the swap tools' fit limits; the speed of a line or of a voice is never changed (R30, the start text).",
+   "why": "The start text forbids changing a voice's speed, while the off-mouth swap tools stretch a single word to its slot; without a line between the two, either every swap was forbidden or whole lines were stretched.",
+   "status": "retired",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "editor 2026-12-18: 'Sprejmi vsa priporočila' (the 13 recommendations on the conflicts between lessons and rules); recommendation 12"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: merged into R30 and process.md 8 (editor 2026-12-18)"
+    }
+   ]
+  },
+  {
+   "id": 481,
+   "stage": "edit",
+   "rule": "Voice-over gets the ad's voice chain (tv or close) like every other voice, unless the narrator is the dry ElevenLabs take laid whole (L290, overrides.md O21).",
+   "why": "In an ad on the close chain it was open how the narrator's voice is treated, so voice-over could sound unlike the scenes around it.",
+   "status": "retired",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "editor 2026-12-18: 'Sprejmi vsa priporočila' (the 13 recommendations on the conflicts between lessons and rules); recommendation 13"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: merged into process.md 7 (Voice chain) (editor 2026-12-18)"
     }
    ]
   }

@@ -40,6 +40,8 @@ A product is an image reference (`refs/`, `drama-ad/assets/product/`).
 
 - Coffee in a cup is dark brown-black, foam only slightly lighter brown: "dark brown-black coffee with a thin layer of
   slightly lighter brown foam" in every prompt that shows the drink; never "milky", "light-brown" or "creamy" (L197).
+  When the brief or the script calls the drink a creamy latte, it is a light brown creamy latte in the silver cup, the
+  same shade in every shot; flag it at stage 1 and ask (editor, L310).
 - Every held drink has its real size: "a slim champagne flute of normal real-life size, about as tall as her hand".
   A glass that still comes out oversized is fixed by editing the first frame with Seedream and generating from it
   (L258, models.md 3).
@@ -96,7 +98,7 @@ Lock lines (the colleague's Tasty Dose ads; files in their `refs/`, ours from Dr
 | Text: captions, numbers, labels, clocks, readable screens | nothing; subtitles come in the edit (printed packaging is fine) |
 | Body focus: belly, waist, legs, thighs; scales, measuring tapes, tight clothes, fitness | shoulders up, hands, or from a distance in long loose knitwear |
 | Before and after | editor exception: a striking change through face, hair, makeup, styling and confidence, never body focus (craft.md 2) |
-| Bed, bedroom, lying down | armchair or sofa, sitting, fully dressed |
+| Bed, bedroom, lying down | armchair or sofa, sitting, fully dressed; on the editor's explicit pick (R5) people in bed are covered: sitting upright against the headboard, the duvet up to just under the shoulders, each top named and visible, one short shot from the doorway, the Meta risk in report.md (L309) |
 | Mirrors | only when the script needs one, showing the face from the shoulders up |
 | Medicine: pills, capsules, injections, blood, doctors, labs | closed unlabelled jars pushed away by a hand, or coffee instead |
 | Creams: applying, rubbing in | a hand pushes unlabelled jars away |
