@@ -1,5 +1,5 @@
 {
- "next_id": 465,
+ "next_id": 466,
  "lessons": [
   {
    "id": 1,
@@ -10944,6 +10944,25 @@
      "date": "2026-12-18",
      "ad": "C20_LEITER_DE",
      "text": "C20 v13 scene_check seq B02a-B04b: 3 WARN, 2 of them answered by the edit"
+    }
+   ]
+  },
+  {
+   "id": 465,
+   "stage": "tools",
+   "rule": "Never shorten the output of scripts/save_lessons.sh (no tail): its renumber lines ('L461 -> L462') come before SAVED, and after a merge your new lessons have new ids. Before confirm, seen or edit by id, look the lesson up by its rule text in lessons.json. C20 2026-12-18: 'confirm 461' went to another session's Whisper lesson; it was undone with git revert of that one commit and the right lesson (L462) confirmed.",
+   "why": "A confirm on the wrong id silently promotes someone else's rule.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_LEITER_DE",
+     "text": "C20_LEITER_DE commit 53453cd reverted in 31ef547"
     }
    ]
   }
