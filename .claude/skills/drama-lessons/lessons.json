@@ -1,5 +1,5 @@
 {
- "next_id": 459,
+ "next_id": 460,
  "lessons": [
   {
    "id": 1,
@@ -9843,7 +9843,7 @@
   {
    "id": 416,
    "stage": "edit",
-   "rule": "A voice track the editor cleaned in an outside tool comes back with that tool's own additions (Auphonic free adds a spoken intro and outro, 8.08 s and 7.4 s): find the offset by cross-correlating the cleaned file with the exported voice track (10 ms envelopes, then samples), check it at the start, middle and end (no drift), cut exactly the cut's length from that offset, and transcribe the cut-off parts to make sure only the tool's additions went.",
+   "rule": "A voice track the editor cleaned in an outside tool comes back with that tool's own additions (Auphonic free adds a spoken intro and outro: 8.08 s and 7.4 s on a 9:18 file, 3.44 s and 3.44 s on a 2:16 file). Find the start by cross-correlation with the file you sent (8 kHz for the coarse lag, 48 kHz around it for the sample), check the lag at a dozen points along the file (C20: constant to the sample, no drift), compare the speech level with the track it joins (one gain, here +0.4 dB) and cut off only the additions.",
    "why": "A file laid in from 0 would put every voice 8 s late; trimming by ear risks cutting the first or last line.",
    "status": "candidate",
    "seen": 1,
@@ -9857,6 +9857,9 @@
      "ad": "C20_LEITER_DE",
      "text": "C20_LEITER_DE v4: glasovi_cleaned.mp3 573.14 s against 557.71 s, offset 8.0806 s at 2, 200 and 500 s (corr 0.91 to 0.93); cut parts 'Free Audio Post Production by auphonic.com' and 'Auphonic. Sounds good.'"
     }
+   ],
+   "history": [
+    "A voice track the editor cleaned in an outside tool comes back with that tool's own additions (Auphonic free adds a spoken intro and outro, 8.08 s and 7.4 s): find the offset by cross-correlating the cleaned file with the exported voice track (10 ms envelopes, then samples), check it at the start, middle and end (no drift), cut exactly the cut's length from that offset, and transcribe the cut-off parts to make sure only the tool's additions went."
    ]
   },
   {
@@ -10245,7 +10248,7 @@
    "stage": "tools",
    "rule": "When clips are regenerated after the editor cleaned the voices outside the session, keep his cleaned voice track but move it WORD by word onto the new clips, never line by line: the new clip speaks the same line with a different inner rhythm (C20 B03: inside one line -0.40 s at the start and +0.48 s five words later, so a per-line shift left words up to 0.96 s off and the editor saw the lips lag). Method (tmp/word_voice.py in C20): faster-whisper medium word times on the new clip's own voice and on the cleaned track, words matched by sequence, outliers replaced by the neighbours' median, the track cut at the quietest point of every pause; each piece is fitted to its new length first by cutting or padding its quiet parts, then by stretching only the speech (ffmpeg rubberband, rate at most 1.4, up to 1.8 under inserts where no lips show). Run a second pass on the result, then check with the recogniser (median under 20 ms, 90 % under 60-120 ms) and with the 50 ms energy envelope against the raw clip for the worst words: the recogniser's word times move with the window, so fix the last few words by hand on the envelope. Subtitle rows move with their words; inserts come from the old insert file with the new rows burned over them.",
    "why": "Cutting by voice_segments put the wrong words in 35 of 48 line files.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -10256,6 +10259,11 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN Sarah recast with Jane: voice_segments cuts matched the script in 13 of 48 lines; word-timing cuts in 48 of 48 (each line transcribed on its own at 0.90 or more)."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: The editor rejected it (C20, 2026-12-18): moving his cleaned voice word by word onto regenerated clips chops it ('glas rezan konstantno'); the working route is in L452."
     }
    ],
    "history": [
@@ -10563,7 +10571,7 @@
   {
    "id": 448,
    "stage": "qa",
-   "rule": "Check the lip-sync of every spoken clip before it is shown: scripts/lip_offset.py <clip> <cleaned voice> <spans> correlates the mouth opening with the voice; on clips the editor approved r was 0.5 to 0.76 (S03b, S05e), a clip at 0.3 or less is looked at with scripts/mouth_sheet.py (mouth crops every 0.2 s with the voice marked). Our finishing does not move the voice (0 to 5 ms against the model's own sound at every step), so a bad result is the model's: HappyWan spoke a 6.5 s line with long stammer pauses in 4.4 s and its lips stopped following (S05a, r=0.21); write 'speaks at exactly the pace of @audio1, with every pause' and keep stammer pauses short in the audio.",
+   "rule": "Check the lip-sync of every spoken clip before it is shown, and again in the joined scene file: scripts/lip_offset.py <clip> <cleaned voice> <spans> correlates the mouth opening with the voice; on clips the editor approved r was 0.5 to 0.76 (S03b, S05e). A stretch at 0.3 or less is looked at frame by frame with scripts/mouth_sheet.py and step 0.083 (every second frame, the voice level under each): does the mouth open on each word onset and close in each pause? The per-span lag of short emotional lines scatters by up to 600 ms even when the picture is right, so it is never read alone. Each clip's own finishing does not move the voice (0 to 5 ms at every step), but the join can (L457): a scene that looks off is measured clip by clip in the joined file (scene_check.py seq prints each clip's offset) before the model is blamed. HappyWan spoke a 6.5 s line with long stammer pauses in 4.4 s and its lips stopped following (S05a, r=0.21); write 'speaks at exactly the pace of @audio1, with every pause' and keep stammer pauses short in the audio.",
    "why": "The editor saw broken lip-sync that the speech and subtitle checks do not catch.",
    "status": "candidate",
    "seen": 1,
@@ -10577,6 +10585,9 @@
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN kitchen v1: S05a r=0.21, S05c 0.15, S05d 0.28 (looked right on the mouth sheet), S05e 0.76; approved S03b 0.75, S04b 0.59."
     }
+   ],
+   "history": [
+    "Check the lip-sync of every spoken clip before it is shown: scripts/lip_offset.py <clip> <cleaned voice> <spans> correlates the mouth opening with the voice; on clips the editor approved r was 0.5 to 0.76 (S03b, S05e), a clip at 0.3 or less is looked at with scripts/mouth_sheet.py (mouth crops every 0.2 s with the voice marked). Our finishing does not move the voice (0 to 5 ms against the model's own sound at every step), so a bad result is the model's: HappyWan spoke a 6.5 s line with long stammer pauses in 4.4 s and its lips stopped following (S05a, r=0.21); write 'speaks at exactly the pace of @audio1, with every pause' and keep stammer pauses short in the audio."
    ]
   },
   {
@@ -10645,7 +10656,7 @@
   {
    "id": 452,
    "stage": "edit",
-   "rule": "Lock the picture of every lip-synced clip before the voices go out for outside cleaning (the editor's Auphonic pass) and before word fixes: each HappyWan regeneration is a new performance with its own rhythm, so a voice cleaned and fixed on the old clips sits 0.2-0.5 s off the new lips on almost half the words (C20: 121 of 266 words after the L02 regeneration), and moving the cleaned voice onto the new lips means cutting it (heard as a chopped voice). When a regeneration after cleaning cannot be avoided, say so in the price question: it brings back a voice-isolation round, the editor's cleaning and every word fix of those clips.",
+   "rule": "Lock the picture of every lip-synced clip before the voices go out for outside cleaning (the editor's Auphonic pass) and before word fixes: each HappyWan regeneration is a new performance with its own rhythm, so a voice cleaned on the old clips sits 0.2-0.5 s off the new lips on almost half the words (C20: 121 of 266 words). Never cut or stretch the editor's cleaned voice to fit new lips (C20 v8/v9: heard as a chopped voice, rejected). When clips are regenerated after the cleaning: isolate the voices of ONLY the regenerated window (voice_iso.py per clip, a doubled syllable with --mute, a missing word from the take put in before the cleaning), send it as one MP3 that starts on a named frame, the editor cleans it, then cut off only the tool's additions (L416), put it into the earlier cleaned track 1:1 with one level match, run the team's subs.py on the new voice for every regenerated clip (fix a 'chunk not heard' row by the energy envelope) and rebuild the mix, whose stings follow the new subtitle rows. C20 v11: median voice-to-lips 0 ms, 90 % of words within 20 ms. Say in the price question of any regeneration after cleaning that it brings this round back.",
    "why": "The editor sees the lips drift or hears a chopped voice; both cost a round.",
    "status": "candidate",
    "seen": 1,
@@ -10659,6 +10670,9 @@
      "ad": "C20_LEITER_DE",
      "text": "C20 v8-v10, editor 2026-12-18"
     }
+   ],
+   "history": [
+    "Lock the picture of every lip-synced clip before the voices go out for outside cleaning (the editor's Auphonic pass) and before word fixes: each HappyWan regeneration is a new performance with its own rhythm, so a voice cleaned and fixed on the old clips sits 0.2-0.5 s off the new lips on almost half the words (C20: 121 of 266 words after the L02 regeneration), and moving the cleaned voice onto the new lips means cutting it (heard as a chopped voice). When a regeneration after cleaning cannot be avoided, say so in the price question: it brings back a voice-isolation round, the editor's cleaning and every word fix of those clips."
    ]
   },
   {
@@ -10752,6 +10766,33 @@
   },
   {
    "id": 457,
+   "stage": "edit",
+   "rule": "Never join clips with ffmpeg's concat demuxer (-f concat) when their sound differs in sample rate or channels: a 44.1 kHz part (a silent picture given anullsrc=r=44100) among 48 kHz clips is decoded as 48 kHz, its sound shrinks by 8 percent, and every clip after it speaks early by 8 percent of that part's length, although each clip on its own is in sync. Join scene sequences with scene_check.py seq (every part cut to its whole frames, its sound resampled to 48 kHz, and each clip's sound and picture offset in the joined file printed; a trimmed part is given as <id>=<file.mp4>) and rough cuts with roughcut.py (assemble_sync.py decodes every clip's sound at 48 kHz and places it by its frames). A join of your own gives every part the same sound (-ar 48000) and is checked the same way: under 40 ms and 0 frames at every clip, not only the first.",
+   "why": "The editor saw Sarah's voice ahead of her lips from the present-on-table shot on (kitchen v2, and kitchen v1 'lipsync ni usklajen'), and I first looked for the cause in the model's lip-sync and in the voice-over; every finishing step of every clip was in sync (sound 0-1 ms, picture 0 frames), only the join moved the sound.",
+   "status": "candidate",
+   "seen": 2,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN kitchen v2 (tmp/assemble_L03.py, concat demuxer): F1_edit.mp4 (18.1 s of flashbacks, anullsrc 44.1 kHz) between 48 kHz clips put the voices of S05c, S05d and S05e 1.45-1.46 s before the picture (cross-correlation r 1.00), S05a before it +21 ms; v1 had S05b_edit at 44.1 kHz in the same place. The same parts with F1 at 48 kHz: +9 to +21 ms at every clip. The hallway joins (all 48 kHz) were right. scene_check.py seq joins with the same demuxer."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN kitchen v1 had the same fault (S05b_edit at 44.1 kHz between 48 kHz clips), so the editor's first 'lipsync ni usklajen' was partly this join. Kitchen v3, the same parts joined frame-exact at 48 kHz: every clip +0 ms and 0 frames before the mix, +10 ms after mix_bed and the limiter; editor's v2 complaint 'Sarah govori v kadru, ampak njen glas je zamaknjen glede na premikanje ustnic' answered without any generation."
+    }
+   ],
+   "history": [
+    "Never join clips with ffmpeg's concat demuxer (-f concat) when their sound differs in sample rate or channels: a 44.1 kHz part (a silent picture given anullsrc=r=44100) among 48 kHz clips is decoded as 48 kHz, its sound shrinks by 8 percent, and every clip after it speaks early by 8 percent of that part's length, although each clip on its own is in sync. Build scene sequences and rough cuts with roughcut.py (assemble_sync.py decodes every clip's sound at 48 kHz and places it by its frames), or give every part the same sound (-ar 48000 -ac 1) before the join; then cross-correlate each clip's own sound with the joined file at its start time: under 40 ms at every clip, not only the first."
+   ]
+  },
+  {
+   "id": 458,
    "stage": "prompts",
    "rule": "Small things on a person's hands and face (gloves, glasses, rings, a watch, earrings, a hat) are dropped by the video model as soon as the hands act, even when the character line names them: restate the item in every storyboard row where that person's hands do something ('he holds the phone out in his tan leather gloves'). scene_check.py pre flags each such row from plan.json states.",
    "why": "James's gloves were in his character line in every clip and vanished in each shot of S04 where he handled the phone, then came back in S05: a visible continuity break the editor saw at once.",
@@ -10770,7 +10811,7 @@
    ]
   },
   {
-   "id": 458,
+   "id": 459,
    "stage": "locations",
    "rule": "Check every approved still and the approved pilot against its Blender view before the next still is made: Seedream can turn a vehicle round or swap the houses left and right of the main one, and the approved picture then contradicts the set. The approved picture wins (R19): rebuild the set from it (which house stands left and right, which way the vehicle faces, where its doors open, where people stand) and render the views again, so that later setups get backgrounds that exist. scene_check.py pre puts each setup's view beside its still.",
    "why": "The street set had the van west of the porch with its rear facing east and the brick house west; the approved POV still and pilot had the van east of the porch with its rear facing west and the brick house east. Setups built on the set then looked into empty grey or into the van, and the model invented a different background in every clip.",

@@ -12,7 +12,8 @@
 # close voice and the TV version stays as tmp/<clip_id>_tvchain.mp4. The checks below run on the voice that goes out.
 # <tail_s> "full" keeps the whole generated clip, so an end beat after the last word (a hit reaction, a walk away)
 # stays (R41); a number cuts that many seconds after the last word. Without an ambience argument the scene's bed comes
-# from plan.json "sound" {"<loc>": {"bed": "sfx/<file>", "under": 22}}: no clip is reviewed as dry voice (R45).
+# from plan.json "sound" {"<loc>": {"bed": "sfx/<file>", "under": 22}} (<loc> from plan.json "clips", or the location the
+# clip sits under in locations[].clips[]): no clip is reviewed as dry voice (R45).
 # The run ends with scene_check.py clip: length and end beat, first and last shot, speech naturalness, dead air.
 # usage (from the ad folder):
 #   finish_wan.sh <clip_id> <raw.mp4> <first_line> <last_line> <tail_s|full> [<ambience.mp3> [under_dB, default 22]] [-- --mute a-b ...]
@@ -31,8 +32,11 @@ chain=$(python3 -c "import json; print(json.load(open('plan.json')).get('voice_c
 if [ -z "$amb" ]; then
   read amb under < <(python3 - "$c" <<'PY' 2>/dev/null
 import json, sys
-p = json.load(open("plan.json")); loc = next((x.get("loc") for x in p.get("clips", []) if x.get("id") == sys.argv[1]), "")
-s = p.get("sound", {}).get(loc, {}); print(s.get("bed") or "-", s.get("under", 22))
+p = json.load(open("plan.json"))
+cl = p.get("clips") or [dict(c, loc=c.get("loc") or L.get("id")) for L in p.get("locations", []) for c in L.get("clips", [])]
+loc = next((x.get("loc") for x in cl if x.get("id") == sys.argv[1]), "")
+s = p.get("sound", {}).get(loc, {}) if loc else {}; s = s if isinstance(s, dict) else {}
+print(s.get("bed") or "-", s.get("under", 22))   # "-" keeps the fields apart when there is no bed
 PY
 )
   under=${under:-22}; [ "$amb" = "-" ] && amb=""
