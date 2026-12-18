@@ -37,7 +37,7 @@ Checks, each from a failure we already paid for:
   contin.  plan.json "continuity" states (glasses off, a bag handed over) restated in every clip of their range
   look     the first clip of the ad (the pilot): plan.json "look" with a thesis, three to five rules and one break (R46)
 Prints WARN lines with the fix; 'PREFLIGHT OK' when nothing is found. Fix every WARN or say why it stays."""
-import json, os, re, sys
+import glob, json, os, re, sys
 
 cid = sys.argv[1]; body = sys.argv[2] if len(sys.argv) > 2 else None
 P = open(f"prompts/{cid}.txt", encoding="utf-8").read()
@@ -209,7 +209,13 @@ for i, (a, b, t) in enumerate(rows):
     if b - a > 7.0 and i < len(rows) - 1: W("rhythm", f"row {a:05.2f}-{b:05.2f} holds {b-a:.1f} s; vary it with a size change of the same speaker at a pause, unless the hold is the point")
 
 # ---- setups (shot_spec.py, standing step 4) -------------------------------------------------------
-spath = f"blocking/{loc['id']}_setups.out.json"
+# one setups file per location visit (blocking_template.md): a place seen in two states (a grey morning, a lamp-lit
+# evening) has blocking/<Lxx>a_setups.out.json and blocking/<Lxx>b_setups.out.json; use the one that defines every SETUP
+# of this clip (the clip's own id first), else blocking/<Lxx>_setups.out.json (C20_GIFTTAG_EN L04a and L04b)
+_used = set(re.findall(r"\bSETUP ([A-Z])\b", sb))
+_cands = [f"blocking/{loc['id']}_setups.out.json", f"blocking/{cid}_setups.out.json"] + sorted(glob.glob(f"blocking/{loc['id']}*_setups.out.json"))
+_have = [c for c in dict.fromkeys(_cands) if os.path.exists(c)]
+spath = next((c for c in _have if _used <= set(json.load(open(c, encoding="utf-8")).get("setups", {}))), _have[0] if _have else _cands[0])
 if os.path.exists(spath):
     so = json.load(open(spath, encoding="utf-8"))
     for a, b, t in rows:
