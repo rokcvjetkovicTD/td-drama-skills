@@ -136,6 +136,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/hook_pick.py` | Hook pick (standing step 3, reference/craft.md section 1): list every complete sentence of the script as a |
 | `scripts/insert_pics.py` | insert_pics.py <clip> t0:t1:SRC:src_t0 [...]: picture-only inserts into tmp/<clip>_TV.mp4 (sound stays), frame exact. |
 | `scripts/insert_word.py` | Insert a short word of the approved take into a SILENT gap of a clip (a word the model left out). |
+| `scripts/join_match.py` | Make a clip that continues the one before it open as ONE shot with it: same framing at the cut, then its own. |
 | `scripts/lesson.py` | Lessons store for drama ads. Source: ../lessons.json; readable copy: ../lessons.md (rewritten on every change). |
 | `scripts/lip_offset.py` | Lip-sync check of one clip (C20_GIFTTAG_EN, editor 2026-12-17 "lipsync ni usklajen"): r of 0.5 or more on clips the editor approved, 0.3 or less means look at mouth_sheet.py. Mouth-to-voice offset of one clip: mouth opening of the largest face (inner lips over face height, 24 fps) against |
 | `scripts/match_luma.py` | Even out a generated shot's exposure to a target mean luma, frame by frame (gamma per frame, smoothed), sound kept. |
