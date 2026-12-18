@@ -1,5 +1,5 @@
 {
- "next_id": 463,
+ "next_id": 464,
  "lessons": [
   {
    "id": 1,
@@ -10901,6 +10901,25 @@
      "date": "2026-12-18",
      "ad": "C20_LEITER_DE",
      "text": "C20 v11 -> v12, scene_check seq B02a-B04b 2026-12-18: 2 end beats cut, 2 A-to-A joins"
+    }
+   ]
+  },
+  {
+   "id": 463,
+   "stage": "tools",
+   "rule": "scene_check.py seq judges the end beats and the same-setup joins from the storyboard rows, not from the picture: after an edit drops a clip's last shot on purpose (C20 v13: Sabine's silent nod at the end of B03 taken out so B03 ends on Maria's B and cuts to Sabine's C), its 'end beat is cut' and 'SETUP C on both sides' WARN lines stay. Check such a join on the picture itself (the cut list from the frame differences and the frames on both sides) and say in the report which WARN lines are answered that way.",
+   "why": "A WARN that no longer matches the cut sends the next check to the wrong place.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v13 scene_check seq B02a-B04b: 3 WARN, 2 of them answered by the edit"
     }
    ]
   }
