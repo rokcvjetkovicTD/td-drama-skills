@@ -1,5 +1,5 @@
 {
- "next_id": 472,
+ "next_id": 474,
  "lessons": [
   {
    "id": 1,
@@ -11094,6 +11094,44 @@
      "date": "2026-12-18",
      "ad": "C20_LEITER_DE",
      "text": "C20_LEITER_DE Y4_t1 2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": 472,
+   "stage": "edit",
+   "rule": "Pictures under a voice-over never show a face that speaks: a closing block cut from dialogue clips (C20 C01: 4 of 13 shots were people talking under Maria's voice-over) reads as 'characters talking into the void' (editor). Before the editor sees a VO block, measure the mouths in every shot under it (MediaPipe mouth opening and its frame-to-frame movement, tmp/vo_mouth.py in C20) and replace every talking shot with a silent one that says the same thing: a listening or end-beat shot of the same person, a product or prop insert, or a montage shot whose prompt kept the lips closed.",
+   "why": "Moving lips with someone else's voice break the voice-over.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v14 -> v15: 4 C01 shots replaced from B08, B10, B07/B09 inserts and B12 end beats; mouth movement 0.014-0.029 -> 0.002-0.008"
+    }
+   ]
+  },
+  {
+   "id": 473,
+   "stage": "edit",
+   "rule": "The closing 'photo' effect the editor asked for (C20): play the last shot, then freeze its last frame; blur it up and back to sharp (Gaussian radius 0 -> 7 px at 480 wide from 0.15 to 0.7 s, held to 1.1 s, sharp again by 2.0 s) while the frame pushes in slowly (1.00 -> 1.10 with an ease over the whole freeze). Build the frames from the clean raw frames (PIL), then burn the subtitles over them, so the captions stay sharp while the picture blurs.",
+   "why": "A blur over burned subtitles makes them unreadable.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v15 end 9:05.5-9:17.75"
     }
    ]
   }
