@@ -1,5 +1,5 @@
 {
- "next_id": 468,
+ "next_id": 471,
  "lessons": [
   {
    "id": 1,
@@ -10443,10 +10443,10 @@
   {
    "id": 442,
    "stage": "locations",
-   "rule": "Every set piece a character uses (a ladder, a tree, a garden wall, a gate) gets one fixed position, size and orientation in the Blender set, measured from the approved location still, and the same in every shot: the ladder leans on the same side of the same trunk, the tree keeps its height, the wall its height with a real gate or path for the way out. Plan the action through the set before any prompt: where the person stands on it, what they can see from there without an obstacle in between, and the whole path down and out (stepping off onto the ground, through the gate), shown on screen when the script implies it. Check each shot's still against the others for these pieces before generating.",
+   "rule": "Every set piece a character uses (a ladder, a tree, a garden wall, a gate) gets one fixed position, size and orientation in the Blender set, measured from the approved location still, and the same in every shot: the ladder leans on the same side of the same trunk, the tree keeps its height, the wall its height with a real gate or path for the way out. Plan the action through the set before any prompt: where the person stands on it, what they can see from there without an obstacle in between, and the whole path down and out (stepping off onto the ground, through the gate), shown on screen when the script implies it. Check each shot's still against the others for these pieces before generating. A ladder against a tree stands firmly with its feet on the ground about a quarter of its height out from the trunk and its top resting on the trunk below the lowest branches, never with its top in the branches or the crown.",
    "why": "A pilot where the ladder turned from the street to the house between shots, the tree shrank, James looked through the tree and walked over a wall of the wrong height was rejected as completely wrong.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -10461,9 +10461,16 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S01_t4: with the gate standing open in the place still (an edit of the approved still) and the shot cut as James reaches the gateway, he walked through the gate instead of over the wall; t3 with a closed gate and 'pulls it open' had him step past the closed gate"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN, editor 2026-12-18: 'Lestev je kar v veji, kar ne deluje realistično. Naj bo stabilno prislonjena ob deblo.' The set had the ladder 3.6 m long at 18 degrees, its top 3.4 m up inside the crown (from 2.8 m)."
     }
    ],
-   "history": []
+   "history": [
+    "Every set piece a character uses (a ladder, a tree, a garden wall, a gate) gets one fixed position, size and orientation in the Blender set, measured from the approved location still, and the same in every shot: the ladder leans on the same side of the same trunk, the tree keeps its height, the wall its height with a real gate or path for the way out. Plan the action through the set before any prompt: where the person stands on it, what they can see from there without an obstacle in between, and the whole path down and out (stepping off onto the ground, through the gate), shown on screen when the script implies it. Check each shot's still against the others for these pieces before generating."
+   ]
   },
   {
    "id": 443,
@@ -10978,6 +10985,63 @@
   },
   {
    "id": 466,
+   "stage": "voices",
+   "rule": "Cast every voice for the character's apparent age and look, not only for a clean sound: an older man (James, about 68) gets a mature, masculine, decisive voice with clear, clean diction, never a generic or young-sounding voice on an older face. When shortlisting, write the character's age, build and manner beside each preview and drop every voice that reads younger, softer or more neutral than the face; the editor picks from the previews on headphones (R14).",
+   "why": "A voice that does not match the face breaks the character in every scene he speaks, and the editor hears a generic voice as fake.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN, editor 2026-12-18: 'Jamesov glas mi je preveč generičen in mlad za njegov videz. Naj bo bolj zrel, moški in odločen, z jasno, čisto izgovorjavo. To zapiši tudi v skill kot priporočilo za izbiro glasu.' James had been cast with the library voice Captain Bramble."
+    }
+   ]
+  },
+  {
+   "id": 467,
+   "stage": "scenes",
+   "rule": "Before any generation, plan every movable prop of a scene in plan.json 'props': each prop by name (the box Sarah carries, the boxes inside the van, the tray, the phone), where it is and who holds it at the start and the end of every clip, and the one action on screen that moves it. Between cuts no prop appears, disappears or moves unless that action is in the storyboard; the stills show the props exactly as planned (edit out any extra the model adds), and every prompt names each visible prop's place or holder. scene_check.py pre checks the props at every cut.",
+   "why": "The boxes moved between shots without a reason: none on the ground when James took the box, then a stack he set it on that had not been there, and in Emma's crossing a different stack in another place; the editor reads it as careless and the place as fake.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S01-S05, editor 2026-12-18: 'Tudi škatle se med kadri premikajo brez razloga. Ko prevzame škatlo, na tleh ni drugih. Potem jo v istem pogovoru odloži na kup, ki ga prej ni bilo. Ko se Emma odpravi proti sosedi, so škatle spet drugače postavljene in na drugi lokaciji. Že v prvotnem planu pred generacijo določi, katere škatle so kje, kdo katero drži in kdaj jo odloži. Med rezi naj se postavitev spremeni samo, če to izhaja iz dejanja.'"
+    }
+   ]
+  },
+  {
+   "id": 468,
+   "stage": "prompts",
+   "rule": "A clip that continues a conversation opens exactly on the last frame of the clip before it, with everyone where they stand in that frame: nobody walks in again. Read both people's places from that last frame (not from the plan) before writing the next prompt, write them into its first row, and make every push-in a camera move only ('the camera glides closer; James stays where he stands, his feet still'). Generate the clips of one conversation one after another so that each can open on the frame before it, and judge them in the joined sequence, never shot by shot.",
+   "why": "S03 opened with James walking towards Sarah again although S02 had ended with both standing in place in mid-conversation: the push-in on James was read by the model as James walking.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN, editor 2026-12-18: 'Pri 36 s se že pogovarjata na mestu, potem pa James kar spet začne hodit proti njej. Preveri, kje sta oba tik pred rezom, in nadaljuj pogovor od tam. Glej celo zaporedje, ne samo posameznega kadra.' Frames 35.3 and 36.2 s of the sequence: James from waist-up to close-up in 0.9 s, the box in his arms."
+    }
+   ]
+  },
+  {
+   "id": 469,
    "stage": "tools",
    "rule": "Location stills in a size of their own (a 3840x2160 master) go through drama-lessons' cc_comfy.py (estimate, then run --approved): it sends the body as written. The team router turns an old-format batch ({model, body, clip}) into a job of the house comfy.py, which makes Seedream images only upright (1k 720x1280, 2k 1440x2560), drops the body's size and looks for the refs next to comfy.py, so the job is refused before it is sent.",
    "why": "Two tries cost time; the master of every location is 16:9 and every later still of the place is edited from it.",
@@ -10996,7 +11060,7 @@
    ]
   },
   {
-   "id": 467,
+   "id": 470,
    "stage": "edit",
    "rule": "Describe a room tone by a steady source you can hear in that room (the low hum of a radiator or a fridge, rain on the window, distant traffic you can make out) and measure it before use: a 'calm room tone of a quiet bedroom' came back near-silent (-69 LUFS, peak -55 dBFS), which would need +27 dB to sit 25 LU under the voice; L351 forbids lifting a near-silent file, so such a take is thrown away. A raw room tone near -45 LUFS (the kitchen's fridge hum) is usable after the 80 Hz high-pass (L460).",
    "why": "A near-silent sound effect costs the same as a usable one and leaves the scene without its bed.",
