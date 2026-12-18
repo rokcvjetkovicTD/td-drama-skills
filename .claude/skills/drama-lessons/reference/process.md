@@ -22,15 +22,18 @@ Built on 7 Dec 2026 from the AI CC meeting of 4 Dec 2026 and the cost, source an
   not as base64. Copy it into the ad folder and compare its byte size with the Drive metadata.
 
 ## 3. References
-- With a Blender set the photoreal 16:9 master (3840x2160) is the room's single source. Photoreal setup references
-  only for WS and MWS; for MCU, CU and INSERT pass the master and describe the background in words (L105).
+- With a Blender set the photoreal 16:9 master (3840x2160) is the room's source, and every setup gets its own still,
+  made from that setup's Blender view at its own lens with the set built behind the person (R23; scene_check.py pre
+  shows each view beside its still). A close single's start frame comes from that person's sheet and at most the
+  plate behind them, never from the wide master (start text). Passing the master plus words for close setups (L105)
+  is retired.
 - Rooms under about 3 x 3 m and exteriors fail as 16:9 masters: make those views as 9:16 setup images (L103).
 - Fallback without a Blender set: `scripts/ref_crops.py blocking/<Lxx>_setups.json locations/<Lxx>_master.png` cuts
   9:16 references; a crop under 900 px tall is too soft, so make that view as an edit of the crop.
 - Name each passed reference in REFERENCES ("@image4 is the background behind Maria in SETUP B").
-- After the first clip of a location is approved, extract a clean wide frame (SETUP A, everyone in frame) into
-  `locations/<Lxx>_frame.png`. Later clips of the same day pass it instead of the still and say it is a frame from the
-  approved previous shot; check this before pricing the next batch. Another day: the people-free still (L55).
+- A later clip at the same place passes the end of the clip before it in story order: its last frame, plus a frame
+  of each person's latest approved angle (R23, L365); preflight asks for it. Another day with other outfits: the
+  people-free still (L55).
 - Seedream 5.5 accepts at most 10 input images, each under 10 MB, and caps an image at 8,294,400 pixels: 3840x2160 is
   its largest 16:9 size, 2400x3200 its largest 3:4. A 4K PNG can pass 10 MB: send JPEG copies
   (`ffmpeg -v error -y -i refs/<Name>.png -q:v 2 tmp/refs_jpg/<Name>.jpg`), never change the PNG master (a
@@ -167,7 +170,8 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   (1.2 to 1.8 s). Build from the un-subtitled tmp/<clip>_TV.mp4 as kept frame ranges (pace_example.py), then burn the
   subtitles again inside 1:1. Cuts sit on shot changes; a pause inside a shot is cut with a punch-in 12 to 15 percent
   tighter (warpAffine about the face, at most 115 percent at 480p). No fade between following ranges, 100 ms where a
-  cut edge is loud; qa_gate every paced clip; voice-over may run up to 6 percent faster with the pitch kept.
+  cut edge is loud; qa_gate every paced clip. A voice is never sped up or slowed down, voice-over included (R30,
+  start text).
 - Sound design goes through assemble_sync.py (L192): spots at the MOMENT minus the sound's own peak, beds looped and
   ducked under voices, rooms for tones. ElevenLabs booms and drones sit under 150 Hz, which a phone does not play:
   add harmonics in 170 to 1400 Hz (sfx_prep_example.py) until 150 to 400 Hz carries about a quarter of the energy.
@@ -244,8 +248,9 @@ Sources: the team's sound_and_edit.md (bed and effects), L326 (music), L453 (dea
   before calling it a fail; the recogniser can skip a clip's opening segment.
 - First subtitle stretched because the recogniser missed a short opening word ("Aber?"): fix the times in the .ass,
   re-burn on `tmp/<id>_TV.mp4` with the team font dir, trim to the same length.
-- A short line Seedance speaks much faster than the take, its mouth not on screen (R27): swap the whole line, sped up
-  with ffmpeg atempo (ratio = take line length / clip line length), not 2 or 3 words.
+- A short line the model speaks much faster than the take, its mouth not on screen (R27): record the line again at
+  the clip's pace (priced and asked) and swap the whole line, not 2 or 3 words; never change a voice's speed with
+  atempo (R30, start text).
 - wordpatch.py cannot swap a unit that starts at the first word of the reference audio (empty patch): give the
   reference the previous line too and shift i1 and i2. A word it cannot find at all: `scripts/wordpatch_at.py` with
   times found by hand.
@@ -292,31 +297,29 @@ tests and their questions are in `reference/test_bench.json`; `scripts/test_benc
   confirms it; then fold it into craft.md and drop "(untested)".
 - One change per test; same references, same audio, same seconds. A test never uses a technique the team rules forbid.
 
-### The close-up of the character in the room (test T12, blocked until Luka agrees)
-From a colleague's screenwriter skill: for a single close setup, a frontal MCU still of the character at her place in
-the room (a Seedream edit of the photoreal master plus her sheet: her table, chair and props as in the master, behind
-her exactly what the master shows on that side, the same light direction, shallow depth of field), and the single
-opens on it ("The shot opens exactly on @imageN"). It may fix the background behind close shots and hold the face
-better than the master plus words (L105). It puts a person into a location image, and the team's stills are empty of
-people (checklist 3, decision log), so it waits for Luka's yes; the editor asked for it on 8 Dec 2026. After the yes,
-run it as test T12 on one location (set its status to open in test_bench.json) before it becomes a rule.
+### The close-up start frame (test T12, settled 2026-12-18)
+T12 asked whether a single close setup should open on a still of the character at her place in the room instead of
+the master plus words (L105), and waited for Luka's yes because the team's stills are empty of people. The start text
+now prescribes it (a close single's start frame comes from that person's sheet and at most the plate behind them,
+never from the wide master), and R23 makes every setup's still from its own Blender view. T12 is closed without a
+test (overrides.md O4).
 
 ## 10. Comfy through Command Center (R42)
-- What the house script can make changes with Command Center: the start text of the day and `python3 comfy.py` say
-  it, and they win over the dated notes below (on 2026-12-16 the start text says it makes clips with sound and
-  spoken clips in lip sync from a job's "audio").
 - Every Comfy call goes through Command Center (https://command-center.tasty-dose.com/api/aicc/comfy/<task>/) with the
   TD key from the environment (header X-TD-Key, never printed or written, never a Comfy key, never api.comfy.org).
 - Start every ad chat with the check in the repo CLAUDE.md (locally also ~/.claude/CLAUDE.md) (curl the /api/aicc/start address). No 200: generate
   nothing and tell the editor in one sentence whether the session is local or in the cloud and what to do.
-- The comfy.py td_task gives for the video is the house route: download it into the video's jobs folder, read it
-  first, check that its API line names command-center.tasty-dose.com/api/aicc/comfy/, run jobs.json with it (a second
-  run skips what is made). On 2026-12-09 it made only silent clips from image references, so spoken, lip-synced
-  drama clips cannot go through it: say so before planning a Comfy run for dialogue (L172).
-- Spoken, lip-synced clips: the old body (scene audio as reference, generate_audio true) sent with
-  `scripts/cc_comfy.py`, `TD_TASK=<task id>` in front, for as long as the team's router.py has no TD_TASK support
-  (grep it first). Before each generation step ask the editor how they want it (lip sync or voiceover, which model)
-  with the price (L177).
+- The house route: the task's comfy.py, downloaded again before every run as the start text says (`mkdir -p
+  comfy-<task> && cd comfy-<task> && curl -sSf -o comfy.py https://command-center.tasty-dose.com/api/aicc/kit/<task>`,
+  or the team's `router.py script`). Read its usage first: what it makes changes with Command Center, and the start
+  text of the day and `python3 comfy.py` win over the notes here. Since 2026-12-15 it takes audio references for
+  Seedance and HappyWan (L338); HappyWan dialogue is planned with `python3 comfy.py --dialogue plan.json` (start text).
+- Our route, for a body the house script cannot express (a 16:9 or 4K still, a HappyWan body with its own
+  negative_prompt from wan_body.py): the same address directly, `TD_TASK=<task id> python3 scripts/cc_comfy.py
+  estimate|run <batch.json> <ad folder>` (`TD_TASK=free` for no video). The team's router.py turns an old-format batch
+  into a house job and drops the body's size (L469).
+- Before each generation step ask the editor how they want it (lip sync or voiceover, which model) with the price
+  (L177).
 - Costs: Command Center writes the Comfy cost when the result is fetched through it; `td_aicc_cost` only for a
   generation made outside Comfy (Higgsfield), right after it.
 

@@ -119,7 +119,8 @@
    "measure": "For a single close shot: is the background behind her right (what the master shows on that side), her position and light direction correct, and her face closer to the sheet than in A (master plus words, L105)?",
    "needs": "Luka's yes first (it adds a person to a location image, the team's stills are empty); then one Seedream edit of the master with her sheet",
    "rule_if_b": "For single close setups, make a close-up of the character at her place in the room as a Seedream edit of the photoreal master plus her sheet, and open the single on it.",
-   "status": "blocked"
+   "status": "done",
+   "result": "superseded (2026-12-18): the start text prescribes the close single start frame from the sheet, R23 a still per setup; no test"
   },
   {
    "id": "T13",
