@@ -1,5 +1,5 @@
 {
- "next_id": 466,
+ "next_id": 468,
  "lessons": [
   {
    "id": 1,
@@ -10973,6 +10973,44 @@
      "date": "2026-12-18",
      "ad": "C20_LEITER_DE",
      "text": "C20_LEITER_DE commit 53453cd reverted in 31ef547"
+    }
+   ]
+  },
+  {
+   "id": 466,
+   "stage": "tools",
+   "rule": "Location stills in a size of their own (a 3840x2160 master) go through drama-lessons' cc_comfy.py (estimate, then run --approved): it sends the body as written. The team router turns an old-format batch ({model, body, clip}) into a job of the house comfy.py, which makes Seedream images only upright (1k 720x1280, 2k 1440x2560), drops the body's size and looks for the refs next to comfy.py, so the job is refused before it is sent.",
+   "why": "Two tries cost time; the master of every location is 16:9 and every later still of the place is edited from it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN L04 bedroom master, 2026-12-18: router.py batch said 'refs are at most 10 image files that are there' and converted the job to res 2k with no size (nothing sent, nothing billed); cc_comfy.py run made images/L04a_master_t1.png at 3840x2160 for 20.05 credits, as the kitchen master before."
+    }
+   ]
+  },
+  {
+   "id": 467,
+   "stage": "edit",
+   "rule": "Describe a room tone by a steady source you can hear in that room (the low hum of a radiator or a fridge, rain on the window, distant traffic you can make out) and measure it before use: a 'calm room tone of a quiet bedroom' came back near-silent (-69 LUFS, peak -55 dBFS), which would need +27 dB to sit 25 LU under the voice; L351 forbids lifting a near-silent file, so such a take is thrown away. A raw room tone near -45 LUFS (the kitchen's fridge hum) is usable after the 80 Hz high-pass (L460).",
+   "why": "A near-silent sound effect costs the same as a usable one and leaves the scene without its bed.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN sfx/L04_roomtone.mp3, 2026-12-18: -69.4 LUFS, peak -54.7 dBFS, 92 percent under 80 Hz; the kitchen's 'soft, steady, low hum of a fridge' gave -46.4 LUFS the same day."
     }
    ]
   }
