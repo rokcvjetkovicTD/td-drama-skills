@@ -1,5 +1,5 @@
 {
- "next_id": 466,
+ "next_id": 467,
  "lessons": [
   {
    "id": 1,
@@ -10963,6 +10963,25 @@
      "date": "2026-12-18",
      "ad": "C20_LEITER_DE",
      "text": "C20_LEITER_DE commit 53453cd reverted in 31ef547"
+    }
+   ]
+  },
+  {
+   "id": 466,
+   "stage": "prompts",
+   "rule": "When a character line is copied from another clip's prompt, renumber every @image in it, not only the one in the header: the line ends with '100% matches @imageN' (and other lines can name images too). C20 Y4: Michael's line came from B04b as '- MICHAEL (@image1) ... 100% matches @image3', and @image3 in the new clip was the street plate with the van; the neighbours came out on the wrong side of the street with the van behind them. preflight only checks that the number exists in the body, so grep each new prompt for every '@image' and read what it points at.",
+   "why": "A stale image number binds a person to a picture of something else without any warning.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_LEITER_DE",
+     "text": "C20_LEITER_DE Y4_t1 2026-12-18"
     }
    ]
   }
