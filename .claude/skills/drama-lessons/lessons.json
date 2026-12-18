@@ -1,5 +1,5 @@
 {
- "next_id": 480,
+ "next_id": 481,
  "lessons": [
   {
    "id": 1,
@@ -12219,7 +12219,7 @@
    "rule": "Describe a room tone by a steady source you can hear in that room (the low hum of a radiator or a fridge, rain on the window, distant traffic you can make out) and measure it before use: a 'calm room tone of a quiet bedroom' came back near-silent (-69 LUFS, peak -55 dBFS), which would need +27 dB to sit 25 LU under the voice; L351 forbids lifting a near-silent file, so such a take is thrown away. A raw room tone near -45 LUFS (the kitchen's fridge hum) is usable after the 80 Hz high-pass (L460).",
    "why": "A near-silent sound effect costs the same as a usable one and leaves the scene without its bed.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -12234,6 +12234,11 @@
      "date": "2026-12-18",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN sfx/L04_roomtone2.mp3, 2026-12-18: 'Room tone of a quiet upstairs bedroom ... the low, steady, soft hum of a warm central-heating radiator, clearly audible, and faint distant traffic' came back near-silent again (-67.6 LUFS, peak -51.4 dBFS, 96 percent under 80 Hz): naming the source was not enough while the prompt still began with 'a quiet bedroom'; the kitchen's fridge hum (-46.4 LUFS) was borrowed for the review."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN sfx/K2M_kettle.mp3, 2026-12-18: a short spot came back near-silent too ('An electric kettle switch clicks on in a kitchen, one crisp plastic click, close': -58.9 LUFS, peak -36.5 dBFS) while nine other effects of the same batch were usable (-9.7 to -44.5 LUFS): measure every effect before it is laid."
     }
    ]
   },
@@ -12405,6 +12410,25 @@
      "date": "2026-12-18",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN kitchen v2 to v6 and out/C20_GIFTTAG_EN_kitchen_to_mirror_v1.mp4 (2026-12-18): tension_bed.py shaped by gain only, from the search to the latte; no cupboard, scoop, pour or cup sounds. Editor: 'potrjujem montažo, težave pa vidim v zvoku, ta ominous music ne paše pousod, sound design je zelo pomemben in morava biti extremno premišljena in intencionalna pri glasbi ozadja in zvokih'."
+    }
+   ]
+  },
+  {
+   "id": 480,
+   "stage": "edit",
+   "rule": "Lay an ElevenLabs Music composition section by section, not as one track: cut it at its plan's section times, place each section on its own beat (shift a section so its first note lands on a word, keep only the one note a section is for), make the planned silences and hard stops by muting, then duck the music under the voice in 50 ms frames (fast down, slow up) about 23 dB under it: a sparse piano's note attacks sit 6 to 9 dB above its section's loudness, so a section set 16 LU under the voice still broke the 15 dB rule in single seconds until it was ducked.",
+   "why": "The editor wants every music entry and exit on purpose; a composition laid whole puts notes on the wrong words and its attacks over the voice.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN music/K2M.mp3 (110.5 s, 8 sections), tmp/mix_K2M.py, 2026-12-18: laid whole by section loudness the worst voiced seconds had the music 1.9 to 3.3 dB over the voice and 9 dB under it; with the ducking at 23 dB and the first piano and the strings 2 and 1.5 dB lower, every voiced second had it at least 15.4 dB under; the 'first light' motif moved 1.6 s later to start on 'Why does it taste'."
     }
    ]
   }
