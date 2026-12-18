@@ -1,5 +1,5 @@
 {
- "next_id": 464,
+ "next_id": 466,
  "lessons": [
   {
    "id": 1,
@@ -10890,7 +10890,7 @@
    "stage": "edit",
    "rule": "After a scene's clips are regenerated, set every edit-list entry's in and out again from the NEW clip (its storyboard end, the whole end beat) before the cut: the old out points were made for the old clips. C20: the new B02b cut to its storyboarded two-shot at 19.67 s, but the old out (21.075 s) left it 1.46 s of 2.38 s, and B03 then opens on a line at its first frame; the editor heard 'prehiter preskok scene' at 2:20. scene_check.py seq flags it as 'end beat is cut'; it also found two same-setup joins (Sabine's C at the end of B03 and B04a, C again at the start of B04a and B04b) that the old clips had hidden. When the cleaned voice track is fixed, lengthen an end beat with the clip's own isolated voice (breath or silence, one gain to the cleaned level, 10 ms crossfade) and move everything after it, voice and picture, by the same whole frames.",
    "why": "Old trims on new clips cut the reactions and leave two quick cuts at the join.",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 1,
    "ads": [
     "C20_LEITER_DE"
@@ -10901,6 +10901,11 @@
      "date": "2026-12-18",
      "ad": "C20_LEITER_DE",
      "text": "C20 v11 -> v12, scene_check seq B02a-B04b 2026-12-18: 2 end beats cut, 2 A-to-A joins"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "editor: Stika sta v redu (C20 v13: B02a two-shot played to its end at 1:58, Sabine's silent nod dropped at 2:54 so B03 cuts straight to her answer)"
     }
    ]
   },
@@ -10925,6 +10930,44 @@
      "date": "2026-12-18",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S05ep_t1 (a one-shot patch of S05e's SETUP F, opening exactly on its first frame): with the drinking wording, its own time (00.40 to 02.60) and the line at 03.80, she raised the cup, tipped it towards her with the rim on her lips from 0.6 to 2.4 s, lowered it and spoke at 3.80 s; the second sip after the line read as drinking too. Lip-sync r 0.90/0.65/0.45, speech natural, first take, 126.6 credits."
+    }
+   ]
+  },
+  {
+   "id": 464,
+   "stage": "tools",
+   "rule": "scene_check.py seq judges the end beats and the same-setup joins from the storyboard rows, not from the picture: after an edit drops a clip's last shot on purpose (C20 v13: Sabine's silent nod at the end of B03 taken out so B03 ends on Maria's B and cuts to Sabine's C), its 'end beat is cut' and 'SETUP C on both sides' WARN lines stay. Check such a join on the picture itself (the cut list from the frame differences and the frames on both sides) and say in the report which WARN lines are answered that way.",
+   "why": "A WARN that no longer matches the cut sends the next check to the wrong place.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v13 scene_check seq B02a-B04b: 3 WARN, 2 of them answered by the edit"
+    }
+   ]
+  },
+  {
+   "id": 465,
+   "stage": "tools",
+   "rule": "Never shorten the output of scripts/save_lessons.sh (no tail): its renumber lines ('L461 -> L462') come before SAVED, and after a merge your new lessons have new ids. Before confirm, seen or edit by id, look the lesson up by its rule text in lessons.json. C20 2026-12-18: 'confirm 461' went to another session's Whisper lesson; it was undone with git revert of that one commit and the right lesson (L462) confirmed.",
+   "why": "A confirm on the wrong id silently promotes someone else's rule.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_LEITER_DE",
+     "text": "C20_LEITER_DE commit 53453cd reverted in 31ef547"
     }
    ]
   }
