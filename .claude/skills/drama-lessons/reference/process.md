@@ -8,6 +8,12 @@ Built on 7 Dec 2026 from the AI CC meeting of 4 Dec 2026 and the cost, source an
   plus 10 to 15 percent for tails and lead-ins, before regenerations.
 - Seedream 5.5 billed 0.035 USD with no reference image, 0.043 with one, 0.051 with two; the router estimate prints
   two decimals, so quote the billed figure (R35).
+- A Seedream 5.5 image at 3840x2160 (the 16:9 master) is billed about twice a 2K image, about 0.087 USD (18.36 credits)
+  against 0.043; the estimate shows 0.04 for both, so price 4K masters by hand (L228, L230).
+- ElevenLabs: quote from the price list (eleven_v3 takes 0.5 credit per character, tags included; voice isolation
+  1,000 credits per minute; a sound effect with a set duration 40 credits per second). The workspace counter is shared
+  by the team and moves some minutes after a call: read it before and a few minutes after a batch and report the
+  difference as an upper bound; never turn one reading into a new price (L427, L397).
 - German drama scripts: about 130 spoken words per minute (1,272 words in lines.json is about 9 to 10 min).
 
 ## 2. Sources and downloads
@@ -84,6 +90,11 @@ backlight, crossed lines, wrong gaze, a camera moved because the room is small).
   editor with the new image: a tall fridge ends a cabinet run, in line with the fronts, never in front of base units
   or against an island; an island keeps about 1 m of aisle; furniture flush against a wall is storage, never a desk
   whose monitor faces the wall (L266).
+- Exteriors are Blender sets too (editor 2026-12-17): lay out the whole place (both sides of a street, the vehicle,
+  the ladder) in blender_set.py with interior false and open walls, give every setup cam and aim by hand, keep the
+  cameras of a conversation on one side of the line, draw a top-down map with the cameras for the editor, then make
+  each shot's 9:16 photoreal still with the empty blockout as image 1 and the approved location stills as the look,
+  and pass that still as the place of its shot (L439).
 
 ### Live Blender (the `blender` plugin), an extra on top of the script
 The script stays the standard build (R9): it needs no open Blender, and only it makes the checks (WARN lines), the
@@ -153,6 +164,14 @@ drives the editor's open Blender and is only for adjusting a built set live and 
     the location's clips before saying it is gone. Where a person walks behind it, two cleaned stills crossfaded over
     the walk (bag_fix2.py); an inpaint fill leaves a smudge (L267).
 
+- A line that points at something ("this one", "for that") needs a referent on screen; the speaker's own look often
+  gives it. Move an action (a hand-over) in front of its line only when it is motivated at that moment: a gift handed
+  over on arrival, before any greeting, reads as a cut with no sense (L283).
+- A later clip that shows a spot already on screen (where she fell, where they sat) takes that spot from a frame of
+  the approved clip only ("the shot opens exactly on @imageN", "the frame shows this wall only"), keeps the location
+  master and the whole-room description out of that clip, and names what is directly behind the people. A continuous
+  action that fits one clip is made as one clip, with no seam (L296).
+
 ## 7. Engagement cut and music
 - Engagement cut without asking, picture and edit only: trim silences before first words (Seedance often starts 2 to
   3 s late), tighten gaps that are not dramatic pauses, drop dragging tails, cut on words, start shots on a closer
@@ -185,6 +204,16 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   /v1/music/plan is free and tests access; 0.15 USD per minute, asked before. Mix with music_sections_example.py: one
   gain per track, 1.5 s ramps, ducking under speech, the drone out where music plays, at the levels below; check each
   track for words.
+- ElevenLabs Music ends every track with its own fade over the last 6 to 8 s and can start the next one quietly:
+  measure each track's loudness in 5 s steps before the mix; where a fade or a quiet start falls on a moment that
+  needs music, start the next track earlier (crossfade) or give the last chunk 8 s more with "no ending, no fade-out"
+  in its styles; then measure the music against the dialogue per cue (Levels below) and adjust music_cues.json (L288).
+- Every time jump of a transformation story gets a small caption in the edit ("WOCHE 3": a dark pill, white
+  letter-spaced Inter SemiBold, about 1.9 s with 0.25 s fades, at about 23 percent height inside 1:1, or below the face
+  at about 50 percent when the face sits high); without it the after face reads as a new actor (L282).
+- An approved rough cut is frozen: keep its clips, edit list and file, and build every new scene onto its end in the
+  same sound chain. When a new rule or start text would change the sound of approved clips, show one approved clip old
+  and new side by side and let the editor choose; a yes to a paid step is not a yes to replacing approved sound (L376).
 
 ### Levels (one table for every mix; R45, R31)
 Every other level in these files points here (cleanup 2026-12-18: four different numbers for the bed had grown in).
@@ -231,7 +260,8 @@ Sources: the team's sound_and_edit.md (bed and effects), L326 (music), L453 (dea
     lines in the clip against the take, brightness pulled to the replaced word, pitch shifted to it by at most 2
     semitones, then wordpatch_at): ElevenLabs words are about 7 to 8 dB brighter above 3 kHz and at another pitch
     (L130); a word the model left out, with silence where it belongs, with `scripts/insert_word.py`.
-  - After any repair: a tight transcription, and pitch and level compared with the original word.
+  - After any repair: a tight transcription, and pitch and level compared with the original word; measure the first
+    vowel of a repaired word against the word before it, not only the median of the word (L142).
 - Before finish_clip, `scripts/take_vs_clip.py <raw clip> <clip_id>` lists the clip's words with times, its cuts and
   each speaker's voice against the take: the fastest way to find a swapped word or a voice that changed.
 - faster_whisper: decode with ffmpeg to 16 kHz mono float32 and pass the numpy array; a file path fails
@@ -330,6 +360,9 @@ test (overrides.md O4).
   without gaps (first shot of each generation with its prompt up to 3000 characters, model, refs, settings); then PUT
   the file, then the timeline strip (144x256 frames, 10 a row) to the "pictures" address. Build the list from the edit
   list frame-exact (patch shots by clip time). td_edit and the package are not offered by the AICC endpoint.
+- Upload a final, or a corrected final, only after the editor approved that exact version in the chat: "finish the
+  ad" or an approved rough cut is not that approval, and a fix after review is a new version with its own yes. Keep the
+  build and the upload in separate commands (L403, L412).
 
 ## 11. Model and effort per stage (editor, 9 Dec 2026)
 Claude Fable 5.2 is the most capable model and costs twice Opus 5.5 (8 / 40 USD per million input / output tokens

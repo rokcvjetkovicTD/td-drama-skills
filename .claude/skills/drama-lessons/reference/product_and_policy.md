@@ -22,6 +22,10 @@ A product is an image reference (`refs/`, `drama-ad/assets/product/`).
   cardboard boxes, pouches), matte solid colours, no words, no logos, nothing transparent (tablets, capsules or powder
   never visible), never rows of identical white boxes. Define the hero products once in a tight prop image on a plain
   background and reuse it in every clip that shows them, at the shop and later at home.
+- Cupboards, shelves and fridges that open on screen: name their contents as plain packages, boxes and tins in soft
+  pastel colours (pale pink, mint green, powder blue, ivory, lilac) with no writing, pictures or labels, and add to
+  RULES that no packaging with printed words or pictures appears anywhere. A label that got in is never blurred or
+  painted out: the clip is regenerated with the contents named, priced and asked (editor 2026-12-17, L443).
 - Flavour bags: check the flavour's exact name and pass that bag, not the generic one.
 - The cup: only the brushed silver, egg-shaped, handle-free Tasty Dose cup, with its lock line (Product locks below).
   The black matte tumbler of the onboarding is no longer used (editor, 8 Dec 2026): never write, show or plan it.
@@ -112,6 +116,10 @@ Lock lines (the colleague's Tasty Dose ads; files in their `refs/`, ours from Dr
   or as the brief says, keep clip prompts free of filter words (legs, thighs, waist, body shape), show it clothed,
   brief, in MS and MCU, and name the risk in report.md (L219, L247).
 
+- A brief's symbolic body cut-in (an alarm light, a coloured glow around the belly) is split: the light is a generated
+  prop insert next to the story objects; the glow and its colour change are an edit overlay over a clothed medium
+  shot, never generated on the body (L272).
+
 ## 5. Filter words (refused even when negated)
 BytePlus Seedance has its own content policy: avoid these in every clip prompt, and in image prompts too, except the
 body wording of a character sheet (L92), which Seedream accepted.
@@ -161,3 +169,5 @@ words and is flagged at stage 1 (R1). Markets come from Command Center; the fina
 - [ ] Nothing from the section 4 table in any frame.
 - [ ] Preparation right: level spoon, warm water, stirring, same colour, no spill, no milk unless scripted.
 - [ ] Phone screen facing away; laptop lid blank.
+- [ ] No subtitle on a held product: move that line's subtitle just above the product (inside 1:1, well below the mouth)
+  in an extra subtitle pass, and say so in the report (L146, L320).

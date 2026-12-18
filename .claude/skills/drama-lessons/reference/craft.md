@@ -37,6 +37,9 @@ The first second:
   a spill, a door slammed, an invitation dropped). When the script implies one, propose it as the opening shot in the
   stage 1 flags; it is an invented action, so it waits for the editor's yes (R5), and the words stay as delivered (R1).
   hook_pick.py has a column for it.
+- A pay-off the script only tells in words (he came for his boxes and could not stop looking at her) is proposed at
+  stage 1 as a silent cut-in of about 2 s under that line, its extra place named; it is invented, so it waits for the
+  editor's yes (R5, L381).
 
 Swings and reactions (a colleague's short-drama skill, `comfy-short-drama-screenwriter`, Dec 2026):
 - An emotional swing at least every 20 to 30 s (a hit, then hope, then another hit, then a chance): a flat stretch of
@@ -67,7 +70,8 @@ with few buyers means check the hold; record the change and the new number as a 
   gorgeous and striking, never plain, and the lead's after look still clearly outshines them: the most glamour, the
   richest colour and the strongest styling in the room are hers. Compare the after sheet with the rivals' sheets side by
   side before any clip.
-- Accessories in positive words ("plain earlobes without jewellery", "bare ring finger"): a negated item gets drawn.
+- Accessories in positive words ("plain earlobes without jewellery", "plain bare hands"): a negated item gets drawn. Never "bare ring finger":
+  the word ring puts a band on the hand (L292).
 - **The after sheet is the money shot** (editor, L62): a 10 out of 10 for her age, model-like, about 8 to 10 years
   younger, sculpted face, snatched jawline, very slim toned figure, polished glam hair and makeup, a figure-flattering
   outfit with a tasteful neckline, confident attitude. Check the logic of her life (no wedding ring after she filed for
@@ -84,6 +88,10 @@ with few buyers means check the hold; record the change and the new number as a 
   full upper arms, broad soft back, wide hips, love handles). The stomach is soft and wide, fullest low below the
   navel, sagging over the waistband, wider from the front than it sticks out from the side. Never "round", "firm",
   "sticks out", "bump" or "hard". Side views: a soft low roll sloping into the hips, not a high ball under the chest.
+- Check the side views of an overweight lead's sheet before approving it: the stomach low and wide, hips and thighs at
+  least as wide (a pear), never a forward dome over slim legs. A dome on the sheet comes back in every full-body shot
+  and cannot be edited out of a frame: fix the sheet, with a body reference photo from the editor if words do not hold
+  (L180).
 - **The mid look** (L11, L93): a gradual change gets before, mid and after sheets. Default mid: a Seedream edit of the
   approved before sheet as the only image; hips, thighs, back and the soft low stomach stay; only the face a little
   slimmer, the arms a little thinner, a new top. Never thin everywhere with the stomach unchanged (it read as
@@ -99,6 +107,15 @@ with few buyers means check the hold; record the change and the new number as a 
 - A male lead's after is exaggerated beauty as well: exceptionally handsome for his age, model-like, an athletic
   V-shaped build visible through a slim-fit suit, a rested glowing face, thick styled hair, about 10 years younger;
   "a healthy natural glow on the skin" replaces the template's "matte natural complexion". Fit and tidy is not enough (L224).
+- A sexier after look only on the editor's pick (R5). The wording that delivered it on the first take: "a ten out of
+  ten glamorous bombshell for a woman in her sixties, sultry and seductive, looking about 50", "a strikingly feminine,
+  sculpted hourglass figure: a full, voluptuous bust, a small tightly defined waist", a figure-hugging wrap dress "with
+  a deep plunging V neckline that shows a hint of cleavage", and "a smouldering, seductive gaze, her chin slightly
+  lowered and her eyes looking up into the lens through her lashes, a slow knowing half smile"; made fresh from the
+  layout and the before face crop, not as an edit (L415).
+- A character's earlier photo (a rival's snapshot from last Christmas) shows weight and puffiness at her real age: a
+  round swollen face and a double chin, never extra years or aged skin. Make it fresh from her face crop plus the
+  lead's before face crop for the degree of puffiness; an edit of the snapshot barely moves the face (L348).
 
 ## 3. Shots
 Frame height at the person (m) = distance (m) x 36 / focal length (mm) in our 9:16 frame. Distance sets perspective;
@@ -115,6 +132,9 @@ the lens only crops. shot_spec.py does the arithmetic and writes the SETUP lines
 
 - No extreme close-up or wide; a clip with a CU adds "close-up" to FRAMING's list of sizes. No body-part framing words.
 - Under 35 mm closer than MS bends faces. Indoors, when a size needs more distance than the room has, take a wider lens.
+- A standing person in an MS has the eyes at about 22 percent of the frame height, above the 1:1 crop: frame the
+  standing lead (the after reveal above all) as an MCU, or give the shot 120 to 140 px of headroom with
+  headroom_spans.py before the subtitles; a speaker who half rises needs about 60 px (R25, L358).
 - Depth of field: wide "deep focus, the room readable"; 40 to 50 mm "background slightly soft"; 65 mm and closer
   "background softly out of focus". Never "creamy bokeh": the room must stay recognisable.
 - The template's LOOK ("shallow depth of field") and FRAMING sizes stay unchanged; shot_spec's SETUP line wins for its
@@ -155,7 +175,7 @@ wording (moves below) and repeats "the frame perfectly steady": steady means no 
 | lead | confidence, momentum, she owns the space | the after walk towards the camera, the coffee in her hand | the camera backs away at her pace, her framing constant |
 | follow | we go with her into the tension | she walks in to confront someone | her back to the camera, at walking pace |
 | alongside | company, a conversation on the move | two people walking and talking | at walking pace, the same side all the way |
-| tilt_up | rising, hope, admiration | from the silver cup in her hands up to her smile | over hands and objects only, never over the body (R6) |
+| tilt_up | rising, hope, admiration | from the silver cup on the table up to her hands lifting it | over hands and objects only, never over the body (R6); it ends on the object or the hands, never on a face: the move overshoots and the eyes land at about 16 percent (L374) |
 | tilt_down | shame, defeat, a discovery | from her face down to the letter in her hand | ends held on the object |
 | pan_left / pan_right | cause and effect, two people linked | from the speaker to the listener's reaction | one direction, ends held on the reaction |
 | rack_focus | attention moves inside one frame: a revelation, a consequence, a link | product to face, speaker to listener, the lead to the person behind her | camera locked-off; rules below |
@@ -229,7 +249,7 @@ Focus pull (rack_focus): the focus moves from one subject to another inside one 
 | The lead takes the hit | MS or MCU 85 mm, slightly high, 4:1 light | fast push-in to MCU, or slow push-in on the silent reaction |
 | The attacker leaves | MWS 35 mm, the lead small in the room | slow pull-back |
 | The decision | MS 85 mm | slow push-in to MCU, or rack focus from the product to her face |
-| The after reveal | MS, then MCU 85 mm (CU only while she is silent), slightly low, soft 2:1 warm light | lead or tilt up from the cup, then slow push-in |
+| The after reveal | MS, then MCU 85 mm (CU only while she is silent), slightly low, soft 2:1 warm light | lead, or an MCU from the first frame with the cup just below her chin, then slow push-in (L374) |
 | The product | INSERT 100 mm, front side, real size, soft light | slow slide or slow push-in |
 
 Shot Builder (`assets/shot_builder.html`) stays unchanged: for a picture, serve it locally, run the object
@@ -302,12 +322,16 @@ visible actions in order.
 |---|---|
 | Hurt | her eyes fill with tears; her chin trembles; her pressed lips quiver; she swallows hard; she forces her eyes back up |
 | Betrayal, shock | her mouth falls open; she freezes for a beat; her breath goes fast and shallow; she takes a small step back |
-| Humiliation | her face burns; she looks away; her shoulders curl in; she blinks fast |
+| Humiliation | she looks away; her shoulders curl in; she blinks fast; she swallows (never "her face burns": it is drawn as a red, blotchy face, L279) |
 | Anger through pain | her jaw clenches; tears stand in her eyes; her voice shakes |
 | Breaking | a tear runs down her cheek; her face crumples, then she fights it; her hand goes to her mouth |
 | The attacker | one corner of the mouth lifts; a slow look down and up; a cold half smile |
 | The attacker after the hit (contrast) | a satisfied little nod; he leans back; she looks at her nails, bored; a smirk to the third person |
 | Triumph | her eyes shine; a smile breaks through tears; she stands taller |
+
+Hands that hold something (a tray, a box, a baby) make no gestures in that shot: both hands stay on the object, and a
+list or an emphasis is carried by the voice and the face (a small nod per item); for a listing line prefer an MCU with
+the hands below the frame. A gesture the story needs comes only after the object is put down (editor, L449).
 
 Realism words: "real tears, wet eyes with red rims, natural skin". Not "rosy flush" or "sparkling" (filter words).
 A stoic, flat or grimacing reaction at a hit is a visual fail: try the edit (hold, push-in, another take's moment),
@@ -336,8 +360,9 @@ the set and the named people". The model still cut 0.55 s early (0.9 s without t
 | Extras mixed up | extras from one group image; write who they are not |
 | Lens words ignored | field of view in degrees: 47 medium, 29 bust, 18 portrait (untested) |
 | Melted hands, plastic skin | simple grips or a cut; "natural skin texture" |
+| Hands reach for an object they should keep off | give the hands their own part of the frame in positive words ("the left hand works only in the left fifth of the frame; the middle three fifths show only ..."), and stop naming the object they must avoid; a place outside the frame cannot hold them (L211) |
 | Slow-motion drift | "real-time speed, natural pace" |
-| A hard word comes out wrong (Seedance re-voices) | in DIALOGUE: "A tiny pause of 0.2 seconds just before "<word>", then "<word>" spoken as <PHO-ne-tic>, stress on <syllable>, calm pace." Phonetics only in that sentence, the quoted line keeps the spelling; no brisk pace in that sentence. Then check the word alone and for a doubled word (tested by a colleague on cortisol, belly, drainage, Rhodiola, Reishi; the phonetic note without the pause failed at a brisk pace) |
+| A hard word comes out wrong (Seedance re-voices) | in DIALOGUE: "A tiny pause of 0.2 seconds just before "<word>", then "<word>" spoken as <PHO-ne-tic>, stress on <syllable>, calm pace." Phonetics only in that sentence, the quoted line keeps the spelling; no brisk pace in that sentence. Then check the word alone and for a doubled word (tested by a colleague on cortisol, belly, drainage, Rhodiola, Reishi; the phonetic note without the pause failed at a brisk pace). Numbers and the product name are written in the quote as spoken ("Coffee Two Point Oh"); the pouch print keeps its spelling in KEY PROP (L405, start text) |
 | A clip must open exactly on a frame (continuity from the last clip, a fixed product hold) | pass the still as a reference image and write "The shot opens exactly on @imageN" (tested by a colleague; untested for us) |
 | A product drifts, grows a handle or turns into paper | the lock line, the hold restated in every row, the five-digit hand line, no look-alike objects (product_and_policy.md 3, Product locks) |
 | The prompt leans on another clip | each generation has no memory: never "as above", "previous clip/scene", scene or clip numbers; write the positions, outfits and props of this clip in full. A frame of an approved clip is fine when it is attached and named (@imageN). Internal cuts of the same clip may say "at each cut exactly where they were" (preflight checks) |
@@ -370,6 +395,11 @@ Effects: stings on reveals, cruel lines and decisions; whooshes only on cold-ope
 scenes a low drone or sound-effect bed; music only from ElevenLabs Music after picture lock, priced and asked first
 (R31); push-ins, freezes and flash cuts made
 in the edit. Sounds from drama-ad's el_sfx.py, kept in `sfx/`, listed in the edit list.
+
+Tension is made with clean pitched sound, never noise: in a reveal, a silent reaction or a held look lay no rustle,
+hiss, air, paper or cloth, even when the picture shows the action; use a heartbeat, a held low tone and a clean boom,
+lifted into the range a phone plays. Measure the tense stretch before it goes out: next to nothing above 2 kHz and at
+least a third of the energy between 200 Hz and 2 kHz (editor, L410).
 
 Mix: the voice always wins. Every layer sits at the levels of process.md 7 (Levels), dipped around 2 to 5 kHz under
 the words, never masking one. The team's -16 LUFS, true peak at or below -1 dBTP. Check the final on a phone speaker.
