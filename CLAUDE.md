@@ -47,7 +47,8 @@ lessons (confirmed first), read from the skill at that moment. With this many ru
 scripts' WARN lines, not from memory.
 
 **What wins when files disagree** is defined once, at the top of `drama-lessons/SKILL.md`. Do not restate or
-reorder it anywhere else.
+reorder it anywhere else. Every team line our skill replaces is quoted in `drama-lessons/reference/overrides.md` with
+what we do instead; the stage card marks those lines in the team's text.
 
 ## 3. Continuity: how knowledge is saved (do this, it is the point of the repo)
 - Lessons are written **only** with `python3 .claude/skills/drama-lessons/scripts/lesson.py` (`add`, `seen`,

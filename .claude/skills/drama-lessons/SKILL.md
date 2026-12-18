@@ -23,35 +23,28 @@ lessons "win over a skill's habit", ours included, except on the points the edit
 freeze and replay (R29, L361) and the cup (product_and_policy.md 3, L362). On repairing a wrong word the editor
 chose the start text's rule (R27, L363).
 
-**Then this ladder; the higher line wins:**
-1. Money rules and 480p.
-2. The team's Never list and standing rules.
-3. Luka's decision log and the Seedance template.
-4. Editor-confirmed exceptions. Each wins on its own point only, also over lines 2 and 3; everywhere else the
-   ladder holds:
-   - L28: urgency already in the script (R1).
-   - L59: a word is repaired before a regeneration (R27); the team decision log says regenerate first; exception
-     pending Luka's agreement.
-   - L62: the 10/10 after look (R6).
-   - L78: local currency (R1).
-   - L87: strong emotion at hits (R21).
-   - L156: a steady camera: the template's "slight natural drift" is replaced by "the frame perfectly steady"
-     (craft.md 3).
-   - L110: over budget allowed for quality (R35).
-   - L238: every face fits 1:1 too in every drama, animated or photoreal (R25).
-5. This rulebook and the other lessons.
-6. craft.md, with its toolbox ideas last.
+**Then by area (editor, 2026-12-18):**
+| Area | Who decides |
+|---|---|
+| Money: a price and a yes before every generation, 480p, the budget stop with its yes; keys; a remix never copies and never makes a likeness | the team (drama-ad Money and Never, comfy-router), without exception; R35 works inside it |
+| How the ad is made: the video model and prompt, sets and stills, the characters' looks, voices and takes, sound, checks, the edit and delivery | this skill (the rulebook, then confirmed lessons), over the team's decision log, template, checklists and stage text. Every team line it replaces has an entry in reference/overrides.md (the quote, what we do, who, when); a replacement without an entry does not count |
+| The skeleton: stage order, folders and file names, the team's scripts and their arguments, the checklists as the minimum bar, guided mode's stops | the team, wherever overrides.md has no entry |
+| Inside this skill | the rulebook, then confirmed lessons, then candidates; craft.md's toolbox ideas last |
 
-A new clash with a team rule or with the start text: ask the editor before the first paid call that depends on it
-and record the answer as a confirmed lesson.
+Luka approved the team's standards on 18 Oct 2026; overrides.md shows him what we do instead (L59 still waits for his
+agreement). The stage card prints the team's stage text with every replaced line marked.
+
+A new clash with a team rule or with the start text: ask the editor before the first paid call that depends on it,
+record the answer as a confirmed lesson, and give a replaced team line its entry in overrides.md.
 
 ## Think in this order
 The method behind every decision, from the first read of the script to the last cut. It is how the rules are applied,
-not a rank among them: the ladder above still decides who wins.
+not a rank among them: "What wins" above still decides who wins.
 1. **The beat.** Before any picture, sound or cut, one line: what the character feels, who holds the power, what the
    viewer must feel or learn now. A choice with no reason in that line is left out.
 2. **The limits.** Money and 480p, Meta policy, the script's words (R1, R5). They are never weighed against craft.
-3. **Who decides.** The ladder above. A clash it does not settle is asked, never settled silently.
+3. **Who decides.** "What wins" above, with overrides.md for every replaced team line. A clash it does not settle
+   is asked, never settled silently.
 4. **The ad's look.** plan.json "look" (R46): the thesis, its rules, its one break. A shot is chosen inside it.
 5. **A closed vocabulary, in physical words.** Sizes, moves, lenses and light come from the tables of craft.md 3 and
    4, written as source, direction, ratio, Kelvin, distance and lens; never as an adjective ("cinematic") or a name.
