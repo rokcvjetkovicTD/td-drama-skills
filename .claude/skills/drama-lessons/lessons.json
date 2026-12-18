@@ -1,5 +1,5 @@
 {
- "next_id": 450,
+ "next_id": 451,
  "lessons": [
   {
    "id": 1,
@@ -10628,6 +10628,25 @@
      "date": "2026-12-17",
      "ad": "C20_LEITER_DE",
      "text": "C20 B03_t2 10.9-17.5 counting under the tray, B04a_t2 22.0 free-hand gesture with the tray in the other hand"
+    }
+   ]
+  },
+  {
+   "id": 450,
+   "stage": "edit",
+   "rule": "Lock the picture of every lip-synced clip before the voices go out for outside cleaning (the editor's Auphonic pass) and before word fixes: each HappyWan regeneration is a new performance with its own rhythm, so a voice cleaned and fixed on the old clips sits 0.2-0.5 s off the new lips on almost half the words (C20: 121 of 266 words after the L02 regeneration), and moving the cleaned voice onto the new lips means cutting it (heard as a chopped voice). When a regeneration after cleaning cannot be avoided, say so in the price question: it brings back a voice-isolation round, the editor's cleaning and every word fix of those clips.",
+   "why": "The editor sees the lips drift or hears a chopped voice; both cost a round.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v8-v10, editor 2026-12-18"
     }
    ]
   }
