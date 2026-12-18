@@ -1,5 +1,5 @@
 {
- "next_id": 471,
+ "next_id": 472,
  "lessons": [
   {
    "id": 1,
@@ -11080,6 +11080,25 @@
      "date": "2026-12-18",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN sfx/L04_roomtone2.mp3, 2026-12-18: 'Room tone of a quiet upstairs bedroom ... the low, steady, soft hum of a warm central-heating radiator, clearly audible, and faint distant traffic' came back near-silent again (-67.6 LUFS, peak -51.4 dBFS, 96 percent under 80 Hz): naming the source was not enough while the prompt still began with 'a quiet bedroom'; the kitchen's fridge hum (-46.4 LUFS) was borrowed for the review."
+    }
+   ]
+  },
+  {
+   "id": 471,
+   "stage": "prompts",
+   "rule": "When a character line is copied from another clip's prompt, renumber every @image in it, not only the one in the header: the line ends with '100% matches @imageN' (and other lines can name images too). C20 Y4: Michael's line came from B04b as '- MICHAEL (@image1) ... 100% matches @image3', and @image3 in the new clip was the street plate with the van; the neighbours came out on the wrong side of the street with the van behind them. preflight only checks that the number exists in the body, so grep each new prompt for every '@image' and read what it points at.",
+   "why": "A stale image number binds a person to a picture of something else without any warning.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_LEITER_DE",
+     "text": "C20_LEITER_DE Y4_t1 2026-12-18"
     }
    ]
   }
