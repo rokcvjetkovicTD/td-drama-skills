@@ -1,5 +1,5 @@
 {
- "next_id": 475,
+ "next_id": 476,
  "lessons": [
   {
    "id": 1,
@@ -11755,6 +11755,25 @@
      "date": "2026-12-18",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN batch 9, 2026-12-18: B, C, D, E, T and K (85 to 135 mm and one 50 mm view along the van) all came back as the edited Q still; only A (a 28 mm wide) kept its view; the new G from its blockout showed James's house from the look image instead of Oliver's half. 7 jobs, 75 credits."
+    }
+   ]
+  },
+  {
+   "id": 475,
+   "stage": "locations",
+   "rule": "Never send Seedream a setup whose Blender view shows only a bare wall (a close shot that looks at plain plaster): it ignores the view, invents another angle of the room and can put a stranger into the open middle of the frame, although the prompt says 'No people'. Frame the close setup so something built stands behind the person (a cupboard edge, a door frame, a shelf), or give that setup no still and describe the soft wall in the clip prompt.",
+   "why": "A still with a stranger in it cannot be used and costs the same as a good one; passed to a clip it would put a second person in the scene.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN L03m_set_W_t1, 2026-12-18: the W view (85 mm from beside the kitchen window into the room) was a plain off-white wall; Seedream returned the window, the sink and a young woman in a beige cardigan standing in the middle, with 'The middle of the frame stays open where a person will stand ... No people' in the prompt. The U and Y stills of the same batch, whose views showed the worktop, the window and the table, came out right. S06 was made without a W still."
     }
    ]
   }
