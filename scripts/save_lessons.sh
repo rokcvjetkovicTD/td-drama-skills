@@ -15,24 +15,37 @@ if ! git diff --cached --quiet -- "$L"; then
 fi
 
 git fetch -q origin main || { echo "FAIL: GitHub not reachable. The commit is kept here; run this again before the session ends."; exit 1; }
-if ! git merge -q --no-edit origin/main >/dev/null 2>&1; then
+# lessons.json is merged by lesson id whenever BOTH sides changed it, also when git's line merge reports no conflict:
+# a clean line merge of two sessions that each added lessons glues the rule of one lesson to the why of another and
+# leaves the same id twice (L368, L410, L427, L441-L444 in December 2026). So git never commits lessons.json itself.
+base=$(git merge-base HEAD origin/main)
+both=0
+if ! git diff --quiet "$base" HEAD -- "$L/lessons.json" && ! git diff --quiet "$base" origin/main -- "$L/lessons.json"; then both=1; fi
+ours_rev=$(git rev-parse HEAD)
+if ! git merge -q --no-edit --no-commit origin/main >/dev/null 2>&1; then
   conflicts=$(git diff --name-only --diff-filter=U)
-  rest=$(echo "$conflicts" | grep -v -e "^$L/lessons.json$" -e "^$L/lessons.md$")
+  rest=$(echo "$conflicts" | grep -v -e "^$L/lessons.json$" -e "^$L/lessons.md$" | grep -v '^$')
   if [ -n "$rest" ]; then
     git merge --abort
     echo "FAIL: main changed the same lines in: $rest"; echo "Tell the editor; nothing was pushed (your commit is kept)."; exit 1
   fi
-  if echo "$conflicts" | grep -q "^$L/lessons.json$"; then
-    t=$(mktemp -d)
-    git show ":1:$L/lessons.json" > "$t/base.json" && git show ":2:$L/lessons.json" > "$t/ours.json" \
-      && git show ":3:$L/lessons.json" > "$t/theirs.json" \
-      && $PY scripts/merge_lessons.py "$t/base.json" "$t/ours.json" "$t/theirs.json" "$L/lessons.json" \
-      || { git merge --abort; echo "FAIL: lessons merge"; exit 1; }
-  fi
-  $PY "$L/scripts/lesson.py" render >/dev/null
-  git add "$L/lessons.json" "$L/lessons.md" && git commit -q --no-edit || { echo "FAIL merge commit"; exit 1; }
-  echo "Merged with lessons another session saved meanwhile (renumbered ids are listed above: use the new ones)."
 fi
+if [ "$both" = 1 ]; then
+  t=$(mktemp -d)
+  git show "$base:$L/lessons.json" > "$t/base.json" && git show "$ours_rev:$L/lessons.json" > "$t/ours.json" \
+    && git show "origin/main:$L/lessons.json" > "$t/theirs.json" \
+    && $PY scripts/merge_lessons.py "$t/base.json" "$t/ours.json" "$t/theirs.json" "$L/lessons.json" \
+    || { git merge --abort 2>/dev/null; echo "FAIL: lessons merge"; exit 1; }
+  $PY "$L/scripts/lesson.py" render >/dev/null
+  git add "$L/lessons.json" "$L/lessons.md"
+  echo "Merged with lessons another session saved meanwhile (renumbered ids are listed above: use the new ones)."
+elif git diff --name-only --diff-filter=U | grep -q "^$L/lessons.md$"; then
+  $PY "$L/scripts/lesson.py" render >/dev/null; git add "$L/lessons.md"
+fi
+if git rev-parse -q --verify MERGE_HEAD >/dev/null; then
+  git commit -q --no-edit || { echo "FAIL merge commit"; exit 1; }
+fi
+$PY scripts/lint_skill.py 2>/dev/null | grep -E '^WARN (lessons|store)' | grep -E 'twice|next_id|store' && echo "FAIL: the lesson store is damaged (see above); tell the editor before pushing anything else."
 
 url=$(git remote get-url origin | sed -E 's#^git@github.com:#https://github.com/#; s#\.git$##; s#https://[^@]*@#https://#')
 if git push -q origin HEAD:main 2>/dev/null; then

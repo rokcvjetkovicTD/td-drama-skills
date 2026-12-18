@@ -38,6 +38,17 @@ book = re.search(r"^## Core rulebook\n(.*?)(?=^## )", skill, re.M | re.S)
 for head in re.findall(r"^### (.+)$", book.group(1) if book else "", re.M):
     if not re.search(r"\(stages? \d", head): W("rules", f"rulebook heading '{head}' names no stage: stage.py cannot place its rules")
 
+# ---- the lesson store itself ------------------------------------------------------------------------
+store = json.load(open(os.path.join(S, "lessons.json"), encoding="utf-8"))
+allids = [l["id"] for l in lessons]
+for x in sorted({x for x in allids if allids.count(x) > 1}): W("store", f"L{x} is stored twice: lessons were glued together by a line merge")
+if allids and store.get("next_id", 0) <= max(allids): W("store", f"next_id {store.get('next_id')} is not above the highest id L{max(allids)}")
+for l in lessons:
+    for k in ("id", "stage", "rule", "why", "status", "seen", "evidence"):
+        if k not in l: W("store", f"L{l.get('id')} has no '{k}'")
+    for e in l.get("evidence", []):
+        if isinstance(e, dict) and e.get("ad") and e["ad"] not in l.get("ads", []): W("store", f"L{l['id']}: evidence from {e['ad']} but the ad is not in its ads")
+
 # ---- lessons ----------------------------------------------------------------------------------------
 ids = {l["id"] for l in lessons}
 for p, t in docs.items():
