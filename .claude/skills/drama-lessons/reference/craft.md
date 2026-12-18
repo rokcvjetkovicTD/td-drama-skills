@@ -370,8 +370,8 @@ scenes a low drone or sound-effect bed; music only from ElevenLabs Music after p
 (R31); push-ins, freezes and flash cuts made
 in the edit. Sounds from drama-ad's el_sfx.py, kept in `sfx/`, listed in the edit list.
 
-Mix: the voice always wins. The bed sits about 28 to 32 dB under the dialogue, dipped around 2 to 5 kHz, never masking
-a word. The team's -16 LUFS, true peak at or below -1 dBTP. Check the final on a phone speaker.
+Mix: the voice always wins. Every layer sits at the levels of process.md 7 (Levels), dipped around 2 to 5 kHz under
+the words, never masking one. The team's -16 LUFS, true peak at or below -1 dBTP. Check the final on a phone speaker.
 
 ## 8. Review by craft
 Every clip after checklist 6 and every rough cut, one craft at a time:
