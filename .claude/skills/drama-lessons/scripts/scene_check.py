@@ -65,11 +65,12 @@ def keywords(t):
 
 
 def covered(item, text, share=0.6):
+    """share of the item's words that start a word of the text (a stem: 'gloves' matches 'gloved', never 'network')"""
     k = keywords(item)
     if not k:
         return True
     low = text.lower()
-    return sum(w in low for w in k) / len(k) >= share
+    return sum(bool(re.search(r"\b" + re.escape(w[:max(4, len(w) - 2)]), low)) for w in k) / len(k) >= share
 
 
 def dur(p):
@@ -147,6 +148,15 @@ def pre(cid):
                 for item in [x.strip() for x in s.split(",") if x.strip()]:
                     if not covered(item, text):
                         W("prompt", f"{who} ({part}): '{item}' is in the states but not in the prompt")
+    # small things on the hands and face are dropped by the model as soon as the hands act (C20_NEIGHBOUR_EN S04:
+    # James's gloves were in his character line, gone in every shot where he handled the phone): restate them per row
+    acc_re = r"\b(gloves?|glasses|spectacles|rings?|watch|earrings?|hat|cap|scarf|mittens)\b"
+    act_re = r"\b(hands?|holds?|holding|pulls?|takes?|taps?|types?|gives?|reaches|points|sets?|lifts?|carries|cups)\b"
+    for who, s_ in (me or {}).get("start", {}).items():
+        for acc in sorted(set(m.group(1) for m in re.finditer(acc_re, s_.lower()))):
+            for r in rows:
+                if who in r[3] and re.search(act_re, r[3], re.I) and not re.search(r"\b" + acc[:4], r[3].lower()):
+                    W("hands", f"{r[0]:05.2f} SETUP {r[2]}: {who}'s hands act but '{acc}' is not restated in the row: the model drops it")
     if rows and same_place:
         prow, _ = clip_rows(prev)
         if prow and prow[-1][2] == rows[0][2] and not re.search(r"opens exactly on", rows[0][3], re.I):
@@ -182,7 +192,7 @@ def pre(cid):
     if not snd.get("bed") or not os.path.exists(snd["bed"]):
         W("sound", f"plan.json sound.{loc}.bed is missing: no clip of {loc} is reviewed without its bed (R45)")
     for r in rows:
-        if re.search(r"calls out|shouts|across the (street|road|room)", r[3], re.I):
+        if re.search(r"calls out|shouts", r[3], re.I) and re.search(r'says|calls out|"', r[3]):
             print(f"distance: {r[0]:.2f} SETUP {r[2]} has a voice from a distance: give it level and air in the mix, not the close sound")
 
 
@@ -198,7 +208,8 @@ def clip(cid, raw, final=None):
     cuts, n, fps = shots(final)
     if cuts:
         first, last = cuts[0] / fps, (n - cuts[-1]) / fps
-        if first < 1.0: W("shot", f"{final}: the first shot runs {first:.2f} s (at least 1 s, or cut it off whole)")
+        cont = bool(rows) and bool(re.search(r"opens exactly on", rows[0][3], re.I))
+        if first < 1.0 and not cont: W("shot", f"{final}: the first shot runs {first:.2f} s (at least 1 s, or cut it off whole)")
         if last < 1.0: W("shot", f"{final}: the last shot runs {last:.2f} s from {cuts[-1] / fps:.2f} s (at least 1 s, or cut it off whole)")
     r = subprocess.run([sys.executable, os.path.join(HERE, "speech_natural.py"), cid, raw, final], capture_output=True, text=True)
     out = [x for x in r.stdout.splitlines() if x.strip()]

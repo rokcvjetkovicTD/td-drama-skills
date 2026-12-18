@@ -32,10 +32,10 @@ if [ -z "$amb" ]; then
   read amb under < <(python3 - "$c" <<'PY' 2>/dev/null
 import json, sys
 p = json.load(open("plan.json")); loc = next((x.get("loc") for x in p.get("clips", []) if x.get("id") == sys.argv[1]), "")
-s = p.get("sound", {}).get(loc, {}); print(s.get("bed", ""), s.get("under", 22))
+s = p.get("sound", {}).get(loc, {}); print(s.get("bed") or "-", s.get("under", 22))
 PY
 )
-  under=${under:-22}
+  under=${under:-22}; [ "$amb" = "-" ] && amb=""
   [ -n "$amb" ] && [ ! -f "$amb" ] && { echo "WARN plan.json sound bed $amb does not exist"; amb=""; }
   [ -z "$amb" ] && echo "WARN no ambience bed for $c (plan.json sound): the review copy would be dry voice (R45)"
 fi

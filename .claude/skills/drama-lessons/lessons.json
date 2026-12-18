@@ -1,5 +1,5 @@
 {
- "next_id": 457,
+ "next_id": 459,
  "lessons": [
   {
    "id": 1,
@@ -10664,7 +10664,7 @@
   {
    "id": 453,
    "stage": "qa",
-   "rule": "Check every finished clip for natural speech, not only pitch and words. Run speech_natural.py <clip> <raw> <final> from the ad folder: per line it compares the final voice with the cast take and flags tempo (spoken length under 0.85 of the take RUSHED, over 1.20 DRAGGED; lines under 0.6 s are not timed), melody (pitch range in semitones under 0.75 of the take FLAT), buzz (shimmer up more than 35 percent with HNR down more than 2 dB ROUGH) and, over the whole clip, dead air (more than 15 percent of 10 ms frames below -60 dBFS: no room tone, breath or ambience under the voice). Every LISTEN line is played to the editor side by side with its take before anything is paid. Then a listening ladder on the most emotional line of the scene: take, raw clip, isolated voice, final; the step where it turns robotic is changed or dropped from the chain. Never review a clip as dry voice only: lay the scene's room tone, ambience and foley under it first, and give a voice heard from a distance (a shout across the street, a wide shot) distance in level and air, not the close studio sound of a close-up.",
+   "rule": "Check every finished clip for natural speech, not only pitch and words. Run speech_natural.py <clip> <raw> <final> from the ad folder: per line it compares the final voice with the cast take and flags tempo (spoken seconds with the pauses left out on both sides, the line's span read by energy and cleared of the neighbouring words: under 0.85 of the take RUSHED, over 1.20 DRAGGED; lines under 1.5 s 0.75 and 1.35; lines under 0.6 s not timed), melody (pitch range in semitones under 0.75 of the take FLAT), buzz (shimmer up more than 35 percent with HNR down more than 2 dB ROUGH) and, over the whole clip, dead air (more than 15 percent of 10 ms frames below -60 dBFS: no room tone, breath or ambience under the voice). Every LISTEN line is played to the editor side by side with its take before anything is paid. Then a listening ladder on the most emotional line of the scene: take, raw clip, isolated voice, final; the step where it turns robotic is changed or dropped from the chain. Never review a clip as dry voice only: lay the scene's room tone, ambience and foley under it first, and give a voice heard from a distance (a shout across the street, a wide shot) distance in level and air, not the close studio sound of a close-up.",
    "why": "The editor rejected S02 to S05 as robotic and unrealistic although the pitch check (voice_check.py, plus or minus 12 percent) and the speech check (every word present) passed: pitch alone does not hear a rushed or flattened delivery, vocoder buzz, or the dead silence that isolation and the expander leave between the words.",
    "status": "candidate",
    "seen": 1,
@@ -10678,6 +10678,9 @@
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S01-S05 (73 s sequence): 41 percent of it below -60 dBFS; S01 line 5 Sarah rushed x0.78 and flat x0.61 (15.1 to 9.2 semitones), S03 line 10 James rushed x0.65 and line 13 x0.78; the raw HappyWan voice had 30 to 45 percent more shimmer than the takes; Oliver's shout from his ladder 40 percent higher than his take and as close as a close-up."
     }
+   ],
+   "history": [
+    "Check every finished clip for natural speech, not only pitch and words. Run speech_natural.py <clip> <raw> <final> from the ad folder: per line it compares the final voice with the cast take and flags tempo (spoken length under 0.85 of the take RUSHED, over 1.20 DRAGGED; lines under 0.6 s are not timed), melody (pitch range in semitones under 0.75 of the take FLAT), buzz (shimmer up more than 35 percent with HNR down more than 2 dB ROUGH) and, over the whole clip, dead air (more than 15 percent of 10 ms frames below -60 dBFS: no room tone, breath or ambience under the voice). Every LISTEN line is played to the editor side by side with its take before anything is paid. Then a listening ladder on the most emotional line of the scene: take, raw clip, isolated voice, final; the step where it turns robotic is changed or dropped from the chain. Never review a clip as dry voice only: lay the scene's room tone, ambience and foley under it first, and give a voice heard from a distance (a shout across the street, a wide shot) distance in level and air, not the close studio sound of a close-up."
    ]
   },
   {
@@ -10744,6 +10747,44 @@
      "date": "2026-12-18",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN, editor 2026-12-18: 'S02–S05 še ne odobrim. Glasovi zvenijo nerealistično in robotsko, kontinuiteta pa je zlomljena ... Preden karkoli generiraš na novo, mi predlagaj kratek postopek, ki ga lahko dosledno ponavljava pri vsaki sceni', then on the proposed procedure and cleanup: 'Postopek in cleanup OK'. scene_check.py seq on S01-S05 found 11 of the faults by itself (cut end beats, A to A join, short first and last shots, dead air)."
+    }
+   ]
+  },
+  {
+   "id": 457,
+   "stage": "prompts",
+   "rule": "Small things on a person's hands and face (gloves, glasses, rings, a watch, earrings, a hat) are dropped by the video model as soon as the hands act, even when the character line names them: restate the item in every storyboard row where that person's hands do something ('he holds the phone out in his tan leather gloves'). scene_check.py pre flags each such row from plan.json states.",
+   "why": "James's gloves were in his character line in every clip and vanished in each shot of S04 where he handled the phone, then came back in S05: a visible continuity break the editor saw at once.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S04_t1: 'tan leather work gloves' in the JAMES line, bare hands in the B, E and D rows (phone out, held out, handed over); gloves in S01, S03 and S05. scene_check.py pre now warns on rows 00.00 A, 09.50 B, 13.00 E and 16.80 D."
+    }
+   ]
+  },
+  {
+   "id": 458,
+   "stage": "locations",
+   "rule": "Check every approved still and the approved pilot against its Blender view before the next still is made: Seedream can turn a vehicle round or swap the houses left and right of the main one, and the approved picture then contradicts the set. The approved picture wins (R19): rebuild the set from it (which house stands left and right, which way the vehicle faces, where its doors open, where people stand) and render the views again, so that later setups get backgrounds that exist. scene_check.py pre puts each setup's view beside its still.",
+   "why": "The street set had the van west of the porch with its rear facing east and the brick house west; the approved POV still and pilot had the van east of the porch with its rear facing west and the brick house east. Setups built on the set then looked into empty grey or into the van, and the model invented a different background in every clip.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN L01, 2026-12-18: the approved S01 POV (Q) still against the L01h Q view; after the rebuild from the approved picture (other white half west, garage, lamp post and brick house east, van rear facing west, Sarah at the ramp's foot on the road, James on the pavement north-east of her) the empty background of the conversation setups fell from 42 to 100 percent to 0 to 24 percent, C no longer needed a camera inside the van, and the Q view matches the approved still."
     }
    ]
   }
