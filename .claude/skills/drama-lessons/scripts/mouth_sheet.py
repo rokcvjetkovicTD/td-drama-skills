@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Mouth crops every 0.2 s with the voice level printed under each: a quick look at lip-sync.
-usage: mouth_sheet.py <clip.mp4> <voice.wav> <t0> <t1> <out.jpg>"""
+usage: mouth_sheet.py <clip.mp4> <voice.wav> <t0> <t1> <out.jpg> [step_s, default 0.2]
+For a lip-sync doubt use step 0.083 (every second frame): does the mouth open on each word onset and close in each pause?"""
 import sys, subprocess, numpy as np, cv2, mediapipe as mp, warnings
 warnings.filterwarnings("ignore"); sys.path.insert(0, __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..", "..", "drama-ad", "scripts"))
 from common import FACE_MODEL
@@ -9,7 +10,8 @@ lm = vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(base
 vid, voice, t0, t1, out = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), sys.argv[5]
 a = np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',voice,'-vn','-ac','1','-ar','16000','-f','f32le','-'],capture_output=True).stdout, np.float32)
 cap = cv2.VideoCapture(vid); tiles = []
-for t in np.arange(t0, t1, 0.2):
+step = float(sys.argv[6]) if len(sys.argv) > 6 else 0.2
+for t in np.arange(t0, t1, step):
     cap.set(cv2.CAP_PROP_POS_MSEC, t * 1000); ok, f = cap.read()
     if not ok: break
     r = lm.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(cv2.cvtColor(f, cv2.COLOR_BGR2RGB)))); h, w = f.shape[:2]

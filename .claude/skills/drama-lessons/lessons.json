@@ -10563,7 +10563,7 @@
   {
    "id": 448,
    "stage": "qa",
-   "rule": "Check the lip-sync of every spoken clip before it is shown: scripts/lip_offset.py <clip> <cleaned voice> <spans> correlates the mouth opening with the voice; on clips the editor approved r was 0.5 to 0.76 (S03b, S05e), a clip at 0.3 or less is looked at with scripts/mouth_sheet.py (mouth crops every 0.2 s with the voice marked). Our finishing does not move the voice (0 to 5 ms against the model's own sound at every step), so a bad result is the model's: HappyWan spoke a 6.5 s line with long stammer pauses in 4.4 s and its lips stopped following (S05a, r=0.21); write 'speaks at exactly the pace of @audio1, with every pause' and keep stammer pauses short in the audio.",
+   "rule": "Check the lip-sync of every spoken clip before it is shown, and again in the joined scene file: scripts/lip_offset.py <clip> <cleaned voice> <spans> correlates the mouth opening with the voice; on clips the editor approved r was 0.5 to 0.76 (S03b, S05e). A stretch at 0.3 or less is looked at frame by frame with scripts/mouth_sheet.py and step 0.083 (every second frame, the voice level under each): does the mouth open on each word onset and close in each pause? The per-span lag of short emotional lines scatters by up to 600 ms even when the picture is right, so it is never read alone. Each clip's own finishing does not move the voice (0 to 5 ms at every step), but the join can (L457): a scene that looks off is measured clip by clip in the joined file (scene_check.py seq prints each clip's offset) before the model is blamed. HappyWan spoke a 6.5 s line with long stammer pauses in 4.4 s and its lips stopped following (S05a, r=0.21); write 'speaks at exactly the pace of @audio1, with every pause' and keep stammer pauses short in the audio.",
    "why": "The editor saw broken lip-sync that the speech and subtitle checks do not catch.",
    "status": "candidate",
    "seen": 1,
@@ -10577,6 +10577,9 @@
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN kitchen v1: S05a r=0.21, S05c 0.15, S05d 0.28 (looked right on the mouth sheet), S05e 0.76; approved S03b 0.75, S04b 0.59."
     }
+   ],
+   "history": [
+    "Check the lip-sync of every spoken clip before it is shown: scripts/lip_offset.py <clip> <cleaned voice> <spans> correlates the mouth opening with the voice; on clips the editor approved r was 0.5 to 0.76 (S03b, S05e), a clip at 0.3 or less is looked at with scripts/mouth_sheet.py (mouth crops every 0.2 s with the voice marked). Our finishing does not move the voice (0 to 5 ms against the model's own sound at every step), so a bad result is the model's: HappyWan spoke a 6.5 s line with long stammer pauses in 4.4 s and its lips stopped following (S05a, r=0.21); write 'speaks at exactly the pace of @audio1, with every pause' and keep stammer pauses short in the audio."
    ]
   },
   {
@@ -10750,10 +10753,10 @@
   {
    "id": 457,
    "stage": "edit",
-   "rule": "Never join clips with ffmpeg's concat demuxer (-f concat) when their sound differs in sample rate or channels: a 44.1 kHz part (a silent picture given anullsrc=r=44100) among 48 kHz clips is decoded as 48 kHz, its sound shrinks by 8 percent, and every clip after it speaks early by 8 percent of that part's length, although each clip on its own is in sync. Build scene sequences and rough cuts with roughcut.py (assemble_sync.py decodes every clip's sound at 48 kHz and places it by its frames), or give every part the same sound (-ar 48000 -ac 1) before the join; then cross-correlate each clip's own sound with the joined file at its start time: under 40 ms at every clip, not only the first.",
+   "rule": "Never join clips with ffmpeg's concat demuxer (-f concat) when their sound differs in sample rate or channels: a 44.1 kHz part (a silent picture given anullsrc=r=44100) among 48 kHz clips is decoded as 48 kHz, its sound shrinks by 8 percent, and every clip after it speaks early by 8 percent of that part's length, although each clip on its own is in sync. Join scene sequences with scene_check.py seq (every part cut to its whole frames, its sound resampled to 48 kHz, and each clip's sound and picture offset in the joined file printed; a trimmed part is given as <id>=<file.mp4>) and rough cuts with roughcut.py (assemble_sync.py decodes every clip's sound at 48 kHz and places it by its frames). A join of your own gives every part the same sound (-ar 48000) and is checked the same way: under 40 ms and 0 frames at every clip, not only the first.",
    "why": "The editor saw Sarah's voice ahead of her lips from the present-on-table shot on (kitchen v2, and kitchen v1 'lipsync ni usklajen'), and I first looked for the cause in the model's lip-sync and in the voice-over; every finishing step of every clip was in sync (sound 0-1 ms, picture 0 frames), only the join moved the sound.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -10763,7 +10766,15 @@
      "date": "2026-12-18",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN kitchen v2 (tmp/assemble_L03.py, concat demuxer): F1_edit.mp4 (18.1 s of flashbacks, anullsrc 44.1 kHz) between 48 kHz clips put the voices of S05c, S05d and S05e 1.45-1.46 s before the picture (cross-correlation r 1.00), S05a before it +21 ms; v1 had S05b_edit at 44.1 kHz in the same place. The same parts with F1 at 48 kHz: +9 to +21 ms at every clip. The hallway joins (all 48 kHz) were right. scene_check.py seq joins with the same demuxer."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN kitchen v1 had the same fault (S05b_edit at 44.1 kHz between 48 kHz clips), so the editor's first 'lipsync ni usklajen' was partly this join. Kitchen v3, the same parts joined frame-exact at 48 kHz: every clip +0 ms and 0 frames before the mix, +10 ms after mix_bed and the limiter; editor's v2 complaint 'Sarah govori v kadru, ampak njen glas je zamaknjen glede na premikanje ustnic' answered without any generation."
     }
+   ],
+   "history": [
+    "Never join clips with ffmpeg's concat demuxer (-f concat) when their sound differs in sample rate or channels: a 44.1 kHz part (a silent picture given anullsrc=r=44100) among 48 kHz clips is decoded as 48 kHz, its sound shrinks by 8 percent, and every clip after it speaks early by 8 percent of that part's length, although each clip on its own is in sync. Build scene sequences and rough cuts with roughcut.py (assemble_sync.py decodes every clip's sound at 48 kHz and places it by its frames), or give every part the same sound (-ar 48000 -ac 1) before the join; then cross-correlate each clip's own sound with the joined file at its start time: under 40 ms at every clip, not only the first."
    ]
   }
  ]

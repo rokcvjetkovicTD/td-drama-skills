@@ -4,7 +4,7 @@
 usage (from the ad folder):
     python3 scene_check.py pre  <clip_id>                       before the price, after preflight
     python3 scene_check.py clip <clip_id> <raw.mp4> [<final.mp4>]  after finish_wan.sh (it calls this itself)
-    python3 scene_check.py seq  <clip_id> <clip_id> ...            the scene's clips in story order, before the editor
+    python3 scene_check.py seq  <clip_id>[=<part.mp4>] ...         the scene's clips in story order, before the editor
 
 Why (C20_NEIGHBOUR_EN, S01-S05 rejected 2026-12-18 as robotic and broken): every single-clip check passed, and the
 faults were all between clips or in what the clip was cut and mixed into: James's gloves gone in one clip, the phone
@@ -27,8 +27,11 @@ pre   reads plan.json "states" (written at stage 5 with the clip times, one entr
       - the sound plan: plan.json "sound" {"<loc>": {"bed": "sfx/<file>", "under": 22, "foley": [...]}} has a bed.
 clip  the final against the raw: length (the end beat kept), first and last shot at least 1 s, speech naturalness
       (speech_natural.py), and dead air in the review copy with the bed (out/<id>_review.mp4).
-seq   joins the review copies (or the clips, flagged dry) into out/seq_<first>-<last>.mp4 and writes a sheet with the
-      first and last frame of every shot, clip and time on each (tmp/seq_<first>-<last>_sheet.png); flags shots under
+seq   joins the review copies (or the clips, flagged dry; or the part named after '=', such as a trimmed edit part
+      S05c=tmp/S05c_edit.mp4) into out/seq_<first>-<last>.mp4, frame-exact and with one sound format (48 kHz: the
+      concat demuxer shifts every clip after a part of another sample rate, L457), and writes a sheet with the
+      first and last frame of every shot, clip and time on each (tmp/seq_<first>-<last>_sheet.png); flags a clip whose
+      sound or picture sits apart in the joined file (sound more than 40 ms, picture by a frame), shots under
       12 frames, the same setup on both sides of a join, dead air over 5 percent, and clip loudness more than 2 LU
       apart. Then look at the sheet (sides, hands, props, wardrobe, what stands behind each person) and listen to the
       sequence twice on headphones: without picture (a street or a dub?) and with it (are the reactions and hits
@@ -47,6 +50,14 @@ STOP = set("with from that this they them their into onto over under than then v
 
 def plan():
     return json.load(open("plan.json", encoding="utf-8"))
+
+
+def clip_list(P):
+    """the clips in story order, each with its place: plan.json "clips" [{"id", "loc"}], or else the clips under each
+    location (locations[].clips[], the format preflight.py and speech_natural.py read; loc = the location's id)"""
+    if P.get("clips"):
+        return list(P["clips"])
+    return [dict(c, loc=c.get("loc") or L.get("id")) for L in P.get("locations", []) for c in L.get("clips", [])]
 
 
 def clip_rows(cid):
@@ -119,8 +130,8 @@ def void_share(png):
 
 
 def pre(cid):
-    P = plan(); order = [c["id"] for c in P.get("clips", [])]
-    loc_of = {c["id"]: c.get("loc") for c in P.get("clips", [])}
+    P = plan(); cl = clip_list(P); order = [c["id"] for c in cl]
+    loc_of = {c["id"]: c.get("loc") for c in cl}
     rows, text = clip_rows(cid)
     if not rows:
         W("prompt", f"prompts/{cid}.txt has no storyboard rows 'SS.SS-SS.SS | SETUP X'")
@@ -178,7 +189,8 @@ def pre(cid):
         print(f"tmp/{cid}_setups.png: each setup's Blender view beside its still: same framing, same lens, same things behind the person?")
     if rows and not re.search(r'says|calls out|continues|"', rows[-1][3]):
         print(f"end beat: the last row ({rows[-1][0]:.2f}-{rows[-1][1]:.2f}, SETUP {rows[-1][2]}) has no line: finish with tail 'full' so it stays")
-    snd = P.get("sound", {}).get(loc, {})
+    snd = P.get("sound", {}).get(loc, {}) if loc else {}
+    snd = snd if isinstance(snd, dict) else {}
     if not snd.get("bed") or not os.path.exists(snd["bed"]):
         W("sound", f"plan.json sound.{loc}.bed is missing: no clip of {loc} is reviewed without its bed (R45)")
     for r in rows:
@@ -214,21 +226,92 @@ def clip(cid, raw, final=None):
         W("air", f"no review copy with the bed ({rev}): give finish_wan.sh the scene's bed (plan.json sound)")
 
 
+def nframes(p):
+    r = subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries",
+                        "stream=nb_read_packets", "-of", "csv=p=0", p], capture_output=True, text=True).stdout
+    return int(r.strip().strip(",") or 0)
+
+
+def has_audio(p):
+    return bool(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
+                                "-of", "csv=p=0", p], capture_output=True, text=True).stdout.strip())
+
+
+def gray(p, w=48, h=85):
+    b = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", p, "-vf", f"scale={w}:{h},format=gray", "-f", "rawvideo", "-"],
+                       capture_output=True).stdout
+    return np.frombuffer(b, np.uint8).reshape(-1, h, w).astype(np.float32)
+
+
+def join(files, out, fps=24):
+    """Frame-exact join with ONE sound format: every part's picture is cut to its whole frames, its sound resampled to
+    48 kHz stereo and cut or padded to exactly those frames (a part without sound gets silence). Never the concat
+    demuxer (-f concat): it reads every part's sound in the first part's format, so a 44.1 kHz part among 48 kHz ones
+    shrinks by 8 percent and every clip after it speaks early (C20_GIFTTAG_EN kitchen v2: 1.46 s; L457).
+    Returns each part's length in seconds."""
+    w, h = map(int, subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                                    "-of", "csv=p=0", files[0]], capture_output=True, text=True).stdout.strip().split(",")[:2])
+    args, fc, ns, k = [], [], [], 0
+    for i, f in enumerate(files):
+        n = nframes(f); ns.append(n); d = n / fps
+        args += ["-i", f]; vi = k; k += 1
+        if has_audio(f):
+            ai = vi
+        else:
+            args += ["-f", "lavfi", "-t", f"{d:.6f}", "-i", "anullsrc=r=48000:cl=stereo"]; ai = k; k += 1
+        fc.append(f"[{vi}:v]trim=end_frame={n},setpts=PTS-STARTPTS,scale={w}:{h},setsar=1,format=yuv420p[v{i}]")
+        fc.append(f"[{ai}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,apad,atrim=0:{d:.6f},asetpts=PTS-STARTPTS[a{i}]")
+    fc.append("".join(f"[v{i}][a{i}]" for i in range(len(files))) + f"concat=n={len(files)}:v=1:a=1[v][a]")
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y"] + args + ["-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
+                    "-r", str(fps), "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k",
+                    "-ar", "48000", out], check=True)
+    return [n / fps for n in ns]
+
+
+def sync(ids, files, out, bounds, fps=24, sr=16000):
+    """every clip's own sound and picture against the joined file at its start: the loudest 2 s of its sound are
+    found by cross-correlation within 0.5 s (more than 40 ms apart is a WARN), a stretch of its picture within 3 frames"""
+    J, JV = pcm(out, sr).astype(np.float64), gray(out)
+    for c, f, b in zip(ids, files, bounds):
+        y = pcm(f, sr).astype(np.float64); n = min(len(y), 2 * sr); txt = []
+        if n >= sr // 2:
+            i0 = max(range(0, len(y) - n + 1, sr // 4), key=lambda s: float((y[s:s + n] ** 2).mean()))
+            x = y[i0:i0 + n]
+            if np.sqrt((x ** 2).mean()) > 10 ** (-50 / 20):
+                e = int(round(b * sr)) + i0; lo = max(e - sr // 2, 0); seg = J[lo:e + n + sr // 2]
+                if len(seg) >= n:
+                    N = 1 << int(np.ceil(np.log2(len(seg) + n)))
+                    cc = np.fft.irfft(np.fft.rfft(seg, N) * np.conj(np.fft.rfft(x, N)), N)[:len(seg) - n + 1]
+                    k = int(np.argmax(cc)); lag = (lo + k - e) / sr * 1000
+                    r = cc[k] / (np.linalg.norm(x) * np.linalg.norm(seg[k:k + n]) + 1e-9)
+                    txt.append(f"sound {lag:+.0f} ms (r {r:.2f})")
+                    if abs(lag) > 40 and r > 0.5:
+                        W("sync", f"{c}: its sound sits {lag:+.0f} ms from its picture in the joined file (more than 40 ms)")
+        if not txt:
+            txt.append("no sound to measure")
+        V = gray(f); m = max(len(V) // 2 - 6, 0); jb = int(round(b * fps)) + m
+        ds = [(L, float(np.abs(V[m:m + 12] - JV[jb + L:jb + L + 12]).mean())) for L in range(-3, 4)
+              if jb + L >= 0 and jb + L + 12 <= len(JV) and m + 12 <= len(V)]
+        if ds:
+            L = min(ds, key=lambda z: z[1])[0]; txt.append(f"picture {L:+d} frames")
+            if L: W("sync", f"{c}: its picture sits {L:+d} frames from its place in the joined file")
+        print(f"sync {c}: " + ", ".join(txt))
+
+
 def seq(ids):
-    files = []
-    for c in ids:
+    parts = [a.split("=", 1) if "=" in a else [a, None] for a in ids]
+    ids = [p_[0] for p_ in parts]; files = []
+    for c, f in parts:
+        if f:
+            files.append(f); continue
         f = f"out/{c}_review.mp4"
         if not os.path.exists(f):
             f = f"clips/{c}.mp4"; W("air", f"{c}: no review copy with the bed, the sequence plays it dry")
         files.append(f)
     os.makedirs("tmp", exist_ok=True); os.makedirs("out", exist_ok=True)
     name = f"seq_{ids[0]}-{ids[-1]}"
-    lst = f"tmp/{name}.txt"
-    open(lst, "w").write("".join(f"file '{os.path.abspath(f)}'\n" for f in files))
     out = f"out/{name}.mp4"
-    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c:v", "libx264",
-                    "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", out], check=True)
-    lens = [dur(f) for f in files]; bounds = np.cumsum([0] + lens)
+    lens = join(files, out); bounds = np.cumsum([0] + lens)
     total = dur(out)
     print(f"{out}: {total:.1f} s ({' + '.join(f'{c} {d:.1f}' for c, d in zip(ids, lens))})")
     if abs(total - sum(lens)) > 0.3:
@@ -252,6 +335,7 @@ def seq(ids):
             W("shot", f"{a_:.1f} s {c}: its first shot runs {inner[0] - a_:.2f} s (R41: at least 1 s, or cut it off whole)")
         if inner and b_ - inner[-1] < 1.0:
             W("shot", f"{inner[-1]:.1f} s {c}: its last shot runs {b_ - inner[-1]:.2f} s (R41: at least 1 s, or cut it off whole)")
+    sync(ids, files, out, bounds)
     for k in range(len(ids) - 1):
         ra, _ = clip_rows(ids[k]); rb, _ = clip_rows(ids[k + 1])
         if ra and rb and ra[-1][2] == rb[0][2] and not re.search(r"opens exactly on", rb[0][3], re.I):
@@ -260,7 +344,7 @@ def seq(ids):
     print(f"dead air: {d:.0f} percent of the sequence below -60 dBFS")
     if d > 5: W("air", f"{d:.0f} percent dead air: lay the scene's bed and foley under every clip before review (R45)")
     lv = {c: lufs(f) for c, f in zip(ids, files)}
-    vals = [v for v in lv.values() if v is not None]
+    vals = [v for v in lv.values() if v is not None and v > -50]   # a picture-only part (silence) is left out
     print("loudness: " + ", ".join(f"{c} {v:.1f}" for c, v in lv.items() if v is not None) + " LUFS")
     if vals and max(vals) - min(vals) > 2:
         W("level", f"clip loudness spreads {max(vals) - min(vals):.1f} LU: match the clips within 2 LU")
@@ -294,6 +378,6 @@ if __name__ == "__main__":
     if a[0] == "pre": pre(a[1])
     elif a[0] == "clip": clip(a[1], a[2] if len(a) > 2 else f"raw/{a[1]}_t1.mp4", a[3] if len(a) > 3 else None)
     else: seq(a[1:])
-    tag = a[1] if a[0] != "seq" else f"{a[1]}-{a[-1]}"
+    tag = a[1] if a[0] != "seq" else f"{a[1].split('=')[0]}-{a[-1].split('=')[0]}"
     print("\n".join(warn))
     print(f"{tag}: SCENE CHECK {len(warn)} WARNING(S)" if warn else f"{tag}: SCENE CHECK OK")
