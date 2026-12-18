@@ -2,8 +2,8 @@
 
 Built on 7 Dec 2026 from the course "Directing the Shot", the Hook and Hold Maxxing workshops, the team's Shot
 Builder tool, two public Seedance prompt skills and our lessons (originals in `archive/`). It ranks below the
-template, the decision log, the editor's exceptions and the rulebook in SKILL.md, and only adds wording inside the
-template's blocks. Phrases marked (untested) go into a lesson after their first clip. Open only the section a step names.
+rulebook and the confirmed lessons ("What wins" in SKILL.md), and adds wording inside the template's blocks; a team line
+it replaces has its entry in overrides.md. Phrases marked (untested) go into a lesson after their first clip. Open only the section a step names.
 
 ## 1. Hook and hold
 Our Meta data (Oct to Nov 2026): hook rate = views at 3 s / impressions. Under about 25 to 30 percent an ad almost
@@ -147,8 +147,7 @@ Staging, one rule: side by side needs MWS or wider, face to face in profile a WS
 diagonal, left to right at nearly the same depth, the lead a little nearer. Never one person straight behind the
 other (blender_set.py then puts the lead's single on the far side, backlit). In MS and tighter use over-the-shoulder
 (camera behind the listener, about 120 to 150 mm at 1.5 to 2 m) or singles; over-the-shoulder only for lines up to
-about 3 s, because in one of four longer uses Seedance drew the shoulder as a third body and showed the speaker from
-behind; long explanations alternate the single and the wide (L158). One standing and one sitting person never
+about 3 s (why: models.md 3); long explanations alternate the single and the wide (L158). One standing and one sitting person never
 share an MS or tighter. Each person keeps one screen side per location; nobody who speaks sits with the window behind. A
 conversation is two people talking to each other: face to face, covered in over-the-shoulder shots and profile
 two-shots, never both side by side towards the camera with one lecturing into the lens; the speaker's own singles
@@ -190,7 +189,7 @@ strongest beat. Plan a movement arc per act, as for colour: the problem creeps (
 lead small in wider frames), the turn brings the first steady pull-back or slide, the result moves with her (lead,
 tilt up, slow push-in on the after face, slightly low). preflight warns when a clip or a hit has no intention.
 
-Wording for Seedance (one move per shot, written as a timed event):
+Wording in the prompt (one move per shot, written as a timed event):
 - One move per storyboard row; never two moves in one row. A compound move becomes two rows in sequence.
 - Name the start framing, the end framing and the time: "From 04.20 to 07.00 the camera glides slowly forward on a
   dolly from a medium close-up to a close-up of Maria's face, then holds, the frame perfectly steady."
@@ -198,7 +197,7 @@ Wording for Seedance (one move per shot, written as a timed event):
   cut, so every cut lands on a settled frame.
 - Write the camera's move and the person's movement in separate sentences.
 - A held row is written as "one held shot, the camera locked off and perfectly still from the first to the last
-  frame": Seedance adds unasked push-ins otherwise (L263). Never cut back to a moving setup of the same person after
+  frame" (why: models.md 3, L263). Never cut back to a moving setup of the same person after
   a short cutaway inside one line: the return starts at the start size again and reads as a jump back (L263). Check
   every shot's size at both ends before finishing.
 - Every end frame keeps a speaker's eyes and chin inside 1:1 (R25; crop_check after the clip).
@@ -378,11 +377,11 @@ the set and the named people". The model still cut 0.55 s early (0.9 s without t
 | Melted hands, plastic skin | simple grips or a cut; "natural skin texture" |
 | Hands reach for an object they should keep off | give the hands their own part of the frame in positive words ("the left hand works only in the left fifth of the frame; the middle three fifths show only ..."), and stop naming the object they must avoid; a place outside the frame cannot hold them (L211) |
 | Slow-motion drift | "real-time speed, natural pace" |
-| A hard word comes out wrong (Seedance re-voices) | in DIALOGUE: "A tiny pause of 0.2 seconds just before "<word>", then "<word>" spoken as <PHO-ne-tic>, stress on <syllable>, calm pace." Phonetics only in that sentence, the quoted line keeps the spelling; no brisk pace in that sentence. Then check the word alone and for a doubled word (tested by a colleague on cortisol, belly, drainage, Rhodiola, Reishi; the phonetic note without the pause failed at a brisk pace). Numbers and the product name are written in the quote as spoken ("Coffee Two Point Oh"); the pouch print keeps its spelling in KEY PROP (L405, start text) |
+| A hard word comes out wrong (the video model re-voices the take) | in DIALOGUE, a pronunciation note without quotes (a word in quotes outside the quoted line gets spoken, start text): a tiny pause of 0.2 seconds just before the word cortisol, spoken as KOR-ti-sol, stress on KOR, calm pace. Phonetics only in that note, the quoted line keeps the spelling; no brisk pace in that note. Then check the word alone and for a doubled word (tested by a colleague on cortisol, belly, drainage, Rhodiola, Reishi; the phonetic note without the pause failed at a brisk pace). Numbers and the product name are written in the quote as spoken ("Coffee Two Point Oh"); the pouch print keeps its spelling in KEY PROP (L405, start text) |
 | A clip must open exactly on a frame (continuity from the last clip, a fixed product hold) | pass the still as a reference image and write "The shot opens exactly on @imageN" (tested by a colleague; untested for us) |
 | A product drifts, grows a handle or turns into paper | the lock line, the hold restated in every row, the five-digit hand line, no look-alike objects (product_and_policy.md 3, Product locks) |
 | The prompt leans on another clip | each generation has no memory: never "as above", "previous clip/scene", scene or clip numbers; write the positions, outfits and props of this clip in full. A frame of an approved clip is fine when it is attached and named (@imageN). Internal cuts of the same clip may say "at each cut exactly where they were" (preflight checks) |
-| A voice drifts between clips | Seedance 2.5 ties the voice to the character sheet it sees: pass the very same sheet file (same path, never a re-saved copy) for that character in every clip (a colleague's prompt-writer skill; untested for us, compare with voice_check.py) |
+| A voice drifts between clips | compare it with voice_check.py and keep one voice source per character (start text); what each model ties a voice to: models.md 2 and 3 |
 | Movement too fast or too slow | give speeds in km/h: "she walks at about 4 km/h", "the camera glides in at about 1 km/h" (untested) |
 | A discovery or being-watched beat (she sees them through a doorway) | the observation pattern: an out-of-focus foreground edge over 20 to 30 percent of the frame (a door frame, a wall corner, a banister), a long lens (about 100 to 135 mm), the camera far back; the door itself stays fully open or closed (R12) (untested) |
 | Colours drift or read flat | colour as material, light and role, never a list: "a cobalt silk dress catching the warm lamp light", not "she wears blue" (untested) |

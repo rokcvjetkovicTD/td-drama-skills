@@ -60,8 +60,8 @@ Rules live in SKILL.md, not here.
   refused (invalid_input). After a refusal move tmp/<clip>.cc.json aside, or a resend refetches the failure [L413]
 - Print a td_task answer only through a filter that replaces every link (re.sub on https?://...) and hides the comfy
   part: its file, package and script addresses carry the task token. Walk the JSON by key names [L391]
-- Seedance refused photoreal sheets (content_policy_violation, not billed) with an old Comfy key and accepted them
-  with a key with updated permissions: when jobs with sheets are refused, check the key with the team first.
+- When jobs with photoreal sheets are refused (content_policy_violation, not billed), check the key with the team
+  first: an old key once lacked the permissions (models.md 3) [L19]
 - Wait for a background router batch on its PID (`$!`) or the "Project total so far" log line, never `pgrep -f` on
   the batch file name (the loop matches itself).
 

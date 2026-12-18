@@ -4,7 +4,7 @@ Built on 7 Dec 2026 from the AI CC meeting of 4 Dec 2026 and the cost, source an
 (original: `archive/team_process.md`). Open only the section a step names. Tool notes live in tools.md.
 
 ## 1. Planning figures
-- Seedance 2.5 at 480p: about 0.105 USD per second (3.15 USD per 30 s clip). Estimate = spoken minutes x 60 x 0.105,
+- Clips: the video model's billed price per second (models.md 2 and 3). Estimate = spoken minutes x 60 x that price,
   plus 10 to 15 percent for tails and lead-ins, before regenerations.
 - Seedream 5.5 billed 0.035 USD with no reference image, 0.043 with one, 0.051 with two; the router estimate prints
   two decimals, so quote the billed figure (R35).
@@ -46,11 +46,11 @@ Built on 7 Dec 2026 from the AI CC meeting of 4 Dec 2026 and the cost, source an
   its largest 16:9 size, 2400x3200 its largest 3:4. A 4K PNG can pass 10 MB: send JPEG copies
   (`ffmpeg -v error -y -i refs/<Name>.png -q:v 2 tmp/refs_jpg/<Name>.jpg`), never change the PNG master (a
   colleague's skill, Dec 2026).
-- A Seedance `reference_audio` must be at least 1.8 s long (shorter is refused before billing): give a short insert
-  its line with a lead-in and tail.
+- A `reference_audio` shorter than the model's minimum is refused (models.md 2 and 3): give a short insert its line
+  with a lead-in and tail.
 - The wide setup gets its own 9:16 reference that already holds every element the people stand at or lean on (a
-  staircase, a banister, a whole worktop, the counter with its products): with only the 16:9 master Seedance crops
-  the element off and leaves a stray piece, one step without stairs; write "both feet on the floor" (L120).
+  staircase, a banister, a whole worktop, the counter with its products); write "both feet on the floor" (why:
+  models.md 3, L120).
 - Background and light in close shots (L143): name what stands behind each person, in the same words in every clip of
   the place, and keep the same brightness; "background softly out of focus" alone lets each clip invent a background,
   which also changes the light on the face. From the second clip of a scene on, pass one frame of each person's
@@ -171,7 +171,7 @@ drives the editor's open Blender and is only for adjusting a built set live and 
     by post lie as packed, the top one facing the camera, not lined up for the lens (L210).
   - An emotional change between two shots is bridged by the silent beat at the start of the second shot (lips
     pressed, eyes lowering, 1 to 1.5 s before the crying line); never trim it as a pause, and do not try a one-take
-    of the change: Seedance barely moves crying lips (L256).
+    of the change (why: models.md 3, L256).
   - A lean in one shot continues in the next: she stays close and straightens up only on screen, before a wider shot
     shows them apart (L257).
   - A change of state is a natural human action that causes it (he turns the loose ring and slides it off over the
@@ -191,9 +191,9 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   action that fits one clip is made as one clip, with no seam (L296).
 
 ## 7. Engagement cut and music
-- Engagement cut without asking, picture and edit only: trim silences before first words (Seedance often starts 2 to
-  3 s late), tighten gaps that are not dramatic pauses, drop dragging tails, cut on words, start shots on a closer
-  moment, reorder shots inside a scene. Never script words, never faster speech. Say in one line what was cut.
+- Engagement cut without asking, picture and edit only: trim silences before first words (the video model often
+  starts a line late, models.md 2 and 3), tighten gaps that are not dramatic pauses, drop dragging tails, cut on
+  words, start shots on a closer moment, reorder shots inside a scene. Never script words, never faster speech. Say in one line what was cut.
 - Music source: ElevenLabs Music (editor, 2026-12-14, R31), made after picture lock, priced and asked before
   generating (recipe below, L208). Any other source (Meta Sound Collection, a business licence such as Epidemic Sound
   Business or Artlist Max Business, ACE-Step) only with the editor's yes. Never YouTube, TikTok sounds or unlicensed

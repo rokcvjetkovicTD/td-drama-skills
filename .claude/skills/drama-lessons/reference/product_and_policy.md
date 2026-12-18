@@ -41,7 +41,8 @@ A product is an image reference (`refs/`, `drama-ad/assets/product/`).
 - Coffee in a cup is dark brown-black, foam only slightly lighter brown: "dark brown-black coffee with a thin layer of
   slightly lighter brown foam" in every prompt that shows the drink; never "milky", "light-brown" or "creamy" (L197).
 - Every held drink has its real size: "a slim champagne flute of normal real-life size, about as tall as her hand".
-  Seedance makes raised glasses oversized in wides; fix by editing the first frame with Seedream and generating from it (L258).
+  A glass that still comes out oversized is fixed by editing the first frame with Seedream and generating from it
+  (L258, models.md 3).
 - Coffee 2.0 is spoken "Coffee two point oh". A transcript shows "2.0" either way: transcribe the phrase with the prompt
   "Coffee two point oh. Coffee two point zero." in English and read the last word; a "zero" is swapped for the
   speaker's own "two point oh" from another line (L202).
@@ -121,8 +122,9 @@ Lock lines (the colleague's Tasty Dose ads; files in their `refs/`, ours from Dr
   shot, never generated on the body (L272).
 
 ## 5. Filter words (refused even when negated)
-BytePlus Seedance has its own content policy: avoid these in every clip prompt, and in image prompts too, except the
-body wording of a character sheet (L92), which Seedream accepted.
+A video model's content filter can refuse these words even when negated (the list comes from BytePlus Seedance,
+models.md 3; HappyWan's filter is not measured, models.md 2): avoid them in every clip prompt, and in image prompts
+too, except the body wording of a character sheet (L92), which Seedream accepted.
 | Avoid | Use instead |
 |---|---|
 | legs, thighs, waist, belly, body shape, chest, bare neck, bare wrists, bodies | "shot from the shoulders up", "wearing long loose knitwear" |
@@ -139,7 +141,7 @@ body wording of a character sheet (L92), which Seedream accepted.
 Also risky together: relaxing on a sofa with a device in the hand.
 
 When a generation is refused (content_policy_violation, "Failed"): if every job with sheets is refused, check the key
-first (process.md section 8). Otherwise try once more unchanged, then remove the trigger words, then remove the risky
+first (tools.md, cc_comfy.py and Command Center jobs). Otherwise try once more unchanged, then remove the trigger words, then remove the risky
 element from that shot. Show the editor every changed prompt whole, with one line on what changed and why.
 
 ## 6. Currency, markets and delivery
