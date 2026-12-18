@@ -1,7 +1,10 @@
 """Insert a short word of the approved take into a SILENT gap of a clip (a word the model left out).
 The word is matched to the speaker's voice in the clip: a voice EQ from the same lines (as patch_match.py), the level
 from the ratio word/neighbour in the take applied to the neighbour in the clip, pitch untouched unless given.
-usage: insert_word.py <src.mp4> <out.mp4> <take.mp3> <t_insert> <r0> <r1> --voice "<clip ranges>|<take ranges>" --level "<clip neighbour a-b>|<take neighbour a-b>" [--pitch ratio]"""
+usage: insert_word.py <src.mp4> <out.mp4> <take.mp3> <t_insert> <r0> <r1> --voice "<clip ranges>|<take ranges>" --level "<clip neighbour a-b>|<take neighbour a-b>" [--pitch ratio]
+
+R27 (editor 2026-12-16): only for speech whose mouth is not on screen (voice-over with closed lips, a speaker with
+the back to the camera, a line under a listening shot); never over a generated mouth."""
 import subprocess, sys, numpy as np
 SR = 48000
 def load(f, a=None, b=None, sr=SR):

@@ -182,18 +182,18 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   tracks.
 - Write `music_cues.json` after picture lock either way (a lift under the hook, a low bed under the problem, warm
   under the result, up under the last shot). Mix with `scripts/music_mix.py out/<cut>.mp4 <music>
-  out/<cut>_music.mp4 music_cues.json` or music_sections_example.py (below); source and licence in report.md.
+  out/<cut>_music.mp4 music_cues.json` or scripts/examples/music_sections_example.py (below); source and licence in report.md.
 
 - Pace pass when the drama drags (L201): pace_scan.py lists pauses, leads, tails and long stills; sort each pause by its
   frames: dead air (cut to 0.3 to 0.8 s), tension (keep the face after a hit, the breath before a decision), scene end
-  (1.2 to 1.8 s). Build from the un-subtitled tmp/<clip>_TV.mp4 as kept frame ranges (pace_example.py), then burn the
+  (1.2 to 1.8 s). Build from the un-subtitled tmp/<clip>_TV.mp4 as kept frame ranges (scripts/examples/pace_example.py), then burn the
   subtitles again inside 1:1. Cuts sit on shot changes; a pause inside a shot is cut with a punch-in 12 to 15 percent
   tighter (warpAffine about the face, at most 115 percent at 480p). No fade between following ranges, 100 ms where a
   cut edge is loud; qa_gate every paced clip. A voice is never sped up or slowed down, voice-over included (R30,
   start text).
 - Sound design goes through assemble_sync.py (L192): spots at the MOMENT minus the sound's own peak, beds looped and
   ducked under voices, rooms for tones. ElevenLabs booms and drones sit under 150 Hz, which a phone does not play:
-  add harmonics in 170 to 1400 Hz (sfx_prep_example.py) until 150 to 400 Hz carries about a quarter of the energy.
+  add harmonics in 170 to 1400 Hz (scripts/examples/sfx_prep_example.py) until 150 to 400 Hz carries about a quarter of the energy.
   Afterwards: transcript unchanged at every accent, speech level unchanged, no digital silence in any shot.
 - An indoor-sounding voice outdoors: keep the speaker's voice and shorten its room tail (dereverb per frequency, EQ
   towards her good outdoor line, level matched); never swap in the dry take (L193).
@@ -201,7 +201,7 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   key, coffee_shade.py); never a flat colour in a masked shape (L199).
 - Music, when the editor chooses ElevenLabs Music (L208): lock the picture first; POST /v1/music, model music_v2_5,
   a composition_plan with one track per act and each chunk as long as its scenes (negative styles: vocals, drums);
-  /v1/music/plan is free and tests access; 0.15 USD per minute, asked before. Mix with music_sections_example.py: one
+  /v1/music/plan is free and tests access; 0.15 USD per minute, asked before. Mix with scripts/examples/music_sections_example.py: one
   gain per track, 1.5 s ramps, ducking under speech, the drone out where music plays, at the levels below; check each
   track for words.
 - ElevenLabs Music ends every track with its own fade over the last 6 to 8 s and can start the next one quietly:
@@ -253,7 +253,9 @@ Sources: the team's sound_and_edit.md (bed and effects), L326 (music), L453 (dea
     ending (Face-li for Facelift): rebuild it from the same speaker's own sounds in the same clip with
     `scripts/phoneme_fix.py` (demucs stems of the raw clip, donor = the same sound between the same vowels, 10 ms
     crossfades, cover the first 10 ms of a plosive release) (L134); (3) a short silent insert over the approved
-    sound; (4) a short patch clip (Repairs below); (5) a rewritten line once the editor approves it; (6) a whole take.
+    sound (`scripts/insert_pics.py`, picture only, frame exact); (4) a short patch clip (Repairs below), laid in with
+    `scripts/splice_patch.py` (picture over a span of the clip) or `scripts/swap_shot.py` (one speaker's shot with its
+    voice); (5) a rewritten line once the editor approves it; (6) a whole take.
   - Speech whose mouth is not on screen (voice-over with closed lips, a speaker with the back to the camera, a line
     under a listening shot) may still take the word from the take: only its unvoiced consonants (f, s, t, k, p) with
     `scripts/consonant_patch.py` (L132); a whole word with `scripts/patch_match.py` (voice EQ from the speaker's

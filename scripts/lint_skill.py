@@ -59,7 +59,8 @@ for p, t in docs.items():
 
 # ---- scripts ----------------------------------------------------------------------------------------
 have = set()
-for d in glob.glob(os.path.join(ROOT, ".claude", "skills", "*", "scripts")) + [os.path.join(ROOT, "scripts")]:
+for d in (glob.glob(os.path.join(ROOT, ".claude", "skills", "*", "scripts")) + [os.path.join(ROOT, "scripts")]
+          + glob.glob(os.path.join(ROOT, ".claude", "skills", "*", "scripts", "examples"))):   # archive/ is retired: not counted
     have |= set(os.listdir(d))
 GIVEN = {"comfy.py"}                      # downloaded per task from Command Center, never in the repo
 named = {}
@@ -69,7 +70,9 @@ for x, p in sorted(named.items()):
     if x not in have and x not in GIVEN: W("scripts", f"{p} names {x}: no such script")
 ours = {x for x in os.listdir(os.path.join(S, "scripts")) if x.endswith((".py", ".sh"))}
 lesson_text = " ".join(l["rule"] for l in lessons if l["status"] != "retired")
-unnamed = sorted(x for x in ours if x not in named and x not in lesson_text)
+imported = {m + ".py" for x in ours if x.endswith(".py")
+            for m in re.findall(r"^\s*(?:from|import)\s+(\w+)", rd(os.path.join(S, "scripts", x)), re.M)}   # a module other scripts use
+unnamed = sorted(x for x in ours if x not in named and x not in lesson_text and x not in imported)
 
 # ---- sections ---------------------------------------------------------------------------------------
 for f in ("craft", "process", "product_and_policy", "blocking_template", "animated"):

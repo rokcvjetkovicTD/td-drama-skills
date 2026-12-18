@@ -115,7 +115,6 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/bag_fix.py` | Remove the handbag from a locked-off shot: the cleaned still (Seedream edit of one frame) is put back only where it |
 | `scripts/bag_fix2.py` | Two cleaned stills for one locked-off shot where a person walks behind the prop: plate A (before they arrive) and plate B |
 | `scripts/blender_set.py` | Build a location as a simple 3D set in Blender and render every camera setup (standing step 4, |
-| `scripts/build_shots_example.py` |  |
 | `scripts/camera_motion.py` | Background motion of a shot, shared by shake_check.py and steady_shots.py. |
 | `scripts/caption_sync.py` | Every burned caption (tmp/<clip>_bold.ass) against the spoken word times (tmp/words/<clip>.json): prints captions |
 | `scripts/cc_comfy.py` | Drama bodies (spoken clips with the scene audio as reference) through Command Center's Comfy address. |
@@ -140,15 +139,10 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/match_luma.py` | Even out a generated shot's exposure to a target mean luma, frame by frame (gamma per frame, smoothed), sound kept. |
 | `scripts/mix_bed.py` | Mix music and stings under a finished clip so the voice always wins (C20_NAN_EN, L323). |
 | `scripts/mix_cut.py` | Lay the music under a whole locked cut so the voice always wins (R31, L323, L326; Command Center: music at least |
-| `scripts/mk_music_example.py` | Music for C20_TAILLE with ElevenLabs Music (editor chose this source on 2026-12-10), three instrumental tracks whose |
 | `scripts/mouth_sheet.py` | Mouth crops every 0.2 s with the voice level printed under each: a quick look at lip-sync. |
 | `scripts/music_mix.py` | Music as the last layer (standing step 9, reference/process.md section 7). The ad is cut and mixed without |
-| `scripts/music_sections_example.py` | Lay the three ElevenLabs music tracks under the cut (run from the ad folder): |
-| `scripts/pace_auto_example.py` | Pace plan for the clips after the first 100 s (S07 to S31), made from the classified pauses in tmp/pace_plan.json |
 | `scripts/pace_cutcheck.py` | For paced clips: what is in every part that was cut out? Prints the level curve of each cut and the words (with |
-| `scripts/pace_example.py` | Pace pass on the first 100 s (editor 2026-12-10: "Da, naredi v12"): dead pauses out, tension pauses kept, |
 | `scripts/pace_scan.py` | Pace scan of the current rough cut (read only): per edit-list entry the silences, the lead and tail, the shot |
-| `scripts/pace_subs_fix_example.py` | After mk_pace.py: move subtitles that sit below the 1:1 crop up to y=1467 and burn them again on the paced file |
 | `scripts/patch_match.py` | Word swaps that cannot be heard: match the ElevenLabs word to the voice Seedance gave the speaker in this clip, |
 | `scripts/phoneme_fix.py` | Repair ONE sound inside a word with the speaker's own sound from the same clip (pitch, tone and loudness of the |
 | `scripts/picture_fit.py` | Lay our ElevenLabs take UNTOUCHED on a HappyWan clip and move the PICTURE to it (editor, C20: the voice is never |
@@ -156,7 +150,6 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/ref_crops.py` | Location references for every camera setup, cut from one 16:9 master still (standing step 4, |
 | `scripts/roughcut.py` | Rough cut for the editor's review, in one step (run from the ad folder): |
 | `scripts/scene_check.py` | The scene check (standing steps 6, 7 and 8): the same three looks at every scene, before and after it is paid. |
-| `scripts/sfx_prep_example.py` | Make the generated low sounds audible on a phone speaker and steady enough for a bed. |
 | `scripts/shake_check.py` | Camera steadiness per shot: is a clip shot like the others of the drama (locked-off) or does the frame shake? |
 | `scripts/shot_spec.py` | Camera setups of one location: distance, lens, angle and light wording, plus a crop and subtitle prediction |
 | `scripts/slit_scan.py` | Slit-scan: see camera shake with your own eyes before steadying a shot. |
@@ -182,6 +175,14 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/voice_fit.py` | Give a generated clip the natural voices of our ElevenLabs take, fitted phrase by phrase to the clip's own speech. |
 | `scripts/voice_iso.py` | The clean voice of a generated clip: ElevenLabs voice isolation of the clip's own sound, put back in sync. |
 | `scripts/voice_studio.py` | Studio-grade check of voice samples before a voice is shortlisted (R14; editor 2026-12-16: 'studio grade, no squeal'). |
-| `scripts/voice_swap.py` | Replace the voices of a generated clip with the cast's ElevenLabs voices, keeping the clip's own performance. |
 | `scripts/wan_body.py` | HappyWan body from a clip's Seedance-style body (editor, 2026-12-14: video only on HappyWan, L281). |
 | `scripts/wordpatch_at.py` | Word swap at given times: the same method as drama-ad's wordpatch.py (Seedance background under the patch, length |
+| `scripts/archive/` | old versions, never read during an ad |
+| `scripts/examples/README.md` | Examples from earlier ads |
+| `scripts/examples/build_shots_example.py` |  |
+| `scripts/examples/mk_music_example.py` | Music for C20_TAILLE with ElevenLabs Music (editor chose this source on 2026-12-10), three instrumental tracks whose |
+| `scripts/examples/music_sections_example.py` | Lay the three ElevenLabs music tracks under the cut (run from the ad folder): |
+| `scripts/examples/pace_auto_example.py` | Pace plan for the clips after the first 100 s (S07 to S31), made from the classified pauses in tmp/pace_plan.json |
+| `scripts/examples/pace_example.py` | Pace pass on the first 100 s (editor 2026-12-10: "Da, naredi v12"): dead pauses out, tension pauses kept, |
+| `scripts/examples/pace_subs_fix_example.py` | After mk_pace.py: move subtitles that sit below the 1:1 crop up to y=1467 and burn them again on the paced file |
+| `scripts/examples/sfx_prep_example.py` | Make the generated low sounds audible on a phone speaker and steady enough for a bed. |

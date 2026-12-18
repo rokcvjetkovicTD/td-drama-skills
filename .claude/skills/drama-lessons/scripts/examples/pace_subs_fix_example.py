@@ -2,7 +2,7 @@
 without subtitles. usage (from the ad folder): pace_subs_fix.py S01 S02 ..."""
 import os, re, subprocess, sys
 START = {"S01": 0.48}   # Vanessa starts speaking 0.5 s into the paced replay
-FONTS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'drama-ad/assets/fonts'); YMAX = 1467
+FONTS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), 'drama-ad/assets/fonts'); YMAX = 1467
 for cid in sys.argv[1:]:
     ass = f"tmp/edl/{cid}_p.mp4.ass"; out = []; ch = 0
     first = True
