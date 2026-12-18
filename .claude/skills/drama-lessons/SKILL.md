@@ -216,7 +216,7 @@ as a confirmed lesson with their words.
 | Stages 8 to 10 (edit) | `$L show edit`; craft.md 7 and 9 (reading the cut); process.md 7 |
 | A reference video | `$L show reference`; process.md 5 |
 | An animated (3D) ad | reference/animated.md before stage 2, then at stages 2, 5 and 6 |
-| Costs, a tool fails | `$L show costs`, `$L show tools`; process.md 1 or 8; tools.md (the tool's section) |
+| Costs, a tool fails | `$L show costs`, `$L show tools`; process.md 1 (costs); tools.md (the tool's section) |
 
 Keep the chat light: pick the chat's model by the work and keep it (process.md 11); read scripts' WARN lines, not their whole output; put long outputs in files and grep them; send
 heavy looking (reference breakdowns, many frames, long transcripts) to a subagent that returns only the findings. When

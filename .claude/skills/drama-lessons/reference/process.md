@@ -1,7 +1,7 @@
 # Process: figures, sources, references, Blender sets, reference videos, coverage, edit, tool fixes
 
 Built on 7 Dec 2026 from the AI CC meeting of 4 Dec 2026 and the cost, source and tool lessons of our first ads
-(original: `archive/team_process.md`). Open only the section a step names. Section 8 only when a tool fails.
+(original: `archive/team_process.md`). Open only the section a step names. Tool notes live in tools.md.
 
 ## 1. Planning figures
 - Seedance 2.5 at 480p: about 0.105 USD per second (3.15 USD per 30 s clip). Estimate = spoken minutes x 60 x 0.105,
@@ -179,6 +179,8 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   - A removed prop is gone from every shot of the location, first of all the arrival wide: one frame per shot of all
     the location's clips before saying it is gone. Where a person walks behind it, two cleaned stills crossfaded over
     the walk (bag_fix2.py); an inpaint fill leaves a smudge (L267).
+  - A prop that came back after its state changed is not painted out (the editor sees the smear): regenerate the
+    clip, priced and asked, and pass references that show only the new state (R23, L444).
 
 - A line that points at something ("this one", "for that") needs a referent on screen; the speaker's own look often
   gives it. Move an action (a hand-over) in front of its line only when it is motivated at that moment: a gift handed
@@ -279,7 +281,7 @@ Sources: the team's sound_and_edit.md (bed and effects), L326 (music), L453 (dea
   shot change are safe. After every assembly `scripts/flash_check.py` must report 0 shots under 12 frames; look at the
   single frames around any join the editor names (L162).
 
-## 8. Tool fixes (read only when a tool fails)
+## 8. Repairs (R27; tool notes: tools.md)
 - Word repair ladder (R27; editor, 2026-12-16: the start text's order, never ElevenLabs audio over a generated
   mouth), each repair inaudible. Accept small deviations that do not hurt the story; a self-review list holds the
   candidates, and the editor sees the place before any paid fix. Voice-over with every mouth closed (the narrator) may
@@ -299,33 +301,9 @@ Sources: the team's sound_and_edit.md (bed and effects), L326 (music), L453 (dea
     (L130); a word the model left out, with silence where it belongs, with `scripts/insert_word.py`.
   - After any repair: a tight transcription, and pitch and level compared with the original word; measure the first
     vowel of a repaired word against the word before it, not only the median of the word (L142).
-- Before finish_clip, `scripts/take_vs_clip.py <raw clip> <clip_id>` lists the clip's words with times, its cuts and
-  each speaker's voice against the take: the fastest way to find a swapped word or a voice that changed.
-- faster_whisper: decode with ffmpeg to 16 kHz mono float32 and pass the numpy array; a file path fails
-  ('metadata_errors').
-- take_align.py can miss the last short line of a take (cov=0): transcribe the tail with the medium model and set the
-  line's times in `<take>.mp3.align.json` by hand instead of re-recording.
-- Known misreads: "Taille" as "Teil", "Tal", "Talen"; "Halsstrafung" and "Unterlidstrafung" with one f;
-  "Deep-Plane-Facelift" split in three. A lower match there is a recogniser effect, never worth a regeneration.
-- The tight-window test decides: transcribe a tight window around the word. Right alone is a recogniser error, so keep
-  the take; consistently wrong alone is a real mispronunciation, so re-record (L109, offer and CTA lines).
-- qa_gate extra words at the very end with zero-length times: transcribe the tail alone and split it with demucs; a
-  silent vocals stem means a hallucination, so shorten that error to the real word's times.
-- qa_gate reports a whole stretch missing, often the opening lines: transcribe it alone and read the subtitle log
-  before calling it a fail; the recogniser can skip a clip's opening segment.
-- First subtitle stretched because the recogniser missed a short opening word ("Aber?"): fix the times in the .ass,
-  re-burn on `tmp/<id>_TV.mp4` with the team font dir, trim to the same length.
 - A short line the model speaks much faster than the take, its mouth not on screen (R27): record the line again at
   the clip's pace (priced and asked) and swap the whole line, not 2 or 3 words; never change a voice's speed with
   atempo (R30, start text).
-- wordpatch.py cannot swap a unit that starts at the first word of the reference audio (empty patch): give the
-  reference the previous line too and shift i1 and i2. A word it cannot find at all: `scripts/wordpatch_at.py` with
-  times found by hand.
-- Seedance refused photoreal sheets (content_policy_violation, not billed) with an old Comfy key and accepted them
-  with a key with updated permissions: when jobs with sheets are refused, check the key with the team first.
-- Wait for a background router batch on its PID (`$!`) or the "Project total so far" log line, never `pgrep -f` on
-  the batch file name (the loop matches itself).
-- Loops over "id first last" rows: a bash `while read id a b`, never `for t in ...; set -- $t` in zsh.
 
 ### Repairs: sound and patch shots (R27)
 - A wrong word inside a voice-over passage (lips closed): replace the whole sentence from the approved track, cut at
