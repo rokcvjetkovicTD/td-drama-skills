@@ -10871,7 +10871,7 @@
    "stage": "tools",
    "rule": "Never take Whisper's text on a sound effect, a bed or music as words: the small model writes 'Thanks for watching!', 'Thank you.' or 'Music' on almost any non-speech sound. Check a generated effect for real speech by its spectrum and by listening (voiced harmonics between 100 and 300 Hz with formants), and check a bed for music by its chroma (the strongest pitch class under about 0.2 of a frame's chroma energy means no tune) and its spectrogram (no sustained horizontal lines).",
    "why": "A check that trusts the transcript would reject every clean effect as 'speech' and a plain traffic rumble as music.",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 1,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -10882,6 +10882,11 @@
      "date": "2026-12-18",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN sfx: Whisper heard 'Thanks for watching!' on six of nine foley and 'Music' on the street bed; the bed's chroma share was 0.12 and its spectrogram showed only low traffic rumble and one passing car (harmonics between 15 and 19 s)."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "editor: Stika sta v redu (C20 v13: B02a two-shot played to its end at 1:58, Sabine's silent nod dropped at 2:54 so B03 cuts straight to her answer)"
     }
    ]
   },
