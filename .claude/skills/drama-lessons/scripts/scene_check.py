@@ -12,7 +12,7 @@ gone after the hand-over, James across the road with no walk, the same setup on 
 (the hit reactions) cut by the tail, a setup still taken from another place than its camera, and 41 percent of the
 sequence in digital silence.
 
-pre   reads plan.json "states" (written at stage 5 with the clip times, one entry per clip):
+pre   reads plan.json "states" and "props" (written at stage 5 with the clip times, one entry per clip; props: L467):
         "states": {"S04": {"start": {"James": "screen-right by the van, faces Sarah, the box in both arms, tan leather
                    gloves", "Sarah": "...", "set": "gate open, ladder against the tree"}, "end": {...}}}
       - the cut: the previous clip of the same place (plan.json "clips" order) ends as this one starts, item by item;
@@ -199,6 +199,24 @@ def pre(cid):
         print(f"tmp/{cid}_setups.png: each setup's Blender view beside its still: same framing, same lens, same things behind the person?")
     if rows and not re.search(r'says|calls out|continues|"', rows[-1][3]):
         print(f"end beat: the last row ({rows[-1][0]:.2f}-{rows[-1][1]:.2f}, SETUP {rows[-1][2]}) has no line: finish with tail 'full' so it stays")
+    # props (L467, R38): plan.json "props" {"<name>": {"what": ..., "timeline": [{"clip", "start", "end", "action"}]}}.
+    # A prop starts where it ended in the previous clip of the place, a change inside the clip has its action in the
+    # storyboard, and the prompt names where the prop is or who holds it.
+    for name, pr in (P.get("props") or {}).items():
+        tl = {e.get("clip"): e for e in pr.get("timeline", []) if isinstance(e, dict)}
+        e = tl.get(cid)
+        if not e:
+            continue
+        if same_place and prev in tl and not covered(tl[prev].get("end", ""), e.get("start", ""), 0.75):
+            W("props", f"{name}: ends {prev} '{tl[prev].get('end')}' but starts {cid} '{e.get('start')}': it may only move by an action on screen")
+        if not covered(e.get("start", ""), e.get("end", ""), 0.75) and not covered(e.get("action", ""), text, 0.6):
+            W("props", f"{name}: moves from '{e.get('start')}' to '{e.get('end')}' but the storyboard does not show '{e.get('action', 'the action')}'")
+        for part in ("start", "end"):
+            if e.get(part) and not covered(e[part], text, 0.6):
+                W("props", f"{name} ({part}): '{e[part]}' is not written in the prompt")
+    if P.get("props"):
+        print("props: " + "; ".join(f"{n} {tl_.get('start', '?')} -> {tl_.get('end', '?')}" for n, pr in P["props"].items()
+                                    for tl_ in pr.get("timeline", []) if isinstance(tl_, dict) and tl_.get("clip") == cid))
     snd = P.get("sound", {}).get(loc, {}) if loc else {}
     snd = snd if isinstance(snd, dict) else {}
     if not snd.get("bed") or not os.path.exists(snd["bed"]):
