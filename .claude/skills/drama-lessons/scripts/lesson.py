@@ -10,6 +10,13 @@
   python3 lesson.py retire <id> "<reason>"            wrong or outdated: kept in the file, no longer shown as a rule
   python3 lesson.py edit <id> "<new rule>"            reword (keeps history)
 
+<id> may carry the first words of the rule as a guard: L442:"Every set piece". The command then stops unless the
+lesson's rule (or an earlier wording) contains those words. Every change prints the rule of the lesson it changed:
+read it. An id is only a number: when save_lessons.sh renumbers this session's new lessons after main's ("L441 ->
+L442"), the old number belongs to another session's lesson from then on, and a `seen` or `edit` on the old number
+lands on that lesson (December 2026: the gate evidence on a kitchen-scales lesson, a cupboard rule over a street
+lesson). Use the guard whenever the lesson was made in this session.
+
 Stages: workflow, script, reference, characters, locations, voices, dialogue, scenes, prompts, qa, edit, costs, tools.
 """
 import datetime, difflib, json, os, re, sys
@@ -64,9 +71,19 @@ def similar(a, b):
 
 
 def find(d, i):
-    for l in d["lessons"]:
-        if l["id"] == int(str(i).lstrip("Ll")): return l
-    sys.exit(f"No lesson {i}")
+    num, _, guard = str(i).partition(":")
+    num = num.strip().lstrip("Ll")
+    hits = [l for l in d["lessons"] if l["id"] == int(num)]
+    if not hits: sys.exit(f"No lesson {num}")
+    if len(hits) > 1: sys.exit(f"L{num} exists {len(hits)} times: the store is damaged; run scripts/lint_skill.py and tell the editor")
+    l = hits[0]
+    if guard and not any(norm(guard.strip()) in norm(t) for t in [l["rule"]] + l.get("history", [])):
+        sys.exit(f"L{num} is not the lesson you mean: its rule is '{l['rule'][:140]}'. Find yours with lesson.py show.")
+    return l
+
+
+def head(l):
+    return f"L{l['id']} ({l['stage']}): {l['rule'][:110]}{'...' if len(l['rule']) > 110 else ''}"
 
 
 def opt(args, name):
@@ -116,17 +133,17 @@ if cmd == "add":
         print(f"Added L{l['id']} ({l['status']}): {rule}")
         if best and score >= 0.5: print(f"  note: related to L{best['id']} ({score:.2f}): {best['rule']}")
 elif cmd == "seen":
-    l = find(d, args[0]); sighting(l, args[1], ad); print(f"L{l['id']} seen {l['seen']}x")
+    l = find(d, args[0]); sighting(l, args[1], ad); print(f"seen {l['seen']}x: {head(l)}")
 elif cmd == "confirm":
     l = find(d, args[0]); l["status"] = "confirmed"
-    l["evidence"].append({"date": today, "ad": ad or "", "text": "editor: " + args[1]}); print(f"L{l['id']} confirmed")
+    l["evidence"].append({"date": today, "ad": ad or "", "text": "editor: " + args[1]}); print(f"confirmed: {head(l)}")
 elif cmd == "retire":
     l = find(d, args[0]); l["status"] = "retired"
-    l["evidence"].append({"date": today, "ad": ad or "", "text": "retired: " + args[1]}); print(f"L{l['id']} retired")
+    l["evidence"].append({"date": today, "ad": ad or "", "text": "retired: " + args[1]}); print(f"retired: {head(l)}")
 elif cmd == "render":
     print("lessons.md rewritten")
 elif cmd == "edit":
-    l = find(d, args[0]); l.setdefault("history", []).append(l["rule"]); l["rule"] = args[1]; print(f"L{l['id']} reworded")
+    l = find(d, args[0]); l.setdefault("history", []).append(l["rule"]); print(f"was: {head(l)}"); l["rule"] = args[1]; print(f"reworded: {head(l)}")
 else:
     sys.exit(__doc__)
 save(d)

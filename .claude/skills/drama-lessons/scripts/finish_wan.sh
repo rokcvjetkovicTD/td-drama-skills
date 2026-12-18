@@ -1,14 +1,21 @@
 #!/bin/bash
 # Finish one HappyWan clip the way the editor decided (rule R45; lessons on the HappyWan voice, TV subtitles and sound order):
-#   1. the clip's own voice, cleaned with ElevenLabs voice isolation (voice_iso.py): nothing between the words;
+#   1. the clip's own voice, cleaned with ElevenLabs voice isolation (voice_iso.py): the words and the breaths next to them;
 #   2. the team's finish_clip.sh on that voice alone (TV dialogue treatment, trim, 4:5 check, speech check);
 #   3. headroom on the shots listed in tmp/<clip_id>_headroom.json, if that file exists ([[first_frame, end_frame, px], ...]);
 #   4. TV-style subtitles retimed to the spoken words, inside 1:1 (subs_tv.py); voice, subtitle, 1:1 and speech checks;
 #   5. ambience is NEVER mixed in before the treatment (its compressor pumps it up into a hiss): clips/<clip_id>.mp4
 #      stays voice only for the edit, and with an ambience file a review copy out/<clip_id>_review.mp4 is made with the
 #      ambience laid clean under the finished sound, <under> dB below the voice.
+# One voice chain (R45, cleanup 2026-12-18): plan.json "voice_chain" is "tv" (the team's TV dialogue treatment) or
+# "close" (close_mic.py on the isolated voice INSTEAD of it, never on top); with "close" clips/<clip_id>.mp4 carries the
+# close voice and the TV version stays as tmp/<clip_id>_tvchain.mp4. The checks below run on the voice that goes out.
+# <tail_s> "full" keeps the whole generated clip, so an end beat after the last word (a hit reaction, a walk away)
+# stays (R41); a number cuts that many seconds after the last word. Without an ambience argument the scene's bed comes
+# from plan.json "sound" {"<loc>": {"bed": "sfx/<file>", "under": 22}}: no clip is reviewed as dry voice (R45).
+# The run ends with scene_check.py clip: length and end beat, first and last shot, speech naturalness, dead air.
 # usage (from the ad folder):
-#   finish_wan.sh <clip_id> <raw.mp4> <first_line> <last_line> <tail_s> [<ambience.mp3> [under_dB, default 22]] [-- --mute a-b ...]
+#   finish_wan.sh <clip_id> <raw.mp4> <first_line> <last_line> <tail_s|full> [<ambience.mp3> [under_dB, default 22]] [-- --mute a-b ...]
 # A clip without speech (first_line 0): the picture with the ambience alone (or silence) as clips/<clip_id>.mp4.
 set -e
 S="$(cd "$(dirname "$0")" && pwd)"; T="$S/../../drama-ad/scripts"
@@ -19,6 +26,19 @@ while [ $# -gt 0 ]; do
   if [ -z "$amb" ]; then amb=$1; else under=$1; fi; shift
 done
 mkdir -p tmp clips logs out
+[ "$tail" = "full" ] && tail=99
+chain=$(python3 -c "import json; print(json.load(open('plan.json')).get('voice_chain','tv'))" 2>/dev/null || echo tv)
+if [ -z "$amb" ]; then
+  read amb under < <(python3 - "$c" <<'PY' 2>/dev/null
+import json, sys
+p = json.load(open("plan.json")); loc = next((x.get("loc") for x in p.get("clips", []) if x.get("id") == sys.argv[1]), "")
+s = p.get("sound", {}).get(loc, {}); print(s.get("bed", ""), s.get("under", 22))
+PY
+)
+  under=${under:-22}
+  [ -n "$amb" ] && [ ! -f "$amb" ] && { echo "WARN plan.json sound bed $amb does not exist"; amb=""; }
+  [ -z "$amb" ] && echo "WARN no ambience bed for $c (plan.json sound): the review copy would be dry voice (R45)"
+fi
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$raw")
 F='W0000\|I0000\|INFO\|WARNING\|Warning\|HF Hub\|Exception ignored\|Traceback\|File "\|TypeError\|AttributeError\|^ *\^'
 if [ "$a" = "0" ]; then
@@ -35,6 +55,13 @@ python3 "$S/voice_iso.py" "$c" "$raw" "${iso_args[@]}" < /dev/null
 bash "$T/finish_clip.sh" "$c" "raw/${c}_clean.mp4" "scenes/$c.mp3" "$a" "$b" "$tail" < /dev/null 2>&1 | grep -E "clips/$c.mp4|SPEECH" || true
 if [ -f "tmp/${c}_headroom.json" ]; then python3 "$S/headroom_spans.py" "$c" < /dev/null; fi
 python3 "$S/subs_tv.py" "$c" --fresh < /dev/null 2>&1 | grep -v "$F"
+if [ "$chain" = "close" ]; then
+  cp "clips/$c.mp4" "tmp/${c}_tvchain.mp4"
+  python3 "$S/close_mic.py" "tmp/iso/${c}_voice.wav" "tmp/${c}_close.wav" < /dev/null 2>&1 | tail -1
+  Lc=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "tmp/${c}_tvchain.mp4")
+  ffmpeg -nostdin -v error -y -i "tmp/${c}_tvchain.mp4" -i "tmp/${c}_close.wav" -filter_complex "[1:a]atrim=0:$Lc,afade=t=out:st=$(python3 -c "print(round($Lc-0.3,2))"):d=0.3[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 256k -t "$Lc" "clips/$c.mp4" \
+    && echo "clips/$c.mp4: close voice chain (the TV version is tmp/${c}_tvchain.mp4)"
+fi
 echo "== subtitles in 1:1";  python3 "$S/subs_11_check.py" "$c" "tmp/${c}_tv.ass" < /dev/null 2>&1 | tail -3
 echo "== voice";             python3 "$S/voice_check.py" "$c" < /dev/null 2>&1 | grep -v "$F" | tail -6
 echo "== faces in 1:1";      python3 "$T/crop_check.py" "clips/$c.mp4" 1:1 < /dev/null 2>&1 | grep -E "PASS|FAIL|OUTSIDE" || true
@@ -45,3 +72,4 @@ if [ -n "$amb" ]; then
   ffmpeg -nostdin -v error -y -i "clips/$c.mp4" -stream_loop -1 -i "$amb" -filter_complex "[1:a]atrim=0:$L,loudnorm=I=$(python3 -c "print(round($V-$under,1))"):TP=-3:LRA=7[r];[0:a][r]amix=inputs=2:normalize=0:duration=first[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 256k "out/${c}_review.mp4"
   echo "out/${c}_review.mp4: review copy with the ambience $under dB under the voice (the edit adds it; clips/$c.mp4 stays voice only)"
 fi
+echo "== scene check";        python3 "$S/scene_check.py" clip "$c" "$raw" "clips/$c.mp4" < /dev/null 2>&1 | grep -v "$F"

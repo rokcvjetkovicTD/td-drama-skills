@@ -179,8 +179,23 @@ drives the editor's open Blender and is only for adjusting a built set live and 
 - Music, when the editor chooses ElevenLabs Music (L208): lock the picture first; POST /v1/music, model music_v2_5,
   a composition_plan with one track per act and each chunk as long as its scenes (negative styles: vocals, drums);
   /v1/music/plan is free and tests access; 0.15 USD per minute, asked before. Mix with music_sections_example.py: one
-  gain per track, 1.5 s ramps, ducking under speech, the drone out where music plays; about 22 to 25 dB under dense
-  dialogue, 15 to 17 under a voice-over montage, 12 to 14 on a reveal or the last shot; check each track for words.
+  gain per track, 1.5 s ramps, ducking under speech, the drone out where music plays, at the levels below; check each
+  track for words.
+
+### Levels (one table for every mix; R45, R31)
+Every other level in these files points here (cleanup 2026-12-18: four different numbers for the bed had grown in).
+
+| Layer | Level against the dialogue | How |
+|---|---|---|
+| Finished voice | -16 LUFS, peak under -1.5 dB | close_mic.py or the team's TV treatment, one of them (R45) |
+| The bed: room tone or the place's ambience | 22 dB under (street, cafe) to 25 dB under (quiet room) | after the treatment, clean, never amplified from a near-silent file; finish_wan.sh lays it on the review copy from plan.json "sound" |
+| Foreground action (footsteps, a box set down, a gate) | 14 to 18 dB under | drama-ad el_sfx.py, on the frame of the action |
+| Small background detail | 19 to 24 dB under | |
+| Distant life (a car far off, a dog, a laugh across the room) | 26 to 28 dB under | |
+| Music under dialogue | at least 15 dB under in the worst second | mix_bed.py --under 21 --gap -4 (its defaults); 15 to 17 under a voice-over montage, 12 to 14 on a reveal or the last shot |
+| Dead air | under 5 percent of a scene below -60 dBFS | scene_check.py seq; a clip alone: speech_natural.py |
+
+Sources: the team's sound_and_edit.md (bed and effects), L326 (music), L453 (dead air).
 
 ### Joins and trims (R41)
 - After finish_clip check the last shot: when the trim (last word + tail) lands just after a cut, a fraction of the end

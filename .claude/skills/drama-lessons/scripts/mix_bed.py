@@ -1,5 +1,5 @@
 """Mix music and stings under a finished clip so the voice always wins (C20_NAN_EN, L323).
-usage: mix_bed.py <clip.mp4> <music.mp3> <out.mp4> [--under 10] [--gap -2] sting=<file>@<start_s>:<gain_dB>[:<fade_out_at_s>] ...
+usage: mix_bed.py <clip.mp4> <music.mp3> <out.mp4> [--under 21] [--gap -4] sting=<file>@<start_s>:<gain_dB>[:<fade_out_at_s>] ...
 The music is held <under> dB below the voice wherever the voice sounds (50 ms frames, smoothed), and at <gap> dB of its
 own level in the gaps; stings are laid at their times. Then one fixed gain to -16 LUFS (measured, never dynamic loudnorm) and a limiter that keeps the encoded peak under -1.5 dB. Prints the bed
 against the voice per second where the voice sounds."""
@@ -9,7 +9,7 @@ SR = 44100
 def load(p):
     raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", p, "-vn", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
     return np.frombuffer(raw, np.float32).copy()
-clip, music, out = sys.argv[1:4]; under, gap, stings = 10.0, -2.0, []
+clip, music, out = sys.argv[1:4]; under, gap, stings = 21.0, -4.0, []   # process.md 7 (Levels), L326
 a = sys.argv[4:]
 while a:
     x = a.pop(0)
