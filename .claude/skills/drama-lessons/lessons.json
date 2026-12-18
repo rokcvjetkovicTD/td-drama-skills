@@ -10999,7 +10999,7 @@
    "rule": "Cast every voice for the character's apparent age and look, not only for a clean sound: an older man (James, about 68) gets a mature, masculine, decisive voice with clear, clean diction, never a generic or young-sounding voice on an older face. When shortlisting, write the character's age, build and manner beside each preview and drop every voice that reads younger, softer or more neutral than the face; the editor picks from the previews on headphones (R14).",
    "why": "A voice that does not match the face breaks the character in every scene he speaks, and the editor hears a generic voice as fake.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -11009,6 +11009,11 @@
      "date": "2026-12-18",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN, editor 2026-12-18: 'Jamesov glas mi je preveč generičen in mlad za njegov videz. Naj bo bolj zrel, moški in odločen, z jasno, čisto izgovorjavo. To zapiši tudi v skill kot priporočilo za izbiro glasu.' James had been cast with the library voice Captain Bramble."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN 2026-12-18: of 18 library previews (mature British men; most failed on room noise or a man's pitch over 140 Hz), three were clean: John North (warm, slightly gruff, 115 Hz), Arthur - Distinguished and Steady (deep, steady, 82 Hz, a 4 s preview) and Steve (RP, clear, 119 Hz, 2 s); the editor picked Arthur for James (68) over the current Captain Bramble."
     }
    ]
   },
