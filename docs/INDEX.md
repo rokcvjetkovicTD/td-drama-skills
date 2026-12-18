@@ -118,6 +118,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/camera_motion.py` | Background motion of a shot, shared by shake_check.py and steady_shots.py. |
 | `scripts/caption_sync.py` | Every burned caption (tmp/<clip>_bold.ass) against the spoken word times (tmp/words/<clip>.json): prints captions |
 | `scripts/cc_comfy.py` | Drama bodies (spoken clips with the scene audio as reference) through Command Center's Comfy address. |
+| `scripts/close_mic.py` | The 'close studio microphone' treatment of a voice (editor 2026-12-17: voices realistic and close, as spoken into a |
 | `scripts/coffee_shade.py` | Give the visible coffee a darker shade and keep everything else of the generated picture (editor 2026-12-10: |
 | `scripts/consonant_patch.py` | Fix a word Seedance said almost right by replacing only its unvoiced consonants, keeping the speaker's own vowels. |
 | `scripts/continuity_pair.py` | Continuity between clips (standing step 8, reference/process.md section 6): for every pair of consecutive |
@@ -134,9 +135,12 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/insert_pics.py` | insert_pics.py <clip> t0:t1:SRC:src_t0 [...]: picture-only inserts into tmp/<clip>_TV.mp4 (sound stays), frame exact. |
 | `scripts/insert_word.py` | Insert a short word of the approved take into a SILENT gap of a clip (a word the model left out). |
 | `scripts/lesson.py` | Lessons store for drama ads. Source: ../lessons.json; readable copy: ../lessons.md (rewritten on every change). |
+| `scripts/lip_offset.py` | Lip-sync check of one clip (C20_GIFTTAG_EN, editor 2026-12-17 "lipsync ni usklajen"): r of 0.5 or more on clips the editor approved, 0.3 or less means look at mouth_sheet.py. Mouth-to-voice offset of one clip: mouth opening of the largest face (inner lips over face height, 24 fps) against |
 | `scripts/match_luma.py` | Even out a generated shot's exposure to a target mean luma, frame by frame (gamma per frame, smoothed), sound kept. |
 | `scripts/mix_bed.py` | Mix music and stings under a finished clip so the voice always wins (C20_NAN_EN, L323). |
+| `scripts/mix_cut.py` | Lay the music under a whole locked cut so the voice always wins (R31, L323, L326; Command Center: music at least |
 | `scripts/mk_music_example.py` | Music for C20_TAILLE with ElevenLabs Music (editor chose this source on 2026-12-10), three instrumental tracks whose |
+| `scripts/mouth_sheet.py` | Mouth crops every 0.2 s with the voice level printed under each: a quick look at lip-sync. |
 | `scripts/music_mix.py` | Music as the last layer (standing step 9, reference/process.md section 7). The ad is cut and mixed without |
 | `scripts/music_sections_example.py` | Lay the three ElevenLabs music tracks under the cut (run from the ad folder): |
 | `scripts/pace_auto_example.py` | Pace plan for the clips after the first 100 s (S07 to S31), made from the classified pauses in tmp/pace_plan.json |
@@ -150,11 +154,13 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/preflight.py` | Preflight: find the problems that caused regenerations BEFORE a clip is generated (standing step 6, rule R17). |
 | `scripts/ref_crops.py` | Location references for every camera setup, cut from one 16:9 master still (standing step 4, |
 | `scripts/roughcut.py` | Rough cut for the editor's review, in one step (run from the ad folder): |
+| `scripts/scene_check.py` | The scene check (standing steps 6, 7 and 8): the same three looks at every scene, before and after it is paid. |
 | `scripts/sfx_prep_example.py` | Make the generated low sounds audible on a phone speaker and steady enough for a bed. |
 | `scripts/shake_check.py` | Camera steadiness per shot: is a clip shot like the others of the drama (locked-off) or does the frame shake? |
 | `scripts/shot_spec.py` | Camera setups of one location: distance, lens, angle and light wording, plus a crop and subtitle prediction |
 | `scripts/slit_scan.py` | Slit-scan: see camera shake with your own eyes before steadying a shot. |
 | `scripts/sound_profile.py` | Sound profile of a stretch of speech in 20 ms steps: level, spectral centroid, voicing and pitch. |
+| `scripts/speech_natural.py` | Is the speech in a finished clip natural, or robotic? Measures every line against the cast take, not pitch alone. |
 | `scripts/splice_patch.py` | Splice a regenerated patch shot over a span of a clip's _TV file, picture only, aligned to the clip's own speech. |
 | `scripts/stage.py` | Stage card: everything one stage of a drama ad needs, in one print (standing step 2). |
 | `scripts/steady_shots.py` | Steady the camera of chosen shots of a clip without generating again: the background of each shot is tracked |
@@ -163,13 +169,18 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/subs_fix.py` | Move subtitles that sit below the 1:1 crop up to y=1467 and split a two-line one into two single lines at the |
 | `scripts/subs_tv.py` | TV-style subtitles (the team's style) retimed to the words spoken in the clip, inside 1:1 and fitted to the width. |
 | `scripts/swap_audit.py` | Audit of word swaps: does every swapped stretch still sit at the speaker's own pitch? |
+| `scripts/swap_shot.py` | Swap one speaker's old shot in a finished clip for a new one-shot patch (a new voice, a fixed line), keeping everything |
 | `scripts/take_pitch.py` | Median pitch of every line and every speaker in one ElevenLabs dialogue take (takes/<take>.json voice segments). |
+| `scripts/take_squeak.py` | Word and frame check of ElevenLabs takes before any video (editor 2026-12-16: studio grade, no squealing voices). |
 | `scripts/take_vs_clip.py` | Raw clip against its take, before finish_clip: words with times, cuts, and each speaker's voice. |
 | `scripts/test_bench.py` | Test bench: turn an untested technique into a lesson with a cheap A/B pair (process.md section 9). |
+| `scripts/vo_block.py` | Builds a narrator block (voice-over over silent pictures) as clips/VO.mp4. Run from the ad folder: python3 vo_block.py tmp/vo_edl.json |
+| `scripts/voice_balance.py` | voice_balance.py <wav> <name:start:end> ...: each span's tone balance on its VOWEL frames, relative to 0.5-1 kHz (dB). |
 | `scripts/voice_check.py` | Voice check: does each speaker in a finished clip still sound like their cast voice? |
 | `scripts/voice_continuity.py` | Is each character's voice the same from clip to clip? voice_check.py compares a clip with its own scene audio, so it |
 | `scripts/voice_fit.py` | Give a generated clip the natural voices of our ElevenLabs take, fitted phrase by phrase to the clip's own speech. |
 | `scripts/voice_iso.py` | The clean voice of a generated clip: ElevenLabs voice isolation of the clip's own sound, put back in sync. |
+| `scripts/voice_studio.py` | Studio-grade check of voice samples before a voice is shortlisted (R14; editor 2026-12-16: 'studio grade, no squeal'). |
 | `scripts/voice_swap.py` | Replace the voices of a generated clip with the cast's ElevenLabs voices, keeping the clip's own performance. |
 | `scripts/wan_body.py` | HappyWan body from a clip's Seedance-style body (editor, 2026-12-14: video only on HappyWan, L281). |
 | `scripts/wordpatch_at.py` | Word swap at given times: the same method as drama-ad's wordpatch.py (Seedance background under the patch, length |
