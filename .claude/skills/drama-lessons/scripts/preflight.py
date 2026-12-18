@@ -118,7 +118,7 @@ last_of_loc = loc["clips"][-1]["id"] == cid
 if last_of_loc:
     last_word = max(e for s, e in lt.values()) if lt else 0
     if clip.get("duration", 0) - last_word < 2.0: W("ending", f"last clip of {loc['id']}: only {clip.get('duration',0)-last_word:.1f} s after the last word; give the end beat 3 to 6 s")
-    if rows and not re.search(r"only after|From \d\d\.\d\d to \d\d\.\d\d|alone|by \d\d\.\d\d|held|Nobody speaks", rows[-1][2]): W("ending", "the last row does not say how the action ends ('by 24.00 she is gone; from 24.00 Maria alone, still')")
+    if rows and not re.search(r"only after|From \d\d\.\d\d to \d\d\.\d\d|alone|by \d\d\.\d\d|held|Nobody speaks", rows[-1][2], re.I): W("ending", "the last row does not say how the action ends ('by 24.00 she is gone; from 24.00 Maria alone, still')")
 
 # ---- references --------------------------------------------------------------------------------
 if body and os.path.exists(body):
