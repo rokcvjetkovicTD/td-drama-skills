@@ -1,5 +1,5 @@
 {
- "next_id": 452,
+ "next_id": 453,
  "lessons": [
   {
    "id": 1,
@@ -7685,10 +7685,11 @@
    "stage": "tools",
    "rule": "In a bash while-read loop over 'id first last' rows, give every python or ffmpeg command inside it '< /dev/null' (or ffmpeg -nostdin): a tool that reads stdin eats the next rows and the following ids arrive cut ('02', '03', '46'). take_pitch.py and voice_continuity.py need librosa, which scripts/setup.sh now installs.",
    "why": "Three takes were aligned under wrong ids and looked like 13 unspoken lines (cov 0.00) although every line was there; a missing librosa hid the pitch check.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_NAN_EN"
+    "C20_NAN_EN",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-15",
    "evidence": [
@@ -7696,6 +7697,11 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN 2026-12-15: take_align.py in a while-read loop reported L02 as '02' with cov=0.00 for lines 9 to 21; rerun with < /dev/null gave cov 1.00 on all 13."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S02-S05 finish loop: ffmpeg without -nostdin ate the S03 row ('9p8ad' was read as the clip id) and S05 was skipped; rerun with -nostdin and < /dev/null finished both, no extra credits spent"
     }
    ]
   },
@@ -10684,6 +10690,25 @@
      "date": "2026-12-18",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S05b t1 and t2: the trainer's stopwatch, written each time with its face turned away, faced the camera both times; in t2 a red brand mark and the display were visible."
+    }
+   ]
+  },
+  {
+   "id": 452,
+   "stage": "edit",
+   "rule": "Lock the picture of every lip-synced clip before the voices go out for outside cleaning (the editor's Auphonic pass) and before word fixes: each HappyWan regeneration is a new performance with its own rhythm, so a voice cleaned and fixed on the old clips sits 0.2-0.5 s off the new lips on almost half the words (C20: 121 of 266 words after the L02 regeneration), and moving the cleaned voice onto the new lips means cutting it (heard as a chopped voice). When a regeneration after cleaning cannot be avoided, say so in the price question: it brings back a voice-isolation round, the editor's cleaning and every word fix of those clips.",
+   "why": "The editor sees the lips drift or hears a chopped voice; both cost a round.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v8-v10, editor 2026-12-18"
     }
    ]
   }
