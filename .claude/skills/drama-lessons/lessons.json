@@ -1,5 +1,5 @@
 {
- "next_id": 457,
+ "next_id": 458,
  "lessons": [
   {
    "id": 1,
@@ -10744,6 +10744,25 @@
      "date": "2026-12-18",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN, editor 2026-12-18: 'S02–S05 še ne odobrim. Glasovi zvenijo nerealistično in robotsko, kontinuiteta pa je zlomljena ... Preden karkoli generiraš na novo, mi predlagaj kratek postopek, ki ga lahko dosledno ponavljava pri vsaki sceni', then on the proposed procedure and cleanup: 'Postopek in cleanup OK'. scene_check.py seq on S01-S05 found 11 of the faults by itself (cut end beats, A to A join, short first and last shots, dead air)."
+    }
+   ]
+  },
+  {
+   "id": 457,
+   "stage": "edit",
+   "rule": "Never join clips with ffmpeg's concat demuxer (-f concat) when their sound differs in sample rate or channels: a 44.1 kHz part (a silent picture given anullsrc=r=44100) among 48 kHz clips is decoded as 48 kHz, its sound shrinks by 8 percent, and every clip after it speaks early by 8 percent of that part's length, although each clip on its own is in sync. Build scene sequences and rough cuts with roughcut.py (assemble_sync.py decodes every clip's sound at 48 kHz and places it by its frames), or give every part the same sound (-ar 48000 -ac 1) before the join; then cross-correlate each clip's own sound with the joined file at its start time: under 40 ms at every clip, not only the first.",
+   "why": "The editor saw Sarah's voice ahead of her lips from the present-on-table shot on (kitchen v2, and kitchen v1 'lipsync ni usklajen'), and I first looked for the cause in the model's lip-sync and in the voice-over; every finishing step of every clip was in sync (sound 0-1 ms, picture 0 frames), only the join moved the sound.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN kitchen v2 (tmp/assemble_L03.py, concat demuxer): F1_edit.mp4 (18.1 s of flashbacks, anullsrc 44.1 kHz) between 48 kHz clips put the voices of S05c, S05d and S05e 1.45-1.46 s before the picture (cross-correlation r 1.00), S05a before it +21 ms; v1 had S05b_edit at 44.1 kHz in the same place. The same parts with F1 at 48 kHz: +9 to +21 ms at every clip. The hallway joins (all 48 kHz) were right. scene_check.py seq joins with the same demuxer."
     }
    ]
   }
