@@ -1,5 +1,5 @@
 {
- "next_id": 474,
+ "next_id": 475,
  "lessons": [
   {
    "id": 1,
@@ -11152,6 +11152,25 @@
      "date": "2026-12-18",
      "ad": "C20_LEITER_DE",
      "text": "C20 v15 end 9:05.5-9:17.75"
+    }
+   ]
+  },
+  {
+   "id": 474,
+   "stage": "prompts",
+   "rule": "A character whose sheet is passed to a lip-sync patch tends to appear in every shot of it, even where the storyboard keeps her elsewhere: C20 B12_p2 (Maria's arrival) put Maria behind Sabine and behind Michael in the reaction shots, while they look to screen-right where she should stand. Review every shot of a patch for people who should not be there; keep only the clean shots (here the heels, Thomas's turn and her reveal) and leave the original reactions, or regenerate the reactions without her sheet and with 'she stays out of the frame at screen-right'.",
+   "why": "A reaction shot with the person they react to standing behind them breaks the geography the patch was made to fix.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_LEITER_DE",
+     "text": "C20_LEITER_DE B12_p2_t1 6.67-14.0 s"
     }
    ]
   }
