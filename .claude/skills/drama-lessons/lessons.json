@@ -10575,7 +10575,7 @@
    "rule": "A voice-over must never play over a shot in which the speaker's face is visible with her mouth closed: the editor hears and sees it as broken lip-sync. Plan the pictures under a voice-over without a visible mouth: hands and objects, her back to the camera, a place without her; start and end the voice-over exactly on cuts into and out of those shots, never as a pre-lap over her face, and give the voice-over's last sentence its own faceless shot.",
    "why": "The editor's words (2026-12-17): 'lipsync ni usklajen'. My reading: the voice-over over her face read as her lips not following her voice; the measured lip-sync of the spoken shots was close to that of approved clips except S05a.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -10590,6 +10590,11 @@
      "date": "2026-12-18",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN kitchen v2: the 17 s voice-over of line 19 laid in six parts onto six faceless shots (her back, hands, objects, the cupboard), each part starting 0.2-0.45 s after a cut and ending before the next; the lip-sync scan showed voice with no face for the whole stretch; caption ends capped at the shot's end."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN L04a, 2026-12-18: the voice-over of line 20 ('I had six weeks until the dinner, a dress that wouldn't close, and I had nothing.') planned from the start over her back only (the mirror kept out of frame so her face is never reflected), with an insert of her hands letting go on 'and I had nothing'; approved in kitchen v6: 'Potrdi spalnico'."
     }
    ]
   },
