@@ -1,5 +1,5 @@
 {
- "next_id": 462,
+ "next_id": 463,
  "lessons": [
   {
    "id": 1,
@@ -10116,10 +10116,11 @@
    "stage": "costs",
    "rule": "The ElevenLabs workspace counter is shared by the team: a reading before and after a step shows our use only while nobody else generates. Quote from the price list (eleven_v3 takes 0.5 credit per character, voice isolation 1,000 credits per minute of audio, a sound effect with a set duration 40 credits per second), read the counter before and a few minutes after every batch (right after a sound effect it had not moved yet), and report the difference as an upper bound, saying that it is shared; never turn one large or small reading into a new price.",
    "why": "Three quotes in a row were three to four times too low.",
-   "status": "candidate",
-   "seen": 3,
+   "status": "confirmed",
+   "seen": 4,
    "ads": [
-    "C20_GIFTTAG_EN"
+    "C20_GIFTTAG_EN",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-17",
    "evidence": [
@@ -10137,6 +10138,11 @@
      "date": "2026-12-18",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN kitchen room tone, 2026-12-18: one 22 s sound effect quoted at 880 credits from the price list (40 per second); the counter rose by 220 and stayed there (read right after and again 10 minutes later). The quote stays the price list; the reading is reported beside it."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN 2026-12-18, sound effects (eleven sound-generation, one street bed of 22 s and nine foley of 1 to 4.5 s, 43 s in all): the counter read 20 s after the batch showed +430, a few minutes later +4,079 (upper bound, other sessions were active). Quote sound effects at up to about 100 credits per second of sound and read the counter again a few minutes after the batch."
     }
    ],
    "history": [
@@ -10823,7 +10829,7 @@
    "rule": "Check every approved still and the approved pilot against its Blender view before the next still is made: Seedream can turn a vehicle round or swap the houses left and right of the main one, and the approved picture then contradicts the set. The approved picture wins (R19): rebuild the set from it (which house stands left and right, which way the vehicle faces, where its doors open, where people stand) and render the views again, so that later setups get backgrounds that exist. scene_check.py pre puts each setup's view beside its still.",
    "why": "The street set had the van west of the porch with its rear facing east and the brick house west; the approved POV still and pilot had the van east of the porch with its rear facing west and the brick house east. Setups built on the set then looked into empty grey or into the van, and the model invented a different background in every clip.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -10833,6 +10839,11 @@
      "date": "2026-12-18",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN L01, 2026-12-18: the approved S01 POV (Q) still against the L01h Q view; after the rebuild from the approved picture (other white half west, garage, lamp post and brick house east, van rear facing west, Sarah at the ramp's foot on the road, James on the pavement north-east of her) the empty background of the conversation setups fell from 42 to 100 percent to 0 to 24 percent, C no longer needed a camera inside the van, and the Q view matches the approved still."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN still_L01_K_t1: the K blockout was mostly the flat grey side of the van, and Seedream rebuilt the place from the look image (the van still): Sarah's white house with the lit porch ended up above the van on the right, where from this camera there is only the street's far end; the F edit and the Y still kept their views."
     }
    ]
   },
@@ -10857,6 +10868,25 @@
   },
   {
    "id": 461,
+   "stage": "tools",
+   "rule": "Never take Whisper's text on a sound effect, a bed or music as words: the small model writes 'Thanks for watching!', 'Thank you.' or 'Music' on almost any non-speech sound. Check a generated effect for real speech by its spectrum and by listening (voiced harmonics between 100 and 300 Hz with formants), and check a bed for music by its chroma (the strongest pitch class under about 0.2 of a frame's chroma energy means no tune) and its spectrogram (no sustained horizontal lines).",
+   "why": "A check that trusts the transcript would reject every clean effect as 'speech' and a plain traffic rumble as music.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN sfx: Whisper heard 'Thanks for watching!' on six of nine foley and 'Music' on the street bed; the bed's chroma share was 0.12 and its spectrogram showed only low traffic rumble and one passing car (harmonics between 15 and 19 s)."
+    }
+   ]
+  },
+  {
+   "id": 462,
    "stage": "edit",
    "rule": "After a scene's clips are regenerated, set every edit-list entry's in and out again from the NEW clip (its storyboard end, the whole end beat) before the cut: the old out points were made for the old clips. C20: the new B02b cut to its storyboarded two-shot at 19.67 s, but the old out (21.075 s) left it 1.46 s of 2.38 s, and B03 then opens on a line at its first frame; the editor heard 'prehiter preskok scene' at 2:20. scene_check.py seq flags it as 'end beat is cut'; it also found two same-setup joins (Sabine's C at the end of B03 and B04a, C again at the start of B04a and B04b) that the old clips had hidden. When the cleaned voice track is fixed, lengthen an end beat with the clip's own isolated voice (breath or silence, one gain to the cleaned level, 10 ms crossfade) and move everything after it, voice and picture, by the same whole frames.",
    "why": "Old trims on new clips cut the reactions and leave two quick cuts at the join.",
