@@ -1,5 +1,5 @@
 {
- "next_id": 451,
+ "next_id": 453,
  "lessons": [
   {
    "id": 1,
@@ -7685,10 +7685,11 @@
    "stage": "tools",
    "rule": "In a bash while-read loop over 'id first last' rows, give every python or ffmpeg command inside it '< /dev/null' (or ffmpeg -nostdin): a tool that reads stdin eats the next rows and the following ids arrive cut ('02', '03', '46'). take_pitch.py and voice_continuity.py need librosa, which scripts/setup.sh now installs.",
    "why": "Three takes were aligned under wrong ids and looked like 13 unspoken lines (cov 0.00) although every line was there; a missing librosa hid the pitch check.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_NAN_EN"
+    "C20_NAN_EN",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-15",
    "evidence": [
@@ -7696,6 +7697,11 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN 2026-12-15: take_align.py in a while-read loop reported L02 as '02' with cov=0.00 for lines 9 to 21; rerun with < /dev/null gave cov 1.00 on all 13."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S02-S05 finish loop: ffmpeg without -nostdin ate the S03 row ('9p8ad' was read as the clip id) and S05 was skipped; rerun with -nostdin and < /dev/null finished both, no extra credits spent"
     }
    ]
   },
@@ -10474,9 +10480,10 @@
    "rule": "Name what is inside every cupboard, shelf or fridge that opens on screen: plain packages, boxes and tins in soft pastel colours (pale pink, mint green, powder blue, ivory, lilac) with no writing, no pictures and no labels (the editor's choice, 2026-12-17), and add to RULES that no packaging with printed words or pictures appears anywhere: a location still with closed doors tells the model nothing about what is inside, and it fills open cupboards with branded groceries with readable names. A label that got in is never blurred or painted out: the clip is regenerated with the contents named (priced and asked); the editor rejects blurred cupboards.",
    "why": "A pilot where the ladder turned from the street to the house between shots, the tree shrank, James looked through the tree and walked over a wall of the wrong height was rejected as completely wrong.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_NEIGHBOUR_EN"
+    "C20_NEIGHBOUR_EN",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-17",
    "evidence": [
@@ -10489,6 +10496,11 @@
      "date": "2026-12-17",
      "ad": "",
      "text": "editor: Editor 2026-12-17: 'izdelke v omari zamenjaj za embaleže ali pakunge različnih nežnih barv in brez napisov, generiraj sam ne pa meglit omare'."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S05b_t2: 'plain packages, boxes and tins in soft pastel colours with no writing, no pictures and no labels' still gave cartons with nutrition panels and barcodes; S05a_t2's round tins came out blank. Write only round tins and jars with lids, 'smooth blank surfaces, no boxes, no cartons', list 'no writing, no numbers, no barcodes' in RULES, and pass a frame of the blank tins as the cupboard's reference."
     }
    ],
    "history": [
@@ -10633,6 +10645,44 @@
   },
   {
    "id": 450,
+   "stage": "tools",
+   "rule": "Never give faster-whisper the script text as initial_prompt when checking a take or a line: it treats the prompt as words already spoken and transcribes only what seems to follow, so complete lines read as cut at the start. Check without a prompt, and judge a line's first word by the energy onset of the take.",
+   "why": "A check with the script as prompt flagged 12 complete line files as cut; only one was really cut.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN takes/lines: with initial_prompt 12 suspects, without it 1 (line 16, 'Oliver!' lost because the take alignment put the line start 0.5 s late; the shout began at 51.38 s, the cut at 51.76 s)."
+    }
+   ]
+  },
+  {
+   "id": 451,
+   "stage": "prompts",
+   "rule": "Never put a device with a display or a dial in a clip (a stopwatch, a kitchen timer, a fitness watch, a phone face): 'its face turned away from the camera' was ignored and the stopwatch faced the lens with a brand mark and digits. Show the action without the device (a trainer's open hand counting with raised fingers) and write 'no stopwatch, no clock, no screen' in RULES.",
+   "why": "Readable numbers, clocks and screens are on the Meta never-list, and a device usually carries a brand.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S05b t1 and t2: the trainer's stopwatch, written each time with its face turned away, faced the camera both times; in t2 a red brand mark and the display were visible."
+    }
+   ]
+  },
+  {
+   "id": 452,
    "stage": "edit",
    "rule": "Lock the picture of every lip-synced clip before the voices go out for outside cleaning (the editor's Auphonic pass) and before word fixes: each HappyWan regeneration is a new performance with its own rhythm, so a voice cleaned and fixed on the old clips sits 0.2-0.5 s off the new lips on almost half the words (C20: 121 of 266 words after the L02 regeneration), and moving the cleaned voice onto the new lips means cutting it (heard as a chopped voice). When a regeneration after cleaning cannot be avoided, say so in the price question: it brings back a voice-isolation round, the editor's cleaning and every word fix of those clips.",
    "why": "The editor sees the lips drift or hears a chopped voice; both cost a round.",
