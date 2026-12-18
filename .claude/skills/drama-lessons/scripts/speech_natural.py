@@ -8,7 +8,8 @@ usage (from the ad folder):
 The video model speaks the line again in its own voice; a cleaned or treated copy of that voice can sound robotic even when
 pitch and words are right (C20_NEIGHBOUR_EN S01-S05: pitch and speech checks passed, the editor heard robots). Per line it
 compares the take (takes/lines/<nnn>_<Name>.wav) with the same words in the raw clip and in the final copy:
-  tempo   spoken length clip / take (Whisper word spans, no initial_prompt): < 0.85 RUSHED, > 1.20 DRAGGED
+  tempo   spoken seconds clip / take, pauses left out on both sides (Whisper spans read by energy, no
+          initial_prompt): < 0.85 RUSHED, > 1.20 DRAGGED; a line under 1.5 s: < 0.75 and > 1.35
   melody  pitch range p5-p95 in semitones, clip / take: < 0.75 FLAT (monotone, read-out)
   rough   shimmer (Praat, local) clip / take > 1.35 together with HNR more than 2 dB lower: ROUGH (vocoder buzz)
 and over the whole final copy:
@@ -51,23 +52,41 @@ def words(path):
     return [(w.start, w.end, norm(w.word)) for s in segs for w in s.words if norm(w.word)]
 
 def find(ws, text):
-    target, n, best = norm(text), len(text.split()), (0.0, None)
+    """best window of Whisper words for the line: (ratio, (start, end), previous word's end, next word's start)"""
+    target, n, best = norm(text), len(text.split()), (0.0, None, None, None)
     for i in range(len(ws)):
         for j in range(i + 1, min(len(ws), i + n + 4) + 1):
             r = difflib.SequenceMatcher(None, " ".join(w[2] for w in ws[i:j]), target).ratio()
             if r > best[0]:
-                best = (r, (ws[i][0], ws[j - 1][1]))
+                best = (r, (ws[i][0], ws[j - 1][1]), ws[i - 1][1] if i > 0 else None, ws[j][0] if j < len(ws) else None)
     return best
 
-def tight(path, a, b):
-    """Whisper stretches the last word of a segment into the pause after it: keep only the span between the first and
-    the last 10 ms frame within 30 dB of the loudest one."""
-    y = pcm(path, max(a - 0.1, 0), b + 0.1)
+def tight(path, a, b, prev_end=None, next_start=None):
+    """The spoken part of one line inside a Whisper span, as (start, end, spoken seconds). Whisper hangs the silence
+    before a word on its start and stretches a segment's last word into the silence after it, so the span is read by
+    energy (10 ms frames within 30 dB of the loudest, gaps under 0.25 s closed); a stretch of sound that belongs to the
+    neighbouring word (it lies before the previous word's end or after the next word's start) is dropped. Spoken
+    seconds = the sum of the sounding stretches, so pauses count on neither side."""
+    o = max(a - 0.1, 0); y = pcm(path, o, b + 0.1)
     if len(y) < 320:
-        return a, b
+        return a, b, b - a
     fr = y[: len(y) // 160 * 160].reshape(-1, 160); db = 20 * np.log10(np.sqrt((fr ** 2).mean(1)) + 1e-9)
-    on = np.where(db > db.max() - 30)[0]
-    return max(a - 0.1, 0) + on[0] * 0.01, max(a - 0.1, 0) + (on[-1] + 1) * 0.01
+    on = db > db.max() - 30
+    runs, i = [], 0
+    while i < len(on):
+        if on[i]:
+            j = i
+            while j < len(on) and on[j]: j += 1
+            if runs and i - runs[-1][1] < 25: runs[-1][1] = j
+            else: runs.append([i, j])
+            i = j
+        else:
+            i += 1
+    keep = [r for r in runs if not (prev_end is not None and o + r[1] * 0.01 <= prev_end + 0.05)
+            and not (next_start is not None and o + r[0] * 0.01 >= next_start - 0.05)]
+    if not keep:
+        return a, b, b - a
+    return o + keep[0][0] * 0.01, o + keep[-1][1] * 0.01, sum(r[1] - r[0] for r in keep) * 0.01
 
 def voice(y, male):
     lo, hi = (60, 300) if male else (100, 500)
@@ -90,16 +109,17 @@ for n in range(clip["first"], clip["last"] + 1):
         tw = words(take)
     except Exception:
         rows.append(f"{n:>3} {name:7s} no take file {take}"); continue
-    r, span = find(raw_words, ln["text"])
+    r, span, pe, ns = find(raw_words, ln["text"])
     if not span or r < 0.6 or not tw:
         rows.append(f"{n:>3} {name:7s} line not found in the clip (match {r:.2f})"); flags.append(f"line {n} not found"); continue
-    t0, t1 = tight(final or raw, *span); k0, k1 = tight(take, tw[0][0], tw[-1][1])
-    tlen = k1 - k0; tempo = (t1 - t0) / max(tlen, 0.05)
+    t0, t1, clen = tight(final or raw, span[0], span[1], pe, ns); k0, k1, tlen = tight(take, tw[0][0], tw[-1][1])
+    tempo = clen / max(tlen, 0.05)
+    lo_t, hi_t = (0.75, 1.35) if tlen < 1.5 else (0.85, 1.20)
     vt = voice(pcm(take, k0, k1), male)
     vc = voice(pcm(final or raw, t0, t1), male)
     f = []
-    if tlen > 0.6 and tempo < 0.85: f.append(f"RUSHED x{tempo:.2f}")
-    if tlen > 0.6 and tempo > 1.20: f.append(f"DRAGGED x{tempo:.2f}")
+    if tlen > 0.6 and tempo < lo_t: f.append(f"RUSHED x{tempo:.2f}")
+    if tlen > 0.6 and tempo > hi_t: f.append(f"DRAGGED x{tempo:.2f}")
     if vt and vc:
         mel = vc["range"] / max(vt["range"], 0.1)
         if mel < 0.75: f.append(f"FLAT x{mel:.2f}")
@@ -107,7 +127,7 @@ for n in range(clip["first"], clip["last"] + 1):
         m = f"melody {vt['range']:4.1f}->{vc['range']:4.1f} st  shimmer {vt['shim']:4.1f}->{vc['shim']:4.1f}  HNR {vt['hnr']:4.1f}->{vc['hnr']:4.1f}"
     else:
         m = "voice too short to measure"
-    rows.append(f"{n:>3} {name:7s} {t0:5.2f}-{t1:5.2f}s  tempo {tlen:4.2f}->{t1 - t0:4.2f}s (x{tempo:.2f})  {m}  {' '.join(f) or 'ok'}")
+    rows.append(f"{n:>3} {name:7s} {t0:5.2f}-{t1:5.2f}s  spoken {tlen:4.2f}->{clen:4.2f}s (x{tempo:.2f})  {m}  {' '.join(f) or 'ok'}")
     flags += [f"line {n} ({name}, {t0:.1f}s): {x}" for x in f]
 
 print(f"{cid}: take vs {'final ' + final if final else 'raw ' + raw}")

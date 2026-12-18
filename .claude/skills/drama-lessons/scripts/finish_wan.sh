@@ -36,10 +36,10 @@ p = json.load(open("plan.json"))
 cl = p.get("clips") or [dict(c, loc=c.get("loc") or L.get("id")) for L in p.get("locations", []) for c in L.get("clips", [])]
 loc = next((x.get("loc") for x in cl if x.get("id") == sys.argv[1]), "")
 s = p.get("sound", {}).get(loc, {}) if loc else {}; s = s if isinstance(s, dict) else {}
-print(s.get("bed", ""), s.get("under", 22))
+print(s.get("bed") or "-", s.get("under", 22))   # "-" keeps the fields apart when there is no bed
 PY
 )
-  under=${under:-22}
+  under=${under:-22}; [ "$amb" = "-" ] && amb=""
   [ -n "$amb" ] && [ ! -f "$amb" ] && { echo "WARN plan.json sound bed $amb does not exist"; amb=""; }
   [ -z "$amb" ] && echo "WARN no ambience bed for $c (plan.json sound): the review copy would be dry voice (R45)"
 fi
