@@ -10022,7 +10022,7 @@
    "rule": "On HappyWan the second speaker's first word lands about 2.3 to 2.5 s after the cut to him, whatever lead the audio and the row give: place his line in Audio 1 about 2.2 s after the cut (the heard start is then about 0.4 s late, like the first speaker's), end his row 1 s after the planned last word, and start the reaction row there. A pause inside his line grows by about 1.2 s: cut the pause in the line's audio to about 0.7 s when 2 s is wanted on screen. The silence before his first word is cut in the edit at the shot change, leaving about 1 s.",
    "why": "The cut times hold within 0.1 s but speech does not; a reaction row placed by the audio times starts 2 s late or the hit word runs over it.",
    "status": "candidate",
-   "seen": 5,
+   "seen": 6,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -10052,6 +10052,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S04b: Sarah's line split in two across her own cut (MS to a tighter MCU on the same axis): the first part started on time (0.25 s), the second 0.9 s late (planned 7.3, heard 8.2) and its last word ended 1.0 s before the cut to James's reaction, as planned."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN L04b_t1, 2026-12-18: the same lag for the SAME speaker after a silent opening shot: line 22 written at 03.80 (0.8 s after the cut to SETUP N at 03.00) was spoken from 5.38 s (2.38 s after the cut). The later cuts came at their written times (16.46, 21.67), so the line ran 1.6 s behind the shot list and 'through the night' fell 0.6 s into the next shot over a broad smile: after a silent shot, write the line at the cut + 2.2 s and time every later cut of the clip on the late line."
     }
    ]
   },
@@ -10570,7 +10575,7 @@
    "rule": "A voice-over must never play over a shot in which the speaker's face is visible with her mouth closed: the editor hears and sees it as broken lip-sync. Plan the pictures under a voice-over without a visible mouth: hands and objects, her back to the camera, a place without her; start and end the voice-over exactly on cuts into and out of those shots, never as a pre-lap over her face, and give the voice-over's last sentence its own faceless shot.",
    "why": "The editor's words (2026-12-17): 'lipsync ni usklajen'. My reading: the voice-over over her face read as her lips not following her voice; the measured lip-sync of the spoken shots was close to that of approved clips except S05a.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -10585,6 +10590,11 @@
      "date": "2026-12-18",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN kitchen v2: the 17 s voice-over of line 19 laid in six parts onto six faceless shots (her back, hands, objects, the cupboard), each part starting 0.2-0.45 s after a cut and ending before the next; the lip-sync scan showed voice with no face for the whole stretch; caption ends capped at the shot's end."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN L04a, 2026-12-18: the voice-over of line 20 ('I had six weeks until the dinner, a dress that wouldn't close, and I had nothing.') planned from the start over her back only (the mirror kept out of frame so her face is never reflected), with an insert of her hands letting go on 'and I had nothing'; approved in kitchen v6: 'Potrdi spalnico'."
     }
    ]
   },
@@ -10989,7 +10999,7 @@
    "rule": "Cast every voice for the character's apparent age and look, not only for a clean sound: an older man (James, about 68) gets a mature, masculine, decisive voice with clear, clean diction, never a generic or young-sounding voice on an older face. When shortlisting, write the character's age, build and manner beside each preview and drop every voice that reads younger, softer or more neutral than the face; the editor picks from the previews on headphones (R14).",
    "why": "A voice that does not match the face breaks the character in every scene he speaks, and the editor hears a generic voice as fake.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -10999,6 +11009,11 @@
      "date": "2026-12-18",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN, editor 2026-12-18: 'Jamesov glas mi je preveč generičen in mlad za njegov videz. Naj bo bolj zrel, moški in odločen, z jasno, čisto izgovorjavo. To zapiši tudi v skill kot priporočilo za izbiro glasu.' James had been cast with the library voice Captain Bramble."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN 2026-12-18: of 18 library previews (mature British men; most failed on room noise or a man's pitch over 140 Hz), three were clean: John North (warm, slightly gruff, 115 Hz), Arthur - Distinguished and Steady (deep, steady, 82 Hz, a 4 s preview) and Steve (RP, clear, 119 Hz, 2 s); the editor picked Arthur for James (68) over the current Captain Bramble."
     }
    ]
   },
@@ -11065,7 +11080,7 @@
    "rule": "Describe a room tone by a steady source you can hear in that room (the low hum of a radiator or a fridge, rain on the window, distant traffic you can make out) and measure it before use: a 'calm room tone of a quiet bedroom' came back near-silent (-69 LUFS, peak -55 dBFS), which would need +27 dB to sit 25 LU under the voice; L351 forbids lifting a near-silent file, so such a take is thrown away. A raw room tone near -45 LUFS (the kitchen's fridge hum) is usable after the 80 Hz high-pass (L460).",
    "why": "A near-silent sound effect costs the same as a usable one and leaves the scene without its bed.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -11075,6 +11090,11 @@
      "date": "2026-12-18",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN sfx/L04_roomtone.mp3, 2026-12-18: -69.4 LUFS, peak -54.7 dBFS, 92 percent under 80 Hz; the kitchen's 'soft, steady, low hum of a fridge' gave -46.4 LUFS the same day."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN sfx/L04_roomtone2.mp3, 2026-12-18: 'Room tone of a quiet upstairs bedroom ... the low, steady, soft hum of a warm central-heating radiator, clearly audible, and faint distant traffic' came back near-silent again (-67.6 LUFS, peak -51.4 dBFS, 96 percent under 80 Hz): naming the source was not enough while the prompt still began with 'a quiet bedroom'; the kitchen's fridge hum (-46.4 LUFS) was borrowed for the review."
     }
    ]
   },
