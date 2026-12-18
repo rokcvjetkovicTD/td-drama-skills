@@ -121,10 +121,10 @@ if last_of_loc:
 # ---- references --------------------------------------------------------------------------------
 if body and os.path.exists(body):
     b = json.load(open(body)); urls = [x.get("image_url", {}).get("url", "") for x in b["content"] if x["type"] == "image_url"]
-    frame = f"locations/{loc['id']}_frame.png"
-    first = loc["clips"][0]["id"] == cid
-    if not first and os.path.exists(frame) and not any("_frame" in u for u in urls):
-        W("refs", f"{loc['id']} has an approved frame ({frame}); later clips of the same scene should pass it instead of the still")
+    ids_here = [c["id"] for c in loc["clips"]]
+    prev = ids_here[ids_here.index(cid) - 1] if cid in ids_here and ids_here.index(cid) > 0 else None
+    if prev and not any(prev in u or "lastframe" in u.lower() for u in urls):
+        W("refs", f"{cid} follows {prev} at {loc['id']}: pass the end of {prev} (its last frame, each person's latest angle), not an older frame or the still alone (R23)")
     for name in loc.get("cast", {}):
         if not any(name in u for u in urls): W("refs", f"{name} is in the cast of {loc['id']} but no sheet of {name} is passed")
     if b.get("duration") != clip.get("duration"): W("refs", f"body duration {b.get('duration')} != clip duration {clip.get('duration')}")
