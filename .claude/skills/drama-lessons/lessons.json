@@ -10022,7 +10022,7 @@
    "rule": "On HappyWan the second speaker's first word lands about 2.3 to 2.5 s after the cut to him, whatever lead the audio and the row give: place his line in Audio 1 about 2.2 s after the cut (the heard start is then about 0.4 s late, like the first speaker's), end his row 1 s after the planned last word, and start the reaction row there. A pause inside his line grows by about 1.2 s: cut the pause in the line's audio to about 0.7 s when 2 s is wanted on screen. The silence before his first word is cut in the edit at the shot change, leaving about 1 s.",
    "why": "The cut times hold within 0.1 s but speech does not; a reaction row placed by the audio times starts 2 s late or the hit word runs over it.",
    "status": "candidate",
-   "seen": 5,
+   "seen": 6,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -10052,6 +10052,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S04b: Sarah's line split in two across her own cut (MS to a tighter MCU on the same axis): the first part started on time (0.25 s), the second 0.9 s late (planned 7.3, heard 8.2) and its last word ended 1.0 s before the cut to James's reaction, as planned."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN L04b_t1, 2026-12-18: the same lag for the SAME speaker after a silent opening shot: line 22 written at 03.80 (0.8 s after the cut to SETUP N at 03.00) was spoken from 5.38 s (2.38 s after the cut). The later cuts came at their written times (16.46, 21.67), so the line ran 1.6 s behind the shot list and 'through the night' fell 0.6 s into the next shot over a broad smile: after a silent shot, write the line at the cut + 2.2 s and time every later cut of the clip on the late line."
     }
    ]
   },
