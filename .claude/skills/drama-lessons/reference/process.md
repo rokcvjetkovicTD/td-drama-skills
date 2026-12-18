@@ -1,10 +1,10 @@
 # Process: figures, sources, references, Blender sets, reference videos, coverage, edit, tool fixes
 
 Built on 7 Dec 2026 from the AI CC meeting of 4 Dec 2026 and the cost, source and tool lessons of our first ads
-(original: `archive/team_process.md`). Open only the section a step names. Section 8 only when a tool fails.
+(original: `archive/team_process.md`). Open only the section a step names. Tool notes live in tools.md.
 
 ## 1. Planning figures
-- Seedance 2.5 at 480p: about 0.105 USD per second (3.15 USD per 30 s clip). Estimate = spoken minutes x 60 x 0.105,
+- Clips: the video model's billed price per second (models.md 2 and 3). Estimate = spoken minutes x 60 x that price,
   plus 10 to 15 percent for tails and lead-ins, before regenerations.
 - Seedream 5.5 billed 0.035 USD with no reference image, 0.043 with one, 0.051 with two; the router estimate prints
   two decimals, so quote the billed figure (R35).
@@ -46,11 +46,11 @@ Built on 7 Dec 2026 from the AI CC meeting of 4 Dec 2026 and the cost, source an
   its largest 16:9 size, 2400x3200 its largest 3:4. A 4K PNG can pass 10 MB: send JPEG copies
   (`ffmpeg -v error -y -i refs/<Name>.png -q:v 2 tmp/refs_jpg/<Name>.jpg`), never change the PNG master (a
   colleague's skill, Dec 2026).
-- A Seedance `reference_audio` must be at least 1.8 s long (shorter is refused before billing): give a short insert
-  its line with a lead-in and tail.
+- A `reference_audio` shorter than the model's minimum is refused (models.md 2 and 3): give a short insert its line
+  with a lead-in and tail.
 - The wide setup gets its own 9:16 reference that already holds every element the people stand at or lean on (a
-  staircase, a banister, a whole worktop, the counter with its products): with only the 16:9 master Seedance crops
-  the element off and leaves a stray piece, one step without stairs; write "both feet on the floor" (L120).
+  staircase, a banister, a whole worktop, the counter with its products); write "both feet on the floor" (why:
+  models.md 3, L120).
 - Background and light in close shots (L143): name what stands behind each person, in the same words in every clip of
   the place, and keep the same brightness; "background softly out of focus" alone lets each clip invent a background,
   which also changes the light on the face. From the second clip of a scene on, pass one frame of each person's
@@ -171,7 +171,7 @@ drives the editor's open Blender and is only for adjusting a built set live and 
     by post lie as packed, the top one facing the camera, not lined up for the lens (L210).
   - An emotional change between two shots is bridged by the silent beat at the start of the second shot (lips
     pressed, eyes lowering, 1 to 1.5 s before the crying line); never trim it as a pause, and do not try a one-take
-    of the change: Seedance barely moves crying lips (L256).
+    of the change (why: models.md 3, L256).
   - A lean in one shot continues in the next: she stays close and straightens up only on screen, before a wider shot
     shows them apart (L257).
   - A change of state is a natural human action that causes it (he turns the loose ring and slides it off over the
@@ -179,6 +179,8 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   - A removed prop is gone from every shot of the location, first of all the arrival wide: one frame per shot of all
     the location's clips before saying it is gone. Where a person walks behind it, two cleaned stills crossfaded over
     the walk (bag_fix2.py); an inpaint fill leaves a smudge (L267).
+  - A prop that came back after its state changed is not painted out (the editor sees the smear): regenerate the
+    clip, priced and asked, and pass references that show only the new state (R23, L444).
 
 - A line that points at something ("this one", "for that") needs a referent on screen; the speaker's own look often
   gives it. Move an action (a hand-over) in front of its line only when it is motivated at that moment: a gift handed
@@ -189,9 +191,9 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   action that fits one clip is made as one clip, with no seam (L296).
 
 ## 7. Engagement cut and music
-- Engagement cut without asking, picture and edit only: trim silences before first words (Seedance often starts 2 to
-  3 s late), tighten gaps that are not dramatic pauses, drop dragging tails, cut on words, start shots on a closer
-  moment, reorder shots inside a scene. Never script words, never faster speech. Say in one line what was cut.
+- Engagement cut without asking, picture and edit only: trim silences before first words (the video model often
+  starts a line late, models.md 2 and 3), tighten gaps that are not dramatic pauses, drop dragging tails, cut on
+  words, start shots on a closer moment, reorder shots inside a scene. Never script words, never faster speech. Say in one line what was cut.
 - Music source: ElevenLabs Music (editor, 2026-12-14, R31), made after picture lock, priced and asked before
   generating (recipe below, L208). Any other source (Meta Sound Collection, a business licence such as Epidemic Sound
   Business or Artlist Max Business, ACE-Step) only with the editor's yes. Never YouTube, TikTok sounds or unlicensed
@@ -279,7 +281,7 @@ Sources: the team's sound_and_edit.md (bed and effects), L326 (music), L453 (dea
   shot change are safe. After every assembly `scripts/flash_check.py` must report 0 shots under 12 frames; look at the
   single frames around any join the editor names (L162).
 
-## 8. Tool fixes (read only when a tool fails)
+## 8. Repairs (R27; tool notes: tools.md)
 - Word repair ladder (R27; editor, 2026-12-16: the start text's order, never ElevenLabs audio over a generated
   mouth), each repair inaudible. Accept small deviations that do not hurt the story; a self-review list holds the
   candidates, and the editor sees the place before any paid fix. Voice-over with every mouth closed (the narrator) may
@@ -299,33 +301,9 @@ Sources: the team's sound_and_edit.md (bed and effects), L326 (music), L453 (dea
     (L130); a word the model left out, with silence where it belongs, with `scripts/insert_word.py`.
   - After any repair: a tight transcription, and pitch and level compared with the original word; measure the first
     vowel of a repaired word against the word before it, not only the median of the word (L142).
-- Before finish_clip, `scripts/take_vs_clip.py <raw clip> <clip_id>` lists the clip's words with times, its cuts and
-  each speaker's voice against the take: the fastest way to find a swapped word or a voice that changed.
-- faster_whisper: decode with ffmpeg to 16 kHz mono float32 and pass the numpy array; a file path fails
-  ('metadata_errors').
-- take_align.py can miss the last short line of a take (cov=0): transcribe the tail with the medium model and set the
-  line's times in `<take>.mp3.align.json` by hand instead of re-recording.
-- Known misreads: "Taille" as "Teil", "Tal", "Talen"; "Halsstrafung" and "Unterlidstrafung" with one f;
-  "Deep-Plane-Facelift" split in three. A lower match there is a recogniser effect, never worth a regeneration.
-- The tight-window test decides: transcribe a tight window around the word. Right alone is a recogniser error, so keep
-  the take; consistently wrong alone is a real mispronunciation, so re-record (L109, offer and CTA lines).
-- qa_gate extra words at the very end with zero-length times: transcribe the tail alone and split it with demucs; a
-  silent vocals stem means a hallucination, so shorten that error to the real word's times.
-- qa_gate reports a whole stretch missing, often the opening lines: transcribe it alone and read the subtitle log
-  before calling it a fail; the recogniser can skip a clip's opening segment.
-- First subtitle stretched because the recogniser missed a short opening word ("Aber?"): fix the times in the .ass,
-  re-burn on `tmp/<id>_TV.mp4` with the team font dir, trim to the same length.
 - A short line the model speaks much faster than the take, its mouth not on screen (R27): record the line again at
   the clip's pace (priced and asked) and swap the whole line, not 2 or 3 words; never change a voice's speed with
   atempo (R30, start text).
-- wordpatch.py cannot swap a unit that starts at the first word of the reference audio (empty patch): give the
-  reference the previous line too and shift i1 and i2. A word it cannot find at all: `scripts/wordpatch_at.py` with
-  times found by hand.
-- Seedance refused photoreal sheets (content_policy_violation, not billed) with an old Comfy key and accepted them
-  with a key with updated permissions: when jobs with sheets are refused, check the key with the team first.
-- Wait for a background router batch on its PID (`$!`) or the "Project total so far" log line, never `pgrep -f` on
-  the batch file name (the loop matches itself).
-- Loops over "id first last" rows: a bash `while read id a b`, never `for t in ...; set -- $t` in zsh.
 
 ### Repairs: sound and patch shots (R27)
 - A wrong word inside a voice-over passage (lips closed): replace the whole sentence from the approved track, cut at

@@ -4,7 +4,8 @@ cloakroom take, 215 Hz in the hall take; the editor heard two different women).
   python3 voice_continuity.py [edl.json]        run in the ad folder, after finish_clip.sh on every clip
 Per clip of the cut list and per speaker (rows of logs/<clip>_subs.log): median pitch of their speech. A speaker whose
 clip median is more than 20 percent from their own median over all clips is printed as CHECK: listen to both clips side by
-side, and re-record that take with calmer or stronger tags before laying it (voice_fit.py)."""
+side, and re-record that take with calmer or stronger tags before the clip is made again; a finished clip is repaired
+as R27 says, never by laying a take over its mouths."""
 import json, os, re, subprocess, sys, warnings
 import numpy as np
 warnings.filterwarnings("ignore")

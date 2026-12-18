@@ -109,6 +109,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `reference/risky_words.json` |  |
 | `reference/set_example.json` |  |
 | `reference/test_bench.json` |  |
+| `reference/tools.md` | Tool notes by script |
 | `reference/archive/` | old versions, never read during an ad |
 | `scripts/arc_sheet.py` | Arc sheet: the whole cut as pictures, to read the ad's look without sound (R46, craft.md 9, standing step 8). |
 | `scripts/assemble_sync.py` | TV-drama assembly: trims each clip, hard cuts on picture, continuous room tone per location |
@@ -173,7 +174,6 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/voice_balance.py` | voice_balance.py <wav> <name:start:end> ...: each span's tone balance on its VOWEL frames, relative to 0.5-1 kHz (dB). |
 | `scripts/voice_check.py` | Voice check: does each speaker in a finished clip still sound like their cast voice? |
 | `scripts/voice_continuity.py` | Is each character's voice the same from clip to clip? voice_check.py compares a clip with its own scene audio, so it |
-| `scripts/voice_fit.py` | Give a generated clip the natural voices of our ElevenLabs take, fitted phrase by phrase to the clip's own speech. |
 | `scripts/voice_iso.py` | The clean voice of a generated clip: ElevenLabs voice isolation of the clip's own sound, put back in sync. |
 | `scripts/voice_studio.py` | Studio-grade check of voice samples before a voice is shortlisted (R14; editor 2026-12-16: 'studio grade, no squeal'). |
 | `scripts/wan_body.py` | HappyWan body from a clip's Seedance-style body (editor, 2026-12-14: video only on HappyWan, L281). |

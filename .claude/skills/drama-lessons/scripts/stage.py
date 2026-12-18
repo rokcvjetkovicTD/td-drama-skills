@@ -119,7 +119,7 @@ def card(n, lessons=True):
             except Exception: model = ""
         def other_model(l):
             sd, hw = re.search(r"seedance", l["rule"], re.I), re.search(r"happywan", l["rule"], re.I)
-            return bool((model.startswith("happywan") and sd and not hw) or (model.startswith("seedance") and hw and not sd))
+            return bool(("happywan" in model and sd and not hw) or ("seedance" in model and hw and not sd))   # "happywan", "wan/happywan", "seedance_2_5"
         keep = [l for l in rows if l["id"] not in folded and not other_model(l)
                 and (l["status"] == "confirmed" or l.get("seen", 1) >= 2)]
         keep.sort(key=lambda l: (l["status"] != "confirmed", shows.index(l["stage"]), l["id"]))

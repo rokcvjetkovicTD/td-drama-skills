@@ -82,6 +82,7 @@ what we do instead; the stage card marks those lines in the team's text.
 - Keys: cloud = network secrets for `command-center.tasty-dose.com` and `api.elevenlabs.io` (no env variables);
   Mac = `TD_KEY` and `ELEVENLABS_API_KEY` in the environment.
 - Known gap: drama-ad's ElevenLabs scripts (team) stop when `ELEVENLABS_API_KEY` is empty, which it is in the cloud.
-  If one stops there, say so to the editor in one sentence; do not edit the team script.
+  Run them with `ELEVENLABS_API_KEY=dummy` in front: the proxy puts in the environment's key (tools.md, Cloud
+  session). Never edit the team script.
 - Domains the environment must allow: `command-center.tasty-dose.com`, `api.elevenlabs.io`, `huggingface.co`,
   `*.huggingface.co`, `*.hf.co`, `pypi.org`, `files.pythonhosted.org`, `github.com`.

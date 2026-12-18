@@ -564,7 +564,7 @@
    "stage": "prompts",
    "rule": "When a line is spoken by someone who 'looks at' another person, Seedance may show the POV (what she looks at) instead of the speaker. Write in the storyboard row: 'Vanessa is on screen, face visible, while she speaks; the POV of the belly comes only after her line'.",
    "why": "The checklist needs the speaker on screen while speaking.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TAILLE"
@@ -575,6 +575,11 @@
      "date": "2026-12-02",
      "ad": "C20_TAILLE",
      "text": "C20_TAILLE S01_t4: during Vanessa's line the clip showed Maria's belly and Thomas, never Vanessa."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 3 (Seedance 2.5 (ads started on it)), 2026-12-18"
     }
    ]
   },
@@ -2881,7 +2886,7 @@
    "stage": "prompts",
    "rule": "In a short single-line clip (4 s) Seedance still starts the speech late (first word at 1.65 s instead of 0.35 s): for a cold-open hook plan the trim in the edit (start about 0.3 s before the first word) instead of asking for an earlier start, and keep the tail so the last syllable is not cut.",
    "why": "A hook must have its action in the first second; a regeneration for timing is wasted money when a trim fixes it.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_FUENFZIG_DE"
@@ -2892,6 +2897,11 @@
      "date": "2026-12-07",
      "ad": "C20_FUENFZIG_DE",
      "text": "C20_FUENFZIG_DE S01_t1 2026-12-07: line at 1.65-3.3 s of 4.1 s, SPEECH OK, trimmed in the edit."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 3 (Seedance 2.5 (ads started on it)), 2026-12-18"
     }
    ]
   },
@@ -2900,7 +2910,7 @@
    "stage": "prompts",
    "rule": "Pilot wording that held for a single-shot cold open: frame one described in the row ('from the first frame her eyes are full of tears, her jaw is clenched'), the partner only as 'his shoulder and raised wine glass at the right edge, soft', the key prop named behind her ('the gold 5 and 0 balloons glow softly out of focus'), and the after-line beat as visible actions ('her chin trembles, her eyes overflow'). 'Close-up' came back as a medium close-up, which kept the balloons readable.",
    "why": "It gave a usable hook on the first take: identity, outfit, prop, partner and emotion all right.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_FUENFZIG_DE"
@@ -2911,6 +2921,11 @@
      "date": "2026-12-07",
      "ad": "C20_FUENFZIG_DE",
      "text": "C20_FUENFZIG_DE S01_t1 2026-12-07 (0.43 USD), approved by the editor."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 3 (Seedance 2.5 (ads started on it)), 2026-12-18"
     }
    ]
   },
@@ -2943,7 +2958,7 @@
    "stage": "qa",
    "rule": "A shouted or crying hit line comes out much higher in pitch than the ElevenLabs take (plus 60 to 95 percent), also with 'every voice exactly as in @audio1, at the same pitch' in the prompt: treat it as performance and let the editor listen once; if it sounds like another voice, repair it in the order of R27 (the speaker's own sounds, a patch clip), never with the take over the mouth.",
    "why": "voice_check flags it on every take, and a regeneration does not change it",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TAILLE_DE"
@@ -2954,6 +2969,11 @@
      "date": "2026-12-07",
      "ad": "C20_TAILLE_DE",
      "text": "C20_TAILLE_DE S01 line 2 'Raus aus meinem Haus': take 142 Hz, t1 276 Hz, t2 232 Hz"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 3 (Seedance 2.5 (ads started on it)), 2026-12-18"
     }
    ],
    "history": [
@@ -3154,7 +3174,7 @@
    "stage": "edit",
    "rule": "To crop or push in on some shots of a finished clip, do it on the un-subtitled tmp/<id>_TV.mp4 (trim by frame numbers at the cut times, crop and scale those segments, concat) and burn the subtitles again with drama-ad's subs.py on the result; a crop of the finished clip also scales and shifts the burned subtitles.",
    "why": "Subtitles must keep one size and position across shots.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_FUENFZIG_DE"
@@ -3165,6 +3185,11 @@
      "date": "2026-12-07",
      "ad": "C20_FUENFZIG_DE",
      "text": "C20_FUENFZIG_DE S02a 2026-12-07: crop 404x718 at x=76 on the two two-shots removed a look-alike guest; subs.py re-run, subtitles inside 1:1."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Picture fixes on a finished clip: headroom.py and crops\" (2026-12-18)"
     }
    ]
   },
@@ -3173,7 +3198,7 @@
    "stage": "tools",
    "rule": "continuity_pair.py can stop on a clip whose end frame it cannot extract; build the pairs by hand: ffmpeg -ss (duration - 0.25) for the end frame and -ss 0.1 for the start frame of each clip, then hstack.",
    "why": "The check after every batch must not be skipped because the tool failed.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_FUENFZIG_DE"
@@ -3184,6 +3209,11 @@
      "date": "2026-12-07",
      "ad": "C20_FUENFZIG_DE",
      "text": "C20_FUENFZIG_DE 2026-12-07: failed at S03 to S04 (ffmpeg exit 254 on tmp/_cp_S03_end.png)."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"continuity_pair.py and the scene by numbers\" (2026-12-18)"
     }
    ]
   },
@@ -3311,7 +3341,7 @@
    "stage": "voices",
    "rule": "Seedance raises this lead's pitch in crying lines well above the ElevenLabs take (plus 25 to 44 percent), while shouted and spoken lines stay within 12 percent; when voice_check flags only crying lines and the character's other clips match, treat it as the crying register, tell the editor once and do not regenerate for it.",
    "why": "The flag repeats on every crying line; a regeneration would not change it and the take's low, choked delivery is not what the picture shows.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_FUENFZIG_DE"
@@ -3322,6 +3352,11 @@
      "date": "2026-12-07",
      "ad": "C20_FUENFZIG_DE",
      "text": "C20_FUENFZIG_DE 2026-12-07: Maria S04 +44, S06 +25 percent on crying lines; S03 +11, S05a -4, S07 +1, S08 +3 on spoken lines; editor went on after listening."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 3 (Seedance 2.5 (ads started on it)), 2026-12-18"
     }
    ]
   },
@@ -3540,7 +3575,7 @@
    "stage": "tools",
    "rule": "Higgsfield offers the same models as our Comfy route (seedance_2_5 mode omni_reference 480p 4-30 s with image_references and audio_references; seedream_5_5 up to 4k) at 3 credits per second and 1.5/2.5 credits per 2k/4k image, but its prompts name pictures as 'image reference N' in attachment order (never @tags) and its own drama flow uses no audio reference: before moving an ad there, run one pilot clip with the same prompt, references and audio as an approved Comfy clip and compare voice, lip-sync and look.",
    "why": "Switching provider mid-film without a like-for-like pilot risks a visible or audible break between approved and new clips.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_FUENFZIG_DE"
@@ -3561,6 +3596,11 @@
      "date": "2026-12-08",
      "ad": "C20_FUENFZIG_DE",
      "text": "2026-12-08 second Higgsfield take of S11a (new kitchen): Maria -3 percent, Sabine -1 percent against the take, so the pilot's +13 percent on Maria was take variation, not a provider difference"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 3 (Seedance 2.5 (ads started on it)), 2026-12-18"
     }
    ]
   },
@@ -3617,7 +3657,7 @@
    "stage": "tools",
    "rule": "Higgsfield is a working second engine when Comfy is out of credits, only on the editor's explicit decision (the team rule says Comfy): model seedance_2_5, mode omni_reference, 480p, 9:16, bitrate_mode high, whole seconds; medias in the order the prompt numbers them (image_references first, then audio_references with the dialogue track); in the prompt write 'image reference N' and 'audio reference 1' instead of @image/@audio (hf_prompt.py converts prompts/Sxx.txt to Sxx_hf.txt); upload refs with media_upload, curl PUT, media_confirm and keep the ids in tmp/hf/media.json; quote with estimate_video_cost and send that quote_ref with generate_video_batch; wait with jobs_wait (a 17 s clip took about 6 minutes); download result_url to raw/Sxx_t1.mp4; then the usual checks. 3 credits per second at 480p, an image 1.5 credits.",
    "why": "The same model gives the same format and look there, so an ad can go on without a visible break; the tags and the upload path are the only differences.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_TAILLE_DE"
@@ -3633,6 +3673,11 @@
      "date": "2026-12-08",
      "ad": "C20_TAILLE_DE",
      "text": "C20 TAILLE 2026-12-08: S15, S16, S17, S18 t2, S19 and one silent insert made the same way; voices followed the dialogue track within 5 percent in all five clips; a clip of 27 to 29 s took about 6 to 8 minutes"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 3 (Seedance 2.5 (ads started on it)), 2026-12-18"
     }
    ]
   },
@@ -3862,7 +3907,7 @@
    "stage": "tools",
    "rule": "Higgsfield batch without retyping prompts: write the requests as one JSON file ({requests:[{index, params}]} with the prompt text and media ids), upload it as a general file (media_upload with a .json name, scripts/hf_put.py, media_confirm type file), curl its URL into the sandbox with sandbox_exec, check it with jq, then call generate_video_batch with requests {ref: 'sandbox:~/<dir>/<file>.json#/requests'}.",
    "why": "Four 11 KB prompts typed into a tool call cost about 45 KB of output and are echoed back; the file route costs a few short calls and keeps the sent prompts byte-identical to the checked files.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_FUENFZIG_DE"
@@ -3873,6 +3918,11 @@
      "date": "2026-12-08",
      "ad": "C20_FUENFZIG_DE",
      "text": "C20_FUENFZIG 2026-12-08: S12-S15 submitted this way in one call (48,188 chars read from the sandbox file, 4 jobs)."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Higgsfield batches and hf_put.py\" (2026-12-18)"
     }
    ]
   },
@@ -3881,7 +3931,7 @@
    "stage": "qa",
    "rule": "After each clip compare every shot with the same setup of the approved clip of that scene by numbers too: mean brightness within about 10 percent and the same colour balance (frame scaled to 96x170, grey mean; RGB shares), next to the side-by-side image. And compare each speaker's pitch with the previous clips of the SCENE, not only with the cast voice: a voice that voice_check flags in the first clip of a scene (Petra -21 percent in S14) becomes a jump at the cut once the next clips follow the cast voice; settle it before the scene goes on (tune the outlier with stems and rubberband -F, or redo it).",
    "why": "The editor judges continuity across cuts; a clip can pass alone and still break the scene.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TAILLE_DE"
@@ -3892,6 +3942,11 @@
      "date": "2026-12-08",
      "ad": "C20_TAILLE_DE",
      "text": "C20 TAILLE L09: S18 t1 Petra shot +34 percent, Maria shot -30 percent against S14 (rejected); S14 Petra 157 Hz against 193 to 205 Hz in S15 to S19."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"continuity_pair.py and the scene by numbers\" (2026-12-18)"
     }
    ]
   },
@@ -3900,7 +3955,7 @@
    "stage": "qa",
    "rule": "A word with repeated extra syllables at its end (Fettverbrenner-renner): when the first pass of the word is complete, mute only the extra part in the voice stem (phoneme_fix.py with the same range as donor and -70 dB), look at the mouth frames of that part (acceptable when the lips barely move or smile), and transcribe again; no word swap is needed. Low subtitles: subs_fix.py <clip> moves them to y 1467, splits two-line ones at the spoken break and burns again.",
    "why": "The speaker's own voice stays untouched, which a swap cannot promise.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TAILLE_DE"
@@ -3911,6 +3966,11 @@
      "date": "2026-12-08",
      "ad": "C20_TAILLE_DE",
      "text": "C20 TAILLE S18 t2: 12.86 to 13.21 s muted, the recogniser then reads 'Fettverbrenner, das ganze Regal'."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"voice_iso.py: isolation and mutes\" (2026-12-18)"
     }
    ]
   },
@@ -3919,7 +3979,7 @@
    "stage": "tools",
    "rule": "Long prompts go to Higgsfield without retyping: build one requests JSON locally ({requests:[{index, params}]} with the exact prompt files and media ids), upload it with media_upload (type file), fetch it into the Higgsfield sandbox with curl (sandbox_exec) and compare sha256, then quote with params {ref: sandbox:~/dir/file.json#/requests/N/params} and send all with generate_video_batch requests {ref: sandbox:~/dir/file.json#/requests}. A prompt typed into a call can be checked afterwards: references_read sha256 equals sha256 of the compact JSON of the params with sorted keys.",
    "why": "A retyped 10,000 character prompt can carry a silent typo; the reference route sends the file byte for byte and saves the retyping.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TAILLE_DE"
@@ -3930,6 +3990,11 @@
      "date": "2026-12-08",
      "ad": "C20_TAILLE_DE",
      "text": "C20 TAILLE 2026-12-08: tmp/hf/requests_b6.json, five jobs sent in one call; the typed S18 prompt matched its file by checksum."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Higgsfield batches and hf_put.py\" (2026-12-18)"
     }
    ]
   },
@@ -3938,7 +4003,7 @@
    "stage": "qa",
    "rule": "Rebuilding a word from the speaker's own sounds, step by step: 1. demucs stems of the raw clip; 2. sound_profile.py on the vocal stem for the wrong word and for candidate donor words (same clip, same sentence when possible); 3. name the missing or wrong sound (a missing ch shows as one unbroken voiced stretch; a glide as a moving centroid); 4. donors with a pitch within about 10 percent of the spot: a fricative from a word end, a plain vowel from a stressed syllable, never the start of a diphthong; 5. make four or five placements with phoneme_fix.py and let the recogniser read each in three windows (word alone, with the word before, the whole sentence); keep the one read right most often; 6. measure the first vowel against the word before it; 7. finish and give the editor a short excerpt around the word.",
    "why": "One try at a guessed position fails; the profile and several placements find the right one without the editor's ear.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TAILLE_DE"
@@ -3949,6 +4014,11 @@
      "date": "2026-12-08",
      "ad": "C20_TAILLE_DE",
      "text": "C20 TAILLE S15 'flacher': ch alone gave 'Flyer', a from 'Bauch' gave 'flaut', a from 'Sag' plus ch from 'Bauch' gave 'flacher'."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"phoneme_fix.py: a word from the speaker's own sounds\" (2026-12-18)"
     }
    ]
   },
@@ -3957,7 +4027,7 @@
    "stage": "prompts",
    "rule": "With a TIMING line ('every line starts at the time the STORYBOARD names, no line later than written') Seedance keeps the take's speech times on Higgsfield and even runs 3 to 5 percent early, and cuts come 0.4 to 1.2 s before the row times: keep the line, and where the next shot shows another person end the row 1.0 s after the last word (not 0.5 s).",
    "why": "Without the line speech drifted up to 2 s late (S11b); with it a cut landed 0.3 s before the speaker's last word (S12) and on the last word (S13).",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 4,
    "ads": [
     "C20_FUENFZIG_DE",
@@ -3984,6 +4054,11 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "S19 with the TIMING line kept the take's times (first word 0.78 s as written); S20 with the line but with 2 s of silence put before the take for an establishing shot still started speech 2.3 s late (2.35 -> 4.66 s): silence at the head of the audio is filled with a longer silent look, so build an establishing beat as its own silent shot or clip, not by padding the take"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 3 (Seedance 2.5 (ads started on it)), 2026-12-18"
     }
    ]
   },
@@ -4016,7 +4091,7 @@
    "stage": "tools",
    "rule": "Word repairs in bulk: scripts/auto_swap.py <raw> <clip> <first> <last> --run <out> takes qa_gate's REAL ERROR list, finds each wrong word in the clip and the right one in the scene audio (whisper word times snapped to energy dips), builds the --voice lines and runs patch_match.py, then qa_gate again. Check fits under x0.75 (widen the slot into the following silence), words at the very start of a clip (whisper stretches the first word: set the edges by hand) and near-miss consonants (use consonant_patch.py first).",
    "why": "19 wrong words in four clips took minutes instead of an hour of hand-measured edges; a failed patch once continued from a stale step file, now patch_match stops.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_FUENFZIG_DE"
@@ -4027,6 +4102,11 @@
      "date": "2026-12-08",
      "ad": "C20_FUENFZIG_DE",
      "text": "C20_FUENFZIG S12-S15, 2026-12-08."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Take swaps where no mouth is on screen: auto_swap.py, swap_audit.py, insert_word.py\" (2026-12-18)"
     }
    ]
   },
@@ -4150,7 +4230,7 @@
    "stage": "qa",
    "rule": "After word swaps run swap_audit.py <swapped raw> <original raw>: it lists every swapped stretch with the pitch of the swap, of the original voice at that place and of the words around it; a swap more than about 10 percent off is rebuilt from the speaker's own sounds before the clip is shown. Also look at the frames around every cut inside a clip: a run of dark frames at a cut (brightness under a third of the shots around it) is a model-made dip; cut it out in the edit list (two entries of the clip around it).",
    "why": "The editor found three such swaps one by one (verlassen, flacher, Hause); the audit finds them before he does. The dark dip reads as a glitch.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TAILLE_DE"
@@ -4161,6 +4241,11 @@
      "date": "2026-12-08",
      "ad": "C20_TAILLE_DE",
      "text": "C20 TAILLE audit of S01 to S14: all swaps within a few Hz except S06 'Hause' (144 vs 180 Hz, fixed) and S14 'Kaffees' (218 vs 198 Hz, a question ending, left for the editor's ear). S01: frames 193 to 202 dark at the cut to the last shot, removed in rough cut v2."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Take swaps where no mouth is on screen: auto_swap.py, swap_audit.py, insert_word.py\" (2026-12-18)"
     }
    ]
   },
@@ -4311,7 +4396,7 @@
    "stage": "qa",
    "rule": "A shake number above the limit is not yet shake. Before steadying a shot, look at a slit-scan of the room (slit_scan.py: a column for vertical motion, a row for horizontal motion): straight lines = locked camera, straight slanted lines = a smooth move, wobbly lines = shake. Steady only what the slit-scan shows as wobble.",
    "why": "The jitter of shake_check.py is wrong when the measured area holds a person, a moving hand or a changing light; steadying a steady shot only costs sharpness (the zoom).",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TAILLE"
@@ -4322,6 +4407,11 @@
      "date": "2026-12-08",
      "ad": "C20_TAILLE",
      "text": "C20_TAILLE batch 7 (S20 to S23): two medium shots of S22 measured 0.93 and 1.06 px, the doorway shot of S23 1.05 px; slit-scans showed straight room lines in all, nothing was steadied."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"shake_check.py and slit_scan.py\" (2026-12-18)"
     }
    ]
   },
@@ -4360,7 +4450,7 @@
    "stage": "prompts",
    "rule": "In a voice-over clip, a close shot where the speaker 'looks straight into the camera' during a line addressed to the viewer can come back lip-synced: keep her eyes off the lens (on her cup, on her friend, out of the window) when the line must stay voice-over, or plan that line as spoken to camera from the start.",
    "why": "A montage that is voice-over in three clips and spoken to camera in the fourth breaks the form, and word swaps are no longer invisible in the spoken part",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_FUENFZIG_DE"
@@ -4371,6 +4461,11 @@
      "date": "2026-12-08",
      "ad": "C20_FUENFZIG_DE",
      "text": "S23 t1: Maria spoke lines 70-71 to the camera in the two-shot and the close shot; S21 t1 with the same 'looks straight into the camera' wording stayed mouth closed (1 of 2 uses)"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 3 (Seedance 2.5 (ads started on it)), 2026-12-18"
     }
    ]
   },
@@ -4403,7 +4498,7 @@
    "stage": "tools",
    "rule": "A Higgsfield media_upload result for about ten or more files is too large for the chat and is saved to a tool-results file: pass that file to hf_put.py (it accepts it) instead of the transcript. In zsh write the variable in braces before an ffmpeg output label (fontsdir=${FD}[v]), because a bare variable followed by [v] is read as an array subscript and the label disappears.",
    "why": "Without it the upload cannot find its URLs, and the filter graph fails with a misleading 'label does not exist' error",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_FUENFZIG_DE"
@@ -4414,6 +4509,11 @@
      "date": "2026-12-08",
      "ad": "C20_FUENFZIG_DE",
      "text": "2026-12-08: 14 reference images in one media_upload; the X5 title render failed on the fontsdir variable"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Higgsfield batches and hf_put.py\" (2026-12-18)"
     }
    ]
   },
@@ -4681,7 +4781,7 @@
    "stage": "tools",
    "rule": "Reference images for Seedance must be between 0.4 and 2.5 wide to high: a narrower crop is refused as 'invalid_input' (nothing is charged). A picture-only fix of a wide shot: one silent static wide with the beats of every place it is needed, cut into the clips' sound-treated files with tmp/patch_picture.sh, shown to the editor as an old-against-new side by side (tmp/compare.py) before the clips are replaced.",
    "why": "A refused job stops the step, and replacing clips before the editor has compared them cannot be undone cleanly",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_FUENFZIG_DE"
@@ -4692,6 +4792,11 @@
      "date": "2026-12-09",
      "ad": "C20_FUENFZIG_DE",
      "text": "C20_FUENFZIG_DE item 1: crop 0.35 refused, 0.42 accepted; one 12 s wide fixed three party wides in S02a, S02b and S03"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 3 (Seedance 2.5 (ads started on it)), 2026-12-18"
     }
    ]
   },
@@ -4767,7 +4872,7 @@
    "stage": "qa",
    "rule": "Before inserting a word the gate reports as missing, look at the sound profile of the gap and the second before the cut: an interjection (Oh, Ach) is often there, said before the speaker's shot, and the recogniser just drops it. Insert only into real silence. Before a take swap, compare the speaker's pitch in THIS clip with the take (f0_low.py); crying and excited lines come out 4 to 6 semitones above the take, then rebuild from the speaker's own sounds: a vowel from another word at the local pitch, a missing ending from a neighbour word, an extra syllable muted (-70 dB) with a t closure from another word in front.",
    "why": "A swapped word in the calm take voice inside a crying line sounds like another person; a duplicated interjection is a new fault made by the repair.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TAILLE"
@@ -4778,6 +4883,11 @@
      "date": "2026-12-09",
      "ad": "C20_TAILLE",
      "text": "C20_TAILLE S29: 'Oh' was at 4.82 s (-10 dB), my insert would have doubled it. S28 Sabine 271 Hz against 199 Hz in the take: 'Maerz', 'aufgehoert' rebuilt with phoneme_fix and confirmed by the recogniser; S26 'duerfen' = 'ue' of 'muede' + 'en' of 'sagen'; S25 'starrt' with the 'a' of 'Maria' (224 against 227 Hz). A missing consonant ('seinem') could not be added this way."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Take swaps where no mouth is on screen: auto_swap.py, swap_audit.py, insert_word.py\" (2026-12-18)"
     }
    ]
   },
@@ -5013,7 +5123,7 @@
    "stage": "tools",
    "rule": "Never hand ffmpeg's AAC encoder a file that starts with exact digital silence (a muted stretch made by multiplying with zero): it hangs at full CPU and never ends. Fill muted stretches with noise at -90 dB. Every ffmpeg call from a script gets -nostdin and a timeout, and a build that should take minutes runs in the background with a notification, so one stuck step cannot freeze the chat.",
    "why": "A hook file whose first 0.64 s were zeros hung the mux for an hour and a half and the editor saw the chat frozen.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TAILLE"
@@ -5024,6 +5134,11 @@
      "date": "2026-12-10",
      "ad": "C20_TAILLE",
      "text": "C20_TAILLE 2026-12-10: tmp/edl/S01_hook2.mp4; wav to aac hung in three different commands, wav to pcm and the same sound without the zeros took 0.1 s. Editor: 'tle si zamrznu konkretno'."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"ffmpeg and shell\" (2026-12-18)"
     }
    ]
   },
@@ -5086,7 +5201,7 @@
    "stage": "tools",
    "rule": "Re-burning subtitles on a clip: use tmp/<id>_subs_v2.ass when it exists (resub.py moved lines off the product there), not tmp/<id>_subs_full.mp4.ass; after any re-burn compare a frame of every shot with the old clip outside the changed area.",
    "why": "The 'full' file puts the lines back over the product; the editor is shown a comparison with wrong subtitles.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_FUENFZIG"
@@ -5097,6 +5212,11 @@
      "date": "2026-12-10",
      "ad": "C20_FUENFZIG",
      "text": "C20_FUENFZIG S22 dark-coffee fix: first comparison had the lines over the bag; frame check outside the cup caught it."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Subtitles: subs_tv.py, subs_fix.py, caption_sync.py\" (2026-12-18)"
     }
    ]
   },
@@ -5225,7 +5345,7 @@
    "stage": "edit",
    "rule": "In a pace pass, where speech is comes from the sound, never from the subtitle rows: rows are display times and end before or after the word. Take the recogniser's words on the un-subtitled file, stretch each to the end of its loud run, add the subtitle rows (the recogniser can miss a quiet line), and let a cut take only frames that are outside all of that AND quiet (18 dB under the speech level). After the build run scripts/pace_cutcheck.py (level curve and words in every cut-out part) and qa_gate on every paced clip. Give a cut back when it would leave a piece of a shot under 12 frames with words in it, skip cuts under half a second, and do not cut inside a pour or another continuous action.",
    "why": "Three cuts planned from the subtitle rows would have clipped the last syllable of a word (S22 'Garantie', S28 'machen', S30 'Point Oh'); the level check on the cut-out parts caught them before the cut went out.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TAILLE"
@@ -5236,6 +5356,11 @@
      "date": "2026-12-10",
      "ad": "C20_TAILLE",
      "text": "C20_TAILLE v13: first plan (rows) 31 s shorter with 5 loud cut-outs; second plan (sound) 22 s shorter, loudest cut-out -21 dB, qa_gate on 20 paced clips same as the originals. scripts/pace_auto_example.py is the planner."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Pace pass: pace_scan.py and pace_cutcheck.py\" (2026-12-18)"
     }
    ]
   },
@@ -5882,7 +6007,7 @@
    "stage": "tools",
    "rule": "In a Linux cloud session mediapipe (finish_clip.sh's face check) needs libEGL: apt-get install -y libegl1 libgles2 libgl1 (scripts/setup.sh does it now).",
    "why": "Without it finish_clip.sh stops on 'libEGL.so.1: cannot open shared object file' and no clip is finished.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_DRESS_EN"
@@ -5893,6 +6018,11 @@
      "date": "2026-12-11",
      "ad": "C20_DRESS_EN",
      "text": "C20_DRESS_EN S01 finish"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Cloud session and packages\" (2026-12-18)"
     }
    ]
   },
@@ -5901,7 +6031,7 @@
    "stage": "prompts",
    "rule": "A 3D animated pilot held with the full template in animated words: FORMAT 'a stylised 3D animated British feature film', LOOK 'exactly as the character sheets and @image4', the story prop as its own reference (@image5 the dress, cropped from the after sheet) with its hand-over times in KEY PROP, a hit reaction CU in the pause after the line, and a two-shot (MWS in depth) for a hit whose answer follows with no pause, so both reads are in one frame.",
    "why": "Speech OK first try, every hit read, the prop moved hands exactly as written.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_DRESS_EN"
@@ -5912,6 +6042,11 @@
      "date": "2026-12-11",
      "ad": "C20_DRESS_EN",
      "text": "C20_DRESS_EN S01_t1, 29 s, 10 rows"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 3 (Seedance 2.5 (ads started on it)), 2026-12-18"
     }
    ]
   },
@@ -5920,7 +6055,7 @@
    "stage": "tools",
    "rule": "Comfy results expire 24 hours after the generation (HTTP 410 result_expired): a cc_comfy.py run that stops (a restarted cloud session, a closed laptop) must be run again the same day. An expired job is paid and lost; cc_comfy.py then stops the whole batch on it, so take expired jobs out of the batch file (their tmp/<clip>.cc.json holds an id without done) and ask before submitting them again.",
    "why": "A session restart three days later lost two paid images and stopped the rest of the batch.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_EHEVERTRAG_DE"
@@ -5931,6 +6066,11 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20_EHEVERTRAG: loc_L09_master and loc_L02_A expired after the worker restart."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"cc_comfy.py and Command Center jobs\" (2026-12-18)"
     }
    ]
   },
@@ -6011,7 +6151,7 @@
    "stage": "prompts",
    "rule": "A line that points at the body ('right here, on my belly') makes Seedance put both hands on the belly in an MCU, whatever the row says about open hands: plan that phrase in a CU (shoulders up, hands below the frame) from the start; in a finished clip fix it in the edit by cropping in to the face for the phrase on the un-subtitled _TV file and burning the subtitles again.",
    "why": "Hands on the belly is Meta body focus; a crop costs nothing, a regeneration about 2 USD.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_DRESS_EN"
@@ -6022,6 +6162,11 @@
      "date": "2026-12-14",
      "ad": "C20_DRESS_EN",
      "text": "C20_DRESS_EN S05a_t1 8.4-10.4 s, cropped to a CU (62 percent), lip sync unchanged"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 3 (Seedance 2.5 (ads started on it)), 2026-12-18"
     }
    ]
   },
@@ -6084,7 +6229,7 @@
    "stage": "prompts",
    "rule": "A heavy lead who SITS (armchair, visitor's chair) comes back framed to the waist in an MCU, his belly in the middle of the frame (Meta body focus); at a desk it stays hidden. For a seated heavy lead use a CU setup ('close-up of his face, the frame ends just below his chin and collar') or keep a desk or table edge in the lower third, and write it in the row.",
    "why": "Two clips failed on body focus in the same way and need paid patch shots.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_EHEVERTRAG_DE"
@@ -6095,6 +6240,11 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20_EHEVERTRAG S04 rows B and E (visitor's chair) and S07 rows B (armchair): grey sweater over the belly filled the lower half; S01-S02 at the glass desk were fine."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 3 (Seedance 2.5 (ads started on it)), 2026-12-18"
     }
    ]
   },
@@ -6127,7 +6277,7 @@
    "stage": "edit",
    "rule": "Pause trims in the edit are planned from where speech is: the union of the subtitle rows (logs/<clip>_subs.log) and the recogniser's spoken words (tmp/words/<clip>.json), never from silence in the sound (Seedance's generated audio fills every pause with ambience, breaths and gasps) and never from the rows alone (a row can end 0.9 s before the word does, L247). Cut only at a shot change inside the pause, try every shot change in it and keep the one that removes most, keep 0.2 s after the line and 0.2 s before the next, and keep 1.2 to 2 s after a hit line.",
    "why": "An energy-based pause finder found almost nothing to trim in 20 clips; with subtitle rows it trimmed 13 pauses (up to 2.5 s) without clipping a word.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_DRESS_EN"
@@ -6138,6 +6288,11 @@
      "date": "2026-12-14",
      "ad": "C20_DRESS_EN",
      "text": "C20 rough cut v2: S01 hit pause 4.9 s kept at 2.45 s, S10b 2.5 s pause cut to 0.4 s, sync 0.00 at all 35 joins"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Pace pass: pace_scan.py and pace_cutcheck.py\" (2026-12-18)"
     }
    ],
    "history": [
@@ -6149,7 +6304,7 @@
    "stage": "tools",
    "rule": "Edit-list in and out times are written with math.floor(frames/24*1e5)/1e5, never round(x, 4): a rounded-up out time makes assemble_sync take one frame of the next shot, a one-frame flash and a 1-frame sync offset at the join.",
    "why": "round(235/24, 4) = 9.7917 and ceil(9.7917*24) = 236, the first frame of the next shot.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_DRESS_EN"
@@ -6160,6 +6315,11 @@
      "date": "2026-12-14",
      "ad": "C20_DRESS_EN",
      "text": "C20 rough cut v2 first build: 4 trim joins 0.04 s apart; after floor all 35 joins 0.00 s"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Edit lists and joins: assemble_sync.py, roughcut.py, scene_check.py seq\" (2026-12-18)"
     }
    ]
   },
@@ -6168,7 +6328,7 @@
    "stage": "qa",
    "rule": "After every Seedance clip, read the frame on both sides of every shot change it made itself: it sometimes cuts from a person to the same person in nearly the same framing (a jump cut inside one clip). Cover it with a 1.3 to 1.6 s picture insert from footage already paid for (product pouch, latte, an earlier callback insert such as the cortisol dial) while the sound runs on, or punch in to at least 120 percent on the second shot.",
    "why": "Inside-clip jump cuts are not caught by any check (speech, crop, voice, subtitles all pass).",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_DRESS_EN"
@@ -6179,6 +6339,11 @@
      "date": "2026-12-14",
      "ad": "C20_DRESS_EN",
      "text": "C20 S10b (Sarah MCU to MCU at 8.58, covered by the cortisol dial on 'my stress hormone'), S10d (two Sarah jumps, covered by pouch and latte), S10c (Charlotte, punch-in 122 percent)"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 3 (Seedance 2.5 (ads started on it)), 2026-12-18"
     }
    ]
   },
@@ -6187,7 +6352,7 @@
    "stage": "qa",
    "rule": "Check continuity of posture between a clip's wide shot and its close shots: Seedance can stand a seated character up in the wide. Fix without a new generation by putting the same setup's wide from a sibling clip of the same location over that stretch (faces are too small there for lips to read) and keep the sound.",
    "why": "A character who stands in the wide and sits in the close shots on both sides breaks the scene.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_DRESS_EN"
@@ -6198,6 +6363,11 @@
      "date": "2026-12-14",
      "ad": "C20_DRESS_EN",
      "text": "C20 S06d 3.88-8.08: Emma standing in the wide, covered with the S06b wide (Emma seated), 1:1 pass"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 3 (Seedance 2.5 (ads started on it)), 2026-12-18"
     }
    ]
   },
@@ -6276,7 +6446,7 @@
    "stage": "qa",
    "rule": "Subtitle rows from drama-ad's subs.py can sit seconds away from the speech (C20 S10a: a row at 0.10-7.10 s for speech at 5.9-10.9 s; S10c: a row ending 0.9 s before '2.0' ends). Never time captions or plan cuts from the rows alone: subs_bold.py now matches each row's words by TEXT to the recogniser's words (cached in tmp/words/<clip>.json) and starts every caption on its first spoken word; make_edl-style pause trims use the union of rows and spoken words. After any re-burn run caption_sync.py <clips> (0.35 s tolerance).",
    "why": "Captions up to 6 s early in S10a, 0.4-1.6 s early across most clips, and one cut through 'two point oh' ('Coffee 2.1 cups') in rough cut v2.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_DRESS_EN"
@@ -6287,6 +6457,11 @@
      "date": "2026-12-14",
      "ad": "C20_DRESS_EN",
      "text": "C20 rough cut v3: all 20 clips plus patches pass caption_sync, whisper of the cut reads 'Coffee 2.0. One cup' and 'Your blood is fine'"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Subtitles: subs_tv.py, subs_fix.py, caption_sync.py\" (2026-12-18)"
     }
    ]
   },
@@ -6295,7 +6470,7 @@
    "stage": "prompts",
    "rule": "A whispered or close line between two people is staged as a close two-shot in profile with both faces fully visible, followed by over-the-shoulder shots, never as an over-the-shoulder shot where the speaker's face sits at the frame edge: there Seedance moved the listener's lips to the speaker's words. Write in CHARACTERS that the listener 'never speaks: her lips stay closed'.",
    "why": "C20 S10b t1: Charlotte mouthed Sarah's 'Okay, but keep it between us' in an OTS with Sarah's profile cut by the frame edge.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_DRESS_EN"
@@ -6306,6 +6481,11 @@
      "date": "2026-12-14",
      "ad": "C20_DRESS_EN",
      "text": "C20 S10b_p1 (W profile two-shot, X and Y over the shoulder): speech on the right person, shift 0.000 s"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 3 (Seedance 2.5 (ads started on it)), 2026-12-18"
     }
    ]
   },
@@ -6314,7 +6494,7 @@
    "stage": "qa",
    "rule": "Before a picture-only splice of a regenerated shot, compare the patch's spoken word times with its reference audio: Seedance can stretch a short patch's speech (C20 S10d_p1: 0.75 s late after the first word). Then the cross-correlation cannot find it inside the patch and the lips land off; use the patch WITH its own sound as its own edit-list entry (TV-treated with tvdialog.py, captioned with subs_bold.py) instead.",
    "why": "S10d_p1 measured shift +0.40 s within a 0.67 s search window while whisper showed +0.75 s.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_DRESS_EN"
@@ -6325,6 +6505,11 @@
      "date": "2026-12-14",
      "ad": "C20_DRESS_EN",
      "text": "C20 rough cut v3: S10d, S10d_p1, S10d as three entries, sync 0.00 s, whisper reads the sentence whole"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 3 (Seedance 2.5 (ads started on it)), 2026-12-18"
     }
    ]
   },
@@ -6333,7 +6518,7 @@
    "stage": "tools",
    "rule": "A stray prop in a locked-off shot (a handbag on an empty chair) is removed without a new clip: one Seedream edit of one frame ('remove only the bag, change nothing else', about 0.04 dollars), then bag_fix.py <clip> <plate> <spans> puts the cleaned still back only where it differs from that frame (largest blob plus neighbours, soft edge, per-frame colour match from a ring). Check 'change inside the mask' stays under about 9 and look at a frame before and after; raise the mask with BAG_TH=28 when part of the prop is left.",
    "why": "Editor: the bag on the empty chair makes no sense, remove it entirely; it hung in 5 cafe shots.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_DRESS_EN"
@@ -6344,6 +6529,11 @@
      "date": "2026-12-14",
      "ad": "C20_DRESS_EN",
      "text": "C20 S06b wide and two-shot, S06c wide, S06d two-shot, S06f wide: bag gone, 1:1 pass"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Retouch: bag_fix.py, match_luma.py, keyed fills\" (2026-12-18)"
     }
    ]
   },
@@ -6352,7 +6542,7 @@
    "stage": "edit",
    "rule": "A shot whose head sits too high for the 1:1 crop (eyes above about 25 percent) gets headroom without regeneration when the top of the frame is out-of-focus background: headroom.py moves the picture down (90 px of 854) and fills the band with the frame's own top rows stretched and blurred, seam blended per frame.",
    "why": "C20 S02_p1: eyes at 23 percent, the 1:1 crop cut the top of the head for several seconds.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_DRESS_EN"
@@ -6363,6 +6553,11 @@
      "date": "2026-12-14",
      "ad": "C20_DRESS_EN",
      "text": "C20 S02_p1 after headroom.py: 1:1 PASS, the band reads as blurred street"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Picture fixes on a finished clip: headroom.py and crops\" (2026-12-18)"
     }
    ]
   },
@@ -6371,7 +6566,7 @@
    "stage": "scenes",
    "rule": "Check the first 0.3 s of every clip for the tail of the previous clip's last word (an 's' of 'works' leaked from the take into the next scene's audio and was voiced again by Seedance): start the clip's edit entry after it (C20 S05b in at 0.25 s).",
    "why": "Editor heard a repeated 's' at the start of S05b.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_DRESS_EN"
@@ -6382,6 +6577,11 @@
      "date": "2026-12-14",
      "ad": "C20_DRESS_EN",
      "text": "C20 S05b: 0.02-0.20 s high-band burst, entry from 0.25 s, whisper of the cut reads 'Nothing works. You are past forty'"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 3 (Seedance 2.5 (ads started on it)), 2026-12-18"
     }
    ]
   },
@@ -6710,7 +6910,7 @@
    "stage": "prompts",
    "rule": "After a story beat takes the ring off (divorce, the ring slid off), Seedance puts a wedding band back on the man's finger in later clips although KEY PROP says 'a bare ring finger': keep his hands below the frame in every close shot after the removal (a CU or 'the frame ends at his chest, his hands out of frame'), and check every clip's hands for a ring before finishing; a ring in a finished clip is fixed by a crop-in on that shot (crop above the hands, scale back to 480x854) before finish_clip.",
    "why": "The removed ring is a story beat (S13); a ring back on the finger in S14 and S18 contradicts it and the viewer watching for it sees it.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_EHEVERTRAG_DE"
@@ -6726,6 +6926,11 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "V21 closing montage: reused S12/S13 product inserts (week 1) put the ring back on his hand after S13; swapped for ring-free inserts (X02 pouch in hand, S10 pouch alone). Check reused inserts for the state they show."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 3 (Seedance 2.5 (ads started on it)), 2026-12-18"
     }
    ]
   },
@@ -6734,7 +6939,7 @@
    "stage": "qa",
    "rule": "A transformed lead's Seedance voice can drift far from the cast voice in the after clips (Thomas +21 % in S16, +36 % in S17 against -19 % in S03): run voice_check on every clip and ask the editor to listen. Never swap a whole line with the ElevenLabs take to fix it (team Never list: ElevenLabs words only for single words or short phrases); a voice that drifts too far is fixed by a regeneration of that shot, priced and asked.",
    "why": "One man must sound like one man across the ad; the drift is largest where the look changes most.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_EHEVERTRAG_DE"
@@ -6750,6 +6955,11 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20 EHEVERTRAG S17: the whole-line swap of line 64 (fit 0.95) was taken back to Seedance's own voice once the team rule was checked: 'Never lay the ElevenLabs track over Seedance's voice. ElevenLabs words are only for single-word or short-phrase swaps.'"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 3 (Seedance 2.5 (ads started on it)), 2026-12-18"
     }
    ],
    "history": [
@@ -6761,7 +6971,7 @@
    "stage": "edit",
    "rule": "A generated patch can come out darker than the shot it replaces and brighten during the shot (C20 S06a_p2: mean luma 70 rising to 97 against 113). Before splicing, compare the mean luma per half second with the original and even it out with a per-frame gamma smoothed over half a second (match_luma.py <in> <out> <target>).",
    "why": "The new arrival wide would have cut from a dark, brightening wide into the bright close-up.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_DRESS_EN"
@@ -6772,6 +6982,11 @@
      "date": "2026-12-14",
      "ad": "C20_DRESS_EN",
      "text": "C20 S06a_p2: luma 111.7-112.6 through the shot after the fix, cut into Sarah's close-up invisible"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Retouch: bag_fix.py, match_luma.py, keyed fills\" (2026-12-18)"
     }
    ]
   },
@@ -6780,7 +6995,7 @@
    "stage": "qa",
    "rule": "Seedance's generated voices can turn dull towards the end of a clip (the editor hears 'muffled'): after every clip measure each spoken line's band ratios per speaker (energy 1.5 to 4 kHz and 4 to 10 kHz against 150 to 1500 Hz) and compare a speaker's later lines with their own first line and with the reference audio. Lift only the dull lines on the demucs vocal stem (about +3 dB at 2.5 kHz and +6 dB high shelf from 4.5 kHz, 60 ms crossfades), remix with no_vocals and finish the clip from that file; the room stays as it was.",
    "why": "A dull line next to a clear one reads as a technical fault and the editor hears it at once; a retake does not cure it (the second take was dull at the same lines).",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_EXWIFE"
@@ -6791,6 +7006,11 @@
      "date": "2026-12-14",
      "ad": "C20_EXWIFE",
      "text": "C20_EXWIFE S01: editor 'glasovi so muffled, začne se dobro in potem se zameglijo'. t1 last two lines 7 to 10 dB darker above 4 kHz than the speakers' first lines, t2 still 4 to 6 dB darker than the reference; after the stem lift both lines sit within 2 dB of the reference."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 3 (Seedance 2.5 (ads started on it)), 2026-12-18"
     }
    ]
   },
@@ -6823,7 +7043,7 @@
    "stage": "voices",
    "rule": "Lay a voice-over from a take by its real edges (10 ms energy and a recogniser pass on the take), never from takes/<Lxx>.mp3.align.json: the align times drift later in a long take and cut words off.",
    "why": "The align file put line 82 at 37.14-42.14 s; the speech ran to 43.55 s, so 'Geld-zurueck-Garantie' was cut off and 'habe' and 'gewechselt' lost their ends.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_EHEVERTRAG_DE",
@@ -6840,6 +7060,11 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN L03 (161 s take): take_pitch.py gave Sarah 109-113 Hz on lines 86-89 from the drifted align times; measured on the real stretch she is 186-216 Hz"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Takes: take_align.py, take_squeak.py, take_pitch.py\" (2026-12-18)"
     }
    ]
   },
@@ -6867,7 +7092,7 @@
    "stage": "edit",
    "rule": "Voice-over the editor wants dry and close (a narrator, not in the room): on the TV-treated file take the clip's own VO out in the VO spans (demucs no_vocals, 60 ms crossfades), lay the dry take there (high-pass 70 Hz, +1.5 dB at 3 kHz, light compression, about -15.5 LUFS like the dialogue) and burn the subtitles again with subs.py on that file; finish_clip's TV treatment would put the room back on the VO.",
    "why": "Editor 2026-12-14: 'suh VO' for every voice-over line; the TV treatment puts a room on every voice.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_EHEVERTRAG_DE"
@@ -6878,6 +7103,11 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20 EHEVERTRAG S01 (lines 1-2, with the hook re-cut), S02 line 7, S13 line 52, V21 (VO 79-84): speech OK, subtitles inside 1:1, VO -15.7 to -16.4 LUFS against dialogue -14.9 to -16.8"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Voice-over: picture_fit.py --vo and vo_block.py\" (2026-12-18)"
     }
    ]
   },
@@ -6930,7 +7160,7 @@
    "stage": "tools",
    "rule": "HappyWan (wan/happywan) is in the task's comfy.py: 2 to 45 s, 480p, image references, first and last frame, audio at the same price; the house script sends audio references only to Seedance, so a lip-synced HappyWan clip goes through the Command Center address with a body of its own (media type reference_audio). Command Center's free estimate ignores the duration (0.10 to 2.35 USD at 480P, 0.20 to 4.70 at 720P), which suggests about 0.052 USD per second at 480P: confirm with the first billed job.",
    "why": "Planning an ad on an untested model without knowing its inputs and price leads to a wrong budget and a blocked lip sync.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 6,
    "ads": [
     "C20_TRAKTOR_DE",
@@ -6970,6 +7200,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S01_t1 (house comfy.py, happywan, 480p, 20 s, sound on, 6 reference images and one 18 s reference audio): billed 211 credits, about 1.00 USD, so 10.55 credits or 0.050 USD a second with sound; made in about 5 minutes at 05:30 UTC. The estimate address still answers 0.10 to 2.35 whatever the length."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"cc_comfy.py and Command Center jobs\" (2026-12-18)"
     }
    ]
   },
@@ -6978,7 +7213,7 @@
    "stage": "qa",
    "rule": "When the editor hears a character's voice change inside a clip, find the cause before any paid patch: compare each phrase of the clip with the SAME phrase in the reference audio (speaker embedding, cosine) and compare the take's phrases with each other. Seedance follows the take, so a patch made from the same reference audio comes back with the same change; when the take itself changes register (a 'sugary' or 'bubbly' acted voice on one line), re-record that line in the character's normal register, let the editor hear old against new, and only then regenerate.",
    "why": "A 12 s patch made from the same scene audio repeated the voice change exactly and cost a generation for nothing.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_EXWIFE"
@@ -6989,6 +7224,11 @@
      "date": "2026-12-14",
      "ad": "C20_EXWIFE",
      "text": "C20_EXWIFE S02: editor 'zarocenka na enemu delu spremeni glas'. Clip phrases against her S01 voice 0.83, 0.64, 0.70, 0.62; patch S02p from the same audio 0.81, 0.71, 0.69, 0.59. The take's line 10 had bubbly and sugary tags; re-recorded with cool, amused tags (tmp/sarah10/m3)."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 3 (Seedance 2.5 (ads started on it)), 2026-12-18"
     }
    ]
   },
@@ -7040,7 +7280,7 @@
    "stage": "workflow",
    "rule": "Video clips are generated only with HappyWan (wan/happywan) at 480p from 2026-12-14; Seedance 2.5 is no longer used for new clips. Images stay on Seedream 5.5. The team's drama-ad template, comfy-router defaults and our Seedance lessons describe Seedance: for HappyWan the body is input.prompt plus input.media (reference_image up to 50, reference_audio up to 10 clips of 2 to 45 s, 45 s in total, inline data URLs allowed) and parameters (resolution 480P, ratio 9:16, duration 2 to 45, audio), references are named Image 1 and Audio 1 in the prompt, and a negative_prompt of up to 500 characters exists. The house comfy.py sends HappyWan no audio reference, so spoken clips go through cc_comfy.py. Every Seedance behaviour lesson is unproven on HappyWan until its pilot.",
    "why": "A prompt and body written for Seedance are refused or misread by HappyWan, and Seedance quirks we plan around may not exist while new ones do.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_TRAKTOR_DE",
@@ -7057,6 +7297,11 @@
      "date": "2026-12-16",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN, task t_fzxi85a5: the task's generation text names Seedance 2.5 with no generated sound and cuts on the voiceover; asked before stage 1, editor 2026-12-16: 'HappyWan' (lip sync). The house comfy.py now takes HappyWan with sound and audio references itself."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 2 (HappyWan), 2026-12-18; R42 names it"
     }
    ]
   },
@@ -7127,7 +7372,7 @@
    "stage": "prompts",
    "rule": "HappyWan re-performs the reference audio instead of playing it: the voices stay but line starts drift 0.5 to 2.5 s from the storyboard times and a word ending can be lost. Time subtitles and cuts on the words spoken in the clip, leave at least 1 s of room after each line before the cut, and run the speech check on every clip.",
    "why": "A storyboard timed to the reference audio to 0.1 s gives cuts 0.06 s after the last word and long silences before late lines.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 10,
    "ads": [
     "C20_EXWIFE",
@@ -7186,6 +7431,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S03b (18 s, three rows): cuts at 8.00 and 15.79 s as written; Sarah's line 0.45 s late, James's line 0.4 s late against an audio that already placed it 2.1 s after the cut."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 2 (HappyWan), 2026-12-18; R20 now says 0.5 s after the word as heard, about 1 s after the written word on HappyWan"
     }
    ]
   },
@@ -7218,7 +7468,7 @@
    "stage": "workflow",
    "rule": "An ad that already has approved clips on one video model is finished on that model: the model is never changed in the middle of an ad, even when a newer or cheaper one is the rule for new ads. A new model starts with a new ad.",
    "why": "Voices are re-performed and timing, faces and grade differ a little between models, and the editor does not want two looks in one ad.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_EXWIFE",
@@ -7235,6 +7485,11 @@
      "date": "2026-12-14",
      "ad": "C20_TRAKTOR_DE",
      "text": "Editor on S01a, 2026-12-14: 'Potrjen, a Ach odstrani': the inserted interjection did not sound natural; the clip goes without it and the subtitle keeps the script words. So a swallowed leading interjection is fixed in the take before any clip, not in the clip."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 1 (Which model), 2026-12-18; R42 names it"
     }
    ]
   },
@@ -7309,7 +7564,7 @@
    "stage": "costs",
    "rule": "td_aicc_cost takes only tool comfy or higgsfield: an ElevenLabs Music track (0.15 USD a minute) cannot be noted there; write its cost and minutes in report.md and tell the editor in one line, never note it as comfy.",
    "why": "Command Center's per-script cost would otherwise be wrong by a made-up Comfy entry.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_EHEVERTRAG_DE"
@@ -7320,6 +7575,11 @@
      "date": "2026-12-14",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20 EHEVERTRAG 2026-12-14: 4 tracks, 7.2 min, about 1.08 USD, noted in report.md"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"report.md and costs: router.py report, td_aicc_cost\" (2026-12-18)"
     }
    ]
   },
@@ -7537,7 +7797,7 @@
    "stage": "prompts",
    "rule": "In a 30 s clip with ten or more rows Seedance runs the lines later and later and drops the last short line when no room is left: keep at least 2.5 s of free time after the last line, or put a short closing line where the speaker's back is to the camera, so it can be laid in from the take for free.",
    "why": "The last line of a full clip disappears without any error, and it is often the line that leads into the next scene.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_EXWIFE"
@@ -7553,6 +7813,11 @@
      "date": "2026-12-15",
      "ad": "C20_EXWIFE",
      "text": "C20_EXWIFE S08a_t2 2026-12-15: with one Seedream still of the dressed table (an edit of the people-free location still, 0.043 USD) passed as the location reference instead of the stills that showed wine glasses and biscuits, both cups came out egg-shaped and handle-free and the mushroom board was there in every shot. The cause of the biscuits was the old location still itself: a location still that shows props of another day brings them back."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 3 (Seedance 2.5 (ads started on it)), 2026-12-18"
     }
    ]
   },
@@ -7561,7 +7826,7 @@
    "stage": "prompts",
    "rule": "Two silver cups standing on a table between two seated people come out as steel mugs with handles although the lock line and the cup reference are passed, while one cup held in the hands in a close shot comes out right; a prop named only in words (a board with dried mushrooms) is replaced by what the approved clips of the place showed (a plate of biscuits). Before the first clip of such a scene make one still of the dressed table and pass it as a reference.",
    "why": "The cup is the brand's product and the first clip of a scene sets the props for all its later clips.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_EXWIFE"
@@ -7572,6 +7837,11 @@
      "date": "2026-12-15",
      "ad": "C20_EXWIFE",
      "text": "C20_EXWIFE S08a_t1 2026-12-15: both cups with handles in every shot, biscuits instead of the mushroom board; S06c of the same batch, one cup in her hands, was egg-shaped with the engraved logo"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 3 (Seedance 2.5 (ads started on it)), 2026-12-18"
     }
    ]
   },
@@ -7580,7 +7850,7 @@
    "stage": "workflow",
    "rule": "Uploading a finished drama through TD Editor Studio: (1) td_upload_link kind final with the full shot list: shots from the final's cuts plus the edit-list joins, each matched to its generation by its middle frame against 12 fps thumbnails of the candidate raw takes and patches, the storyboard row by the k-th raw shot (by time when the counts differ), the generation's STORYBOARD as prompt on its first shot, '[edit: ...]' in 'what' for crops, overlays, captions and reused shots; (2) the strip of middle frames, 144x256, 10 a row; (3) td_edit as a file: one clean master (the same edit list on the un-subtitled _TV clips, rooms silent, no spots or beds, each entry's out set frame-exact from the final's asm_starts, so it matches to the frame) instead of twenty clip uploads, plus music, room-tone and sting stems at the final levels, one ASS with every caption shifted to the video's time, and the edit captions as texts.",
    "why": "The recipe lets the editor remove or change captions, music and effects; one clean master keeps it to six uploads, and frame-exact outs keep the layers in sync (the first clean master came out 0.3 s long: clips trimmed at their last frame against untrimmed _TV files, then one frame each from a rounded out).",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_EHEVERTRAG_DE"
@@ -7591,6 +7861,11 @@
      "date": "2026-12-15",
      "ad": "C20_EHEVERTRAG_DE",
      "text": "C20 EHEVERTRAG 2026-12-15: video 4 with 133 shots of 31 generations, 133 pictures, recipe 18 KB accepted ('Video 4 has its edit')"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Submitting to Command Center: td_upload_link and td_edit\" (2026-12-18)"
     }
    ]
   },
@@ -7599,7 +7874,7 @@
    "stage": "qa",
    "rule": "A word HappyWan speaks wrong by one syllable in an emotional line is repaired with phoneme_fix.py from the speaker's own syllable in the same clip, the donor being the same morpheme where there is one ('ge' of her own 'gelacht' for 'zu-ge-kriegt'): find the syllable on the demucs vocals stem by energy and zero crossings in 20 ms steps, try a small grid of boundaries and donors, and keep the one both recognisers hear as the script word in a tight and a wide window. Then ask the editor to listen.",
    "why": "A word swap from the calm take is heard as another person in a crying line, and a regeneration of a 44 s clip costs 2.20 USD for one syllable.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TRAKTOR_DE"
@@ -7610,6 +7885,11 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S04_t1 line 18: 'zuzukriegt' for 'zugekriegt' (take was right); 4 of 20 grid candidates were heard as 'zugekriegt', the best (10.89-11.06 from 20.62-20.76) at 0.73 to 0.81 by small and medium; qa_gate SPEECH OK afterwards."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"phoneme_fix.py: a word from the speaker's own sounds\" (2026-12-18)"
     }
    ]
   },
@@ -7709,7 +7989,7 @@
    "stage": "qa",
    "rule": "Our own subtitle step must fit every line to the frame width by measuring it with the real font (Inter Medium at the style's size, at most 840 px of the 1080 wide frame), cut a long sentence into several captions of at most two lines, each timed on its own words, and never split inside a number such as 2.0 or 500,000. A character count per line is not enough, and with WrapStyle 2 a caption that cannot be wrapped runs out of the picture on both sides. After burning, look at the widest caption of every clip.",
    "why": "The editor saw captions cut off at both edges in many clips; the vertical crop checks do not catch a line that is too wide.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_EXWIFE"
@@ -7720,6 +8000,11 @@
      "date": "2026-12-15",
      "ad": "C20_EXWIFE",
      "text": "C20_EXWIFE 2026-12-15, editor: 'podnapisi niso prilagojeni za sirino'. Cause: tools/subs_retime.py wrapped at 42 characters and returned a long sentence unwrapped, and its sentence split broke 'Coffee 2.0' into 'Coffee 2.' and '0'. Fixed with tools/subs_fit.py and all 16 clips burned again for free."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Subtitles: subs_tv.py, subs_fix.py, caption_sync.py\" (2026-12-18)"
     }
    ]
   },
@@ -7916,7 +8201,7 @@
    "stage": "qa",
    "rule": "A voice the editor calls muffled is lifted with air, not with a mid boost: a presence boost at 1 to 3.5 kHz on a line that has almost nothing above 4 kHz gives a narrow telephone sound. Measure the line's bands on the finished audio (1-3.5 kHz, 3.5-8 kHz, 8-16 kHz, relative to the total) against the same speaker's good line in the clip and shape the voice stem towards that balance: a high shelf from 3.5 or 8 kHz plus a little exciter (ffmpeg aexciter) for the missing top, the mids left alone; check that the level above 6 kHz in the pauses has not risen.",
    "why": "The first fix made the line sound like a phone call although its level and its transcript were fine.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_EXWIFE",
@@ -7933,6 +8218,11 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE test T_V1 (10 s quiet kitchen, HappyWan, second casting, calm tags, the model's own sound kept): SPEECH OK, Maria -1 %, Sabine +2 %, cuts as planned; editor: 'glasova sta naravna'. The robotic sound of S04 and S06 came with the first casting and the crying tags (Maria at 288 Hz), not from HappyWan as such."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Voice tone across clips: voice_balance.py and EQ\" (2026-12-18)"
     }
    ]
   },
@@ -7979,7 +8269,7 @@
    "stage": "tools",
    "rule": "HappyWan and HappyWan Prime take audio only as reference_audio: the model performs the lines again in its own voice. The only Wan model on the route that plays our audio untouched and makes the lips for it is wan/wan2.7-i2v with a driving_audio (2 to 15 s per clip, one first frame, 720P or 1080P only, audio must be a public URL). It is not HappyWan and not 480p, so using it needs the team's yes.",
    "why": "Knowing which input keeps the voice decides the whole sound workflow before the pilot.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TRAKTOR_DE"
@@ -7990,6 +8280,11 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE: openapi of wan/happywan, wan/happywan-prime and wan/wan2.7-i2v read through Command Center on 2026-12-15; nothing generated with wan2.7-i2v yet."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"cc_comfy.py and Command Center jobs\" (2026-12-18)"
     }
    ]
   },
@@ -7998,7 +8293,7 @@
    "stage": "tools",
    "rule": "In a bash while-read loop over 'id first last' rows, give every python or ffmpeg command inside it '< /dev/null' (or ffmpeg -nostdin), or loop over a fixed list: a tool that reads stdin eats the next rows, so later ids arrive cut ('02', '03', '46', '9p8ad') and checks read cov 0. ffmpeg also takes a 'q' in the eaten text as its quit key and stops writing without an error, so the output comes out short: check every deliverable's length against its source. take_pitch.py and voice_continuity.py need librosa, which scripts/setup.sh installs.",
    "why": "Three takes were aligned under wrong ids and looked like 13 unspoken lines (cov 0.00) although every line was there; a missing librosa hid the pitch check.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_NAN_EN",
@@ -8020,6 +8315,11 @@
      "date": "2026-12-18",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN: the S02 close version came out 6.3 s of 15 s because ffmpeg read the 'q' of 'S03 dialogue-8tq9p8ad' as quit; the editor watched the cut sequence."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"ffmpeg and shell\" (2026-12-18)"
     }
    ],
    "history": [
@@ -8127,7 +8427,7 @@
    "stage": "qa",
    "rule": "A soft laugh or breath tag at the start of a line can come back from Seedance as a spoken extra word (a second 'just' before 'Just better sleep'), which the recogniser does not report: when two sound bursts sit before the first word of a line, mute the first in the voice stem and start the shot just before the real word.",
    "why": "The editor hears the doubled word; the speech check passes because the transcript shows it once.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_EXWIFE"
@@ -8138,6 +8438,11 @@
      "date": "2026-12-15",
      "ad": "C20_EXWIFE",
      "text": "C20_EXWIFE 2026-12-15, editor on the final at 4:10: 'se ponovi just just, naj bo samo drugi just'. S07b line 44, bursts at 13.08 and 13.52 s; the first muted with tools/voice_shape.py (volume=0) and the shot started at 13.30 s."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 3 (Seedance 2.5 (ads started on it)), 2026-12-18"
     }
    ]
   },
@@ -8203,7 +8508,7 @@
    "stage": "prompts",
    "rule": "In an explanation scene the listener's reactions are written small and closed-mouthed (listens closely, a slow nod, a small knowing smile, her lips stay closed); never 'laughs softly', 'laughs through a wince' or 'caught out' in a two-shot while the other person explains: Seedance turns it into a broad open laugh with sound. A laugh belongs only to a line whose tag asks for it.",
    "why": "A broad laugh in the middle of a serious explanation reads as random and breaks the scene; the editor wants the reaction attractive but fitting.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_EXWIFE"
@@ -8214,6 +8519,11 @@
      "date": "2026-12-15",
      "ad": "C20_EXWIFE",
      "text": "C20_EXWIFE 2026-12-15, editor on the final: 'med resnim pogovorom o kavi se emma 2x umes randomly zasmeji, kar ni primerno za sceno'. S08c and S08d two-shots; repaired in the edit: the two-shot's picture replaced with the unused part of her own listening close-up of the same clip (stretched with frame interpolation to the exact frame count, the speaker heard off screen), the audible laugh in the pause cut or muted in the voice stem."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 3 (Seedance 2.5 (ads started on it)), 2026-12-18"
     }
    ]
   },
@@ -8222,7 +8532,7 @@
    "stage": "qa",
    "rule": "When a listening shot replaces a two-shot in which the listener laughed aloud, the laugh is still in the voice stem UNDER the speaker's words: mute the whole stem over the phrase and lay the phrase in from the take, EQ-matched to the speaker's clip voice (average spectrum of the same words, third-octave) and level-matched; the speaker is off screen there, so the take's timing is free. First check the pitch (within 10 percent).",
    "why": "Muting only the pauses leaves the laugh audible under the line.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_EXWIFE"
@@ -8233,6 +8543,11 @@
      "date": "2026-12-15",
      "ad": "C20_EXWIFE",
      "text": "C20_EXWIFE 2026-12-15, editor: 'popravek smeh 2 ostaja smeh v ozadju kot zvok'. S08d 13.5-16.8 s, Rachel's 'so the sweet cravings in the afternoon stop' from the take (222 against 229 to 239 Hz), tools/phrase_from_take.py."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Take swaps where no mouth is on screen: auto_swap.py, swap_audit.py, insert_word.py\" (2026-12-18)"
     }
    ]
   },
@@ -8241,7 +8556,7 @@
    "stage": "edit",
    "rule": "Mix music and stings under a clip with scripts/mix_bed.py <clip> <music> <out> --under 15 --gap -2 sting=<file>@<start>:<gain>[:<fade out at>]: it holds the music a fixed distance under the voice frame by frame (Command Center: at least 15 dB under the voice, back up in the pauses) and prints the bed against the voice per second. A plain sidechain compressor is not enough: a low, growled line ('Get out.') sat 2 dB under the music and a riser peaked on it. Place a riser so its peak falls in a pause, and fade an impact's tail before the next line.",
    "why": "The voice must always win, and a bed measured only as an average hides the one quiet line it buries.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_NAN_EN",
@@ -8263,6 +8578,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S01: mix_bed.py with --under 15 left the bed only 10 to 12 dB under the voice in four seconds of a quiet, breathy line; with --under 21 --gap -4 the worst second measured 15.4 dB under. For a quiet or emotional line set --under about 6 dB above the limit and read the printed table."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Music and stings: mix_bed.py and mix_cut.py\" (2026-12-18)"
     }
    ],
    "history": [
@@ -8274,7 +8594,7 @@
    "stage": "qa",
    "rule": "When HappyWan cuts away before a trailing line has ended and the next shot opens with glitch frames (a mouth with distorted teeth before the answer), remove those frames with their sound so the answer interrupts the line (frame-exact trim, a 30 ms audio crossfade), then rerun the speech check; it costs nothing and plays as an interruption.",
    "why": "A regeneration for a quarter of a second costs the whole clip; the glitch sits exactly where the viewer looks.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_NAN_EN"
@@ -8285,6 +8605,11 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN S02a_t1 2026-12-15: Becky's 'We didn't mean...' ran 0.26 s over the cut to Claire, whose mouth showed oversized teeth for 6 frames before 'Don't.'; frames 228 to 233 cut, heard 'We didn't mean, don't', SPEECH OK. In the same clip two shots sat 1 percent above the 1:1 limit and headroom.py (36 px) on those shots of the _TV file fixed them."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Edit lists and joins: assemble_sync.py, roughcut.py, scene_check.py seq\" (2026-12-18)"
     }
    ]
   },
@@ -8317,7 +8642,7 @@
    "stage": "tools",
    "rule": "The task's comfy.py (from td_task) carries a token that lasts 24 h, and in a cloud session the finished clip is downloaded with it. Before a batch, check the file's age: older than 22 h, call td_task again and run router.py script <project> <the link in comfy.script>. If a run still ends with '401 Unauthorized' at the download, refresh the file and run the same batch again: the job resumes by its request id and is fetched, not billed twice. cc_comfy.py run now stops before sending when the file is older than 22 h.",
    "why": "A batch that crosses the 24th hour stops in the middle: the clip in work is billed but not downloaded and the clips after it never start, and the checks then run on old files.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TRAKTOR_DE"
@@ -8328,6 +8653,11 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE 2026-12-15: batch of six stopped at S04_t2 (comfy.py from 12-14 12:07, 401 at 12:10); after the refresh S04_t2 came down in 10 s (474.75 credits, once), S06 and S09 ran."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"cc_comfy.py and Command Center jobs\" (2026-12-18)"
     }
    ]
   },
@@ -8360,7 +8690,7 @@
    "stage": "edit",
    "rule": "A retouch that removes a small object (a ring, a logo, a mark) is keyed to the object's position frame by frame and changes only pixels inside a small disk around that position; never select by colour over the whole frame. After the retouch compare every frame with the original: the changed box must lie on the object, and nothing may change on a face or body. Sharp band across a finger: fill along the finger from the skin on both sides; blurred streak or glint: fill with the local median; do not copy grain from the object's own area.",
    "why": "A colour mask over the whole frame also painted warm spots on the face and body; the editor saw strange pixels on the character at 2:45 after the final was uploaded.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_EXWIFE_EN"
@@ -8371,6 +8701,11 @@
      "date": "2026-12-15",
      "ad": "C20_EXWIFE_EN",
      "text": "C20_EXWIFE_EN S05d 7.7 to 9.6 s: ring_off patched face and body, redone with ring_fill (keyed positions, directional fill), frames checked at 5x zoom, final re-uploaded as video 6"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Retouch: bag_fix.py, match_luma.py, keyed fills\" (2026-12-18)"
     }
    ]
   },
@@ -8417,7 +8752,7 @@
    "stage": "tools",
    "rule": "In a cloud session run drama-ad's ElevenLabs scripts with ELEVENLABS_API_KEY=dummy in front: the proxy replaces the header with the environment's real key, so the team script needs no edit.",
    "why": "Without it setup_check fails and el_dialogue stops on an empty key, though api.elevenlabs.io is connected.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_LEITER_DE"
@@ -8428,6 +8763,11 @@
      "date": "2026-12-15",
      "ad": "C20_LEITER_DE",
      "text": "2026-12-15 setup: GET api.elevenlabs.io/v1/user with xi-api-key dummy answered 200"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Cloud session and packages\" (2026-12-18)"
     }
    ]
   },
@@ -8436,7 +8776,7 @@
    "stage": "tools",
    "rule": "The Google Drive connector downloads at most 10 MB, so a winner reference video (usually 50 to 900 MB) cannot be fetched in a cloud session: ask the editor at stage 0 to upload the 9:16 reference into the chat or the ad folder.",
    "why": "Otherwise the hook is written without watching the reference, which td_task requires.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_LEITER_DE"
@@ -8447,6 +8787,11 @@
      "date": "2026-12-15",
      "ad": "C20_LEITER_DE",
      "text": "2026-12-15: CF_LM-MOM_Face_ST1_..._P27.5_S1_I1_9;16_DE.mp4 (75 MB) refused by download_file_content"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Cloud session and packages\" (2026-12-18)"
     }
    ]
   },
@@ -8455,7 +8800,7 @@
    "stage": "qa",
    "rule": "A word HappyWan says twice at the start of a crying line ('You, you helped me') is removed by muting the first one in the demucs voice stem (20 ms fades, the gap between the two found on the stem's level), not by cutting frames; name every doubled or stammered word of a clip to the editor even when the speech check passes, because the check accepts it.",
    "why": "The speech check heard the sentence as correct and I passed the stammer on as a note; the editor wanted a clean sentence.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_NAN_EN"
@@ -8466,6 +8811,11 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN S02a 2026-12-15, editor: 'dvakrat ponovi you you helped ..., odstrani prvi you da ostane lepa cista poved'; voice stem muted 4.70 to 5.16 s, recogniser then reads 'You helped me pick out that cake this morning', SPEECH OK."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"voice_iso.py: isolation and mutes\" (2026-12-18)"
     }
    ]
   },
@@ -8624,7 +8974,7 @@
    "stage": "tools",
    "rule": "When a take is patched with a better line from another recording, cut both files at a silent point between words (the quietest 60 ms near the middle of the pause, found from word times), never at ElevenLabs' voice-segment times, and add a last line to the end of the file. Then run take_align.py and transcribe the joins; rebuild takes/<id>.json from the alignment so take_pitch.py still works.",
    "why": "ElevenLabs segment ends fall inside words: a splice at them cut 'lässt er los', the end of 'Wintermantel wieder zu' and the whole end of the last line, and the alignment showed it only as a low cov.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TRAKTOR_DE"
@@ -8635,6 +8985,11 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE L05b (line 61 from P61c) and L08 (P70a + P73b): first splice left line 65 at cov 0.43 and line 71 at 0.67; second splice at silent points: all lines cov 0.85 or more, every word heard."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Takes: take_align.py, take_squeak.py, take_pitch.py\" (2026-12-18)"
     }
    ]
   },
@@ -8643,7 +8998,7 @@
    "stage": "qa",
    "rule": "A medium shot where a person lays a hand on her own middle puts her face at the very top of the 1:1 crop when the camera pushes in (eyes at 21 to 22 percent). Fix it in the edit: enlarge that one shot by about 12 percent, anchored at the top centre, on the raw file before finish_clip.sh; then crop_check 1:1 again. For new prompts write the shot as a medium close-up with the hand at the lower edge of the frame.",
    "why": "The editor wants every speaker's face inside 1:1; a regeneration for a framing fault costs the whole clip.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TRAKTOR_DE"
@@ -8654,6 +9009,11 @@
      "date": "2026-12-15",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S10 shot 24.92-30.42 (Sabine, 'Genau hier, rund um den Bauch'): OUTSIDE CROP at 28.1-30.4 s; after the 12 percent enlargement (raw/S10_fix.mp4) 1:1 PASS, 4:5 PASS, subtitles inside."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Picture fixes on a finished clip: headroom.py and crops\" (2026-12-18)"
     }
    ]
   },
@@ -8710,7 +9070,7 @@
    "stage": "prompts",
    "rule": "Our product held exactly on HappyWan on the first take with the 1600 px JPEG copy of the product file as a reference, the lock line word for word in KEY PROP, 'upright, front to camera' and the five-digit hand line: the pouch matched the reference in the insert, in the wide and in a rack focus. But a pouch that 'stands on the table from the first frame' only in KEY PROP was missing from the first wide: name the product and its place in every storyboard row that shows the table, the first one included.",
    "why": "A product that appears between two wides of one scene is a continuity fault in the first shot the viewer sees of the place.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_NAN_EN"
@@ -8721,6 +9081,11 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN S05a_t1 2026-12-15 (30 s, 10 rows): insert at 24.8 s, wide at 13 to 18.5 s and rack focus at 28 s all show the Coffee 2.0 pouch as the reference (logo, name, seal); the opening wide at 0 to 2.7 s shows the table without it. Speech OK, Nan 0 percent from the cast voice, 316.5 credits = 1.50 USD."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 2 (HappyWan), 2026-12-18"
     }
    ]
   },
@@ -8729,7 +9094,7 @@
    "stage": "costs",
    "rule": "HappyWan queue times vary a lot within one day: a 22 s clip took about 8 minutes in the morning, a 13 s clip 35 minutes in the afternoon while the status stayed IN_PROGRESS. Run batches in the background, check the status address before assuming a fault, and keep free work (finishing, rough cut, next prompts) for the wait.",
    "why": "A slow queue looks like a hung job; cancelling or resubmitting would pay twice.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_NAN_EN"
@@ -8740,6 +9105,11 @@
      "date": "2026-12-15",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN 2026-12-15: S01 22 s in about 8 min at 11:40; batch of X0, S03, S04, S05a (58 s) took from 13:30 to 14:28, S04 alone about 35 min. Billed 0.050 USD a second throughout (612 credits for 58 s)."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"cc_comfy.py and Command Center jobs\" (2026-12-18)"
     }
    ]
   },
@@ -8772,7 +9142,7 @@
    "stage": "tools",
    "rule": "In a cloud session a voice library preview_url on api.us.elevenlabs.io is refused by the network; fetch the same path from api.elevenlabs.io (with an xi-api-key header, the proxy fills it). Previews on storage.googleapis.com download directly.",
    "why": "Otherwise a third of the shortlisted voices cannot be heard and the editor gets fewer candidates.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_LEITER_DE"
@@ -8783,6 +9153,11 @@
      "date": "2026-12-16",
      "ad": "C20_LEITER_DE",
      "text": "2026-12-16 C20_LEITER_DE: Carmen, Irene UGC and Mila previews 403 on api.us.elevenlabs.io, 200 on api.elevenlabs.io"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Voice library and voice_studio.py\" (2026-12-18)"
     }
    ]
   },
@@ -8890,7 +9265,7 @@
    "stage": "prompts",
    "rule": "The Coffee 2.0 pouch came out right on HappyWan at the first take with: the product photo as its own reference, the lock line word for word in KEY PROP, its place and holder by time ('until 08.00 out of the picture on the worktop; 08.60 to 11.90 held upright in both hands, front to camera; from 12.00 upright on the table'), the hold with the five-digit hand line in the row, 'the pouch is below the frame' in every close row, one insert row of the pouch alone, and 'a second pouch, a coffee tin, a jar, a box, a different bag' in the negative prompt.",
    "why": "A product described in words drifts; a wrong product costs the whole clip and a first-frame repair.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TRAKTOR_DE"
@@ -8901,6 +9276,11 @@
      "date": "2026-12-16",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S11_t1 (42 s, 443.1 credits): logo, 'Coffee 2.0' and the seal match the reference in the hold, in the insert and standing on the table beside the three cups; SPEECH OK except the recogniser's spelling of 'Reischi'."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 2 (HappyWan), 2026-12-18"
     }
    ]
   },
@@ -8931,7 +9311,7 @@
    "stage": "qa",
    "rule": "A subtitle never hangs over into the next shot: when a line runs late and its caption would cross a picture cut by up to 0.6 s, the caption ends two frames before the cut. subs_tv.py does this by itself (scene detection on the un-subtitled file); look at the first frame after every cut on the contact sheet anyway.",
    "why": "A caption that stays on over the cut sits on the next person's body and reads as that person's words.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_NAN_EN"
@@ -8942,6 +9322,11 @@
      "date": "2026-12-16",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN S06a1: HappyWan spoke line 46 0.8 s late, its caption stayed 0.5 s on Claire's silent reaction shot, and 'wow.' stayed on Nan; after the change the captions end at 8.04 and 12.13 s, cuts at 8.12 and 12.21 s."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Subtitles: subs_tv.py, subs_fix.py, caption_sync.py\" (2026-12-18)"
     }
    ]
   },
@@ -9155,7 +9540,7 @@
    "stage": "tools",
    "rule": "Re-finishing a whole ad the R45 way: (1) dialogue clips: finish_wan.sh <clip> <raw> <first> <last> <tail>, with tmp/<clip>_headroom.json for shots whose eyes sit above 22.5 percent; (2) voice-over clips: the picture with the dry take only (picture_fit.py --vo, or mux the picture with the VO wav padded to the picture's length, never -shortest on a shorter wav), then finish_clip.sh and subs_tv.py --fresh; (3) a voice-over line over a dialogue clip: voice_iso.py first, mix the line into raw/<clip>_clean.mp4, then finish_clip.sh with the wider line range and subs_tv.py; (4) the edit list needs a room for every loc: a silent bed file (-90 dB noise) for interiors without a sound source. Isolation is cached per clip, so a second pass costs nothing.",
    "why": "One script per case keeps fourteen clips identical; the cached isolation makes headroom and subtitle fixes free.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TRAKTOR_DE"
@@ -9171,6 +9556,11 @@
      "date": "2026-12-16",
      "ad": "",
      "text": "editor: Editor on rough cut v13 of C20_TRAKTOR_DE, 2026-12-16, after the whole ad was re-finished with voice isolation: 'glas je top'."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"finish_wan.sh and re-finishing an ad\" (2026-12-18)"
     }
    ]
   },
@@ -9240,7 +9630,7 @@
    "stage": "prompts",
    "rule": "A voice-over line passed inside a HappyWan clip's reference audio gets lip-synced onto the person in frame, whatever the prompt says ('does NOT move her mouth'): put voice-over lines in a silent clip (or a row where her mouth is hidden) and lay the take in the edit.",
    "why": "A moving mouth under a voice-over reads as a lip-sync fault and costs a regeneration.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_LEITER_DE"
@@ -9251,6 +9641,11 @@
      "date": "2026-12-16",
      "ad": "C20_LEITER_DE",
      "text": "C20_LEITER_DE B10_t1: Maria's mouth moves at the bathroom mirror during VO line 102 (8.5 to 10.5 s) although the row said her lips stay closed"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 2 (HappyWan), 2026-12-18"
     }
    ]
   },
@@ -9283,7 +9678,7 @@
    "stage": "tools",
    "rule": "A batch of HappyWan clips runs fastest split into about six cc_comfy.py runs started side by side, balanced by seconds: 18 clips (466 s) were made in about 35 minutes; one run with all of them would take hours.",
    "why": "Clips are generated one after another inside one run and each takes 10 to 20 minutes.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_LEITER_DE"
@@ -9294,6 +9689,11 @@
      "date": "2026-12-16",
      "ad": "C20_LEITER_DE",
      "text": "C20_LEITER_DE 2026-12-16: six background runs of three clips each, all 18 ok, nothing billed twice"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"cc_comfy.py and Command Center jobs\" (2026-12-18)"
     }
    ]
   },
@@ -9324,7 +9724,7 @@
    "stage": "edit",
    "rule": "Music under a whole cut is mixed with scripts/mix_cut.py and keyed on the voices alone: assemble the same edit list once more with no spots and silent rooms and pass it as --key. Where a clip's own track holds only breaths or murmurs in a silent beat that the music should carry (a reveal), give that stretch its own section with a negative 'under' and a positive 'gap'.",
    "why": "Keyed on the full cut, the music ducked under a door, heels, a whoosh and rain as if they were speech, and under the family's quiet gasps at the reveal: the moments that need music most went almost silent.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_NAN_EN"
@@ -9335,6 +9735,11 @@
      "date": "2026-12-16",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN rough cut v8: without --key the bed sat at -48 dB on the time card and -33 to -44 dB on Claire's reveal; with --key and a reveal section (under -12, gap +6) -20 and -22 dB. Dialogue scenes: music 19 to 23 dB under the body of the words, 4 to 19 percent of frames closer than 15 dB; transcript of the mix equal to the voices-only cut (483 words)."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Music and stings: mix_bed.py and mix_cut.py\" (2026-12-18)"
     }
    ]
   },
@@ -9367,7 +9772,7 @@
    "stage": "edit",
    "rule": "The narrator block is built with scripts/vo_block.py from a shot list (file, in, out): silent pictures cut frame-exact to the dry take's length, the take alone as sound, TV subtitles from the take's own character times (takes/VO.json). Do not time pictures or captions on take_align's line times for a long narrator take: measure where the voice starts (level of the take) or use the character times.",
    "why": "take_align's line starts for the narrator were up to 0.7 s off the sound, so pictures and captions planned on them would have run ahead of the words.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_NAN_EN"
@@ -9378,6 +9783,11 @@
      "date": "2026-12-16",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN: VO take 76.9 s; align.json said line 59 starts 12.42 and line 62 starts 24.66, the voice starts at 11.95 and 25.25 (level of the take; the character times agree within 0.05 s). Block of 78 s: 33 shots (21 reused silent moments of the dialogue clips, 12 from six new silent clips), 0 flashes, faces and 24 captions inside 1:1."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Voice-over: picture_fit.py --vo and vo_block.py\" (2026-12-18)"
     }
    ]
   },
@@ -9410,7 +9820,7 @@
    "stage": "workflow",
    "rule": "Uploading a finished AICC drama to Command Center ('naloži v CC') is four steps: (1) td_upload_link with kind final, the intro, and the whole shot list from 0 to the end with no gap, the first shot of every generation carrying its prompt (first 3000 characters), model, references and settings; the curl API takes it as a JSON file (--data-binary @file); (2) PUT the final file to the address it returns; (3) PUT the picture strip (one 144x256 frame from the middle of each shot, 10 in a row) to the 'pictures' address of that answer; (4) the recipe with td_edit: every clip without burned subtitles, one music stem, one effects stem (ASM_STEMS=<prefix> on assemble_sync.py writes it) and the combined .ass, each layer first sent with td_edit_file. td_edit and td_edit_file exist only in the connector, not in the curl API.",
    "why": "The first answer of the upload names the next step each time; without the shot list the upload is refused, and without the recipe the editor cannot open the layers.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_NAN_EN",
@@ -9432,6 +9842,11 @@
      "date": "2026-12-17",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN: the same four steps worked a second time for the corrected version (video 10), which was then approved; with one voices file for the whole ad the recipe's picture is one file cut at the clip joins."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Submitting to Command Center: td_upload_link and td_edit\" (2026-12-18)"
     }
    ]
   },
@@ -9440,7 +9855,7 @@
    "stage": "qa",
    "rule": "A narration (voice-over) line laid in the edit is checked against the SCRIPT words, never against the scene audio cut from the same take: transcribe the finished clip and compare it with the line's text. ElevenLabs' segment marks are not the line's ends; picture_fit.py --vo now takes each line from its spoken words out to the silence and prints NOTE or WARN when the segment disagrees.",
    "why": "The speech check compared the clip with an audio that was cut the same wrong way, so a cut-off sentence passed as SPEECH OK.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TRAKTOR_DE"
@@ -9451,6 +9866,11 @@
      "date": "2026-12-16",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S08: the take's segment for line 36 ended after 'Noch sechs Wochen'; 'bis zum Winterball' was missing in rough cuts v9 to v17 until the editor heard it. Re-laid from the take's 10.12 to 12.20 s; picture_fit.py --vo fixed."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Voice-over: picture_fit.py --vo and vo_block.py\" (2026-12-18)"
     }
    ]
   },
@@ -9575,7 +9995,7 @@
    "stage": "voices",
    "rule": "Shortlist library voices from the whole pool, not from search words: page through shared-voices by language, accent, gender and age (page_size 100, no 'search' text), keep only category professional and the exact accent on our side, drop service and regional voices by their descriptions, then download every candidate's preview and measure it. For a character in her seventies look in the descriptions (older, mature, senior): the age filter 'old' holds almost no professional British women.",
    "why": "A 'search' phrase returned no voices or mixed in high_quality and foreign-accent voices although category=professional was sent, so a clean professional voice is missed or a wrong one shortlisted.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -9591,6 +10011,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN, British men of middle and older age: 950 voices in the pool with accent=british, among them a French actor, a Korean, a Dutch, a German and a Castilian Spanish voice by their own descriptions; 172 left after dropping narrators, advert voices, regional accents and foreign descriptions; of 18 previews with a fitting description 6 passed voice_studio.py."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Voice library and voice_studio.py\" (2026-12-18)"
     }
    ]
   },
@@ -9599,7 +10024,7 @@
    "stage": "edit",
    "rule": "A brief's animated mechanism cut-ins (water under the skin around the eyes and chin, draining away) can be made free in the edit: a still of the lead's approved face, its landmarks from drama-ad's face model, soft light-blue glow blobs screen-blended under the eyes and chin with a slow moving shimmer and a slow push-in, 2.4 to 3 s per insert (pooled, appearing, cream on top, draining down, gone), laid as cutaways over the explainer's lines on the clean clip before finish_clip so the subtitles stay on top. Opaque white or saturated glow reads as make-up; keep it soft and bluish.",
    "why": "A generated cut-in would cost money and risk a see-through-skin Meta fault; painted wrong, the overlay looks like a bruise or white paint.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_LEITER_DE"
@@ -9610,6 +10035,11 @@
      "date": "2026-12-16",
      "ad": "C20_LEITER_DE",
      "text": "C20_LEITER_DE rough cut v2: M1 to M5 (tmp/mech/mech.py) over B06 lines 69, 71, 73 and B07 lines 78, 80; first versions read as white paint, then as bruises"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Overlays and inserts in the edit\" (2026-12-18)"
     }
    ]
   },
@@ -9618,7 +10048,7 @@
    "stage": "tools",
    "rule": "An overlay or insert laid into a clip with ffmpeg must sit on the 24 fps frame grid and end exactly on the clip's own shot change: start it at a whole frame (k/24), hold its last frame (tpad clone) when it is shorter than the gap, and run flash_check.py on the clip afterwards; every gap between an insert and a cut leaves a 1 to 11 frame flash.",
    "why": "Off-grid starts and inserts shorter than their slot left five short shots in rough cut v2 (B06 7 and 11 frames, B10 11 frames, B11 1 frame, I1a 1 frame), each found only after a full rebuild.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_LEITER_DE"
@@ -9629,6 +10059,11 @@
      "date": "2026-12-16",
      "ad": "C20_LEITER_DE",
      "text": "C20_LEITER_DE 2026-12-16: X2 drain, M3 cream, the B10 mirror patch, the B11 crop window and the I1a hand-over splice"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Overlays and inserts in the edit\" (2026-12-18)"
     }
    ]
   },
@@ -9656,7 +10091,7 @@
    "stage": "edit",
    "rule": "A narration line laid on a clip must end at least 0.4 s before the picture ends: finish_clip fades the last 0.15 s, so a last word that runs to the cut loses its ending. When picture_fit.py --vo warns that the voice-over is as long as the picture, lay it again with --lead=0.1 --gap=0.12 (first line earlier, shorter pauses) instead of cutting words or asking for a longer clip.",
    "why": "The default lay (0.3 s lead, 0.25 s pauses) filled an 18 s and a 7 s part to the last frame.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TRAKTOR_DE"
@@ -9667,6 +10102,11 @@
      "date": "2026-12-16",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S23a (last word at 17.84 of 18.0 s) and S24a (6.94 of 7.04 s): re-laid with --lead=0.1 --gap=0.12, last words now end at 17.1 and 6.5 s."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Voice-over: picture_fit.py --vo and vo_block.py\" (2026-12-18)"
     }
    ]
   },
@@ -9703,7 +10143,7 @@
    "stage": "edit",
    "rule": "When a cut is frozen or a clip is approved, keep its un-subtitled finished version too (copy tmp/<clip>_TV.mp4 trimmed like the clip to clips_clean/<clip>.mp4) and its .ass file: the edit recipe for TD Editor Studio (td_edit) needs every clip without burned subtitles plus the captions file, and a later re-finish of the same clip overwrites tmp/<clip>_TV.mp4.",
    "why": "Without them the recipe cannot be sent without rebuilding every approved clip from its raw take.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TRAKTOR_DE"
@@ -9714,6 +10154,11 @@
      "date": "2026-12-16",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE: the R45 trial re-finished S01 to S14 and overwrote the _TV files of the frozen v12 clips; at submission the final went up with its shot list, but the td_edit recipe could not be built from what was on disk."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Submitting to Command Center: td_upload_link and td_edit\" (2026-12-18)"
     }
    ]
   },
@@ -9722,7 +10167,7 @@
    "stage": "tools",
    "rule": "Print a td_task answer only through a filter that replaces every link (re.sub on https?://...) and hides the comfy part: its file, package and script addresses carry the person's task token. Walk the JSON by key names first, values second.",
    "why": "A plain dump of the task record put tokenised package and product links into the session log.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TRAKTOR_DE"
@@ -9733,6 +10178,11 @@
      "date": "2026-12-16",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE 2026-12-16: a field-by-field print of td_task for the submission rules showed the package and product download addresses unmasked in tool output (not in the chat, not in any file in the repo)."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"cc_comfy.py and Command Center jobs\" (2026-12-18)"
     }
    ]
   },
@@ -9741,7 +10191,7 @@
    "stage": "voices",
    "rule": "A picked library voice must be in the workspace before any take: check each with GET /v1/voices/<id> (400 voice_not_found means it is not), keep public_owner_id from the shared-voices answer when shortlisting, and after the editor's yes add it with POST /v1/voices/add/<public_owner_id>/<voice_id> and a new_name (free, the voice id stays the same). Adding changes the company's shared workspace, so ask once together with the first take's credits.",
    "why": "A take with a voice that is not in the workspace fails at recording time, and the owner id is not in the pool data unless it was kept.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -9752,6 +10202,11 @@
      "date": "2026-12-16",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN: 5 of the 6 picked voices answered voice_not_found; after the editor's 'dodaj' all five were added with 200 and answered GET 200 with unchanged ids; voice slots stayed at 115 of 30000."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Voice library and voice_studio.py\" (2026-12-18)"
     }
    ]
   },
@@ -9760,7 +10215,7 @@
    "stage": "dialogue",
    "rule": "After every take run scripts/take_squeak.py on it (with --ref, a calm sample of the same voice): it compares the heard words with the script and measures how the line is voiced by the periodicity of each frame, so it finds a whispered or breathy line (under 45 percent voiced), a real squeak (0.25 s or more of clearly periodic sound above 300 Hz for a man, 400 Hz for a woman) and a pitch more than 20 percent from the reference. Never judge a squeak from a pitch tracker's peaks alone: on breaths and whispers it reports a pitch at its own upper limit. Tags such as 'panicked, desperate, under his breath' give a whispered line on eleven_v3; plain tags ('low, alarmed', 'quiet, stunned', 'low, hurt, voice tight') keep the natural register. The editor still listens before the clip.",
    "why": "The video model copies a squeak or a whisper from the take into the clip, and the editor rejects squealing voices (L389); the words transcribe correctly either way, so the speech check does not catch it.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -9776,6 +10231,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN, 2026-12-17, correction of my own reading: the 'tones near 590 Hz' in the first takes of lines 1 and 3 were the pitch tracker's ceiling on breathy sound (they moved with fmax; frame periodicity 0.17 to 0.29, a voiced vowel is over 0.6). By periodicity the first takes of lines 1 and 3 pass; only line 2 was truly whispered (41 percent voiced, pitch 21 percent from Danny's preview). The re-records with plain tags all pass (65 to 69 percent voiced) and line 1 fell from 11.9 s to 8.0 s. voice_studio.py no longer hangs a limit on pitch peaks."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Takes: take_align.py, take_squeak.py, take_pitch.py\" (2026-12-18)"
     }
    ],
    "history": [
@@ -9835,7 +10295,7 @@
    "stage": "edit",
    "rule": "When the editor wants to correct the sound outside the session, hand over MP3s that decode to exactly the video's sample count (frames / 24 x 48000 at 48 kHz): the whole mix, and the voices, effects and music as three layers on the mix's own scale and timing. A corrected layer that comes back is checked against the old one (sample count, lag by cross-correlation, level, every script word still there) and then replaces only that layer: new voices plus the unchanged effects and music, one gain to -16 LUFS, the picture copied. A layer rebuilt from the edit's stems sits a few milliseconds off the encoded mix: measure the lag before computing any gain between them.",
    "why": "The editor fixed the voices himself and needed a file that drops under the picture without drifting; a 5 ms offset between my stems and the final made the first gain estimate 26 dB wrong.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_NAN_EN"
@@ -9851,6 +10311,11 @@
      "date": "2026-12-17",
      "ad": "",
      "text": "editor: odobreno! (video 10: the editor's cleaned voices with the unchanged effects and music, approved in Command Center on 2026-12-17)"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Outside cleaning (Auphonic): layers out and back\" (2026-12-18)"
     }
    ]
   },
@@ -9931,7 +10396,7 @@
    "stage": "edit",
    "rule": "After a word swap in a model-voiced clip, prove that nothing of the old word is left: separate the clip (demucs), subtract the new words and read the rest of the swapped window in 40 ms steps; it must sit at room level everywhere. Two places keep old sound: consonants (a 'kt', an 's') that the separation leaves in the room stem, and the last 60 ms of the old word after the patch's fade-out. Build the window from the room stem with the leaked stretch replaced by quiet room sound, plus only the new words, up to the next cut.",
    "why": "wordpatch_at.py lays the new word on the separated room stem and fades back to the original; both can carry the old word, and the speech gate does not hear it.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_TRAKTOR_DE"
@@ -9942,6 +10407,11 @@
      "date": "2026-12-17",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S11: after the first swap the editor still heard part of 'zwei Punkt null'; the room stem held the 'kt' of Punkt at -25 dB and the original returned for the end of 'null'. Rebuilt, the rest is -51 dB or lower and the recogniser no longer adds a sound to 'Coffee'."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Take swaps where no mouth is on screen: auto_swap.py, swap_audit.py, insert_word.py\" (2026-12-18)"
     }
    ]
   },
@@ -10177,7 +10647,7 @@
    "stage": "tools",
    "rule": "router.py report rewrites report.md from scratch with the cost report. Write the ad's own report (stage 10) to ad_report.md and append it to report.md after the LAST run of router.py report; never run router.py report again after that without appending it again.",
    "why": "The second run of the cost report wiped the whole ad report that had been appended after the first.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_TRAKTOR_DE",
@@ -10194,6 +10664,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN pilot S01 v3 (no rustle; the drone lifted one and two octaves, a synthesised heartbeat that quickens through the silent rows, clean booms): editor 2026-12-17: 'Potrdi pilot v3'."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"report.md and costs: router.py report, td_aicc_cost\" (2026-12-18)"
     }
    ]
   },
@@ -10269,7 +10744,7 @@
    "stage": "tools",
    "rule": "A Seedream 5.5 body through Command Center carries only prompt, image, size, watermark and output_format: sequential_image_generation (and its options) is refused for 5.5 with invalid_input ('parameter not supported by the current model'). After such a refusal move tmp/<clip>.cc.json aside before resending, or cc_comfy.py fetches the failed request again.",
    "why": "All five sheets of a batch were refused at once and the rerun would only refetch the failed requests.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -10280,6 +10755,11 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN batch_sheets1: 5 of 5 invalid_input with sequential_image_generation disabled; without it all 5 made at 9.07 credits each."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"cc_comfy.py and Command Center jobs\" (2026-12-18)"
     }
    ]
   },
@@ -10336,7 +10816,7 @@
    "stage": "edit",
    "rule": "A voice track the editor cleaned in an outside tool comes back with that tool's own additions (Auphonic free adds a spoken intro and outro: 8.08 s and 7.4 s on a 9:18 file, 3.44 s and 3.44 s on a 2:16 file). Find the start by cross-correlation with the file you sent (8 kHz for the coarse lag, 48 kHz around it for the sample), check the lag at a dozen points along the file (C20: constant to the sample, no drift), compare the speech level with the track it joins (one gain, here +0.4 dB) and cut off only the additions.",
    "why": "A file laid in from 0 would put every voice 8 s late; trimming by ear risks cutting the first or last line.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_LEITER_DE"
@@ -10347,6 +10827,11 @@
      "date": "2026-12-17",
      "ad": "C20_LEITER_DE",
      "text": "C20_LEITER_DE v4: glasovi_cleaned.mp3 573.14 s against 557.71 s, offset 8.0806 s at 2, 200 and 500 s (corr 0.91 to 0.93); cut parts 'Free Audio Post Production by auphonic.com' and 'Auphonic. Sounds good.'"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Outside cleaning (Auphonic): layers out and back\" (2026-12-18)"
     }
    ],
    "history": [
@@ -10358,7 +10843,7 @@
    "stage": "edit",
    "rule": "Footsteps on a ladder or stairs are timed from the picture, not by ear: track the vertical centre of the person's clothing (a colour mask, 24 fps), each step down is a downward burst that stops, and the step lands where it stops; cut single hits from one ElevenLabs sound of several separate steps (peaks of 10 ms levels), lay each with its peak on its landing, a slip and landing as its own sound, about 19 dB under the voice peaks.",
    "why": "Steps laid by ear or at even intervals run against the body's movement, and full-level effects cover the dialogue on the ladder.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_LEITER_DE"
@@ -10369,6 +10854,11 @@
      "date": "2026-12-17",
      "ad": "C20_LEITER_DE",
      "text": "C20_LEITER_DE v5 I1a: landings at 2.27, 3.15, 3.78, 4.24 s from the green jacket's centre, slip 6.66 s and landing 7.02 s; editor asked for steps that follow the rungs and stay quiet under the dialogue"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Room tone and footsteps: el_sfx.py sounds\" (2026-12-18)"
     }
    ]
   },
@@ -10377,7 +10867,7 @@
    "stage": "edit",
    "rule": "The final loudness of a clip mix is set with ONE fixed gain measured on the whole mix (ebur128, then volume and a limiter), never with one-pass loudnorm: that filter is dynamic and lifts every stretch without voice (an opening before the first line, a silent reaction) up to the level of the lines. mix_bed.py does this itself now; leave the limiter at -1.8 dB so the AAC peak stays under -1.5 dB. Then read the level per half second: the bed in the silent stretches about 10 to 15 dB under the lines, as in the approved pilot.",
    "why": "A loud bed in a voiceless opening reads as noise and buries the first line; the editor approved the pilot with quiet gaps.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -10388,6 +10878,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S03a: a 3 s opening without voice came out at -16 dB, as loud as the lines (-13 LUFS for the clip); with the fixed gain the opening sits at -22 to -26 dB, the lines at -11 to -16 dB, -16.2 LUFS, peak -1.5 dB. The pilot S01 v3 the editor approved has its silent tense rows at -18 to -27 dB."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Music and stings: mix_bed.py and mix_cut.py\" (2026-12-18)"
     }
    ]
   },
@@ -10515,7 +11010,7 @@
    "stage": "prompts",
    "rule": "On HappyWan the second speaker's first word lands about 2.3 to 2.5 s after the cut to him, whatever lead the audio and the row give: place his line in Audio 1 about 2.2 s after the cut (the heard start is then about 0.4 s late, like the first speaker's), end his row 1 s after the planned last word, and start the reaction row there. A pause inside his line grows by about 1.2 s: cut the pause in the line's audio to about 0.7 s when 2 s is wanted on screen. The silence before his first word is cut in the edit at the shot change, leaving about 1 s.",
    "why": "The cut times hold within 0.1 s but speech does not; a reaction row placed by the audio times starts 2 s late or the hit word runs over it.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 6,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -10551,6 +11046,11 @@
      "date": "2026-12-18",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN L04b_t1, 2026-12-18: the same lag for the SAME speaker after a silent opening shot: line 22 written at 03.80 (0.8 s after the cut to SETUP N at 03.00) was spoken from 5.38 s (2.38 s after the cut). The later cuts came at their written times (16.46, 21.67), so the line ran 1.6 s behind the shot list and 'through the night' fell 0.6 s into the next shot over a broad smile: after a silent shot, write the line at the cut + 2.2 s and time every later cut of the clip on the late line."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 2 (HappyWan), 2026-12-18"
     }
    ]
   },
@@ -10559,7 +11059,7 @@
    "stage": "qa",
    "rule": "Before changing the tone of a HappyWan voice, measure it on VOWEL frames only with scripts/voice_balance.py (loud frames whose 100 Hz-1 kHz energy is 10 dB or more above 4-12 kHz) against the clips the editor approved: a line full of s and sh sounds reads 10 to 20 dB brighter than the same voice on other words, and a shelf chosen from an all-frames number makes one clip sharp and another dull. Move a speaker's span with one shelf (ffmpeg treble, enable='between(t,a,b)') only when the vowels differ by 5 dB or more; on this ad's six clips they never did (Sarah 3.5-8 kHz -20 to -29 dB, James -17 to -23 dB under 0.5-1 kHz), so no clip needs a shelf. Keep the ad's vowel values in plan.json.",
    "why": "The editor hears a voice that changes colour between two clips of one scene as another microphone.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -10575,6 +11075,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN: my first version of this lesson was wrong. S03b went out with Sarah -5 dB and James +8 dB above 3.5 kHz from an all-frames measurement; S03d ('She's older than me, Sarah') then read 21 dB brighter after a +7 dB shelf because its s sounds took over the loud frames. On vowels all clips already matched; S03b was rebuilt without shelves and sent again."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Voice tone across clips: voice_balance.py and EQ\" (2026-12-18)"
     }
    ],
    "history": [
@@ -10586,7 +11091,7 @@
    "stage": "qa",
    "rule": "A small light the model adds beside a prop (a fairy-light dot on the stairs next to the present) is removed in the un-subtitled _TV file by following its bright core from a known frame (the brightest pixel in a 6 px window, frame by frame) and inpainting a 20 px disc cut off on the prop's side; a colour or contrast mask over the area smudges the prop's edge and ribbon. In the next prompts say what the background holds and where the only warm light is ('the staircase is bare: carpet, spindles and handrail only; the one warm light is the glow behind the door glass'). Subtitles: a line with a pause before its hit word gets one caption per part, so the hit word is not on screen before it is spoken.",
    "why": "The first approved clip of the place had no such light; a new light source between two clips is a continuity fault.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -10607,6 +11112,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S04b: the recogniser put the verdict in one caption 'We smile, and the day after, you're gone.' from 8.26 s although 'and the day after' starts 1.5 s later; split into two captions."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Retouch: bag_fix.py, match_luma.py, keyed fills\" (2026-12-18)"
     }
    ]
   },
@@ -10689,7 +11199,7 @@
    "stage": "tools",
    "rule": "Never pip install deepfilternet (or another package that pins numpy below 2) in the ad environment: it downgrades numpy and breaks librosa, which take_pitch, voice_studio and the checks need. If it happened: pip install --break-system-packages 'numpy>=2.3' and uninstall the package.",
    "why": "A free local voice cleaner test left every librosa-based check broken until numpy was restored.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -10700,6 +11210,11 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN: deepfilternet 0.5.6 installed numpy 1.26.4; librosa 1.1.0 needs numpy>=2.3; restored to 2.5.5."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Cloud session and packages\" (2026-12-18)"
     }
    ]
   },
@@ -10845,7 +11360,7 @@
    "stage": "edit",
    "rule": "When the editor rejects one speaker's voice after clips are finished, replace only that speaker's own shots, never the whole clips: one priced batch of one-shot patches, each opening exactly on a frame of the old shot (taken from the un-subtitled _TV file after any headroom fix) with a mid-shot frame of it as a second reference, the new library voice's preview as his identity sample, his line from a new dialogue take placed 1.2 s in and the clip ceil(5.4 + line length) seconds long. Silence the cleaned patch voice outside his words, then scripts/swap_shot.py puts the patch in place of the old shot by frames (pre and post margins around his words), matches his word level to the old shot's, splices the clip's approved bed on the same time map and maps the stings. The other speaker's approved shots, voice and subtitles stay untouched. Take the first and last word from the cleaned voice's own onset, not from the recogniser: its first-word start came 0.4 to 1.3 s early in five of seven patches.",
    "why": "Regenerating whole clips for one voice would put every approved performance of the other speaker at risk and cost two to three times as much.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -10856,6 +11371,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN, 2026-12-17: seven patches (57 s, 2.85 USD, about 1,500 ElevenLabs credits) all right on the first take: every word, one shot each, framing, light and background matching the old shots at every join; the clips came out 0.3 to 1.3 s shorter or longer, no shot under 12 frames, all at -16.0 to -16.8 LUFS."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"swap_shot.py: recasting one speaker\" (2026-12-18)"
     }
    ]
   },
@@ -10941,7 +11461,7 @@
    "stage": "tools",
    "rule": "voice_iso.py now recognises its cached isolation by a hash of the clip's sound, not by the file size: a regenerated take of the same length has the same size, and the size key laid the old take's cleaned voice under the new picture without any warning. After any finish of a new take, check that the cleaned voice belongs to it (envelope correlation of tmp/iso/<id>_voice.wav with the raw clip near 1).",
    "why": "A finished clip with the previous take's voice is out of lip sync and would have been shown as the new pilot.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -10952,6 +11472,11 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S01_t2: the cleaned voice correlated 0.74 with t1 and 0.37 with t2; after the fix 0.99 with t2 and the speech check passed."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"voice_iso.py: isolation and mutes\" (2026-12-18)"
     }
    ]
   },
@@ -11080,7 +11605,7 @@
    "stage": "costs",
    "rule": "A silent HappyWan clip (sound off, no audio) is billed the same 10.55 credits a second as one with sound: price silent inserts and flashbacks like spoken clips.",
    "why": "Planning silent clips as a saving is wrong on this model.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -11091,6 +11616,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S05b: 13 s with sound off billed 137.15 credits, exactly 13 x 10.55."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/models.md section 2 (HappyWan), 2026-12-18"
     }
    ]
   },
@@ -11152,7 +11682,7 @@
    "stage": "qa",
    "rule": "Check the lip-sync of every spoken clip before it is shown, and again in the joined scene file: scripts/lip_offset.py <clip> <cleaned voice> <spans> correlates the mouth opening with the voice; on clips the editor approved r was 0.5 to 0.76 (S03b, S05e). A stretch at 0.3 or less is looked at frame by frame with scripts/mouth_sheet.py and step 0.083 (every second frame, the voice level under each): does the mouth open on each word onset and close in each pause? The per-span lag of short emotional lines scatters by up to 600 ms even when the picture is right, so it is never read alone. Each clip's own finishing does not move the voice (0 to 5 ms at every step), but the join can (L457): a scene that looks off is measured clip by clip in the joined file (scene_check.py seq prints each clip's offset) before the model is blamed. HappyWan spoke a 6.5 s line with long stammer pauses in 4.4 s and its lips stopped following (S05a, r=0.21); write 'speaks at exactly the pace of @audio1, with every pause' and keep stammer pauses short in the audio.",
    "why": "The editor saw broken lip-sync that the speech and subtitle checks do not catch.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -11163,6 +11693,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN kitchen v1: S05a r=0.21, S05c 0.15, S05d 0.28 (looked right on the mouth sheet), S05e 0.76; approved S03b 0.75, S04b 0.59."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Lip-sync: lip_offset.py and mouth_sheet.py\" (2026-12-18)"
     }
    ],
    "history": [
@@ -11204,7 +11739,7 @@
    "stage": "tools",
    "rule": "Never give faster-whisper the script text as initial_prompt when checking a take or a line: it treats the prompt as words already spoken and transcribes only what seems to follow, so complete lines read as cut at the start. Check without a prompt, and judge a line's first word by the energy onset of the take.",
    "why": "A check with the script as prompt flagged 12 complete line files as cut; only one was really cut.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -11215,6 +11750,11 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN takes/lines: with initial_prompt 12 suspects, without it 1 (line 16, 'Oliver!' lost because the take alignment put the line start 0.5 s late; the shout began at 51.38 s, the cut at 51.76 s)."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Whisper and transcripts\" (2026-12-18)"
     }
    ]
   },
@@ -11373,7 +11913,7 @@
    "stage": "edit",
    "rule": "Never join clips with ffmpeg's concat demuxer (-f concat) when their sound differs in sample rate or channels: a 44.1 kHz part (a silent picture given anullsrc=r=44100) among 48 kHz clips is decoded as 48 kHz, its sound shrinks by 8 percent, and every clip after it speaks early by 8 percent of that part's length, although each clip on its own is in sync. Join scene sequences with scene_check.py seq (every part cut to its whole frames, its sound resampled to 48 kHz, and each clip's sound and picture offset in the joined file printed; a trimmed part is given as <id>=<file.mp4>) and rough cuts with roughcut.py (assemble_sync.py decodes every clip's sound at 48 kHz and places it by its frames). A join of your own gives every part the same sound (-ar 48000) and is checked the same way: under 40 ms and 0 frames at every clip, not only the first.",
    "why": "The editor saw Sarah's voice ahead of her lips from the present-on-table shot on (kitchen v2, and kitchen v1 'lipsync ni usklajen'), and I first looked for the cause in the model's lip-sync and in the voice-over; every finishing step of every clip was in sync (sound 0-1 ms, picture 0 frames), only the join moved the sound.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -11389,6 +11929,11 @@
      "date": "2026-12-18",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN kitchen v1 had the same fault (S05b_edit at 44.1 kHz between 48 kHz clips), so the editor's first 'lipsync ni usklajen' was partly this join. Kitchen v3, the same parts joined frame-exact at 48 kHz: every clip +0 ms and 0 frames before the mix, +10 ms after mix_bed and the limiter; editor's v2 complaint 'Sarah govori v kadru, ampak njen glas je zamaknjen glede na premikanje ustnic' answered without any generation."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Edit lists and joins: assemble_sync.py, roughcut.py, scene_check.py seq\" (2026-12-18)"
     }
    ],
    "history": [
@@ -11453,7 +11998,7 @@
    "stage": "edit",
    "rule": "A room tone from ElevenLabs (el_sfx.py) is high-passed at 80 Hz (4 poles) before it is levelled: a 'quiet kitchen' tone came out with 72 percent of its energy under 40 Hz, rumble that no phone plays, that inflated its level and cost 0.4 dB of peak headroom (the mix peaked at -1.2 dBFS). Then set it 25 LU (quiet room) to 22 LU (street, cafe) under the scene's voice track in LUFS, loop it with 1.5 s crossfades, lay it clean as a mix_bed.py sting at 0 dB (a bed that is never ducked), and only under the place's own shots: out over 0.5 s at a cut to a flashback or another place, back in with the shot that returns. mix_bed.py's 'at least n dB under the voice' line then counts music, stings and room tone together: read the music alone from a run without them (at least 15 dB).",
    "why": "The new rule asks every scene for the place's bed (R45, process.md 7 Levels); without the high-pass the inaudible rumble would set the level and the peak, and the editor reviews on headphones, where rumble reads as pressure, not as a room.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -11464,6 +12009,11 @@
      "date": "2026-12-18",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN kitchen v4: raw room tone -46.4 LUFS, peak -30.8, 72 percent under 40 Hz; high-passed it measured -55.0 LUFS and was lifted 11.6 dB to -43.5 against the voice at -18.4; mix -16.4 LUFS, peak -1.8 with the usual limiter, dead air 0.4 -> 0.0 percent, the silent reveal unchanged (32.5 percent 200 Hz-2 kHz, 0.01 percent above 2 kHz), the quiet ends 0.14-0.31 percent above 2 kHz; the bed line read 14.9 dB (11.2 before the high-pass) with the music alone at 15.9."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Room tone and footsteps: el_sfx.py sounds\" (2026-12-18)"
     }
    ]
   },
@@ -11472,7 +12022,7 @@
    "stage": "tools",
    "rule": "Never take Whisper's text on a sound effect, a bed or music as words: the small model writes 'Thanks for watching!', 'Thank you.' or 'Music' on almost any non-speech sound. Check a generated effect for real speech by its spectrum and by listening (voiced harmonics between 100 and 300 Hz with formants), and check a bed for music by its chroma (the strongest pitch class under about 0.2 of a frame's chroma energy means no tune) and its spectrogram (no sustained horizontal lines).",
    "why": "A check that trusts the transcript would reject every clean effect as 'speech' and a plain traffic rumble as music.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -11483,6 +12033,11 @@
      "date": "2026-12-18",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN sfx: Whisper heard 'Thanks for watching!' on six of nine foley and 'Music' on the street bed; the bed's chroma share was 0.12 and its spectrogram showed only low traffic rumble and one passing car (harmonics between 15 and 19 s)."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "retired: moved into reference/tools.md, section \"Whisper and transcripts\" (2026-12-18)"
     }
    ]
   },
