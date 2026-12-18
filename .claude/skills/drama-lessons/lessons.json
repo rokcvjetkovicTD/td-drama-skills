@@ -1,5 +1,5 @@
 {
- "next_id": 477,
+ "next_id": 478,
  "lessons": [
   {
    "id": 1,
@@ -11779,6 +11779,25 @@
   },
   {
    "id": 476,
+   "stage": "dialogue",
+   "rule": "A multi-line ElevenLabs take (text-to-dialogue) can drop a whole short line while its voice segment is still there, holding only silence: before cutting a take into lines, transcribe the cleaned take with word times and match every script line in order; a line with no words in its place is re-recorded alone (pad it to 5 s before voice isolation, which refuses anything under 4.6 s). Whisper may also repeat earlier words at the very end of a take with zero-length times: ignore words whose start equals their end.",
+   "why": "A dropped line cut by its voice segment becomes a silent file that the clip plan then treats as spoken; the lip sync and the subtitles go wrong in the clip.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN L04 take of James's lines with Arthur, 2026-12-18: line 96 'Let me get that.' had its voice segment 6.24-7.76 s but no words between 6.72 and 8.00 s; re-recorded alone (90 credits) it came back complete; Whisper medium listed 'You look, front row, Emma, ten seconds, don't move' again at 19.42-19.46 s."
+    }
+   ]
+  },
+  {
+   "id": 477,
    "stage": "scenes",
    "rule": "A passage of time works as one silent HappyWan clip of about 10 s: five rows in one place (an insert of the ritual, her face, a second insert, the same face setup again, then a wide to end on), each row naming its morning and its light (grey, a pale sun, warm low sun), the wardrobe changed only in the last row, the change in her face named as 'a little fresher' rather than shown side by side. Put a light glare on the cut into the montage and on the cut out of it.",
    "why": "A montage made of separate generations costs more and drifts in light and face from clip to clip; one generation keeps the place and the person the same while the light and the mood move.",
