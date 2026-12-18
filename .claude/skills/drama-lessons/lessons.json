@@ -1,5 +1,5 @@
 {
- "next_id": 454,
+ "next_id": 456,
  "lessons": [
   {
    "id": 1,
@@ -8834,38 +8834,6 @@
    ]
   },
   {
-   "id": 368,
-   "stage": "edit",
-   "rule": "After voice isolation, check clip by clip which actions really lost their sound before adding any effect: play the finished clip (or measure the isolated track at the action's moment) and add a spot effect only where it is silent. Loud actions (a bench crack, a clap, a cup set down) often survive the isolation; soft ones (a door, slippers on a floor, a blanket) and everything in a clip that is finished as picture plus dry voice-over do not. Make the missing ones with drama-ad's el_sfx.py with a concrete description, lay each hit on the picture's own moment (frames with burned-in times), set the level in the edit list, and judge it inside the full cut, never in a one-clip review cut. Never add a whole effects pass to clips the editor has not named.",
-   "why": "A clean voice over a silent picture of a door opening and a man walking reads as broken sound; the editor heard it at once.",
-   "status": "candidate",
-   "seen": 3,
-   "ads": [
-    "C20_TRAKTOR_DE"
-   ],
-   "created": "2026-12-16",
-   "evidence": [
-    {
-     "date": "2026-12-16",
-     "ad": "C20_TRAKTOR_DE",
-     "text": "C20_TRAKTOR_DE S14 in rough cut v13: editor: 'top glas ampak manjkajo naravni zvocni efekti vrat in hoje na zacetku'. Door, five steps on the footfalls 0.50-1.83 s and a blanket rustle laid as edl spots at -20, -22 and -27 dB; the first steps effect had one clear step in 2 s, the second (detailed wording, prompt influence 0.75) five."
-    },
-    {
-     "date": "2026-12-16",
-     "ad": "C20_TRAKTOR_DE",
-     "text": "C20_TRAKTOR_DE rough cut v15 (editor: 'da, naredi zvocne ucinke se za vse ostale klipe'): 27 spots on 14 clips; 14 effects made with el_sfx.py (about 24 s of sound) plus three library files. Moments read from 8 to 10 fps frame strips with burned-in times; the clip's discarded sound minus the isolated voice (tmp/fx_onsets.py) helps only in voice-over clips, in dialogue clips it is full of voice leftovers. A two-part hit (bench crack, then the landing) is cut into its parts and each laid on its own frame. In the hall the crowd bed (-22 dB) covers steps at -20 dB, as in a real room."
-    },
-    {
-     "date": "2026-12-16",
-     "ad": "C20_TRAKTOR_DE",
-     "text": "C20_TRAKTOR_DE rough cut v15: I added 21 more effects to the other 12 clips; editor: 'pusti samo dodane ucinke v S13 in S14, ostali so bili dodani ze iz strani wana'. v16 keeps the four spots of S13 and S14 only; the rest (in tmp/edl_v15_all_spots.json) is out."
-    }
-   ],
-   "history": [
-    "After voice isolation every action that makes a sound needs its spot effect back before the clip is shown: doors, footsteps, a blanket, a cloth on glass (the clip's own effects go out with its sound). Make each with drama-ad's el_sfx.py with a concrete description ('a man walks five slow steps across a wooden parquet floor in soft house shoes, each step clearly heard'), find the single hits in the file by their level peaks and lay each one on the picture's own moment (footfalls read from 6 fps frames), then set the level in the edit list. Judge the level inside the full cut: a one-clip review cut is pumped up by the loudness step and shows effects as loud as a whisper."
-   ]
-  },
-  {
    "id": 369,
    "stage": "prompts",
    "rule": "A voice-over line passed inside a HappyWan clip's reference audio gets lip-synced onto the person in frame, whatever the prompt says ('does NOT move her mouth'): put voice-over lines in a silent clip (or a row where her mouth is hidden) and lay the take in the edit.",
@@ -9751,25 +9719,6 @@
    ]
   },
   {
-   "id": 410,
-   "stage": "edit",
-   "rule": "Tension is made with clean pitched sound, never with noise: in a tense moment (a reveal, a silent reaction, a held look) lay no rustle, hiss, air, paper, cloth or other noise-like effect, even when the picture shows the action. Use a heartbeat, a held low tone and a clean boom, and lift them into the range a phone plays. Measure the tense stretch of the mix before it goes out: next to nothing above 2 kHz and at least a third of the energy between 200 Hz and 2 kHz; a drone or boom that sits under 200 Hz is silent on a phone and leaves the noise as the only thing heard.",
-   "why": "A paper-rustle effect under a silent reaction read to the editor as hiss, and because the drone under it was all below 200 Hz the rustle was the loudest audible layer of the tense moment.",
-   "status": "confirmed",
-   "seen": 1,
-   "ads": [
-    "C20_GIFTTAG_EN"
-   ],
-   "created": "2026-12-17",
-   "evidence": [
-    {
-     "date": "2026-12-17",
-     "ad": "C20_GIFTTAG_EN",
-     "text": "C20_GIFTTAG_EN pilot S01 v2: editor 2026-12-17: 'šumenje v napetih trenutkih mi ni všeč. Zamenjaj ga z drugim zvokom, ki bo poudaril napetost brez šumenja.' Measured in the tense rows (9.3 to 15.1 s): 96.7 percent of the energy under 200 Hz, the paper rustle with 80 percent of its energy above 2 kHz. v3: rustle removed, the drone lifted one and two octaves, a synthesised heartbeat and clean booms: 64 percent between 200 Hz and 2 kHz, 0.01 percent above 2 kHz, the words unchanged. The editor's verdict on v3 is still open."
-    }
-   ]
-  },
-  {
    "id": 411,
    "stage": "scenes",
    "rule": "Join scenes with a cinematic transition planned at stage 1 (a match cut on an action that crosses into the next place, a cut through a closing and opening door, a dip to black with a title card, a dissolve through out-of-focus lights), each with a whoosh or sting, and keep the shots that make up one action continuous: a clip that continues an action starts on the last frame of the clip before, with the same screen side, eyeline, prop in the same hand and the same stage of the movement.",
@@ -10157,33 +10106,6 @@
    ]
   },
   {
-   "id": 427,
-   "stage": "costs",
-   "rule": "The ElevenLabs workspace counter is shared by the team: a reading before and after a step shows our use only while nobody else generates. Quote from the price list (eleven_v3 takes 0.5 credit per character, voice isolation 1,000 credits per minute of audio), read the counter before and after every batch, and report the difference as an upper bound, saying that it is shared; never turn one large reading into a new price.",
-   "why": "Three quotes in a row were three to four times too low.",
-   "status": "candidate",
-   "seen": 2,
-   "ads": [
-    "C20_GIFTTAG_EN"
-   ],
-   "created": "2026-12-17",
-   "evidence": [
-    {
-     "date": "2026-12-17",
-     "ad": "C20_GIFTTAG_EN",
-     "text": "C20_GIFTTAG_EN: S03a 12 s about 860 credits, S03b 18 s 803, the batch S03c, S03d, S03e, S04a (66 s) 4,871; quoted 300, 300 and 1,100."
-    },
-    {
-     "date": "2026-12-17",
-     "ad": "C20_GIFTTAG_EN",
-     "text": "C20_GIFTTAG_EN: my first version of this lesson (75 credits per second of isolation) was wrong. Three readings during the afternoon were three to four times the quote (860, 803 and 4,871 credits), but a quiet reading in the evening gave 269 credits for a 190-character take plus 11 s of isolation, exactly the price list. The large readings held other people's use."
-    }
-   ],
-   "history": [
-    "ElevenLabs voice isolation moved the workspace counter by about 45 to 75 credits per second of clip in three measurements, not the 1,000 credits a minute (17 a second) quoted before: quote 75 credits per second of clip for the cleaning step, read the counter before and after every batch and tell the editor the difference, saying that the counter is shared by the team."
-   ]
-  },
-  {
    "id": 428,
    "stage": "voices",
    "rule": "In an ad for a named accent (UK) never let HappyWan choose a speaker's voice. With no identity sample at the first appearance the model invents the voice, its age and its pronunciation, and the route then hands that invented voice to every later clip as the speaker's sample: the library voice we cast is heard nowhere, it only drives words, timing and emotion. So: give every speaker a 2 to 8 s clean sample of the cast library voice from the first clip on; cast a man of fifty from voices whose description names where the speaker is from (South of England, Southern Standard British) and whose preview pitch is about 85 to 110 Hz; and in the voice test ask the editor about EACH speaker by name on three points: accent, age, closeness. A test approved for closeness says nothing about accent. When a voice is changed after clips exist, patch that speaker's own shots (his singles) with the new voice; the other speaker's approved shots stay.",
@@ -10353,11 +10275,10 @@
    "stage": "edit",
    "rule": "When the editor rejects one speaker's voice after clips are finished, replace only that speaker's own shots, never the whole clips: one priced batch of one-shot patches, each opening exactly on a frame of the old shot (taken from the un-subtitled _TV file after any headroom fix) with a mid-shot frame of it as a second reference, the new library voice's preview as his identity sample, his line from a new dialogue take placed 1.2 s in and the clip ceil(5.4 + line length) seconds long. Silence the cleaned patch voice outside his words, then scripts/swap_shot.py puts the patch in place of the old shot by frames (pre and post margins around his words), matches his word level to the old shot's, splices the clip's approved bed on the same time map and maps the stings. The other speaker's approved shots, voice and subtitles stay untouched. Take the first and last word from the cleaned voice's own onset, not from the recogniser: its first-word start came 0.4 to 1.3 s early in five of seven patches.",
    "why": "Regenerating whole clips for one voice would put every approved performance of the other speaker at risk and cost two to three times as much.",
-   "status": "confirmed",
-   "seen": 2,
+   "status": "candidate",
+   "seen": 1,
    "ads": [
-    "C20_GIFTTAG_EN",
-    "C20_NEIGHBOUR_EN"
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-17",
    "evidence": [
@@ -10365,11 +10286,6 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN, 2026-12-17: seven patches (57 s, 2.85 USD, about 1,500 ElevenLabs credits) all right on the first take: every word, one shot each, framing, light and background matching the old shots at every join; the clips came out 0.3 to 1.3 s shorter or longer, no shot under 12 frames, all at -16.0 to -16.8 LUFS."
-    },
-    {
-     "date": "2026-12-17",
-     "ad": "C20_NEIGHBOUR_EN",
-     "text": "C20_NEIGHBOUR_EN S01_t4 approved by the editor ('Pilot OK') after the street was rebuilt in Blender with a fixed ladder, tree, wall and open gate, a setup still per shot and the action path planned on the map"
     }
    ]
   },
@@ -10417,7 +10333,7 @@
    "rule": "Build every location as a Blender set, exteriors included, so that space, eyelines and continuity are fixed before any clip (editor 2026-12-17). For an exterior: lay out the whole place (both sides of a street, the vehicle, the ladder) in blender_set.py with interior false and open walls, give every setup cam and aim by hand, keep all cameras of a conversation on one side of the line, draw a top-down map with the cameras for the editor, then make each shot's 9:16 photoreal still as a Seedream image with the empty blockout as image 1 (camera, perspective, positions) and the approved location stills as the look, and pass that still as the place of its shot in the clip prompt.",
    "why": "The pilot made from location stills alone mixed up the street: the eyeline from the ladder pointed away from the van, the van moved to the wrong kerb and the box jumped back into the giver's hands.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -10427,6 +10343,11 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S01_t1 -> street set L01/L01h; editor: 'pazi na pravilno razumevanje prostora in likov, uporabi blender za popolne kadre in kontinuiteto'; 5 of 6 setup stills came back right on the first take (the sixth had people because its prompt mentioned them, L419)."
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S01_t4 approved by the editor ('Pilot OK') after the street was rebuilt in Blender with a fixed ladder, tree, wall and open gate, a setup still per shot and the action path planned on the map"
     }
    ]
   },
@@ -10454,11 +10375,10 @@
    "stage": "locations",
    "rule": "In a kitchen or bathroom still write 'no scales' and name what stands on each worktop: Seedream adds small dark devices on empty worktop ends, and a flat dark square on a worktop can read as kitchen scales, which Meta treats as body focus in a weight-loss ad.",
    "why": "A scale in the background of a weight-loss ad is a Meta policy risk that nobody asked for.",
-   "status": "confirmed",
-   "seen": 2,
+   "status": "candidate",
+   "seen": 1,
    "ads": [
-    "C20_GIFTTAG_EN",
-    "C20_NEIGHBOUR_EN"
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-17",
    "evidence": [
@@ -10466,24 +10386,18 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN L03 kitchen master: a flat dark device at the left end of the oak worktop; the next two stills, with the worktop's objects named and 'no dark device, no scales', came out without it."
-    },
-    {
-     "date": "2026-12-17",
-     "ad": "C20_NEIGHBOUR_EN",
-     "text": "C20_NEIGHBOUR_EN S01_t4: with the gate standing open in the place still (an edit of the approved still) and the shot cut as James reaches the gateway, he walked through the gate instead of over the wall; t3 with a closed gate and 'pulls it open' had him step past the closed gate"
     }
    ]
   },
   {
    "id": 442,
    "stage": "locations",
-   "rule": "Name what is inside every cupboard, shelf or fridge that opens on screen: plain packages, boxes and tins in soft pastel colours (pale pink, mint green, powder blue, ivory, lilac) with no writing, no pictures and no labels (the editor's choice, 2026-12-17), and add to RULES that no packaging with printed words or pictures appears anywhere: a location still with closed doors tells the model nothing about what is inside, and it fills open cupboards with branded groceries with readable names. A label that got in is never blurred or painted out: the clip is regenerated with the contents named (priced and asked); the editor rejects blurred cupboards.",
+   "rule": "Every set piece a character uses (a ladder, a tree, a garden wall, a gate) gets one fixed position, size and orientation in the Blender set, measured from the approved location still, and the same in every shot: the ladder leans on the same side of the same trunk, the tree keeps its height, the wall its height with a real gate or path for the way out. Plan the action through the set before any prompt: where the person stands on it, what they can see from there without an obstacle in between, and the whole path down and out (stepping off onto the ground, through the gate), shown on screen when the script implies it. Check each shot's still against the others for these pieces before generating.",
    "why": "A pilot where the ladder turned from the street to the house between shots, the tree shrank, James looked through the tree and walked over a wall of the wrong height was rejected as completely wrong.",
    "status": "confirmed",
    "seen": 2,
    "ads": [
-    "C20_NEIGHBOUR_EN",
-    "C20_GIFTTAG_EN"
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-17",
    "evidence": [
@@ -10491,6 +10405,31 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S01_t2, editor 2026-12-17: 'Pilot S01_t2 je popolnoma zgrešen. Lestev je najprej obrnjena proti ulici ... potem pa je kar obrnjena proti hiši. Sploh ne vidimo, kako stopi z lestve. Pri sestopu gre kar čez zid, ki je napačne višine, drevo pa je manjše kot v prvotnem kadru.'"
+    },
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S01_t4: with the gate standing open in the place still (an edit of the approved still) and the shot cut as James reaches the gateway, he walked through the gate instead of over the wall; t3 with a closed gate and 'pulls it open' had him step past the closed gate"
+    }
+   ],
+   "history": []
+  },
+  {
+   "id": 443,
+   "stage": "locations",
+   "rule": "Name what is inside every cupboard, shelf or fridge that opens on screen: plain packages, boxes and tins in soft pastel colours (pale pink, mint green, powder blue, ivory, lilac) with no writing, no pictures and no labels (the editor's choice, 2026-12-17), and add to RULES that no packaging with printed words or pictures appears anywhere: a location still with closed doors tells the model nothing about what is inside, and it fills open cupboards with branded groceries with readable names. A label that got in is never blurred or painted out: the clip is regenerated with the contents named (priced and asked); the editor rejects blurred cupboards.",
+   "why": "A real brand name in the picture is a legal and Meta risk, and our ads show no brand but ours.",
+   "status": "confirmed",
+   "seen": 2,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S05a: the open wall cupboard held a yellow 'Free From Flapjack' bag and a red-labelled jar for 4 s; blurred in 117 frames. S05c to S05e, made after adding the plain contents to BACKGROUNDS and RULES, showed none."
     },
     {
      "date": "2026-12-17",
@@ -10504,35 +10443,13 @@
     }
    ],
    "history": [
-    "Every set piece a character uses (a ladder, a tree, a garden wall, a gate) gets one fixed position, size and orientation in the Blender set, measured from the approved location still, and the same in every shot: the ladder leans on the same side of the same trunk, the tree keeps its height, the wall its height with a real gate or path for the way out. Plan the action through the set before any prompt: where the person stands on it, what they can see from there without an obstacle in between, and the whole path down and out (stepping off onto the ground, through the gate), shown on screen when the script implies it. Check each shot's still against the others for these pieces before generating."
-   ]
-  },
-  {
-   "id": 443,
-   "stage": "prompts",
-   "rule": "After a story object changes state (a present unwrapped, a glass emptied, a ring taken off), no reference passed to a later clip may still show the old state: the location still with the wrapped present on the table brought the present back in the close shot after it had been torn open. Pass a frame from the clip after the change (an insert of the table as it is now, the person's last approved angle), never the still with the old state, and write the new state in KEY PROP (the table holds only the cup and the pouch; nothing gold anywhere). A prop that came back is not painted out: the editor sees the smear; regenerate the clip (priced). Write every state change into plan.json 'continuity' in preflight's format ({who, from, until, text}) so preflight restates it.",
-   "why": "A real brand name in the picture is a legal and Meta risk, and our ads show no brand but ours.",
-   "status": "candidate",
-   "seen": 1,
-   "ads": [
-    "C20_GIFTTAG_EN"
-   ],
-   "created": "2026-12-17",
-   "evidence": [
-    {
-     "date": "2026-12-17",
-     "ad": "C20_GIFTTAG_EN",
-     "text": "C20_GIFTTAG_EN S05a: the open wall cupboard held a yellow 'Free From Flapjack' bag and a red-labelled jar for 4 s; blurred in 117 frames. S05c to S05e, made after adding the plain contents to BACKGROUNDS and RULES, showed none."
-    }
-   ],
-   "history": [
     "Name what is inside every cupboard, shelf or fridge that opens on screen, as plain and unlabelled ('inside every open cupboard only plain unlabelled glass jars of pasta, rice and oats and plain white tins without labels'), and add to RULES that no packaging with printed words or pictures appears anywhere: a location still with closed doors tells the model nothing about what is inside, and it fills open cupboards with branded groceries with readable names. A label that got in is blurred in the edit by its saturation inside the cupboard region (tmp/label_blur.py in C20_GIFTTAG_EN), never left in."
    ]
   },
   {
    "id": 444,
    "stage": "prompts",
-   "rule": "After a story object changes state (a present unwrapped, a glass emptied, a ring taken off), no reference passed to a later clip may still show the old state: the location still with the wrapped present on the table brought the present back in the close shot after it had been torn open. Pass a frame from the clip after the change, or an edit of the still without the object, and write the new state in the prompt (the table holds only the cup and the pouch). Write every state change into plan.json 'continuity' in preflight's format ({who, from, until, text}) so preflight restates it.",
+   "rule": "After a story object changes state (a present unwrapped, a glass emptied, a ring taken off), no reference passed to a later clip may still show the old state: the location still with the wrapped present on the table brought the present back in the close shot after it had been torn open. Pass a frame from the clip after the change (an insert of the table as it is now, the person's last approved angle), never the still with the old state, and write the new state in KEY PROP (the table holds only the cup and the pouch; nothing gold anywhere). A prop that came back is not painted out: the editor sees the smear; regenerate the clip (priced). Write every state change into plan.json 'continuity' in preflight's format ({who, from, until, text}) so preflight restates it.",
    "why": "A prop that comes back after it was destroyed breaks the story's logic and is costly to remove in post.",
    "status": "candidate",
    "seen": 1,
@@ -10546,6 +10463,9 @@
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S05e: the gold present reappeared at the edge of the close shot for 3.4 s although S05d had torn it open; the kitchen master with the present was among the references and the prompt did not say it was gone. Painted out by tracking its red ribbon (81 frames); the plan's continuity entries had used keys preflight does not read."
     }
+   ],
+   "history": [
+    "After a story object changes state (a present unwrapped, a glass emptied, a ring taken off), no reference passed to a later clip may still show the old state: the location still with the wrapped present on the table brought the present back in the close shot after it had been torn open. Pass a frame from the clip after the change, or an edit of the still without the object, and write the new state in the prompt (the table holds only the cup and the pouch). Write every state change into plan.json 'continuity' in preflight's format ({who, from, until, text}) so preflight restates it."
    ]
   },
   {
@@ -10572,11 +10492,10 @@
    "stage": "prompts",
    "rule": "A prop that has changed hands must not be named in the shots after the hand-over: describe the giver's hands doing something visible instead (she tucks a strand of hair behind her ear and lets the hand drop) and give the prop's reference only to the shots before; naming it, even as 'held by him below the frame', puts it back in her hands.",
    "why": "Twice the box came back in front of Sarah in the over-the-shoulder shot after James had taken it.",
-   "status": "confirmed",
-   "seen": 2,
+   "status": "candidate",
+   "seen": 1,
    "ads": [
-    "C20_NEIGHBOUR_EN",
-    "C20_GIFTTAG_EN"
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-17",
    "evidence": [
@@ -10584,11 +10503,6 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S01_t2 and t3 failed with 'the box stays in James's arms below the frame'; t4 with the hair tuck and @image9 limited to shots 2 to 5 kept her hands empty."
-    },
-    {
-     "date": "2026-12-18",
-     "ad": "C20_GIFTTAG_EN",
-     "text": "C20_GIFTTAG_EN kitchen v2: the 17 s voice-over of line 19 laid in six parts onto six faceless shots (her back, hands, objects, the cupboard), each part starting 0.2-0.45 s after a cut and ending before the next; the lip-sync scan showed voice with no face for the whole stretch; caption ends capped at the shot's end."
     }
    ]
   },
@@ -10598,7 +10512,7 @@
    "rule": "A voice-over must never play over a shot in which the speaker's face is visible with her mouth closed: the editor hears and sees it as broken lip-sync. Plan the pictures under a voice-over without a visible mouth: hands and objects, her back to the camera, a place without her; start and end the voice-over exactly on cuts into and out of those shots, never as a pre-lap over her face, and give the voice-over's last sentence its own faceless shot.",
    "why": "The editor's words (2026-12-17): 'lipsync ni usklajen'. My reading: the voice-over over her face read as her lips not following her voice; the measured lip-sync of the spoken shots was close to that of approved clips except S05a.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -10608,6 +10522,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN kitchen v1: the voice-over of line 19 started 0.6 s before the cut over her silent face, ran over two flashback shots of her face (the gym, drinking the shake) and ended over 4 s of her silent face at the cupboard; the lip-sync scan marked these stretches as voice over a closed mouth. Remade as a 19 s flashback clip of hands, objects and her back, the last shot her hand in the cupboard for 'And I couldn't find it.'"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN kitchen v2: the 17 s voice-over of line 19 laid in six parts onto six faceless shots (her back, hands, objects, the cupboard), each part starting 0.2-0.45 s after a cut and ending before the next; the lip-sync scan showed voice with no face for the whole stretch; caption ends capped at the shot's end."
     }
    ]
   },
@@ -10728,6 +10647,54 @@
      "date": "2026-12-18",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S01-S05 (73 s sequence): 41 percent of it below -60 dBFS; S01 line 5 Sarah rushed x0.78 and flat x0.61 (15.1 to 9.2 semitones), S03 line 10 James rushed x0.65 and line 13 x0.78; the raw HappyWan voice had 30 to 45 percent more shimmer than the takes; Oliver's shout from his ladder 40 percent higher than his take and as close as a close-up."
+    }
+   ]
+  },
+  {
+   "id": 454,
+   "stage": "qa",
+   "rule": "When the editor says the voice is not okay, propose a voice cleaner pass in Auphonic (auphonic.com) on the voices layer, and wait for the answer: it is a recommendation, never a step run by itself. Offer it in one line with what it needs: the voices layer as an MP3 of exactly the video's length (the mix and the effects and music layers beside it), the editor runs it through Auphonic and sends the file back, and only the voices layer is swapped in the mix. No cleaner of any kind (Auphonic, another service, a second isolation pass) is run on finished voices unasked.",
+   "why": "The editor's own Auphonic pass turned a rejected final into an approved one, and the editor wants to decide each time whether a voice needs it.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_NAN_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NAN_EN",
+     "text": "C20_NAN_EN, editor 2026-12-17: 'vpiši Auphonic v skill kot priporočilo za čiščenje glasov. Ko ti povem, da glas ni okej, mi ga predlagaj, ne uporabi ga avtomatsko.' Video 7 was rejected for the voices, video 10 with the Auphonic-cleaned voices layer approved. Auphonic has an API (bearer API key, free plan 2 hours a month), but this environment does not allow auphonic.com and the editor declined to save a key on 2026-12-17: the editor runs it on the website."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "restored: lost when a line merge stored another lesson twice under its old id L410"
+    }
+   ]
+  },
+  {
+   "id": 455,
+   "stage": "voices",
+   "rule": "British female voices in their fifties to sixties are scarce in the natural, conversational professional pool: of 33 previews (conversational, characters, social, entertainment, informative; narrators and ad voices left out) none passed every voice_studio.py limit; most failed on a noise floor of -50 to -74 dB, a band under 15 kHz or harsh sibilants. A preview under 5 s is not a defect but cannot be confirmed: keep such a voice when every other measure is clean, say so, and let the editor's headphones decide.",
+   "why": "The editor asked whether the shortlist met the studio standard; most of the first shortlist did not, and saying so before the takes saves a recast.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-17",
+   "evidence": [
+    {
+     "date": "2026-12-17",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN: clean but short: Charmion (3.6 s, band 14.6 kHz), Laura (2.5 s), Claire Berry (3.0 s), Aryia (2.6 s); men passing in full: Captain Bramble, Jim, Bill."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "restored: lost when a line merge stored another lesson twice under its old id L427"
     }
    ]
   }
