@@ -1,5 +1,5 @@
 {
- "next_id": 461,
+ "next_id": 462,
  "lessons": [
   {
    "id": 1,
@@ -10852,6 +10852,25 @@
      "date": "2026-12-18",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN kitchen v4: raw room tone -46.4 LUFS, peak -30.8, 72 percent under 40 Hz; high-passed it measured -55.0 LUFS and was lifted 11.6 dB to -43.5 against the voice at -18.4; mix -16.4 LUFS, peak -1.8 with the usual limiter, dead air 0.4 -> 0.0 percent, the silent reveal unchanged (32.5 percent 200 Hz-2 kHz, 0.01 percent above 2 kHz), the quiet ends 0.14-0.31 percent above 2 kHz; the bed line read 14.9 dB (11.2 before the high-pass) with the music alone at 15.9."
+    }
+   ]
+  },
+  {
+   "id": 461,
+   "stage": "edit",
+   "rule": "After a scene's clips are regenerated, set every edit-list entry's in and out again from the NEW clip (its storyboard end, the whole end beat) before the cut: the old out points were made for the old clips. C20: the new B02b cut to its storyboarded two-shot at 19.67 s, but the old out (21.075 s) left it 1.46 s of 2.38 s, and B03 then opens on a line at its first frame; the editor heard 'prehiter preskok scene' at 2:20. scene_check.py seq flags it as 'end beat is cut'; it also found two same-setup joins (Sabine's C at the end of B03 and B04a, C again at the start of B04a and B04b) that the old clips had hidden. When the cleaned voice track is fixed, lengthen an end beat with the clip's own isolated voice (breath or silence, one gain to the cleaned level, 10 ms crossfade) and move everything after it, voice and picture, by the same whole frames.",
+   "why": "Old trims on new clips cut the reactions and leave two quick cuts at the join.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v11 -> v12, scene_check seq B02a-B04b 2026-12-18: 2 end beats cut, 2 A-to-A joins"
     }
    ]
   }
