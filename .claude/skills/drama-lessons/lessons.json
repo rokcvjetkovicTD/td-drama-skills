@@ -10566,10 +10566,11 @@
    "stage": "prompts",
    "rule": "A prop that has changed hands must not be named in the shots after the hand-over: describe the giver's hands doing something visible instead (she tucks a strand of hair behind her ear and lets the hand drop) and give the prop's reference only to the shots before; naming it, even as 'held by him below the frame', puts it back in her hands.",
    "why": "Twice the box came back in front of Sarah in the over-the-shoulder shot after James had taken it.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_NEIGHBOUR_EN"
+    "C20_NEIGHBOUR_EN",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-17",
    "evidence": [
@@ -10577,6 +10578,11 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S01_t2 and t3 failed with 'the box stays in James's arms below the frame'; t4 with the hair tuck and @image9 limited to shots 2 to 5 kept her hands empty."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN kitchen v2: the 17 s voice-over of line 19 laid in six parts onto six faceless shots (her back, hands, objects, the cupboard), each part starting 0.2-0.45 s after a cut and ending before the next; the lip-sync scan showed voice with no face for the whole stretch; caption ends capped at the shot's end."
     }
    ]
   },
@@ -10624,9 +10630,10 @@
    "rule": "A character whose hands hold something (a tray, a box, a baby) makes no hand gestures in that shot: no counting on fingers, no pointing, no hand to the face (editor, C20: 'Roke so med držanjem zasedene, zato kretnje z njimi niso naravno mogoče'). Write in every such shot that both hands stay on the object, and that a list or an emphasis is carried by the voice and the face only (a small nod per item); for a listing line prefer an MCU with the hands below the frame. A gesture the story needs comes only after the object is put down or handed over.",
    "why": "HappyWan follows 'counts on the fingers of one hand under the tray' literally: the hand creeps out under the tray and reads as unnatural.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_LEITER_DE"
+    "C20_LEITER_DE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-17",
    "evidence": [
@@ -10634,6 +10641,11 @@
      "date": "2026-12-17",
      "ad": "C20_LEITER_DE",
      "text": "C20 B03_t2 10.9-17.5 counting under the tray, B04a_t2 22.0 free-hand gesture with the tray in the other hand"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN S05g: with the stopwatch replaced by 'the trainer's open hand counts with two raised fingers' and 'No stopwatch, no clock, no screen' in RULES, no device appeared; but a dark band (a watch or hair tie) showed on her wrist for 0.3 s in the cupboard shot: write 'bare wrists' for a character who wears no watch."
     }
    ]
   },
