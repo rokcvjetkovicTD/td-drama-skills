@@ -20,13 +20,14 @@ readable copy the script rewrites. Never edit either by hand.
 every generation. Next comes Command Center's start text of the day (repo CLAUDE.md, section 1): its AICC team
 lessons "win over a skill's habit", ours included, except on the points the editor decided for our rule
 (2026-12-16): the after look (R7, L359), story props with their own reference (R23, L360), the cold open with its
-freeze and replay (R29, L361) and the cup (product_and_policy.md 3, L362). On repairing a wrong word the editor
-chose the start text's rule (R27, L363).
+freeze and replay (R29, L361) and the cup (product_and_policy.md 3, L362), and (2026-12-18) the mid look made fresh
+(R7, L341) and a voice sample from the first clip, also at a first appearance (R45, L435). On repairing a wrong word
+the editor chose the start text's rule (R27, L363).
 
 **Then by area (editor, 2026-12-18):**
 | Area | Who decides |
 |---|---|
-| Money: a price and a yes before every generation, 480p, the budget stop with its yes; keys; a remix never copies and never makes a likeness | the team (drama-ad Money and Never, comfy-router), without exception; R35 works inside it |
+| Money: a price and a yes before every generation, 480p, the budget stop with its yes; keys; a remix never uses a reference person's frame or likeness, the actors' names, or the reference's brand, product, logos or text | the team (drama-ad Money and Never, comfy-router), without exception; R35 works inside it |
 | How the ad is made: the video model and prompt, sets and stills, the characters' looks, voices and takes, sound, checks, the edit and delivery | this skill (the rulebook, then confirmed lessons), over the team's decision log, template, checklists and stage text. Every team line it replaces has an entry in reference/overrides.md (the quote, what we do, who, when); a replacement without an entry does not count |
 | The skeleton: stage order, folders and file names, the team's scripts and their arguments, the checklists as the minimum bar, guided mode's stops | the team, wherever overrides.md has no entry |
 | Inside this skill | the rulebook, then confirmed lessons, then candidates; craft.md's toolbox ideas last |
@@ -69,7 +70,7 @@ s = a step of the old SKILL.md, a file name = an old reference file (both in `re
 - **R3.** Open on the strongest complete script sentence: 15 words or fewer, a person and a conflict, the brief's hook line first (hook_pick.py, plan.json "hook"); shots may be reordered for the hook, words never, and a physical peak the script implies is proposed as the first frame (craft.md 1, R5). [s8, L39, L81, hook_playbook, L166]
 - **R4.** Mark every hit in plan.json "hits": insult, betrayal, humiliation, rejection, shocking reveal, and the after triumph. [s19, L87]
 - **R36.** An emotional swing at least every 20 to 30 s, both reads at every hit (the hurt face and the attacker's contrasting face), and a build-up before the after face (craft.md 1 and 5; emotion_check.py lists the stretches). [colleague's comfy-short-drama-screenwriter skill, L163]
-- **R5.** At stage 1, before any image, flag in one line each risky claims, Meta-forbidden scenes with their show-instead option, and anything a shot would have to invent (action, prop, place, light source), and ask, also in automatic mode. Objects on a bed are fine, people never; body focus or a sexier after outfit only on the editor's explicit pick, made as product_and_policy.md 4 says, its Meta risk named in report.md. [s13, L76, L89, L98, L219, L247]
+- **R5.** At stage 1, before any image, flag in one line each risky claims, Meta-forbidden scenes with their show-instead option, and anything a shot would have to invent (action, prop, place, light source), and ask, also in automatic mode. Objects on a bed are fine; people in bed, body focus or a sexier after outfit only on the editor's explicit pick, made as product_and_policy.md 4 says, its Meta risk named in report.md. [s13, L76, L89, L98, L219, L247, L309]
 - **R46.** Every ad has its own look in plan.json "look": a thesis in one sentence, three to five rules that follow from it, one planned break at the turn or the reveal, and the pair; the arcs of craft.md 3 and 4 are only the fallback (craft.md 9; preflight warns on the pilot, arc_sheet.py reads a cut). [editor 2026-12-16, L355]
 
 ### Characters (stage 2)
@@ -98,7 +99,7 @@ s = a step of the old SKILL.md, a file name = an old reference file (both in `re
 - **R21.** Every hit gets its own CU reaction row, 1.5 to 3 s with 2 to 4 visible actions, and PERFORMANCE asks for strong, real emotion; never restraint words on the hurt character (preflight checks; craft.md 5). [s19, L87]
 - **R22.** The last clip of a location ends on a finished action with 3 to 6 s of tail, its last row saying how the action ends and the finishing script given the same tail (preflight warns under 2 s); other clips keep 1.5 s or more, checked against the clip's own word times. [L31, L67]
 - **R23.** Every clip is bound to the end of the clip before it at the same place (its last frame and each person's latest approved angle) and to the stills of its own setups, and to nothing older; another day with other outfits takes the people-free still, every story element has its own reference, and the states at every cut are written in plan.json "states" (process.md 3 and 6; scene_check.py pre checks). [drama-ad stage 6, L42, L55, s16, L143, L296, L365, L421, L442, L444, L446, L468]
-- **R24.** Products exactly as their reference: the front side and whole label to the camera, real size, the same size in every shot, the right flavour; the only cup is the silver cup, visible coffee is dark brown-black, and every held drink has its real size named (product_and_policy.md 3; preflight's policy lines). [s13, product_and_policy, L164, L197, L258]
+- **R24.** Products exactly as their reference: the front side and whole label to the camera, real size, the same size in every shot, the right flavour; the only cup is the silver cup, visible coffee is dark brown-black unless the brief calls it a creamy latte (flagged at stage 1), and every held drink has its real size named (product_and_policy.md 3; preflight's policy lines). [s13, product_and_policy, L164, L197, L258, L310]
 - **R37.** Every product on screen is locked: its reference attached, its lock line word for word in KEY PROP, the hold restated in every row it is held, the five-digit hand line, no look-alike objects; a wrong product is fixed from an edited first frame (product_and_policy.md 3, Product locks; preflight checks). [colleague's locks.md, L163]
 - **R40.** Our own prompt lines name the state we want, never a negated action ("the full glasses stay untouched on the table", not "nobody drinks"); tested exceptions stay, and a team template line changes only through an overrides.md entry (craft.md 6; preflight checks). [L166]
 
@@ -112,8 +113,8 @@ s = a step of the old SKILL.md, a file name = an old reference file (both in `re
 
 ### Edit (stages 8 to 10)
 - **R29.** The first 2 to 3 s carry the strongest moment in a close, clear first frame with the main character; a cold open (freeze, sting, flash) links back within the first 25 percent and plays again in full at its place in the story (craft.md 1 and 7). [s8, L39, L50, L80, L159, L196]
-- **R30.** Cut for engagement without asking: trim silences and late speech starts, cut on words; never script words, never a voice sped up or slowed down (process.md 7). [s18, L82]
-- **R31.** Effects and music live in the edit: stings on hits, whooshes on transitions, a sound-effect bed under the voices, punch-ins and freezes; music from ElevenLabs Music, priced and asked, made after picture lock, with music_cues.json (craft.md 7, process.md 7). [s9, L40, L84, L192, L193, L199, L201, L208, L214]
+- **R30.** Cut for engagement without asking: trim silences and late speech starts, cut on words; never script words, never a line or a voice sped up or slowed down; only a single swapped word whose mouth is not on screen may be fitted to its slot (process.md 7 and 8). [s18, L82, L480]
+- **R31.** Effects and music live in the edit: stings on hits, whooshes on transitions, a sound-effect bed under the voices, punch-ins and freezes; dramatic music that follows every beat, from ElevenLabs Music, priced and asked: a short sketch under the pilot, the full music after picture lock, with music_cues.json (craft.md 7, process.md 7). [s9, L40, L84, L192, L193, L199, L201, L208, L214, L323]
 - **R32.** No CTA video and no end card: the ad ends on its last clip (editor, 2026-12-09; overrides.md O15). [L10, L175]
 - **R41.** Joins without flashes: every edit-list entry's first and last shot runs at least 1 s or is cut off whole, a cut on a shot change is frame exact, A to A across a join is a jump, and flash_check.py reports 0 shots under 12 frames (process.md 7, Joins and trims). [L121, L161, L162]
 - **R33.** Every rough cut is built with scripts/roughcut.py and reviewed as its labelled copy; the three placement views only when the editor asks; in automatic mode a rough cut only at a milestone, and an approved cut is frozen (standing step 8, process.md 7; overrides.md O16). [s10, L27, L52, L183, L188, L191, L376, L382]

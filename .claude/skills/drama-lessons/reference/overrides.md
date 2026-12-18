@@ -167,3 +167,11 @@ when. `Luka:` says whether the team lead has seen it.
 - We: voice-over with every mouth closed (the narrator) may be the dry ElevenLabs take laid whole over the picture;
   on-screen speech keeps the clip's own voice and nothing is laid over a mouth (R27, R45).
 - Who: editor (L290, L275). Luka: not recorded.
+
+## O22. How closely a remix follows the reference (stages 0 and 1)
+- Team: `drama-ad/reference/decision_log.md` "Our own version of a reference ad from the editor's script, not a copy"
+- Team: `drama-ad/reference/decision_log.md` "Our editing rules only; the reference's shot rhythm is not copied"
+- We: how closely the shots follow the reference (the hook shot by shot, or more) is the editor's choice, asked once at
+  stage 0 when the brief asks to follow the original; a reference person's frame or likeness, the actors' names and
+  the reference's brand, product, logos and text are never taken (process.md 5, drama-ad Never).
+- Who: editor 2026-12-17 (UK 2.5 S1, the hook shot by shot) and 2026-12-18 (L379). Luka: not recorded.
