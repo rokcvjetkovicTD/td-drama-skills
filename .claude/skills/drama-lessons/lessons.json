@@ -12607,7 +12607,7 @@
    "stage": "edit",
    "rule": "Lay an ElevenLabs Music composition section by section, not as one track: cut it at its plan's section times, place each section on its own beat (shift a section so its first note lands on a word, keep only the one note a section is for), make the planned silences and hard stops by muting, then duck the music under the voice in 50 ms frames (fast down, slow up) about 23 dB under it: a sparse piano's note attacks sit 6 to 9 dB above its section's loudness, so a section set 16 LU under the voice still broke the 15 dB rule in single seconds until it was ducked.",
    "why": "The editor wants every music entry and exit on purpose; a composition laid whole puts notes on the wrong words and its attacks over the voice.",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 1,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -12618,6 +12618,11 @@
      "date": "2026-12-18",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN music/K2M.mp3 (110.5 s, 8 sections), tmp/mix_K2M.py, 2026-12-18: laid whole by section loudness the worst voiced seconds had the music 1.9 to 3.3 dB over the voice and 9 dB under it; with the ducking at 23 dB and the first piano and the strings 2 and 1.5 dB lower, every voiced second had it at least 15.4 dB under; the 'first light' motif moved 1.6 s later to start on 'Why does it taste'."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "editor: 'Zvok v2 je dober' (C20_GIFTTAG_EN kitchen to mirror, 2026-12-18), after the cue sheet and the section-by-section music with ducking"
     }
    ]
   }
