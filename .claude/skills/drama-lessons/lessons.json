@@ -1,5 +1,5 @@
 {
- "next_id": 479,
+ "next_id": 480,
  "lessons": [
   {
    "id": 1,
@@ -12372,6 +12372,25 @@
   },
   {
    "id": 478,
+   "stage": "tools",
+   "rule": "After new takes (a recast or a re-record), write the new line times into plan.json (locations[].clips[].line_times and the clip's duration) from the clip's dialogue plan before running preflight: its timing, speaker-on-screen and hit-reaction checks read those times, and stale ones give false warnings and hide real ones.",
+   "why": "With the old takes' times in plan.json, preflight reported a silent row inside a line, a hit with no reaction row and a 14 s clip that was 17 s, all false.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S02-S05 v2 (James recast to Arthur), 2026-12-18: 9 timing and emotion warnings disappeared once the v2 dialogue times were written into plan.json; S05 then passed preflight."
+    }
+   ]
+  },
+  {
+   "id": 479,
    "stage": "edit",
    "rule": "Sound is designed beat by beat, on purpose: never one mood bed under a whole scene. From the locked picture write a time-coded cue sheet (what the viewer should feel at each beat; then music or a deliberate silence, with its entry and exit; the spot effects on the actions; the room's own texture; the transitions) and show it to the editor before any music or effect is generated. A placeholder tension drone (tension_bed.py) never stays under a review cut outside a tense beat.",
    "why": "The editor heard the same ominous drone under every beat of the kitchen-to-mirror sequence, also under the first light of the latte, the hopeful montage and the joy at the mirror, although sound_design.md had planned a piano low point, a curious lift, a hopeful theme and a warm swell, with spot effects on the actions.",
