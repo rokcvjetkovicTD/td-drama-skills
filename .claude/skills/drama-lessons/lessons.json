@@ -1,5 +1,5 @@
 {
- "next_id": 476,
+ "next_id": 477,
  "lessons": [
   {
    "id": 1,
@@ -11774,6 +11774,25 @@
      "date": "2026-12-18",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN L03m_set_W_t1, 2026-12-18: the W view (85 mm from beside the kitchen window into the room) was a plain off-white wall; Seedream returned the window, the sink and a young woman in a beige cardigan standing in the middle, with 'The middle of the frame stays open where a person will stand ... No people' in the prompt. The U and Y stills of the same batch, whose views showed the worktop, the window and the table, came out right. S06 was made without a W still."
+    }
+   ]
+  },
+  {
+   "id": 476,
+   "stage": "dialogue",
+   "rule": "A multi-line ElevenLabs take (text-to-dialogue) can drop a whole short line while its voice segment is still there, holding only silence: before cutting a take into lines, transcribe the cleaned take with word times and match every script line in order; a line with no words in its place is re-recorded alone (pad it to 5 s before voice isolation, which refuses anything under 4.6 s). Whisper may also repeat earlier words at the very end of a take with zero-length times: ignore words whose start equals their end.",
+   "why": "A dropped line cut by its voice segment becomes a silent file that the clip plan then treats as spoken; the lip sync and the subtitles go wrong in the clip.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN L04 take of James's lines with Arthur, 2026-12-18: line 96 'Let me get that.' had its voice segment 6.24-7.76 s but no words between 6.72 and 8.00 s; re-recorded alone (90 credits) it came back complete; Whisper medium listed 'You look, front row, Emma, ten seconds, don't move' again at 19.42-19.46 s."
     }
    ]
   }
