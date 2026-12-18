@@ -10871,7 +10871,7 @@
    "stage": "tools",
    "rule": "Never take Whisper's text on a sound effect, a bed or music as words: the small model writes 'Thanks for watching!', 'Thank you.' or 'Music' on almost any non-speech sound. Check a generated effect for real speech by its spectrum and by listening (voiced harmonics between 100 and 300 Hz with formants), and check a bed for music by its chroma (the strongest pitch class under about 0.2 of a frame's chroma energy means no tune) and its spectrogram (no sustained horizontal lines).",
    "why": "A check that trusts the transcript would reject every clean effect as 'speech' and a plain traffic rumble as music.",
-   "status": "confirmed",
+   "status": "candidate",
    "seen": 1,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -10882,11 +10882,6 @@
      "date": "2026-12-18",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN sfx: Whisper heard 'Thanks for watching!' on six of nine foley and 'Music' on the street bed; the bed's chroma share was 0.12 and its spectrogram showed only low traffic rumble and one passing car (harmonics between 15 and 19 s)."
-    },
-    {
-     "date": "2026-12-18",
-     "ad": "",
-     "text": "editor: Stika sta v redu (C20 v13: B02a two-shot played to its end at 1:58, Sabine's silent nod dropped at 2:54 so B03 cuts straight to her answer)"
     }
    ]
   },
@@ -10895,7 +10890,7 @@
    "stage": "edit",
    "rule": "After a scene's clips are regenerated, set every edit-list entry's in and out again from the NEW clip (its storyboard end, the whole end beat) before the cut: the old out points were made for the old clips. C20: the new B02b cut to its storyboarded two-shot at 19.67 s, but the old out (21.075 s) left it 1.46 s of 2.38 s, and B03 then opens on a line at its first frame; the editor heard 'prehiter preskok scene' at 2:20. scene_check.py seq flags it as 'end beat is cut'; it also found two same-setup joins (Sabine's C at the end of B03 and B04a, C again at the start of B04a and B04b) that the old clips had hidden. When the cleaned voice track is fixed, lengthen an end beat with the clip's own isolated voice (breath or silence, one gain to the cleaned level, 10 ms crossfade) and move everything after it, voice and picture, by the same whole frames.",
    "why": "Old trims on new clips cut the reactions and leave two quick cuts at the join.",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 1,
    "ads": [
     "C20_LEITER_DE"
@@ -10906,6 +10901,11 @@
      "date": "2026-12-18",
      "ad": "C20_LEITER_DE",
      "text": "C20 v11 -> v12, scene_check seq B02a-B04b 2026-12-18: 2 end beats cut, 2 A-to-A joins"
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "",
+     "text": "editor: Stika sta v redu (C20 v13: B02a two-shot played to its end at 1:58, Sabine's silent nod dropped at 2:54 so B03 cuts straight to her answer)"
     }
    ]
   },
