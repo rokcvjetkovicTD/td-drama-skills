@@ -44,6 +44,8 @@ P = open(f"prompts/{cid}.txt", encoding="utf-8").read()
 plan = json.load(open("plan.json")); L = json.load(open("lines.json"))
 loc = next(l for l in plan["locations"] if any(c["id"] == cid for c in l.get("clips", [])))
 clip = next(c for c in loc["clips"] if c["id"] == cid)
+if "first" not in clip or "last" not in clip:   # a silent montage or cutaway without a script line (C20_GIFTTAG_EN S06)
+    clip = dict(clip, first=1, last=0)
 warn = []
 W = lambda kind, msg: warn.append(f"WARN {kind:7s} {msg}")
 
@@ -314,9 +316,11 @@ lay = P.split("LAYOUT")[1].split("\n\n")[0] if "LAYOUT" in P else ""
 if lay and len(set(re.findall(r"@image(\d+)", P.split("CHARACTERS")[1].split("LOOK:")[0] if "CHARACTERS" in P else ""))) >= 3:
     if not re.search(DEPTH, lay, re.I): W("contin", "LAYOUT gives no depth order (who stands in front, who behind); write it and say it never changes (L108)")
 NAMES = [n.title() for n in re.findall(r"^- ([A-ZÄÖÜ]+) \(@image", P, re.M)]
+# only the @images of the people count as people: a product insert names the pouch, the cup and the scoop (C20_GIFTTAG_EN S06)
+PEOPLE_IMG = set(re.findall(r"^- [A-ZÄÖÜa-zäöü]+ \(@image(\d+)", P, re.M))
 for a, b, t in rows:
     tq = re.sub(r'"[^"\n]*"', '""', t)
-    seen = {n for n in NAMES if re.search(rf"\b{n}\b", tq, re.I)} | {f"@{x}" for x in re.findall(r"@image(\d+)", tq)}
+    seen = {n for n in NAMES if re.search(rf"\b{n}\b", tq, re.I)} | {f"@{x}" for x in re.findall(r"@image(\d+)", tq) if x in PEOPLE_IMG}
     people = max(len({n for n in seen if not n.startswith("@")}), len({n for n in seen if n.startswith("@")}))
     if people >= 2 and not re.search(DEPTH, tq, re.I):
         W("contin", f"row {a:05.2f}-{b:05.2f} shows {people} people but not who is in front and who behind; repeat the LAYOUT depth order in the row (L108)")

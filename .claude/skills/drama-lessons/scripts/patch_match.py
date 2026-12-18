@@ -16,7 +16,10 @@ right word in the reference (word edges in seconds; transcribe both with word ti
 the word's brightness is pulled 70 percent of the way to the word it replaces; add ",notilt" when the wrong word has
 other sounds than the right one (zur for der).
 Prints per patch the pitch and brightness before and after matching. Check the result with qa_gate.py and a tight
-transcription of each patched phrase."""
+transcription of each patched phrase.
+
+R27 (editor 2026-12-16): only for speech whose mouth is not on screen (voice-over with closed lips, a speaker with
+the back to the camera, a line under a listening shot); never over a generated mouth."""
 import os, subprocess, sys
 import numpy as np
 

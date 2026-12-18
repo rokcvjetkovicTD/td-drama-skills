@@ -4,7 +4,7 @@ sections are as long as the parts of rough cut v13, so each mood changes on its 
 usage (from the ad folder): mk_music.py [--go] [T1 T2 T3]
 Writes music/T1.mp3, music/T2.mp3, music/T3.mp3 and music/plan.json (the plans and where each track starts in the cut)."""
 import json, os, subprocess, sys
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'drama-ad/scripts'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), 'drama-ad/scripts'))
 from common import el_key
 
 BASE = ["cinematic underscore for a TV drama", "felt piano", "warm string ensemble", "slow, around 70 BPM", "intimate, close recording", "instrumental"]

@@ -19,4 +19,6 @@ git commit -q -m "team: sync$done_any ($(date +%F))"
 echo "Committed. Check that drama-lessons still points at files that exist:"
 grep -rhoE "drama-ad/[A-Za-z0-9_./-]+\.(py|md|sh|json)" .claude/skills/drama-lessons --include=*.md --include=*.py | sort -u \
   | while read -r p; do [ -e ".claude/skills/$p" ] || echo "  MISSING: $p"; done
+echo "Team lines our overrides quote (drama-lessons/reference/overrides.md) that changed: review each entry."
+python3 scripts/lint_skill.py | grep -E "^WARN override|^LINT" || true
 echo "Push with: git push origin HEAD:main"

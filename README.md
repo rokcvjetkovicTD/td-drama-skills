@@ -6,6 +6,9 @@ in na Macu: sejo odpreš **v tem repoju** in Claude sam naloži skille iz `.clau
 | Mapa | Kaj je | Kdo ureja |
 |---|---|---|
 | `.claude/skills/drama-lessons/` | naš pravilnik, 10 stalnih korakov, lekcije iz drame v dramo | mi (Claude prek `lesson.py`) |
+| `.claude/skills/drama-lessons/reference/overrides.md` | vsaka ekipna vrstica, ki jo zamenjamo: citat, kaj delamo, kdo in kdaj | mi |
+| `.claude/skills/drama-lessons/reference/models.md` | kar je odvisno od video modela (HappyWan, Seedance): klic, vedenje, cena | mi |
+| `.claude/skills/drama-lessons/reference/tools.md` | opombe o orodjih po skriptah (namesto lekcij o orodjih) | mi |
 | `.claude/skills/drama-ad/` | ekipni skill: 10 faz drama oglasa | ekipa, tu samo kopija |
 | `.claude/skills/comfy-router/` | ekipni skill: vse generacije prek Command Centra | ekipa, tu samo kopija |
 | `CLAUDE.md` | navodila za AI: začetni check, kdo je lastnik česa, kako se shranjuje | |

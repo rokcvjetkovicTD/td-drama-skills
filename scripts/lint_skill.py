@@ -10,6 +10,8 @@ Checks SKILL.md, the reference files, CLAUDE.md and docs/ against the files them
   sections  every "craft.md 3" / "process.md 7" names a section that exists
   tests     every T<nn> exists in test_bench.json
   stages    stage.py finds a standing step and a reading row for every stage 0 to 10
+  overrides every team line quoted in reference/overrides.md still exists word for word in the team's file (a new team
+            version changed it: review the entry), every entry has We and Who, ids are unique
 Prints WARN lines and "LINT n WARNING(S)", or "LINT OK". --info also lists our scripts that no rule, file or lesson
 names (docs/INDEX.md is then the only way to find them). save_lessons.sh runs it before every save and shows the
 WARN lines; it never stops a save.
@@ -57,7 +59,8 @@ for p, t in docs.items():
 
 # ---- scripts ----------------------------------------------------------------------------------------
 have = set()
-for d in glob.glob(os.path.join(ROOT, ".claude", "skills", "*", "scripts")) + [os.path.join(ROOT, "scripts")]:
+for d in (glob.glob(os.path.join(ROOT, ".claude", "skills", "*", "scripts")) + [os.path.join(ROOT, "scripts")]
+          + glob.glob(os.path.join(ROOT, ".claude", "skills", "*", "scripts", "examples"))):   # archive/ is retired: not counted
     have |= set(os.listdir(d))
 GIVEN = {"comfy.py"}                      # downloaded per task from Command Center, never in the repo
 named = {}
@@ -67,10 +70,12 @@ for x, p in sorted(named.items()):
     if x not in have and x not in GIVEN: W("scripts", f"{p} names {x}: no such script")
 ours = {x for x in os.listdir(os.path.join(S, "scripts")) if x.endswith((".py", ".sh"))}
 lesson_text = " ".join(l["rule"] for l in lessons if l["status"] != "retired")
-unnamed = sorted(x for x in ours if x not in named and x not in lesson_text)
+imported = {m + ".py" for x in ours if x.endswith(".py")
+            for m in re.findall(r"^\s*(?:from|import)\s+(\w+)", rd(os.path.join(S, "scripts", x)), re.M)}   # a module other scripts use
+unnamed = sorted(x for x in ours if x not in named and x not in lesson_text and x not in imported)
 
 # ---- sections ---------------------------------------------------------------------------------------
-for f in ("craft", "process", "product_and_policy", "blocking_template", "animated"):
+for f in ("craft", "process", "product_and_policy", "blocking_template", "animated", "models"):
     path = os.path.join(S, "reference", f + ".md")
     if not os.path.exists(path): continue
     secs = set(re.findall(r"^## (\d+)\.", rd(path), re.M))
@@ -95,6 +100,23 @@ for n in range(11):
     steps = re.search(r"^STEPS\n(.*?)^RULES", r.stdout, re.M | re.S)
     if not steps or len(re.findall(r"^\d+\. ", steps.group(1), re.M)) < 2: W("stages", f"stage {n}: no standing step of its own (only 'every stage'): tag a step with (stage {n})")
     if not re.search(r"^READ   \S", r.stdout, re.M): W("stages", f"stage {n}: no row in 'What to read when'")
+
+# ---- overrides: the team lines we replace still exist ------------------------------------------------
+op = os.path.join(S, "reference", "overrides.md")
+if os.path.exists(op):
+    nt = lambda t: re.sub(r"\s+", " ", t.replace("**", "")).strip()
+    ids_o = []
+    for m in re.finditer(r"^## (O\d+)\. (.+?) \((stages? [^)]*)\)\n(.*?)(?=^## |\Z)", rd(op), re.M | re.S):
+        oid, body = m.group(1), m.group(4); ids_o.append(oid)
+        team = re.findall(r'^- Team: `([^`]+)` "(.+)"$', body, re.M)
+        if not team: W("override", f"{oid} quotes no team line")
+        if not re.search(r"^- We: \S", body, re.M): W("override", f"{oid} has no '- We:' line")
+        if not re.search(r"^- Who: \S", body, re.M): W("override", f"{oid} has no '- Who:' line")
+        for f, words in team:
+            tf = os.path.join(ROOT, ".claude", "skills", f)
+            if not os.path.exists(tf): W("override", f"{oid}: {f} does not exist"); continue
+            if nt(words) not in nt(rd(tf)): W("override", f"{oid}: the team line is no longer in {f}: \"{words[:60]}\" (a new team version: review the entry)")
+    for x in sorted({x for x in ids_o if ids_o.count(x) > 1}): W("override", f"{x} is used twice")
 
 if "--info" in sys.argv and unnamed:
     print(f"INFO {len(unnamed)} of our scripts are named by no rule, file or active lesson (find them in docs/INDEX.md): " + ", ".join(unnamed))

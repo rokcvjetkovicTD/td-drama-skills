@@ -20,7 +20,9 @@ Read Command Center's start text and follow it:
 - No 200: generate nothing and say so in one sentence (an expired key: the editor puts the new one in the
   environment and opens a new chat).
 - Every Comfy call goes through `https://command-center.tasty-dose.com/api/aicc/comfy/<task>/`, never
-  api.comfy.org, never a Comfy key. `router.py` runs with `TD_TASK=<task id>` in front (`TD_TASK=free` for no video).
+  api.comfy.org, never a Comfy key. The task's house `comfy.py` (start text) makes what it can; a body it cannot
+  express goes through that address with drama-lessons' `scripts/cc_comfy.py`, `TD_TASK=<task id>` in front
+  (`TD_TASK=free` for no video). The team's `router.py` takes the task from project.json.
 - A generation made outside Comfy (Higgsfield) is noted right after it with `td_aicc_cost`.
 
 Then run `git pull --rebase` so you have the newest lessons.
@@ -45,7 +47,8 @@ lessons (confirmed first), read from the skill at that moment. With this many ru
 scripts' WARN lines, not from memory.
 
 **What wins when files disagree** is defined once, at the top of `drama-lessons/SKILL.md`. Do not restate or
-reorder it anywhere else.
+reorder it anywhere else. Every team line our skill replaces is quoted in `drama-lessons/reference/overrides.md` with
+what we do instead; the stage card marks those lines in the team's text.
 
 ## 3. Continuity: how knowledge is saved (do this, it is the point of the repo)
 - Lessons are written **only** with `python3 .claude/skills/drama-lessons/scripts/lesson.py` (`add`, `seen`,
@@ -79,6 +82,7 @@ reorder it anywhere else.
 - Keys: cloud = network secrets for `command-center.tasty-dose.com` and `api.elevenlabs.io` (no env variables);
   Mac = `TD_KEY` and `ELEVENLABS_API_KEY` in the environment.
 - Known gap: drama-ad's ElevenLabs scripts (team) stop when `ELEVENLABS_API_KEY` is empty, which it is in the cloud.
-  If one stops there, say so to the editor in one sentence; do not edit the team script.
+  Run them with `ELEVENLABS_API_KEY=dummy` in front: the proxy puts in the environment's key (tools.md, Cloud
+  session). Never edit the team script.
 - Domains the environment must allow: `command-center.tasty-dose.com`, `api.elevenlabs.io`, `huggingface.co`,
   `*.huggingface.co`, `*.hf.co`, `pypi.org`, `files.pythonhosted.org`, `github.com`.

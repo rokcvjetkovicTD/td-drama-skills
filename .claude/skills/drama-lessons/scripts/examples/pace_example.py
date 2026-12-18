@@ -9,7 +9,7 @@ stops growing (optional)]; zoom 1 = untouched. The focus point stays where it is
 import json, os, subprocess, sys, wave
 import cv2, numpy as np
 
-SR = 48000; W, H = 480, 854; S = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'drama-ad/scripts')
+SR = 48000; W, H = 480, 854; S = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), 'drama-ad/scripts')
 Z = lambda a, b, z0=1.0, z1=1.0, fx=0.5, fy=0.4, stop=None: [a, b, z0, z1, fx, fy, stop]
 PLAN = {
  'S01': dict(lines=(1, 2), src_entry='S01_a', speed=1.0, segs=[

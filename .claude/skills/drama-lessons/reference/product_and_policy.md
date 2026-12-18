@@ -22,6 +22,10 @@ A product is an image reference (`refs/`, `drama-ad/assets/product/`).
   cardboard boxes, pouches), matte solid colours, no words, no logos, nothing transparent (tablets, capsules or powder
   never visible), never rows of identical white boxes. Define the hero products once in a tight prop image on a plain
   background and reuse it in every clip that shows them, at the shop and later at home.
+- Cupboards, shelves and fridges that open on screen: name their contents as plain packages, boxes and tins in soft
+  pastel colours (pale pink, mint green, powder blue, ivory, lilac) with no writing, pictures or labels, and add to
+  RULES that no packaging with printed words or pictures appears anywhere. A label that got in is never blurred or
+  painted out: the clip is regenerated with the contents named, priced and asked (editor 2026-12-17, L443).
 - Flavour bags: check the flavour's exact name and pass that bag, not the generic one.
 - The cup: only the brushed silver, egg-shaped, handle-free Tasty Dose cup, with its lock line (Product locks below).
   The black matte tumbler of the onboarding is no longer used (editor, 8 Dec 2026): never write, show or plan it.
@@ -36,8 +40,11 @@ A product is an image reference (`refs/`, `drama-ad/assets/product/`).
 
 - Coffee in a cup is dark brown-black, foam only slightly lighter brown: "dark brown-black coffee with a thin layer of
   slightly lighter brown foam" in every prompt that shows the drink; never "milky", "light-brown" or "creamy" (L197).
+  When the brief or the script calls the drink a creamy latte, it is a light brown creamy latte in the silver cup, the
+  same shade in every shot; flag it at stage 1 and ask (editor, L310).
 - Every held drink has its real size: "a slim champagne flute of normal real-life size, about as tall as her hand".
-  Seedance makes raised glasses oversized in wides; fix by editing the first frame with Seedream and generating from it (L258).
+  A glass that still comes out oversized is fixed by editing the first frame with Seedream and generating from it
+  (L258, models.md 3).
 - Coffee 2.0 is spoken "Coffee two point oh". A transcript shows "2.0" either way: transcribe the phrase with the prompt
   "Coffee two point oh. Coffee two point zero." in English and read the last word; a "zero" is swapped for the
   speaker's own "two point oh" from another line (L202).
@@ -91,7 +98,7 @@ Lock lines (the colleague's Tasty Dose ads; files in their `refs/`, ours from Dr
 | Text: captions, numbers, labels, clocks, readable screens | nothing; subtitles come in the edit (printed packaging is fine) |
 | Body focus: belly, waist, legs, thighs; scales, measuring tapes, tight clothes, fitness | shoulders up, hands, or from a distance in long loose knitwear |
 | Before and after | editor exception: a striking change through face, hair, makeup, styling and confidence, never body focus (craft.md 2) |
-| Bed, bedroom, lying down | armchair or sofa, sitting, fully dressed |
+| Bed, bedroom, lying down | armchair or sofa, sitting, fully dressed; on the editor's explicit pick (R5) people in bed are covered: sitting upright against the headboard, the duvet up to just under the shoulders, each top named and visible, one short shot from the doorway, the Meta risk in report.md (L309) |
 | Mirrors | only when the script needs one, showing the face from the shoulders up |
 | Medicine: pills, capsules, injections, blood, doctors, labs | closed unlabelled jars pushed away by a hand, or coffee instead |
 | Creams: applying, rubbing in | a hand pushes unlabelled jars away |
@@ -112,9 +119,14 @@ Lock lines (the colleague's Tasty Dose ads; files in their `refs/`, ours from Dr
   or as the brief says, keep clip prompts free of filter words (legs, thighs, waist, body shape), show it clothed,
   brief, in MS and MCU, and name the risk in report.md (L219, L247).
 
+- A brief's symbolic body cut-in (an alarm light, a coloured glow around the belly) is split: the light is a generated
+  prop insert next to the story objects; the glow and its colour change are an edit overlay over a clothed medium
+  shot, never generated on the body (L272).
+
 ## 5. Filter words (refused even when negated)
-BytePlus Seedance has its own content policy: avoid these in every clip prompt, and in image prompts too, except the
-body wording of a character sheet (L92), which Seedream accepted.
+A video model's content filter can refuse these words even when negated (the list comes from BytePlus Seedance,
+models.md 3; HappyWan's filter is not measured, models.md 2): avoid them in every clip prompt, and in image prompts
+too, except the body wording of a character sheet (L92), which Seedream accepted.
 | Avoid | Use instead |
 |---|---|
 | legs, thighs, waist, belly, body shape, chest, bare neck, bare wrists, bodies | "shot from the shoulders up", "wearing long loose knitwear" |
@@ -131,7 +143,7 @@ body wording of a character sheet (L92), which Seedream accepted.
 Also risky together: relaxing on a sofa with a device in the hand.
 
 When a generation is refused (content_policy_violation, "Failed"): if every job with sheets is refused, check the key
-first (process.md section 8). Otherwise try once more unchanged, then remove the trigger words, then remove the risky
+first (tools.md, cc_comfy.py and Command Center jobs). Otherwise try once more unchanged, then remove the trigger words, then remove the risky
 element from that shot. Show the editor every changed prompt whole, with one line on what changed and why.
 
 ## 6. Currency, markets and delivery
@@ -161,3 +173,5 @@ words and is flagged at stage 1 (R1). Markets come from Command Center; the fina
 - [ ] Nothing from the section 4 table in any frame.
 - [ ] Preparation right: level spoon, warm water, stirring, same colour, no spill, no milk unless scripted.
 - [ ] Phone screen facing away; laptop lid blank.
+- [ ] No subtitle on a held product: move that line's subtitle just above the product (inside 1:1, well below the mouth)
+  in an extra subtitle pass, and say so in the report (L146, L320).

@@ -1,0 +1,293 @@
+# Video models: which one, how its call looks, how it behaves
+
+The model of an ad is in plan.json "video_model" (section 1). General craft lives in craft.md; this file holds only
+what depends on the model: its call, its limits, how it behaves and what it costs.
+
+## 1. Which model
+- Every new ad since 2026-12-14 is made with HappyWan (`wan/happywan`) at 480p; Seedance 2.5 makes no new clips. Images
+  stay on Seedream 5.5 for every ad (process.md 1 and 3). The team's Seedance defaults are replaced in overrides.md O1.
+  [L281]
+- An ad keeps the model it started on: an ad with approved clips on one model is finished on that model, even when
+  another model is the rule for new ads. Voices, timing, faces and grade differ a little between models, and the
+  editor wants one look in one ad. A new model starts with a new ad. [L286]
+- How to tell: plan.json "video_model" says it ("wan/happywan", "happywan" or "seedance_2_5"); write it when plan.json
+  is made, because stage.py leaves the other model's lessons off the stage card by that value. Without the field the
+  approved clips decide: the model column of costs.csv, or a
+  tmp/<clip>_t<k>.wan.json body for HappyWan. Ask the editor when it is still unclear. [stage.py, L286]
+- A task's generation text can still name Seedance 2.5 (no generated sound, cuts on the voice-over): ask the editor
+  before stage 1. [L281]
+- Each generation step is still asked as R42 says: lip sync or voice-over, which model, the price. Asked in the middle
+  of an ad, the editor kept the model the ad started on. [L177, L286]
+
+## 2. HappyWan
+
+### The call
+- Model `wan/happywan`, 480P, 9:16, sound on. `wan/happywan-prime` exists and has not been used. `wan/wan2.7-i2v`
+  is the one Wan model on the route that plays our audio untouched and makes the lips for it (driving_audio, 2 to 15 s,
+  one first frame, 720P or 1080P only, the audio at a public URL); it is not HappyWan and not 480p, so it needs the
+  team's yes. [L281, L315, start text]
+- The house route: the task's comfy.py, with a job that has "sound": true and "audio": Audio 1 first, then up to two
+  voice samples (at most 3 MP3 or WAV files of 2 to 45 s each, 45 s in total; it needs ffprobe). Plan the dialogue
+  with `python3 comfy.py --dialogue plan.json` before the job, and read the usage text of `python3 comfy.py` first:
+  what it takes changes with Command Center (R42, process.md 10). [L338, start text]
+- Its dialogue block (seen 2026-12-17) gives one cue per line, keeps the quoted words out of the storyboard rows and,
+  for a speaker without a sample, tells the model that Audio 1 is not voice identity; with it every word came and the
+  cuts held. [L284, L303]
+- Our own body, for what the house job cannot hold (a negative_prompt): the prompt and body are written in the team
+  template's blocks as for any clip (overrides.md O1; preflight.py reads them), `wan_body.py tmp/<clip>_t<k>.json
+  [--negative "..."] [--silent]` turns them into tmp/<clip>_t<k>.wan.json, and cc_comfy.py sends it
+  ({"model": "wan/happywan", "body": ...}, TD_TASK=<task id> in front; its run notes are in tools.md). [L281, R42]
+- The body: input.prompt (at most 25,000 characters), input.media (reference_image, up to 50; reference_audio, up to 10
+  clips of 2 to 45 s, 45 s in total; inline data URLs allowed), input.negative_prompt (at most 500 characters), and
+  parameters: resolution "480P", ratio "9:16", duration 2 to 45 whole seconds, audio true or false, watermark false.
+  The schema also takes a first and a last frame, but not together with reference images. The full schema:
+  GET .../v2/models/<model>/openapi.json through Command Center. [L281, L277, wan_body.py, start text]
+- Limits on top of the schema: at most 10 reference images a job (process.md 3); references as JPEG about 1920 px
+  wide, since 4K PNGs failed; a clip split at a natural cut above two speakers or 45 s of audio. A speaking clip is
+  about 15 s and 4 lines unless the editor's proven setup runs longer (overrides.md O8); clips of 18 to 44 s with up to
+  12 lines spoke every line. [start text, L284]
+- Before the first paid call, check that the job really sends sound on, Audio 1 and an approved voice sample where
+  there is one: whole silent runs were paid for and thrown away. [start text]
+- negative_prompt was used for look-alike products and for touching hands; it did not keep generated music out (Sound
+  below). [L354, L422, L297]
+
+### How the prompt names the references
+- The media are named "Image N" and "Audio N" in the prompt, each type counted on its own in the order of input.media.
+  Our prompt files keep the template's @imageN and @audioN; wan_body.py rewrites them and stops on a tag left over or
+  on an image number the body does not have. With the house comfy.py, name them as its usage text says.
+  [L281, wan_body.py]
+- Audio 1 is the timed dialogue, each line placed at its shot's speech onset. Audio 2 and Audio 3 are voice samples,
+  one per speaker who has one, each named in the prompt with that speaker (the start text gives one to each returning
+  speaker; which speakers get one in an ad: R45). [start text]
+- A patch given the original shot's first frame as a reference opened on that frame and replaced the shot between the
+  original cuts; the wording that binds a clip to a frame is in process.md 6 ("the shot opens exactly on ...").
+  [L405, L463, L296]
+
+### What it does with the audio and the voice samples
+- HappyWan does not play Audio 1, it performs it again: the words, pauses, rhythm and emotion come from Audio 1, the
+  sound of the voice from the model (close to the take, and to the sample where there is one). A voice sample sets
+  timbre, pitch and accent only. The take is never laid over the mouths. Which samples an ad uses and how the clip's
+  own voice is finished: R45 and process.md 7 (Voice chain). [start text, L277, L284, L315]
+- Without a sample the model invents the speaker's voice, age and accent; the cast voice in Audio 1 then drives only
+  words, timing and emotion, and a sample cut from such a clip carries the invented voice into every later clip. With
+  the cast voice's sample from the first shot, the accent came out as cast. [L428, L407]
+- A voice-over line in Audio 1 is lip-synced onto the person in frame, whatever the prompt says: voice-over goes in a
+  silent clip or a row with the mouth hidden, and the take is laid in the edit (process.md 8, overrides.md O21). [L369]
+- A numeral in the quoted line is read in the sentence's language ("Coffee 2.0" became "Coffee zwei Punkt null" though
+  the take said "two point oh"): the quote is written as spoken (craft.md 6), and the name is checked by its sound,
+  because the speech check reads both as "2.0" (product_and_policy.md 3). [L405, L398]
+- It can double what the take has once: a breath or laugh tag before a line, or the first word of a crying line ("You,
+  you helped me"). The speech check passes both: name each to the editor and mute the extra in the isolated voice,
+  never by cutting frames (process.md 7, Voice chain). [L395, L336]
+- It can drop a word ending or get a syllable wrong ("apologise" heard as "apology", "zuzukriegt" for "zugekriegt"),
+  and two lines of one speaker can run together without the written pause. [L284]
+- Long stammer pauses get squeezed: a 6.5 s line with long pauses was spoken in 4.4 s, and the lips stopped following.
+  Keep stammer pauses short in Audio 1; the line "speaks at exactly the pace of Audio 1, with every pause" is
+  untested. [L448]
+- Its raw voice is rougher than the take (30 to 45 percent more shimmer), and lines can come out rushed (0.65 to 0.78
+  of the take's length) or flatter. Quiet two-person scenes were judged robotic although words and pitch passed. Those
+  verdicts came with narrator voices, crying tags or raw unfinished sound; natural conversational voices with the
+  finished chain passed (R14, R45), and which of the changes made the difference is not separated.
+  [L453, L303, L313, L402, L407]
+- Spoken lines stayed within 4 to 9 percent of the take's pitch. [L284, L365, L303]
+
+### Timing
+- Cuts land on the storyboard's row times, within about 0.1 s. Speech does not: lines start 0 to about 3 s later than
+  written, a second speaker most, and often run shorter than the take. Time the subtitles and cuts on the words the
+  clip speaks, and run the speech check on every clip (R22). [L284, L424]
+- The second speaker's first word lands about 2.3 to 2.5 s after the cut to him, whatever lead Audio 1 and the row
+  give; so does the same speaker's after a silent opening shot, and a one-shot clip that opens on him speaks first at
+  about 3 s (2.4 to 4.6 s). Place his line in Audio 1 about 2.2 s after the cut (about 3 s into a one-shot patch); he
+  is then heard about 0.4 s late, like the first speaker. End his row about 1 s after the planned last word, which
+  leaves about the 0.5 s of R20 after the word as heard, start the reaction row there, and time the clip's later cuts
+  on the late line. In the edit the silence before his first word is cut at the shot change, leaving about 1 s. [L424]
+- A pause inside a line grows by about 1.2 s (0.7 s in Audio 1 came out as 1.5 to 2.5 s): cut it to about 0.7 s in
+  Audio 1 when about 2 s is wanted on screen. [L424]
+- A row with no face in frame (an insert) absorbs the drift. A reaction row squeezed into a 0.7 s gap is overrun by the
+  next line; 1.5 to 2.2 s of silence after the hit lines in Audio 1 gave every hit its row (R21). [L284, L328]
+- Room after a line: rows with 0.6 s and with 1 s after each line lost no word to a cut. After a clip's last line plan
+  about 3 s in Audio 1 and the rows: with 1.7 s planned, the last word began 0.24 s before the clip ended. The tail the
+  finished clip keeps is set by R22, checked on the clip's own word times. [L284]
+- When a cut comes before a trailing line has ended, the next shot can open on glitch frames (a mouth with distorted
+  teeth). Cut those frames with their sound, frame exact with a 30 ms audio crossfade, so the answer interrupts the
+  line, and run the speech check again: it costs nothing. [L327]
+- A regeneration with the same Audio 1 and times is a new performance: lines land 0.2 to 0.5 s off the old clip on
+  many words (121 of 266 in one ad), so a voice cleaned on the old clip does not fit the new lips. Lock the picture of
+  lip-synced clips before their voices go out for outside cleaning. [L452, L438]
+
+### Picture
+- It does a written action literally: "counts on the fingers of one hand under the tray" brought the hand out under
+  the tray (craft.md 5); "takes one sip" came out as the cup held upright under her nose, read as smelling, while
+  "raises the cup to her mouth, tips it towards her and drinks one small sip: her lips on the rim" drank; the
+  receiver's hands under a box with the giver's on its sides came out as clasped hands in 2 of 2 takes, and the box
+  changed size. Write what the camera must see. [L449, L463, L422]
+- A push-in on a person who stands in place was read as the person walking towards the other: write it as a camera
+  move only, the person's feet still (process.md 6). [L468]
+- With the location master and a whole-room description attached, it rebuilt the wide from the master, even with an
+  approved frame of the spot passed too: a later clip of a spot takes it from a frame of the approved clip only
+  (process.md 6). [L296]
+- Long clips hold: a 28 s clip with six lines and seven references kept three people's places, outfits and the set; a
+  38 s clip replaced two and left no seam; a chain of clips, each given the frames of the clip before, kept six people
+  at a table across three clips (R23, process.md 3). [L284, L296, L365]
+- The pouch matched its reference on the first take when attached on its own with the lock line in KEY PROP, its place
+  and holder by time, the hold with the five-digit hand line, "below the frame" in every close row, one insert row of
+  it alone, and look-alikes (a second pouch, a coffee tin, a jar, a box, a different bag) in the negative prompt (R37).
+  A product placed only in KEY PROP was missing from the first wide: name it and its place in every row that shows it.
+  [L346, L354]
+- Refusals: HappyWan's content filter is not measured. Keep the words of product_and_policy.md 5 out of every clip
+  prompt. The start text names refused jobs for an accent named by a nationality or a negation, and for a face made
+  outside our Comfy account. [start text]
+
+### Sound
+- With sound on, it adds sound of its own around the voice: room sound, a tonal bed, swells, stings and music-like
+  notes, also under silent reaction rows and when the prompt and the negative prompt say no music. Its commercial
+  licence is unconfirmed: ask whoever holds the Comfy contract before keeping any of it. The clip's own voice is kept
+  and isolated; the bed, the effects and the music come from our own sources (R45, R31). [L297, L323, L284]
+
+### Price and time
+- Billed 10.55 Comfy credits a second at 480P, every clip exactly its seconds times 10.55: 6 s 0.30 USD, 20 s 211
+  credits, 44 s 464.2 credits. The same with sound or silent, with or without voice samples, through the house
+  comfy.py or cc_comfy.py. At 211 credits to the USD that is about 0.050 USD a second, 48 percent of Seedance.
+  [L277, L445, L407, L405, L284]
+- Measured: 480P, 6 to 44 s, 5 to 7 reference images, Audio 1 alone or with two samples, and silent clips. Not
+  measured: clips of 2 to 5 s or of 45 s, more than 7 images, Prime (Command Center's estimate only: about 0.068 to
+  0.071 USD a second, as in cc_comfy.py), 720P (never used: 480p only), and whether a refused job is billed. Command
+  Center's free estimate gives 0.10 to 2.35 USD whatever the length: price from the seconds instead. [L277, L281]
+- A clip is billed for every second, silent rows included: the 2.2 s before a second speaker and the 3 s after the
+  last line (Timing above) are in the price, and silent inserts and flashbacks cost the same per second as spoken
+  clips. [L445, L424, L284]
+- Time: a clip took about 4 to 20 minutes, but queue times swing within a day (a 13 s clip took 35 minutes while its
+  status stayed IN_PROGRESS). Run batches in the background, check the status before assuming a fault, and never
+  resubmit: that pays twice. cc_comfy.py makes the clips of one run one after another; about six runs side by side,
+  balanced by seconds, made 18 clips (466 s) in about 35 minutes. [L284, L347, L371]
+- The result sits on a host a cloud session cannot reach; cc_comfy.py fetches it through Command Center's file address
+  (process.md 10). [L277]
+
+## 3. Seedance 2.5 (ads started on it)
+Everything here was measured on Seedance and is unproven on HappyWan until a HappyWan clip shows it (section 2). [L281]
+
+### The call
+- The team's template is the call: `drama-ad/reference/seedance_prompt_template.md`
+  (byteplus/dreamina-seedance-2-5-260628, 480p, 9:16, generate_audio true, watermark false, whole seconds; the sheets,
+  the location and the product as reference images, the scene audio as @audio1). A clip runs 4 to 30 s.
+  [seedance_prompt_template.md, comfy-router]
+- Our rules for every prompt hold here too (R17 to R24, R37, R40, R44), and every template line we replace is in
+  overrides.md. [overrides.md]
+- A TIMING line in every spoken clip: "every line starts at the time the STORYBOARD names, no line later than written"
+  (Timing below). [L153]
+- Reference images are between 0.4 and 2.5 wide to high: a narrower crop is refused as invalid_input, and nothing is
+  billed. [L181]
+- A reference_audio is at least 1.8 s long: a shorter one is refused before billing, so a short insert gets its line
+  with a lead-in and tail. [test_bench.py; formerly process.md 3]
+- Routes: the house comfy.py takes audio references for Seedance since 2026-12-15 and names the images "reference image
+  N" in the order of its refs; cc_comfy.py sends the template body as it is, with @imageN and @audio1 in the prompt
+  (R42, process.md 10). [L338, comfy-router]
+- Higgsfield runs the same model (seedance_2_5, mode omni_reference, 480p, 9:16, bitrate_mode high, whole seconds, 4 to
+  30 s; 3 credits a second, an image 1.5 credits), only on the editor's explicit decision: it has been out of use since
+  2026-12-09, and the team's comfy-router forbids it for team work. The prompt names "image reference N" and "audio
+  reference 1" in upload order (hf_prompt.py converts a prompt, hf_put.py uploads); quote with estimate_video_cost and
+  send its quote_ref; note the cost with td_aicc_cost (R42). Like-for-like pilots matched the picture, the format and
+  the voices within the take's own variation. [L137, L140, L139]
+- Price: about 0.105 USD a second at 480p (the team's table: 0.1028 to 0.1086), 3.15 USD for a 30 s clip; in Comfy
+  credits about 21.8 a second (a 6 s clip 131.05 credits, 23 s about 500). Estimate = spoken minutes x 60 x 0.105, plus
+  10 to 15 percent for tails and lead-ins, before regenerations. [L4, L177, L277]
+
+### Timing and speech
+- Seedance starts speech late and squeezes the rest: first words about 2 s late in long clips (2 to 3 s seen in the
+  engagement cut), 1.3 s late even in a 4 s single-line clip, so line ends run over the next person's shot. With the
+  TIMING line it kept the take's times and even ran 3 to 5 percent early, while cuts came 0.4 to 1.2 s before the row
+  times: keep the line and, where the next shot shows another person, end the row 1.0 s after the last word. Silence
+  padded at the head of the audio for an establishing beat became a longer silent look: make that beat its own silent
+  shot or clip. A late start in a cold-open hook is trimmed in the edit (from about 0.3 s before the first word), not
+  regenerated (R30). [L153, L111]
+- In a 30 s clip with ten or more rows the lines ran later and later, and the last short line was dropped without an
+  error: keep at least 2.5 s free after the last line, or give a short closing line to a speaker whose back is to the
+  camera, so the take can be laid in for free (R27). [L298]
+- It can stretch a short patch's speech (0.75 s late after the first word), so a picture-only splice cannot find the
+  shift: compare the patch's word times with its audio first, and when they differ use the patch with its own sound
+  as its own edit-list entry, finished like any clip. [L251]
+- It voiced again a sound that leaked from the take into the next scene's audio (the s of the last word): check the
+  first 0.3 s of every clip and start its edit entry after such a burst. [L254]
+- A soft laugh or breath tag at the start of a line can come back as a spoken extra word ("just just"), which the
+  recogniser does not report: when two bursts sit before a line's first word, mute the first in the voice and start the
+  shot just before the real word (process.md 7, Voice chain). [L321]
+
+### Voices
+- Crying lines come out far above the take in pitch: 25 to 44 percent for one lead whose spoken and shouted lines
+  stayed within 12 percent, and 60 to 95 percent on a shouted, crying hit line, also with "at the same pitch" in the
+  prompt. A regeneration does not change it: tell the editor once and let them listen; a line that sounds like another
+  voice is repaired as R27 says. [L114, L128]
+- A transformed lead's voice can drift far from the cast voice in the after clips (21 and 36 percent higher, where it
+  was 19 percent lower before): run voice_check.py on every clip and ask the editor to listen; a voice that drifts too
+  far is fixed by a priced regeneration of that shot, never by laying the take over the mouth (R27). [L269]
+- It follows the take's register: a patch made from the same audio repeated a voice change exactly. When the editor
+  hears a voice change inside a clip, compare each phrase with the same phrase in the take first; when the take itself
+  changes register, re-record that line, let the editor hear old against new, then regenerate. [L278]
+- Voices can turn dull towards the end of a clip (the last lines 7 to 10 dB darker above 4 kHz than the speaker's first
+  line), and a retake was dull at the same lines. Compare each line's bands with the speaker's first line; when the
+  editor calls a voice muffled, propose Auphonic and wait (process.md 7, Voice chain). [L271]
+- A colleague's prompt-writer says Seedance 2.5 ties the voice to the character sheet it sees, so the very same sheet
+  file (same path, never a re-saved copy) is passed for a character in every clip; untested for us (test bench,
+  same_sheet_voice). [formerly craft.md 6; test_bench.json]
+- In a crying take it barely moved the lips, so a one-take of an emotional change read as voice-over; a silent bridging
+  beat between two shots worked (process.md 6). [L256]
+
+### Picture and staging
+- When a speaker "looks at" another person it may show what she looks at instead of her: write that she is on screen,
+  face visible, while she speaks, and that the POV comes only after her line. [L21]
+- In an over-the-shoulder shot with the speaker's face at the frame edge it moved the listener's lips to the speaker's
+  words: stage a whispered or close line as a close profile two-shot with both faces visible, then over-the-shoulder
+  shots, and write that the listener's lips stay closed. [L250]
+- In one of four over-the-shoulder shots longer than about 3 s it drew the shoulder as a third body and showed the
+  speaker from behind (craft.md 3: over-the-shoulder only for lines up to about 3 s). [L158]
+- In a voice-over clip a close shot where she looks straight into the camera came back lip-synced in 1 of 2 uses: keep
+  her eyes off the lens when the line must stay voice-over, or plan it as spoken to camera. [L169]
+- A listener's "laughs softly", "laughs through a wince" or "caught out" in a two-shot during an explanation became a
+  broad open laugh with sound: write listener reactions small and closed-mouthed (a slow nod, a small knowing smile,
+  her lips stay closed); a laugh belongs only to a line whose tag asks for it. [L324]
+- It added unasked push-ins to held rows; "one held shot, the camera locked off and perfectly still from the first to
+  the last frame" stopped them (craft.md 3). [L263]
+- With only the 16:9 master it cropped off what a person stands at or leans on and left a stray piece (one step
+  without stairs): the wide gets its own 9:16 reference with the whole element (process.md 3). [L120]
+- It can stand a seated person up in the wide: check posture between a clip's wide and its close shots, and cover the
+  stretch with the same setup's wide from a sibling clip of the place (faces too small for lips), sound kept, when that
+  part is not used elsewhere in the cut (the start text uses each shot once). [L245]
+- It sometimes cuts inside a clip from a person to the same person in nearly the same framing, a jump no check
+  catches: read the frames on both sides of every shot change it made, and cover the jump with a 1.3 to 1.6 s insert
+  not used elsewhere while the sound runs on (R27). The lesson's other fix, a punch-in of 120 percent, is over the 115
+  percent limit of craft.md 3. [L244]
+- A line that points at the body ("right here, on my belly") made it put both hands on the belly in an MCU whatever the
+  row said (Meta body focus): frame that phrase shoulders up with the hands below the frame; in a finished clip crop in
+  on the un-subtitled _TV file and burn the subtitles again. [L237]
+- A heavy lead who sits in an armchair or a visitor's chair came back framed to the waist with the belly in the middle
+  of the frame; at a desk it stayed hidden: keep a desk or table edge in the lower third and write it in the row
+  (speaker sizes: R25). [L240]
+
+### Props and product
+- After a beat takes a ring off, it put the wedding band back in later clips although KEY PROP said "a bare ring
+  finger": keep his hands below the frame in close shots after the removal, check every clip's hands, fix a ring in a
+  finished clip with a crop-in above the hands, and check each insert of a later part of the story for the state it
+  shows. [L268]
+- Two silver cups standing on a table between two seated people came out as steel mugs with handles despite the lock
+  line and the reference, while one cup held in a close shot was right; a prop named only in words was replaced by
+  what the approved clips showed, and a location still with another day's props brought them back. One Seedream still
+  of the dressed table, an edit of the people-free location still, passed as the location reference, fixed both.
+  [L299, L298]
+- Raised glasses came out oversized in wides; editing the first frame with Seedream and generating from it fixed it
+  (product_and_policy.md 3). [L258]
+
+### Policy and refusals
+- The words of product_and_policy.md 5 come from BytePlus Seedance's content policy, which refuses them even when
+  negated; Seedream accepted the body wording of a character sheet. [product_and_policy.md 5, L92]
+- Jobs with photoreal sheets were refused (content_policy_violation, not billed) with an old Comfy key and accepted
+  with a key with updated permissions (tools.md, cc_comfy.py section). [L19]
+
+### Pilots that held
+- A single-shot cold open: frame one described in the row ("from the first frame her eyes are full of tears, her jaw
+  is clenched"), the partner only as a soft edge (his shoulder and raised wine glass at the right edge), the key prop
+  named softly out of focus behind her, and the beat after the line as visible actions ("her chin trembles, her eyes
+  overflow"). "Close-up" came back as a medium close-up. [L112]
+- A 3D animated pilot: the full template in animated words (FORMAT "a stylised 3D animated British feature film", LOOK
+  "exactly as the character sheets and @image4"), the story prop as its own reference with its hand-over times in KEY
+  PROP, a hit reaction CU in the pause after the line, and a two-shot in depth for a hit answered without a pause.
+  [L232]

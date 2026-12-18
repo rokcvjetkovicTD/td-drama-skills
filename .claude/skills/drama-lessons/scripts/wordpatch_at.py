@@ -3,7 +3,10 @@ and loudness matched, crossfaded), for words wordpatch cannot find in the refere
 differently there too (compound words such as 'Mahlzeitenersatz-Shakes', loanwords such as 'Taillentrainer').
 Find the times yourself (transcribe both files with word timestamps), then run from the ad folder:
     python3 wordpatch_at.py raw.mp4 reference.mp3 out.mp4 "<t0>,<t1>,<r0>,<r1>[,label]" ["..."]
-t0-t1 = the wrong word in the clip, r0-r1 = the right word in the reference (seconds, word edges)."""
+t0-t1 = the wrong word in the clip, r0-r1 = the right word in the reference (seconds, word edges).
+
+R27 (editor 2026-12-16): only for speech whose mouth is not on screen (voice-over with closed lips, a speaker with
+the back to the camera, a line under a listening shot); never over a generated mouth."""
 import subprocess, sys, os, tempfile, numpy as np
 raw, ref, out = sys.argv[1], sys.argv[2], sys.argv[3]
 SR = 48000

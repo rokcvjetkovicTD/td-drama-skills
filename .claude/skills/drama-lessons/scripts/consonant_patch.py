@@ -11,7 +11,10 @@ end of its vowel; cv0-cv1 and rv0-rv1 = the vowel before the consonants in the c
 anchor, so the consonants keep their natural loudness against the vowel). Find the times from 10 ms band energies
 (low band = vowel, high band = s, f, t). --voice gives the same voice EQ as patch_match.py. --trim <dB> lowers the new
 consonants (Seedance consonants are softer than ElevenLabs ones; -3 was right on S09). Run it BEFORE patch_match.py
-swaps in the same clip, and check with a tight transcription that the word is now recognised."""
+swaps in the same clip, and check with a tight transcription that the word is now recognised.
+
+R27 (editor 2026-12-16): only for speech whose mouth is not on screen (voice-over with closed lips, a speaker with
+the back to the camera, a line under a listening shot); never over a generated mouth."""
 import os, subprocess, sys, tempfile
 import numpy as np
 

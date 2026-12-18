@@ -1,9 +1,11 @@
 """Stage card: everything one stage of a drama ad needs, in one print (standing step 2).
     python3 stage.py <stage 0..10> [--no-lessons]
 Prints, in this order: the thinking order (one line), the ad's look when run from an ad folder (plan.json "look"),
-the standing steps of the stage, its rules, the file sections to open, and its lessons with the confirmed ones first.
-Nothing is stored here: every line is read from ../SKILL.md and ../lessons.json at the moment of the call, so the
-card cannot drift from them. The card lists only the lessons a maker of this stage needs now (cleanup 2026-12-18,
+the team's text for the stage (drama-ad SKILL.md, with Money at stages 0 and 6) with every line we replace marked
+[O<n>], the replacements from ../reference/overrides.md that belong to the stage, our standing steps of the stage, its
+rules, the file sections to open, and its lessons with the confirmed ones first. Nothing is stored here: every line is
+read from ../SKILL.md, ../reference/overrides.md, drama-ad's SKILL.md and ../lessons.json at the moment of the call, so
+the card cannot drift from them. The card lists only the lessons a maker of this stage needs now (cleanup 2026-12-18,
 when cards of 26 to 30 KB buried their own rules): confirmed lessons and candidates seen twice or more, without the
 lessons a rule already names in its brackets (the rule speaks for them) and, run from an ad folder, without the
 lessons for the other video model (plan.json "video_model": a lesson that names Seedance and not HappyWan is left out
@@ -23,6 +25,34 @@ def stages_of(tag):
     return out | {int(n) for n in re.findall(r"\d+", tag)}
 
 
+def norm(t):
+    return re.sub(r"\s+", " ", t.replace("**", "")).strip()
+
+
+def overrides():
+    """reference/overrides.md as a list: id, title, stages, team quotes [(file, words)], we."""
+    p = os.path.join(HERE, "..", "reference", "overrides.md")
+    if not os.path.exists(p): return []
+    out = []
+    for m in re.finditer(r"^## (O\d+)\. (.+?) \((stages? [^)]*)\)\n(.*?)(?=^## |\Z)", open(p, encoding="utf-8").read(), re.M | re.S):
+        body = m.group(4)
+        we = re.search(r"^- We: (.*?)(?=^- |\Z)", body, re.M | re.S)
+        out.append({"id": m.group(1), "title": m.group(2), "stages": stages_of(m.group(3)),
+                    "team": re.findall(r'^- Team: `([^`]+)` "(.+)"$', body, re.M), "we": norm(we.group(1)) if we else ""})
+    return out
+
+
+def team_text(n):
+    """The team's text for stage n from drama-ad SKILL.md (Pick the mode first at stage 0, Money at stages 0 and 6)."""
+    if not os.path.exists(TEAM): return ""
+    t = open(TEAM, encoding="utf-8").read()
+    def sec(head):
+        m = re.search(rf"^## {head}.*?\n(.*?)(?=^## |\Z)", t, re.M | re.S)
+        return (m.group(0).rstrip() + "\n") if m else ""
+    parts = ([sec("Pick the mode first")] if n == 0 else []) + ([sec("Money")] if n in (0, 6) else []) + [sec(f"Stage {n}:")]
+    return "".join(p for p in parts if p)
+
+
 def section(title):
     m = re.search(rf"^## {re.escape(title)}\n(.*?)(?=^## |\Z)", SKILL, re.M | re.S)
     return m.group(1) if m else ""
@@ -38,6 +68,25 @@ def card(n, lessons=True):
         try: look = json.load(open("plan.json", encoding="utf-8")).get("look") or {}
         except (OSError, ValueError): look = {}
         out.append("LOOK   " + (look.get("thesis") or "plan.json has no \"look\" yet (R46, craft.md 9)"))
+
+    team, ovs = team_text(n), overrides()
+    if team:
+        lines = team.rstrip("\n").split("\n"); starts, ns = [], ""
+        for l in lines: starts.append(len(ns)); ns += norm(l) + " "
+        marks = {}
+        for o in ovs:
+            for f, words in o["team"]:
+                if f != "drama-ad/SKILL.md": continue
+                pos = ns.find(norm(words))
+                if pos < 0: continue
+                i = max(k for k, s0 in enumerate(starts) if s0 <= pos)
+                marks.setdefault(i, []).append(o["id"])
+        out += ["", "TEAM   drama-ad SKILL.md for this stage; a line marked [O<n>] is replaced (REPLACED below, reference/overrides.md)"]
+        out += [("  " + l + ("   [" + ", ".join(sorted(set(marks[i]), key=lambda x: int(x[1:]))) + "]" if i in marks else "")).rstrip() for i, l in enumerate(lines)]
+    mine_ov = [o for o in ovs if n in o["stages"]]
+    if mine_ov:
+        out += ["", "REPLACED (reference/overrides.md: what we do instead of the team's line, also in its reference files)"]
+        out += [f"{o['id']:<4} {o['title']}: {o['we']}" for o in mine_ov]
 
     steps = re.findall(r"^(\d+)\. \*\*(.+?)\*\*(.*?)(?=^\d+\. \*\*|^\S|\Z)", section("Standing steps (on top of drama-ad, in every ad)"), re.M | re.S)
     mine = []
@@ -70,7 +119,7 @@ def card(n, lessons=True):
             except Exception: model = ""
         def other_model(l):
             sd, hw = re.search(r"seedance", l["rule"], re.I), re.search(r"happywan", l["rule"], re.I)
-            return bool((model.startswith("happywan") and sd and not hw) or (model.startswith("seedance") and hw and not sd))
+            return bool(("happywan" in model and sd and not hw) or ("seedance" in model and hw and not sd))   # "happywan", "wan/happywan", "seedance_2_5"
         keep = [l for l in rows if l["id"] not in folded and not other_model(l)
                 and (l["status"] == "confirmed" or l.get("seen", 1) >= 2)]
         keep.sort(key=lambda l: (l["status"] != "confirmed", shows.index(l["stage"]), l["id"]))

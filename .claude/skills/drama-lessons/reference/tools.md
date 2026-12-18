@@ -1,0 +1,374 @@
+# Tool notes by script
+Notes on our tools and the team's, moved out of the lessons store and process.md 8 on 2026-12-18: read a tool's section
+before running it and when it fails.
+Rules live in SKILL.md, not here.
+
+## Voice library and voice_studio.py
+- Shortlist from the pool, not with 'search' (it mixes in high_quality and foreign-accent voices): page shared-voices by
+  language, accent, gender and age, page_size 100; keep category professional and the exact accent [L384]
+- Drop service and regional voices by their descriptions, then measure every preview with voice_studio.py. An older
+  woman: read the descriptions (older, mature, senior); age 'old' held almost no professional British women [L384]
+- In a cloud session a preview_url on api.us.elevenlabs.io is refused: fetch the same path from api.elevenlabs.io with
+  an xi-api-key header (the proxy fills it); storage.googleapis.com previews download directly [L349]
+- A picked voice must be in the workspace before any take: GET /v1/voices/<id> answers 400 voice_not_found when it is
+  not. Keep public_owner_id from the shared-voices answer when shortlisting [L392]
+- After the editor's yes: POST /v1/voices/add/<public_owner_id>/<voice_id> with a new_name (free, same voice id). It
+  changes the company's shared workspace: ask once, with the first take's credits [L392]
+
+## Takes: take_align.py, take_squeak.py, take_pitch.py
+- Lay, cut and measure speech by its times in the sound (10 ms energy, words stretched to their loud run), never by
+  align.json or ElevenLabs segment marks, nor by subtitle rows alone [L204, L242, L249, L273, L342, L375, L378]
+- align.json drifts later in a long take: a voice-over laid by it lost word ends (line 82 aligned to end at 42.14 s,
+  speech ran to 43.55 s), and take_pitch.py on drifted times read the wrong stretch [L273]
+- To patch a take with a better line from another recording, cut both files at a silent point (the quietest 60 ms near
+  the middle of a pause, from word times), never at ElevenLabs segment times [L342]
+- Add a last line to the end of the file; then run take_align.py, transcribe every join and rebuild takes/<id>.json from
+  the alignment so take_pitch.py still works [L342]
+- After every take run take_squeak.py takes/<name>.mp3:<line> ... --ref <a calm sample of the same voice>: it flags a
+  whispered line (under 45 percent voiced), a squeak and a pitch over 20 percent from the ref [L393]
+- A squeak is 0.25 s or more of periodic sound above 300 Hz (man) or 400 Hz (woman); never judge it from a pitch
+  tracker's peaks, which sit at the tracker's upper limit on breaths and whispers [L393]
+- Tags like 'panicked, desperate, under his breath' give a whispered line on eleven_v3; re-record with plain tags that
+  still carry the emotion ('low, hurt, voice tight', 'quiet, stunned'; R15) [L393]
+- take_align.py can miss the last short line of a take (cov=0): transcribe the tail with the medium model and set the
+  line's times in `<take>.mp3.align.json` by hand instead of re-recording.
+
+## cc_comfy.py and Command Center jobs
+- HappyWan (wan/happywan): 2 to 45 s, 480p, image references, first and last frame, audio at the same price. What the
+  task's comfy.py takes changes: read its usage first (process.md 10) [L277]
+- HappyWan billed 0.050 USD a second at 480P on every job so far (about 10.55 credits a second); Command Center's free
+  estimate ignores the length (0.10 to 2.35 USD at 480P): price from the billed figure [L277]
+- HappyWan and HappyWan Prime take audio only as reference_audio and speak the lines again. Only wan/wan2.7-i2v with
+  driving_audio plays our audio untouched: 2 to 15 s, one first frame [L315]
+- wan2.7-i2v makes only 720P or 1080P and needs the audio as a public URL: it is not 480p, so it is used only with the
+  team's yes [L315]
+- Comfy results expire 24 h after the generation (HTTP 410 result_expired): run a stopped cc_comfy.py batch again the
+  same day. An expired job is paid and lost, and cc_comfy.py stops the whole batch on it [L233]
+- Take expired jobs out of the batch file (their tmp/<clip>.cc.json holds an id without done) and ask before submitting
+  them again [L233]
+- cc_comfy.py fetches results with the token in comfy-<task>/comfy.py, which lasts 24 h, and run refuses a file older
+  than 22 h: download comfy.py again (process.md 10), then run the batch [L329]
+- A run that still ends in '401 Unauthorized' at the download: refresh comfy.py and run the same batch again; the job
+  resumes by its request id and is fetched, not billed twice [L329]
+- A HappyWan batch through cc_comfy.py runs fastest as about six runs started side by side, balanced by seconds: one run
+  makes its clips one after another, 10 to 20 min each (18 clips, 466 s, in 35 min) [L371]
+- HappyWan queue times vary within a day (22 s in 8 min in the morning, 13 s in 35 min in the afternoon, status
+  IN_PROGRESS): run batches in the background, check the status address before calling a job hung [L347]
+- Cancelling or resubmitting a slow job pays twice; keep the free work (finishing, rough cut, next prompts) for the wait
+  [L347]
+- A Seedream 5.5 body carries only prompt, image, size, watermark and output_format; sequential_image_generation is
+  refused (invalid_input). After a refusal move tmp/<clip>.cc.json aside, or a resend refetches the failure [L413]
+- Print a td_task answer only through a filter that replaces every link (re.sub on https?://...) and hides the comfy
+  part: its file, package and script addresses carry the task token. Walk the JSON by key names [L391]
+- When jobs with photoreal sheets are refused (content_policy_violation, not billed), check the key with the team
+  first: an old key once lacked the permissions (models.md 3) [L19]
+- Wait for a background router batch on its PID (`$!`) or the "Project total so far" log line, never `pgrep -f` on
+  the batch file name (the loop matches itself).
+
+## Higgsfield batches and hf_put.py
+- Long prompts go to Higgsfield without retyping: one requests JSON ({requests:[{index, params}]}) with the exact prompt
+  files and media ids, uploaded with media_upload (type file) and hf_put.py, then media_confirm [L148, L151]
+- Fetch it into the sandbox with curl (sandbox_exec) and check it (jq, sha256 against the local file) [L148, L151]
+- Then quote with params {ref: 'sandbox:~/<dir>/<f>.json#/requests/N/params'} and send all with generate_video_batch,
+  requests {ref: 'sandbox:~/<dir>/<f>.json#/requests'} [L148, L151]
+- A prompt typed into a call is checked afterwards: references_read sha256 equals the sha256 of the params' compact JSON
+  with sorted keys [L151]
+- A media_upload result for about ten files or more is saved to a tool-results file: pass that file to hf_put.py instead
+  of the transcript [L171]
+
+## voice_iso.py: isolation and mutes
+- voice_iso.py caches the isolation per clip by a hash of the clip's sound, so a second finish costs nothing. After
+  finishing a new take, check that tmp/iso/<id>_voice.wav correlates near 1 with the raw clip's envelope [L366, L440]
+- A word the model says twice ('You, you helped me'): mute the first in the isolated voice (finish_wan.sh ... -- --mute
+  a-b, 20 ms fades, the gap found on the voice's level), never by cutting frames [L336]
+- The speech check accepts a doubled or stammered word: name every one in a clip to the editor [L336]
+- Extra syllables at a word's end (Fettverbrenner-renner): when the word's first pass is complete, mute only the extra
+  part (--mute), look at its mouth frames (fine when the lips barely move or smile), transcribe again [L150]
+
+## finish_wan.sh and re-finishing an ad
+- Re-finishing a whole ad the R45 way, one case per script. A dialogue clip: finish_wan.sh <clip> <raw> <first> <last>
+  full, with tmp/<clip>_headroom.json for shots whose eyes sit above 22.5 percent [L366]
+- A voice-over clip: the picture with the dry take only (picture_fit.py --vo, or the VO wav padded to the picture's
+  length; never -shortest on a shorter wav), then finish_clip.sh and subs_tv.py --fresh [L366]
+- A voice-over line over a dialogue clip: voice_iso.py first, mix the line into raw/<clip>_clean.mp4, then
+  finish_clip.sh with the wider line range and subs_tv.py [L366]
+
+## Voice-over: picture_fit.py --vo and vo_block.py
+- picture_fit.py --vo lays the take on a clip with no mouth on screen (R27) and takes each line from its spoken words
+  out to the silence, not from ElevenLabs segment marks; NOTE or WARN shows where they disagree [L378]
+- Check a laid voice-over line against the script words (transcribe the finished clip), never against scene audio cut
+  from the same take: a line cut the same wrong way passes as SPEECH OK [L378]
+- A narration line ends at least 0.4 s before the picture does: finish_clip.sh fades the last 0.15 s. When --vo warns
+  that the voice fills the picture, lay it again with --lead=0.1 --gap=0.12 (defaults 0.3, 0.25) [L388]
+- vo_block.py tmp/vo_edl.json builds a narrator block: silent shots cut frame-exact to the dry take's length, the take
+  alone as sound, TV subtitles from the take's character times (takes/VO.json) [L375]
+- finish_clip.sh's TV treatment puts a room on every voice, voice-over included. A dry narrator (R27) comes from
+  vo_block.py: high-pass 70 Hz, +1.5 dB at 3 kHz, light compression, -16 LUFS [L275]
+
+## Subtitles: subs_tv.py, subs_fix.py, caption_sync.py
+- drama-ad's subs.py rows can sit seconds off the speech (a row at 0.10 to 7.10 s for speech at 5.9 to 10.9 s): never
+  time captions or cuts by the rows alone; subs_tv.py and subs_bold.py retime them to the words [L249]
+- After a bold re-burn run caption_sync.py <clips>: it lists captions more than 0.35 s from their first spoken word
+  (tmp/words/<clip>.json) [L249]
+- subs_tv.py fits each line to 840 px of the 1080 frame, measured with Inter Medium; a long sentence becomes captions of
+  at most two lines, each timed on its own words; 2.0 or 500,000 is never split [L305]
+- A character count per line is not enough: with WrapStyle 2 an unwrappable caption runs out on both sides. After
+  burning, look at the widest caption of every clip [L305]
+- subs_tv.py ends a caption two frames before a picture cut it would cross by up to 0.6 s (cuts found on the
+  un-subtitled file); still look at the first frame after every cut on the contact sheet [L356]
+- subs_tv.py keeps a line with a pause before its hit word in one caption, so the hit word shows before it is spoken:
+  split it into one caption per part in tmp/<id>_tv.ass, then subs_tv.py <id> --burn [L426]
+- After a correction by hand in tmp/<id>_tv.ass burn with subs_tv.py <id> --burn: a plain run writes the .ass again from
+  the subs.py rows and drops the correction [L198]
+- After any re-burn compare a frame of every shot with the old clip outside the changed area: a wrong .ass puts lines
+  back over the product [L198]
+- subs_fix.py <clip> [<final s>] moves subtitles below the 1:1 crop up to y 1467, splits a two-line one at the spoken
+  break and burns again; subs_tv.py does the move itself [L150]
+- First subtitle stretched because the recogniser missed a short opening word ("Aber?"): fix the times in the .ass,
+  re-burn on `tmp/<id>_TV.mp4` with the team font dir, trim to the same length.
+
+## Lip-sync: lip_offset.py and mouth_sheet.py
+- Check the lip-sync of every spoken clip before it is shown and again in the joined scene: lip_offset.py <clip>
+  <cleaned voice> <spans>; clips the editor approved read r 0.5 to 0.76 [L448]
+- At r 0.3 or less look frame by frame: mouth_sheet.py <clip> <voice> <t0> <t1> <out.jpg> 0.083. Does the mouth open on
+  each word onset and close in each pause? [L448]
+- The per-span lag of short emotional lines scatters up to 600 ms with a right picture: never read it alone. Finishing
+  moves the voice 0 to 5 ms, a join more: measure clip by clip in the joined file (scene_check.py seq) [L448]
+
+## Voice tone across clips: voice_balance.py and EQ
+- Measure a HappyWan voice's tone on vowel frames with voice_balance.py against the clips the editor approved: on all
+  frames s and sh sounds read 10 to 20 dB brighter, and a shelf chosen from that is harsh [L425]
+- Move a speaker's span with one shelf (ffmpeg treble, enable='between(t,a,b)') only when the vowels differ by 5 dB or
+  more; keep the ad's vowel values in plan.json [L425]
+- A muffled line, only when the editor asks us to fix it ourselves (R45: propose Auphonic first and wait): rule out an
+  earlier EQ of ours, then add air, not a mid boost: a 1 to 3.5 kHz lift on a dull line sounds like a phone [L313]
+- Compare the bands (1 to 3.5, 3.5 to 8, 8 to 16 kHz against the total) with the speaker's good line; a high shelf from
+  3.5 or 8 kHz plus a little aexciter, mids untouched; the pauses above 6 kHz must not rise [L313]
+
+## continuity_pair.py and the scene by numbers
+- continuity_pair.py can stop on a clip whose end frame it cannot extract (ffmpeg exit 254): build the pairs by hand,
+  ffmpeg -ss (duration - 0.25) for the end frame, -ss 0.1 for the start frame, then hstack [L123]
+- Compare every shot with the same setup in the scene's approved clip by numbers too: mean brightness within about 10
+  percent and the same colour balance (frame scaled to 96x170: grey mean, RGB shares) [L149]
+- Compare each speaker's pitch with the earlier clips of the scene, not only with the cast voice: an outlier in a
+  scene's first clip becomes a jump at the cut. Settle it before the scene goes on (rubberband -F, or redo) [L149]
+
+## shake_check.py and slit_scan.py
+- A shake_check.py number above the limit is not yet shake: a person, a moving hand or a changing light in the area
+  raises it. Before steadying look at slit_scan.py <out.jpg> <clip> '<t0>-<t1>:c85' through the room [L167]
+- Straight lines = locked camera, straight slanted lines = a smooth move, wobbly lines = shake (c<x%> shows vertical
+  motion, r<y%> horizontal). Steady only the wobble: steadying costs sharpness [L167]
+
+## phoneme_fix.py: a word from the speaker's own sounds
+- Step by step: demucs stems of the raw clip; sound_profile.py on the vocal stem for the wrong word and donor words
+  (same clip, same sentence when possible); name the missing or wrong sound [L152]
+- A missing ch shows as one unbroken voiced stretch, a glide as a moving centroid. Donors within about 10 percent of the
+  spot's pitch: a fricative from a word end, a plain vowel from a stressed syllable [L152]
+- Never a donor from a diphthong's start. Make four or five placements with phoneme_fix.py, let the recogniser read each
+  in three windows (word, with the word before, sentence), keep the one read right most often [L152]
+- A syllable wrong in an emotional line: take the donor from the same morpheme where there is one ('ge' of her 'gelacht'
+  for 'zu-ge-kriegt'), found on the vocals stem by energy and zero crossings in 20 ms steps [L301]
+- Try a small grid of boundaries and donors and keep the one both recognisers hear as the script word in a tight and a
+  wide window [L301]
+- Then give the editor a short excerpt around the repaired word to listen to [L152, L301]
+- Crying and excited lines run 4 to 6 semitones above the take (f0_low.py): rebuild from own sounds: a vowel from
+  another word at the local pitch, a missing ending from a neighbour word [L185]
+- An extra syllable: mute it (-70 dB) and put a t closure from another word in front [L185]
+
+## Take swaps where no mouth is on screen: auto_swap.py, swap_audit.py, insert_word.py
+- auto_swap.py <raw> <clip> <first> <last> --run <out> (R27: only where no mouth is on screen) takes qa_gate's REAL
+  ERROR list, finds each wrong word and the right one, runs patch_match.py and qa_gate [L155]
+- Check fits under x0.75 (widen the slot into the following silence), words at the very start of a clip (whisper
+  stretches the first word: set the edges by hand) and near-miss consonants (consonant_patch.py first) [L155]
+- Before insert_word.py fills a word qa_gate calls missing, look at the sound profile of the gap and the second before
+  the cut: an interjection (Oh, Ach) is often there, said before the speaker's shot [L185]
+- Insert only into real silence, and before any take swap compare the speaker's pitch in this clip with the take
+  (f0_low.py): an emotional line far above it is rebuilt from own sounds instead [L185]
+- After swaps run swap_audit.py <swapped raw> <original raw>: each swap's pitch against the original voice there and the
+  words around it; more than about 10 percent off is rebuilt from the speaker's own sounds [L160]
+- Prove nothing of the old word is left: separate the swapped clip, subtract the new words, read the window in 40 ms
+  steps at room level. Old sound hides in consonants ('kt', 's') and 60 ms after the fade-out [L400]
+- Then rebuild the window from the room stem, the leaked stretch replaced by quiet room sound, plus only the new words,
+  up to the next cut; the speech check does not hear the residue [L400]
+- A listening shot that replaces a two-shot where the listener laughed leaves the laugh under the speaker's words: mute
+  the clip's voice over the phrase and lay the phrase from the take (speaker off screen) [L325]
+- Match it to the speaker's clip voice: EQ from the third-octave average spectrum of the same words, then the level;
+  check the pitch is within 10 percent first. Muting only the pauses leaves the laugh audible [L325]
+- wordpatch.py cannot swap a unit that starts at the first word of the reference audio (empty patch): give the
+  reference the previous line too and shift i1 and i2. A word it cannot find at all: `scripts/wordpatch_at.py` with
+  times found by hand.
+
+## swap_shot.py: recasting one speaker
+- When the editor rejects one speaker's voice after clips are finished, patch only that speaker's shots, never whole
+  clips: one priced batch of one-shot patches (whole clips cost two to three times more) [L436]
+- Each patch opens exactly on a frame of the old shot (from the _TV file after headroom), a mid-shot frame as second
+  reference, his line from a new take 1.2 s in, length ceil(5.4 + line length) s [L436]
+- Identity sample as the editor chose for the ad (R45). Silence the cleaned patch voice outside his words, their edges
+  from the voice's own onset, not the recogniser (its first word came 0.4 to 1.3 s early) [L436]
+- swap_shot.py <clip> puts the patch in place of the old shot by frames (pre and post margins), matches his word level,
+  splices the approved bed on the same time map and maps the stings; the rest stays [L436]
+
+## Picture fixes on a finished clip: headroom.py and crops
+- Crop, push in or retouch shots on the un-subtitled tmp/<id>_TV.mp4 (cut by frame numbers at the cut times, fix those
+  segments, concat), then burn the subtitles again (subs_tv.py <id> --burn) [L122]
+- A fix on the finished clip also scales and shifts the burned subtitles, which must keep one size and place across
+  shots [L122]
+- headroom.py <in> <out> <px> moves the picture down (90 px of 854 where eyes at 23 percent cut the head top in 1:1) and
+  fills the band with the frame's top rows, stretched and blurred [L253]
+- Only when the top of the frame is out-of-focus background. In a clip, list the shots in tmp/<clip>_headroom.json and
+  finish_wan.sh runs headroom_spans.py; how many px: craft.md 3 [L253]
+- Otherwise enlarge that one shot about 12 percent, anchored at the top centre, on the raw file before finishing, then
+  crop_check.py 1:1 again (a push-in on a hand-on-middle MS put the eyes at 21 to 22 percent) [L343]
+
+## Retouch: bag_fix.py, match_luma.py, keyed fills
+- A stray prop in a locked-off shot: one Seedream edit of one frame ('remove only the bag, change nothing else', about
+  0.04 USD), then bag_fix.py <clip> <plate> <start> <end> ... on tmp/<clip>_TV.mp4 [L252]
+- bag_fix.py puts the plate back only where it differs (largest blob and neighbours, soft edge, colour from a ring).
+  'Change inside the mask' stays under about 9; part left: lower BAG_TH to 28 (default 45) [L252]
+- A patch darker than the shot it replaces and brightening during it (luma 70 rising to 97 against 113): compare mean
+  luma per half second, then match_luma.py <in> <out> <target> (per-frame gamma, smoothed) [L270]
+- Remove a small object (a ring, a mark) keyed to its position frame by frame, changing pixels only in a small disk
+  there; never select by colour over the frame. Never for a label (product_and_policy.md 3) [L331]
+- Compare every frame with the original: the changed box lies on the object, nothing changes on a face or body. A sharp
+  band across a finger: fill along it from the skin on both sides; a streak: local median [L331]
+- A small light the model added beside a prop: follow its bright core from a known frame (brightest pixel in a 6 px
+  window) and inpaint a 20 px disc cut off on the prop's side; a colour mask smudges the prop's edge [L426]
+
+## Overlays and inserts in the edit
+- An overlay or insert laid with ffmpeg sits on the 24 fps grid: start at a whole frame (k/24), end exactly on the
+  clip's own shot change (hold the last frame with tpad clone), then flash_check.py on the clip [L386]
+- Every gap between an insert and a cut leaves a 1 to 11 frame flash, found otherwise only after a full rebuild [L386]
+- Animated mechanism cut-ins (water under the skin, draining away) can be made free: a still of the approved face,
+  landmarks from drama-ad's face model, soft light-blue glow blobs screen-blended, a slow shimmer [L385]
+- A slow push-in, 2.4 to 3 s per insert, laid as cutaways on the clean clip before finish_clip.sh so the subtitles stay
+  on top. Opaque white or saturated glow reads as make-up or a bruise [L385]
+
+## Edit lists and joins: assemble_sync.py, roughcut.py, scene_check.py seq
+- Write edit-list in and out times as math.floor(frames/24*1e5)/1e5, never round(x, 4): round(235/24, 4) = 9.7917 makes
+  assemble_sync.py take frame 236, a flash and a 1-frame offset at the join [L243]
+- Never join clips with ffmpeg's concat demuxer when their sound differs in rate or channels: a 44.1 kHz part
+  (anullsrc=r=44100) among 48 kHz clips shrinks 8 percent and every later clip speaks early [L457]
+- Join a scene with scene_check.py seq (a trimmed part as <id>=<file.mp4>), a rough cut with roughcut.py. A join of your
+  own: every part at -ar 48000, then under 40 ms and 0 frames at every clip [L457]
+- HappyWan cut away before a trailing line ended and the next shot opened on glitch frames (distorted teeth): cut those
+  frames with their sound (frame-exact, 30 ms audio crossfade), then run the speech check [L327]
+- A run of dark frames at a cut inside a clip (brightness under a third of the shots around it) is a model-made dip: cut
+  it out in the edit list, as two entries of the clip around it [L160]
+
+## Pace pass: pace_scan.py and pace_cutcheck.py
+- Where speech is: the recogniser's words on the un-subtitled file stretched to the end of their loud run, plus the
+  subtitle rows (logs/<clip>_subs.log). A cut takes only frames outside that and 18 dB under speech [L204, L242]
+- An energy-only pause finder finds almost nothing: generated sound fills pauses. Cut at a shot change in the pause, the
+  one that removes most; keep 0.2 s after a line and before the next, 1.2 to 2 s after a hit [L242]
+- After the build run pace_cutcheck.py <clips> (level curve and words in every cut-out part) and qa_gate on each paced
+  clip; give back a cut that leaves a shot piece under 12 frames with words [L204]
+- Skip cuts under 0.5 s and never cut inside a pour or another continuous action [L204]
+
+## Room tone and footsteps: el_sfx.py sounds
+- High-pass an ElevenLabs room tone (el_sfx.py) at 80 Hz, 4 poles, before levelling it: a 'quiet kitchen' held 72
+  percent of its energy under 40 Hz, which set its level and cost 0.4 dB of peak headroom [L460]
+- Set it 25 LU (quiet room) to 22 LU (street, cafe) under the voice track, loop it with 1.5 s crossfades, lay it clean
+  as a mix_bed.py sting at 0 dB (never ducked), only under the place's own shots [L460]
+- At a cut to another place it goes out over 0.5 s and comes back with the shot that returns. mix_bed.py's 'n dB under
+  the voice' line then counts all layers: read the music alone from a run without them [L460]
+- Footsteps on a ladder or stairs are timed from the picture: track the vertical centre of the clothing (colour mask, 24
+  fps); a step lands where a downward burst stops [L417]
+- Cut single hits from one ElevenLabs sound of separate steps (peaks of 10 ms levels), each peak on its landing, a slip
+  and landing as its own sound, at the foreground level of process.md 7 (Levels) [L417]
+
+## Music and stings: mix_bed.py and mix_cut.py
+- mix_bed.py <clip> <music> <out> sting=<file>@<start>:<gain>[:<fade out at>] holds the music under the voice frame by
+  frame and prints it per second; its defaults (--under 21 --gap -4) kept a quiet line's worst second 15 dB clear [L326]
+- --under 15 left a breathy line only 10 to 12 dB over the music, and a plain sidechain left 'Get out.' 2 dB under it.
+  Put a riser's peak in a pause; fade an impact's tail before the next line [L326]
+- Set a clip mix's loudness with one fixed gain measured on the whole mix (ebur128, volume, limiter), never one-pass
+  loudnorm: it lifts every voiceless stretch to the lines' level. mix_bed.py does it [L418]
+- mix_bed.py's limiter sits at -1.8 dB so the AAC peak stays under -1.5 dB; then read the level per half second against
+  process.md 7 (Levels) [L418]
+- Music under a whole cut: mix_cut.py with --key, the same edit list assembled with no spots and silent rooms; without
+  it the music ducks under doors, steps, rain and the quiet gasps of a reveal [L373]
+- A silent beat the music should carry (no line, only breaths or murmurs): give it its own section in music_cues.json
+  with a negative 'under' and a positive 'gap' [L373]
+
+## Outside cleaning (Auphonic): layers out and back
+- Hand-over MP3s decode to exactly the video's sample count (frames / 24 x 48000 at 48 kHz): the whole mix, and voices,
+  effects and music as three layers on the mix's own scale and timing [L396]
+- A layer that comes back is checked (sample count, lag by cross-correlation, level, every script word) and replaces
+  only its layer: new voices, the old effects and music, one gain to -16 LUFS, picture copied [L396]
+- Stems rebuilt from the edit sit a few ms off the encoded mix (239 samples): measure the lag before computing any gain
+  between them; a 5 ms offset made one estimate 26 dB wrong [L396]
+- A file back from Auphonic free carries its spoken intro and outro (8.08 and 7.4 s on a 9:18 file): find the start by
+  cross-correlation with the file you sent, 8 kHz coarse, 48 kHz fine [L416]
+- Check the lag at a dozen points along the file (no drift), match the speech level with one gain and cut off only the
+  additions; a file laid in from 0 puts every voice 8 s late [L416]
+
+## Submitting to Command Center: td_upload_link and td_edit
+- Upload a final in four steps, after the editor's yes on that exact version (process.md 10). (1) td_upload_link with
+  kind final, the intro and the whole shot list from 0 to the end, no gap [L377]
+- A generation's first shot carries its prompt (first 3000 characters), model, refs and settings; shot fields from, to,
+  what; flags from, to, why. The curl API takes the list as a file (--data-binary @file) [L377]
+- Do not probe with a dummy shot: it already returns a real address. (2) PUT the final to the returned address; (3) PUT
+  the strip (a 144x256 middle frame per shot, 10 a row) to its 'pictures' address [L377]
+- (4) td_edit: every clip without burned subtitles, one music stem, one effects stem (ASM_STEMS=<prefix> on
+  assemble_sync.py), the combined .ass, each first sent with td_edit_file (connector only) [L377]
+- Build the shot list from the final's cuts plus the edit-list joins: match each shot to its generation by its middle
+  frame against 12 fps thumbnails of the raw takes and patches [L300]
+- Mark crops, overlays, captions and reused shots '[edit: ...]' in 'what'; the storyboard row is the k-th raw shot of
+  its generation (by time when the counts differ) [L300]
+- With one voices file for the whole ad the recipe's picture can be one clean master (the edit list on the un-subtitled
+  _TV clips), each out frame-exact from asm_starts; a first master ran 0.3 s long [L300, L377]
+- When a cut is frozen or a clip approved, copy tmp/<clip>_TV.mp4 trimmed like the clip to clips_clean/<clip>.mp4 and
+  keep its .ass: the recipe needs them, and a re-finish overwrites the _TV file [L390]
+
+## report.md and costs: router.py report, td_aicc_cost
+- router.py report rewrites report.md from scratch: keep the ad's own report in ad_report.md and append it after the
+  LAST router.py report; after any later run, append it again [L409]
+- td_aicc_cost takes only tool comfy or higgsfield, and we note only Higgsfield (R42): an ElevenLabs Music track (0.15
+  USD a minute) goes into report.md with its minutes and one line to the editor [L289]
+
+## ffmpeg and shell
+- Never hand ffmpeg's AAC encoder a file that starts with exact digital silence (a stretch multiplied by zero): it hangs
+  at full CPU. Muted stretches carry noise at -90 dB; the bed still goes on top (R45) [L195]
+- Every ffmpeg call from a script gets -nostdin and a timeout; a build of minutes runs in the background with a
+  notification, so one stuck step cannot freeze the chat [L195]
+- In a bash while-read loop over 'id first last' rows give every python or ffmpeg command < /dev/null (or ffmpeg
+  -nostdin), or loop over a fixed list: a tool that reads stdin eats the next rows [L316]
+- Eaten rows arrive as cut ids ('02', '9p8ad') and checks read cov 0; ffmpeg takes a 'q' in eaten text as quit and
+  writes a short file without an error: check every output's length [L316]
+- In zsh write a variable in braces before an ffmpeg output label (fontsdir=${FD}[v]): a bare variable followed by [v]
+  is read as an array subscript and the filter fails with 'label does not exist' [L171]
+- Loops over "id first last" rows: a bash `while read id a b`, never `for t in ...; set -- $t` in zsh.
+
+## Whisper and transcripts
+- Never give faster-whisper the script as initial_prompt when checking a take or a line: it takes the prompt as already
+  spoken, so complete lines read as cut at the start. Check without a prompt [L450]
+- Judge a line's first word by the take's energy onset: a prompted check flagged 12 line files as cut, and only one was
+  [L450]
+- Whisper writes 'Thanks for watching!', 'Thank you.' or 'Music' on almost any non-speech sound. Check an effect for
+  speech by spectrum and ear (voiced harmonics at 100 to 300 Hz with formants) [L461]
+- Check a bed for music by its chroma (the strongest pitch class under about 0.2 of a frame's chroma energy: no tune)
+  and its spectrogram (no sustained horizontal lines) [L461]
+- Before finish_clip, `scripts/take_vs_clip.py <raw clip> <clip_id>` lists the clip's words with times, its cuts and
+  each speaker's voice against the take: the fastest way to find a swapped word or a voice that changed.
+- faster_whisper: decode with ffmpeg to 16 kHz mono float32 and pass the numpy array; a file path fails
+  ('metadata_errors').
+- Known misreads: "Taille" as "Teil", "Tal", "Talen"; "Halsstrafung" and "Unterlidstrafung" with one f;
+  "Deep-Plane-Facelift" split in three. A lower match there is a recogniser effect, never worth a regeneration.
+- The tight-window test decides: transcribe a tight window around the word. Right alone is a recogniser error, so keep
+  the take; consistently wrong alone is a real mispronunciation, so re-record (L109, offer and CTA lines).
+- qa_gate extra words at the very end with zero-length times: transcribe the tail alone and split it with demucs; a
+  silent vocals stem means a hallucination, so shorten that error to the real word's times.
+- qa_gate reports a whole stretch missing, often the opening lines: transcribe it alone and read the subtitle log
+  before calling it a fail; the recogniser can skip a clip's opening segment.
+
+## Cloud session and packages
+- finish_clip.sh stops on 'libEGL.so.1: cannot open shared object file' (mediapipe's face check) in a Linux session:
+  apt-get install -y libegl1 libgles2 libgl1; scripts/setup.sh does it [L231]
+- take_pitch.py and voice_continuity.py need librosa (scripts/setup.sh installs it); without it the pitch check is
+  silently missing [L316]
+- Never pip install deepfilternet, or another package that pins numpy below 2, in the ad environment: it breaks librosa.
+  If it happened: pip install --break-system-packages 'numpy>=2.3' and uninstall it [L429]
+- In a cloud session run drama-ad's ElevenLabs scripts with ELEVENLABS_API_KEY=dummy in front: the proxy puts the
+  environment's real key in the header, so the team script needs no edit [L334]
+- The Google Drive connector downloads at most 10 MB, so a winner reference video (50 to 900 MB) cannot be fetched in a
+  cloud session: at stage 0 ask the editor to put the 9:16 reference in the chat or the ad folder [L335]

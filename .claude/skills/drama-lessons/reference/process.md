@@ -1,13 +1,19 @@
 # Process: figures, sources, references, Blender sets, reference videos, coverage, edit, tool fixes
 
 Built on 7 Dec 2026 from the AI CC meeting of 4 Dec 2026 and the cost, source and tool lessons of our first ads
-(original: `archive/team_process.md`). Open only the section a step names. Section 8 only when a tool fails.
+(original: `archive/team_process.md`). Open only the section a step names. Tool notes live in tools.md.
 
 ## 1. Planning figures
-- Seedance 2.5 at 480p: about 0.105 USD per second (3.15 USD per 30 s clip). Estimate = spoken minutes x 60 x 0.105,
+- Clips: the video model's billed price per second (models.md 2 and 3). Estimate = spoken minutes x 60 x that price,
   plus 10 to 15 percent for tails and lead-ins, before regenerations.
 - Seedream 5.5 billed 0.035 USD with no reference image, 0.043 with one, 0.051 with two; the router estimate prints
   two decimals, so quote the billed figure (R35).
+- A Seedream 5.5 image at 3840x2160 (the 16:9 master) is billed about twice a 2K image, about 0.087 USD (18.36 credits)
+  against 0.043; the estimate shows 0.04 for both, so price 4K masters by hand (L228, L230).
+- ElevenLabs: quote from the price list (eleven_v3 takes 0.5 credit per character, tags included; voice isolation
+  1,000 credits per minute; a sound effect with a set duration 40 credits per second). The workspace counter is shared
+  by the team and moves some minutes after a call: read it before and a few minutes after a batch and report the
+  difference as an upper bound; never turn one reading into a new price (L427, L397).
 - German drama scripts: about 130 spoken words per minute (1,272 words in lines.json is about 9 to 10 min).
 
 ## 2. Sources and downloads
@@ -22,24 +28,29 @@ Built on 7 Dec 2026 from the AI CC meeting of 4 Dec 2026 and the cost, source an
   not as base64. Copy it into the ad folder and compare its byte size with the Drive metadata.
 
 ## 3. References
-- With a Blender set the photoreal 16:9 master (3840x2160) is the room's single source. Photoreal setup references
-  only for WS and MWS; for MCU, CU and INSERT pass the master and describe the background in words (L105).
+- With a Blender set the photoreal 16:9 master (3840x2160) is the room's source, and every setup gets its own still,
+  made from that setup's Blender view at its own lens with the set built behind the person (R23; scene_check.py pre
+  shows each view beside its still). A close single's start frame comes from that person's sheet and at most the
+  plate behind them, never from the wide master (start text). Passing the master plus words for close setups (L105)
+  is retired.
+- An empty grey view means the model invents the background: every setup's still has the set built behind the person
+  (R23). A later state always wins: no reference shows a prop, a garment or a place in an older state (L444, L446).
 - Rooms under about 3 x 3 m and exteriors fail as 16:9 masters: make those views as 9:16 setup images (L103).
 - Fallback without a Blender set: `scripts/ref_crops.py blocking/<Lxx>_setups.json locations/<Lxx>_master.png` cuts
   9:16 references; a crop under 900 px tall is too soft, so make that view as an edit of the crop.
 - Name each passed reference in REFERENCES ("@image4 is the background behind Maria in SETUP B").
-- After the first clip of a location is approved, extract a clean wide frame (SETUP A, everyone in frame) into
-  `locations/<Lxx>_frame.png`. Later clips of the same day pass it instead of the still and say it is a frame from the
-  approved previous shot; check this before pricing the next batch. Another day: the people-free still (L55).
+- A later clip at the same place passes the end of the clip before it in story order: its last frame, plus a frame
+  of each person's latest approved angle (R23, L365); preflight asks for it. Another day with other outfits: the
+  people-free still (L55).
 - Seedream 5.5 accepts at most 10 input images, each under 10 MB, and caps an image at 8,294,400 pixels: 3840x2160 is
   its largest 16:9 size, 2400x3200 its largest 3:4. A 4K PNG can pass 10 MB: send JPEG copies
   (`ffmpeg -v error -y -i refs/<Name>.png -q:v 2 tmp/refs_jpg/<Name>.jpg`), never change the PNG master (a
   colleague's skill, Dec 2026).
-- A Seedance `reference_audio` must be at least 1.8 s long (shorter is refused before billing): give a short insert
-  its line with a lead-in and tail.
+- A `reference_audio` shorter than the model's minimum is refused (models.md 2 and 3): give a short insert its line
+  with a lead-in and tail.
 - The wide setup gets its own 9:16 reference that already holds every element the people stand at or lean on (a
-  staircase, a banister, a whole worktop, the counter with its products): with only the 16:9 master Seedance crops
-  the element off and leaves a stray piece, one step without stairs; write "both feet on the floor" (L120).
+  staircase, a banister, a whole worktop, the counter with its products); write "both feet on the floor" (why:
+  models.md 3, L120).
 - Background and light in close shots (L143): name what stands behind each person, in the same words in every clip of
   the place, and keep the same brightness; "background softly out of focus" alone lets each clip invent a background,
   which also changes the light on the face. From the second clip of a scene on, pass one frame of each person's
@@ -59,6 +70,13 @@ backlight, crossed lines, wrong gaze, a camera moved because the room is small).
   wall cabinets, kettle, fruit bowl, table and chairs), or it renders as an empty rental flat. A celebration table is
   in use: wine with blank labels, glasses partly filled, used plates, finger food, a cheese board, bread, flowers,
   candles in small lanterns, gifts and cards; never a bare cloth with only the cake.
+- Every object answers who put it there and why now: story props are in their story state, nothing decorative the
+  brief does not need, no light source the brief does not name (craft.md 4); furniture and props are used as real
+  people use them, never placed symbolically to illustrate a line (R11).
+- Logic in every still (R12; the LOGIC line in every still prompt): doors fully closed or clearly open, light only
+  from a visible source, every object in one clear state. One house shares walls, floors, woodwork and doors (pass
+  another room's still: "same house, a new view"); plain ceilings, no photos with strangers' faces, outside things only
+  where they can be seen. Zoom on doors, lamps, edges, text and bent wall surfaces before approving.
 - Run from the ad folder: `python3 "<this skill's folder>/scripts/blender_set.py" blocking/<Lxx>_setups.json`
   (`--quick` while blocking). Fix every WARN. When the editor moves things in `blocking/<Lxx>_set.blend`, copy the
   positions back (or give a setup "cam" and "aim").
@@ -81,6 +99,11 @@ backlight, crossed lines, wrong gaze, a camera moved because the room is small).
   editor with the new image: a tall fridge ends a cabinet run, in line with the fronts, never in front of base units
   or against an island; an island keeps about 1 m of aisle; furniture flush against a wall is storage, never a desk
   whose monitor faces the wall (L266).
+- Exteriors are Blender sets too (editor 2026-12-17): lay out the whole place (both sides of a street, the vehicle,
+  the ladder) in blender_set.py with interior false and open walls, give every setup cam and aim by hand, keep the
+  cameras of a conversation on one side of the line, draw a top-down map with the cameras for the editor, then make
+  each shot's 9:16 photoreal still with the empty blockout as image 1 and the approved location stills as the look,
+  and pass that still as the place of its shot (L439).
 
 ### Live Blender (the `blender` plugin), an extra on top of the script
 The script stays the standard build (R9): it needs no open Blender, and only it makes the checks (WARN lines), the
@@ -110,8 +133,11 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   the product moment); write `ref/details.md`: framing, light and time of day, wardrobe, props, how the conflict is
   shown, pacing and cuts.
 - Then `ref/improve.md`: three to five concrete ways ours will be better, checked against craft.md section 1.
-- The reference sets people types, places and feel; our blocking and editing rules decide the shots. Never copy
-  shots (team decision log: "our own version, not a copy"); if an editor asks for the same shots, point to it.
+- The reference sets people types, places and feel; our blocking and editing rules decide the shots. How closely the
+  shots follow the reference (the hook shot by shot, or more) is the editor's choice, asked once at stage 0 when the
+  brief asks to follow the original, and recorded for the ad (editor 2026-12-17 and 2026-12-18, L379; overrides.md
+  O22). Never taken: a frame or a likeness of a reference person, the actors' names, the reference's brand, product,
+  logos or text (drama-ad Never).
 - Cut every reference place frame so no person is in it before using it as a style input; where people fill every
   shot, describe the place in words.
 
@@ -125,6 +151,13 @@ drives the editor's open Blender and is only for adjusting a built set live and 
 - State changes are written once in plan.json `"continuity"`: `[{"who": "Maria", "from": "S03", "until": "S05",
   "text": "her glasses are off"}]` (until is optional). preflight warns when a clip in that range does not say it:
   video models forget a dropped pair of glasses or a handed-over bag between clips unless every prompt states it.
+- The states at every cut (where each person stands and whom they face, what is in their hands, what they wear down
+  to gloves and glasses, the set pieces) are written in plan.json "states" and checked by scene_check.py pre (R23).
+- A clip that continues a conversation opens exactly on the last frame of the clip before it: nobody walks in again,
+  and a push-in moves only the camera (editor 2026-12-18, L468).
+- Movable props are planned in plan.json "props" before any generation: where each one is, who holds it, and the one
+  action on screen that moves it; between cuts nothing appears, disappears or moves without that action (editor
+  2026-12-18, L467).
 - When the first approved clip of a location shows a layout that differs from the blocking (sides, who stands where),
   the clip becomes the layout: rewrite LAYOUT and the setups file from it, extract its frames as references, and fix
   earlier clips the cheap way (a short clip regenerated mirrored, a stray background person cropped) instead of
@@ -141,7 +174,7 @@ drives the editor's open Blender and is only for adjusting a built set live and 
     by post lie as packed, the top one facing the camera, not lined up for the lens (L210).
   - An emotional change between two shots is bridged by the silent beat at the start of the second shot (lips
     pressed, eyes lowering, 1 to 1.5 s before the crying line); never trim it as a pause, and do not try a one-take
-    of the change: Seedance barely moves crying lips (L256).
+    of the change (why: models.md 3, L256).
   - A lean in one shot continues in the next: she stays close and straightens up only on screen, before a wider shot
     shows them apart (L257).
   - A change of state is a natural human action that causes it (he turns the loose ring and slides it off over the
@@ -149,28 +182,39 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   - A removed prop is gone from every shot of the location, first of all the arrival wide: one frame per shot of all
     the location's clips before saying it is gone. Where a person walks behind it, two cleaned stills crossfaded over
     the walk (bag_fix2.py); an inpaint fill leaves a smudge (L267).
+  - A prop that came back after its state changed is not painted out (the editor sees the smear): regenerate the
+    clip, priced and asked, and pass references that show only the new state (R23, L444).
+
+- A line that points at something ("this one", "for that") needs a referent on screen; the speaker's own look often
+  gives it. Move an action (a hand-over) in front of its line only when it is motivated at that moment: a gift handed
+  over on arrival, before any greeting, reads as a cut with no sense (L283).
+- A later clip that shows a spot already on screen (where she fell, where they sat) takes that spot from a frame of
+  the approved clip only ("the shot opens exactly on @imageN", "the frame shows this wall only"), keeps the location
+  master and the whole-room description out of that clip, and names what is directly behind the people. A continuous
+  action that fits one clip is made as one clip, with no seam (L296).
 
 ## 7. Engagement cut and music
-- Engagement cut without asking, picture and edit only: trim silences before first words (Seedance often starts 2 to
-  3 s late), tighten gaps that are not dramatic pauses, drop dragging tails, cut on words, start shots on a closer
-  moment, reorder shots inside a scene. Never script words, never faster speech. Say in one line what was cut.
-- Music source: ElevenLabs Music (editor, 2026-12-14, R31), made after picture lock, priced and asked before
-  generating (recipe below, L208). Any other source (Meta Sound Collection, a business licence such as Epidemic Sound
+- Engagement cut without asking, picture and edit only: trim silences before first words (the video model often
+  starts a line late, models.md 2 and 3), tighten gaps that are not dramatic pauses, drop dragging tails, cut on
+  words, start shots on a closer moment, reorder shots inside a scene. Never script words, never faster speech. Say in one line what was cut.
+- Music source: ElevenLabs Music (editor, 2026-12-14, R31), the full music made after picture lock and a short
+  sketch under the pilot (L323), each priced and asked before generating (recipe below, L208). Any other source (Meta Sound Collection, a business licence such as Epidemic Sound
   Business or Artlist Max Business, ACE-Step) only with the editor's yes. Never YouTube, TikTok sounds or unlicensed
   tracks.
 - Write `music_cues.json` after picture lock either way (a lift under the hook, a low bed under the problem, warm
   under the result, up under the last shot). Mix with `scripts/music_mix.py out/<cut>.mp4 <music>
-  out/<cut>_music.mp4 music_cues.json` or music_sections_example.py (below); source and licence in report.md.
+  out/<cut>_music.mp4 music_cues.json` or scripts/examples/music_sections_example.py (below); source and licence in report.md.
 
 - Pace pass when the drama drags (L201): pace_scan.py lists pauses, leads, tails and long stills; sort each pause by its
   frames: dead air (cut to 0.3 to 0.8 s), tension (keep the face after a hit, the breath before a decision), scene end
-  (1.2 to 1.8 s). Build from the un-subtitled tmp/<clip>_TV.mp4 as kept frame ranges (pace_example.py), then burn the
+  (1.2 to 1.8 s). Build from the un-subtitled tmp/<clip>_TV.mp4 as kept frame ranges (scripts/examples/pace_example.py), then burn the
   subtitles again inside 1:1. Cuts sit on shot changes; a pause inside a shot is cut with a punch-in 12 to 15 percent
   tighter (warpAffine about the face, at most 115 percent at 480p). No fade between following ranges, 100 ms where a
-  cut edge is loud; qa_gate every paced clip; voice-over may run up to 6 percent faster with the pitch kept.
+  cut edge is loud; qa_gate every paced clip. A voice is never sped up or slowed down, voice-over included (R30,
+  start text).
 - Sound design goes through assemble_sync.py (L192): spots at the MOMENT minus the sound's own peak, beds looped and
   ducked under voices, rooms for tones. ElevenLabs booms and drones sit under 150 Hz, which a phone does not play:
-  add harmonics in 170 to 1400 Hz (sfx_prep_example.py) until 150 to 400 Hz carries about a quarter of the energy.
+  add harmonics in 170 to 1400 Hz (scripts/examples/sfx_prep_example.py) until 150 to 400 Hz carries about a quarter of the energy.
   Afterwards: transcript unchanged at every accent, speech level unchanged, no digital silence in any shot.
 - An indoor-sounding voice outdoors: keep the speaker's voice and shorten its room tail (dereverb per frequency, EQ
   towards her good outdoor line, level matched); never swap in the dry take (L193).
@@ -178,9 +222,40 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   key, coffee_shade.py); never a flat colour in a masked shape (L199).
 - Music, when the editor chooses ElevenLabs Music (L208): lock the picture first; POST /v1/music, model music_v2_5,
   a composition_plan with one track per act and each chunk as long as its scenes (negative styles: vocals, drums);
-  /v1/music/plan is free and tests access; 0.15 USD per minute, asked before. Mix with music_sections_example.py: one
+  /v1/music/plan is free and tests access; 0.15 USD per minute, asked before. Mix with scripts/examples/music_sections_example.py: one
   gain per track, 1.5 s ramps, ducking under speech, the drone out where music plays, at the levels below; check each
   track for words.
+- ElevenLabs Music ends every track with its own fade over the last 6 to 8 s and can start the next one quietly:
+  measure each track's loudness in 5 s steps before the mix; where a fade or a quiet start falls on a moment that
+  needs music, start the next track earlier (crossfade) or give the last chunk 8 s more with "no ending, no fade-out"
+  in its styles; then measure the music against the dialogue per cue (Levels below) and adjust music_cues.json (L288).
+- Every time jump of a transformation story gets a small caption in the edit ("WOCHE 3": a dark pill, white
+  letter-spaced Inter SemiBold, about 1.9 s with 0.25 s fades, at about 23 percent height inside 1:1, or below the face
+  at about 50 percent when the face sits high); without it the after face reads as a new actor (L282).
+- An approved rough cut is frozen: keep its clips, edit list and file, and build every new scene onto its end in the
+  same sound chain. When a new rule or start text would change the sound of approved clips, show one approved clip old
+  and new side by side and let the editor choose; a yes to a paid step is not a yes to replacing approved sound (L376).
+
+### Voice chain (R45)
+- One chain per ad, chosen by ear on the pilot with the listening ladder (take, raw clip, isolated, finished; L453) and
+  written in plan.json "voice_chain": the clip's own generated voice (HappyWan re-performs the take; the take is the
+  guide and is never laid over the mouths), cleaned with voice isolation, then either the team's TV dialogue treatment
+  ("tv") or scripts/close_mic.py ("close", the editor's close studio sound, 2026-12-17), never both.
+- After isolation only the sounds the model invented at speech level are muted; the breaths next to a line stay (L408).
+- The scene's bed (room tone or the place's ambience, then foley) is laid after the treatment, clean and never
+  amplified, at the levels below: a bed mixed in before the compressor pumps up into hiss (L351), and a clip without
+  one is dead air and reads as a dub (L453). No clip is reviewed dry: finish_wan.sh takes the bed from plan.json
+  "sound". A voice heard from a distance (a wide, a shout across a street) gets distance in level and air.
+- Voice samples: every speaker gets a 5 to 6 s clean sample of the cast voice (the voice-isolated ElevenLabs line of
+  that character) as Audio 2 or 3 from the first clip on, also at a first appearance, unless the editor says otherwise
+  at the pilot; after an approved clip the sample may come from that clip, as the start text says (editor 2026-12-18,
+  L435, L428).
+- Voice-over gets the ad's voice chain like every other voice, unless the narrator is the dry ElevenLabs take laid
+  whole (L290, overrides.md O21; editor 2026-12-18, L481).
+- `scripts/finish_wan.sh` does all of it and ends with scene_check.py clip (end beat, shot lengths, speech
+  naturalness, dead air). The editor listens on headphones: a meter or a transcript cannot approve a voice. When the
+  editor says a voice is not okay, propose Auphonic on the voices layer and wait (L454); no cleaner is run on finished
+  voices unasked.
 
 ### Levels (one table for every mix; R45, R31)
 Every other level in these files points here (cleanup 2026-12-18: four different numbers for the bed had grown in).
@@ -213,47 +288,31 @@ Sources: the team's sound_and_edit.md (bed and effects), L326 (music), L453 (dea
   shot change are safe. After every assembly `scripts/flash_check.py` must report 0 shots under 12 frames; look at the
   single frames around any join the editor names (L162).
 
-## 8. Tool fixes (read only when a tool fails)
+## 8. Repairs (R27; tool notes: tools.md)
 - Word repair ladder (R27; editor, 2026-12-16: the start text's order, never ElevenLabs audio over a generated
-  mouth), each repair inaudible.
+  mouth), each repair inaudible. Accept small deviations that do not hurt the story; a self-review list holds the
+  candidates, and the editor sees the place before any paid fix. Voice-over with every mouth closed (the narrator) may
+  be the dry ElevenLabs take laid whole (L290, overrides.md O21).
   - On-screen speech: (1) a cut; (2) a word wrong by one sound (verladen for verlassen) or with a missing or wrong
     ending (Face-li for Facelift): rebuild it from the same speaker's own sounds in the same clip with
     `scripts/phoneme_fix.py` (demucs stems of the raw clip, donor = the same sound between the same vowels, 10 ms
     crossfades, cover the first 10 ms of a plosive release) (L134); (3) a short silent insert over the approved
-    sound; (4) a short patch clip (Repairs below); (5) a rewritten line once the editor approves it; (6) a whole take.
+    sound (`scripts/insert_pics.py`, picture only, frame exact); (4) a short patch clip (Repairs below), laid in with
+    `scripts/splice_patch.py` (picture over a span of the clip) or `scripts/swap_shot.py` (one speaker's shot with its
+    voice); (5) a rewritten line once the editor approves it; (6) a whole take.
   - Speech whose mouth is not on screen (voice-over with closed lips, a speaker with the back to the camera, a line
     under a listening shot) may still take the word from the take: only its unvoiced consonants (f, s, t, k, p) with
     `scripts/consonant_patch.py` (L132); a whole word with `scripts/patch_match.py` (voice EQ from the speaker's
     lines in the clip against the take, brightness pulled to the replaced word, pitch shifted to it by at most 2
     semitones, then wordpatch_at): ElevenLabs words are about 7 to 8 dB brighter above 3 kHz and at another pitch
-    (L130); a word the model left out, with silence where it belongs, with `scripts/insert_word.py`.
-  - After any repair: a tight transcription, and pitch and level compared with the original word.
-- Before finish_clip, `scripts/take_vs_clip.py <raw clip> <clip_id>` lists the clip's words with times, its cuts and
-  each speaker's voice against the take: the fastest way to find a swapped word or a voice that changed.
-- faster_whisper: decode with ffmpeg to 16 kHz mono float32 and pass the numpy array; a file path fails
-  ('metadata_errors').
-- take_align.py can miss the last short line of a take (cov=0): transcribe the tail with the medium model and set the
-  line's times in `<take>.mp3.align.json` by hand instead of re-recording.
-- Known misreads: "Taille" as "Teil", "Tal", "Talen"; "Halsstrafung" and "Unterlidstrafung" with one f;
-  "Deep-Plane-Facelift" split in three. A lower match there is a recogniser effect, never worth a regeneration.
-- The tight-window test decides: transcribe a tight window around the word. Right alone is a recogniser error, so keep
-  the take; consistently wrong alone is a real mispronunciation, so re-record (L109, offer and CTA lines).
-- qa_gate extra words at the very end with zero-length times: transcribe the tail alone and split it with demucs; a
-  silent vocals stem means a hallucination, so shorten that error to the real word's times.
-- qa_gate reports a whole stretch missing, often the opening lines: transcribe it alone and read the subtitle log
-  before calling it a fail; the recogniser can skip a clip's opening segment.
-- First subtitle stretched because the recogniser missed a short opening word ("Aber?"): fix the times in the .ass,
-  re-burn on `tmp/<id>_TV.mp4` with the team font dir, trim to the same length.
-- A short line Seedance speaks much faster than the take, its mouth not on screen (R27): swap the whole line, sped up
-  with ffmpeg atempo (ratio = take line length / clip line length), not 2 or 3 words.
-- wordpatch.py cannot swap a unit that starts at the first word of the reference audio (empty patch): give the
-  reference the previous line too and shift i1 and i2. A word it cannot find at all: `scripts/wordpatch_at.py` with
-  times found by hand.
-- Seedance refused photoreal sheets (content_policy_violation, not billed) with an old Comfy key and accepted them
-  with a key with updated permissions: when jobs with sheets are refused, check the key with the team first.
-- Wait for a background router batch on its PID (`$!`) or the "Project total so far" log line, never `pgrep -f` on
-  the batch file name (the loop matches itself).
-- Loops over "id first last" rows: a bash `while read id a b`, never `for t in ...; set -- $t` in zsh.
+    (L130); a word the model left out, with silence where it belongs, with `scripts/insert_word.py`. A swapped word
+    may be fitted to the length of its slot within the tools' fit limits; the speed of a line or a voice is never
+    changed (R30, start text; editor 2026-12-18, L480).
+  - After any repair: a tight transcription, and pitch and level compared with the original word; measure the first
+    vowel of a repaired word against the word before it, not only the median of the word (L142).
+- A short line the model speaks much faster than the take, its mouth not on screen (R27): record the line again at
+  the clip's pace (priced and asked) and swap the whole line, not 2 or 3 words; never change a voice's speed with
+  atempo (R30, start text).
 
 ### Repairs: sound and patch shots (R27)
 - A wrong word inside a voice-over passage (lips closed): replace the whole sentence from the approved track, cut at
@@ -292,31 +351,29 @@ tests and their questions are in `reference/test_bench.json`; `scripts/test_benc
   confirms it; then fold it into craft.md and drop "(untested)".
 - One change per test; same references, same audio, same seconds. A test never uses a technique the team rules forbid.
 
-### The close-up of the character in the room (test T12, blocked until Luka agrees)
-From a colleague's screenwriter skill: for a single close setup, a frontal MCU still of the character at her place in
-the room (a Seedream edit of the photoreal master plus her sheet: her table, chair and props as in the master, behind
-her exactly what the master shows on that side, the same light direction, shallow depth of field), and the single
-opens on it ("The shot opens exactly on @imageN"). It may fix the background behind close shots and hold the face
-better than the master plus words (L105). It puts a person into a location image, and the team's stills are empty of
-people (checklist 3, decision log), so it waits for Luka's yes; the editor asked for it on 8 Dec 2026. After the yes,
-run it as test T12 on one location (set its status to open in test_bench.json) before it becomes a rule.
+### The close-up start frame (test T12, settled 2026-12-18)
+T12 asked whether a single close setup should open on a still of the character at her place in the room instead of
+the master plus words (L105), and waited for Luka's yes because the team's stills are empty of people. The start text
+now prescribes it (a close single's start frame comes from that person's sheet and at most the plate behind them,
+never from the wide master), and R23 makes every setup's still from its own Blender view. T12 is closed without a
+test (overrides.md O4).
 
 ## 10. Comfy through Command Center (R42)
-- What the house script can make changes with Command Center: the start text of the day and `python3 comfy.py` say
-  it, and they win over the dated notes below (on 2026-12-16 the start text says it makes clips with sound and
-  spoken clips in lip sync from a job's "audio").
 - Every Comfy call goes through Command Center (https://command-center.tasty-dose.com/api/aicc/comfy/<task>/) with the
   TD key from the environment (header X-TD-Key, never printed or written, never a Comfy key, never api.comfy.org).
 - Start every ad chat with the check in the repo CLAUDE.md (locally also ~/.claude/CLAUDE.md) (curl the /api/aicc/start address). No 200: generate
   nothing and tell the editor in one sentence whether the session is local or in the cloud and what to do.
-- The comfy.py td_task gives for the video is the house route: download it into the video's jobs folder, read it
-  first, check that its API line names command-center.tasty-dose.com/api/aicc/comfy/, run jobs.json with it (a second
-  run skips what is made). On 2026-12-09 it made only silent clips from image references, so spoken, lip-synced
-  drama clips cannot go through it: say so before planning a Comfy run for dialogue (L172).
-- Spoken, lip-synced clips: the old body (scene audio as reference, generate_audio true) sent with
-  `scripts/cc_comfy.py`, `TD_TASK=<task id>` in front, for as long as the team's router.py has no TD_TASK support
-  (grep it first). Before each generation step ask the editor how they want it (lip sync or voiceover, which model)
-  with the price (L177).
+- The house route: the task's comfy.py, downloaded again before every run as the start text says (`mkdir -p
+  comfy-<task> && cd comfy-<task> && curl -sSf -o comfy.py https://command-center.tasty-dose.com/api/aicc/kit/<task>`,
+  or the team's `router.py script`). Read its usage first: what it makes changes with Command Center, and the start
+  text of the day and `python3 comfy.py` win over the notes here. Since 2026-12-15 it takes audio references for
+  Seedance and HappyWan (L338); HappyWan dialogue is planned with `python3 comfy.py --dialogue plan.json` (start text).
+- Our route, for a body the house script cannot express (a 16:9 or 4K still, a HappyWan body with its own
+  negative_prompt from wan_body.py): the same address directly, `TD_TASK=<task id> python3 scripts/cc_comfy.py
+  estimate|run <batch.json> <ad folder>` (`TD_TASK=free` for no video). The team's router.py turns an old-format batch
+  into a house job and drops the body's size (L469).
+- Before each generation step ask the editor how they want it (lip sync or voiceover, which model) with the price
+  (L177).
 - Costs: Command Center writes the Comfy cost when the result is fetched through it; `td_aicc_cost` only for a
   generation made outside Comfy (Higgsfield), right after it.
 
@@ -327,6 +384,9 @@ run it as test T12 on one location (set its status to open in test_bench.json) b
   without gaps (first shot of each generation with its prompt up to 3000 characters, model, refs, settings); then PUT
   the file, then the timeline strip (144x256 frames, 10 a row) to the "pictures" address. Build the list from the edit
   list frame-exact (patch shots by clip time). td_edit and the package are not offered by the AICC endpoint.
+- Upload a final, or a corrected final, only after the editor approved that exact version in the chat: "finish the
+  ad" or an approved rough cut is not that approval, and a fix after review is a new version with its own yes. Keep the
+  build and the upload in separate commands (L403, L412).
 
 ## 11. Model and effort per stage (editor, 9 Dec 2026)
 Claude Fable 5.2 is the most capable model and costs twice Opus 5.5 (8 / 40 USD per million input / output tokens

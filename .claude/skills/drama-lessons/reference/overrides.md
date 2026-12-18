@@ -1,0 +1,177 @@
+# Overrides: every team line this skill replaces
+
+The team's skills (drama-ad, comfy-router) stay untouched. Where we work differently, the team line is quoted here
+word for word with what we do instead, who decided it and when. "What wins" at the top of SKILL.md gives this file its
+force: on how the ad is made, an entry here wins over the team's text; a replacement without an entry does not count.
+The stage card (`scripts/stage.py <stage>`) prints the team's stage text with these lines marked, and
+`scripts/lint_skill.py` warns when a quoted line no longer exists in the team's files (a new team version: review the
+entry, keep it, change it or drop it).
+
+Format (stage.py and lint read it): `## O<n>. <title> (stage <n> | stages <list>)`, then one `- Team:` line per quoted
+team line (the file in backticks, the exact words in double quotes), `- We:` what we do, `- Who:` who decided and
+when. `Luka:` says whether the team lead has seen it.
+
+## O1. Video model: HappyWan for every new ad (stage 6)
+- Team: `drama-ad/reference/seedance_prompt_template.md` "model: byteplus/dreamina-seedance-2-5-260628"
+- Team: `drama-ad/reference/decision_log.md` "Seedance 2.5, omni_reference, draft (480p), 9:16, own audio"
+- Team: `comfy-router/SKILL.md` "Defaults: video `seedance_2_5` (Seedance 2.5)"
+- We: every new ad is made on HappyWan (wan/happywan) at 480p; an ad keeps the model it started on. The prompt is
+  still written in the template's blocks (R42, process.md 10).
+- Who: editor 2026-12-14 (L281) and 2026-12-16 (L286); the start text's HAPPYWAN DIALOGUE. Luka: not recorded.
+
+## O2. What the Command Center route makes (stages 0 and 6)
+- Team: `drama-ad/SKILL.md` "silent clips from image references and 9:16 images only"
+- Team: `drama-ad/reference/router_generation.md` "Clips have no sound and take image references only."
+- Team: `comfy-router/SKILL.md` "A spoken, lip-synced drama clip cannot be made this way: say so to the user, do not work around it."
+- We: the task's house comfy.py makes clips with sound and spoken clips in lip sync from a job's "audio"; a body it
+  cannot express goes through the same address with scripts/cc_comfy.py (R42, process.md 10).
+- Who: the start text (COMFY); L338 (2026-12-15). Luka: not recorded.
+
+## O3. Images in other sizes (stage 2)
+- Team: `drama-ad/reference/router_generation.md` "Images are 9:16 only"
+- Team: `drama-ad/reference/router_generation.md` "The 16:9 character sheet layout (2560x1440) is not available"
+- We: a landscape sheet, the 16:9 master (3840x2160) or any other size goes through the address directly with
+  scripts/cc_comfy.py (R10, R42, L469).
+- Who: the start text ("A landscape image or character sheet, another size or any input the model takes"). Luka: not
+  recorded.
+
+## O4. Locations: a Blender set and a still per setup (stages 2, 5 and 6)
+- Team: `drama-ad/reference/decision_log.md` "One establishing still per location (2K since the Router move), then frames from the approved clips"
+- Team: `drama-ad/SKILL.md` "Locations: one establishing still per location (2K, the image model's highest allowed)"
+- Team: `drama-ad/reference/checklists.md` "One establishing still per location: photoreal, empty of people, no readable text."
+- Team: `drama-ad/SKILL.md` "After the first approved clip of a location, use a wide frame from that clip instead of the still."
+- Team: `drama-ad/reference/router_generation.md` "use it instead of the still for the later clips of that location"
+- We: a Blender set and an empty 16:9 photoreal master per location (R9, R10); every setup gets its own still from
+  its Blender view (R23); a close single's start frame comes from the person's sheet and the plate behind, never from
+  the wide master (start text, process.md 3; test T12 closed); a later clip passes the end of the clip before it
+  (R23).
+- Who: editor (R9, R10; R23 2026-12-18); the start text. Luka: not recorded.
+
+## O5. The after look (stage 2)
+- Team: `drama-ad/reference/decision_log.md` "After younger and more attractive, clearly the same person"
+- Team: `drama-ad/reference/character_sheet_prompt.md` "After (younger looking and more attractive, but clearly the same person"
+- Team: `drama-ad/reference/checklists.md` "faces look like real people, not models"
+- We: the after sheet is a striking 10 out of 10 for her age, clearly the same person, made from a tight face crop of
+  the before sheet and a fresh prompt; the rivals are gorgeous too and the after lead outshines them; every other face
+  stays everyday (R6, R7, craft.md 2).
+- Who: editor (L62; L276 2026-12-15); kept against the start text's "an edit of the approved sheet" (L359,
+  2026-12-16). Luka: not recorded.
+
+## O6. Voices: no generated auditions (stage 3)
+- Team: `drama-ad/reference/voices_and_dialogue.md` "Audition each candidate with one of the character's most emotional lines"
+- Team: `drama-ad/reference/checklists.md` "Audition line is clear (the speech recogniser reads it back correctly)."
+- Team: `drama-ad/reference/checkpoints.md` "Show: one audition mp3 per character, with the voice name."
+- We: no audition is generated; professional library voices are shortlisted from their existing previews, measured for
+  defects only, and the editor listens on headphones and picks (R14).
+- Who: the start text (VOICE SELECTION: "Never generate an audition"); editor 2026-12-16 (R14). Luka: not recorded.
+
+## O7. Dialogue takes: one per line (stages 3 and 4)
+- Team: `drama-ad/reference/decision_log.md` "One dialogue-mode take per location, eleven_v3"
+- Team: `drama-ad/reference/voices_and_dialogue.md` "One take per location (all its lines in one emotional performance)"
+- We: the start text holds: one eleven_v3 take per line with the script's language_code, matching takes reused, the
+  ElevenLabs credits quoted before the first paid take.
+- Who: the start text (HAPPYWAN DIALOGUE; AICC lesson 1). Luka: not recorded.
+
+## O8. Clip length (stage 5)
+- Team: `drama-ad/SKILL.md` "aim for 18 to 28 s"
+- We: the start text holds: a speaking clip about 15 s and 4 lines unless the editor's proven setup runs longer, a key
+  line its own 4 to 6 s clip, 0.5 to 1 s of silence after the last word.
+- Who: the start text (AICC lesson 3). Luka: not recorded.
+
+## O9. A steady, intentional camera (stage 6)
+- Team: `drama-ad/reference/seedance_prompt_template.md` "Calm camera{ with slight natural drift}, no zooms."
+- We: "the frame perfectly steady" replaces the drift, and every shot has a camera intention: a motivated move, a focus
+  pull or a named hold (R44, craft.md 3).
+- Who: editor (L156, 2026-12-08; R44, 2026-12-14). Luka: not recorded.
+
+## O10. Strong emotion at hits (stages 6 and 7)
+- Team: `drama-ad/reference/checklists.md` "reactions are small and believable."
+- We: at every hit the reaction is strong, real and readable in one second with the sound off; small and believable
+  holds for background and everyday moments only (R21, R26, craft.md 5). The template's "No grimaces, no big
+  gestures" stays: it means real, not theatre.
+- Who: editor (L87, 2026-12-04). Luka: not recorded.
+
+## O11. Repairing a wrong word (stage 7)
+- Team: `drama-ad/reference/decision_log.md` "Regenerate with a stricter prompt; if it still fails, swap only that word (or the run-together words) with ElevenLabs"
+- Team: `drama-ad/SKILL.md` "automatic mode swaps only the failed words from the best take"
+- Team: `drama-ad/reference/checkpoints.md` "When the editor reports a speech problem: first regenerate with stricter wording; if it stays, swap only that word."
+- Team: `drama-ad/SKILL.md` "ElevenLabs words are only for single-word or short-phrase swaps."
+- Team: `drama-ad/reference/checklists.md` "up to 2 speech regenerations, then word swaps"
+- We: repair before regenerating, in the start text's order: a cut; the word rebuilt from the speaker's own sounds in
+  the same clip; a silent insert; a patch clip; a rewritten line once the editor approves it; a whole take last.
+  Never ElevenLabs or take audio over a generated mouth; the team's wordpatch.py only for speech whose mouth is not on
+  screen (R27, process.md 8).
+- Who: editor (L59; L363, 2026-12-16); the start text (AICC lessons 7 and 19). Luka: L59 waits for his agreement.
+
+## O12. The voice chain (stages 7 and 8)
+- Team: `drama-ad/reference/sound_and_edit.md` "never change the values"
+- Team: `drama-ad/reference/decision_log.md` "Exact values in sound_and_edit.md, room tail 5 percent"
+- Team: `drama-ad/reference/sound_and_edit.md` "TV dialogue treatment on Seedance's own audio"
+- Team: `drama-ad/SKILL.md` "(TV treatment, subtitles under the mouth, trim, 4:5 check, final speech check, contact sheet)"
+- We: one voice chain per ad, chosen by ear on the pilot: the clip's own voice, voice isolation, then the team's TV
+  treatment or close_mic.py, never both; the scene's bed is laid clean afterwards; finish_wan.sh does it (R45).
+- Who: editor (2026-12-16 and 2026-12-17; L351, L453). Luka: not recorded.
+
+## O13. The product faces the camera (stage 6)
+- Team: `drama-ad/reference/seedance_prompt_template.md` "label facing away or out of focus"
+- We: every product exactly as its reference, the front side and whole label to the camera, at its real size (R24,
+  R37, product_and_policy.md 3).
+- Who: editor (R24); the start text (AICC lesson 17). Luka: not recorded.
+
+## O14. Only the silver cup (stage 6)
+- Team: `comfy-router/SKILL.md` "`@TUMBLER`"
+- We: the black tumbler is retired; the only cup is the brushed silver, egg-shaped, handle-free Tasty Dose cup with
+  its lock line (R24, product_and_policy.md 3). The start text's white mug does not apply (L362).
+- Who: editor 2026-12-08 and 2026-12-16 (L362). Luka: not recorded.
+
+## O15. No end card and no CTA (stages 8 and 10)
+- Team: `drama-ad/SKILL.md` "End card (final cut only, only if the script has one)"
+- Team: `drama-ad/reference/standing_rules.md` "a CTA in capital letters (end card)"
+- We: no CTA video and no end card; the ad ends on its last clip (R32).
+- Who: editor 2026-12-09. Luka: not recorded.
+
+## O16. Rough cuts (stages 8 and 9)
+- Team: `drama-ad/SKILL.md` "Preview player: first batch copy"
+- Team: `drama-ad/reference/decision_log.md` "After every batch, all scenes so far, opened in the preview player"
+- Team: `drama-ad/reference/checkpoints.md` "Show: the rough cut in the preview player (9:16, 4:5, 1:1) plus the separate clips."
+- We: every rough cut is built with roughcut.py and reviewed as its labelled copy; the three placement views only when
+  the editor asks; after every batch the scene goes out in sequence; in automatic mode a rough cut only at a milestone
+  (R33, standing step 8, L382).
+- Who: editor 2026-12-09 (R33). Luka: not recorded.
+
+## O17. Automatic mode (stage 0)
+- Team: `drama-ad/SKILL.md` "If the editor did not say, ask with AskUserQuestion (one question)"
+- We: work in automatic mode without creative approvals; the price is still asked before every generation (R34).
+- Who: editor (L88). Luka: not recorded.
+
+## O18. Faces and subtitles inside 1:1 (stage 7)
+- Team: `drama-ad/reference/decision_log.md` "9:16 first, 4:5 second; the 1:1 rule is dropped"
+- Team: `drama-ad/reference/decision_log.md` "Script words, timed to the voice, TV style, just under the mouth, never on it"
+- We: every speaker's face and every subtitle fits the 1:1 crop, checked after every clip; subtitles never on a
+  mouth; prompts still carry no square or safe-zone words (R25).
+- Who: editor 2026-12-14 (L238); the start text (AICC lesson 21). Luka: not recorded.
+
+## O19. Urgency already in the script (stage 1)
+- Team: `drama-ad/reference/standing_rules.md` "Never write urgency or scarcity phrasing"
+- We: we never add urgency; urgency already in the Command Center script stays word for word and is flagged (R1).
+- Who: editor (L28). Luka: not recorded.
+
+## O20. The market's currency (stage 1)
+- Team: `drama-ad/reference/standing_rules.md` "Prices with the € sign"
+- We: prices in the market's own currency, as the script has them (R1).
+- Who: editor (L78). Luka: not recorded.
+
+## O21. A dry take for voice-over (stages 7 and 8)
+- Team: `drama-ad/SKILL.md` "Never lay the ElevenLabs track over Seedance's voice."
+- Team: `drama-ad/reference/decision_log.md` "Seedance's own voice; never the ElevenLabs track over it"
+- We: voice-over with every mouth closed (the narrator) may be the dry ElevenLabs take laid whole over the picture;
+  on-screen speech keeps the clip's own voice and nothing is laid over a mouth (R27, R45).
+- Who: editor (L290, L275). Luka: not recorded.
+
+## O22. How closely a remix follows the reference (stages 0 and 1)
+- Team: `drama-ad/reference/decision_log.md` "Our own version of a reference ad from the editor's script, not a copy"
+- Team: `drama-ad/reference/decision_log.md` "Our editing rules only; the reference's shot rhythm is not copied"
+- We: how closely the shots follow the reference (the hook shot by shot, or more) is the editor's choice, asked once at
+  stage 0 when the brief asks to follow the original; a reference person's frame or likeness, the actors' names and
+  the reference's brand, product, logos and text are never taken (process.md 5, drama-ad Never).
+- Who: editor 2026-12-17 (UK 2.5 S1, the hook shot by shot) and 2026-12-18 (L379). Luka: not recorded.

@@ -7,7 +7,10 @@ Run from the ad folder. For each error it finds the wrong word(s) in the clip an
 scenes/<clip_id>.mp3 (faster-whisper medium word times, edges snapped to the nearest energy dip), builds the
 --voice lines per speaker (clip line windows against plan.json line_times) and prints the patch_match.py command.
 With --run it runs patch_match.py and then qa_gate.py on the result. Check every swap with a tight transcription
-and by ear; a fit under x0.75 or over x1.3 is flagged (the word would sound rushed or stretched)."""
+and by ear; a fit under x0.75 or over x1.3 is flagged (the word would sound rushed or stretched).
+
+R27 (editor 2026-12-16): only for speech whose mouth is not on screen (voice-over with closed lips, a speaker with
+the back to the camera, a line under a listening shot); never over a generated mouth."""
 import json, re, subprocess, sys, os
 from difflib import SequenceMatcher
 import numpy as np
