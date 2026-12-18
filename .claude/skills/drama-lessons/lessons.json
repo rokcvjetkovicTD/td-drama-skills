@@ -1,5 +1,5 @@
 {
- "next_id": 478,
+ "next_id": 479,
  "lessons": [
   {
    "id": 1,
@@ -11812,6 +11812,25 @@
      "date": "2026-12-18",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S06, 2026-12-18: the scoop, a tired sip, the latte in a pale sun, a fresher face with a small smile, the wide sunny kitchen in the grey cardigan; right on the first take, cuts within 0.07 s of the rows (1.67, 3.83, 5.21, 7.42 against 1.60, 3.80, 5.20, 7.40), 105.5 credits."
+    }
+   ]
+  },
+  {
+   "id": 478,
+   "stage": "edit",
+   "rule": "Sound is designed beat by beat, on purpose: never one mood bed under a whole scene. From the locked picture write a time-coded cue sheet (what the viewer should feel at each beat; then music or a deliberate silence, with its entry and exit; the spot effects on the actions; the room's own texture; the transitions) and show it to the editor before any music or effect is generated. A placeholder tension drone (tension_bed.py) never stays under a review cut outside a tense beat.",
+   "why": "The editor heard the same ominous drone under every beat of the kitchen-to-mirror sequence, also under the first light of the latte, the hopeful montage and the joy at the mirror, although sound_design.md had planned a piano low point, a curious lift, a hopeful theme and a warm swell, with spot effects on the actions.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN kitchen v2 to v6 and out/C20_GIFTTAG_EN_kitchen_to_mirror_v1.mp4 (2026-12-18): tension_bed.py shaped by gain only, from the search to the latte; no cupboard, scoop, pour or cup sounds. Editor: 'potrjujem montažo, težave pa vidim v zvoku, ta ominous music ne paše pousod, sound design je zelo pomemben in morava biti extremno premišljena in intencionalna pri glasbi ozadja in zvokih'."
     }
    ]
   }
