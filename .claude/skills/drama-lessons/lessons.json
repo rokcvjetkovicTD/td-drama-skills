@@ -1,5 +1,5 @@
 {
- "next_id": 484,
+ "next_id": 485,
  "lessons": [
   {
    "id": 1,
@@ -12647,6 +12647,25 @@
      "date": "2026-12-18",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN tmp/mix_K2M.py, 2026-12-18: laid by section loudness alone the worst voiced seconds had the music 1.9 to 3.3 dB over the voice; ducked at 23 dB with the first piano and the strings 2 and 1.5 dB lower, every voiced second had it at least 15.4 dB under."
+    }
+   ]
+  },
+  {
+   "id": 484,
+   "stage": "prompts",
+   "rule": "On HappyWan a walk out of a garden must be short and leave the model no shortcut: write the way out as the one walkable path, with the low wall named as a wall nobody steps over, and end the shot when the person reaches the open gateway (the next shot picks them up on the pavement). A long path in one row (down the ladder, across the lawn, along the path, through the gate, along the pavement) lets the model step straight over the low wall towards the camera.",
+   "why": "The editor rejected a pilot where James walked over the garden wall; with the same long row the recast clip did it again, while the approved take ended the shot at the gateway.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S01_v2, 2026-12-18: row 04.20-07.90 asked for the ladder, the lawn, the path and the open gate; at 5.4-6.0 s James stepped over the low wall and walked along the pavement towards the camera. The approved S01_t4 had ended the shot at the gateway."
     }
    ]
   }
