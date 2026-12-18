@@ -1,5 +1,5 @@
 {
- "next_id": 474,
+ "next_id": 475,
  "lessons": [
   {
    "id": 1,
@@ -11152,6 +11152,25 @@
      "date": "2026-12-18",
      "ad": "C20_LEITER_DE",
      "text": "C20 v15 end 9:05.5-9:17.75"
+    }
+   ]
+  },
+  {
+   "id": 474,
+   "stage": "locations",
+   "rule": "Never ask Seedream to turn a long-lens close setup's blockout into a still: a blockout that is mostly one flat surface (the wall or the van side behind a person at 85 to 135 mm) gives it nothing to keep, and it returns the look image (image 2) almost unchanged as a wide view. Use blockout-to-photoreal only for setups whose blockout shows several distinct shapes (wides, medium wides). For a close setup take the background from what exists: crop the matching part of an approved wide still that looks the same way, or use the last frame of the previous clip at that place (R23).",
+   "why": "Six close-setup stills of one batch came back as the same wide view of the house and the van, useless as backgrounds for over-the-shoulder and close shots, and the money was spent.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN batch 9, 2026-12-18: B, C, D, E, T and K (85 to 135 mm and one 50 mm view along the van) all came back as the edited Q still; only A (a 28 mm wide) kept its view; the new G from its blockout showed James's house from the look image instead of Oliver's half. 7 jobs, 75 credits."
     }
    ]
   }
