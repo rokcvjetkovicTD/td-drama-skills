@@ -33,9 +33,12 @@ seq   joins the review copies (or the clips, flagged dry; or the part named afte
       first and last frame of every shot, clip and time on each (tmp/seq_<first>-<last>_sheet.png); flags a clip whose
       sound or picture sits apart in the joined file (sound more than 40 ms, picture by a frame), shots under
       12 frames, the same setup on both sides of a join, dead air over 5 percent, and clip loudness more than 2 LU
-      apart. Then look at the sheet (sides, hands, props, wardrobe, what stands behind each person) and listen to the
-      sequence twice on headphones: without picture (a street or a dub?) and with it (are the reactions and hits
-      long enough?). Only then does the editor get it.
+      apart. At a join whose clip opens exactly on the last frame and continues that shot (no "cuts at once to"),
+      it measures the framing: the new clip's 4th frame
+      at the same scale (within 5 percent) and place (within 4 percent of the width) as the last frame before the cut,
+      else WARN frame and join_match.py makes it one shot, free (L488). Then look at the sheet (sides, hands, props,
+      wardrobe, what stands behind each person) and listen to the sequence twice on headphones: without picture (a
+      street or a dub?) and with it (are the reactions and hits long enough?). Only then does the editor get it.
 Prints WARN lines and "<clip>: SCENE CHECK n WARNING(S)" or "SCENE CHECK OK".
 """
 import glob, json, os, re, subprocess, sys
@@ -327,6 +330,26 @@ def sync(ids, files, out, bounds, fps=24, sr=16000):
         print(f"sync {c}: " + ", ".join(txt))
 
 
+def frame_join(a, b, fa, fb, t):
+    """A clip told to open exactly on the last frame of the clip before it: does it, at the same framing? The 4th
+    frame (after a 3-frame dissolve) against the last frame before the cut: scale within 5 percent, the picture centre
+    within 4 percent of the width (L488)."""
+    sys.path.insert(0, HERE)
+    import join_match as jm
+    last = jm.last_frame(fa); head, _ = jm.first_frames(fb, 4)
+    if last is None or len(head) < 4:
+        return
+    r = jm.fit(last, head[3]); h, w = last.shape[:2]
+    if r is None:
+        W("frame", f"{t:.1f} s {a} -> {b}: {b} is told to open exactly on {a}'s last frame but opens on another view: a jump (L488)")
+        return
+    s, tx, ty = r; dx, dy = (s - 1) * w / 2 + tx, (s - 1) * h / 2 + ty
+    print(f"frame {a} -> {b}: {b} opens at scale {s:.3f} of {a}'s last frame, centre moved {dx:+.0f}, {dy:+.0f} px")
+    if abs(s - 1) > 0.05 or max(abs(dx), abs(dy)) > 0.04 * w:
+        W("frame", f"{t:.1f} s {a} -> {b}: {b} opens at {s:.2f} times the framing of {a}'s last frame: two takes, not one shot."
+                   f" join_match.py <{a}'s raw> <{b}'s raw> raw/{b}_jm.mp4, then finish_wan.sh on it (L488)")
+
+
 def seq(ids):
     parts = [a.split("=", 1) if "=" in a else [a, None] for a in ids]
     ids = [p_[0] for p_ in parts]; files = []
@@ -369,6 +392,9 @@ def seq(ids):
         ra, _ = clip_rows(ids[k]); rb, _ = clip_rows(ids[k + 1])
         if ra and rb and ra[-1][2] == rb[0][2] and not re.search(r"opens exactly on", rb[0][3], re.I):
             W("join", f"{bounds[k + 1]:.1f} s {ids[k]} -> {ids[k + 1]}: SETUP {ra[-1][2]} on both sides of the join (A to A)")
+        # only a clip that CONTINUES the last shot; "opens exactly on @imageN and cuts at once to ..." is a cut
+        if rb and re.search(r"opens exactly on", rb[0][3], re.I) and not re.search(r"\bcuts?\b[^.]{0,25}\bto\b", rb[0][3], re.I):
+            frame_join(ids[k], ids[k + 1], files[k], files[k + 1], bounds[k + 1])
     d = dead_air(out)
     print(f"dead air: {d:.0f} percent of the sequence below -60 dBFS")
     if d > 5: W("air", f"{d:.0f} percent dead air: lay the scene's bed and foley under every clip before review (R45)")

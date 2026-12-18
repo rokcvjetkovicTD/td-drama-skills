@@ -243,7 +243,7 @@ Rules live in SKILL.md, not here.
 - A slow push-in, 2.4 to 3 s per insert, laid as cutaways on the clean clip before finish_clip.sh so the subtitles stay
   on top. Opaque white or saturated glow reads as make-up or a bruise [L385]
 
-## Edit lists and joins: assemble_sync.py, roughcut.py, scene_check.py seq
+## Edit lists and joins: assemble_sync.py, roughcut.py, scene_check.py seq, join_match.py
 - Write edit-list in and out times as math.floor(frames/24*1e5)/1e5, never round(x, 4): round(235/24, 4) = 9.7917 makes
   assemble_sync.py take frame 236, a flash and a 1-frame offset at the join [L243]
 - Never join clips with ffmpeg's concat demuxer when their sound differs in rate or channels: a 44.1 kHz part
@@ -254,6 +254,11 @@ Rules live in SKILL.md, not here.
   frames with their sound (frame-exact, 30 ms audio crossfade), then run the speech check [L327]
 - A run of dark frames at a cut inside a clip (brightness under a third of the shots around it) is a model-made dip: cut
   it out in the edit list, as two entries of the clip around it [L160]
+- A clip that continues the last shot ('opens exactly on @imageN ... continues the same shot') can open on that moment
+  at another framing and push back in (S03: 1.58 times wider): scene_check.py seq prints WARN frame. Repair it free:
+  `join_match.py raw/<prev>.mp4 raw/<next>.mp4 raw/<next>_jm.mp4` (the previous raw when it is finished to its end), then
+  finish_wan.sh on raw/<next>_jm.mp4 (the cached isolation is reused) and the sequence again; over 1.8 times, or no
+  matching view, generate again [L488]
 
 ## Pace pass: pace_scan.py and pace_cutcheck.py
 - Where speech is: the recogniser's words on the un-subtitled file stretched to the end of their loud run, plus the

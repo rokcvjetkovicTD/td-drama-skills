@@ -1,5 +1,5 @@
 {
- "next_id": 488,
+ "next_id": 489,
  "lessons": [
   {
    "id": 1,
@@ -12450,7 +12450,7 @@
    "rule": "Never ask Seedream to turn a long-lens close setup's blockout into a still: a blockout that is mostly one flat surface (the wall or the van side behind a person at 85 to 135 mm) gives it nothing to keep, and it returns the look image (image 2) almost unchanged as a wide view. Use blockout-to-photoreal only for setups whose blockout shows several distinct shapes (wides, medium wides). For a close setup take the background from what exists: crop the matching part of an approved wide still that looks the same way, or use the last frame of the previous clip at that place (R23).",
    "why": "Six close-setup stills of one batch came back as the same wide view of the house and the van, useless as backgrounds for over-the-shoulder and close shots, and the money was spent.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -12460,6 +12460,11 @@
      "date": "2026-12-18",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN batch 9, 2026-12-18: B, C, D, E, T and K (85 to 135 mm and one 50 mm view along the van) all came back as the edited Q still; only A (a 28 mm wide) kept its view; the new G from its blockout showed James's house from the look image instead of Oliver's half. 7 jobs, 75 credits."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S01-S05 v2, editor 2026-12-18: every close setup (B, C, E, K) came from crops of the approved wides (Q, S, A) instead of Seedream stills, and the editor's whole verdict on v2 besides two notes (the fairy lights, the 35 s join) was 'ostalo pa je odlično bravo!'."
     }
    ]
   },
@@ -12526,7 +12531,7 @@
    "rule": "After new takes (a recast or a re-record), write the new line times into plan.json (locations[].clips[].line_times and the clip's duration) from the clip's dialogue plan before running preflight: its timing, speaker-on-screen and hit-reaction checks read those times, and stale ones give false warnings and hide real ones.",
    "why": "With the old takes' times in plan.json, preflight reported a silent row inside a line, a hit with no reaction row and a 14 s clip that was 17 s, all false.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -12536,6 +12541,11 @@
      "date": "2026-12-18",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S02-S05 v2 (James recast to Arthur), 2026-12-18: 9 timing and emotion warnings disappeared once the v2 dialogue times were written into plan.json; S05 then passed preflight."
+    },
+    {
+     "date": "2026-12-18",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S01-S05 v2 after the Arthur recast: plan.json line_times written from the new takes before the prompts; Whisper found every word of all five clips with the cuts just after the last words, and the editor approved v2 ('ostalo pa je odlično bravo!')."
     }
    ]
   },
@@ -12723,6 +12733,25 @@
      "date": "2026-12-18",
      "ad": "C20_LEITER_DE",
      "text": "C20 v17: mugs on 'drei Tassen', the wide two-shot on 'alles ausprobiert', jars on 'Cremes', roller on 'Jeden Morgen', water 0.2 s before 'zwei', crispbread on 'Diäten', each checked against whisper word times."
+    }
+   ]
+  },
+  {
+   "id": 488,
+   "stage": "qa",
+   "rule": "A clip told to open exactly on the last frame of the clip before it (a continued moment, R23) can open on that moment at another framing and push back in (C20_NEIGHBOUR_EN S03: 1.58 times wider, back in over about a second): in the cut it reads as two takes, not one shot. scene_check.py seq measures every such join (WARN frame); repair it free on the raw with join_match.py (it holds the previous framing, eases into the clip's own by about 2 s and dissolves the first three frames), then finish_wan.sh, then the sequence again. Regenerate only when the scale is over 1.8 or the view does not match.",
+   "why": "Editor 2026-12-18 at 35 s of S01-S05 v2: 'Na 35s naredi lep prehod, naj izgleda kot en sam shot prehod med začudenjem, smehom in govorom, vse to je en trenutek in mora biti povezan'. The single-clip checks and the cut sheet passed this join, because both sides showed the same people at the same place.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-18",
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S02->S03 v2: S03 frame 0 at scale 1.579 of S02's last frame, about 1.06 by 1.1 s; after join_match.py 1.002, 0.992 and 1.002 at frames 3, 8 and 16, sound identical, isolation reused; shock, laugh and 'No, you're not' read as one shot."
     }
    ]
   }

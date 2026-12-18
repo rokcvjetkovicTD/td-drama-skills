@@ -176,7 +176,8 @@ subtitles show the script words, and a remix never takes the reference's people,
    ElevenLabs audio over a generated mouth (R27, process.md 8).
 8. **After every batch: the scene in sequence** (stages 7 to 9). Before the editor sees a new clip run
    `scene_check.py seq <the scene's clip ids in story order>`: the approved and the new clips with their beds as one
-   file, a sheet of every shot's first and last frame, flashes, the same setup across a join, dead air and loudness.
+   file, a sheet of every shot's first and last frame, flashes, the same setup across a join, the framing where a clip continues the last shot
+   (join_match.py repairs it free, L488), dead air and loudness.
    Look at the sheet for sides, eyelines, hands, props, wardrobe and what stands behind each person; listen to the
    sequence twice on headphones, without picture (a street or a dub?) and with it (are the reactions and hits long
    enough?); then send the sequence, not single clips. Run continuity_pair.py and fill the continuity sheet (R28).
