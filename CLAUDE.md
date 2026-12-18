@@ -20,7 +20,9 @@ Read Command Center's start text and follow it:
 - No 200: generate nothing and say so in one sentence (an expired key: the editor puts the new one in the
   environment and opens a new chat).
 - Every Comfy call goes through `https://command-center.tasty-dose.com/api/aicc/comfy/<task>/`, never
-  api.comfy.org, never a Comfy key. `router.py` runs with `TD_TASK=<task id>` in front (`TD_TASK=free` for no video).
+  api.comfy.org, never a Comfy key. The task's house `comfy.py` (start text) makes what it can; a body it cannot
+  express goes through that address with drama-lessons' `scripts/cc_comfy.py`, `TD_TASK=<task id>` in front
+  (`TD_TASK=free` for no video). The team's `router.py` takes the task from project.json.
 - A generation made outside Comfy (Higgsfield) is noted right after it with `td_aicc_cost`.
 
 Then run `git pull --rebase` so you have the newest lessons.

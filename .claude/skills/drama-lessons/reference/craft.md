@@ -267,7 +267,8 @@ shot_spec arc WARN may stay with the reason "the brief's light".
 - 60-30-10: walls, then wardrobe and props, then the accent; the product is the smallest area with the strongest
   colour, never against its own colour.
 - Product light: "soft diffused light on the bag, colours exactly as the reference". Light shows shape, never changes
-  colours; the label faces away or stays soft.
+  colours; the front with its whole label faces the camera, as in the reference (R24, product_and_policy.md 3, start
+  text).
 
 ## 5. Performance
 Editor, 4 Dec 2026: heightened emotion, real faces, and the pain lands at betrayals, insults and humiliations.
