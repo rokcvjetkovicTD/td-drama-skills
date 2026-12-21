@@ -9,6 +9,7 @@ CLAUDE.md (start check, ownership, how to save)        ← read every session
    │     ├─ scripts/lesson.py → lessons.json (source) → lessons.md (readable copy)
    │     ├─ reference/overrides.md: every team line we replace (quote, what we do, who, when)
    │     ├─ reference/models.md: what depends on the video model; reference/tools.md: notes by script
+   │     ├─ reference/benchmark.md: the five reference dramas every ad is cut towards (R47 to R50)
    │     ├─ reference/craft.md, process.md, product_and_policy.md, blocking_template.md
    │     └─ scripts/*.py (checks and repairs on top of drama-ad; they import drama-ad/scripts as a sibling)
    │

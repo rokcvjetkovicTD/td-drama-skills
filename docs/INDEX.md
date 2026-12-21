@@ -100,6 +100,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `assets/shot_builder.html` |  |
 | `reference/after_sheet_example.txt` |  |
 | `reference/animated.md` | Animated dramas (3D animated feature-film look) |
+| `reference/benchmark.md` | Benchmark: the reference dramas |
 | `reference/blocking_template.md` | Location plan: space, cameras, movement, shots (one file per location visit) |
 | `reference/craft.md` | Craft: hook, characters, shots, light, performance, prompt fixes, rhythm, review, the look of one ad |
 | `reference/models.md` | Video models: which one, how its call looks, how it behaves |
