@@ -354,6 +354,11 @@ Rules live in SKILL.md, not here.
   percent of its energy under 40 Hz, which set its level and cost 0.4 dB of peak headroom [L460]
 - Set it 25 LU (quiet room) to 22 LU (street, cafe) under the voice track, loop it with 1.5 s crossfades, lay it clean
   as a mix_bed.py sting at 0 dB (never ducked), only under the place's own shots [L460]
+- A bed under -60 LUFS after that high-pass cannot be levelled: loudnorm gates out everything under -70 LUFS and leaves
+  it silent. finish_wan.sh warns and high-passes the bed of its review copy. Until a new bed with audible room sound
+  exists, lay the clip's own background under the finished voice: `python3 -m demucs --two-stems vocals -n htdemucs`
+  on tmp/iso/<clip>_src.wav, its no_vocals.wav high-passed at 60 Hz, about +2 dB (C20 S20: dead air 53 -> 1 percent,
+  the scoop and stir sounds on their frames) [L526]
 - At a cut to another place it goes out over 0.5 s and comes back with the shot that returns. mix_bed.py's 'n dB under
   the voice' line then counts all layers: read the music alone from a run without them [L460]
 - Footsteps on a ladder or stairs are timed from the picture: track the vertical centre of the clothing (colour mask, 24
