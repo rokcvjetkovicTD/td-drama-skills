@@ -1,5 +1,5 @@
 {
- "next_id": 523,
+ "next_id": 524,
  "lessons": [
   {
    "id": 1,
@@ -12513,10 +12513,10 @@
   {
    "id": 475,
    "stage": "locations",
-   "rule": "Never send Seedream a setup whose Blender view shows only a bare wall (a close shot that looks at plain plaster): it ignores the view, invents another angle of the room and can put a stranger into the open middle of the frame, although the prompt says 'No people'. Frame the close setup so something built stands behind the person (a cupboard edge, a door frame, a shelf), or give that setup no still and describe the soft wall in the clip prompt.",
+   "rule": "Never send Seedream a setup whose Blender view shows only a bare wall or an empty doorway (a close shot that looks at plain plaster): it ignores the view, invents another angle of the room and can put a stranger into the open middle of the frame, although the prompt says 'No people'. Never write in a plate prompt where a person will stand, walk or sit ('the middle stays open where a woman will stand'): Seedream paints that person in. Describe only the empty background. Frame the close setup so something built stands behind the person (a cupboard edge, a door frame, a shelf), or give that setup no still and describe the soft wall in the clip prompt.",
    "why": "A still with a stranger in it cannot be used and costs the same as a good one; passed to a clip it would put a second person in the scene.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -12526,7 +12526,15 @@
      "date": "2026-12-18",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN L03m_set_W_t1, 2026-12-18: the W view (85 mm from beside the kitchen window into the room) was a plain off-white wall; Seedream returned the window, the sink and a young woman in a beige cardigan standing in the middle, with 'The middle of the frame stays open where a person will stand ... No people' in the prompt. The U and Y stills of the same batch, whose views showed the worktop, the window and the table, came out right. S06 was made without a W still."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN L05 dining room, 2026-12-21: of 8 plates, the 5 whose prompts said where a person would walk or stand ('stays open where a woman will walk towards the camera', 'where two women will stand', 'where a man will stand') came back with strangers in them (B, C, E, J, K); the 3 that named only furniture and the table (A, D, F) were empty."
     }
+   ],
+   "history": [
+    "Never send Seedream a setup whose Blender view shows only a bare wall (a close shot that looks at plain plaster): it ignores the view, invents another angle of the room and can put a stranger into the open middle of the frame, although the prompt says 'No people'. Frame the close setup so something built stands behind the person (a cupboard edge, a door frame, a shelf), or give that setup no still and describe the soft wall in the clip prompt."
    ]
   },
   {
@@ -13539,7 +13547,7 @@
    "rule": "HappyWan cannot start a spoken shot on an exact frame. Extend (reference_task_type extend) refuses any reference_audio, although the schema lists it ('extend only supports reference_video'; the request is refused before generating and has no usage). A first_frame or last_frame cannot be combined with reference_* media (HappyWan and wan3.0-video). wan2.7-i2v takes first_frame + driving_audio, but only at 720P or more, which the 480p rule forbids. Extend without audio would speak in the model's own voice, and the cloud ElevenLabs key has no speech-to-speech permission to turn it into the cast voice. So, to continue a spoken shot from the last frame before a cut: a silent first/last-frame bridge (first_frame = the frame after the cut's last frame, last_frame = the first frame of the lip-synced take, 2 s, audio off) in a pause, then the take. Price a bridge at the output seconds only (2 s = 0.10 USD).",
    "why": "C20 B07_p2: the editor approved an extend with the cleaned voice as Audio 1. HappyWan refused it, so the 5:27 join needed a new plan and a new price.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_LEITER_DE"
    ],
@@ -13549,6 +13557,11 @@
      "date": "2026-12-21",
      "ad": "C20_LEITER_DE",
      "text": "C20 2026-12-21: request f356251b refused with upstream_detail 'extend only supports reference_video'; openapi of wan/happywan, wan/wan3.0-video and wan/wan2.7-i2v read through Command Center the same day."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v29: the silent bridge B07_br (2 s, 49 frames, 0.10 USD) opened on B07 frame 899 and closed on B07_p1 frame 12. Both seams are within the natural frame step, and the speech after it is one shot. A luma lift of 2.0-2.6 percent matched its brightness (tools.md, Edit lists and joins)."
     }
    ]
   },
@@ -13573,6 +13586,25 @@
   },
   {
    "id": 522,
+   "stage": "edit",
+   "rule": "A first/last-frame bridge is generated from a still. The model does not know how the shot before it was moving, so in its first frames the camera can turn back and the eyes can flick away and return; the editor sees the shot rewinding. Before showing a bridge, measure 10 frames on each side of the seam. For the camera, track the background against one reference frame, using a mask on three sides (a top strip alone gave the wrong direction). Also measure the eyes. When either turns back: end the shot before the turn, start the bridge after it with one optical-flow in-between frame (bridge_retime.py join), and re-time the bridge's camera so it carries the arriving motion, settles, then reframes in one move (bridge_retime.py retime). A look into the camera is never kept.",
+   "why": "v29's bridge was approved and generated, but the editor rejected it: 'kot da se kader za trenutek zavrti nazaj, namesto da bi se gibanje nadaljevalo'.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v30: B07 ended on a slow push-in and, in its last 2 frames, Maria's eyes swung to the camera. The bridge pulled back at once and the eyes swung back to Sabine. Fix: B07 to 896, an in-between frame, the bridge from 5, its camera re-timed (zoom correction up to 3.2 percent). Seam steps 3.3/3.4/3.1 against a natural 2.4-3.0, and the camera keeps moving one way across the seam."
+    }
+   ]
+  },
+  {
+   "id": 523,
    "stage": "locations",
    "rule": "Ask Seedream for one change per edit of a busy location still, and check the whole frame after it: in an edit with three changes it moved the kettle it was told to replace to the other side of the sink and gave the new jug a handle. When the faults sit in a corner the clips do not need, cut the plates for the setups around them instead of paying for another edit.",
    "why": "A handled object near the silver cup breaks the handle rule and makes the model grow a handle on the cup; a re-edit is a paid retry that needs the editor's yes.",

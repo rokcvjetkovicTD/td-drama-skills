@@ -307,6 +307,27 @@ Rules live in SKILL.md, not here.
   use 1 percent of scale and 0.8 percent of the width (S08 after the repair: 0.998, 1.007, 1.001 at frames 3, 8, 16)
 - preflight.py reads single-letter setup names only (SETUP W, not W6): name a new setup with a free letter of the
   location, or every row warns 'names no SETUP' (C20_NEIGHBOUR_EN, 2026-12-21)
+- preflight.py on a HappyWan clip: run it without the body argument (its body reader expects Seedance's 'content'); its
+  rhythm WARN on a one-take reveal in short lines (R21, L505) stays with that reason, and it counts a hit's reaction only
+  by its own words (swallow, jaw clench, looks away, breath catches, eyes shine, a smile breaks, laughs...), so write the
+  reaction's actions with those words (C20_GIFTTAG_EN L05, 2026-12-21)
+- When join_match is not enough (the editor still sees the jump; C20 5:27: pose and framing 8 percent apart), put a silent
+  HappyWan first/last-frame bridge in a pause (L520). Set first_frame to the frame after the last one shown and last_frame
+  to the first frame of the next take, with 2 s, audio off, both as data: PNG at 480x854, and ratio 9:16. Then continue
+  the take from the frame after its matched one, unscaled.
+- C20 B07_br (49 frames): seams within the natural frame step (3.9 and 3.0), aligned to 0.2 px, but 2-3 luma levels
+  darker than both neighbours. Lift it in the same ffmpeg chain as the cut, with
+  `geq=lum='(lum(X,Y)-16)*(g0+(g1-g0)*N/(n-1))+16':cb='cb(X,Y)':cr='cr(X,Y)'`, where g0 and g1 come from the Y-plane
+  means of both seams. An RGB round trip through numpy and libx264 left a -1.8 level offset, even with BT.709 tags.
+- Put the speaker's cut-off last sound back from the cleaned voice before the patch (C20: the 'Mmh' tail from
+  voice_v20). Split a subtitle row that would stand over the silent bridge (L509).
+- bridge_retime.py (L522): a bridge made from a still can turn the arriving motion back in its first frames.
+  - `join <prev> <last kept> <bridge> <first kept> <out> --lift g0 g1`: cuts both ends before and after the turn, with
+    one optical-flow in-between frame.
+  - `retime <bridge> <out> --prev <prev> --prev-last <n>`: carries the arriving camera on, settles it, and reframes in
+    one move. The ends stay untouched and everything is done in YUV.
+  - C20 v30: seam steps 3.3/3.4/3.1. Smooth the correction over time (sigma 3 frames): unsmoothed, the ~1 percent
+    measuring noise put 10-level jolts into the picture.
 
 ## Pace pass: pace_scan.py and pace_cutcheck.py
 - Where speech is: the recogniser's words on the un-subtitled file stretched to the end of their loud run, plus the
