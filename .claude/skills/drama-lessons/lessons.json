@@ -12677,7 +12677,7 @@
    "stage": "prompts",
    "rule": "On HappyWan a walk out of a garden must be short and leave the model no shortcut: write the way out as the one walkable path, with the low wall named as a wall nobody steps over, and end the shot when the person reaches the open gateway (the next shot picks them up on the pavement). A long path in one row (down the ladder, across the lawn, along the path, through the gate, along the pavement) lets the model step straight over the low wall towards the camera. When the person starts right by the wall and the goal is behind the camera, the walk from there to the gateway is already too long: an edited start frame with the gate wide open and 'his only way out is the stone path through the open gateway' did not stop it. End that shot before the person reaches the wall (he climbs down and turns towards the path, cut) and let the walk to the gate happen off screen under the next shot.",
    "why": "The editor rejected a pilot where James walked over the garden wall; with the same long row the recast clip did it again, while the approved take ended the shot at the gateway.",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 3,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -12698,6 +12698,11 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S01p_v2, 2026-12-21 (second 5 s patch, 52.75 credits, the same edited start frame): the row ended before the wall ('he climbs down, calls out across the road and turns towards the stone path'), LAYOUT 'James stays on the snowy lawn behind the low wall for the whole shot'. James climbed down, called the line facing the road from the lawn and turned away; he never touched the wall. The walk to the gate happens off screen under Sarah's close shot, with the footsteps laid there."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "",
+     "text": "editor: Editor 2026-12-17 on the pilot ('Pri sestopu gre kar čez zid ... ne da bi šel čez zid'), and 2026-12-21 after the R shot that ends before the wall: 'Prizor OK'."
     }
    ],
    "history": [
@@ -12941,7 +12946,7 @@
    "rule": "When an image edit opens a gate, a door or a window, name the post or frame it hangs on and whether it stands open or closed, then check the result before it goes into a clip: 'swung fully back against the wall' alone gave a gate leaf standing free at the frame edge, the video model kept it for the whole shot, and the editor saw it at once. Repair a leaf that came out floating by editing the start frame again and regenerating the shot (R27); asked to hang on a left post and stand open, the second edit hung it on the right post, closed, which is right as long as it hangs.",
    "why": "Editor 2026-12-21 on the S01 R patch: 'vratca niso povezana z levo stranjo, lebdijo kar na svojem, to je še edini popravek'.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -12956,6 +12961,11 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S01p_v3, 2026-12-21: the start frame edited again (9.07 credits) asking for the leaf to hang on a left post, open; it came back hung on the right post, closed between two black posts, and the regenerated 5 s shot (52.75 credits) kept it hanging in every frame."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN, editor 2026-12-21: the regenerated R shot with the gate hung on its post approved with the scene ('Prizor OK')."
     }
    ],
    "history": [
@@ -12967,7 +12977,7 @@
    "stage": "qa",
    "rule": "A fault in the picture of a generated shot (a wrong, floating or missing object, a prop in the wrong state) is fixed in the reference image and that part regenerated, at its price and with the editor's yes; never painted, composited or inpainted into the shot, even when that would be free. When the editor says a thing in a shot is not right, that is a request to regenerate the part.",
    "why": "Editor 2026-12-21 after a gatepost copied from the same frame was laid over the R shot to hold a floating gate: 'katastrofa, nestoj prerisovat itd, če ti povem da vratca niso okej postavljena in da regeneriraj ta del to naredi, ker to kar si naredil je proti vsem pravilom'.",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -12983,6 +12993,11 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S01, 2026-12-21: after the rejected painted post, the gate part was regenerated (new start frame, then the 5 s shot, 61.82 credits); the gate hangs, the staging, the lights and the line held, and the shot went into S01 with the clip's sound untouched."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "",
+     "text": "editor: Editor 2026-12-21: 'če ti povem da vratca niso okej postavljena in da regeneriraj ta del to naredi'; after the regenerated gate shot: 'Prizor OK'."
     }
    ]
   },
@@ -13142,7 +13157,7 @@
    "stage": "scenes",
    "rule": "A reveal played out in short lines (a question, 'What?', the answer, the reaction, the come-back) is staged as one take of the two people, never as a ping-pong of close-ups: in a 9:16 frame stage them in depth (one half a step nearer the camera, both turned three-quarters to it) so a waist-up two-shot holds both faces, lock the camera and make one slow push-in on the realisation (about 1.3 times over 5 to 7 s), ending on a tighter two-shot, not a close-up. Two people side by side in profile only fit a full shot in 9:16.",
    "why": "Editor 2026-12-21 on S02-S03 (0:25 to 0:41, 'Your daughter's 64?' to 'Is that your wife at the door?'): '0:39 je čudna kontinuiteta in pretiravanje close upov, tako da spremeni prizor naj ne bo close up v realizaciji da je 64. naj je shot one take'. The benchmark does a realisation the same way (V1: a 9.2 s two-shot with a slow push; V2: a 37 percent push in 5.4 s on the realisation).",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -13158,6 +13173,11 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S02b_v1, 2026-12-21 (16 s, 168.8 credits): one take of lines 7 to 12 in a depth two-shot (SETUP W, 35 mm, camera on the road side about 75 degrees off their line, both turned three-quarters to the camera), one slow push from about 5 to 10.5 s; both faces readable the whole take, no cut, the box held. HappyWan shortened the planned 2.6 s silence after 'I'm sixty-four' to 2.0 s and put the background down the street (the lit Christmas tree, a red door) instead of the porch of the reference."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "",
+     "text": "editor: Editor 2026-12-21: chose option 1 ('Možnost 1') and, after watching the one-take reveal in the sequence: 'Prizor OK'."
     }
    ]
   },

@@ -291,6 +291,11 @@ for h in hits_here:
     react = [r for r in rows if r[0] >= end - 0.3 and r[0] <= end + 1.0]
     txt = " ".join(r[2] for r in react).lower()
     n_cues = len(set(re.findall(CUES, txt)))
+    if not react:   # a reveal played as one take (R21, L505): the reaction is written inside the take, after the line
+        take = next((r for r in rows if r[0] <= end < r[1] and r[1] - end >= 1.5 and re.search(r"\bone (?:continuous |single )?take\b", r[2], re.I)), None)
+        if take is not None:
+            k = take[2].find(f"{lt[int(h)][0]:05.2f}"); after = (take[2][k:] if k >= 0 else take[2]).lower()
+            if len(set(re.findall(CUES, after))) >= 2: continue
     if not react or n_cues < 2:
         W("emotion", f"hit line {h} (ends {end:.2f} s): the next row shows {n_cues} visible emotion action(s); give the reaction its own CU row, 1.5 to 3 s, with 2 to 4 actions (craft.md section 5)")
     elif react[0][1] - react[0][0] < 1.2 and react[0] is not rows[-1]:
