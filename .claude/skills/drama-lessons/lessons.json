@@ -1,5 +1,5 @@
 {
- "next_id": 518,
+ "next_id": 519,
  "lessons": [
   {
    "id": 1,
@@ -13359,7 +13359,7 @@
    "rule": "On HappyWan a push-in row starts pushing at its first frame, whatever later start the row names: put the cut where the push should begin (a static setup up to the motivation, then the push setup's row), keep the push row short, and name its end size with the HEADROOM words ('ends on a medium close-up, head and shoulders, the top of the hair a hand's width below the top edge').",
    "why": "A long push row overshoots: it pushes at once, holds, then pushes again near the written time, and ends far tighter than written; a CU where an MCU was promised to the editor.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -13369,6 +13369,11 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S12, SETUP E row 00.00-14.30 written 'The camera holds until 07.00, then glides slowly forward to a tighter medium close-up and holds from 11.50': measured scale 1.00 to 0.78 at 0-4 s, held, 0.77 to 0.67 at 9-12 s (1.5 times tighter, an MS became a CU with the top of the head cut). The 2 s push row of SETUP E in S10 behaved."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S13 (E row 8.20-16.00, 7.8 s) and S15 (E row 6.00-10.40) written 'The camera glides slowly forward, about one tenth closer, and ends on a medium close-up, head and shoulders, the top of the hair a hand's width below the top edge': both ended on an MCU as written (S13 from MS to MCU, about 1.3 times); S16's 1.9 s E row on 'Coffee?' too."
     }
    ]
   },
@@ -13469,6 +13474,25 @@
      "date": "2026-12-21",
      "ad": "C20_LEITER_DE",
      "text": "C20 v27: the 7 frames at the tail of Maria's shot and 7 silent voice frames were taken out (v26 9579-9585), and Thomas's row was burned again on v26 9593-9620. The rows now change exactly on the cut (Maria to 9578, Thomas 9579-9613), and the old and new burns match in position and font."
+    }
+   ]
+  },
+  {
+   "id": 518,
+   "stage": "prompts",
+   "rule": "List each background plate right after the character sheets and before any place still seen from another angle (a side view of the porch for a two-shot): the plate a person's shots use should be @image3 or @image4, the other place stills after it.",
+   "why": "The street behind Emma lost its landmarks (James's red door and the lit tree with the ladder) in the one clip where the side view of the porch came before the street plate; with the street plate back as @image3 the landmarks returned.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S13: refs Emma, Sarah, @image3 the porch from the side (W still), @image4 the street plate, @image5 the hall plate: Emma's C and E shots showed a dark hedge and distant windows instead of James's house. S15-S18 with the street plate as @image3 and the side still later (S16 @image6, S17 @image6): the red door and the lit tree behind Emma in every C shot, as in S09-S12."
     }
    ]
   }
