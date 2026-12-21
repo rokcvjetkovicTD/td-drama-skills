@@ -55,7 +55,7 @@ def matrix(p):
     s, th = np.exp(p[0]), p[1]; R = s * np.array([[np.cos(th), -np.sin(th)], [np.sin(th), np.cos(th)]])
     M = np.eye(3); M[:2, :2] = R; M[:2, 2] = C + p[2:] - R @ C; return M
 def warp(img, M, size):
-    w = cv2.warpAffine(img, M, size, flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+    w = cv2.warpAffine(img, M, size, flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)  # never 0: U/V 0 is green
     ok = cv2.warpAffine(np.full(img.shape, 255, np.uint8), M, size, flags=cv2.INTER_LINEAR, borderValue=0)
     ok = cv2.GaussianBlur(cv2.erode(ok, np.ones((3, 3), np.uint8)), (7, 7), 0).astype(np.float32) / 255
     return w * ok + img * (1 - ok)

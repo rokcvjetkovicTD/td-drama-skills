@@ -13590,7 +13590,7 @@
    "rule": "A first/last-frame bridge is generated from a still. The model does not know how the shot before it was moving, so in its first frames the camera can turn back and the eyes can flick away and return; the editor sees the shot rewinding. Before showing a bridge, measure 10 frames on each side of the seam. For the camera, track the background against one reference frame, using a mask on three sides (a top strip alone gave the wrong direction). Also measure the eyes. When either turns back: end the shot before the turn, start the bridge after it with one optical-flow in-between frame (bridge_retime.py join), and re-time the bridge's camera so it carries the arriving motion, settles, then reframes in one move (bridge_retime.py retime). A look into the camera is never kept.",
    "why": "v29's bridge was approved and generated, but the editor rejected it: 'kot da se kader za trenutek zavrti nazaj, namesto da bi se gibanje nadaljevalo'.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_LEITER_DE"
    ],
@@ -13600,6 +13600,11 @@
      "date": "2026-12-21",
      "ad": "C20_LEITER_DE",
      "text": "C20 v30: B07 ended on a slow push-in and, in its last 2 frames, Maria's eyes swung to the camera. The bridge pulled back at once and the eyes swung back to Sabine. Fix: B07 to 896, an in-between frame, the bridge from 5, its camera re-timed (zoom correction up to 3.2 percent). Seam steps 3.3/3.4/3.1 against a natural 2.4-3.0, and the camera keeps moving one way across the seam."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v31: the editor approved the re-timed motion ('veliko boljši'), but saw green lines on the left. The chroma planes had been warped with a border of 0. Replicating the border removed them (0 of the edge pixels green), and the camera path is identical to v30."
     }
    ]
   },

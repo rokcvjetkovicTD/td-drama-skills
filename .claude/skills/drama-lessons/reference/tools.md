@@ -328,6 +328,9 @@ Rules live in SKILL.md, not here.
     one move. The ends stay untouched and everything is done in YUV.
   - C20 v30: seam steps 3.3/3.4/3.1. Smooth the correction over time (sigma 3 frames): unsmoothed, the ~1 percent
     measuring noise put 10-level jolts into the picture.
+  - Any warp of YUV planes fills its border by replication, never with 0. U and V at 0 are green: C20 v30 showed green
+    lines on the left edge of the bridge (up to 17 percent of the edge pixels; the editor saw them). Fixed in v31. After
+    every warp, count edge pixels with U and V both under 100: the original clip has none.
 
 ## Pace pass: pace_scan.py and pace_cutcheck.py
 - Where speech is: the recogniser's words on the un-subtitled file stretched to the end of their loud run, plus the
