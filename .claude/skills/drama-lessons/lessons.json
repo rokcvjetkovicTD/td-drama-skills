@@ -13747,10 +13747,10 @@
   {
    "id": 528,
    "stage": "edit",
-   "rule": "Never build a new version of the cut by re-encoding the previous version's whole file: every pass at libx264 crf 15 strengthens the 8x8 block edges, which show as faint horizontal lines across smooth walls, sky and skin once the 480p picture is enlarged. Keep one lossless master of the picture (libx264 -qp 0 or FFV1) and make every picture change on it. Encode the review copy from the master once, and copy the video stream in audio-only versions (mix_bed.py already copies). Measure it: row and column steps at multiples of 8 against the others, above the subtitle band; the source clips sit at 1.03-1.05.",
+   "rule": "Never build a new version of the cut by re-encoding the previous version's whole file: every pass strengthens the 8x8 block edges, which show as faint horizontal lines across smooth walls, sky and skin once the 480p picture is enlarged. Keep one lossless master of the picture (libx264 -qp 0) and make every picture change on it. Encode the review copy from the master once, with -crf 15 -preset slow -x264-params deblock=1,1. That kept the edges at the master's level (1.043 against 1.040) at the same sharpness and bitrate; crf 12 or 10 made them stronger (1.084, 1.087). Copy the video stream in audio-only versions (mix_bed.py already copies). Measure it: row and column steps at multiples of 8 against the others, above the subtitle band; the source clips sit at 1.03-1.05.",
    "why": "The editor asked whether the horizontal lines across the picture were their screen. They were not: about 10 full re-encodes since v16 had made the block edges about 10 percent stronger.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_LEITER_DE"
    ],
@@ -13760,7 +13760,15 @@
      "date": "2026-12-21",
      "ad": "C20_LEITER_DE",
      "text": "C20 v1-v13 (cut assembled fresh from the clips): 1.04-1.05. v16 1.056, v19 1.076, v22 1.090, v25 1.112, v28 1.135, v31 1.146 rows / 1.123 columns; clips/B07 1.029, raw/B07_t1 1.051. idet: progressive. No fixed full-width line apart from the subtitles."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v32: the picture edits v17-v31 were replayed from v16 with -qp 0 intermediates (tmp/hq/replay.py: 11 steps, each checked against the original version; every frame of the master within 2.4 levels of v31), then encoded once. Block edges: v31 1.146/1.123 rows/columns, lossless master 1.056/1.049, v32 encoded with deblock 1,1. The mix is sample-identical to v31's."
     }
+   ],
+   "history": [
+    "Never build a new version of the cut by re-encoding the previous version's whole file: every pass at libx264 crf 15 strengthens the 8x8 block edges, which show as faint horizontal lines across smooth walls, sky and skin once the 480p picture is enlarged. Keep one lossless master of the picture (libx264 -qp 0 or FFV1) and make every picture change on it. Encode the review copy from the master once, and copy the video stream in audio-only versions (mix_bed.py already copies). Measure it: row and column steps at multiples of 8 against the others, above the subtitle band; the source clips sit at 1.03-1.05."
    ]
   },
   {
