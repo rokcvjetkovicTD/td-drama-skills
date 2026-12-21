@@ -1,5 +1,5 @@
 {
- "next_id": 522,
+ "next_id": 523,
  "lessons": [
   {
    "id": 1,
@@ -13568,6 +13568,25 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S13: refs Emma, Sarah, @image3 the porch from the side (W still), @image4 the street plate, @image5 the hall plate: Emma's C and E shots showed a dark hedge and distant windows instead of James's house. S15-S18 with the street plate as @image3 and the side still later (S16 @image6, S17 @image6): the red door and the lit tree behind Emma in every C shot, as in S09-S12."
+    }
+   ]
+  },
+  {
+   "id": 522,
+   "stage": "locations",
+   "rule": "Ask Seedream for one change per edit of a busy location still, and check the whole frame after it: in an edit with three changes it moved the kettle it was told to replace to the other side of the sink and gave the new jug a handle. When the faults sit in a corner the clips do not need, cut the plates for the setups around them instead of paying for another edit.",
+   "why": "A handled object near the silver cup breaks the handle rule and makes the model grow a handle on the cup; a re-edit is a paid retry that needs the editor's yes.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN L03 master edit (12.45 credits): 'the cream electric kettle ... becomes a plain clear glass jug of hot water without a handle' + a new window view + bar stools: the window and the stools came out right, a white kettle stood left of the sink and the jug had a handle. The plates A, B and D were cut from the window and island area, which holds neither."
     }
    ]
   }
