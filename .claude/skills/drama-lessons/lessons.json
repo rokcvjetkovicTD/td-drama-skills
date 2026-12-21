@@ -11908,7 +11908,7 @@
    "rule": "Lock the picture of every lip-synced clip before the voices go out for outside cleaning (the editor's Auphonic pass) and before word fixes: each HappyWan regeneration is a new performance with its own rhythm, so a voice cleaned on the old clips sits 0.2-0.5 s off the new lips on almost half the words (C20: 121 of 266 words). Never cut or stretch the editor's cleaned voice to fit new lips (C20 v8/v9: heard as a chopped voice, rejected). When clips are regenerated after the cleaning: isolate the voices of ONLY the regenerated window (voice_iso.py per clip, a doubled syllable with --mute, a missing word from the take put in before the cleaning), send it as one MP3 that starts on a named frame, the editor cleans it, then cut off only the tool's additions (L416), put it into the earlier cleaned track 1:1 with one level match, run the team's subs.py on the new voice for every regenerated clip (fix a 'chunk not heard' row by the energy envelope) and rebuild the mix, whose stings follow the new subtitle rows. C20 v11: median voice-to-lips 0 ms, 90 % of words within 20 ms. Say in the price question of any regeneration after cleaning that it brings this round back.",
    "why": "The editor sees the lips drift or hears a chopped voice; both cost a round.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_LEITER_DE"
    ],
@@ -11918,6 +11918,11 @@
      "date": "2026-12-18",
      "ad": "C20_LEITER_DE",
      "text": "C20 v8-v10, editor 2026-12-18"
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v18 (2026-12-21): HappyWan dropped the unstressed 'ich' of 'So sehe ich jeden Morgen aus' in B02b_t3 although the line was named; under the mirror b-roll the cast line's own 'ich' (same sentence, gain matched on 'sehe') went in before the cleaning and the same 0.29 s came out of the silent pause after the line, so the words after it stayed in sync (transcribed: 'So sehe ich jeden Morgen aus. Was hast du gemacht?')."
     }
    ],
    "history": [
@@ -12321,9 +12326,10 @@
    "rule": "A clip that continues a conversation opens exactly on the last frame of the clip before it, with everyone where they stand in that frame: nobody walks in again. Read both people's places from that last frame (not from the plan) before writing the next prompt, write them into its first row, and make every push-in a camera move only ('the camera glides closer; James stays where he stands, his feet still'). Generate the clips of one conversation one after another so that each can open on the frame before it, and judge them in the joined sequence, never shot by shot.",
    "why": "S03 opened with James walking towards Sarah again although S02 had ended with both standing in place in mid-conversation: the push-in on James was read by the model as James walking.",
    "status": "retired",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_NEIGHBOUR_EN"
+    "C20_NEIGHBOUR_EN",
+    "C20_LEITER_DE"
    ],
    "created": "2026-12-18",
    "evidence": [
@@ -12336,6 +12342,11 @@
      "date": "2026-12-18",
      "ad": "",
      "text": "retired: merged into R23 and process.md 6 (a continued conversation opens on the last frame) (2026-12-18)"
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v18: B04a_t3 given the last frame of B03_t3 with 'the first shot opens exactly on @image8' opened at scale 1.001, centre +5 px (scene_check seq): Sabine's end nod of B03 runs on into her line in B04a with no visible join."
     }
    ]
   },
