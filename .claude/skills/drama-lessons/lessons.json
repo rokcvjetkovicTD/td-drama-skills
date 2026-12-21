@@ -1,5 +1,5 @@
 {
- "next_id": 522,
+ "next_id": 524,
  "lessons": [
   {
    "id": 1,
@@ -13581,6 +13581,49 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S13: refs Emma, Sarah, @image3 the porch from the side (W still), @image4 the street plate, @image5 the hall plate: Emma's C and E shots showed a dark hedge and distant windows instead of James's house. S15-S18 with the street plate as @image3 and the side still later (S16 @image6, S17 @image6): the red door and the lit tree behind Emma in every C shot, as in S09-S12."
+    }
+   ]
+  },
+  {
+   "id": 522,
+   "stage": "edit",
+   "rule": "A first/last-frame bridge is generated from a still. The model does not know how the shot before it was moving, so in its first frames the camera can turn back and the eyes can flick away and return; the editor sees the shot rewinding. Before showing a bridge, measure 10 frames on each side of the seam. For the camera, track the background against one reference frame, using a mask on three sides (a top strip alone gave the wrong direction). Also measure the eyes. When either turns back: end the shot before the turn, start the bridge after it with one optical-flow in-between frame (bridge_retime.py join), and re-time the bridge's camera so it carries the arriving motion, settles, then reframes in one move (bridge_retime.py retime). A look into the camera is never kept.",
+   "why": "v29's bridge was approved and generated, but the editor rejected it: 'kot da se kader za trenutek zavrti nazaj, namesto da bi se gibanje nadaljevalo'.",
+   "status": "candidate",
+   "seen": 2,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v30: B07 ended on a slow push-in and, in its last 2 frames, Maria's eyes swung to the camera. The bridge pulled back at once and the eyes swung back to Sabine. Fix: B07 to 896, an in-between frame, the bridge from 5, its camera re-timed (zoom correction up to 3.2 percent). Seam steps 3.3/3.4/3.1 against a natural 2.4-3.0, and the camera keeps moving one way across the seam."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v31: the editor approved the re-timed motion ('veliko boljši'), but saw green lines on the left. The chroma planes had been warped with a border of 0. Replicating the border removed them (0 of the edge pixels green), and the camera path is identical to v30."
+    }
+   ]
+  },
+  {
+   "id": 523,
+   "stage": "locations",
+   "rule": "Ask Seedream for one change per edit of a busy location still, and check the whole frame after it: in an edit with three changes it moved the kettle it was told to replace to the other side of the sink and gave the new jug a handle. When the faults sit in a corner the clips do not need, cut the plates for the setups around them instead of paying for another edit.",
+   "why": "A handled object near the silver cup breaks the handle rule and makes the model grow a handle on the cup; a re-edit is a paid retry that needs the editor's yes.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN L03 master edit (12.45 credits): 'the cream electric kettle ... becomes a plain clear glass jug of hot water without a handle' + a new window view + bar stools: the window and the stools came out right, a white kettle stood left of the sink and the jug had a handle. The plates A, B and D were cut from the window and island area, which holds neither."
     }
    ]
   }
