@@ -1,5 +1,5 @@
 {
- "next_id": 510,
+ "next_id": 511,
  "lessons": [
   {
    "id": 1,
@@ -13259,6 +13259,25 @@
      "date": "2026-12-21",
      "ad": "C20_LEITER_DE",
      "text": "C20 v23: measured mouth 0.02 (closed) against voice -10 to -16 dB at 328.15-329.74 s; B08's mouth opened 0.5 s before its voice (330.08-330.6). Sabine's silent smile now covers 328.13-330.63 s, Maria asks on her own shot from B08 frame 21, both rows start on the first sound."
+    }
+   ]
+  },
+  {
+   "id": 510,
+   "stage": "scenes",
+   "rule": "A doorway conversation (the host in her open doorway, the visitor at the top of the steps) is planned on the earlier location's set: build the porch on the street set already approved, so what stands behind each person matches the earlier scene. Keep every camera on one side of the line: the wide from the garden path, the host's over-the-shoulder single from the path side, and the visitor's single from inside the hall over the host's shoulder, looking out at the street. The approved stills of the place (the porch from the path, the street from the doorway) then serve as the references and the crops behind each person, so no new stills are needed.",
+   "why": "Editor 2026-12-21 on the porch pilot S06: 'Pilot S06 OK' (after 'Načrt L02 OK'). Building the porch on its own would have put a different street behind Emma than the one seen in L01.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S06_v1 (15 s, 158.25 credits): blocking/L02_setups.json built from L01's 59 street items plus 15 porch and hall items; cameras placed by hand on the west side; P from the path (the approved L02_door still), C from the hall over Sarah's shoulder (L02_street crop: James's house, the red door, the lit tree behind Emma), B over Emma's shoulder (L02_door crop: the hall). Sides, the tray and both backgrounds held; all checks passed."
     }
    ]
   }
