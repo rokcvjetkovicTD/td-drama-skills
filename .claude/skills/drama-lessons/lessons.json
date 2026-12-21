@@ -1,5 +1,5 @@
 {
- "next_id": 495,
+ "next_id": 496,
  "lessons": [
   {
    "id": 1,
@@ -12883,6 +12883,25 @@
      "date": "2026-12-21",
      "ad": "C20_LEITER_DE",
      "text": "C20 2026-12-21: new refs/COOKIES_round_B02a.jpg cut from raw B02a_t2 frame 600 (golden butter cookies with a wavy fluted edge, a few dusted with icing sugar) attached to B02b_t3, B03_t3, B04a_t3 and Y2b."
+    }
+   ]
+  },
+  {
+   "id": 495,
+   "stage": "prompts",
+   "rule": "The HEADROOM block in words is enough for a close shot (MCU of a seated or standing person: eyes moved from 7-24 percent to 27-35 percent on the first take), but not for a medium shot of a standing person who holds a product: there HappyWan keeps the head at the top (eyes 22-24 percent, 1-2 points lower than without the block). Measure the eyes of every new shot with the 1:1 line before calling it fixed, and plan such product shots from the start as an MCU plus a separate product insert, or give the shot a first frame that already has the wanted framing.",
+   "why": "Words about empty space above the hair do not move a waist-up composition; the model fills the lower frame with the product and the table.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE, 2026-12-21, four patches with the same HEADROOM block: S23_p1 (seated MCU) eyes 27-35 percent, S18_p1 (MCU) 30-32 percent, S11_p2 (medium, pouch in hands) 22-23 percent, S12_p1 (medium, cup in hands) 21-26 percent; the 1:1 crop starts at 21.9 percent."
     }
    ]
   }
