@@ -39,6 +39,13 @@ except ImportError:
 if not IN_BLENDER:
     import glob, shutil, subprocess
     if len(sys.argv) < 2: sys.exit(__doc__)
+    # every output is named after "location": a copy of a location's file for one beat (blocking/L01w_setups.json)
+    # that keeps "location": "L01" overwrites L01's .blend, cameras, views and photoreal prompts (C20_NEIGHBOUR_EN,
+    # 2026-12-21). The file's own prefix must be its location id.
+    _loc = json.load(open(sys.argv[1], encoding="utf-8")).get("location", "Lxx"); _base = os.path.basename(sys.argv[1])
+    if _base.endswith("_setups.json") and _base[:-len("_setups.json")] != _loc:
+        sys.exit(f'{sys.argv[1]} says "location": "{_loc}": its renders would overwrite {_loc}\'s files. Set "location" to '
+                 f'"{_base[:-len("_setups.json")]}" (a variant of a location gets its own id, like L01w).')
     cands = [os.environ.get("BLENDER", ""), "/Applications/Blender.app/Contents/MacOS/Blender"] + \
         glob.glob("/Applications/Blender*.app/Contents/MacOS/Blender") + [shutil.which("blender") or ""]
     blender = next((c for c in cands if c and os.path.exists(c)), None)
