@@ -1,5 +1,5 @@
 {
- "next_id": 495,
+ "next_id": 497,
  "lessons": [
   {
    "id": 1,
@@ -12674,10 +12674,10 @@
   {
    "id": 484,
    "stage": "prompts",
-   "rule": "On HappyWan a walk out of a garden must be short and leave the model no shortcut: write the way out as the one walkable path, with the low wall named as a wall nobody steps over, and end the shot when the person reaches the open gateway (the next shot picks them up on the pavement). A long path in one row (down the ladder, across the lawn, along the path, through the gate, along the pavement) lets the model step straight over the low wall towards the camera.",
+   "rule": "On HappyWan a walk out of a garden must be short and leave the model no shortcut: write the way out as the one walkable path, with the low wall named as a wall nobody steps over, and end the shot when the person reaches the open gateway (the next shot picks them up on the pavement). A long path in one row (down the ladder, across the lawn, along the path, through the gate, along the pavement) lets the model step straight over the low wall towards the camera. When the person starts right by the wall and the goal is behind the camera, the walk from there to the gateway is already too long: an edited start frame with the gate wide open and 'his only way out is the stone path through the open gateway' did not stop it. End that shot before the person reaches the wall (he climbs down and turns towards the path, cut) and let the walk to the gate happen off screen under the next shot.",
    "why": "The editor rejected a pilot where James walked over the garden wall; with the same long row the recast clip did it again, while the approved take ended the shot at the gateway.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 3,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -12687,7 +12687,20 @@
      "date": "2026-12-18",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S01_v2, 2026-12-18: row 04.20-07.90 asked for the ladder, the lawn, the path and the open gate; at 5.4-6.0 s James stepped over the low wall and walked along the pavement towards the camera. The approved S01_t4 had ended the shot at the gateway."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S01p_v1, 2026-12-21 (5 s patch of the R shot, 52.75 credits): start frame edited with the gate leaf swung fully open and the lights hanging, the row ending 'by 04.60 he stands in the open gateway', LAYOUT 'his only way out of the garden is the stone path through the open gateway; the low garden wall stays untouched'. James climbed down the ladder, which stands about a metre from the wall, stepped onto the wall at 1.0 s and down onto the pavement at 1.5 s, then walked to the gate from the outside. The hanging lights held for the whole shot."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S01p_v2, 2026-12-21 (second 5 s patch, 52.75 credits, the same edited start frame): the row ended before the wall ('he climbs down, calls out across the road and turns towards the stone path'), LAYOUT 'James stays on the snowy lawn behind the low wall for the whole shot'. James climbed down, called the line facing the road from the lawn and turned away; he never touched the wall. The walk to the gate happens off screen under Sarah's close shot, with the footsteps laid there."
     }
+   ],
+   "history": [
+    "On HappyWan a walk out of a garden must be short and leave the model no shortcut: write the way out as the one walkable path, with the low wall named as a wall nobody steps over, and end the shot when the person reaches the open gateway (the next shot picks them up on the pavement). A long path in one row (down the ladder, across the lawn, along the path, through the gate, along the pavement) lets the model step straight over the low wall towards the camera."
    ]
   },
   {
@@ -12894,6 +12907,44 @@
      "date": "2026-12-21",
      "ad": "C20_LEITER_DE",
      "text": "C20 2026-12-21: new refs/COOKIES_round_B02a.jpg cut from raw B02a_t2 frame 600 (golden butter cookies with a wavy fluted edge, a few dusted with icing sugar) attached to B02b_t3, B03_t3, B04a_t3 and Y2b."
+    }
+   ]
+  },
+  {
+   "id": 495,
+   "stage": "prompts",
+   "rule": "The HEADROOM block in words is enough for a close shot (MCU of a seated or standing person: eyes moved from 7-24 percent to 27-35 percent on the first take), but not for a medium shot of a standing person who holds a product: there HappyWan keeps the head at the top (eyes 22-24 percent, 1-2 points lower than without the block). Measure the eyes of every new shot with the 1:1 line before calling it fixed, and plan such product shots from the start as an MCU plus a separate product insert, or give the shot a first frame that already has the wanted framing.",
+   "why": "Words about empty space above the hair do not move a waist-up composition; the model fills the lower frame with the product and the table.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE, 2026-12-21, four patches with the same HEADROOM block: S23_p1 (seated MCU) eyes 27-35 percent, S18_p1 (MCU) 30-32 percent, S11_p2 (medium, pouch in hands) 22-23 percent, S12_p1 (medium, cup in hands) 21-26 percent; the 1:1 crop starts at 21.9 percent."
+    }
+   ]
+  },
+  {
+   "id": 496,
+   "stage": "locations",
+   "rule": "When an image edit opens a gate, a door or a window, name what it hangs on and where: 'the gate leaf hangs on its black hinge post at the left, swung fully open against the wall'. 'Swung fully back against the wall' alone gave a leaf standing free at the frame edge, the video model kept it so for the whole shot, and the editor saw it at once.",
+   "why": "Editor 2026-12-21 on the S01 R patch: 'vratca niso povezana z levo stranjo, lebdijo kar na svojem, to je še edini popravek'.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S01p: Seedream edit of the S01 frame at 4.25 s ('its leaf swung fully back against the wall') left the black gate leaf at the left edge with no post; both HappyWan patches kept it. Repaired free: a left gatepost copied from the right post of the same frame (x1.4 for being nearer), laid over every frame of the locked-off shot."
     }
    ]
   }

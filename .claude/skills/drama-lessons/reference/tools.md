@@ -92,6 +92,13 @@ Rules live in SKILL.md, not here.
   length; never -shortest on a shorter wav), then finish_clip.sh and subs_tv.py --fresh [L366]
 - A voice-over line over a dialogue clip: voice_iso.py first, mix the line into raw/<clip>_clean.mp4, then
   finish_clip.sh with the wider line range and subs_tv.py [L366]
+- A patch shot in a HappyWan clip: generate it with the clip's own voice of the line as Audio 1, lay its picture into
+  the raw with `splice_raw.py <raw> <patch> <f0> <f1> raw/<clip>_<v>p.mp4 --speech <a> <b>` (aligned on that line, the raw
+  sound untouched), then finish_wan.sh on the new raw: the isolation comes from the cache. Align on the sound envelope,
+  never on Whisper's word starts (0.3 to 0.5 s early in both S01 patches), and do not trust lip_offset.py on a medium
+  wide shot (r under 0.4 even on approved clips). The script prints a DTW of the two lines: when the patch pauses where
+  the clip does not (S01p_v2: 3.87 s offset for 'whoa, whoa, whoa', 3.72 s for 'don't move'), pass the offsets as
+  --warp anchors with a ramp of at least 0.6 s where nobody moves much (C20_NEIGHBOUR_EN S01p, 2026-12-21)
 
 ## Voice-over: picture_fit.py --vo and vo_block.py
 - picture_fit.py --vo lays the take on a clip with no mouth on screen (R27) and takes each line from its spoken words
@@ -236,6 +243,12 @@ Rules live in SKILL.md, not here.
   band across a finger: fill along it from the skin on both sides; a streak: local median [L331]
 - A small light the model added beside a prop: follow its bright core from a known frame (brightest pixel in a 6 px
   window) and inpaint a 20 px disc cut off on the prop's side; a colour mask smudges the prop's edge [L426]
+- An object that stands wrong in a corner of a locked-off shot, with nobody passing through it (S01p: a gate leaf
+  floating at the frame edge): take the median of the shot's frames as a clean plate of the corner, copy the missing
+  part from the same frame (the right gatepost, scaled x1.4 for being nearer the camera), and lay it with a soft
+  alpha over every frame of the shot; check that the corner under it changes by under about 8 levels. Removing the
+  object instead (cv2 Telea, xphoto FSR and ShiftMap) left smears and colour blocks at 480p (C20_NEIGHBOUR_EN,
+  2026-12-21)
 
 ## Overlays and inserts in the edit
 - An overlay or insert laid with ffmpeg sits on the 24 fps grid: start at a whole frame (k/24), end exactly on the
