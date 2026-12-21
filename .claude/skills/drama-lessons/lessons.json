@@ -1,5 +1,5 @@
 {
- "next_id": 527,
+ "next_id": 528,
  "lessons": [
   {
    "id": 1,
@@ -12946,9 +12946,10 @@
    "rule": "Frame every shot for all three placements (9:16, 4:5, 1:1) already in the prompt, so the first take is usable: the whole head of anyone who speaks or carries the shot sits inside the middle of the frame height, eyes at 30 to 45 percent from the top, with clear background above the hair. Write it as a HEADROOM block in physical words (the top quarter shows only background; the top of the hair a hand's width below the top edge; the eyes a little above the middle; the chin at the middle), without the words square, crop or safe zone, and avoid a tilt that starts on the hands in a close shot. A shot that comes out too high is REGENERATED with that block; never move the picture down and fill the top (headroom.py, a mirrored or stretched and blurred band): review rejects the blurred top.",
    "why": "A moved shot shows a smeared band where the top of the frame is hair or a sharp object, and the reviewer sees it at once; the repair costs a regeneration and a new upload anyway.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
-    "C20_TRAKTOR_DE"
+    "C20_TRAKTOR_DE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-21",
    "evidence": [
@@ -12961,6 +12962,11 @@
      "date": "2026-12-21",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE patch S23_p1_t1 (2026-12-21): the HEADROOM block with a level, locked-off MCU setup, a wide frame of the scene and a tight face crop as references (no frame of the old, too-high shot) gave eyes at about 29 percent and clear background above the hair on the first take; crop_check 1:1 PASS with no move. The words asked for 'eyes a little above the middle': the model lands higher than asked, so ask lower than needed."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN patch L05dp_t1 (2026-12-21): James standing, SETUP J (85 mm MCU, camera level at his eye height), the HEADROOM block asking lower than needed (eyes at the middle, chin a little below it), his sheet and the people-free plate as the only images (no frame of the too-high shot): the model framed a looser medium shot and put his eyes at 25 to 27 percent (the too-high F shot had 20). crop_check 1:1 PASS on the first take, but the top of his hair is cut in 1:1; the same setup's reaction shot in the original clip had 25 to 32."
     }
    ]
   },
@@ -13698,6 +13704,25 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S20 (2026-12-21): out/S20_review.mp4 dead air 53 -> 1 percent; sfx/L03_kitchen_evening.mp3 -70.0 LUFS after the high-pass, sfx/L01_street_blue_hour.mp3 -46.5"
+    }
+   ]
+  },
+  {
+   "id": 527,
+   "stage": "qa",
+   "rule": "When a speaker's shot after a rise (standing up from a chair) comes out too high for 1:1, keep the rise and regenerate only the standing part: a one-shot patch of the person standing in the close setup of the same place (HEADROOM block, the line as Audio 1), cut on the action from the old shot when the person is about two thirds up (eyes still inside 1:1), the patch taken from about 1 s before the first word to 0.5 s after the last, and the rest of the old clip kept after it. Measure the eyes of the whole new clip with the 1:1 check afterwards.",
+   "why": "Regenerating the whole clip risks the shots that were right (here the hit 'I know.' and his reaction); a patch of the standing part alone costs the line's seconds only, and the cut on the rise hides the change of setup.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN L05d (2026-12-21): F (the rise and line 29) had his eyes at 20 percent; L05dp_t1, 6 s, 63.3 credits, eyes 25 to 27 percent, first word at 1.96 s with Audio 1 at 0.8 s; spliced L05d_t1 frames 0-24 + L05dp_t1 23-95 + L05d_t1 95-289 (tmp/splice_L05d.py): crop_check 1:1 PASS, speech and voice OK, sync 0 ms in the scene."
     }
    ]
   }
