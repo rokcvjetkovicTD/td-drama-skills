@@ -1,5 +1,5 @@
 {
- "next_id": 511,
+ "next_id": 512,
  "lessons": [
   {
    "id": 1,
@@ -13291,6 +13291,25 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S06_v1 (15 s, 158.25 credits): blocking/L02_setups.json built from L01's 59 street items plus 15 porch and hall items; cameras placed by hand on the west side; P from the path (the approved L02_door still), C from the hall over Sarah's shoulder (L02_street crop: James's house, the red door, the lit tree behind Emma), B over Emma's shoulder (L02_door crop: the hall). Sides, the tray and both backgrounds held; all checks passed."
+    }
+   ]
+  },
+  {
+   "id": 511,
+   "stage": "tools",
+   "rule": "Measure the key of every ElevenLabs Music track before the mix (chroma of the harmonic part per 5 s; the third tells minor from major, e.g. G over G# is E minor, G# over G is E major) and tell the editor the key you got in one line: music_v2_5 followed a named major key, but ignored a named minor key.",
+   "why": "A variant promised as 'sad, then warm' came back warm all through, so the editor's choice between the two variants was not the one he was offered.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-21, music/K2M_v3B.mp3: two chunks asked 'E minor', the third 'moves from E minor to the relative major, G major'; the track came back in E major (G# 0.10 to 0.45 against G 0.04 to 0.07 in the chroma) and then moved to A major. Variant A's 'G major' held in every 5 s window."
     }
    ]
   }
