@@ -321,6 +321,13 @@ Rules live in SKILL.md, not here.
   means of both seams. An RGB round trip through numpy and libx264 left a -1.8 level offset, even with BT.709 tags.
 - Put the speaker's cut-off last sound back from the cleaned voice before the patch (C20: the 'Mmh' tail from
   voice_v20). Split a subtitle row that would stand over the silent bridge (L509).
+- bridge_retime.py (L522): a bridge made from a still can turn the arriving motion back in its first frames.
+  - `join <prev> <last kept> <bridge> <first kept> <out> --lift g0 g1`: cuts both ends before and after the turn, with
+    one optical-flow in-between frame.
+  - `retime <bridge> <out> --prev <prev> --prev-last <n>`: carries the arriving camera on, settles it, and reframes in
+    one move. The ends stay untouched and everything is done in YUV.
+  - C20 v30: seam steps 3.3/3.4/3.1. Smooth the correction over time (sigma 3 frames): unsmoothed, the ~1 percent
+    measuring noise put 10-level jolts into the picture.
 
 ## Pace pass: pace_scan.py and pace_cutcheck.py
 - Where speech is: the recogniser's words on the un-subtitled file stretched to the end of their loud run, plus the
