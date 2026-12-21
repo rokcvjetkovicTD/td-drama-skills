@@ -1,5 +1,5 @@
 {
- "next_id": 519,
+ "next_id": 522,
  "lessons": [
   {
    "id": 1,
@@ -9664,7 +9664,7 @@
    "rule": "In a complicated action (a gift unwrapped, paper torn, a pack opened, a pour), the clip's original HappyWan sound comes first: voice isolation removes it from the voice track, so lay that segment back from the RAW clip wherever the moment is wordless (mapped through the edit's cut frames, 10 ms in, 0.25 s out, at the foreground level; check lag 0 ms against the raw envelope). Before any effect, check clip by clip which actions really lost their sound (play the finished clip or measure the isolated track at the action's moment): loud actions (a bench crack, a clap, a cup set down) often survive the isolation; soft ones (a door, slippers, a blanket) and everything finished as picture plus dry voice-over do not. The order of sources: the raw clip, then the team's drama-ad assets/sfx_library when the location type matches (its sound_and_edit.md: bedroom, kitchen, restaurant, shop), then drama-ad's el_sfx.py. Lay each hit by its own loud part (never by the file's start: an ElevenLabs effect can lead in for 0.2 to 0.9 s) on the picture's own moment, found on a sheet of every frame with burned-in times. Judge it inside the full cut, never in a one-clip review cut. Never add a whole effects pass to clips the editor has not named.",
    "why": "A clean voice over a silent picture of a door opening and a man walking reads as broken sound; the editor heard it at once.",
    "status": "confirmed",
-   "seen": 6,
+   "seen": 7,
    "ads": [
     "C20_TRAKTOR_DE",
     "C20_GIFTTAG_EN"
@@ -9705,6 +9705,11 @@
      "date": "2026-12-21",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-21: the editor asked whether the Act 1 sound plan followed the latest rules on git; the plan had skipped the team's sfx_library step (it has no living room or hallway, so the three beds are still generated, but the kitchen-to-mirror pass had used its own bedroom bed and scoop where bed_room, kit_spoon and kit_pour existed)."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN Act 1 v1 approved ('Potrdi prvo dejanje', 2026-12-21): the door and three stretches of steps laid back from the raw clips (S03a, S03e, S04a, S04b), mapped by frame matching to the edit; the raw living room stretches held model music, static and breathing, so the rooms came from the library and clean parts of generated takes."
     }
    ],
    "history": [
@@ -13383,7 +13388,7 @@
    "rule": "Under the problem part too, the music bed is warm, full and steady: soft felt piano in broken chords over a warm string pad, in one major key for the act, about 70 BPM, never a dark drone and never sparse single notes with long silences. The beats are carried by the mix (swells in the gaps, a lifted montage), not by thinning the music out. Model: scripts/examples/mk_music_act_example.py and mix_act_stereo_example.py.",
    "why": "After rejecting an ominous drone (v1) and sparse minor sections ducked under the words (v2), the editor chose the fuller, steadier of two warm beds: the benchmark's sound (reference/benchmark.md V1: one G major cue of piano over a string pad for 117 s).",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -13393,6 +13398,11 @@
      "date": "2026-12-21",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN kitchen-to-mirror v3, 2026-12-21: A (G major, steady, fuller) against B (E major, sparser and quieter at the start); the editor: 'Verzija A'."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN Act 1 v1 approved ('Potrdi prvo dejanje', 2026-12-21): one D major theme of felt piano over a string pad under the whole betrayal act, 20 dB under the voice, swells of 5 to 8 dB in the gaps, its own final chord on the act's last line."
     }
    ]
   },
@@ -13442,7 +13452,7 @@
   {
    "id": 516,
    "stage": "edit",
-   "rule": "Fix the word at the second the editor names. When a HappyWan clip with two voices hands over from one speaker to the next (a voice-over line, then another person's line), the model can double the word on each side of the switch: the last word of the first line comes again, quiet and creaky, after a short dip ('offen ... offen', 0.33 s), and the first word of the next line comes twice ('Du ... Du bist'). faster-whisper medium does not hear the quiet repeat and gives the first word's time across both. Before cutting anything, list the voice level in 5 ms steps and a spectrogram from 1 s before to 1 s after the named second, against the same words in the dry take: a voiced segment the take does not have is the repeat. Check both sides of the nearest speaker switch, fix the one at the named second, and report any other doubled word you find as a second item. A repeat at the end of a line is muted in the pause after it (L486).",
+   "rule": "Fix the word at the second the editor names, and find where the second copy comes from before you cut anything. Compare the final voice there with the cast take and with the clip's raw Wan audio: voice level in 5 ms steps and a spectrogram from 1 s before to 1 s after, plus faster-whisper on each file (medium does not hear a quiet repeat and stretches the first word's time over both). A word heard twice at a speaker change is usually our own edit: a voice switch between the dry take and the clip's own Wan voice inside the word lets both copies through (L518). The model can also double a word itself (C20 B10: a quiet 'Du' 0.8 s before 'Du bist'). Fix the one at the named second, report any other you find as a second item, and say which file the copy came from.",
    "why": "The editor said '6:38 ponovi besedo dvakrat'. I removed a real doubled 'Du' at 6:40 instead of the 'offen' at 6:38 and had to be told again ('ne nevem kaj si zamenjal ker je podvojena beseda offen').",
    "status": "candidate",
    "seen": 1,
@@ -13456,6 +13466,9 @@
      "ad": "C20_LEITER_DE",
      "text": "C20 v26->v27: the second 'offen' at v26 398.975-399.30 was in the Auphonic-cleaned voice too and missing from take T06 (offen 13.16-13.68, then Du 13.94). The B10 clip's audio was 1.3 s longer there than the take. Whisper medium put 'offen' over 398.46-398.94 (the first one) and heard nothing in the repeat alone."
     }
+   ],
+   "history": [
+    "Fix the word at the second the editor names. When a HappyWan clip with two voices hands over from one speaker to the next (a voice-over line, then another person's line), the model can double the word on each side of the switch: the last word of the first line comes again, quiet and creaky, after a short dip ('offen ... offen', 0.33 s), and the first word of the next line comes twice ('Du ... Du bist'). faster-whisper medium does not hear the quiet repeat and gives the first word's time across both. Before cutting anything, list the voice level in 5 ms steps and a spectrogram from 1 s before to 1 s after the named second, against the same words in the dry take: a voiced segment the take does not have is the repeat. Check both sides of the nearest speaker switch, fix the one at the named second, and report any other doubled word you find as a second item. A repeat at the end of a line is muted in the pause after it (L486)."
    ]
   },
   {
@@ -13479,6 +13492,68 @@
   },
   {
    "id": 518,
+   "stage": "edit",
+   "rule": "When one clip's voice switches between the dry take (voice-over, O21) and the clip's own Wan voice, put every switch in a pause where BOTH are silent, with 10 ms fades. Read the word times of the take and of the raw Wan audio (faster-whisper on each file); never time a switch from the subtitle rows. The Wan performance of the same line runs 0.3-0.7 s later than the take, so a switch timed from the Wan rows falls inside a word: one copy of the word is cut and the other comes through. After building, transcribe 1 s on each side of every switch. When this is found after the editor's Auphonic pass, patch only the switch: take the words from tmp/<clip>_dry.wav (the dry layer as it went into the cut), aligned to the cleaned voice by waveform correlation (0.97-0.99) and level-matched on the neighbouring cleaned words (1-2 dB), with 10 ms crossfades. Mute a doubled phrase with no lips under it in the pause it sits in.",
+   "why": "A hard switch timed from the Wan-timed rows (post_v2 dry_vo: row start minus 0.25 s, row end plus 0.3 s) doubled or cut a word at all three switches in C20. The Auphonic pass kept them, and they reached the editor as a doubled 'offen' twice (v26, v27).",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v28: B10 clip 13.59 'offen ... ffen' -> the take's own end of 'offen'; B11 6.52 'ich hätte ... ich hätte dich' -> the take's copy muted (Petra's lips say only the Wan one); B11 11.62 'In ...r vierten' -> the take's 'In der' put back. Whisper on the final mix: one word each."
+    }
+   ]
+  },
+  {
+   "id": 519,
+   "stage": "edit",
+   "rule": "Measure the sound holes (arc_sheet LEVEL, R50) on the joined cut, not only on each act: an act's held end beat and the next act's establishing beat add up at the join, and the last 10 s window of a single act still holds its last line, so a quiet ending never shows there. At a change of act keep the end beat to the face and the walk-out (team: 1.4 to 2 s for the last clip) and the new place to 1.5 to 2.5 s before its first word, and let the music swell into the dip and the new cue arrive in the black.",
+   "why": "Two acts approved one by one met at a 14.5 s stretch without a word, 15.6 LU under the cut, which a viewer hears as the sound dropping out between the acts.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN rough cut v1, 2026-12-21: Act 1 v1 ended with James alone for 9.6 s (its own arc_sheet showed no hole: its last window started at 125 s, inside the last line), the kitchen v5 opened with 4.9 s of search; joined: 126-140 s at 15.6 LU under. v2 (Act 1 to 131.5 s, Act 2 from 2.0 s, the swells +8 and +7 dB) brought it to 7.0 LU."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "",
+     "text": "editor: Obdrži v2 (editor 2026-12-21: rough cut v2, with the act change trimmed and the music swelling into the dip, kept over the untouched v1)"
+    }
+   ]
+  },
+  {
+   "id": 520,
+   "stage": "tools",
+   "rule": "HappyWan cannot start a spoken shot on an exact frame. Extend (reference_task_type extend) refuses any reference_audio, although the schema lists it ('extend only supports reference_video'; the request is refused before generating and has no usage). A first_frame or last_frame cannot be combined with reference_* media (HappyWan and wan3.0-video). wan2.7-i2v takes first_frame + driving_audio, but only at 720P or more, which the 480p rule forbids. Extend without audio would speak in the model's own voice, and the cloud ElevenLabs key has no speech-to-speech permission to turn it into the cast voice. So, to continue a spoken shot from the last frame before a cut: a silent first/last-frame bridge (first_frame = the frame after the cut's last frame, last_frame = the first frame of the lip-synced take, 2 s, audio off) in a pause, then the take. Price a bridge at the output seconds only (2 s = 0.10 USD).",
+   "why": "C20 B07_p2: the editor approved an extend with the cleaned voice as Audio 1. HappyWan refused it, so the 5:27 join needed a new plan and a new price.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 2026-12-21: request f356251b refused with upstream_detail 'extend only supports reference_video'; openapi of wan/happywan, wan/wan3.0-video and wan/wan2.7-i2v read through Command Center the same day."
+    }
+   ]
+  },
+  {
+   "id": 521,
    "stage": "prompts",
    "rule": "List each background plate right after the character sheets and before any place still seen from another angle (a side view of the porch for a two-shot): the plate a person's shots use should be @image3 or @image4, the other place stills after it.",
    "why": "The street behind Emma lost its landmarks (James's red door and the lit tree with the ladder) in the one clip where the side view of the porch came before the street plate; with the street plate back as @image3 the landmarks returned.",
