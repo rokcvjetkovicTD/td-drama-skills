@@ -1,5 +1,5 @@
 {
- "next_id": 517,
+ "next_id": 518,
  "lessons": [
   {
    "id": 1,
@@ -13417,6 +13417,25 @@
   },
   {
    "id": 515,
+   "stage": "tools",
+   "rule": "Before an ElevenLabs room tone goes under a scene, check what is in it, every 2 s, with CLAP zero-shot against concrete texts (children, a TV, a clock ticking, a cat, an owl, a door, music; reference/tools.md, Measuring a reference's sound), and use only the clean stretches: a take asked for 'no music' can still carry a ticking clock, animal-like squeals, a door or music. For the quiet base of a domestic room, the team library's bed_room.mp3 (a steady room and radiator hum) is clean.",
+   "why": "A clock tick under a tense scene reads as a tension pulse, and a squeal or a burst of music in a bed is heard on headphones as a mistake.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN Act 1, 2026-12-21: sfx/L01_room.mp3 ('two children playing softly ... no music, no clear words') held a ticking clock (0-3, 6-9 s), animal-like squeals (4-6, 14-18 s) and music (20-22 s); sfx/L02_morning_room.mp3 a clock (6-10 s) and a door (20-22 s); sfx/L02_evening_room.mp3 came back near-silent (-66 LUFS after the 80 Hz high-pass). Used: 10.0-13.9 s of the first, the TV and children parts of the second, bed_room.mp3 as the house's hum."
+    }
+   ]
+  },
+  {
+   "id": 516,
    "stage": "edit",
    "rule": "Fix the word at the second the editor names. When a HappyWan clip with two voices hands over from one speaker to the next (a voice-over line, then another person's line), the model can double the word on each side of the switch: the last word of the first line comes again, quiet and creaky, after a short dip ('offen ... offen', 0.33 s), and the first word of the next line comes twice ('Du ... Du bist'). faster-whisper medium does not hear the quiet repeat and gives the first word's time across both. Before cutting anything, list the voice level in 5 ms steps and a spectrogram from 1 s before to 1 s after the named second, against the same words in the dry take: a voiced segment the take does not have is the repeat. Check both sides of the nearest speaker switch, fix the one at the named second, and report any other doubled word you find as a second item. A repeat at the end of a line is muted in the pause after it (L486).",
    "why": "The editor said '6:38 ponovi besedo dvakrat'. I removed a real doubled 'Du' at 6:40 instead of the 'offen' at 6:38 and had to be told again ('ne nevem kaj si zamenjal ker je podvojena beseda offen').",
@@ -13435,7 +13454,7 @@
    ]
   },
   {
-   "id": 516,
+   "id": 517,
    "stage": "edit",
    "rule": "Frames cut out of a cut with burned-in subtitles take the subtitle with them. After every frame removal or splice, scan the subtitle band frame by frame from 2 s before to 2 s after the cut: count white pixels per frame and compare them with the word times. Every row must cover its speaker's words and end on that speaker's shot. When a row ends before the words do, burn it again on the clean frames with the clip's own ASS header (tmp/<clip>_subs_full.mp4.ass, same style and \\pos) and compare the new text with the old burn, enlarged. When a row hangs over the previous speaker's face, take those frames out of that shot's tail together with a silent stretch of the voice of the same length.",
    "why": "In v26 I cut 25 frames from the head of Thomas's shot (a doubled 'Du'). That left his row on screen for 7 frames of a 1.4 s line, plus 6 frames of his row over Maria's face before his shot. No check caught it.",
