@@ -7,6 +7,7 @@ other without gaps, L249) and puts some rows under the 1:1 crop (R25), and a lon
 Run from the ad folder AFTER drama-ad's finish_clip.sh made clips/<id>.mp4:
     python3 subs_tv.py <clip_id> [--fresh]
     python3 subs_tv.py <clip_id> --burn      burn tmp/<id>_tv.ass after a correction by hand
+    python3 subs_tv.py <clip_id> --dry       print the captions only (compare with tmp/<id>_tv.ass), write nothing
 It reads the rows subs.py wrote (tmp/<id>_subs_full.mp4.ass: script words, TV style, each with its height under the
 mouth), finds each row's words in the clip (faster-whisper medium on the un-subtitled tmp/<id>_TV.mp4, cached in
 tmp/words/<id>.json; --fresh redoes it) and sets its start to where the voice really starts (the level of the clip's
@@ -122,7 +123,13 @@ for r, row in enumerate(rows):
         if a is None:                       # nothing heard for these words: keep the row's own times
             t0, t1 = row["t0"], row["t1"]
         else:                               # the start from the sound, never before the previous caption's last word
-            if a[1] - a[0] <= 0.8: t0 = max(a[0] - 0.06, 0)          # a normal word: the recogniser's start holds
+            if a[1] - a[0] <= 0.8:                                   # a normal word: the recogniser's start holds unless the sound says otherwise
+                i0, lo = int(a[0] * 100), max(prev_word_end - 0.05, 0)
+                if any(loud(i) for i in range(max(i0 - 8, int(lo * 100)), i0)):   # the voice already sounds before it: a short word
+                    t0 = max(onset(a[0], lo) - 0.06, 0)                           # after a pause placed late (C20 S09 "No.": 0.56 s late)
+                elif not any(loud(i) for i in range(i0, i0 + 6)):                 # silence where it starts: stretched back over a pause
+                    t0 = max(next((i for i in range(i0, int(a[1] * 100)) if loud(i)), i0) / 100 - 0.06, 0)
+                else: t0 = max(a[0] - 0.06, 0)
             else:                                                    # a word stretched back over a pause: find its real start in the sound
                 t_in = a[1] - 0.05
                 while t_in > a[1] - 0.35 and not loud(int(t_in * 100)): t_in -= 0.01
@@ -150,6 +157,7 @@ for c in caps:
     c["t1"] = min(c["t1"], dur - 0.05)
     out.append(f"Dialogue: 0,{fmt(c['t0'])},{fmt(c['t1'])},TV,,0,0,0,,{{\\an2\\pos(540,{c['y']})}}{c['text']}")
     print(f"  {c['t0']:6.2f}-{c['t1']:6.2f}  y={c['y'] / 19.2:.0f}%  w={max(width(t) for t in c['text'].split(chr(92) + 'N')):.0f}px  {c['text']}")
+if "--dry" in sys.argv: sys.exit(0)        # --dry: print the captions, write and burn nothing
 ass = f"tmp/{cid}_tv.ass"; open(ass, "w", encoding="utf-8").write("\n".join(out) + "\n")
 burn(ass, dur)
 print(f"{clip}: TV subtitles, {len(caps)} captions, {dur:.2f} s; next: python3 subs_11_check.py {cid} {ass}")
