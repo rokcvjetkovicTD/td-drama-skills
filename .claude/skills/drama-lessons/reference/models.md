@@ -91,6 +91,12 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   verdicts came with narrator voices, crying tags or raw unfinished sound; natural conversational voices with the
   finished chain passed (R14, R45), and which of the changes made the difference is not separated.
   [L453, L303, L313, L402, L407]
+- Where the rush comes from (C20_NEIGHBOUR_EN S08 to S11, finished clips against Audio 1): a line after the first one
+  of its clip starts 0.6 to 1.1 s after its Audio 1 start but ends within 0.1 to 0.4 s of its written end, so a short
+  line late in a clip loses that lag ('He's always on the ladder.' 1.93 to 1.14 s, 'Unfortunately, that's me.' x0.66),
+  while the first line of a clip and long lines keep their pace (x0.89 to 0.94). A row starting well before the line
+  did not help (S10 line 39 still started 1.1 s late). Untested: put a short hit line first in its clip.
+  The editor heard both rushed lines (x0.59, x0.66) on the finished chain and kept them (2026-12-21).
 - Spoken lines stayed within 4 to 9 percent of the take's pitch. [L284, L365, L303]
 
 ### Timing

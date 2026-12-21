@@ -229,9 +229,13 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   key, coffee_shade.py); never a flat colour in a masked shape (L199).
 - Music, when the editor chooses ElevenLabs Music (L208): lock the picture first; POST /v1/music, model music_v2_5,
   a composition_plan with one track per act and each chunk as long as its scenes (negative styles: vocals, drums);
-  /v1/music/plan is free and tests access; 0.15 USD per minute, asked before. Mix with scripts/examples/music_sections_example.py: one
-  gain per track, 1.5 s ramps, ducking under speech, the drone out where music plays, at the levels below; check each
-  track for words. One track is the bed of one act (R31, reference/benchmark.md): it runs without a gap, also through
+  /v1/music/plan is free and tests access; 0.15 USD per minute, asked before. The approved model for one act
+  (C20_GIFTTAG_EN kitchen-to-mirror v3a, editor 2026-12-21: 'Verzija A'): scripts/examples/mk_music_act_example.py (one
+  warm theme, felt piano over a string pad, one major key, no drums, pulses or drones) and
+  scripts/examples/mix_act_stereo_example.py (stereo, the base 18 dB under the voice, ducked at most 2.5 dB, swells of 3
+  to 8 dB in the gaps, a wordless montage lifted 12 dB, the 15 dB floor per second, one fixed gain). The older
+  scripts/examples/music_sections_example.py ducks 8 dB, against the benchmark. Check each track for words and its key
+  (L511). One track is the bed of one act (R31, reference/benchmark.md): it runs without a gap, also through
   the act's dips, and the next act's cue or key starts at the turn, in the black of its dip (R48).
 - ElevenLabs Music ends every track with its own fade over the last 6 to 8 s and can start the next one quietly:
   measure each track's loudness in 5 s steps before the mix; where a fade or a quiet start falls on a moment that

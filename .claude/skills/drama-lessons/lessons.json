@@ -1,5 +1,5 @@
 {
- "next_id": 511,
+ "next_id": 515,
  "lessons": [
   {
    "id": 1,
@@ -9661,12 +9661,13 @@
   {
    "id": 368,
    "stage": "edit",
-   "rule": "After voice isolation, check clip by clip which actions really lost their sound before adding any effect: play the finished clip (or measure the isolated track at the action's moment) and add a spot effect only where it is silent. Loud actions (a bench crack, a clap, a cup set down) often survive the isolation; soft ones (a door, slippers on a floor, a blanket) and everything in a clip that is finished as picture plus dry voice-over do not. Make the missing ones with drama-ad's el_sfx.py with a concrete description, lay each hit on the picture's own moment (frames with burned-in times), set the level in the edit list, and judge it inside the full cut, never in a one-clip review cut. Never add a whole effects pass to clips the editor has not named.",
+   "rule": "In a complicated action (a gift unwrapped, paper torn, a pack opened, a pour), the clip's original HappyWan sound comes first: voice isolation removes it from the voice track, so lay that segment back from the RAW clip wherever the moment is wordless (mapped through the edit's cut frames, 10 ms in, 0.25 s out, at the foreground level; check lag 0 ms against the raw envelope). Before any effect, check clip by clip which actions really lost their sound (play the finished clip or measure the isolated track at the action's moment): loud actions (a bench crack, a clap, a cup set down) often survive the isolation; soft ones (a door, slippers, a blanket) and everything finished as picture plus dry voice-over do not. Make an effect with drama-ad's el_sfx.py only where the raw clip has none; lay each hit by its own loud part (never by the file's start: an ElevenLabs effect can lead in for 0.2 to 0.9 s) on the picture's own moment, found on a sheet of every frame with burned-in times. Judge it inside the full cut, never in a one-clip review cut. Never add a whole effects pass to clips the editor has not named.",
    "why": "A clean voice over a silent picture of a door opening and a man walking reads as broken sound; the editor heard it at once.",
-   "status": "candidate",
-   "seen": 3,
+   "status": "confirmed",
+   "seen": 5,
    "ads": [
-    "C20_TRAKTOR_DE"
+    "C20_TRAKTOR_DE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-16",
    "evidence": [
@@ -9684,10 +9685,28 @@
      "date": "2026-12-16",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE rough cut v15: I added 21 more effects to the other 12 clips; editor: 'pusti samo dodane ucinke v S13 in S14, ostali so bili dodani ze iz strani wana'. v16 keeps the four spots of S13 and S14 only; the rest (in tmp/edl_v15_all_spots.json) is out."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN kitchen-to-mirror v3a (2026-12-21): the gift-paper rip was laid by its file start on the insert; its main rip sits +0.42 s into the file, so it sounded 0.4 s after the big pull and the editor saw it: 'zvočni efekt pri odpiranju darila ... zaostaja za odpiranjem'. v4: the main rip on the pull with motion blur (55.33 s), the same rip 6 dB softer on the second pull (55.71), the scoop's pour on the thick stream, the plate's slide on the push; all from a 24 fps sheet."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN kitchen-to-mirror v4 to v5 (2026-12-21): the library rip re-placed by its loud part, with a softer copy on the second pull, was still off and now doubled ('efekti trganja papirja so še vedno neporavnani in sedaj podvojeni'). raw/S05d_t1.mp4 held the tear itself (54.91 to 55.47 s, the big rip on the motion-blur frames) and the pouch (55.99 to 56.75 s); v5 lays that segment back at the insert's cut, lag 0 ms (envelope correlation 0.998)."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "",
+     "text": "editor: Čestitke, vedno pusti prvo originlne zvoke wana pri takšnih zakompliciranih scenarijih (editor 2026-12-21, C20_GIFTTAG_EN kitchen-to-mirror v5: the gift's own tearing sound from raw/S05d_t1.mp4)"
     }
    ],
    "history": [
-    "After voice isolation every action that makes a sound needs its spot effect back before the clip is shown: doors, footsteps, a blanket, a cloth on glass (the clip's own effects go out with its sound). Make each with drama-ad's el_sfx.py with a concrete description ('a man walks five slow steps across a wooden parquet floor in soft house shoes, each step clearly heard'), find the single hits in the file by their level peaks and lay each one on the picture's own moment (footfalls read from 6 fps frames), then set the level in the edit list. Judge the level inside the full cut: a one-clip review cut is pumped up by the loudness step and shows effects as loud as a whisper."
+    "After voice isolation every action that makes a sound needs its spot effect back before the clip is shown: doors, footsteps, a blanket, a cloth on glass (the clip's own effects go out with its sound). Make each with drama-ad's el_sfx.py with a concrete description ('a man walks five slow steps across a wooden parquet floor in soft house shoes, each step clearly heard'), find the single hits in the file by their level peaks and lay each one on the picture's own moment (footfalls read from 6 fps frames), then set the level in the edit list. Judge the level inside the full cut: a one-clip review cut is pumped up by the loudness step and shows effects as loud as a whisper.",
+    "After voice isolation, check clip by clip which actions really lost their sound before adding any effect: play the finished clip (or measure the isolated track at the action's moment) and add a spot effect only where it is silent. Loud actions (a bench crack, a clap, a cup set down) often survive the isolation; soft ones (a door, slippers on a floor, a blanket) and everything in a clip that is finished as picture plus dry voice-over do not. Make the missing ones with drama-ad's el_sfx.py with a concrete description, lay each hit on the picture's own moment (frames with burned-in times), set the level in the edit list, and judge it inside the full cut, never in a one-clip review cut. Never add a whole effects pass to clips the editor has not named.",
+    "After voice isolation, check clip by clip which actions really lost their sound before adding any effect: play the finished clip (or measure the isolated track at the action's moment) and add a spot effect only where it is silent. Loud actions (a bench crack, a clap, a cup set down) often survive the isolation; soft ones (a door, slippers on a floor, a blanket) and everything in a clip that is finished as picture plus dry voice-over do not. Make the missing ones with drama-ad's el_sfx.py with a concrete description, lay each hit by its own loud part (never by the file's start: an ElevenLabs effect can lead in for 0.2 to 0.9 s) on the picture's own moment, found on a sheet of every frame with burned-in times, set the level in the edit list, and judge it inside the full cut, never in a one-clip review cut. Never add a whole effects pass to clips the editor has not named.",
+    "After voice isolation, check clip by clip which actions really lost their sound before adding any effect: play the finished clip (or measure the isolated track at the action's moment) and add a spot effect only where it is silent. Loud actions (a bench crack, a clap, a cup set down) often survive the isolation; soft ones (a door, slippers on a floor, a blanket) and everything in a clip that is finished as picture plus dry voice-over do not. First measure the RAW clip at that moment: the video model's own foley is in sync by construction, and where the moment is wordless lay that segment back from the raw clip (mapped through the edit's cut frames, 10 ms in, 0.25 s out, at the foreground level; check lag 0 ms against the raw envelope). Make an effect with drama-ad's el_sfx.py only where the raw clip has none; lay each hit by its own loud part (never by the file's start: an ElevenLabs effect can lead in for 0.2 to 0.9 s) on the picture's own moment, found on a sheet of every frame with burned-in times. Set the level in the edit list and judge it inside the full cut, never in a one-clip review cut. Never add a whole effects pass to clips the editor has not named."
    ]
   },
   {
@@ -13301,6 +13320,87 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S06_v1 (15 s, 158.25 credits): blocking/L02_setups.json built from L01's 59 street items plus 15 porch and hall items; cameras placed by hand on the west side; P from the path (the approved L02_door still), C from the hall over Sarah's shoulder (L02_street crop: James's house, the red door, the lit tree behind Emma), B over Emma's shoulder (L02_door crop: the hall). Sides, the tray and both backgrounds held; all checks passed."
+    }
+   ]
+  },
+  {
+   "id": 511,
+   "stage": "tools",
+   "rule": "Measure the key of every ElevenLabs Music track before the mix (chroma of the harmonic part per 5 s; the third tells minor from major, e.g. G over G# is E minor, G# over G is E major) and tell the editor the key you got in one line: music_v2_5 followed a named major key, but ignored a named minor key.",
+   "why": "A variant promised as 'sad, then warm' came back warm all through, so the editor's choice between the two variants was not the one he was offered.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-21, music/K2M_v3B.mp3: two chunks asked 'E minor', the third 'moves from E minor to the relative major, G major'; the track came back in E major (G# 0.10 to 0.45 against G 0.04 to 0.07 in the chroma) and then moved to A major. Variant A's 'G major' held in every 5 s window."
+    }
+   ]
+  },
+  {
+   "id": 512,
+   "stage": "prompts",
+   "rule": "On HappyWan a push-in row starts pushing at its first frame, whatever later start the row names: put the cut where the push should begin (a static setup up to the motivation, then the push setup's row), keep the push row short, and name its end size with the HEADROOM words ('ends on a medium close-up, head and shoulders, the top of the hair a hand's width below the top edge').",
+   "why": "A long push row overshoots: it pushes at once, holds, then pushes again near the written time, and ends far tighter than written; a CU where an MCU was promised to the editor.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S12, SETUP E row 00.00-14.30 written 'The camera holds until 07.00, then glides slowly forward to a tighter medium close-up and holds from 11.50': measured scale 1.00 to 0.78 at 0-4 s, held, 0.77 to 0.67 at 9-12 s (1.5 times tighter, an MS became a CU with the top of the head cut). The 2 s push row of SETUP E in S10 behaved."
+    }
+   ]
+  },
+  {
+   "id": 513,
+   "stage": "edit",
+   "rule": "Under the problem part too, the music bed is warm, full and steady: soft felt piano in broken chords over a warm string pad, in one major key for the act, about 70 BPM, never a dark drone and never sparse single notes with long silences. The beats are carried by the mix (swells in the gaps, a lifted montage), not by thinning the music out. Model: scripts/examples/mk_music_act_example.py and mix_act_stereo_example.py.",
+   "why": "After rejecting an ominous drone (v1) and sparse minor sections ducked under the words (v2), the editor chose the fuller, steadier of two warm beds: the benchmark's sound (reference/benchmark.md V1: one G major cue of piano over a string pad for 117 s).",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN kitchen-to-mirror v3, 2026-12-21: A (G major, steady, fuller) against B (E major, sparser and quieter at the start); the editor: 'Verzija A'."
+    }
+   ]
+  },
+  {
+   "id": 514,
+   "stage": "prompts",
+   "rule": "A listener's silent reaction to another person's pain shows no smile: her face goes serious and still and her gaze softens, so the viewer sees the pain has moved her (editor). Write it as states: 'her mouth relaxed and level, lips gently closed, the corners slightly down; her brows lift a little at the inner ends; her gaze softens with sadness; she swallows'. Never 'her eyes shine' (craft.md 5 lists it for triumph), 'warm', 'kind' or 'soft with compassion' for this beat: on a character whose sheet and earlier shots smile they drew a smile.",
+   "why": "Sarah's warm closed-lip smile after Emma's confession read as cold, almost smug, at the ad's tear peak; the editor ordered the reaction regenerated.",
+   "status": "confirmed",
+   "seen": 2,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S12 B row 14.33-17.04 s written 'Sarah, moved, holds Emma's gaze: her eyes shine, she swallows and breathes out slowly, her lips closed' with PERFORMANCE 'quiet and kind ... her face soft with compassion': a warm smile with lowered eyes. Editor 2026-12-21: 'Naj se ne nasmehne, ampak naj se ji pogled zmehča, da se vidi, da jo je Emmina bolečina ganila.'"
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S12r (3 s, 31.65 credits): written as states (face serious and still, mouth relaxed and level, lips gently closed, corners slightly down, brows lift at the inner ends, gaze softens with sadness, she swallows) with a neutral Sarah B frame from S06 as the framing reference and no 'kind/warm/eyes shine': no smile on the first try. The hall behind her came out mirrored (wreath on the left, a patch of blue street at the right edge)."
     }
    ]
   }
