@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Line files cut inside a sound: the first or the last 50 ms of a takes/lines file is nearly as loud as its speech.
+"""Line files cut inside a sound: the first 20 ms or the last 50 ms of sound in a takes/lines file is nearly as loud
+as its speech (digital silence padded onto the edges is skipped).
 
 Why (C20_NEIGHBOUR_EN, 2026-12-21): the per-line files were cut from the location takes at their alignment times, and
 an alignment can start a line late or end it early: line 16 lost 'Oliver!', line 40 began on '-two' of 'Twenty-two'
@@ -10,8 +11,8 @@ holds the word, then the first pause of 150 ms or more), never at the alignment 
 
 Run from the ad folder:
     python3 line_edges.py [<first line> [<last line>]] [--db 18]
-Prints one row per flagged line: the line, the speaker, how loud its first and last 50 ms are against the speech
-(0 dB = the speech level, the 95th percentile of 10 ms frames), and the start of its text. A file that starts or ends
+Prints one row per flagged line: the line, the speaker, how loud its first 20 ms and last 50 ms of sound are against
+the speech (0 dB = the speech level, the 95th percentile of 10 ms frames), and the start of its text. A file that starts or ends
 within --db (default 18) of the speech level was most likely cut inside a word or a breath; a breath at the edge is
 harmless, a word is not: listen, or transcribe the source take around the cut, before re-cutting.
 """
@@ -40,7 +41,12 @@ for f in sorted(glob.glob("takes/lines/[0-9][0-9][0-9]_*.wav")):
     if len(db) < 10:
         continue
     speech = np.percentile(db, 95)
-    first, last = db[:5].max() - speech, db[-5:].max() - speech
+    sig = np.where(db > -100)[0]                 # skip digital silence padded onto the edges (the old cuts had 20 ms of zeros)
+    if len(sig) < 10:
+        continue
+    a, b = sig[0], sig[-1] + 1
+    # our trim is 0.02 s before the first word and 0.12 s after the last: the first 20 ms and the last 50 ms of sound stay quiet
+    first, last = db[a:a + 2].max() - speech, db[b - 5:b].max() - speech
     if first > -lim or last > -lim:
         flagged += 1
         where = " and ".join(w for w, v in (("starts", first), ("ends", last)) if v > -lim)
