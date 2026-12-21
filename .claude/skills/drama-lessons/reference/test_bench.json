@@ -161,6 +161,26 @@
    "needs": "a clip with the after reveal in MS (editor's yes for the test, 2026-12-14)",
    "rule_if_b": "Allow a small rise for the after reveal only.",
    "status": "open"
+  },
+  {
+   "id": "T17",
+   "name": "dirty_single",
+   "block": "STORYBOARD",
+   "wording_b": "Single of <Name> on an 85 mm lens over the soft, out-of-focus edge of <Other>'s shoulder at the right edge of the frame, about a sixth of the frame width; <Name>'s face sharp, the camera locked off.",
+   "measure": "Does the soft shoulder edge hold for the whole row without turning into an over-the-shoulder two-shot, and do the speaker's lips stay right (models.md 3 limits over-the-shoulder lines)?",
+   "needs": "a dialogue clip with singles (the benchmark's dialogue single, reference/benchmark.md; editor's yes 2026-12-21, L502)",
+   "rule_if_b": "Dialogue singles carry a soft foreground shoulder at the frame edge, a sixth of the width.",
+   "status": "open"
+  },
+  {
+   "id": "T18",
+   "name": "silent_listening_shot",
+   "block": "STORYBOARD",
+   "wording_b": "<Name> listens in silence, lips closed and still for the whole shot, her eyes on <Other>; she swallows, then looks down.",
+   "measure": "Do the lips stay closed for the whole row while the scene audio has the other person speaking (a mouth that moves under another voice reads as broken sync, L447)?",
+   "needs": "a dialogue clip with a reaction row of 2 to 6 s under the other person's line (R20, R49; editor's yes 2026-12-21, L500)",
+   "rule_if_b": "Silent listening shots for the edit's L-cuts are written this way.",
+   "status": "open"
   }
  ]
 }

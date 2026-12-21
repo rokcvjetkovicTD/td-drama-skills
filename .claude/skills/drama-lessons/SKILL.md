@@ -59,7 +59,7 @@ not a rank among them: "What wins" above still decides who wins.
 8. **Keep it.** The editor's yes or no, with its why, becomes a lesson at once (standing step 2).
 
 ## Core rulebook
-These 46 rules make a professional drama ad. Each says what must hold; the detail lives in the file it names, and the
+These 50 rules make a professional drama ad. Each says what must hold; the detail lives in the file it names, and the
 stage card prints the rules of a stage with its reading list. Rule numbers are fixed ids, not an order: a new rule
 takes the next free number and sits in its stage section. Sources in brackets: L = lesson (evidence in lessons.json),
 s = a step of the old SKILL.md, a file name = an old reference file (both in `reference/archive/`).
@@ -72,6 +72,7 @@ s = a step of the old SKILL.md, a file name = an old reference file (both in `re
 - **R36.** An emotional swing at least every 20 to 30 s, both reads at every hit (the hurt face and the attacker's contrasting face), and a build-up before the after face (craft.md 1 and 5; emotion_check.py lists the stretches). [colleague's comfy-short-drama-screenwriter skill, L163]
 - **R5.** At stage 1, before any image, flag in one line each risky claims, Meta-forbidden scenes with their show-instead option, and anything a shot would have to invent (action, prop, place, light source), and ask, also in automatic mode. Objects on a bed are fine; people in bed, body focus or a sexier after outfit only on the editor's explicit pick, made as product_and_policy.md 4 says, its Meta risk named in report.md. [s13, L76, L89, L98, L219, L247, L309]
 - **R46.** Every ad has its own look in plan.json "look": a thesis in one sentence, three to five rules that follow from it, one planned break at the turn or the reveal, and the pair; the arcs of craft.md 3 and 4 are only the fallback (craft.md 9; preflight warns on the pilot, arc_sheet.py reads a cut). [editor 2026-12-16, L355]
+- **R47.** The reference dramas are the benchmark (reference/benchmark.md): at stage 1 map the script onto their beats in plan.json "beats" (the problem seen in the first second, pressure from a third person with a deadline, a wordless low point of 2 to 5 s, the turn at 30 to 45 percent of the runtime with the product named by 40 to 55 percent, every time jump with its card, a payoff at the opening's place, setup and grade), and propose a silent shot where a beat has no picture (R5); the words stay (R1). [editor 2026-12-21, L498]
 
 ### Characters (stage 2)
 - **R6.** Cast for our viewer, middle-aged mothers, with everyday faces; only the after look is a striking 10/10 for her age, clearly the same person, and the rivals are gorgeous but outshone by her; the change shows in face, hair, makeup, outfit and confidence, never in body focus (craft.md 2, overrides.md O5). [L62, L77, decision_log "Transforming lead", L224]
@@ -95,7 +96,7 @@ s = a step of the old SKILL.md, a file name = an old reference file (both in `re
 - **R18.** Copy shot_spec's SETUP and LIGHT lines word for word and name a SETUP in every storyboard row (preflight checks). [s14, L79]
 - **R19.** LAYOUT fixes each person's screen side and depth order for the whole location, repeated in every row with two or more people, and every move is a path with its direction from the camera (preflight checks); staging, ground, over-the-shoulder limits and worktops: craft.md 3. [L30, L35, L108, L116, L120, L158, L194, L255]
 - **R44.** The camera is locked off by default; a move or a focus pull only where it adds meaning to the beat (a hit, a reveal or a decision may have one; most rows hold), one per row, timed from its motivation and ending held, never a count of moves per clip (craft.md 3; shot_spec moves; preflight warns when too many rows move). [editor 2026-12-14, L156, L489]
-- **R20.** The speaker stays on screen to the last syllable: a row ends 0.5 s after the last word as heard (on HappyWan plan it about 1 s after the written word, models.md 2), and a reaction cut inside a line sits in a pause and lasts at most 0.7 s (preflight checks); L-cuts over silent inserts and product cutaways: craft.md 7. [L33, L48, L147, L223]
+- **R20.** In the prompt the speaker stays on screen to the last syllable: a row ends 0.5 s after the last word as heard (on HappyWan plan it about 1 s after the written word, models.md 2), and a reaction cut inside a line sits in a pause and lasts at most 0.7 s (preflight checks). In the edit a line may run on over the listener's silent reaction for as long as the reaction is the point, from a silent listening shot made for it (one or two per dialogue scene, 2 to 6 s, lips closed); L-cuts over silent inserts and product cutaways: craft.md 7. [L33, L48, L147, L223, L500]
 - **R21.** Every hit gets its own CU reaction row, 1.5 to 3 s, with 2 to 4 visible actions that read in one second as a real person reacts (eyes, mouth, jaw, breath, a look away); tears only at the one or two peaks of the ad in plan.json "tear_peaks", on a man almost never (craft.md 5; preflight checks). [s19, L87, L490]
 - **R22.** The last clip of a location ends on a finished action with 3 to 6 s of tail, its last row saying how the action ends and the finishing script given the same tail (preflight warns under 2 s); other clips keep 1.5 s or more, checked against the clip's own word times. [L31, L67]
 - **R23.** Every clip is bound to the end of the clip before it at the same place (its last frame and each person's latest approved angle) and to the stills of its own setups, and to nothing older; another day with other outfits takes the people-free still, every story element has its own reference, and the states at every cut are written in plan.json "states" (process.md 3 and 6; scene_check.py pre checks). [drama-ad stage 6, L42, L55, s16, L143, L296, L365, L421, L442, L444, L446, L468]
@@ -112,13 +113,16 @@ s = a step of the old SKILL.md, a file name = an old reference file (both in `re
 - **R38.** State changes and movable props are planned in plan.json ("continuity", "props") and restated in every clip of their range; objects, leans and emotional beats continue across every cut, and every change is shown on screen by an action (process.md 6; preflight checks). [colleague's skill, L163, L200, L210, L256, L257, L264, L267, L467]
 
 ### Edit (stages 8 to 10)
-- **R29.** The first 2 to 3 s carry the strongest moment in a close, clear first frame with the main character; a cold open (freeze, sting, flash) links back within the first 25 percent and plays again in full at its place in the story (craft.md 1 and 7). [s8, L39, L50, L80, L159, L196]
+- **R29.** The first 2 to 3 s carry the strongest moment with the main character: by default the story starts in order on the problem itself, its first line within 1.6 s, in a close first frame or a wide of at most 1 s in which the conflict reads; a cold open only when the strongest moment comes later, joined to the start with the ad's time-jump transition (R48), linked back within the first 25 percent and played again in full at its place in the story (craft.md 1 and 7, benchmark.md). [s8, L39, L50, L80, L159, L196, L498]
 - **R30.** Cut for engagement without asking: trim silences and late speech starts, cut on words; never script words, never a line or a voice sped up or slowed down; only a single swapped word whose mouth is not on screen may be fitted to its slot (process.md 7 and 8). [s18, L82, L480]
-- **R31.** Effects and music live in the edit: stings on hits, whooshes on transitions, a sound-effect bed under the voices, freezes and a punch-in only on the one or two strongest hits; dramatic music that follows every beat, from ElevenLabs Music, priced and asked: a short sketch under the pilot, the full music after picture lock, with music_cues.json (craft.md 7, process.md 7). [s9, L40, L84, L192, L193, L199, L201, L208, L214, L323, L489]
+- **R31.** Effects and music live in the edit, as the benchmark does them (craft.md 7, process.md 7, benchmark.md): one continuous music bed per act from ElevenLabs Music, about 20 dB under the voice, its cue or key changing only at the turn, the beats carried by swells of 3 to 8 dB in the wordless gaps, a low layer at the reframe and a swell that resolves under the last line; one or two booms in the whole ad, on the biggest threat or reveal; a whoosh with a low hit only where the picture moves (a whip, a flash), the same each time, and nothing on hard cuts and dips; a sound-effect bed under the voices; freezes and a punch-in only on the one or two strongest hits. Music is priced and asked: a short sketch under the pilot, the full music after picture lock, with music_cues.json. [s9, L40, L84, L192, L193, L199, L201, L208, L214, L323, L489, L501]
 - **R32.** No CTA video and no end card: the ad ends on its last clip (editor, 2026-12-09; overrides.md O15). [L10, L175]
 - **R41.** Joins without flashes: every edit-list entry's first and last shot runs at least 1 s or is cut off whole, a cut on a shot change is frame exact, A to A across a join is a jump, and flash_check.py reports 0 shots under 12 frames (process.md 7, Joins and trims). [L121, L161, L162]
 - **R33.** Every rough cut is built with scripts/roughcut.py and reviewed as its labelled copy; the three placement views only when the editor asks; in automatic mode a rough cut only at a milestone, and an approved cut is frozen (standing step 8, process.md 7; overrides.md O16). [s10, L27, L52, L183, L188, L191, L376, L382]
 - **R39.** An untested technique is tried once as a cheap A/B pair on the test bench (two 4 to 6 s clips, about 1 USD, priced and asked) before it goes into a full clip; the result becomes a lesson (process.md 9, test_bench.py). [L166]
+- **R48.** One transition grammar per ad, chosen at stage 1 in plan.json "transitions" (device, meaning, length, sound): at most two devices, every repeat identical. Inside a scene hard cuts; a new place at the same time is a hard cut on an exit or an entrance with the new place's sound starting on the cut; a time jump is one short dip or light flash with its time card, the music running through it; a change of act or world is a dip of 0.33 s out, 4 black frames and about 0.5 s in, the sound leading by 0.3 to 2.5 s and a low hit on the first frame after (craft.md 7; overrides.md O24; arc_sheet.py measures every dip). [editor 2026-12-21, L499]
+- **R49.** Rhythm as the benchmark, measured per section on every rough cut (arc_sheet.py --sections): median shots of 1.3 to 2.3 s in a conflict, 2.5 to 3.7 s in dialogue, 2 to 4 s a day in a montage and 2 s or less in the payoff, with one hold of 6 to 10 s on the key line of the turn carried by a slow push-in or a walk; a speaker change cut 0.05 to 0.3 s after the last word and the next line 0.1 to 0.4 s after the cut; a wordless beat of 2 to 5 s on a face at every turn and after the strongest hit, the music up 3 to 8 dB (craft.md 7, process.md 7; overrides.md O25). [editor 2026-12-21, L500]
+- **R50.** Every cut gets one finishing pass: one grade (craft.md 4, Finishing grade: a warm bias, lifted blacks, highlights rolled off with no clipped face or window, the arc carried by brightness, the shots of one scene matched within about 12 brightness and 10 warmth unless the light motivates it) and no hole in the sound (no 10 s window more than 6 LU under the cut except a planned silence, process.md 7 Levels); arc_sheet.py prints the MATCH and LEVEL lines. [editor 2026-12-21, L501, L502]
 
 ### Money and workflow (stage 0, and they hold from then on)
 - **R34.** First action: name the chat exactly as the Command Center task; then work in automatic mode without creative approvals (the price is still asked), keep updates short, end each with a highlighted block of only what changes the editor's decisions, and name characters by role first (Wife_Emma) (overrides.md O17). [L88, L14, L96, L261]
@@ -145,8 +149,10 @@ subtitles show the script words, and a remix never takes the reference's people,
 3. **Script pass** (stage 1). Map every brief beat and VO onto its shot (R2). Run hook_pick.py, fill the Drama /
    Context / Promise table in hook.md and record plan.json "hook" (R3, craft.md 1). Mark plan.json "hits" (R4), the one or two "tear_peaks" among them (R21) and the state changes in plan.json "continuity" (R38); emotion_check.py shows stretches without a swing (R36). Flag
    in one line each: risky claims, Meta scenes with their show-instead option, invented elements, urgency wording and
-   a foreign currency (R1, R5, product_and_policy.md 4 and 6). Ask before any image, also in automatic mode. Write
-   plan.json "look" (R46, craft.md 9) and give the editor its thesis in one line with the flags.
+   a foreign currency (R1, R5, product_and_policy.md 4 and 6). Ask before any image, also in automatic mode. Map the
+   script onto the benchmark's beats in plan.json "beats" (R47, reference/benchmark.md) and choose the ad's transitions
+   in plan.json "transitions" (R48). Write plan.json "look" (R46, craft.md 9) and give the editor its thesis in one
+   line with the flags.
 4. **Plan each location before its stills** (stage 2, refined at stage 5 with the clip times). Write
    `blocking/<Lxx>.md` from blocking_template.md, the setups file through shot_spec.py and the Blender set through
    blender_set.py, and fix every WARN (R9, craft.md 3). Give every setup its lens and camera intention from the beat (a
@@ -188,11 +194,13 @@ subtitles show the script words, and a remix never takes the reference's people,
    is visible, and close it before overwriting the file. Do not build or open
    the web placement player; make the three views (9:16, 4:5, 1:1) only when the editor explicitly asks for them.
    Also send the file when the editor may be on another device. Then
-   `python3 "<this skill's folder>/scripts/arc_sheet.py" out/<AD_CODE>_RoughCut_v<n>.mp4 --turn <seconds>` and read
-   its sheet against the look with the sound off (R46, craft.md 9).
+   `python3 "<this skill's folder>/scripts/arc_sheet.py" out/<AD_CODE>_RoughCut_v<n>.mp4 --turn <seconds> --sections
+   <the start of each section of plan.json "beats">` and read its sheet against the look with the sound off (R46,
+   craft.md 9), then its PACE, DIP, MATCH and LEVEL lines against R48 to R50.
 9. **Edit for hook and hold** (stages 8 to 10). Build the hook in the edit: the strongest moment in the first 2 to 3
-   s, a cold open linked back within 25 percent (R29, craft.md 1 and 7). Make the engagement cut without asking
-   (R30, process.md 7). Add stings, whooshes, a drone bed and edit accents with drama-ad's el_sfx.py (R31). Coffee 2.0
+   s, in story order unless a later moment is stronger (R29, craft.md 1 and 7). Make the engagement cut without asking,
+   to the benchmark's rhythm (R30, R49, process.md 7). Lay the ad's few accents with drama-ad's el_sfx.py by R31's
+   budget (one or two booms, the transition sounds of R48, a sound-effect bed), then the finishing pass (R50). Coffee 2.0
    ends on its last clip, without a CTA video (R32). Music from ElevenLabs Music after picture lock, priced and asked first (R31). Say in one line what hook you built.
    When the editor says a voice is not okay at any of these stages, propose a cleaner pass in Auphonic on the voices
    layer and wait for the answer (R45); never run a cleaner unasked.
@@ -209,13 +217,13 @@ as a confirmed lesson with their words.
 | When | Read |
 |---|---|
 | Stage 0 | this SKILL.md, `$L show workflow`, the Command Center start check; process.md 10 and models.md 1 before the first generation |
-| Stage 1 (script) | `$L show script`; product_and_policy.md 1, 4 and 6; craft.md 1 (hook pick), 5 (hits) and 9 (the look) |
+| Stage 1 (script) | `$L show script`; product_and_policy.md 1, 4 and 6; craft.md 1 (hook pick), 5 (hits) and 9 (the look); benchmark.md (the beats, R47) |
 | Stage 2 (sheets, stills) | `$L show characters`, `$L show locations`; craft.md 2 and 3; blocking_template.md; process.md 3 and 4; set_example.json |
 | Stages 3 and 4 (voices, takes) | `$L show voices`, `$L show dialogue`; craft.md 5 |
-| Stage 5 (scene plan) | `$L show scenes`; craft.md 1 (first second), 3, 4, 7 and 9; process.md 6 |
+| Stage 5 (scene plan) | `$L show scenes`; craft.md 1 (first second), 3, 4, 7 and 9; process.md 6; benchmark.md |
 | Stage 6 (prompts) | `$L show prompts`; craft.md 5 and 6; models.md (the section of the ad's model); product_and_policy.md 3 to 5; process.md 9 (test bench) |
 | Stage 7 (checks) | `$L show qa`; craft.md 8; the QA list in product_and_policy.md |
-| Stages 8 to 10 (edit) | `$L show edit`; craft.md 7 and 9 (reading the cut); process.md 7 |
+| Stages 8 to 10 (edit) | `$L show edit`; craft.md 4 (finishing grade), 7 and 9 (reading the cut); process.md 7; benchmark.md |
 | A reference video | `$L show reference`; process.md 5 |
 | An animated (3D) ad | reference/animated.md before stage 2, then at stages 2, 5 and 6 |
 | Costs, a tool fails | `$L show costs`, `$L show tools`; process.md 1 (costs); tools.md (the tool's section) |

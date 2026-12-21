@@ -1,5 +1,5 @@
 {
- "next_id": 498,
+ "next_id": 504,
  "lessons": [
   {
    "id": 1,
@@ -12967,6 +12967,138 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S01p: the floating gate came from a Seedream start-frame edit; the painted post (raw/rejected/S01_v2r_painted_post_REJECTED.mp4) was rejected; the start frame was edited again with the gate hung on its post and the 5 s shot regenerated."
+    }
+   ]
+  },
+  {
+   "id": 498,
+   "stage": "script",
+   "rule": "The five reference dramas (reference/benchmark.md) are the benchmark for structure: map the script at stage 1 onto their beats in plan.json beats (the problem seen in the first second, pressure from a third person with a deadline, a wordless low point of 2 to 5 s, the turn at 30 to 45 percent with the product named by 40 to 55 percent, every time jump with its card, a payoff at the opening's place and setup); start in story order on the problem by default; a headline band over a boxed video is a hook option.",
+   "why": "The editor set these dramas as the quality every ad must reach; the beats they share hold the viewer from the first second to the payoff.",
+   "status": "retired",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "",
+     "text": "Editor 2026-12-21 on the analysis of the five reference dramas in ~/Documents/toBeSurpassed (reference/benchmark.md): 'analiza videov je resnica oz benchmark za nadalne videje, tako da kakor je tam struktura, kontinuiteta, prehodi med obdobji ali scenami, proti taki kvaliteti moramo prihajat'; on the proposals: 'tekst na zaslonu je okej kot ga imamo mi za tv serije stil. ostlo je pa use odobreno za dodajanje v git'."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "",
+     "text": "retired: merged into R47 and R29, craft.md 1 and 9, reference/benchmark.md"
+    }
+   ]
+  },
+  {
+   "id": 499,
+   "stage": "edit",
+   "rule": "Transitions follow one grammar per ad (benchmark): hard cuts inside a scene; a new place at the same time is a hard cut on an exit or entrance with its ambience starting on the cut; a time jump is one identical short dip or light flash with its card and the music running through; a change of act is a 0.33 s dip with 4 black frames, the sound leading 0.3 to 2.5 s and a low hit on the first frame after; at most two devices per ad, each repeat identical.",
+   "why": "In the reference dramas every device means one thing and repeats exactly, so the jumps between periods and scenes read at once.",
+   "status": "retired",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "",
+     "text": "Editor 2026-12-21 on the analysis of the five reference dramas in ~/Documents/toBeSurpassed (reference/benchmark.md): 'analiza videov je resnica oz benchmark za nadalne videje, tako da kakor je tam struktura, kontinuiteta, prehodi med obdobji ali scenami, proti taki kvaliteti moramo prihajat'; on the proposals: 'tekst na zaslonu je okej kot ga imamo mi za tv serije stil. ostlo je pa use odobreno za dodajanje v git'."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "",
+     "text": "retired: merged into R48, craft.md 7, process.md 7 (time cards), overrides.md O24"
+    }
+   ]
+  },
+  {
+   "id": 500,
+   "stage": "edit",
+   "rule": "Cut to the benchmark rhythm: median shots of 1.3 to 2.3 s in a conflict, 2.5 to 3.7 s in dialogue, 2 s or less in the payoff, one 6 to 10 s hold on the key line of the turn; a speaker change cut 0.05 to 0.3 s after the last word with the next line 0.1 to 0.4 s after the cut; a 2 to 5 s wordless beat at every turn; a line may run on over a silent listening shot of the other person.",
+   "why": "The reference dramas keep talk tight and give emotion room: reactions and wordless beats carry the turns.",
+   "status": "retired",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "",
+     "text": "Editor 2026-12-21 on the analysis of the five reference dramas in ~/Documents/toBeSurpassed (reference/benchmark.md): 'analiza videov je resnica oz benchmark za nadalne videje, tako da kakor je tam struktura, kontinuiteta, prehodi med obdobji ali scenami, proti taki kvaliteti moramo prihajat'; on the proposals: 'tekst na zaslonu je okej kot ga imamo mi za tv serije stil. ostlo je pa use odobreno za dodajanje v git'."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "",
+     "text": "retired: merged into R49 and R20, craft.md 7, process.md 7, overrides.md O25, test bench T18"
+    }
+   ]
+  },
+  {
+   "id": 501,
+   "stage": "edit",
+   "rule": "Sound by the benchmark: one continuous music bed per act about 20 dB under the voice, a new cue or key only at the turn, the beats carried by 3 to 8 dB swells in wordless gaps; one or two booms in the whole ad; a whoosh with a low hit only where the picture moves; the voice mono, music and ambience wide; no 10 s window more than 6 LU under the cut; the music resolves at the end.",
+   "why": "The reference dramas sound finished through a steady bed and few, exact accents; a score that turns on every beat and an effect on every cut sound busy.",
+   "status": "retired",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "",
+     "text": "Editor 2026-12-21 on the analysis of the five reference dramas in ~/Documents/toBeSurpassed (reference/benchmark.md): 'analiza videov je resnica oz benchmark za nadalne videje, tako da kakor je tam struktura, kontinuiteta, prehodi med obdobji ali scenami, proti taki kvaliteti moramo prihajat'; on the proposals: 'tekst na zaslonu je okej kot ga imamo mi za tv serije stil. ostlo je pa use odobreno za dodajanje v git'."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "",
+     "text": "retired: merged into R31 and R50, craft.md 7, process.md 7 (music, Levels)"
+    }
+   ]
+  },
+  {
+   "id": 502,
+   "stage": "edit",
+   "rule": "Picture by the benchmark: one finishing grade per cut (a warm bias, lifted blacks, no clipped face or window, the arc carried by brightness) with the shots of one scene matched within about 12 brightness and 10 warmth; slow push-ins last 5 to 10 s (5 to 15 percent on dialogue, 25 to 40 percent on a realisation); a speaker may be in CU at a peak when crop_check passes; the payoff returns to the opening's place, setup and grade.",
+   "why": "The reference dramas hold one look across every cut and move the camera rarely and slowly, so each move and each brightness change means something.",
+   "status": "retired",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "",
+     "text": "Editor 2026-12-21 on the analysis of the five reference dramas in ~/Documents/toBeSurpassed (reference/benchmark.md): 'analiza videov je resnica oz benchmark za nadalne videje, tako da kakor je tam struktura, kontinuiteta, prehodi med obdobji ali scenami, proti taki kvaliteti moramo prihajat'; on the proposals: 'tekst na zaslonu je okej kot ga imamo mi za tv serije stil. ostlo je pa use odobreno za dodajanje v git'."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "",
+     "text": "retired: merged into R50, craft.md 3, 4 and 9, test bench T17"
+    }
+   ]
+  },
+  {
+   "id": 503,
+   "stage": "edit",
+   "rule": "Text on screen stays our TV-series style (the team's TV subtitles under the mouth and our time-card pill), also against the benchmark, whose bold word captions are not adopted; the end card (R32) and a disclaimer stay open questions, a disclaimer's wording is Luka's.",
+   "why": "The editor kept our subtitle style when approving the benchmark rules.",
+   "status": "retired",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "",
+     "text": "Editor 2026-12-21 on the analysis of the five reference dramas in ~/Documents/toBeSurpassed (reference/benchmark.md): 'analiza videov je resnica oz benchmark za nadalne videje, tako da kakor je tam struktura, kontinuiteta, prehodi med obdobji ali scenami, proti taki kvaliteti moramo prihajat'; on the proposals: 'tekst na zaslonu je okej kot ga imamo mi za tv serije stil. ostlo je pa use odobreno za dodajanje v git'."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "",
+     "text": "retired: merged into reference/benchmark.md (What we do not take) and process.md 7 (time cards)"
     }
    ]
   }

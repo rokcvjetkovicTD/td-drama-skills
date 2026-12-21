@@ -40,6 +40,13 @@ The first second:
 - A pay-off the script only tells in words (he came for his boxes and could not stop looking at her) is proposed at
   stage 1 as a silent cut-in of about 2 s under that line, its extra place named; it is invented, so it waits for the
   editor's yes (R5, L381).
+- The benchmark's opening (R29, reference/benchmark.md): the story starts in order on the problem itself, the misdeed
+  in the first second and the first line within 1.6 s; a wide of at most 1 s is fine when the conflict and the
+  onlookers read in it at once (V5), then straight to a CU. A cold open only when the strongest moment comes later.
+- A headline band is a hook option (benchmark V2 and V4): one sentence that names the problem above a boxed video,
+  held to the emotional peak (17 to 20 s), then the video breaks out to full screen with a whip and its whoosh. The
+  band is our own design in our text style (L503), never a copy of a social post, an account name or like and view
+  counters.
 
 Swings and reactions (a colleague's short-drama skill, `comfy-short-drama-screenwriter`, Dec 2026):
 - An emotional swing at least every 20 to 30 s (a hit, then hope, then another hit, then a chance): a flat stretch of
@@ -128,7 +135,7 @@ the lens only crops. shot_spec.py does the arithmetic and writes the SETUP lines
 | MWS | 1.8 m | medium wide shot | 35 mm | entrances, two people |
 | MS | 1.0 m | medium shot | 50 mm | gestures, props in hands |
 | MCU | 0.65 m | medium close-up, head and shoulders | 85 mm | the speaker |
-| CU | 0.40 m | close-up of the face | 85 mm | a silent reaction, the after look; never a speaker (R25) |
+| CU | 0.40 m | close-up of the face | 85 mm | a silent reaction, the after look; a speaker only at an emotional peak and only when crop_check passes (R25, benchmark.md) |
 | INSERT | 0.25 m | insert close-up of <object> | 100 mm | product, hands, key prop |
 
 - No extreme close-up or wide; a clip with a CU adds "close-up" to FRAMING's list of sizes. No body-part framing words.
@@ -168,7 +175,8 @@ location shows another layout, that clip becomes the layout (process.md 6).
 
 Composition: one focal point per shot; the product wins it in its shot, with the gaze, hands and head turned to the
 bag on its line. Centred for the product and the result, off-centre and tighter for the hook and the problem. One
-foreground element in wide setups. Never prompt a safe zone; check the Meta interface areas in review.
+foreground element in wide setups; the benchmark's dialogue single over the soft edge of the listener's shoulder is
+open on the test bench (T17). Never prompt a safe zone; check the Meta interface areas in review.
 
 Movement and focus (editor 2026-12-08 and 2026-12-14; Maša and the editor 2026-12-21, R44, L489): the camera is steady
 and **intentional**, like a TV series scene filmed on location. The default is a locked-off shot. A move, a pan or a
@@ -178,7 +186,7 @@ wording (moves below) and repeats "the frame perfectly steady": steady means no 
 
 | Move (shot_spec) | What the viewer feels | Our beats | How |
 |---|---|---|---|
-| push_in, slow | drawn in; tension rising; a thought landing | the cruel line lands on the listener; she realises; she decides | one size wider to tighter (MS to MCU on a speaker; MCU to CU only on a silent face, R25), 2 to 4 s |
+| push_in, slow | drawn in; tension rising; a thought landing | the cruel line lands on the listener; she realises; she decides | one size wider to tighter (MS to MCU on a speaker; MCU to CU only on a silent face, R25) over 5 to 10 s: 5 to 15 percent on dialogue, 25 to 40 percent on a realisation or a confession (benchmark.md) |
 | push_in_fast | a slap of truth, shock | the hit line; the betrayal is revealed | under 1 s, lands and holds at least 1 s; one per clip at most |
 | pull_back | isolation, loneliness, being left | after the hit, when the attacker leaves; the end of the problem | ends held on a wider frame, the lead small in the room |
 | pull_back (reveal) | surprise from context | someone stood in the doorway and heard everything | the revealed person enters the frame in the last third |
@@ -212,7 +220,7 @@ Wording in the prompt (one move per shot, written as a timed event):
   a short cutaway inside one line: the return starts at the start size again and reads as a jump back (L263). Check
   every shot's size at both ends before finishing.
 - Every end frame keeps a speaker's eyes and chin inside 1:1 (R25; crop_check after the clip).
-- The same move every time the setup returns (shot_spec). Speeds: slow = 3 to 5 s, "unhurried"; fast = "decisive,
+- The same move every time the setup returns (shot_spec). Speeds: slow = 5 to 10 s, "unhurried" (benchmark.md); fast = "decisive,
   in under a second, then it holds".
 
 Never (editor): shake, handheld, "natural drift", zoom, dolly zoom, crane, arc around a person, slow motion. Two
@@ -295,12 +303,24 @@ the result warmer and softer (2:1, 3200 K or soft daylight), butterfly on the af
 location in the setups file and carry it with light, wardrobe and set dressing: before outfits muted and cool, after
 outfits rich and warm. When the brief gives a problem scene warm light, carry the problem by contrast and wardrobe; a
 shot_spec arc WARN may stay with the reason "the brief's light".
-- Grade the world, never the skin; an extra shift in the edit stays subtle (about 10 percent saturation).
+- Grade the world, never the skin; an extra shift on one shot stays subtle (about 10 percent saturation).
 - 60-30-10: walls, then wardrobe and props, then the accent; the product is the smallest area with the strongest
   colour, never against its own colour.
 - Product light: "soft diffused light on the bag, colours exactly as the reference". Light shows shape, never changes
   colours; the front with its whole label faces the camera, as in the reference (R24, product_and_policy.md 3, start
   text).
+
+Finishing grade (R50, reference/benchmark.md): after picture lock the whole cut gets one grade, made with ffmpeg on the
+finished clips (eq, curves, colorbalance), never on the skin alone:
+- a warm bias (red minus blue about +20 to +45 in the mid tones), blacks lifted to a 2nd percentile of about 8 to 20,
+  highlights rolled off so no face or window clips (98th percentile at or under about 235), saturation about 0.35 to
+  0.50;
+- the arc carried by brightness: the problem darker (mean brightness about 60 to 80), the solution brighter (about 90
+  to 120); the colour arc of the light above stays, the grade keeps the whole cut on the warm side. A flashback is
+  flatter with lifted blacks; an expert's or another world's scene darker and amber;
+- the shots of one scene match within about 12 brightness and 10 warmth unless the light motivates the jump, judged
+  on the arc sheet; arc_sheet.py lists the five largest jumps at hard cuts as MATCH lines for the eye (what fills a
+  shot moves the numbers too), and the benchmark's own misses show what to look for: V4 02:05.9 +35, V3 23 to 30.
 
 ## 5. Performance
 Editor, 4 Dec 2026: real faces, and the pain lands at betrayals, insults and humiliations (C20_TAILLE_DE came out
@@ -422,31 +442,53 @@ lens or director names; video-to-video edits of a reference.
 ## 7. Rhythm, cutting and sound
 - Every cut changes size, angle, place or action; never the same SETUP twice in a row. Cut on stressed words; the
   product appears on its word.
-- Short shots at the hook, longer holds on the product and the end. A row over about 7 s stalls: change size at a pause.
+- Pace by section (R49, reference/benchmark.md): median shots of 1.3 to 2.3 s in a conflict, 2.5 to 3.7 s in
+  dialogue, 2 to 4 s a day in a montage and 2 s or less in the payoff. A row over about 7 s stalls (change size at a
+  pause), except the one hold of 6 to 10 s on the key line of the turn, carried by a slow push-in or a walk.
 - The speaker's row ends 0.5 s after the last word ("the next shot starts only after the last syllable", R20).
 - Last words running up to about 0.6 s over a silent insert of a hand or the product are an L-cut, not an automatic
   regeneration: show it with the times and the priced options. Product and ingredient inserts the brief asks for while
   a character names them may run 1 to 2 s as voice-over cutaways, the speaker back for the line's last words (R20).
+- Speaker changes in the edit (R49): the cut 0.05 to 0.3 s after the last word, the next line 0.1 to 0.4 s after the
+  cut; a pre-lap of 0.1 to 0.3 s into the next speaker is fine. A line may run on over the listener's silent reaction
+  for as long as the reaction is the point (R20; benchmark V2 00:19.9, the coach's ultimatum 6.3 s over the mother's
+  face): plan one or two silent listening shots per dialogue scene, 2 to 6 s, "<Name> listens in silence, lips closed
+  and still" (open on the test bench as T18 until it holds), never a moving mouth under another voice (L447).
 - Inside a scene a hard cut by default; smash cut for the hook and the turn; a match cut for the transformation (the
-  after reveal in the same setup and pose as a before shot). A half-second silence before the turn.
-- Between scenes (a new place or time) a planned transition, decided at stage 1: a match cut on an action that crosses
-  into the next place, a cut through a closing and opening door, a dip to black with a title card, or a dissolve
-  through out-of-focus lights, each with a whoosh or sting, and J and L cuts in the sound. A clip that continues an
-  action starts on the last frame of the clip before, with the same screen side, eyeline, hand and stage of the
-  movement (editor 2026-12-17 and 2026-12-18, L411).
+  after reveal in the same setup and pose as a before shot). A wordless beat of 2 to 5 s on a face at every turn and
+  after the strongest hit, the music up 3 to 8 dB (R49); the pace pass keeps it (process.md 7).
+- Between scenes one grammar per ad (R48, reference/benchmark.md), written at stage 1 in plan.json "transitions" as
+  device, meaning, length and sound; at most two devices, every repeat identical:
+  - a new place at the same time: a hard cut on an exit or an entrance (she leaves the frame, a door closes, an action
+    crosses into the next place), the new place's sound starting on the cut (overrides.md O24); no whoosh;
+  - a time jump: one short dip (5 to 7 frames out, 0 to 4 black, 5 to 15 in) or one light flash, with its time card
+    (process.md 7) from the first frame after it, the music running through; a montage of days repeats the same device
+    for every day and holds each day's card for the whole day;
+  - a change of act or world (the turn, a flashback, an expert's scene): a dip of 0.33 s out, 4 black frames and about
+    0.5 s in; the sound leads by 0.3 to 2.5 s (a drone under the last silent reaction, or the trigger line echoed about
+    12 dB down into a flashback), a low hit lands on the first frame after, and the music cue changes in the black;
+  - a whip only in a montage or at a breakout, made from the real frames with motion blur across the cut, never a
+    mirrored edge, with the same whoosh and low hit every time.
+  A clip that continues an action starts on the last frame of the clip before, with the same screen side, eyeline,
+  hand and stage of the movement (editor 2026-12-17 and 2026-12-18, L411).
 
-Cold open (L50): move the hook line's shot to the front and end it on a short freeze while her last syllable plays,
-with a boom sting; then a 4-frame white flash with a whoosh into the chronological start. The hook scene plays again
+Cold open (L50; only when the strongest moment comes later, R29): move the hook line's shot to the front and end it on
+a short freeze while her last syllable plays, with a boom; then the ad's time-jump device (R48) with its card into the
+chronological start (benchmark V3: a light flash and "28 DAYS LATER"). The hook scene plays again
 in full at its place in the story, right after the scene that leads to it, so the drama makes sense and the viewer who
 stayed for the hook gets the whole moment and its aftermath; in the edit list the hook and the replay are two entries
 of the same clip (editor, L159). Joins between clips follow R41 (process.md 7).
 
-Effects: stings on reveals, cruel lines and decisions; whooshes on cold-open, flash and scene transitions; under tense
-scenes a low drone or sound-effect bed. Dramatic music from ElevenLabs Music follows every beat (light before the hit,
-a hard dark turn on the reveal, aching strings under the hurt, a build under the rage, a hard stop on the cut): a short
-sketch under the pilot, the full music after picture lock, each priced and asked first (editor, R31, L323); push-ins,
-freezes and flash cuts made
-in the edit. Sounds from drama-ad's el_sfx.py, kept in `sfx/`, listed in the edit list.
+Effects and music (R31, reference/benchmark.md): one or two booms in the whole ad, on the biggest threat or reveal
+(benchmark V4 01:00.4); a whoosh with a low hit only where the picture moves (a whip, a flash), the same every time;
+nothing on hard cuts and dips; a drone only as the lead into a change of act; a sound-effect bed under the voices and
+foley on every insert and background action. Music from ElevenLabs Music is one continuous bed per act (the problem
+and the solution, as the script has them), about 20 dB under the voice and ducked only 1 to 3 dB, never out within the
+act, also through a dip; its cue or key changes only at the turn; the beats are carried by swells of 3 to 8 dB in the
+wordless gaps, a low layer at the reframe and a swell that resolves under the last line, never a tension drone under
+hope (L479). A short sketch under the pilot, the full music after picture lock, each priced and asked first (editor,
+R31, L323). Freezes and a punch-in only on the one or two strongest hits (L489). Sounds from drama-ad's el_sfx.py,
+kept in `sfx/`, listed in the edit list.
 
 Tension is made with clean pitched sound, never noise: in a reveal, a silent reaction or a held look lay no rustle,
 hiss, air, paper or cloth, even when the picture shows the action; use a heartbeat, a held low tone and a clean boom,
@@ -454,7 +496,9 @@ lifted into the range a phone plays. Measure the tense stretch before it goes ou
 least a third of the energy between 200 Hz and 2 kHz (editor, L410).
 
 Mix: the voice always wins. Every layer sits at the levels of process.md 7 (Levels), dipped around 2 to 5 kHz under
-the words, never masking one. The team's -16 LUFS, true peak at or below -1 dBTP. Check the final on a phone speaker.
+the words, never masking one. The voice sits mono in the centre, music and ambience wide. The team's -16 LUFS, true
+peak at or below -1 dBTP, and no hole in the level (R50). The music resolves or fades with the last picture, never a
+hard stop into silence. Check the final on a phone speaker.
 
 ## 8. Review by craft
 Every clip after checklist 6 and every rough cut, one craft at a time:
@@ -463,16 +507,18 @@ Every clip after checklist 6 and every rough cut, one craft at a time:
 |---|---|
 | Frame | right size, one focal point, nothing key at the right edge or bottom |
 | Camera | one motivated move or none, no floating |
-| Light, colour | a believable source on the same side as the other clips; the arc; natural skin |
+| Light, colour | a believable source on the same side as the other clips; the arc; natural skin; one grade across the cut (R50) |
 | Continuity | the continuity sheet (blocking_template.md section 7) |
 | Performance | every hit frozen: the pain reads in one second, sound off |
-| Rhythm | cuts on words, no two similar shots in a row, a close first frame |
-| Sound | voice clear, effects audible, a silence before the turn |
+| Rhythm | cuts on words, no two similar shots in a row, a first frame where the conflict reads, the pace of each section (R49) |
+| Sound | voice clear, few exact accents (R31), a wordless beat at the turn, no hole in the level (R50) |
+| Transitions | one device per meaning, every repeat identical (R48) |
 | Hook and hold | the three hold checks (section 1) |
 
 1:1 and voices (R25, overrides.md O18): every subtitle sits inside 1:1 (21.9 to 78.1 percent of the height) and 4:5, or
 is moved up before the clip is shown; a speaker's eyes or chin outside 1:1 (crop_check.py clips/<id>.mp4 1:1) is a
-visual fail. Speakers' close shots are MCU (never a face-filling CU), singles MWS, generous headroom in FRAMING without
+visual fail. Speakers' close shots are MCU (a speaker's CU only at an emotional peak and only when crop_check passes,
+benchmark.md), singles MWS, generous headroom in FRAMING without
 square or safe-zone words. voice_check.py: listen to any speaker over 12 percent and compare a character across clips;
 measure each speaker's loudness and lift a quiet one with a voice-only gain (process.md 8).
 
@@ -505,7 +551,9 @@ the first warm light, the first time she is centred, the first shot that travels
 face. One break only; a second one is a new rule.
 
 **The pair**: one before shot and the after reveal share setup and pose (the match cut of section 7). Choose the
-before shot at stage 1, so its setup exists when the after is planned.
+before shot at stage 1, so its setup exists when the after is planned. The payoff pair (R47, reference/benchmark.md):
+when the script returns to the opening's situation, the payoff plays at the opening's place, in the same setup and
+grade, with the behaviour reversed (benchmark V4: the same kitchen; V5: the same playground).
 
 plan.json: `"look": {"thesis": "...", "rules": ["...", "...", "..."], "break": {"clip": "S07", "rule": 3, "how": "..."},
 "pair": {"before": "S02 SETUP C", "after": "S09 SETUP C"}, "departs": "where it leaves the default arcs, and why"}`.

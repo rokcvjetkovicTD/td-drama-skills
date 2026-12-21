@@ -197,6 +197,9 @@ drives the editor's open Blender and is only for adjusting a built set live and 
 - Engagement cut without asking, picture and edit only: trim silences before first words (the video model often
   starts a line late, models.md 2 and 3), tighten gaps that are not dramatic pauses, drop dragging tails, cut on
   words, start shots on a closer moment, reorder shots inside a scene. Never script words, never faster speech. Say in one line what was cut.
+  The target is the benchmark's rhythm (R49, reference/benchmark.md): at a change of speaker the cut sits 0.05 to 0.3 s
+  after the last word and the next line starts 0.1 to 0.4 s after the cut (overrides.md O25); the median shot of each
+  section as R49 gives it, measured with arc_sheet.py --sections.
 - Music source: ElevenLabs Music (editor, 2026-12-14, R31), the full music made after picture lock and a short
   sketch under the pilot (L323), each priced and asked before generating (recipe below, L208). Any other source (Meta Sound Collection, a business licence such as Epidemic Sound
   Business or Artlist Max Business, ACE-Step) only with the editor's yes. Never YouTube, TikTok sounds or unlicensed
@@ -206,8 +209,8 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   out/<cut>_music.mp4 music_cues.json` or scripts/examples/music_sections_example.py (below); source and licence in report.md.
 
 - Pace pass when the drama drags (L201): pace_scan.py lists pauses, leads, tails and long stills; sort each pause by its
-  frames: dead air (cut to 0.3 to 0.8 s), tension (keep the face after a hit, the breath before a decision), scene end
-  (1.2 to 1.8 s). Build from the un-subtitled tmp/<clip>_TV.mp4 as kept frame ranges (scripts/examples/pace_example.py), then burn the
+  frames: dead air (cut to 0.3 to 0.8 s), tension (keep the face after a hit, the breath before a decision, and the
+  2 to 5 s wordless beat of a turn with its music lift, R49), scene end (1.2 to 1.8 s). Build from the un-subtitled tmp/<clip>_TV.mp4 as kept frame ranges (scripts/examples/pace_example.py), then burn the
   subtitles again inside 1:1. Cuts sit on shot changes; a pause inside a shot is cut with a punch-in 12 to 15 percent
   tighter (warpAffine about the face, at most 115 percent at 480p). No fade between following ranges, 100 ms where a
   cut edge is loud; qa_gate every paced clip. A voice is never sped up or slowed down, voice-over included (R30,
@@ -224,14 +227,17 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   a composition_plan with one track per act and each chunk as long as its scenes (negative styles: vocals, drums);
   /v1/music/plan is free and tests access; 0.15 USD per minute, asked before. Mix with scripts/examples/music_sections_example.py: one
   gain per track, 1.5 s ramps, ducking under speech, the drone out where music plays, at the levels below; check each
-  track for words.
+  track for words. One track is the bed of one act (R31, reference/benchmark.md): it runs without a gap, also through
+  the act's dips, and the next act's cue or key starts at the turn, in the black of its dip (R48).
 - ElevenLabs Music ends every track with its own fade over the last 6 to 8 s and can start the next one quietly:
   measure each track's loudness in 5 s steps before the mix; where a fade or a quiet start falls on a moment that
   needs music, start the next track earlier (crossfade) or give the last chunk 8 s more with "no ending, no fade-out"
   in its styles; then measure the music against the dialogue per cue (Levels below) and adjust music_cues.json (L288).
-- Every time jump of a transformation story gets a small caption in the edit ("WOCHE 3": a dark pill, white
-  letter-spaced Inter SemiBold, about 1.9 s with 0.25 s fades, at about 23 percent height inside 1:1, or below the face
-  at about 50 percent when the face sits high); without it the after face reads as a new actor (L282).
+- Every time jump (R48) gets a small caption in the edit ("WOCHE 3": a dark pill, white letter-spaced Inter SemiBold,
+  about 1.9 s with 0.25 s fades, at about 23 percent height inside 1:1, or below the face at about 50 percent when the
+  face sits high); without it the after face reads as a new actor (L282). It appears on the first frame after the
+  jump's transition, and in a montage of days each day's card stays for the whole day. The style stays ours, also
+  against the benchmark's bold cards (L503).
 - An approved rough cut is frozen: keep its clips, edit list and file, and build every new scene onto its end in the
   same sound chain. When a new rule or start text would change the sound of approved clips, show one approved clip old
   and new side by side and let the editor choose; a yes to a paid step is not a yes to replacing approved sound (L376).
@@ -269,8 +275,10 @@ Every other level in these files points here (cleanup 2026-12-18: four different
 | Distant life (a car far off, a dog, a laugh across the room) | 26 to 28 dB under | |
 | Music under dialogue | at least 15 dB under in the worst second | mix_bed.py --under 21 --gap -4 (its defaults); 15 to 17 under a voice-over montage, 12 to 14 on a reveal or the last shot |
 | Dead air | under 5 percent of a scene below -60 dBFS | scene_check.py seq; a clip alone: speech_natural.py |
+| Holes (R50) | no 10 s window of the cut more than 6 LU under its integrated loudness, except a planned silence | arc_sheet.py LEVEL lines; the benchmark's own miss: a montage at -36 LUFS for 19 s |
+| Stereo | the voice mono in the centre; music and ambience wide | the benchmark's dialogue sits about 20 dB more in the middle than at the sides, its gaps open to full width |
 
-Sources: the team's sound_and_edit.md (bed and effects), L326 (music), L453 (dead air).
+Sources: the team's sound_and_edit.md (bed and effects), L326 (music), L453 (dead air), benchmark.md (holes, stereo).
 
 ### Joins and trims (R41)
 - After finish_clip check the last shot: when the trim (last word + tail) lands just after a cut, a fraction of the end

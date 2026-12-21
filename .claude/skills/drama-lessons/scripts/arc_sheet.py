@@ -1,5 +1,5 @@
 """Arc sheet: the whole cut as pictures, to read the ad's look without sound (R46, craft.md 9, standing step 8).
-    python3 arc_sheet.py <cut.mp4> [--turn <seconds>] [--skip <seconds>] [--shots] [--cols 8]
+    python3 arc_sheet.py <cut.mp4> [--turn <seconds>] [--skip <seconds>] [--shots] [--cols 8] [--sections <s,s,...>]
 Writes tmp/<name>_arc.png: the middle frame of every shot in story order, numbered, with its time; a white bar marks
 the turn. Prints brightness (0 to 255), warmth (red minus blue), colour (saturation) and contrast (5th to 95th
 percentile of brightness) for the part before and after the turn; --shots prints them per shot.
@@ -7,8 +7,18 @@ percentile of brightness) for the part before and after the turn; --shots prints
         the cut are compared. --skip leaves a cold open of that many seconds out of the numbers (it stays on the sheet).
 A WARN only says the measured direction runs against the colour arc of craft.md 4 (the result warmer, softer and no
 darker than the problem) by more than 10 units; a smaller difference is noise. It is a pointer for the eye, not a
-verdict: a brief's light or the ad's own look may want it, and a cut of one scene has no arc to measure."""
-import os, sys
+verdict: a brief's light or the ad's own look may want it, and a cut of one scene has no arc to measure.
+The benchmark's checks (R48 to R50, reference/benchmark.md), pointers for the eye and the ear, not verdicts:
+PACE   with --sections (the start of every section in seconds, from plan.json "beats"): shots, median and longest
+       shot of each section against R49.
+DIP    every dip to black with its frames out, black and in; a CHECK line when the repeats differ (R48 wants them
+       identical).
+MATCH  the five largest jumps in brightness or warmth (over 20) at hard cuts, from the middle frames: inside one scene
+       match them in the finishing grade (within about 12 and 10) or name the light that moves them; a new place may
+       differ (R50, craft.md 4). What fills a shot moves these numbers too, so the eye decides on the sheet.
+LEVEL  every stretch whose 10 s windows sit more than 6 LU under the cut's integrated loudness: a planned silence, or a
+       hole to lift (R50, process.md 7 Levels). Needs ffmpeg; a cut without sound is skipped."""
+import os, re, subprocess, sys
 import numpy as np, cv2
 
 a = sys.argv[1:]
@@ -18,12 +28,13 @@ def opt(name, default=None):
 f = a[0]; turn = opt("--turn"); skip = opt("--skip", 0.0); cols = int(opt("--cols", 8))
 
 cap = cv2.VideoCapture(f); fps = cap.get(cv2.CAP_PROP_FPS) or 24
-prev = None; i = 0; cuts = [0]
+prev = None; i = 0; cuts = [0]; lum = []
 while True:                                    # pass 1: shot changes, the same measure as flash_check.py
     ok, x = cap.read()
     if not ok: break
     g = cv2.resize(x, (96, 170)).astype(np.float32)
     if prev is not None and float(np.abs(g - prev).mean()) > 22: cuts.append(i)
+    lum.append(float((0.114 * g[:, :, 0] + 0.587 * g[:, :, 1] + 0.299 * g[:, :, 2]).mean()))   # brightness per frame
     prev = g; i += 1
 cap.release()
 if i == 0: sys.exit(f"cannot read {f}")
@@ -93,3 +104,88 @@ else:
     print("  not enough shots on both sides to compare")
 for w in warn: print(f"WARN arc     {w}; look at the sheet: is that the ad's look or a drift? (craft.md 4 and 9)")
 print("ARC SHEET: " + (f"{len(warn)} pointer(s) for the eye" if warn else "direction as the colour arc of craft.md 4") + "; read the sheet with the sound off against plan.json \"look\"")
+
+# ---- the benchmark's checks (R48 to R50, reference/benchmark.md) --------------------------------------
+def mmss(t): return f"{int(t // 60)}:{t % 60:04.1f}"
+lum = np.array(lum); n = len(lum)
+sections = "--sections" in a
+if sections:                                   # PACE: the median shot of every section (R49)
+    starts = sorted(float(v) for v in a[a.index("--sections") + 1].split(",") if v.strip())
+    edges = [0.0] + [s for s in starts if 0 < s < total] + [total]
+    for s0, s1 in zip(edges, edges[1:]):
+        d = [(e - s) / fps for (s, e), t in zip(shots, times) if s0 <= t < s1]
+        if d: print(f"PACE   {mmss(s0)}-{mmss(s1)}: {len(d)} shots, median {np.median(d):.1f} s, longest {max(d):.1f} s")
+    print("       R49: a conflict 1.3 to 2.3 s, dialogue 2.5 to 3.7 s, a montage 2 to 4 s a day, the payoff 2 s or less, one hold of 6 to 10 s at the turn")
+
+dips = []; k = 0                               # DIP: every dip to black, frames out, black and in (R48)
+while k < n:
+    if lum[k] >= 12: k += 1; continue
+    b0 = k
+    while k < n and lum[k] < 12: k += 1
+    b1 = k
+    pre = float(np.median(lum[max(0, b0 - 25):max(1, b0 - 10)])) if b0 > 10 else 0.0
+    post = float(np.median(lum[min(n - 1, b1 + 10):min(n, b1 + 25)])) if b1 + 10 < n else 0.0
+    o = 0
+    while pre > 20 and o < 30 and b0 - o - 1 >= 0 and lum[b0 - o - 1] < 0.92 * pre: o += 1
+    q = 0
+    while post > 20 and q < 30 and b1 + q < n and lum[b1 + q] < 0.92 * post: q += 1
+    dips.append((b0, b1, o, q))
+inner = [d for d in dips if d[0] > 0 and d[1] < n]
+for b0, b1, o, q in dips:
+    where = "the start" if b0 == 0 else "the end" if b1 == n else mmss(b0 / fps)
+    print(f"DIP    at {where}: {o} frames out, {b1 - b0} black, {q} in")
+dip_check = 0
+if len(inner) >= 2:
+    spread = [max(v) - min(v) for v in zip(*[(o, b1 - b0, q) for b0, b1, o, q in inner])]
+    if spread[0] > 3 or spread[1] > 3 or spread[2] > 4:
+        dip_check = 1
+        print(f"CHECK  the dips differ (out by {spread[0]}, black by {spread[1]}, in by {spread[2]} frames): R48 wants every repeat of a device identical")
+
+jumps = []                                     # MATCH: the largest brightness and warmth jumps at hard cuts (R50)
+for k in range(len(shots) - 1):
+    e0, s1 = shots[k][1], shots[k + 1][0]
+    if s1 > e0: continue                       # a flash or a short insert between: a transition, not a match
+    if lum[max(0, e0 - 8):min(n, s1 + 8)].min() < 20: continue                 # a dip: a change of scene
+    db = stats[k + 1][0] - stats[k][0]; dw = stats[k + 1][1] - stats[k][1]
+    if max(abs(db), abs(dw)) > 20: jumps.append((max(abs(db), abs(dw)), k, s1, db, dw))
+# The middle frame's mean also moves with what fills the shot (a dark coat, a window): measured on the benchmark, a
+# 12-unit limit flags three of four cuts. So only the five largest jumps are listed, for the eye to judge on the sheet.
+nmatch = len(jumps)
+for _, k, s1, db, dw in sorted(sorted(jumps, reverse=True)[:5], key=lambda j: j[2]):
+    print(f"MATCH  cut at {mmss(s1 / fps)} (shot {k + 1} > {k + 2}): brightness {stats[k][0]:.0f} > {stats[k + 1][0]:.0f} ({db:+.0f}), warmth {stats[k][1]:.0f} > {stats[k + 1][1]:.0f} ({dw:+.0f})")
+if nmatch: print(f"       the largest of {nmatch} jump(s) over 20: inside one scene match them within about 12 brightness and 10 warmth in the finishing grade, or name the light that moves them; a new place may differ (R50, craft.md 4)")
+
+holes = []                                     # LEVEL: 10 s windows more than 6 LU under the cut (R50)
+os.makedirs("tmp", exist_ok=True); st_file = os.path.join("tmp", "arc_sheet_level.txt")
+try:
+    r = subprocess.run(["ffmpeg", "-nostdin", "-nostats", "-i", f, "-vn", "-af",
+                        f"ebur128=metadata=1,ametadata=mode=print:key=lavfi.r128.S:file={st_file}", "-f", "null", "-"],
+                       capture_output=True, text=True)
+except FileNotFoundError:
+    r = None
+integ = re.findall(r"^\s+I:\s+(-?[\d.]+) LUFS", r.stderr, re.M) if r is not None else []
+if r is not None and r.returncode == 0 and integ and os.path.exists(st_file):
+    I = float(integ[-1]); ts, S = [], []; t_ = None
+    for line in open(st_file):
+        m = re.search(r"pts_time:([\d.]+)", line)
+        if m: t_ = float(m.group(1)); continue
+        m = re.search(r"lavfi\.r128\.S=(\S+)", line)
+        if m and t_ is not None:
+            v = float(m.group(1)) if m.group(1) not in ("-inf", "inf", "nan") else -70.0
+            ts.append(t_); S.append(max(v, -70.0))
+    ts, S = np.array(ts), np.array(S)
+    w0 = 0.0
+    while len(ts) and w0 + 10 <= ts[-1] + 0.05:
+        sel = (ts >= w0) & (ts < w0 + 10)
+        if sel.any():
+            L = 10 * np.log10(np.mean(10 ** (S[sel] / 10)))
+            if L < I - 6:
+                if holes and w0 <= holes[-1][1]: holes[-1] = (holes[-1][0], w0 + 10, min(holes[-1][2], L))
+                else: holes.append((w0, w0 + 10, L))
+        w0 += 1.0
+    for h0, h1, L in holes:
+        print(f"LEVEL  {mmss(h0)}-{mmss(min(h1, total))} sits {I - L:.0f} LU under the cut ({L:.0f} against {I:.0f} LUFS): a planned silence? otherwise lift it (R50, process.md 7 Levels)")
+else:
+    print("LEVEL  no sound measured (no audio stream, or ffmpeg missing)")
+print(f"BENCHMARK: {len(inner)} dip(s){' that differ' if dip_check else ''}, {nmatch} match jump(s), {len(holes)} level hole(s)"
+      + ("" if sections else "; add --sections for the pace of R49") + "; read them against R48 to R50 and reference/benchmark.md")
