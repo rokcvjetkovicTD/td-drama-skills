@@ -32,6 +32,11 @@ Rules live in SKILL.md, not here.
   still carry the emotion ('low, hurt, voice tight', 'quiet, stunned'; R15) [L393]
 - take_align.py can miss the last short line of a take (cov=0): transcribe the tail with the medium model and set the
   line's times in `<take>.mp3.align.json` by hand instead of re-recording.
+- take_align.py can also start a line late when its first word is a shout or a number the recogniser writes as digits
+  ('Oliver!' 0.5 s; '22 Christmases' 0.76 s, so takes/lines/040 began on '-two' and Whisper heard 'Two'/'few
+  Christmases'). When the Whisper check of Audio 1 changes or drops a line's first word, find the take's energy onset
+  before the aligned start (the loud run that holds the word) and cut the line again from takes/<loc>_iso.mp3 with
+  ffmpeg -ss <onset - 0.02>; the old file was a plain cut of that take (C20_NEIGHBOUR_EN line 40, 2026-12-21)
 
 ## cc_comfy.py and Command Center jobs
 - HappyWan (wan/happywan): 2 to 45 s, 480p, image references, first and last frame, audio at the same price. What the
@@ -133,6 +138,12 @@ Rules live in SKILL.md, not here.
   break and burns again; subs_tv.py does the move itself [L150]
 - First subtitle stretched because the recogniser missed a short opening word ("Aber?"): fix the times in the .ass,
   re-burn on `tmp/<id>_TV.mp4` with the team font dir, trim to the same length.
+- The recogniser can place a short first word after a pause late (C20_NEIGHBOUR_EN S09 'No.': heard at 1.12 s with
+  probability 0.07, the voice ran 0.53 to 1.12 s, so the caption came as the word ended) or stretch a word back over the
+  pause before it ('What did you do?' captioned 0.57 s early). Since 2026-12-21 subs_tv.py starts such a caption where
+  the voice starts: walked back when the sound is already loud before the recogniser's start, forward to the first loud
+  frame when that start is in silence. `subs_tv.py <id> --dry` prints the new times without writing; on nine earlier
+  clips the changed starts sit 0.06 s (once 0.22 s) before the voice
 - A clip cut in two around a new take (S02 to 7.04 s, the one-take reveal, S03 from 6.17 s): a burned subtitle of a
   line the new take now speaks can hang into the kept part (S03's line 12 ran 0.7 s over Emma). Burn the kept part again
   from its raw with its .ass minus the moved lines (ffmpeg ass=, the same style and PlayRes), the finished clip's sound
@@ -278,6 +289,9 @@ Rules live in SKILL.md, not here.
   `join_match.py raw/<prev>.mp4 raw/<next>.mp4 raw/<next>_jm.mp4` (the previous raw when it is finished to its end), then
   finish_wan.sh on raw/<next>_jm.mp4 (the cached isolation is reused) and the sequence again; over 1.8 times, or no
   matching view, generate again [L488]
+- A small jump counts too: S08 opened at 1.024 of S07's last frame and 12 px off, a visible bump at 480p. join_match.py
+  used to leave anything within 3 percent alone while the sequence check warned from 1 percent; since 2026-12-21 both
+  use 1 percent of scale and 0.8 percent of the width (S08 after the repair: 0.998, 1.007, 1.001 at frames 3, 8, 16)
 - preflight.py reads single-letter setup names only (SETUP W, not W6): name a new setup with a free letter of the
   location, or every row warns 'names no SETUP' (C20_NEIGHBOUR_EN, 2026-12-21)
 

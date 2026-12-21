@@ -18,7 +18,7 @@ The sound is copied untouched, so finish_wan.sh on the result reuses the cached 
 one on screen at the cut and it has no subtitles. Otherwise a file that ends on the frame that is on screen at the cut.
 Run on the raw take of the next clip, then finish_wan.sh on <out.mp4>, then scene_check.py seq, and look at the join.
 Prints the scale at frame 0 and, after the run, the scale at frames 3, 8 and 16 (about 1.00 when it worked). A clip
-that already opens on the last frame (within 3 percent) is left alone. Every enlargement costs sharpness at 480p: when
+that already opens on the last frame (within 1 percent of scale and 0.8 percent of the width, scene_check's limits) is left alone. Every enlargement costs sharpness at 480p: when
 the scale at frame 0 is over 1.8, frame the next clip again instead.
 """
 import subprocess, sys
@@ -85,7 +85,9 @@ def main(prev, nxt, out, H, E):
         sys.exit("too few matching frames: the next clip does not open on the previous clip's last view (generate it again)")
     I, S, TX, TY = (np.array(c) for c in zip(*rows))
     w0 = head[0].shape[1]
-    if I[0] == 0 and abs(S[0] - 1) < 0.03 and abs(TX[0]) < 0.03 * w0 and abs(TY[0]) < 0.03 * w0:
+    # the same limits as scene_check.py's frame check (1 percent scale, 0.8 percent of the width): C20 S07->S08 opened at
+    # 1.024 and 12 px off, which the old 3 percent limit left alone while the sequence check warned (2026-12-21)
+    if I[0] == 0 and abs(S[0] - 1) <= 0.01 and abs(TX[0]) <= 0.008 * w0 and abs(TY[0]) <= 0.008 * w0:
         print(f"{nxt} already opens on {prev}'s last frame (scale {S[0]:.3f}): nothing to do"); return
     sel = I <= H
     try:
