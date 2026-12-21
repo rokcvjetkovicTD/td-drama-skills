@@ -80,6 +80,10 @@ backlight, crossed lines, wrong gaze, a camera moved because the room is small).
 - Run from the ad folder: `python3 "<this skill's folder>/scripts/blender_set.py" blocking/<Lxx>_setups.json`
   (`--quick` while blocking). Fix every WARN. When the editor moves things in `blocking/<Lxx>_set.blend`, copy the
   positions back (or give a setup "cam" and "aim").
+- A different staging of a location for one beat (a reveal played as one take) gets its own copy with its own id:
+  blocking/L01w_setups.json with "location": "L01w". Every output is named after "location", so a copy that kept
+  "L01" overwrote L01's .blend, cameras, views and photoreal prompts (C20_NEIGHBOUR_EN, 2026-12-21); blender_set.py
+  now refuses a file whose name and location differ.
 - Outputs: `blocking/<Lxx>_view_<setup>.png` with grey mannequins, the empty `locations/<Lxx>_blockout_*.png`, and
   `tmp/<Lxx>_photoreal_prompts.json`.
 - Photoreal pass (R10): first check that the empty master shows every main fixture (a small room's wall camera sees

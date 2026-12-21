@@ -133,6 +133,10 @@ Rules live in SKILL.md, not here.
   break and burns again; subs_tv.py does the move itself [L150]
 - First subtitle stretched because the recogniser missed a short opening word ("Aber?"): fix the times in the .ass,
   re-burn on `tmp/<id>_TV.mp4` with the team font dir, trim to the same length.
+- A clip cut in two around a new take (S02 to 7.04 s, the one-take reveal, S03 from 6.17 s): a burned subtitle of a
+  line the new take now speaks can hang into the kept part (S03's line 12 ran 0.7 s over Emma). Burn the kept part again
+  from its raw with its .ass minus the moved lines (ffmpeg ass=, the same style and PlayRes), the finished clip's sound
+  copied; check first that the finished picture is the raw plus subtitles only (mean difference about 1) (C20_NEIGHBOUR_EN)
 
 ## Lip-sync: lip_offset.py and mouth_sheet.py
 - Check the lip-sync of every spoken clip before it is shown and again in the joined scene: lip_offset.py <clip>
@@ -274,6 +278,8 @@ Rules live in SKILL.md, not here.
   `join_match.py raw/<prev>.mp4 raw/<next>.mp4 raw/<next>_jm.mp4` (the previous raw when it is finished to its end), then
   finish_wan.sh on raw/<next>_jm.mp4 (the cached isolation is reused) and the sequence again; over 1.8 times, or no
   matching view, generate again [L488]
+- preflight.py reads single-letter setup names only (SETUP W, not W6): name a new setup with a free letter of the
+  location, or every row warns 'names no SETUP' (C20_NEIGHBOUR_EN, 2026-12-21)
 
 ## Pace pass: pace_scan.py and pace_cutcheck.py
 - Where speech is: the recogniser's words on the un-subtitled file stretched to the end of their loud run, plus the
