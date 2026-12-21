@@ -393,6 +393,9 @@ Rules live in SKILL.md, not here.
   USD a minute) goes into report.md with its minutes and one line to the editor [L289]
 
 ## ffmpeg and shell
+- A script that imports drama-ad's common.py prints its own docstring and exits with status 1 when it runs without
+  arguments: give a plan run an argument (--plan) and never chain a no-argument run with && before a paid --go (C20_GIFTTAG_EN
+  2026-12-21: the music's --go after it never started)
 - Never hand ffmpeg's AAC encoder a file that starts with exact digital silence (a stretch multiplied by zero): it hangs
   at full CPU. Muted stretches carry noise at -90 dB; the bed still goes on top (R45) [L195]
 - Every ffmpeg call from a script gets -nostdin and a timeout; a build of minutes runs in the background with a
