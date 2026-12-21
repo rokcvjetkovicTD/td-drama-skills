@@ -9664,7 +9664,7 @@
    "rule": "In a complicated action (a gift unwrapped, paper torn, a pack opened, a pour), the clip's original HappyWan sound comes first: voice isolation removes it from the voice track, so lay that segment back from the RAW clip wherever the moment is wordless (mapped through the edit's cut frames, 10 ms in, 0.25 s out, at the foreground level; check lag 0 ms against the raw envelope). Before any effect, check clip by clip which actions really lost their sound (play the finished clip or measure the isolated track at the action's moment): loud actions (a bench crack, a clap, a cup set down) often survive the isolation; soft ones (a door, slippers, a blanket) and everything finished as picture plus dry voice-over do not. The order of sources: the raw clip, then the team's drama-ad assets/sfx_library when the location type matches (its sound_and_edit.md: bedroom, kitchen, restaurant, shop), then drama-ad's el_sfx.py. Lay each hit by its own loud part (never by the file's start: an ElevenLabs effect can lead in for 0.2 to 0.9 s) on the picture's own moment, found on a sheet of every frame with burned-in times. Judge it inside the full cut, never in a one-clip review cut. Never add a whole effects pass to clips the editor has not named.",
    "why": "A clean voice over a silent picture of a door opening and a man walking reads as broken sound; the editor heard it at once.",
    "status": "confirmed",
-   "seen": 6,
+   "seen": 7,
    "ads": [
     "C20_TRAKTOR_DE",
     "C20_GIFTTAG_EN"
@@ -9705,6 +9705,11 @@
      "date": "2026-12-21",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-21: the editor asked whether the Act 1 sound plan followed the latest rules on git; the plan had skipped the team's sfx_library step (it has no living room or hallway, so the three beds are still generated, but the kitchen-to-mirror pass had used its own bedroom bed and scoop where bed_room, kit_spoon and kit_pour existed)."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN Act 1 v1 approved ('Potrdi prvo dejanje', 2026-12-21): the door and three stretches of steps laid back from the raw clips (S03a, S03e, S04a, S04b), mapped by frame matching to the edit; the raw living room stretches held model music, static and breathing, so the rooms came from the library and clean parts of generated takes."
     }
    ],
    "history": [
@@ -13373,7 +13378,7 @@
    "rule": "Under the problem part too, the music bed is warm, full and steady: soft felt piano in broken chords over a warm string pad, in one major key for the act, about 70 BPM, never a dark drone and never sparse single notes with long silences. The beats are carried by the mix (swells in the gaps, a lifted montage), not by thinning the music out. Model: scripts/examples/mk_music_act_example.py and mix_act_stereo_example.py.",
    "why": "After rejecting an ominous drone (v1) and sparse minor sections ducked under the words (v2), the editor chose the fuller, steadier of two warm beds: the benchmark's sound (reference/benchmark.md V1: one G major cue of piano over a string pad for 117 s).",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -13383,6 +13388,11 @@
      "date": "2026-12-21",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN kitchen-to-mirror v3, 2026-12-21: A (G major, steady, fuller) against B (E major, sparser and quieter at the start); the editor: 'Verzija A'."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN Act 1 v1 approved ('Potrdi prvo dejanje', 2026-12-21): one D major theme of felt piano over a string pad under the whole betrayal act, 20 dB under the voice, swells of 5 to 8 dB in the gaps, its own final chord on the act's last line."
     }
    ]
   },
