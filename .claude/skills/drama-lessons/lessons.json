@@ -1,5 +1,5 @@
 {
- "next_id": 494,
+ "next_id": 495,
  "lessons": [
   {
    "id": 1,
@@ -12859,6 +12859,25 @@
      "date": "2026-12-21",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE, 2026-12-21: Command Center rejected the final at 7:33 (S23's last close shot, moved 7 percent down for 1:1, smeared hair on top). Editor: 'nesmemo zatekat premikom kadra da postane zgornji del blurred, že v preprodukciji razmišljaj na vse 3 formate oglasa in si pusti dovolj headrooma da je že prvi take perfekten'. Three more shots of this ad had been moved the same way (S11_p1, S12, S18)."
+    }
+   ]
+  },
+  {
+   "id": 494,
+   "stage": "tools",
+   "rule": "Look at every reference crop before it is attached: open the saved file and check it shows the thing its name says, and describe that thing in KEY PROP (shape, colour, number) from what the crop shows.",
+   "why": "C20's refs/COOKIES_tray.jpg, cut from a B12 frame for the cookie tray, showed Maria's coat and red dress; it went into B12_p2 as the cookie reference unchecked, and in the conversation clips the cookies were only words ('home-made Christmas cookies'), so the model drew stars in B02b and B04a and a chocolate-jam assortment in B03.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 2026-12-21: new refs/COOKIES_round_B02a.jpg cut from raw B02a_t2 frame 600 (golden butter cookies with a wavy fluted edge, a few dusted with icing sugar) attached to B02b_t3, B03_t3, B04a_t3 and Y2b."
     }
    ]
   }

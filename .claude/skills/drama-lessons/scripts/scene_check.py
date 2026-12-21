@@ -70,7 +70,7 @@ def clip_rows(cid):
         return [], ""
     t = open(p, encoding="utf-8").read()
     rows = [(float(a), float(b), s, x) for a, b, s, x in
-            re.findall(r"^(\d+\.\d\d)-(\d+\.\d\d) \| SETUP (\w+)[^:]*:?(.*)$", t, re.M)]
+            re.findall(r"^(\d+\.\d\d)-(\d+\.\d\d) \| SETUP (\w+)[.:]?[ \t]*(.*)$", t, re.M)]  # the whole row (a colon-free row ran on into RULES, C20_LEITER_DE 2026-12-21)
     return rows, t
 
 

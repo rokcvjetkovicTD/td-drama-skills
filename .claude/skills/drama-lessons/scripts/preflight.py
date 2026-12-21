@@ -272,7 +272,8 @@ for w in re.findall(r"stoic|barely moves|expressionless|blank face|unmoved|no re
 # tears as in real life (R21, L490): only at plan.json "tear_peaks", a man almost never
 TEAR = r"\btears?\b(?! (?:open|off|up|apart|into|through|at the|the))|\btearful\b|\bcries\b|\bcrying\b|\bsob(?:s|bing)?\b|\bweep\w*|eyes (?:fill|well)|wet eyes|red rims"
 peaks_here = [p for p in plan.get("tear_peaks", []) if clip["first"] <= int(p) <= clip["last"]]
-tear_words = sorted(set(m.group(0) for m in re.finditer(TEAR, perf_q)))
+# craft.md section 5's own wording "no theatrical crying" is not a tear (C20_LEITER_DE, 2026-12-21)
+tear_words = sorted(set(m.group(0) for m in re.finditer(TEAR, re.sub(r"no theatrical crying", "", perf_q))))
 if tear_words and not peaks_here:
     W("emotion", f"tears written ({', '.join(tear_words[:3])}) but no line of this clip is in plan.json \"tear_peaks\": show the hurt on the face; tears only at the ad's one or two peaks (R21, craft.md section 5)")
 MALE_LABEL = r"^(?:MAN|HUSBAND|EX-HUSBAND|FATHER|DAD|SON|BOYFRIEND|BROTHER|GRANDFATHER|GRANDPA|UNCLE|WAITER|BOSS)\b"
