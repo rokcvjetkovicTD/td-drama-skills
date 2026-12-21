@@ -1,5 +1,5 @@
 {
- "next_id": 509,
+ "next_id": 510,
  "lessons": [
   {
    "id": 1,
@@ -13235,6 +13235,25 @@
      "date": "2026-12-21",
      "ad": "C20_LEITER_DE",
      "text": "C20 v22: all five out, the original frames of B06 and B07 back (Sabine explaining) with their subtitles; the tools.md tip replaced with this rule."
+    }
+   ]
+  },
+  {
+   "id": 509,
+   "stage": "edit",
+   "rule": "Before covering a spot where the lips and voice disagree, measure the mouth against the voice frame by frame on both sides of the editor's time (face-landmark mouth opening against 1/24 s voice level). Cover exactly the frames where the mouth is closed while the voice sounds, or moves without it, with a silent listener's reaction, and bring the speaker back on the first syllable whose lips match. Check every subtitle row's start against the voice onset too: a row shown over a silent action (drinking) reads as the person talking.",
+   "why": "C20 v14 'at 5:29 Maria's speech continues, the lips not in sync': in v16 the reaction cutaway went 2 s too late (over B08's first 2 s). It left Maria's closed mouth on screen during '... ein milder, cremiger Latte' (B07's end) and turned her next on-screen question into a voice-over. The editor (v22): 'začne govorit ampak ne izgovori do konca ko spije kavo in gre kar na VO kar nima smisla'. The row 'Mmm. Er schmeckt ...' also stood 3.5 s over her drinking.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v23: measured mouth 0.02 (closed) against voice -10 to -16 dB at 328.15-329.74 s; B08's mouth opened 0.5 s before its voice (330.08-330.6). Sabine's silent smile now covers 328.13-330.63 s, Maria asks on her own shot from B08 frame 21, both rows start on the first sound."
     }
    ]
   }
