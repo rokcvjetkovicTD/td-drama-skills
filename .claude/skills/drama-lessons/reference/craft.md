@@ -134,8 +134,14 @@ the lens only crops. shot_spec.py does the arithmetic and writes the SETUP lines
 - No extreme close-up or wide; a clip with a CU adds "close-up" to FRAMING's list of sizes. No body-part framing words.
 - Under 35 mm closer than MS bends faces. Indoors, when a size needs more distance than the room has, take a wider lens.
 - A standing person in an MS has the eyes at about 22 percent of the frame height, above the 1:1 crop: frame the
-  standing lead (the after reveal above all) as an MCU, or give the shot 120 to 140 px of headroom with
-  headroom_spans.py before the subtitles; a speaker who half rises needs about 60 px (R25, L358).
+  standing lead (the after reveal above all) as an MCU and write the headroom into the prompt (next line). Never move
+  a shot down afterwards and fill the top: review rejected the blurred band (C20_TRAKTOR_DE, 2026-12-21; R25, L493).
+- HEADROOM block in every prompt with a close or medium shot of a person who speaks or carries the shot, for 9:16, 4:5
+  and 1:1 at once: "The top quarter of the frame shows only <the background>, with clear empty space above her hair.
+  The top of her hair sits a full hand's width below the top edge. Her eyes sit a little above the middle of the frame
+  height. Her chin sits at the middle of the frame. Her whole head stays in the middle of the frame height from the
+  first frame to the last." Eyes at 30 to 45 percent from the top; no tilt that starts on the hands in a close shot;
+  never the words square, crop or safe zone. A shot that still comes out too high is regenerated (L493).
 - Depth of field: wide "deep focus, the room readable"; 40 to 50 mm "background slightly soft"; 65 mm and closer
   "background softly out of focus". Never "creamy bokeh": the room must stay recognisable.
 - The template's LOOK ("shallow depth of field") and FRAMING sizes stay unchanged; shot_spec's SETUP line wins for its

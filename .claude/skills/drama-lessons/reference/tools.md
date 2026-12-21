@@ -213,6 +213,9 @@ Rules live in SKILL.md, not here.
   segments, concat), then burn the subtitles again (subs_tv.py <id> --burn) [L122]
 - A fix on the finished clip also scales and shifts the burned subtitles, which must keep one size and place across
   shots [L122]
+- NOT for a video that goes out (editor, 2026-12-21, L493): Command Center's review rejected a final for the blurred
+  band on top of a moved shot. A face too high for 1:1 is regenerated with the HEADROOM block (craft.md 3); the two
+  lines below describe the old tool, kept for reference frames and tests only.
 - headroom.py <in> <out> <px> moves the picture down (90 px of 854 where eyes at 23 percent cut the head top in 1:1) and
   fills the band with the frame's top rows, stretched and blurred [L253]
 - Only when the top of the frame is out-of-focus background. In a clip, list the shots in tmp/<clip>_headroom.json and
