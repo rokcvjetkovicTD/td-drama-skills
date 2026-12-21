@@ -13539,7 +13539,7 @@
    "rule": "HappyWan cannot start a spoken shot on an exact frame. Extend (reference_task_type extend) refuses any reference_audio, although the schema lists it ('extend only supports reference_video'; the request is refused before generating and has no usage). A first_frame or last_frame cannot be combined with reference_* media (HappyWan and wan3.0-video). wan2.7-i2v takes first_frame + driving_audio, but only at 720P or more, which the 480p rule forbids. Extend without audio would speak in the model's own voice, and the cloud ElevenLabs key has no speech-to-speech permission to turn it into the cast voice. So, to continue a spoken shot from the last frame before a cut: a silent first/last-frame bridge (first_frame = the frame after the cut's last frame, last_frame = the first frame of the lip-synced take, 2 s, audio off) in a pause, then the take. Price a bridge at the output seconds only (2 s = 0.10 USD).",
    "why": "C20 B07_p2: the editor approved an extend with the cleaned voice as Audio 1. HappyWan refused it, so the 5:27 join needed a new plan and a new price.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_LEITER_DE"
    ],
@@ -13549,6 +13549,11 @@
      "date": "2026-12-21",
      "ad": "C20_LEITER_DE",
      "text": "C20 2026-12-21: request f356251b refused with upstream_detail 'extend only supports reference_video'; openapi of wan/happywan, wan/wan3.0-video and wan/wan2.7-i2v read through Command Center the same day."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v29: the silent bridge B07_br (2 s, 49 frames, 0.10 USD) opened on B07 frame 899 and closed on B07_p1 frame 12. Both seams are within the natural frame step, and the speech after it is one shot. A luma lift of 2.0-2.6 percent matched its brightness (tools.md, Edit lists and joins)."
     }
    ]
   },
