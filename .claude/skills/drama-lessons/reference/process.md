@@ -108,6 +108,12 @@ backlight, crossed lines, wrong gaze, a camera moved because the room is small).
   cameras of a conversation on one side of the line, draw a top-down map with the cameras for the editor, then make
   each shot's 9:16 photoreal still with the empty blockout as image 1 and the approved location stills as the look,
   and pass that still as the place of its shot (L439).
+- A later state of the set (the story props moved, a new prop on the table) gets its own empty blockout of the setup
+  without touching the set file: `blender -b blocking/<Lxx>_set.blend --python-expr "..."` moves the props, adds plain
+  boxes for new ones (a dark box for the pouch, a flat disc for a tray), hides the `people` collection, sets 1080x1920
+  and renders `SETUP_<k>` to `locations/<Lxx>_blockout_<k>_<clip>.png`; with people shown the same call writes the
+  `blocking/` view to compare. Then the still as above, its props named on the blockout's shapes ("the dark box",
+  "the round disc") (C20 S20, L524).
 
 ### Live Blender (the `blender` plugin), an extra on top of the script
 The script stays the standard build (R9): it needs no open Blender, and only it makes the checks (WARN lines), the

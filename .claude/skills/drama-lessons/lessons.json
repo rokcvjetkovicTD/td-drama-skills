@@ -1,5 +1,5 @@
 {
- "next_id": 527,
+ "next_id": 528,
  "lessons": [
   {
    "id": 1,
@@ -13674,8 +13674,35 @@
   {
    "id": 526,
    "stage": "tools",
-   "rule": "Check a new ambience bed's loudness after the 80 Hz high-pass before it goes into a review copy (finish_wan.sh now warns under -60 LUFS); for a quiet room whose bed is unusable, lay the clip's own background under the finished voice: Demucs two-stem no_vocals of tmp/iso/<clip>_src.wav, high-passed at 60 Hz, about +2 dB.",
+   "rule": "Check a new ambience bed's loudness after the 80 Hz high-pass before it goes into a review copy (finish_wan.sh now warns under -60 LUFS). For a quiet indoor room do not ask ElevenLabs again: build the bed from the clips' own background (Demucs two-stem no_vocals of tmp/iso/<clip>_src.wav, high-passed at 60 Hz, about +2 dB under the finished voice).",
    "why": "loudnorm gates out everything under -70 LUFS: C20's 'quiet kitchen' bed was -72 dBFS with 78 percent of it a 50 Hz hum, so the S20 review copy stayed 53 percent dead air; with the clip's own background it went to 1 percent, the scoop and stir sounds on their frames.",
+   "status": "candidate",
+   "seen": 2,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S20 (2026-12-21): out/S20_review.mp4 dead air 53 -> 1 percent; sfx/L03_kitchen_evening.mp3 -70.0 LUFS after the high-pass, sfx/L01_street_blue_hour.mp3 -46.5"
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN 2026-12-21: a second ElevenLabs kitchen bed (sfx/L03_kitchen_evening_v2.mp3, 'steady, clearly audible room tone ... fridge, wall clock, boiler') was again 98 percent under 100 Hz and -78 dBFS above 120 Hz, -70.0 LUFS after the high-pass"
+    }
+   ],
+   "history": [
+    "Check a new ambience bed's loudness after the 80 Hz high-pass before it goes into a review copy (finish_wan.sh now warns under -60 LUFS); for a quiet room whose bed is unusable, lay the clip's own background under the finished voice: Demucs two-stem no_vocals of tmp/iso/<clip>_src.wav, high-passed at 60 Hz, about +2 dB."
+   ]
+  },
+  {
+   "id": 527,
+   "stage": "locations",
+   "rule": "Call a handle-free water vessel 'a plain straight-sided glass carafe', never 'a jug', in every Seedream still that shares a frame with the silver cup, and zoom on it before the still is approved; a handle that got in anyway is taken out of the reference still as a local fix (R13), never left for the clip to copy.",
+   "why": "Seedream draws a handle on 'a plain glass jug ... without a handle' whatever the words say: in C20 the kitchen master edit and then the new still from camera A both came with a handled glass pitcher next to where the silver cup stands, which breaks the handle rule and invites a handle on the cup.",
    "status": "candidate",
    "seen": 1,
    "ads": [
@@ -13686,7 +13713,7 @@
     {
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
-     "text": "C20_NEIGHBOUR_EN S20 (2026-12-21): out/S20_review.mp4 dead air 53 -> 1 percent; sfx/L03_kitchen_evening.mp3 -70.0 LUFS after the high-pass, sfx/L01_street_blue_hour.mp3 -46.5"
+     "text": "C20_NEIGHBOUR_EN 2026-12-21: images/still_L03_master_t2.png (L523) and images/still_L03_A_s20_t1.png (15.83 credits), handle removed locally in still_L03_A_s20_t1_fix.png"
     }
    ]
   }
