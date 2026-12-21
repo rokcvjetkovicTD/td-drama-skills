@@ -7,7 +7,7 @@ Prints the clip's words with timestamps (faster-whisper medium), the scene-cut t
 speaker's median pitch and average spectrum in the clip against the same line in scenes/<clip_id>.mp3
 (plan.json line_times). The clip's lines are found by splitting its words in script order by word count.
 A pitch difference above 12 percent or a spectrum match under 0.9 is worth a listen."""
-import json, re, subprocess, sys
+import json, os, re, subprocess, sys
 import numpy as np
 
 clip, cid = sys.argv[1], sys.argv[2]
@@ -43,8 +43,11 @@ def ltas(x, win=1024, hop=256):
 
 from faster_whisper import WhisperModel
 m = WhisperModel('medium', device='cpu', compute_type='int8')
-seg, _ = m.transcribe(pcm(clip), language=plan.get('language', 'de')[:2].lower() if isinstance(plan.get('language'), str) else 'de',
-                      word_timestamps=True)
+# the ad's language: plan.json "language", else project.json "lang" (as subs_tv.py and take_squeak.py), else Whisper
+# detects it. A German default turned an English ad's words into a German translation (C20_GIFTTAG_EN L05b, L05d).
+lang = plan.get('language') if isinstance(plan.get('language'), str) else None
+if not lang and os.path.exists('project.json'): lang = json.load(open('project.json')).get('lang')
+seg, _ = m.transcribe(pcm(clip), language=lang[:2].lower() if lang else None, word_timestamps=True)
 W = [(w.word.strip(), w.start, w.end) for s in seg for w in (s.words or [])]
 print('WORDS:', ' '.join(f"{a}[{b:.2f}-{c:.2f}]" for a, b, c in W))
 cuts = re.findall(r'lavfi\.scd\.time: ([0-9.]+)', subprocess.run(

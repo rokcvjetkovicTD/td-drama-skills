@@ -76,6 +76,10 @@ Rules live in SKILL.md, not here.
 - `comfy.py --dialogue` refuses a line whose file is longer than its end minus its start ('The line by X at 4.3s
   overruns its shot'): set end = start + the file's length rounded up, plus 0.01 s; rounding to the nearest 0.01 s
   can leave it a few samples short (C20_NEIGHBOUR_EN S18, 2026-12-21)
+- The task's kit of 2026-12-21 refuses a HappyWan job without audio, a silent clip too ('manjka Audio 1 za HappyWan';
+  nothing is sent or paid). Give the silent clip its own length of digital silence as Audio 1, with "sound": true, and
+  say in its DIALOGUE block that @audio1 is silence and everyone keeps their lips closed. Same price; the clip came back
+  with closed lips and only its own quiet room sounds, about -43 LUFS (C20_GIFTTAG_EN L05a, 6 s)
 
 ## Higgsfield batches and hf_put.py
 - Long prompts go to Higgsfield without retyping: one requests JSON ({requests:[{index, params}]}) with the exact prompt
@@ -442,6 +446,10 @@ Rules live in SKILL.md, not here.
   and its spectrogram (no sustained horizontal lines) [L461]
 - Before finish_clip, `scripts/take_vs_clip.py <raw clip> <clip_id>` lists the clip's words with times, its cuts and
   each speaker's voice against the take: the fastest way to find a swapped word or a voice that changed.
+- take_vs_clip.py used German when plan.json had no "language", so an English clip came back as a German translation
+  (C20_GIFTTAG_EN L05b and L05d). It now takes plan.json "language", then project.json "lang", else Whisper detects it.
+  A transcript in the wrong language is the recogniser's: check the detected language before calling a clip wrong.
+  auto_swap.py, pace_cutcheck.py, picture_fit.py and subs_fix.py still fix German: on another language set it first.
 - faster_whisper: decode with ffmpeg to 16 kHz mono float32 and pass the numpy array; a file path fails
   ('metadata_errors').
 - Known misreads: "Taille" as "Teil", "Tal", "Talen"; "Halsstrafung" and "Unterlidstrafung" with one f;
