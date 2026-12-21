@@ -1,5 +1,5 @@
 {
- "next_id": 505,
+ "next_id": 506,
  "lessons": [
   {
    "id": 1,
@@ -13129,6 +13129,25 @@
      "date": "2026-12-21",
      "ad": "",
      "text": "retired: merged into reference/benchmark.md (What we do not take) and process.md 7 (time cards)"
+    }
+   ]
+  },
+  {
+   "id": 505,
+   "stage": "scenes",
+   "rule": "A reveal played out in short lines (a question, 'What?', the answer, the reaction, the come-back) is staged as one take of the two people, never as a ping-pong of close-ups: in a 9:16 frame stage them in depth (one half a step nearer the camera, both turned three-quarters to it) so a waist-up two-shot holds both faces, lock the camera and make one slow push-in on the realisation (about 1.3 times over 5 to 7 s), ending on a tighter two-shot, not a close-up. Two people side by side in profile only fit a full shot in 9:16.",
+   "why": "Editor 2026-12-21 on S02-S03 (0:25 to 0:41, 'Your daughter's 64?' to 'Is that your wife at the door?'): '0:39 je čudna kontinuiteta in pretiravanje close upov, tako da spremeni prizor naj ne bo close up v realizaciji da je 64. naj je shot one take'. The benchmark does a realisation the same way (V1: a 9.2 s two-shot with a slow push; V2: a 37 percent push in 5.4 s on the realisation).",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S02-S03 v2: six shots in 16 s (Sarah MCU at 135 mm, James CU, Sarah MS, James CU push-in, James CU laugh, Sarah MCU); Sarah's background switched between the street with the big tree and the street with houses, and the box James holds showed at the bottom of her over-the-shoulder shots as if she held it."
     }
    ]
   }
