@@ -321,6 +321,22 @@ Rules live in SKILL.md, not here.
   it the music ducks under doors, steps, rain and the quiet gasps of a reveal [L373]
 - A silent beat the music should carry (no line, only breaths or murmurs): give it its own section in music_cues.json
   with a negative 'under' and a positive 'gap' [L373]
+- mix_bed.py, mix_cut.py and most loaders here read audio with -ac 1, so their mixes are mono, while the benchmark's
+  music and rooms are wide (process.md 7, Levels, Stereo). For a stereo mix lay the voice as dual mono and the music and
+  room tones in their own stereo (C20_GIFTTAG_EN kitchen-to-mirror v2 measured an L/R correlation of 1.00 for every
+  layer, the benchmark's rest 0.17)
+
+## Measuring a reference's sound (or our own mix)
+- Stems: `python3 -I -m demucs -n htdemucs -o <dir> <wav>` (about 2 min for 3 min of audio on 4 cores); the rest is
+  drums + bass + other, so every number from it is music, effects and rooms together.
+- Momentary loudness every 0.1 s: ffmpeg `ebur128=framelog=info` (framelog=verbose prints nothing at the default log
+  level). Compare the rest with the vocal stem where a line sounds, and in every wordless gap with its level before.
+- Instruments and mood: CLAP zero-shot (laion/larger_clap_music_and_speech; `pip install transformers`, the model comes
+  from huggingface.co) with instrument and mood texts over 10 s windows per section. AST AudioSet tags
+  (MIT/ast-finetuned-audioset-10-10-0.4593) name effects (footsteps, door, knock) but say little more than 'Music' for a
+  score.
+- Key: chroma_cqt of the harmonic part per 5 s against the Krumhansl profiles; one key over a whole act means one cue.
+  Harmony changes: cosine distance of the chroma 2 s before and after each moment.
 
 ## Outside cleaning (Auphonic): layers out and back
 - Hand-over MP3s decode to exactly the video's sample count (frames / 24 x 48000 at 48 kHz): the whole mix, and voices,
