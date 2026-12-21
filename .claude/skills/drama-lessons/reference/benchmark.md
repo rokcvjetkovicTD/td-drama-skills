@@ -47,6 +47,19 @@ demucs stems, EBU loudness, spectrograms and a whisper transcript (sound finding
 | 01:56.8 | Into the expert podcast | The same dip; the music cue changes in the black (01:57.0), the voice leads by 0.3 s |
 | 02:57-03:12.8 | 16 s of cards | Weak: the music stops at 03:11.1 into silence |
 
+V1 sound, measured again 2026-12-21 (C20_GIFTTAG_EN: demucs stems, EBU momentary loudness every 0.1 s, the key per
+5 s from chroma, CLAP and AST tags; "the rest" is music, effects and rooms together):
+- Levels: the voice -18.0 LUFS, the rest -33.6. Where a line sounds the rest sits a median 18.4 dB under it (p10 10.6,
+  p90 25; under 15 dB in 27 percent of the voiced frames, so our 15 dB floor stays stricter). In wordless gaps it rises
+  3 to 10 dB (+6.7 into the first dip, +10.5 under the footsteps at 01:07.3).
+- One cue from 00:00 to 01:56.8, in one key (G major), through the first dip; the piano joins after it. Soft piano in
+  broken chords over a warm string pad (CLAP); the chords move every 2.7 s inside a phrase and are held 5 to 10 s between
+  phrases; no drums and no low pulses; the centroid sits at 240 to 480 Hz, warm, not dark.
+- The podcast cue (C major and A minor) starts in the black about 10 dB lower and climbs 10 dB over its 60 s.
+- Width: the rest is wide (side 1.5 dB under mid, L/R correlation 0.17), the voice mono (0.997).
+- Effects are few and on the picture: the lift buttons (00:32 to 00:35), the bag clasp on the ECU (00:37.7), the
+  footsteps that carry the cut at 01:07.3, one low hit in the first dip's black (00:18.5, energy under 90 Hz).
+
 **V2 pool**
 | Time | What happens | Device |
 |---|---|---|

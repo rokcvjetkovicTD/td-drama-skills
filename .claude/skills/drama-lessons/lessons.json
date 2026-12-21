@@ -1,5 +1,5 @@
 {
- "next_id": 511,
+ "next_id": 512,
  "lessons": [
   {
    "id": 1,
@@ -12564,10 +12564,10 @@
   {
    "id": 479,
    "stage": "edit",
-   "rule": "Sound is designed beat by beat, on purpose: never one mood bed under a whole scene. From the locked picture write a time-coded cue sheet (what the viewer should feel at each beat; then music or a deliberate silence, with its entry and exit; the spot effects on the actions; the room's own texture; the transitions) and show it to the editor before any music or effect is generated. A placeholder tension drone (tension_bed.py) never stays under a review cut outside a tense beat.",
+   "rule": "Sound is designed beat by beat, on purpose, inside one continuous music bed per act (R31): never one unchanging mood drone under a whole scene, and never a new cue on every beat. From the locked picture write a time-coded cue sheet (what the viewer should feel at each beat; the music's swells in the wordless gaps, its holds and its one key change at the turn; the spot effects on the actions; the room's own texture; the transitions) and show it to the editor before any music or effect is generated. A placeholder tension drone (tension_bed.py) never stays under a review cut outside a tense beat.",
    "why": "The editor heard the same ominous drone under every beat of the kitchen-to-mirror sequence, also under the first light of the latte, the hopeful montage and the joy at the mirror, although sound_design.md had planned a piano low point, a curious lift, a hopeful theme and a warm swell, with spot effects on the actions.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -12577,7 +12577,15 @@
      "date": "2026-12-18",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN kitchen v2 to v6 and out/C20_GIFTTAG_EN_kitchen_to_mirror_v1.mp4 (2026-12-18): tension_bed.py shaped by gain only, from the search to the latte; no cupboard, scoop, pour or cup sounds. Editor: 'potrjujem montažo, težave pa vidim v zvoku, ta ominous music ne paše pousod, sound design je zelo pomemben in morava biti extremno premišljena in intencionalna pri glasbi ozadja in zvokih'."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN kitchen-to-mirror v2 followed the old wording literally: 8 music sections in 116 s (sparse low notes, long silences), ducked to a median 28 dB under the voice, mono, a 27 s hole of 17 LU in the montage; the editor rejected it after listening. Measured against benchmark V1 (2026-12-21): one cue in one key for 117 s, 18 dB under the voice, rising 3 to 10 dB in the gaps, wide."
     }
+   ],
+   "history": [
+    "Sound is designed beat by beat, on purpose: never one mood bed under a whole scene. From the locked picture write a time-coded cue sheet (what the viewer should feel at each beat; then music or a deliberate silence, with its entry and exit; the spot effects on the actions; the room's own texture; the transitions) and show it to the editor before any music or effect is generated. A placeholder tension drone (tension_bed.py) never stays under a review cut outside a tense beat."
    ]
   },
   {
@@ -12658,7 +12666,7 @@
    "stage": "edit",
    "rule": "When an ElevenLabs Music composition is laid by its sections (each placed on its beat, silences and hard stops made by muting), duck it under the voice in 50 ms frames (fast down, slow up) about 23 dB under it: a sparse piano's note attacks sit 6 to 9 dB above its section's loudness, so a section set 16 LU under the voice still broke the 15 dB rule in single seconds until it was ducked. This is mixing technique only; whether the music itself is right is the editor's call by ear.",
    "why": "Measured on the kitchen-to-mirror sound pass; the editor rejected that pass's sound after listening, so only the level technique is kept.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -12669,6 +12677,11 @@
      "date": "2026-12-18",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN tmp/mix_K2M.py, 2026-12-18: laid by section loudness alone the worst voiced seconds had the music 1.9 to 3.3 dB over the voice; ducked at 23 dB with the first piano and the strings 2 and 1.5 dB lower, every voiced second had it at least 15.4 dB under."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "",
+     "text": "retired: Superseded by R31 and the benchmark (reference/benchmark.md, V1 measured 2026-12-21): the music bed sits about 20 dB under the voice and is ducked only 1 to 3 dB. Ducking to 23 dB under the voice left the C20_GIFTTAG_EN v2 music at a median 28 dB under the voice, near -60 LUFS under the voice-over, and made it jump up in every gap; the editor rejected that pass."
     }
    ]
   },
@@ -13192,7 +13205,7 @@
    "rule": "A clip that opens exactly on the last frame of the clip before makes a seam, not a cut, and a seam must match to the pixel. A shift of 5 to 10 px at 480p reads as the frame jumping. Measure every such seam (scene_check.py seq now warns above 0.8 % of the width or 1 % of scale). Repair it with join_match.py, or cut the continuing part away so the join becomes a real cut to another setup.",
    "why": "C20 v18 2:55.4: B04a_t3 opened on B03_t3's last frame (Sabine's nod) at scale 1.001 but 10 px to the side (background landmarks). scene_check printed 'centre moved +5 px' without a warning (its limit was 4 % of the width). The editor: 'subtle ampak moteč premik kadra, popravi povezanost'.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_LEITER_DE"
    ],
@@ -13202,6 +13215,11 @@
      "date": "2026-12-21",
      "ad": "C20_LEITER_DE",
      "text": "C20 v20: the 1 s end nod of B03 taken out (silent but for one short hum), Maria's close-up now cuts to Sabine's line; scene_check seq sync 0 ms."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v24-v25: the lip-sync patch B07_p1 cut in after Maria's 'Mmm' from her drinking shot at nearly the same angle and size; the editor: 'kontinuiteta je pokvarjena, po tem ko naredi mmm grdo preskoči kader. Naj bo njen govor kot da je one shot'. join_match.py on the drinking shot's last frame (the patch sat at scale 1.084) held the same framing for 30 frames and eased out by frame 50: one shot from the sip to the end of the question, free."
     }
    ]
   },
@@ -13278,6 +13296,25 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S06_v1 (15 s, 158.25 credits): blocking/L02_setups.json built from L01's 59 street items plus 15 porch and hall items; cameras placed by hand on the west side; P from the path (the approved L02_door still), C from the hall over Sarah's shoulder (L02_street crop: James's house, the red door, the lit tree behind Emma), B over Emma's shoulder (L02_door crop: the hall). Sides, the tray and both backgrounds held; all checks passed."
+    }
+   ]
+  },
+  {
+   "id": 511,
+   "stage": "tools",
+   "rule": "Measure the key of every ElevenLabs Music track before the mix (chroma of the harmonic part per 5 s; the third tells minor from major, e.g. G over G# is E minor, G# over G is E major) and tell the editor the key you got in one line: music_v2_5 followed a named major key, but ignored a named minor key.",
+   "why": "A variant promised as 'sad, then warm' came back warm all through, so the editor's choice between the two variants was not the one he was offered.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-21, music/K2M_v3B.mp3: two chunks asked 'E minor', the third 'moves from E minor to the relative major, G major'; the track came back in E major (G# 0.10 to 0.45 against G 0.04 to 0.07 in the chroma) and then moved to A major. Variant A's 'G major' held in every 5 s window."
     }
    ]
   }
