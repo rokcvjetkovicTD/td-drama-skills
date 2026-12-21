@@ -13509,7 +13509,7 @@
    "stage": "edit",
    "rule": "Measure the sound holes (arc_sheet LEVEL, R50) on the joined cut, not only on each act: an act's held end beat and the next act's establishing beat add up at the join, and the last 10 s window of a single act still holds its last line, so a quiet ending never shows there. At a change of act keep the end beat to the face and the walk-out (team: 1.4 to 2 s for the last clip) and the new place to 1.5 to 2.5 s before its first word, and let the music swell into the dip and the new cue arrive in the black.",
    "why": "Two acts approved one by one met at a 14.5 s stretch without a word, 15.6 LU under the cut, which a viewer hears as the sound dropping out between the acts.",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 1,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -13520,6 +13520,11 @@
      "date": "2026-12-21",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN rough cut v1, 2026-12-21: Act 1 v1 ended with James alone for 9.6 s (its own arc_sheet showed no hole: its last window started at 125 s, inside the last line), the kitchen v5 opened with 4.9 s of search; joined: 126-140 s at 15.6 LU under. v2 (Act 1 to 131.5 s, Act 2 from 2.0 s, the swells +8 and +7 dB) brought it to 7.0 LU."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "",
+     "text": "editor: Obdrži v2 (editor 2026-12-21: rough cut v2, with the act change trimmed and the music swelling into the dip, kept over the untouched v1)"
     }
    ]
   }
