@@ -12982,10 +12982,11 @@
    "stage": "prompts",
    "rule": "The HEADROOM block in words is enough for a close shot (MCU of a seated or standing person: eyes moved from 7-24 percent to 27-35 percent on the first take), but not for a medium shot of a standing person who holds a product: there HappyWan keeps the head at the top (eyes 22-24 percent, 1-2 points lower than without the block). Measure the eyes of every new shot with the 1:1 line before calling it fixed, and plan such product shots from the start as an MCU plus a separate product insert, or give the shot a first frame that already has the wanted framing.",
    "why": "Words about empty space above the hair do not move a waist-up composition; the model fills the lower frame with the product and the table.",
-   "status": "candidate",
-   "seen": 3,
+   "status": "confirmed",
+   "seen": 4,
    "ads": [
-    "C20_TRAKTOR_DE"
+    "C20_TRAKTOR_DE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-21",
    "evidence": [
@@ -13003,6 +13004,11 @@
      "date": "2026-12-21",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S11_p4_t1 (2026-12-21): the third take of the pouch shot, written like the successful S12_p2 (first-frame reference, 'the table top is below the frame', the reference that shows the table re-labelled as 'used for her place and jumper only', the pouch kept in her hands to the cut instead of set down on the table), gave eyes at 24 to 26 percent while speaking and 1:1 PASS with no move; the two takes that still asked for the table and the cups in the picture stayed at 21 to 25 percent."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN L05d_t1 (2026-12-21): SETUP F, a 50 mm medium shot of James rising from his chair and saying his line standing, with the full FRAMING block (top quarter only room, hair a hand's width below the top, eyes a little above the middle): standing, his eyes sat at 20 percent and his chin at 33 percent for 2.8 s of his line, outside 1:1 (crop_check OUTSIDE CROP 1.1-3.9 s). The seated singles of the same clip (Margaret, Sarah, James MCU) landed fine. A rise into a standing medium shot needs the MCU plan or a frame of the end framing, as the lesson says."
     }
    ]
   },

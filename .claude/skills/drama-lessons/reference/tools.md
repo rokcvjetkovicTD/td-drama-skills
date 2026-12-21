@@ -115,6 +115,10 @@ Rules live in SKILL.md, not here.
   wide shot (r under 0.4 even on approved clips). The script prints a DTW of the two lines: when the patch pauses where
   the clip does not (S01p_v2: 3.87 s offset for 'whoa, whoa, whoa', 3.72 s for 'don't move'), pass the offsets as
   --warp anchors with a ramp of at least 0.6 s where nobody moves much (C20_NEIGHBOUR_EN S01p, 2026-12-21)
+- A silent clip (first line 0) made before 2026-12-21 carries a 58 ms jump in its sound's time stamps (loudnorm) and a
+  96 kHz AAC: scene_check.py seq then played every later clip 58 ms ahead of its picture. Finish it again: the script
+  now rebuilds the time stamps (asetpts) and writes 48 kHz. Look for the jump with ffprobe frame=pts_time,nb_samples
+  (C20_GIFTTAG_EN L05a)
 
 ## Voice-over: picture_fit.py --vo and vo_block.py
 - picture_fit.py --vo lays the take on a clip with no mouth on screen (R27) and takes each line from its spoken words
