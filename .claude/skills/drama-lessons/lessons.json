@@ -13143,7 +13143,7 @@
    "rule": "A reveal played out in short lines (a question, 'What?', the answer, the reaction, the come-back) is staged as one take of the two people, never as a ping-pong of close-ups: in a 9:16 frame stage them in depth (one half a step nearer the camera, both turned three-quarters to it) so a waist-up two-shot holds both faces, lock the camera and make one slow push-in on the realisation (about 1.3 times over 5 to 7 s), ending on a tighter two-shot, not a close-up. Two people side by side in profile only fit a full shot in 9:16.",
    "why": "Editor 2026-12-21 on S02-S03 (0:25 to 0:41, 'Your daughter's 64?' to 'Is that your wife at the door?'): '0:39 je čudna kontinuiteta in pretiravanje close upov, tako da spremeni prizor naj ne bo close up v realizaciji da je 64. naj je shot one take'. The benchmark does a realisation the same way (V1: a 9.2 s two-shot with a slow push; V2: a 37 percent push in 5.4 s on the realisation).",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -13153,6 +13153,11 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S02-S03 v2: six shots in 16 s (Sarah MCU at 135 mm, James CU, Sarah MS, James CU push-in, James CU laugh, Sarah MCU); Sarah's background switched between the street with the big tree and the street with houses, and the box James holds showed at the bottom of her over-the-shoulder shots as if she held it."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S02b_v1, 2026-12-21 (16 s, 168.8 credits): one take of lines 7 to 12 in a depth two-shot (SETUP W, 35 mm, camera on the road side about 75 degrees off their line, both turned three-quarters to the camera), one slow push from about 5 to 10.5 s; both faces readable the whole take, no cut, the box held. HappyWan shortened the planned 2.6 s silence after 'I'm sixty-four' to 2.0 s and put the background down the street (the lit Christmas tree, a red door) instead of the porch of the reference."
     }
    ]
   },
