@@ -1,5 +1,5 @@
 {
- "next_id": 510,
+ "next_id": 511,
  "lessons": [
   {
    "id": 1,
@@ -12564,10 +12564,10 @@
   {
    "id": 479,
    "stage": "edit",
-   "rule": "Sound is designed beat by beat, on purpose: never one mood bed under a whole scene. From the locked picture write a time-coded cue sheet (what the viewer should feel at each beat; then music or a deliberate silence, with its entry and exit; the spot effects on the actions; the room's own texture; the transitions) and show it to the editor before any music or effect is generated. A placeholder tension drone (tension_bed.py) never stays under a review cut outside a tense beat.",
+   "rule": "Sound is designed beat by beat, on purpose, inside one continuous music bed per act (R31): never one unchanging mood drone under a whole scene, and never a new cue on every beat. From the locked picture write a time-coded cue sheet (what the viewer should feel at each beat; the music's swells in the wordless gaps, its holds and its one key change at the turn; the spot effects on the actions; the room's own texture; the transitions) and show it to the editor before any music or effect is generated. A placeholder tension drone (tension_bed.py) never stays under a review cut outside a tense beat.",
    "why": "The editor heard the same ominous drone under every beat of the kitchen-to-mirror sequence, also under the first light of the latte, the hopeful montage and the joy at the mirror, although sound_design.md had planned a piano low point, a curious lift, a hopeful theme and a warm swell, with spot effects on the actions.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -12577,7 +12577,15 @@
      "date": "2026-12-18",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN kitchen v2 to v6 and out/C20_GIFTTAG_EN_kitchen_to_mirror_v1.mp4 (2026-12-18): tension_bed.py shaped by gain only, from the search to the latte; no cupboard, scoop, pour or cup sounds. Editor: 'potrjujem montažo, težave pa vidim v zvoku, ta ominous music ne paše pousod, sound design je zelo pomemben in morava biti extremno premišljena in intencionalna pri glasbi ozadja in zvokih'."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN kitchen-to-mirror v2 followed the old wording literally: 8 music sections in 116 s (sparse low notes, long silences), ducked to a median 28 dB under the voice, mono, a 27 s hole of 17 LU in the montage; the editor rejected it after listening. Measured against benchmark V1 (2026-12-21): one cue in one key for 117 s, 18 dB under the voice, rising 3 to 10 dB in the gaps, wide."
     }
+   ],
+   "history": [
+    "Sound is designed beat by beat, on purpose: never one mood bed under a whole scene. From the locked picture write a time-coded cue sheet (what the viewer should feel at each beat; then music or a deliberate silence, with its entry and exit; the spot effects on the actions; the room's own texture; the transitions) and show it to the editor before any music or effect is generated. A placeholder tension drone (tension_bed.py) never stays under a review cut outside a tense beat."
    ]
   },
   {
@@ -12658,7 +12666,7 @@
    "stage": "edit",
    "rule": "When an ElevenLabs Music composition is laid by its sections (each placed on its beat, silences and hard stops made by muting), duck it under the voice in 50 ms frames (fast down, slow up) about 23 dB under it: a sparse piano's note attacks sit 6 to 9 dB above its section's loudness, so a section set 16 LU under the voice still broke the 15 dB rule in single seconds until it was ducked. This is mixing technique only; whether the music itself is right is the editor's call by ear.",
    "why": "Measured on the kitchen-to-mirror sound pass; the editor rejected that pass's sound after listening, so only the level technique is kept.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -12669,6 +12677,11 @@
      "date": "2026-12-18",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN tmp/mix_K2M.py, 2026-12-18: laid by section loudness alone the worst voiced seconds had the music 1.9 to 3.3 dB over the voice; ducked at 23 dB with the first piano and the strings 2 and 1.5 dB lower, every voiced second had it at least 15.4 dB under."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "",
+     "text": "retired: Superseded by R31 and the benchmark (reference/benchmark.md, V1 measured 2026-12-21): the music bed sits about 20 dB under the voice and is ducked only 1 to 3 dB. Ducking to 23 dB under the voice left the C20_GIFTTAG_EN v2 music at a median 28 dB under the voice, near -60 LUFS under the voice-over, and made it jump up in every gap; the editor rejected that pass."
     }
    ]
   },
@@ -13264,6 +13277,25 @@
      "date": "2026-12-21",
      "ad": "C20_LEITER_DE",
      "text": "C20 v23: measured mouth 0.02 (closed) against voice -10 to -16 dB at 328.15-329.74 s; B08's mouth opened 0.5 s before its voice (330.08-330.6). Sabine's silent smile now covers 328.13-330.63 s, Maria asks on her own shot from B08 frame 21, both rows start on the first sound."
+    }
+   ]
+  },
+  {
+   "id": 510,
+   "stage": "scenes",
+   "rule": "A doorway conversation (the host in her open doorway, the visitor at the top of the steps) is planned on the earlier location's set: build the porch on the street set already approved, so what stands behind each person matches the earlier scene. Keep every camera on one side of the line: the wide from the garden path, the host's over-the-shoulder single from the path side, and the visitor's single from inside the hall over the host's shoulder, looking out at the street. The approved stills of the place (the porch from the path, the street from the doorway) then serve as the references and the crops behind each person, so no new stills are needed.",
+   "why": "Editor 2026-12-21 on the porch pilot S06: 'Pilot S06 OK' (after 'Načrt L02 OK'). Building the porch on its own would have put a different street behind Emma than the one seen in L01.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S06_v1 (15 s, 158.25 credits): blocking/L02_setups.json built from L01's 59 street items plus 15 porch and hall items; cameras placed by hand on the west side; P from the path (the approved L02_door still), C from the hall over Sarah's shoulder (L02_street crop: James's house, the red door, the lit tree behind Emma), B over Emma's shoulder (L02_door crop: the hall). Sides, the tray and both backgrounds held; all checks passed."
     }
    ]
   }
