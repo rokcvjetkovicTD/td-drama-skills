@@ -366,6 +366,7 @@ visible actions in order.
 | The attacker | one corner of the mouth lifts; a slow look down and up; a cold half smile |
 | The attacker after the hit (contrast) | a satisfied little nod; he leans back; she looks at her nails, bored; a smirk to the third person |
 | Triumph | her eyes shine; a smile breaks; she stands taller |
+| Moved (a listener at another's pain) | her face goes serious and still; her mouth relaxed and level, lips gently closed, the corners slightly down; her brows lift a little at the inner ends; her gaze softens with sadness; she swallows. No smile (editor, L513): never "eyes shine", "warm", "kind" or "soft with compassion" here |
 
 Hands that hold something (a tray, a box, a baby) make no gestures in that shot: both hands stay on the object, and a
 list or an emphasis is carried by the voice and the face (a small nod per item); for a listing line prefer an MCU with
