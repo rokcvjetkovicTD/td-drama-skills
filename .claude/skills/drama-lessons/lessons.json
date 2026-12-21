@@ -1,5 +1,5 @@
 {
- "next_id": 529,
+ "next_id": 530,
  "lessons": [
   {
    "id": 1,
@@ -13740,6 +13740,25 @@
   },
   {
    "id": 528,
+   "stage": "edit",
+   "rule": "Never build a new version of the cut by re-encoding the previous version's whole file: every pass at libx264 crf 15 strengthens the 8x8 block edges, which show as faint horizontal lines across smooth walls, sky and skin once the 480p picture is enlarged. Keep one lossless master of the picture (libx264 -qp 0 or FFV1) and make every picture change on it. Encode the review copy from the master once, and copy the video stream in audio-only versions (mix_bed.py already copies). Measure it: row and column steps at multiples of 8 against the others, above the subtitle band; the source clips sit at 1.03-1.05.",
+   "why": "The editor asked whether the horizontal lines across the picture were their screen. They were not: about 10 full re-encodes since v16 had made the block edges about 10 percent stronger.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v1-v13 (cut assembled fresh from the clips): 1.04-1.05. v16 1.056, v19 1.076, v22 1.090, v25 1.112, v28 1.135, v31 1.146 rows / 1.123 columns; clips/B07 1.029, raw/B07_t1 1.051. idet: progressive. No fixed full-width line apart from the subtitles."
+    }
+   ]
+  },
+  {
+   "id": 529,
    "stage": "prompts",
    "rule": "Give a 4 s insert at most three hand actions; a preparation with five (scoop, tip, lift the jug, pour, set it down, stir, lay the scoop down) needs 5 s or two inserts with a cut between them.",
    "why": "HappyWan fitted the five actions of C20 S20pD into 4 s by skipping time inside the locked shot: the camera stayed put (scale 1.000, 0 px), but the hands jumped in one frame from setting the jug down to stirring, a visible pop at 2.375 s.",
