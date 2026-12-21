@@ -307,6 +307,16 @@ Rules live in SKILL.md, not here.
   use 1 percent of scale and 0.8 percent of the width (S08 after the repair: 0.998, 1.007, 1.001 at frames 3, 8, 16)
 - preflight.py reads single-letter setup names only (SETUP W, not W6): name a new setup with a free letter of the
   location, or every row warns 'names no SETUP' (C20_NEIGHBOUR_EN, 2026-12-21)
+- When join_match is not enough (the editor still sees the jump; C20 5:27: pose and framing 8 percent apart), put a silent
+  HappyWan first/last-frame bridge in a pause (L520). Set first_frame to the frame after the last one shown and last_frame
+  to the first frame of the next take, with 2 s, audio off, both as data: PNG at 480x854, and ratio 9:16. Then continue
+  the take from the frame after its matched one, unscaled.
+- C20 B07_br (49 frames): seams within the natural frame step (3.9 and 3.0), aligned to 0.2 px, but 2-3 luma levels
+  darker than both neighbours. Lift it in the same ffmpeg chain as the cut, with
+  `geq=lum='(lum(X,Y)-16)*(g0+(g1-g0)*N/(n-1))+16':cb='cb(X,Y)':cr='cr(X,Y)'`, where g0 and g1 come from the Y-plane
+  means of both seams. An RGB round trip through numpy and libx264 left a -1.8 level offset, even with BT.709 tags.
+- Put the speaker's cut-off last sound back from the cleaned voice before the patch (C20: the 'Mmh' tail from
+  voice_v20). Split a subtitle row that would stand over the silent bridge (L509).
 
 ## Pace pass: pace_scan.py and pace_cutcheck.py
 - Where speech is: the recogniser's words on the un-subtitled file stretched to the end of their loud run, plus the

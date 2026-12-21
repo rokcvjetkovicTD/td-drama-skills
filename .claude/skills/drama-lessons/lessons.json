@@ -1,5 +1,5 @@
 {
- "next_id": 520,
+ "next_id": 522,
  "lessons": [
   {
    "id": 1,
@@ -13372,7 +13372,7 @@
    "rule": "On HappyWan a push-in row starts pushing at its first frame, whatever later start the row names: put the cut where the push should begin (a static setup up to the motivation, then the push setup's row), keep the push row short, and name its end size with the HEADROOM words ('ends on a medium close-up, head and shoulders, the top of the hair a hand's width below the top edge').",
    "why": "A long push row overshoots: it pushes at once, holds, then pushes again near the written time, and ends far tighter than written; a CU where an MCU was promised to the editor.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -13382,6 +13382,11 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S12, SETUP E row 00.00-14.30 written 'The camera holds until 07.00, then glides slowly forward to a tighter medium close-up and holds from 11.50': measured scale 1.00 to 0.78 at 0-4 s, held, 0.77 to 0.67 at 9-12 s (1.5 times tighter, an MS became a CU with the top of the head cut). The 2 s push row of SETUP E in S10 behaved."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S13 (E row 8.20-16.00, 7.8 s) and S15 (E row 6.00-10.40) written 'The camera glides slowly forward, about one tenth closer, and ends on a medium close-up, head and shoulders, the top of the hair a hand's width below the top edge': both ended on an MCU as written (S13 from MS to MCU, about 1.3 times); S16's 1.9 s E row on 'Coffee?' too."
     }
    ]
   },
@@ -13533,6 +13538,49 @@
      "date": "2026-12-21",
      "ad": "",
      "text": "editor: Obdrži v2 (editor 2026-12-21: rough cut v2, with the act change trimmed and the music swelling into the dip, kept over the untouched v1)"
+    }
+   ]
+  },
+  {
+   "id": 520,
+   "stage": "tools",
+   "rule": "HappyWan cannot start a spoken shot on an exact frame. Extend (reference_task_type extend) refuses any reference_audio, although the schema lists it ('extend only supports reference_video'; the request is refused before generating and has no usage). A first_frame or last_frame cannot be combined with reference_* media (HappyWan and wan3.0-video). wan2.7-i2v takes first_frame + driving_audio, but only at 720P or more, which the 480p rule forbids. Extend without audio would speak in the model's own voice, and the cloud ElevenLabs key has no speech-to-speech permission to turn it into the cast voice. So, to continue a spoken shot from the last frame before a cut: a silent first/last-frame bridge (first_frame = the frame after the cut's last frame, last_frame = the first frame of the lip-synced take, 2 s, audio off) in a pause, then the take. Price a bridge at the output seconds only (2 s = 0.10 USD).",
+   "why": "C20 B07_p2: the editor approved an extend with the cleaned voice as Audio 1. HappyWan refused it, so the 5:27 join needed a new plan and a new price.",
+   "status": "candidate",
+   "seen": 2,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 2026-12-21: request f356251b refused with upstream_detail 'extend only supports reference_video'; openapi of wan/happywan, wan/wan3.0-video and wan/wan2.7-i2v read through Command Center the same day."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v29: the silent bridge B07_br (2 s, 49 frames, 0.10 USD) opened on B07 frame 899 and closed on B07_p1 frame 12. Both seams are within the natural frame step, and the speech after it is one shot. A luma lift of 2.0-2.6 percent matched its brightness (tools.md, Edit lists and joins)."
+    }
+   ]
+  },
+  {
+   "id": 521,
+   "stage": "prompts",
+   "rule": "List each background plate right after the character sheets and before any place still seen from another angle (a side view of the porch for a two-shot): the plate a person's shots use should be @image3 or @image4, the other place stills after it.",
+   "why": "The street behind Emma lost its landmarks (James's red door and the lit tree with the ladder) in the one clip where the side view of the porch came before the street plate; with the street plate back as @image3 the landmarks returned.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S13: refs Emma, Sarah, @image3 the porch from the side (W still), @image4 the street plate, @image5 the hall plate: Emma's C and E shots showed a dark hedge and distant windows instead of James's house. S15-S18 with the street plate as @image3 and the side still later (S16 @image6, S17 @image6): the red door and the lit tree behind Emma in every C shot, as in S09-S12."
     }
    ]
   }
