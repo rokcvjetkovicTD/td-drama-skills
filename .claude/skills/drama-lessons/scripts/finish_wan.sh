@@ -17,7 +17,10 @@
 # The run ends with scene_check.py clip: length and end beat, first and last shot, speech naturalness, dead air.
 # usage (from the ad folder):
 #   finish_wan.sh <clip_id> <raw.mp4> <first_line> <last_line> <tail_s|full> [<ambience.mp3> [under_dB, default 22]] [-- --mute a-b ...]
-# A clip without speech (first_line 0): the picture with the ambience alone (or silence) as clips/<clip_id>.mp4.
+# A clip without speech (first_line 0): the picture with the ambience alone (or silence) as clips/<clip_id>.mp4, at
+# 48 kHz and with its sound timestamps rebuilt after loudnorm (asetpts): loudnorm left a 58 ms jump in the time stamps
+# at about 3.2 s, and scene_check.py seq then played every later clip 58 ms ahead of its picture (C20_GIFTTAG_EN
+# L05a, 2026-12-21); without aresample, loudnorm's 192 kHz also made a 96 kHz AAC.
 set -e
 S="$(cd "$(dirname "$0")" && pwd)"; T="$S/../../drama-ad/scripts"
 c=$1; raw=$2; a=$3; b=$4; tail=$5; shift 5
@@ -47,11 +50,13 @@ D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$raw")
 F='W0000\|I0000\|INFO\|WARNING\|Warning\|HF Hub\|Exception ignored\|Traceback\|File "\|TypeError\|AttributeError\|^ *\^'
 if [ "$a" = "0" ]; then
   if [ -n "$amb" ]; then
-    ffmpeg -nostdin -v error -y -i "$raw" -stream_loop -1 -i "$amb" -filter_complex "[1:a]atrim=0:$D,loudnorm=I=-30:TP=-3:LRA=7,afade=t=in:d=0.3[a]" -map 0:v -map "[a]" -c:v libx264 -crf 17 -c:a aac -b:a 256k -t "$D" "clips/$c.mp4"
+    ffmpeg -nostdin -v error -y -i "$raw" -stream_loop -1 -i "$amb" -filter_complex "[1:a]atrim=0:$D,loudnorm=I=-30:TP=-3:LRA=7,asetpts=N/SR/TB,afade=t=in:d=0.3,aresample=48000[a]" -map 0:v -map "[a]" -c:v libx264 -crf 17 -c:a aac -b:a 256k -t "$D" "clips/$c.mp4"
   else
     ffmpeg -nostdin -v error -y -i "$raw" -f lavfi -i "anoisesrc=color=white:amplitude=0.00003:sample_rate=48000" -map 0:v -map 1:a -c:v libx264 -crf 17 -c:a aac -b:a 128k -t "$D" "clips/$c.mp4"
   fi
   echo "clips/$c.mp4: $D s, silent clip (ambience: ${amb:-none})"
+  # the clip already carries its bed: the same file is its review copy, so scene_check.py seq does not play it as dry
+  [ -n "$amb" ] && cp "clips/$c.mp4" "out/${c}_review.mp4"
   python3 "$T/crop_check.py" "clips/$c.mp4" 1:1 < /dev/null 2>&1 | grep -E "PASS|FAIL|OUTSIDE" || true
   exit 0
 fi
