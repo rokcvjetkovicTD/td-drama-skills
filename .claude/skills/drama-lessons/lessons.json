@@ -1,5 +1,5 @@
 {
- "next_id": 508,
+ "next_id": 509,
  "lessons": [
   {
    "id": 1,
@@ -13196,6 +13196,25 @@
      "date": "2026-12-21",
      "ad": "C20_LEITER_DE",
      "text": "C20 v20: Maria's close-up (B) runs to 2:44.6 and the street photo starts there (85 frames, the same 0.0015 per frame push-in, built from refs/INS_streetphoto_lastyear.png); the wider Maria (F) comes back on 'Weihnachtsfoto'."
+    }
+   ]
+  },
+  {
+   "id": 508,
+   "stage": "edit",
+   "rule": "Never paint a graphic effect on a person (a coloured glow, highlight, tint or drawn overlay on the face or body) to show a mechanism such as water under the skin. It is not realistic and not the TV-series look. A mechanism is shown only with real footage: the speaker explaining, the person's own close-up in natural light, or a real prop insert.",
+   "why": "C20 had five cut-ins (since v2, from a tools.md tip) with a light-blue glow painted under Maria's eyes and chin, in the kitchen at 4:18, 4:32, 4:38, 4:58 and 5:17. The editor: 'nevem od kod ta barvni moder efekt na podočnjake in podbradek, to ni realistično serija still. tega se nesme počet'.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v22: all five out, the original frames of B06 and B07 back (Sabine explaining) with their subtitles; the tools.md tip replaced with this rule."
     }
    ]
   }

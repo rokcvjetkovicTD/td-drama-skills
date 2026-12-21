@@ -257,10 +257,10 @@ Rules live in SKILL.md, not here.
 - An overlay or insert laid with ffmpeg sits on the 24 fps grid: start at a whole frame (k/24), end exactly on the
   clip's own shot change (hold the last frame with tpad clone), then flash_check.py on the clip [L386]
 - Every gap between an insert and a cut leaves a 1 to 11 frame flash, found otherwise only after a full rebuild [L386]
-- Animated mechanism cut-ins (water under the skin, draining away) can be made free: a still of the approved face,
-  landmarks from drama-ad's face model, soft light-blue glow blobs screen-blended, a slow shimmer [L385]
-- A slow push-in, 2.4 to 3 s per insert, laid as cutaways on the clean clip before finish_clip.sh so the subtitles stay
-  on top. Opaque white or saturated glow reads as make-up or a bruise [L385]
+- Never paint an effect on a person: no glow, highlight, tint or drawn overlay on a face or body to show water under
+  the skin or any other mechanism. The editor rejected the light-blue glow cut-ins this file once described (C20,
+  2026-12-21: 'to ni realistično serija still, tega se nesme počet'). Show a mechanism with real footage: the speaker
+  explaining, the person's own close-up in natural light, a real prop insert [L508, replaces L385]
 
 ## Edit lists and joins: assemble_sync.py, roughcut.py, scene_check.py seq, join_match.py
 - Write edit-list in and out times as math.floor(frames/24*1e5)/1e5, never round(x, 4): round(235/24, 4) = 9.7917 makes
