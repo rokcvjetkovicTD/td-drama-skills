@@ -1,5 +1,5 @@
 {
- "next_id": 512,
+ "next_id": 513,
  "lessons": [
   {
    "id": 1,
@@ -13315,6 +13315,25 @@
      "date": "2026-12-21",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-21, music/K2M_v3B.mp3: two chunks asked 'E minor', the third 'moves from E minor to the relative major, G major'; the track came back in E major (G# 0.10 to 0.45 against G 0.04 to 0.07 in the chroma) and then moved to A major. Variant A's 'G major' held in every 5 s window."
+    }
+   ]
+  },
+  {
+   "id": 512,
+   "stage": "prompts",
+   "rule": "On HappyWan a push-in row starts pushing at its first frame, whatever later start the row names: put the cut where the push should begin (a static setup up to the motivation, then the push setup's row), keep the push row short, and name its end size with the HEADROOM words ('ends on a medium close-up, head and shoulders, the top of the hair a hand's width below the top edge').",
+   "why": "A long push row overshoots: it pushes at once, holds, then pushes again near the written time, and ends far tighter than written; a CU where an MCU was promised to the editor.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S12, SETUP E row 00.00-14.30 written 'The camera holds until 07.00, then glides slowly forward to a tighter medium close-up and holds from 11.50': measured scale 1.00 to 0.78 at 0-4 s, held, 0.77 to 0.67 at 9-12 s (1.5 times tighter, an MS became a CU with the top of the head cut). The 2 s push row of SETUP E in S10 behaved."
     }
    ]
   }
