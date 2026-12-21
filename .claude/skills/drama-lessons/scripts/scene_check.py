@@ -345,7 +345,8 @@ def frame_join(a, b, fa, fb, t):
         return
     s, tx, ty = r; dx, dy = (s - 1) * w / 2 + tx, (s - 1) * h / 2 + ty
     print(f"frame {a} -> {b}: {b} opens at scale {s:.3f} of {a}'s last frame, centre moved {dx:+.0f}, {dy:+.0f} px")
-    if abs(s - 1) > 0.05 or max(abs(dx), abs(dy)) > 0.04 * w:
+    # a near-match seam shows small shifts: 5 to 10 px at 480 wide read as the frame jumping (C20_LEITER_DE v18 2:55.4, editor)
+    if abs(s - 1) > 0.01 or max(abs(dx), abs(dy)) > 0.008 * w:
         W("frame", f"{t:.1f} s {a} -> {b}: {b} opens at {s:.2f} times the framing of {a}'s last frame: two takes, not one shot."
                    f" join_match.py <{a}'s raw> <{b}'s raw> raw/{b}_jm.mp4, then finish_wan.sh on it (L488)")
 
