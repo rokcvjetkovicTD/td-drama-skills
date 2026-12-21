@@ -243,6 +243,12 @@ Rules live in SKILL.md, not here.
   band across a finger: fill along it from the skin on both sides; a streak: local median [L331]
 - A small light the model added beside a prop: follow its bright core from a known frame (brightest pixel in a 6 px
   window) and inpaint a 20 px disc cut off on the prop's side; a colour mask smudges the prop's edge [L426]
+- An object that stands wrong in a corner of a locked-off shot, with nobody passing through it (S01p: a gate leaf
+  floating at the frame edge): take the median of the shot's frames as a clean plate of the corner, copy the missing
+  part from the same frame (the right gatepost, scaled x1.4 for being nearer the camera), and lay it with a soft
+  alpha over every frame of the shot; check that the corner under it changes by under about 8 levels. Removing the
+  object instead (cv2 Telea, xphoto FSR and ShiftMap) left smears and colour blocks at 480p (C20_NEIGHBOUR_EN,
+  2026-12-21)
 
 ## Overlays and inserts in the edit
 - An overlay or insert laid with ffmpeg sits on the 24 fps grid: start at a whole frame (k/24), end exactly on the

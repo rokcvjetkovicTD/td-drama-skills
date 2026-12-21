@@ -1,5 +1,5 @@
 {
- "next_id": 496,
+ "next_id": 497,
  "lessons": [
   {
    "id": 1,
@@ -12915,6 +12915,25 @@
      "date": "2026-12-21",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE, 2026-12-21, four patches with the same HEADROOM block: S23_p1 (seated MCU) eyes 27-35 percent, S18_p1 (MCU) 30-32 percent, S11_p2 (medium, pouch in hands) 22-23 percent, S12_p1 (medium, cup in hands) 21-26 percent; the 1:1 crop starts at 21.9 percent."
+    }
+   ]
+  },
+  {
+   "id": 496,
+   "stage": "locations",
+   "rule": "When an image edit opens a gate, a door or a window, name what it hangs on and where: 'the gate leaf hangs on its black hinge post at the left, swung fully open against the wall'. 'Swung fully back against the wall' alone gave a leaf standing free at the frame edge, the video model kept it so for the whole shot, and the editor saw it at once.",
+   "why": "Editor 2026-12-21 on the S01 R patch: 'vratca niso povezana z levo stranjo, lebdijo kar na svojem, to je še edini popravek'.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S01p: Seedream edit of the S01 frame at 4.25 s ('its leaf swung fully back against the wall') left the black gate leaf at the left edge with no post; both HappyWan patches kept it. Repaired free: a left gatepost copied from the right post of the same frame (x1.4 for being nearer), laid over every frame of the locked-off shot."
     }
    ]
   }
