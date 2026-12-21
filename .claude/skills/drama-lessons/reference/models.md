@@ -96,6 +96,7 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   line late in a clip loses that lag ('He's always on the ladder.' 1.93 to 1.14 s, 'Unfortunately, that's me.' x0.66),
   while the first line of a clip and long lines keep their pace (x0.89 to 0.94). A row starting well before the line
   did not help (S10 line 39 still started 1.1 s late). Untested: put a short hit line first in its clip.
+  The editor heard both rushed lines (x0.59, x0.66) on the finished chain and kept them (2026-12-21).
 - Spoken lines stayed within 4 to 9 percent of the take's pitch. [L284, L365, L303]
 
 ### Timing
