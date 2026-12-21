@@ -73,6 +73,9 @@ Rules live in SKILL.md, not here.
   first: an old key once lacked the permissions (models.md 3) [L19]
 - Wait for a background router batch on its PID (`$!`) or the "Project total so far" log line, never `pgrep -f` on
   the batch file name (the loop matches itself).
+- `comfy.py --dialogue` refuses a line whose file is longer than its end minus its start ('The line by X at 4.3s
+  overruns its shot'): set end = start + the file's length rounded up, plus 0.01 s; rounding to the nearest 0.01 s
+  can leave it a few samples short (C20_NEIGHBOUR_EN S18, 2026-12-21)
 
 ## Higgsfield batches and hf_put.py
 - Long prompts go to Higgsfield without retyping: one requests JSON ({requests:[{index, params}]}) with the exact prompt
