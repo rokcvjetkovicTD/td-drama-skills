@@ -289,6 +289,9 @@ Rules live in SKILL.md, not here.
   `join_match.py raw/<prev>.mp4 raw/<next>.mp4 raw/<next>_jm.mp4` (the previous raw when it is finished to its end), then
   finish_wan.sh on raw/<next>_jm.mp4 (the cached isolation is reused) and the sequence again; over 1.8 times, or no
   matching view, generate again [L488]
+- A small jump counts too: S08 opened at 1.024 of S07's last frame and 12 px off, a visible bump at 480p. join_match.py
+  used to leave anything within 3 percent alone while the sequence check warned from 1 percent; since 2026-12-21 both
+  use 1 percent of scale and 0.8 percent of the width (S08 after the repair: 0.998, 1.007, 1.001 at frames 3, 8, 16)
 - preflight.py reads single-letter setup names only (SETUP W, not W6): name a new setup with a free letter of the
   location, or every row warns 'names no SETUP' (C20_NEIGHBOUR_EN, 2026-12-21)
 
