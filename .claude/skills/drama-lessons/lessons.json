@@ -12772,7 +12772,7 @@
    "rule": "A mute inside a phrase is heard as the voice cutting out. Mute a doubled word or syllable only where the speaker pauses anyway (a doubled word at a line's start, before a breath). A doubled syllable inside a phrase comes out of voice and picture by the same whole frames, under a 0.7 to 1.2 s cutaway that shows what the words name: keep the word's first complete pass and the next word's onset (take that onset from the unmuted isolation, tmp/iso/<clip>_iso.mp3, when the mute took it), then transcribe the join again.",
    "why": "The editor heard the C20 mute as a break ('Glas se tam za trenutek prekine'): HappyWan said 'Leiter-leiter gefallen', the mute left 0.24 s of digital silence between 'Leiter' and 'gefallen' and took most of 'ge'; the cleaning pass kept the hole.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_LEITER_DE"
    ],
@@ -12782,6 +12782,11 @@
      "date": "2026-12-18",
      "ad": "C20_LEITER_DE",
      "text": "C20 v16 2:23.7: hole 143.725-143.968 s; v17: 8 frames out of voice and picture under a 25-frame flash of the ladder slip on 'Leiter', 'ge' back from B03_t2_iso.mp3; transcription 'von der Leiter gefallen wäre', scene_check seq sync 0 ms."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v26 6:40: Thomas said 'Du ... Du bist vor zehn auf den Beinen?' (a quiet first 'Du', then 0.2 s of silence) at the start of his shot. The shot's head (25 frames: silence, the first 'Du', silence) came out of picture and voice: a head trim at an existing cut, free and without a jump; a transcription now hears one 'Du'."
     }
    ]
   },
