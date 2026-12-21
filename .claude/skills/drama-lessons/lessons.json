@@ -1,5 +1,5 @@
 {
- "next_id": 524,
+ "next_id": 527,
  "lessons": [
   {
    "id": 1,
@@ -9564,10 +9564,11 @@
    "stage": "prompts",
    "rule": "Unless the script asks to see the preparation (then product_and_policy.md 3 says how), a drink that is prepared in the story stands ready-made on the table from the first shot that shows the table (the silver cup full of coffee beside the pouch); the person only lifts it in both hands, sets it down and the other one drinks. No scooping, pouring or stirring on camera. Give the cup its own reference image and lock line, name 'a second silver cup, a mug, a cup with a handle, a spoon in the cup, milk, pouring' in the negative prompt.",
    "why": "Preparation is several small objects in moving hands, where the model changes counts and shapes (L345); a ready-made cup costs nothing and the viewer does not miss the pouring.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_TRAKTOR_DE"
+    "C20_TRAKTOR_DE",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-16",
    "evidence": [
@@ -9575,6 +9576,11 @@
      "date": "2026-12-16",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S12_t1 (28 s, 295.4 credits), editor agreed to the ready-made cup: the cup stays handle-free and silver in the hold, on the table and at the sip; pouch unchanged; SPEECH OK, Maria +2 %, Sabine 0 %."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S20 v1 (2026-12-21): the script did not ask to see the preparation and the insert showed it anyway; the glass jug came full of the light brown latte before the pour, so Sarah poured latte, not water, into the silver cup (prompt: 'a plain clear glass jug of hot water', the latte colour named in the same KEY PROPS paragraph)"
     }
    ],
    "history": [
@@ -13619,6 +13625,63 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN L03 master edit (12.45 credits): 'the cream electric kettle ... becomes a plain clear glass jug of hot water without a handle' + a new window view + bar stools: the window and the stools came out right, a white kettle stood left of the sink and the jug had a handle. The plates A, B and D were cut from the window and island area, which holds neither."
+    }
+   ]
+  },
+  {
+   "id": 524,
+   "stage": "scenes",
+   "rule": "Give every wide setup with people at different depths its own still made from its Blender view (process.md 3); a 9:16 crop of the frontal master is only ever the plate behind a close single. Show the still beside its Blender view before the clip and compare where the floor in front of the furniture is: a still with no floor on the near side leaves the near person nowhere to stand.",
+   "why": "The still's composition wins over LAYOUT, the setup line and the row: C20 S20's wide A used a crop of the frontal kitchen master (the island across the whole frame, the stools in front), and HappyWan stood Emma beside Sarah behind the island instead of on the near side, nearer the camera, as Blender camera A had her; the pouch, jug and scoop named on the island were gone too, because the still's island had only the trays.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S20 v1 (2026-12-21) 11.9-15.0 s; blocking/L03_view_A.png against tmp/refs_jpg/L03_plate_A.jpg (crop of locations/L03_master_v2.png)"
+    }
+   ]
+  },
+  {
+   "id": 525,
+   "stage": "prompts",
+   "rule": "When a preparation is shown, describe the water where the jug is named ('a plain glass jug of clear, colourless warm water, transparent like tap water'), keep the drink's colour out of that sentence, and name the colour only after the stir and only in the silver cup ('only now, inside the silver cup, it turns into ...').",
+   "why": "HappyWan gives a named liquid colour to the nearest vessel: C20 S20 had the jug 'of hot water' and the latte's colour in the same KEY PROPS paragraph, and the jug stood full of light brown latte from the insert's first frame, so the pour showed latte going into the cup (product_and_policy.md 3: warm water, then stirring).",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S20 v1 (2026-12-21) 4.6-8.0 s insert; prompts/S20_v1.txt KEY PROPS and the 04.60 row"
+    }
+   ]
+  },
+  {
+   "id": 526,
+   "stage": "tools",
+   "rule": "Check a new ambience bed's loudness after the 80 Hz high-pass before it goes into a review copy (finish_wan.sh now warns under -60 LUFS); for a quiet room whose bed is unusable, lay the clip's own background under the finished voice: Demucs two-stem no_vocals of tmp/iso/<clip>_src.wav, high-passed at 60 Hz, about +2 dB.",
+   "why": "loudnorm gates out everything under -70 LUFS: C20's 'quiet kitchen' bed was -72 dBFS with 78 percent of it a 50 Hz hum, so the S20 review copy stayed 53 percent dead air; with the clip's own background it went to 1 percent, the scoop and stir sounds on their frames.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S20 (2026-12-21): out/S20_review.mp4 dead air 53 -> 1 percent; sfx/L03_kitchen_evening.mp3 -70.0 LUFS after the high-pass, sfx/L01_street_blue_hour.mp3 -46.5"
     }
    ]
   }

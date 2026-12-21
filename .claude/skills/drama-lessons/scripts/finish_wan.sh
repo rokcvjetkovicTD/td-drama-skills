@@ -73,7 +73,13 @@ echo "== speech";            python3 "$T/qa_gate.py" "clips/$c.mp4" "scenes/$c.m
 if [ -n "$amb" ]; then
   L=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "clips/$c.mp4")
   V=$(ffmpeg -nostdin -i "clips/$c.mp4" -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1 | awk '{print $2}')
-  ffmpeg -nostdin -v error -y -i "clips/$c.mp4" -stream_loop -1 -i "$amb" -filter_complex "[1:a]atrim=0:$L,loudnorm=I=$(python3 -c "print(round($V-$under,1))"):TP=-3:LRA=7[r];[0:a][r]amix=inputs=2:normalize=0:duration=first[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 256k "out/${c}_review.mp4"
+  # the bed is high-passed at 80 Hz (4 poles) before levelling (tools.md, Room tone); loudnorm gates out everything
+  # under -70 LUFS, so a bed that quiet after the high-pass stays silent in the review copy (C20 S20: a 'quiet kitchen'
+  # at -72 dBFS, 78 % of it a 50 Hz hum, left 53 % dead air)
+  Ib=$(ffmpeg -nostdin -i "$amb" -af "highpass=f=80,highpass=f=80,ebur128" -f null - 2>&1 | grep -E "^\s+I:" | tail -1 | awk '{print $2}')
+  python3 -c "import sys; sys.exit(0 if float('${Ib:--99}') > -60 else 1)" 2>/dev/null \
+    || echo "WARN bed $amb: ${Ib:-?} LUFS after the 80 Hz high-pass, too quiet to level (loudnorm gates under -70 LUFS): make a bed with audible room sound, or lay the clip's own background under the voice (tools.md, Room tone)"
+  ffmpeg -nostdin -v error -y -i "clips/$c.mp4" -stream_loop -1 -i "$amb" -filter_complex "[1:a]atrim=0:$L,highpass=f=80,highpass=f=80,loudnorm=I=$(python3 -c "print(round($V-$under,1))"):TP=-3:LRA=7[r];[0:a][r]amix=inputs=2:normalize=0:duration=first[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 256k "out/${c}_review.mp4"
   echo "out/${c}_review.mp4: review copy with the ambience $under dB under the voice (the edit adds it; clips/$c.mp4 stays voice only)"
 fi
 echo "== scene check";        python3 "$S/scene_check.py" clip "$c" "$raw" "clips/$c.mp4" < /dev/null 2>&1 | grep -v "$F"
