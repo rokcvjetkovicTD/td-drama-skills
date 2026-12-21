@@ -187,7 +187,7 @@ when. `Luka:` says whether the team lead has seen it.
 - Team: `drama-ad/reference/sound_and_edit.md` "the next location's sound starting 0.7 s before its picture cut, as in TV"
 - We: a new place at the same time starts its sound on the picture cut; only a time jump or a change of act leads, by
   0.3 to 2.5 s (R48, craft.md 7, benchmark.md).
-- Who: the editor 2026-12-21, the reference dramas as the benchmark (L499). Luka: not recorded.
+- Who: the editor 2026-12-21, the reference dramas as the benchmark (L500). Luka: not recorded.
 
 ## O25. In and out points at a change of speaker (stage 8)
 - Team: `drama-ad/reference/sound_and_edit.md` "Mid-location clips end about 1 s after the last word."
@@ -195,4 +195,4 @@ when. `Luka:` says whether the team lead has seen it.
 - We: where the next clip opens on another speaker, the cut sits 0.05 to 0.3 s after the last word and the next line
   starts 0.1 to 0.4 s after the cut; a held end beat, the wordless beat of a turn (2 to 5 s) and a new location's
   establishing beat keep their length (R49, craft.md 7, process.md 7, benchmark.md).
-- Who: the editor 2026-12-21, the reference dramas as the benchmark (L500). Luka: not recorded.
+- Who: the editor 2026-12-21, the reference dramas as the benchmark (L501). Luka: not recorded.

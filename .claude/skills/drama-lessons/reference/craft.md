@@ -45,7 +45,7 @@ The first second:
   onlookers read in it at once (V5), then straight to a CU. A cold open only when the strongest moment comes later.
 - A headline band is a hook option (benchmark V2 and V4): one sentence that names the problem above a boxed video,
   held to the emotional peak (17 to 20 s), then the video breaks out to full screen with a whip and its whoosh. The
-  band is our own design in our text style (L503), never a copy of a social post, an account name or like and view
+  band is our own design in our text style (L504), never a copy of a social post, an account name or like and view
   counters.
 
 Swings and reactions (a colleague's short-drama skill, `comfy-short-drama-screenwriter`, Dec 2026):

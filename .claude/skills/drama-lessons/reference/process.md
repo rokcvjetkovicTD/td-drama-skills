@@ -237,7 +237,7 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   about 1.9 s with 0.25 s fades, at about 23 percent height inside 1:1, or below the face at about 50 percent when the
   face sits high); without it the after face reads as a new actor (L282). It appears on the first frame after the
   jump's transition, and in a montage of days each day's card stays for the whole day. The style stays ours, also
-  against the benchmark's bold cards (L503).
+  against the benchmark's bold cards (L504).
 - An approved rough cut is frozen: keep its clips, edit list and file, and build every new scene onto its end in the
   same sound chain. When a new rule or start text would change the sound of approved clips, show one approved clip old
   and new side by side and let the editor choose; a yes to a paid step is not a yes to replacing approved sound (L376).

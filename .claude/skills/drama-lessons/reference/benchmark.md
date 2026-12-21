@@ -1,6 +1,6 @@
 # Benchmark: the reference dramas
 
-The editor, 2026-12-21 (L498 to L503): these five dramas are the truth for structure, continuity and the transitions
+The editor, 2026-12-21 (L499 to L504): these five dramas are the truth for structure, continuity and the transitions
 between periods and scenes; every ad is cut towards their quality. Text on screen stays our TV-series style.
 The rules that carry it: R20, R29, R31, R47 to R50; the detail: craft.md 1, 3, 4, 7 and 9, process.md 7, overrides.md O24.
 
@@ -91,7 +91,7 @@ demucs stems, EBU loudness, spectrograms and a whisper transcript (sound finding
 | 02:45.6 | The payoff | A calm exit from the same playground, 12.2 s uncut; at 03:05.9 another mother asks how (a mirror of 01:49.7) |
 
 ## What we do not take
-- Text on screen: our TV-series style stays (the team's TV subtitles, our time-card pill), not their bold word captions (L503).
+- Text on screen: our TV-series style stays (the team's TV subtitles, our time-card pill), not their bold word captions (L504).
 - An imitated social post with an invented account and counters: our headline band is our own design, in our text style.
 - Their faults: identity drift, wardrobe slips, a mirrored set, a crossed 180 degree line, gibberish signs, mirrored
   edges inside whips, brightness jumps between shots of one scene, a dry scene without room tone, a quiet montage, music
