@@ -1,5 +1,5 @@
 {
- "next_id": 515,
+ "next_id": 516,
  "lessons": [
   {
    "id": 1,
@@ -13407,6 +13407,25 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S12r (3 s, 31.65 credits): written as states (face serious and still, mouth relaxed and level, lips gently closed, corners slightly down, brows lift at the inner ends, gaze softens with sadness, she swallows) with a neutral Sarah B frame from S06 as the framing reference and no 'kind/warm/eyes shine': no smile on the first try. The hall behind her came out mirrored (wreath on the left, a patch of blue street at the right edge)."
+    }
+   ]
+  },
+  {
+   "id": 515,
+   "stage": "tools",
+   "rule": "Before an ElevenLabs room tone goes under a scene, check what is in it, every 2 s, with CLAP zero-shot against concrete texts (children, a TV, a clock ticking, a cat, an owl, a door, music; reference/tools.md, Measuring a reference's sound), and use only the clean stretches: a take asked for 'no music' can still carry a ticking clock, animal-like squeals, a door or music. For the quiet base of a domestic room, the team library's bed_room.mp3 (a steady room and radiator hum) is clean.",
+   "why": "A clock tick under a tense scene reads as a tension pulse, and a squeal or a burst of music in a bed is heard on headphones as a mistake.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN Act 1, 2026-12-21: sfx/L01_room.mp3 ('two children playing softly ... no music, no clear words') held a ticking clock (0-3, 6-9 s), animal-like squeals (4-6, 14-18 s) and music (20-22 s); sfx/L02_morning_room.mp3 a clock (6-10 s) and a door (20-22 s); sfx/L02_evening_room.mp3 came back near-silent (-66 LUFS after the 80 Hz high-pass). Used: 10.0-13.9 s of the first, the TV and children parts of the second, bed_room.mp3 as the house's hum."
     }
    ]
   }
