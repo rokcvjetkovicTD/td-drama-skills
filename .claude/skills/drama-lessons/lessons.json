@@ -1,5 +1,5 @@
 {
- "next_id": 506,
+ "next_id": 508,
  "lessons": [
   {
    "id": 1,
@@ -13148,6 +13148,44 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S02-S03 v2: six shots in 16 s (Sarah MCU at 135 mm, James CU, Sarah MS, James CU push-in, James CU laugh, Sarah MCU); Sarah's background switched between the street with the big tree and the street with houses, and the box James holds showed at the bottom of her over-the-shoulder shots as if she held it."
+    }
+   ]
+  },
+  {
+   "id": 506,
+   "stage": "edit",
+   "rule": "A clip that opens exactly on the last frame of the clip before makes a seam, not a cut, and a seam must match to the pixel. A shift of 5 to 10 px at 480p reads as the frame jumping. Measure every such seam (scene_check.py seq now warns above 0.8 % of the width or 1 % of scale). Repair it with join_match.py, or cut the continuing part away so the join becomes a real cut to another setup.",
+   "why": "C20 v18 2:55.4: B04a_t3 opened on B03_t3's last frame (Sabine's nod) at scale 1.001 but 10 px to the side (background landmarks). scene_check printed 'centre moved +5 px' without a warning (its limit was 4 % of the width). The editor: 'subtle ampak moteč premik kadra, popravi povezanost'.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v20: the 1 s end nod of B03 taken out (silent but for one short hum), Maria's close-up now cuts to Sabine's line; scene_check seq sync 0 ms."
+    }
+   ]
+  },
+  {
+   "id": 507,
+   "stage": "edit",
+   "rule": "Hold the closer shot of a person up to an insert: never cut to a wider shot of the same person for a second or two just before the insert. Start the insert where the close shot ends and lengthen it with the same move; come back to the wider shot after it.",
+   "why": "Editor on C20 v19 2:45: 'nepotreben premik iz marije close up na marijo malce wider, ne vidim smisla v temu premiku ker se takoj za tem prikaže družinska slika, spremeni da je en sam shot do prikaza družinske slike'.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v20: Maria's close-up (B) runs to 2:44.6 and the street photo starts there (85 frames, the same 0.0015 per frame push-in, built from refs/INS_streetphoto_lastyear.png); the wider Maria (F) comes back on 'Weihnachtsfoto'."
     }
    ]
   }
