@@ -12935,7 +12935,7 @@
    "rule": "When an image edit opens a gate, a door or a window, name the post or frame it hangs on and whether it stands open or closed, then check the result before it goes into a clip: 'swung fully back against the wall' alone gave a gate leaf standing free at the frame edge, the video model kept it for the whole shot, and the editor saw it at once. Repair a leaf that came out floating by editing the start frame again and regenerating the shot (R27); asked to hang on a left post and stand open, the second edit hung it on the right post, closed, which is right as long as it hangs.",
    "why": "Editor 2026-12-21 on the S01 R patch: 'vratca niso povezana z levo stranjo, lebdijo kar na svojem, to je še edini popravek'.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -12945,6 +12945,11 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S01p: Seedream edit of the S01 frame at 4.25 s ('its leaf swung fully back against the wall') left the black gate leaf at the left edge with no post; both HappyWan patches kept it. Repaired free: a left gatepost copied from the right post of the same frame (x1.4 for being nearer), laid over every frame of the locked-off shot."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S01p_v3, 2026-12-21: the start frame edited again (9.07 credits) asking for the leaf to hang on a left post, open; it came back hung on the right post, closed between two black posts, and the regenerated 5 s shot (52.75 credits) kept it hanging in every frame."
     }
    ],
    "history": [
@@ -12957,7 +12962,7 @@
    "rule": "A fault in the picture of a generated shot (a wrong, floating or missing object, a prop in the wrong state) is fixed in the reference image and that part regenerated, at its price and with the editor's yes; never painted, composited or inpainted into the shot, even when that would be free. When the editor says a thing in a shot is not right, that is a request to regenerate the part.",
    "why": "Editor 2026-12-21 after a gatepost copied from the same frame was laid over the R shot to hold a floating gate: 'katastrofa, nestoj prerisovat itd, če ti povem da vratca niso okej postavljena in da regeneriraj ta del to naredi, ker to kar si naredil je proti vsem pravilom'.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -12967,6 +12972,11 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S01p: the floating gate came from a Seedream start-frame edit; the painted post (raw/rejected/S01_v2r_painted_post_REJECTED.mp4) was rejected; the start frame was edited again with the gate hung on its post and the 5 s shot regenerated."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S01, 2026-12-21: after the rejected painted post, the gate part was regenerated (new start frame, then the 5 s shot, 61.82 credits); the gate hangs, the staging, the lights and the line held, and the shot went into S01 with the clip's sound untouched."
     }
    ]
   }
