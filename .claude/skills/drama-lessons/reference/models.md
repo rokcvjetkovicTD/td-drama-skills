@@ -7,6 +7,8 @@ what depends on the model: its call, its limits, how it behaves and what it cost
 - Every new ad since 2026-12-14 is made with HappyWan (`wan/happywan`) at 480p; Seedance 2.5 makes no new clips. Images
   stay on Seedream 5.5 for every ad (process.md 1 and 3). The team's Seedance defaults are replaced in overrides.md O1.
   [L281]
+- Muse 2.0 is tested on a whole drama only on an ad agreed with Maša, who names the test master (from 2026-12-21);
+  every other new ad stays on HappyWan (section 4, L492).
 - An ad keeps the model it started on: an ad with approved clips on one model is finished on that model, even when
   another model is the rule for new ads. Voices, timing, faces and grade differ a little between models, and the
   editor wants one look in one ad. A new model starts with a new ad. [L286]
@@ -291,3 +293,12 @@ Everything here was measured on Seedance and is unproven on HappyWan until a Hap
   "exactly as the character sheets and @image4"), the story prop as its own reference with its hand-over times in KEY
   PROP, a hit reaction CU in the pause after the line, and a two-shot in depth for a hit answered without a pause.
   [L232]
+
+## 4. Muse 2.0 (the agreed test, from 2026-12-21)
+- Only on the ad agreed with Maša as the Muse 2.0 test; that ad stays on Muse to its end (section 1). [L492, L286]
+- Nothing is measured yet: before the first job, check that the task's comfy.py lists the model (`python3 comfy.py`)
+  and read its fields and price through Command Center (GET .../v2/models/<model>/openapi.json, POST .../estimate, free;
+  R42). Write what the test teaches here: the call, the limits, the timing, the voices and the price, each with its
+  lesson.
+- First impression from the team's comparison (Luka, 2026-12-18): HappyWan reads like a Hollywood blockbuster, Muse
+  more like a telenovela; the target is a TV series scene (craft.md 9). [L491]

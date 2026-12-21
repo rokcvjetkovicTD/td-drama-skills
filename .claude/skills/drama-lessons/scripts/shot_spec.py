@@ -30,8 +30,8 @@ Prints the setup table for blocking/<Lxx>.md section 4, the SETUP lines for FRAM
 WARN lines; writes blocking/<Lxx>_setups.out.json, which preflight.py compares with every clip prompt.
 --sb also prints, per setup, the window.__sb.set({...}) object for a picture in assets/shot_builder.html."""
 import json, math, os, sys
-# Camera movement (editor 2026-12-08, widened 2026-12-14, R44): cinematic, smooth and intentional; every shot has a move,
-# a focus pull or a named hold chosen for its beat; never shake. Every wording ends on a steady frame, so the model
+# Camera movement (R44; Maša and the editor 2026-12-21, L489): steady and intentional; a setup holds (static) unless a
+# move or a focus pull adds meaning to its beat; never shake. Every wording ends on a steady frame, so the model
 # does not read a move as handheld. {who} is the setup's speaker or subject.
 MOVES = {"static": "one held shot, the camera locked off and perfectly still from the first to the last frame",   # L263
          "alongside": "the camera glides alongside at walking pace, smooth and steady as on a dolly",

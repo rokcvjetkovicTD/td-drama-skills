@@ -26,9 +26,28 @@ for h in hits:
     if not L[str(h)].get("spoken"): warn.append(f"WARN line {h}: no spoken text yet (write the tags first)")
     if ans:
         if not any(re.search(PAIN, t, re.I) for t in at):
-            warn.append(f"WARN line {ans} ({L[str(ans)].get('name', '')}), the answer to hit {h}: no audible emotion in the tags; after a hurt add a crack ([voice breaking], [holding back tears], [shaky breath], [gasps]), after a triumph a glow ([proud, glowing], [laughing through tears])")
+            warn.append(f"WARN line {ans} ({L[str(ans)].get('name', '')}), the answer to hit {h}: no audible emotion in the tags; after a hurt add how it hurts ([hurt], [stunned], [shaky breath], [bitter]; a crying tag only at a tear peak), after a triumph a glow ([proud, glowing], [laughing through tears])")
         for t in at:
-            if re.match(FLAT, t.strip(), re.I): warn.append(f"WARN line {ans}: the tag [{t}] alone flattens the reaction; mix it with a crack ([quiet, voice breaking])")
+            if re.match(FLAT, t.strip(), re.I): warn.append(f"WARN line {ans}: the tag [{t}] alone flattens the reaction; give it the feeling under it ([quiet, hurt], [controlled, bitter])")
+# tears as in real life (R15, R21, L490): crying tags only at plan.json "tear_peaks" (the peak line and its answer), a man almost never
+CRY = r"cry|crying|sob|tear|voice breaking|breaking voice|choked|weep"
+MALE = r"^(?:MAN|HUSBAND|EX-HUSBAND|FATHER|DAD|SON|BOYFRIEND|BROTHER|GRANDFATHER|GRANDPA|UNCLE|WAITER|BOSS)\b"
+peaks = [int(p) for p in plan.get("tear_peaks", [])]
+allowed = set(peaks)
+for p in peaks:
+    if str(p) in L:
+        w_ = L[str(p)].get("name", L[str(p)]["label"])
+        nxt = next((n for n in keys if n > p and L[str(n)].get("name", L[str(n)]["label"]) != w_), None)
+        if nxt: allowed.add(nxt)
+males = {n for n, c in (plan.get("characters") or {}).items() if isinstance(c, dict) and str(c.get("gender", "")).lower().startswith("m")}
+for n in keys:
+    crying = [t for t in tags(n) if re.search(CRY, t, re.I)]
+    if not crying: continue
+    who = L[str(n)].get("name", L[str(n)]["label"])
+    if re.match(MALE, L[str(n)].get("label", "").upper()) or who in males:
+        warn.append(f"WARN line {n} ({who}): a man's line with [{crying[0]}]; his hurt goes in the breath and the voice ([shaky breath], [bitter], [hurt]), R15")
+    elif n not in allowed:
+        warn.append(f"WARN line {n} ({who}): [{crying[0]}] outside plan.json \"tear_peaks\"" + ("" if peaks else " (mark the ad's one or two peaks there)") + "; [hurt], [shaky breath] or [stunned] carry it (R15, R21)")
 # swings: a stretch over about 30 s without a hit loses viewers (craft.md 1); time estimated from words
 wpm = plan.get("wpm", 130)   # German drama scripts about 130 spoken words per minute (process.md 1)
 t, times = 0.0, {}

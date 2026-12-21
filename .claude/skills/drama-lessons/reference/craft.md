@@ -164,10 +164,11 @@ Composition: one focal point per shot; the product wins it in its shot, with the
 bag on its line. Centred for the product and the result, off-centre and tighter for the hook and the problem. One
 foreground element in wide setups. Never prompt a safe zone; check the Meta interface areas in review.
 
-Movement and focus (editor 2026-12-08, widened 2026-12-14, R44): the camera is cinematic, smooth and **intentional**.
-Every shot has a camera intention chosen for the emotion of its beat: a motivated move, a focus pull, or a hold that
-is itself the point (the stare, the frozen shock). A hold is never the default any more. shot_spec.py writes the
-wording (moves below) and repeats "the frame perfectly steady": steady means no shake, never "no movement".
+Movement and focus (editor 2026-12-08 and 2026-12-14; Maša and the editor 2026-12-21, R44, L489): the camera is steady
+and **intentional**, like a TV series scene filmed on location. The default is a locked-off shot. A move, a pan or a
+focus pull is used only where it adds meaning to the story at that moment, never in every scene and never to keep the
+picture lively; a hold that is itself the point (the stare, the frozen shock) is written as one. shot_spec.py writes the
+wording (moves below) and repeats "the frame perfectly steady": steady means no shake.
 
 | Move (shot_spec) | What the viewer feels | Our beats | How |
 |---|---|---|---|
@@ -185,12 +186,13 @@ wording (moves below) and repeats "the frame perfectly steady": steady means no 
 | rack_focus | attention moves inside one frame: a revelation, a consequence, a link | product to face, speaker to listener, the lead to the person behind her | camera locked-off; rules below |
 | static (a named hold) | the stare, the frozen moment, the silence | the face just after a hit; a confrontation | write it as the intention: "the camera holds on her face" |
 
-How often: every clip has at least two intentional moves or focus pulls; every hit has one on the line or the
-reaction (slow push-in, fast push-in, or a named hold); every reveal (the after look, the product, the person in
-the doorway) has one. Contrast makes a move land: alternate moving and held rows, and keep the strongest move for the
-strongest beat. Plan a movement arc per act, as for colour: the problem creeps (slow push-ins, slightly high, the
-lead small in wider frames), the turn brings the first steady pull-back or slide, the result moves with her (lead,
-tilt up, slow push-in on the after face, at eye level in a single). preflight warns when a clip or a hit has no intention.
+How often: most rows hold, and a clip without any move is fine. A move goes where the story turns: at a hit (on the
+line or the reaction; a named hold is just as good), at a reveal (the after look, the product, the person in the
+doorway) or at a decision, one at most per beat. Contrast makes a move land: the fewer moves an ad has, the more each
+one says, so keep the strongest for the strongest beat. A movement arc per act is a choice, not a quota: the problem
+may close in once (one slow push-in at the hit, slightly high, the lead small in wider frames), the turn may bring one
+steady pull-back, the result may travel with her once (lead or tilt up, at eye level in a single). preflight warns when
+more than a third of a clip's rows move, and when a hit has neither a hold nor a move.
 
 Wording in the prompt (one move per shot, written as a timed event):
 - One move per storyboard row; never two moves in one row. A compound move becomes two rows in sequence.
@@ -215,8 +217,8 @@ After each clip shake_check.py on wide and medium shots, with a region that show
 0.1 px in held and in moving shots (a large drift is fine when the move is intended). Fix shake without generating:
 steady_shots.py locks a held shot, or with a smoothing of 0.6 to 1.0 s keeps an intended move and removes only the
 shake; then finish the clip again. Close-ups cannot be measured this way: judge them by eye. Freezes and the digital
-punch-in are made in the edit: on a hit without a generated fast push-in, a punch-in from 100 to 110 percent over 3
-frames that holds (at most 115 percent at 480p, never on top of a generated move). The template's "slight natural
+punch-in are made in the edit: a punch-in from 100 to 110 percent over 3 frames that holds, only on the one or two
+strongest hits of the ad (L489; at most 115 percent at 480p, never on top of a generated move). The template's "slight natural
 drift" in LOOK is replaced by "the frame perfectly steady" (editor, L156; preflight warns).
 
 Lens as emotion (fixed per setup at stage 2, shot_spec checks the distance):
@@ -248,13 +250,13 @@ Focus pull (rack_focus): the focus moves from one subject to another inside one 
 
 | Beat | Setup | Camera intention |
 |---|---|---|
-| Opening of a location | WS 28 mm, eye level, everyone in frame (never the ad's first shot, craft.md 1) | slow push-in or slide into the scene |
+| Opening of a location | WS 28 mm, eye level, everyone in frame (never the ad's first shot, craft.md 1) | a held wide, or one slow slide into the scene |
 | The cruel line | MCU 85 mm on the speaker, over the listener's shoulder | hold, or rack focus to the listener |
-| The lead takes the hit | MS or MCU 85 mm, slightly high, 4:1 light | fast push-in to MCU, or slow push-in on the silent reaction |
-| The attacker leaves | MWS 35 mm, the lead small in the room | slow pull-back |
-| The decision | MS 85 mm | slow push-in to MCU, or rack focus from the product to her face |
-| The after reveal | MS, then MCU 85 mm (CU only while she is silent), at eye level (slightly low only in a wider frame, L239), soft 2:1 warm light | lead, or an MCU from the first frame with the cup just below her chin, then slow push-in (L374) |
-| The product | INSERT 100 mm, front side, real size, soft light | slow slide or slow push-in |
+| The lead takes the hit | MS or MCU 85 mm, slightly high, 4:1 light | the camera holds on the silent reaction, or one push-in (fast only on the strongest hit of the ad) |
+| The attacker leaves | MWS 35 mm, the lead small in the room | hold on her, or a slow pull-back |
+| The decision | MS 85 mm | hold, or a slow push-in to MCU, or rack focus from the product to her face |
+| The after reveal | MS, then MCU 85 mm (CU only while she is silent), at eye level (slightly low only in a wider frame, L239), soft 2:1 warm light | hold on an MCU from the first frame with the cup just below her chin, or lead (L374) |
+| The product | INSERT 100 mm, front side, real size, soft light | hold, or a slow slide or push-in |
 
 Shot Builder (`assets/shot_builder.html`) stays unchanged: for a picture, serve it locally, run the object
 `shot_spec.py --sb` prints and screenshot the 2D view. Never copy its prompt.
@@ -295,51 +297,58 @@ shot_spec arc WARN may stay with the reason "the brief's light".
   text).
 
 ## 5. Performance
-Editor, 4 Dec 2026: heightened emotion, real faces, and the pain lands at betrayals, insults and humiliations.
-C20_TAILLE_DE came out stoic because our words asked for it ("she does not cry", "cold and controlled", flat tags).
+Editor, 4 Dec 2026: real faces, and the pain lands at betrayals, insults and humiliations (C20_TAILLE_DE came out
+stoic because our words asked for it). Maša and the editor, 21 Dec 2026 (L490): emotions as in real life. People do not
+cry non-stop or at every small thing; sadness, struggle and dissatisfaction show on the face, and tears are kept for
+the one or two peaks of the ad that earn them (plan.json "tear_peaks"). A man almost never cries: his hurt shows in the
+jaw, the eyes and the voice. preflight.py and emotion_check.py know a man by his line label (MAN, HUSBAND, FATHER, SON
+...) or by "gender": "male" in plan.json "characters"; write it there when the label does not say.
 
-- Every hit (insult, betrayal, humiliation, rejection, shocking reveal) gets a strong reaction readable in one second
-  with the sound off. The after triumph is just as big.
+- Every hit (insult, betrayal, humiliation, rejection, shocking reveal) gets a reaction readable on the face in one
+  second with the sound off: the eyes, the mouth, the jaw, the breath, a look away. The after triumph reads as clearly.
 - Real, not theatre: eyes, face, breath and voice. No grimaces, cartoon crying or arm-waving; the template's "No
   grimaces, no big gestures" means exactly this.
-- The team checklist's "reactions are small and believable" is for background and everyday moments. At a hit the
-  editor's rule wins: strong, readable, real. Never cut this line.
-- Composure still shows the crack: her chin trembles, her eyes fill.
-- Generic prompt guides (the colleague's Seedance prompt-writer, public Seedance skills) say "restraint by default, a
-  whisper out-acts a shout". That holds only for everyday moments; at our hits the editor's rule wins (R21).
+- The team checklist's "reactions are small and believable" holds for most moments; at a hit the reaction is still
+  small and real, but it must read in one second (overrides.md O10).
+- Composure shows the crack in small things: the chin, a swallow, a look away; eyes that fill belong to a peak.
+- "Restraint by default, a whisper out-acts a shout" (the colleague's prompt-writer, public prompt skills) is our
+  default too; the strongest version (tears, a breaking voice) is kept for the peaks (R21).
 
 Tags (stage 4; the take drives the face):
-- Attacker: [cold, cutting], [mocking], [dismissive little laugh]. Hurt answer: [voice breaking], [holding back
-  tears], [shaky breath], [choked], [fighting tears, angry]. Triumph: [laughing through tears], [proud, glowing].
-- Never only flat tags on a hurt line ([quiet], [controlled], [flat], [calm]). Non-verbal tags ([gasps], [quiet sob])
+- Attacker: [cold, cutting], [mocking], [dismissive little laugh]. Hurt answer: [hurt], [stunned], [shaky breath],
+  [bitter], [quiet, hurt]; at a tear peak [voice breaking], [holding back tears], [choked]. Triumph: [proud, glowing].
+- Never only flat tags on a hurt line ([quiet], [controlled], [flat], [calm]): give the flat tag the feeling under it
+  ([quiet, hurt], [controlled, bitter]). A man's hurt line keeps its crack in the breath and the voice, not in tears. Non-verbal tags ([gasps], [quiet sob])
   are not script words and never in subtitles. Re-record a flat take once before any video.
 - Service roles sound like a person in the moment ("a little awkward, lowering her voice"), never "businesslike".
   Over about 10 semitones (p10 to p90) on a short neutral line hints at an announcer read.
 
-Prompt (stage 6): PERFORMANCE adds "Emotions are strong, fully felt and clearly readable on the faces, like real
-people in this moment; no theatrical crying, no grimaces, no big gestures", plus each arc with its peak ("from tired
-and hopeful to shocked, then deeply hurt: tears she cannot hold back, then a broken, quiet anger"). "Calm" only for
+Prompt (stage 6): PERFORMANCE adds "Emotions are real and clearly readable on the faces, as people react in real
+life: most of it in the eyes, the mouth and the breath; no theatrical crying, no grimaces, no big gestures", plus each
+arc with its peak ("from tired and hopeful to shocked, then deeply hurt: her face falls, she swallows and looks away,
+then a quiet, bitter anger"); tears are written only at a tear peak. "Calm" only for
 the attacker. The reaction row: CU or MCU 85 mm, slightly high, 1.5 to 3 s, "the camera holds on her face", 2 to 4
 visible actions in order.
 
 | Emotion | Actions to write |
 |---|---|
-| Hurt | her eyes fill with tears; her chin trembles; her pressed lips quiver; she swallows hard; she forces her eyes back up |
+| Hurt | her face falls; her pressed lips quiver; she swallows hard; she looks away, then forces her eyes back up (her eyes fill only at a tear peak) |
 | Betrayal, shock | her mouth falls open; she freezes for a beat; her breath goes fast and shallow; she takes a small step back |
 | Humiliation | she looks away; her shoulders curl in; she blinks fast; she swallows (never "her face burns": it is drawn as a red, blotchy face, L279) |
-| Anger through pain | her jaw clenches; tears stand in her eyes; her voice shakes |
-| Breaking | a tear runs down her cheek; her face crumples, then she fights it; her hand goes to her mouth |
+| Anger through pain | her jaw clenches; her nostrils flare; her voice shakes (tears stand in her eyes only at a tear peak) |
+| Breaking (a tear peak only) | a tear runs down her cheek; her face crumples, then she fights it; her hand goes to her mouth |
 | The attacker | one corner of the mouth lifts; a slow look down and up; a cold half smile |
 | The attacker after the hit (contrast) | a satisfied little nod; he leans back; she looks at her nails, bored; a smirk to the third person |
-| Triumph | her eyes shine; a smile breaks through tears; she stands taller |
+| Triumph | her eyes shine; a smile breaks; she stands taller |
 
 Hands that hold something (a tray, a box, a baby) make no gestures in that shot: both hands stay on the object, and a
 list or an emphasis is carried by the voice and the face (a small nod per item); for a listing line prefer an MCU with
 the hands below the frame. A gesture the story needs comes only after the object is put down (editor, L449).
 
-Realism words: "real tears, wet eyes with red rims, natural skin". Not "rosy flush" or "sparkling" (filter words).
-A stoic, flat or grimacing reaction at a hit is a visual fail: try the edit (hold, push-in, another take's moment),
-then regenerate with stronger physical wording (cap 2).
+Realism words: "natural skin, living eyes"; at a tear peak "real tears, wet eyes with red rims". Not "rosy flush" or
+"sparkling" (filter words). A stoic, blank or grimacing reaction at a hit is a visual fail, and so is crying where the
+moment does not earn it or a man in tears outside a peak: try the edit (hold, another take's moment), then regenerate
+with plainer or stronger physical wording (cap 2).
 
 Voices (R14): shortlist only professional (PVC) library voices in the market language, two or more per character, and
 measure every existing preview first: voice_studio.py's defects (music, other voices, a steady tone, heavy noise,
@@ -359,7 +368,7 @@ every spoken name (product_and_policy.md 3). Hiss baked into a voice is not remo
 (voice_iso.py) removes it, so every take is cleaned before it becomes Audio 1 (L430). After every take measure each
 speaker's pitch (take_pitch.py) against the same speaker's earlier takes, like with like: calm lines with calm lines,
 hurt lines with hurt lines. A calm line more than 20 percent apart is re-recorded with plainer tags ("quiet, tired,
-hurt", "flat", "guarded"); hurt lines keep their crying, breaking or shaking tags (R15). After the clips,
+hurt", "flat", "guarded"); lines at a tear peak keep their crying or breaking tags (R15, R21). After the clips,
 voice_continuity.py runs over the cut list (editor 2026-12-18, L307, L318).
 
 ## 6. Prompt fixes by problem (the toolbox)
@@ -414,7 +423,7 @@ lens or director names; video-to-video edits of a reference.
   a character names them may run 1 to 2 s as voice-over cutaways, the speaker back for the line's last words (R20).
 - Inside a scene a hard cut by default; smash cut for the hook and the turn; a match cut for the transformation (the
   after reveal in the same setup and pose as a before shot). A half-second silence before the turn.
-- Between scenes (a new place or time) a cinematic transition planned at stage 1: a match cut on an action that crosses
+- Between scenes (a new place or time) a planned transition, decided at stage 1: a match cut on an action that crosses
   into the next place, a cut through a closing and opening door, a dip to black with a title card, or a dissolve
   through out-of-focus lights, each with a whoosh or sting, and J and L cuts in the sound. A clip that continues an
   action starts on the last frame of the clip before, with the same screen side, eyeline, hand and stage of the
@@ -462,6 +471,10 @@ square or safe-zone words. voice_check.py: listen to any speaker over 12 percent
 measure each speaker's loudness and lift a quiet one with a voice-only gain (process.md 8).
 
 ## 9. The look of one ad (R46)
+Default look (Maša and the editor, 2026-12-21, L491): a scene from a TV series filmed on location, as if someone shot
+it: the natural light of the place, a mostly locked-off camera, natural acting and real reactions. The ad's own look
+works inside it. "Cinematic" is never written in a prompt (overrides.md O23 replaces it in the template's LOOK line).
+
 Where it comes from: how directors of photography work. They agree on a few rules for one film before the first shot,
 give every choice a reason in the story, and let the picture change with the character. Their names never go into a
 prompt (section 6); their reasons become our plan. Everything in this section is (untested) until its first ad is
@@ -478,7 +491,7 @@ recorded as a lesson.
 | Distance and lens | how near are we, and when does that change | before the turn 35 mm from across the room; after it 85 mm |
 | Room in the frame | how much space is around her, where does she sit in it | before small and off-centre; after she fills the frame, centred |
 | Light and shadow | which side is dark, and what stays dark | before the camera on the shadow side, 4:1; after 2:1, butterfly |
-| Movement | what does the camera do to her | before it closes in on her (slow push-ins); after it travels with her (lead, tilt up) |
+| Movement | what does the camera do to her | mostly it holds; before the turn it closes in once, at the hit; after it travels with her once (lead or tilt up) |
 | Colour | which colour is hers after | muted cool rooms; the warm colour appears first on her after outfit |
 
 **The break**: one rule is broken once, on purpose, at the turn or the reveal, with a means sections 3 and 4 allow:

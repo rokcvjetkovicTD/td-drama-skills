@@ -40,9 +40,9 @@ run shot_spec.py and paste its table here. Example:
 | D | MS, the cup, then Maria | 85 mm, 2.4 m | eye | rack_focus | eyes 28%, mouth 33% |
 | E | INSERT, the coffee bag | 100 mm, 0.7 m | eye | slide_right | none |
 
-Choose each setup's move and lens from its beat (R44, craft.md section 3): what should the viewer feel here? Write
-the movement arc of the location in one line: "problem: slow push-ins and one fast push-in on the hit; the lead
-small in B and A".
+Choose each setup's lens and camera intention from its beat (R44, craft.md section 3): what should the viewer feel
+here? Most setups hold; a move only where it adds meaning. Write the movement arc of the location in one line:
+"problem: held shots, one slow push-in on the hit; the lead small in B and A".
 
 Copy the SETUP lines word for word into FRAMING and name the setup in every storyboard row ("SETUP B").
 

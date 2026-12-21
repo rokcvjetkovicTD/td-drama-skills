@@ -21,10 +21,12 @@ Checks, each from a failure we already paid for:
   cut      a jump cut: two singles of the same person in a row from the same side at nearly the same size
   camera   craft.md section 3: no zoom, crane, arc, handheld, dutch or extreme angles, no extreme close-up, no body-part
            framing, no camera or film brands
-  intent   R44: a clip of 8 s or more with fewer than two intentional moves or focus pulls; a hit line whose row and
-           reaction carry no move, focus pull or named hold; two moves in one row
-  emotion  restraint words in PERFORMANCE or the storyboard; every hit line in plan.json "hits" is followed by a
-           reaction row with at least two visible emotion actions, long enough to land
+  intent   R44 (L489): more than a third of a clip's rows move or pull focus (most rows hold); a hit line whose row
+           and reaction carry neither a named hold nor a move; two moves in one row
+  emotion  face-muting words (stoic, blank face, no reaction); every hit line in plan.json "hits" is followed by a
+           reaction row with at least two visible actions, long enough to land; tears written outside plan.json
+           "tear_peaks", or on a man (R21, L490); PERFORMANCE asks for real emotion readable on the faces
+  camera+  'cinematic' in a prompt (the target is a TV series scene, craft.md 9, overrides.md O23)
   hook     the opening clip: no wide first shot, the main character in the first two shots, an opening sentence of
            15 words or fewer (plan.json "hook": {"clip", "line", "sentence"}; default the first clip)
   refs+    at most 10 reference images per job; every @imageN in the prompt exists in the body
@@ -201,6 +203,8 @@ CAM = {r"\bzoom(s|ing)?\b|\bdolly zoom\b|\bvertigo\b": "zoom (write a slow dolly
        r"\bcreamy bokeh\b|\bbackground melted\b": "melted background (the room must stay recognisable)"}
 for pat, word in CAM.items():
     if re.search(pat, qc): W("camera", f"{word}: not for our clip prompts (craft.md section 3)")
+if re.search(r"\bcinematic\b", qc):
+    W("camera", "'cinematic' pulls a blockbuster look: write the look of a TV series scene filmed on location (craft.md section 9, overrides.md O23)")
 prev = None
 for i, (a, b, t) in enumerate(rows):
     tl = t.lower()
@@ -263,8 +267,21 @@ if clip.get("duration", 0) >= 20 and used_setups and len(set(used_setups)) <= 2:
 # ---- performance: heightened, real emotion at the hits (reference/craft.md section 5) -------------------
 perf = (P.split("PERFORMANCE:")[1].split("STORYBOARD")[0] if "PERFORMANCE:" in P else "") + sb
 perf_q = re.sub(r'"[^"\n]*"', '""', perf).lower()
-for w in re.findall(r"does not cry|doesn't cry|no crying|without a sound|stoic|composed|restrained|controlled|barely moves|expressionless|blank face|unmoved|no reaction|without pity|keeps? (?:her|his) composure", perf_q):
-    W("emotion", f"'{w}' mutes the reaction (craft.md section 5); show the feeling, or the crack if she must hide it")
+for w in re.findall(r"stoic|barely moves|expressionless|blank face|unmoved|no reaction", perf_q):
+    W("emotion", f"'{w}' mutes the face (craft.md section 5): show the feeling in the eyes, the mouth, the jaw or the breath")
+# tears as in real life (R21, L490): only at plan.json "tear_peaks", a man almost never
+TEAR = r"\btears?\b(?! (?:open|off|up|apart|into|through|at the|the))|\btearful\b|\bcries\b|\bcrying\b|\bsob(?:s|bing)?\b|\bweep\w*|eyes (?:fill|well)|wet eyes|red rims"
+peaks_here = [p for p in plan.get("tear_peaks", []) if clip["first"] <= int(p) <= clip["last"]]
+tear_words = sorted(set(m.group(0) for m in re.finditer(TEAR, perf_q)))
+if tear_words and not peaks_here:
+    W("emotion", f"tears written ({', '.join(tear_words[:3])}) but no line of this clip is in plan.json \"tear_peaks\": show the hurt on the face; tears only at the ad's one or two peaks (R21, craft.md section 5)")
+MALE_LABEL = r"^(?:MAN|HUSBAND|EX-HUSBAND|FATHER|DAD|SON|BOYFRIEND|BROTHER|GRANDFATHER|GRANDPA|UNCLE|WAITER|BOSS)\b"
+males = {v.get("name", "") for v in L.values() if re.match(MALE_LABEL, v.get("label", "").upper())}
+males |= {n for n, c in (plan.get("characters") or {}).items() if isinstance(c, dict) and str(c.get("gender", "")).lower().startswith("m")}
+for sent in re.split(r"(?<=[.;|])\s+|\n", perf_q):
+    if re.search(TEAR, sent):
+        for m_ in sorted(x for x in males if x and re.search(rf"\b{re.escape(x.lower())}\b", sent)):
+            W("emotion", f"{m_} cries in this clip: a man almost never cries; his hurt shows in the jaw, the eyes and the voice (R21, L490), at a tear peak only with the editor's yes")
 hits_here = [h for h in plan.get("hits", []) if clip["first"] <= int(h) <= clip["last"]]
 CUES = r"tear|eyes fill|glisten|wet eyes|chin trembl|quiver|swallow|breath catch|gasp|flinch|face falls|crumple|mouth falls open|freezes|eyes widen|blinks? fast|looks away|hand (?:goes )?to her (?:mouth|chest)|voice (?:breaks|shakes)|jaw clench|nostrils flare|sob|shak|step back|grips|shoulders curl|smile breaks|eyes shine|laughs softly|stands taller"
 for h in hits_here:
@@ -277,15 +294,17 @@ for h in hits_here:
         W("emotion", f"hit line {h} (ends {end:.2f} s): the next row shows {n_cues} visible emotion action(s); give the reaction its own CU row, 1.5 to 3 s, with 2 to 4 actions (craft.md section 5)")
     elif react[0][1] - react[0][0] < 1.2 and react[0] is not rows[-1]:
         W("emotion", f"hit line {h}: the reaction row lasts {react[0][1]-react[0][0]:.1f} s; let it land (1.5 to 3 s)")
-if hits_here and "fully felt" not in P.lower() and "strong" not in perf_q:
-    W("emotion", "this clip has a hit but PERFORMANCE does not ask for strong, fully felt, readable emotion (craft.md section 5)")
+if "strong, fully felt" in P.lower():
+    W("emotion", "PERFORMANCE uses the old 'strong, fully felt' wording, which pushes big reactions; use craft.md section 5's real-life wording")
+elif hits_here and not re.search(r"readable|real life|as people react", P, re.I):
+    W("emotion", "this clip has a hit but PERFORMANCE does not ask for real emotion readable on the faces (craft.md section 5)")
 
 # ---- camera intention: moves, focus pulls and named holds (R44, craft.md section 3) ---------------------------
 MOVE_KINDS = {"push": r"push(?:es)?[- ]in\b|pushes in|glides (?:slowly )?forward", "pull": r"pull(?:s)?[- ]back|pulls back|glides (?:slowly )?backward(?! ahead)",
               "slide": r"glides (?:slowly )?sideways", "lead": r"glides (?:slowly )?backward ahead|backs away ahead",
               "follow": r"follows \w+ at walking pace", "alongside": r"glides alongside", "tilt": r"tilts (?:slowly )?(?:up|down)",
               "pan": r"pans (?:slowly )?to", "focus": r"focus pulls|rack focus|pulls focus"}
-HOLD = r"camera holds on|the camera stays on|holds on (?:her|his) face"
+HOLD = r"camera holds on|the camera stays on|holds on (?:her|his) face|locked off|perfectly still|held shot"
 so_moves = {}
 if os.path.exists(spath):
     for s_, line in json.load(open(spath, encoding="utf-8"))["setups"].items():
@@ -301,14 +320,14 @@ for a, b, t in rows:
     own = {k for k, rx in MOVE_KINDS.items() if re.search(rx, t, re.I)}
     if len(own) >= 2: W("intent", f"row {a:05.2f}: {' and '.join(sorted(own))} in one row; one move per row, split a compound move into two rows (craft.md section 3)")
     if row_intent(t): n_moves += 1
-if clip.get("duration", 0) >= 8 and rows and n_moves < 2:
-    W("intent", f"{n_moves} row(s) with an intentional move or focus pull in a {clip.get('duration')} s clip; give the hit, the reveal or the decision a move from craft.md section 3 (R44)")
+if rows and n_moves >= 2 and n_moves > len(rows) / 3:
+    W("intent", f"{n_moves} of {len(rows)} rows move or pull focus; most rows hold, a move only where it adds meaning to the beat (R44, craft.md section 3)")
 for h in hits_here:
     if int(h) not in lt: continue
     st_, en_ = lt[int(h)]
     span = [r for r in rows if r[1] > st_ and r[0] <= en_ + 1.0]
     if span and not any(row_intent(r[2]) or re.search(HOLD, r[2], re.I) for r in span):
-        W("intent", f"hit line {h}: neither its row nor the reaction has a camera intention; add a push-in, a fast push-in, a focus pull or 'the camera holds on her face' (R44)")
+        W("intent", f"hit line {h}: neither its row nor the reaction has a camera intention: write the hold ('the camera holds on her face'), or a move where it adds meaning (R44)")
 
 # ---- continuity: depth order of people at every cut (L108, editor 2026-12-07, C20_TAILLE S01_t1) -----
 DEPTH = r"in front|behind|nearer|further back|foreground|background|one step behind|where (?:she|he) stood|exactly where"

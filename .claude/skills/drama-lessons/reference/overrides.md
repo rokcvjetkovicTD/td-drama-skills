@@ -15,9 +15,10 @@ when. `Luka:` says whether the team lead has seen it.
 - Team: `drama-ad/reference/seedance_prompt_template.md` "model: byteplus/dreamina-seedance-2-5-260628"
 - Team: `drama-ad/reference/decision_log.md` "Seedance 2.5, omni_reference, draft (480p), 9:16, own audio"
 - Team: `comfy-router/SKILL.md` "Defaults: video `seedance_2_5` (Seedance 2.5)"
-- We: every new ad is made on HappyWan (wan/happywan) at 480p; an ad keeps the model it started on. The prompt is
-  still written in the template's blocks (R42, process.md 10).
-- Who: editor 2026-12-14 (L281) and 2026-12-16 (L286); the start text's HAPPYWAN DIALOGUE. Luka: not recorded.
+- We: every new ad is made on HappyWan (wan/happywan) at 480p, except the Muse 2.0 test ad agreed with Maša; an ad
+  keeps the model it started on. The prompt is still written in the template's blocks (R42, process.md 10, models.md).
+- Who: editor 2026-12-14 (L281) and 2026-12-16 (L286); the start text's HAPPYWAN DIALOGUE; the Muse 2.0 test: Maša
+  2026-12-21, adopted by the editor (L492). Luka: not recorded.
 
 ## O2. What the Command Center route makes (stages 0 and 6)
 - Team: `drama-ad/SKILL.md` "silent clips from image references and 9:16 images only"
@@ -80,16 +81,16 @@ when. `Luka:` says whether the team lead has seen it.
 
 ## O9. A steady, intentional camera (stage 6)
 - Team: `drama-ad/reference/seedance_prompt_template.md` "Calm camera{ with slight natural drift}, no zooms."
-- We: "the frame perfectly steady" replaces the drift, and every shot has a camera intention: a motivated move, a focus
-  pull or a named hold (R44, craft.md 3).
-- Who: editor (L156, 2026-12-08; R44, 2026-12-14). Luka: not recorded.
+- We: "the frame perfectly steady" replaces the drift; the camera is locked off unless a move adds meaning to the beat
+  (R44, craft.md 3).
+- Who: editor (L156, 2026-12-08; R44, 2026-12-14); Maša and the editor 2026-12-21 (L489). Luka: not recorded.
 
-## O10. Strong emotion at hits (stages 6 and 7)
+## O10. Emotion at hits as in real life (stages 6 and 7)
 - Team: `drama-ad/reference/checklists.md` "reactions are small and believable."
-- We: at every hit the reaction is strong, real and readable in one second with the sound off; small and believable
-  holds for background and everyday moments only (R21, R26, craft.md 5). The template's "No grimaces, no big
-  gestures" stays: it means real, not theatre.
-- Who: editor (L87, 2026-12-04). Luka: not recorded.
+- We: reactions stay small and real, and at every hit they read on the face in one second with the sound off (the
+  eyes, the mouth, the jaw, the breath); tears only at the ad's one or two tear peaks, on a man almost never (R21, R26,
+  craft.md 5). The template's "No grimaces, no big gestures" stays.
+- Who: editor (L87, 2026-12-04); Maša and the editor 2026-12-21 (L490). Luka: not recorded.
 
 ## O11. Repairing a wrong word (stage 7)
 - Team: `drama-ad/reference/decision_log.md` "Regenerate with a stricter prompt; if it still fails, swap only that word (or the run-together words) with ElevenLabs"
@@ -175,3 +176,9 @@ when. `Luka:` says whether the team lead has seen it.
   stage 0 when the brief asks to follow the original; a reference person's frame or likeness, the actors' names and
   the reference's brand, product, logos and text are never taken (process.md 5, drama-ad Never).
 - Who: editor 2026-12-17 (UK 2.5 S1, the hook shot by shot) and 2026-12-18 (L379). Luka: not recorded.
+
+## O23. The look line: a TV series, not cinematic (stage 6)
+- Team: `drama-ad/reference/seedance_prompt_template.md` "Photorealistic, cinematic, shot on 35mm."
+- We: LOOK opens "Photorealistic, like a scene from a TV series filmed on location, shot on 35mm."; the rest of the
+  line stays, with "the frame perfectly steady" for the drift (O9). "Cinematic" is never written (craft.md 9).
+- Who: Maša and the editor 2026-12-21 (L491). Luka: not recorded.

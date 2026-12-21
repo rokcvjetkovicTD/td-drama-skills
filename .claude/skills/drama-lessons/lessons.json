@@ -12760,7 +12760,7 @@
    "stage": "prompts",
    "rule": "The camera is locked off by default; a move, a pan, a push-in or a focus pull only where it adds meaning to the story at that moment (a hit, a reveal, a decision), never in every scene and never as a count per clip; a digital punch-in only on the one or two strongest hits of an ad.",
    "why": "Constant zoom-ins, zoom-outs, pans and dolly moves made every scene too much, and the dramas stopped looking like real filmed scenes.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [],
    "created": "2026-12-21",
@@ -12769,6 +12769,11 @@
      "date": "2026-12-21",
      "ad": "",
      "text": "Maša Škrbić in #ai-content, 2026-12-21: 'ne uporabljamo konstantnih zoom in-ov, zoom out-ov, pannov, dolly zoom-ov ... moramo to uporabljati na način, kjer ima smisel in pomenski doprinos k zgodbi in ne kar v vsaki sceni'; adopted by the editor 2026-12-21: 'Zapiši vseh šest'."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "",
+     "text": "retired: merged into R44, craft.md 3 (movement, how often, the beat table, the punch-in), blocking_template.md 4, overrides.md O9 and preflight.py (intent) (2026-12-21)"
     }
    ]
   },
@@ -12777,7 +12782,7 @@
    "stage": "prompts",
    "rule": "Emotions as in real life: every hit reads on the face in one second (eyes, mouth, jaw, breath, a look away); tears only at the one or two peaks of the ad that earn them (plan.json tear_peaks), and a man almost never cries: his hurt shows in the jaw, the eyes and the voice. Crying or breaking voice tags follow the same peaks.",
    "why": "People cried non-stop and at every small thing; sadness, struggle and dissatisfaction read better through the face, and a man in tears at once reads false.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [],
    "created": "2026-12-21",
@@ -12786,6 +12791,11 @@
      "date": "2026-12-21",
      "ad": "",
      "text": "Maša Škrbić in #ai-content, 2026-12-21: 'emocije si želimo, da mimikajo real life, torej da folk ne joce nonstop in kar pri vsaki malenkosti; sadness, struggle pa nezadovoljstvo se lahko izrazi tudi z mimiko obraza ne nujno vedno s solzami ... za moške persone mogoče vseeno ne resortajmo to tears right away'; adopted by the editor 2026-12-21: 'Zapiši vseh šest'."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "",
+     "text": "retired: merged into R15, R21, R26, craft.md 5, overrides.md O10, preflight.py and emotion_check.py (tears only at plan.json \"tear_peaks\", a man almost never) (2026-12-21)"
     }
    ]
   },
@@ -12794,7 +12804,7 @@
    "stage": "prompts",
    "rule": "The target look is a scene from a TV series filmed on location, as if someone shot it: the natural light of the place, a mostly locked-off camera, natural acting; 'cinematic' is no longer written in prompts (the template's LOOK line is replaced, overrides.md O23).",
    "why": "The reference dramas look like real scenes from a series; a blockbuster look reads as an ad.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [],
    "created": "2026-12-21",
@@ -12803,6 +12813,11 @@
      "date": "2026-12-21",
      "ad": "",
      "text": "Maša Škrbić in #ai-content, 2026-12-21: 'drame morejo zgledat kot serija, kot real scene, ki jih je nekdo posnel'; Luka Jerebica 2026-12-18: HappyWan has more of a Hollywood blockbuster vibe, Muse more of a telenovela; adopted by the editor 2026-12-21: 'Zapiši vseh šest'."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "",
+     "text": "retired: merged into craft.md 9 (default look), overrides.md O23 and preflight.py (cinematic) (2026-12-21)"
     }
    ]
   },
@@ -12811,7 +12826,7 @@
    "stage": "workflow",
    "rule": "Muse 2.0 is tested on a whole drama only on an ad agreed with Maša, who names the test master; every other new ad stays on HappyWan, and an ad keeps the model it started on (L286).",
    "why": "A model test on an ad nobody agreed would mix models across the team's ads and leave nobody owning the result.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [],
    "created": "2026-12-21",
@@ -12820,6 +12835,11 @@
      "date": "2026-12-21",
      "ad": "",
      "text": "Maša Škrbić in #ai-content, 2026-12-21: 'Ta teden testiramo tudi Muse 2.0 za celo dramo, torej kdo vzame nov task in si želi testirat nov model naj mi napiše in se zmenimo kdo bo test master'; adopted by the editor 2026-12-21: 'Zapiši vseh šest'."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "",
+     "text": "retired: merged into R42, models.md 1 and 4 and overrides.md O1 (2026-12-21)"
     }
    ]
   }
