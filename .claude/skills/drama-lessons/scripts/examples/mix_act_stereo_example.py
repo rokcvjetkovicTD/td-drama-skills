@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The sound pass of one act as the editor approved it (C20_GIFTTAG_EN kitchen-to-mirror v3a, 116 s, editor 2026-12-21:
-'Verzija A'; v4 with the spots on their frames; built to the benchmark, reference/benchmark.md V1, R31, R48, R50, process.md 7 Levels). Stereo: the voice
+'Verzija A'; v5 with the spots on their frames and the gift's own tearing sound; built to the benchmark, reference/benchmark.md V1, R31, R48, R50, process.md 7 Levels). Stereo: the voice
 dual mono in the centre, music and rooms wide (the team's mix_bed.py is mono). One continuous music theme
 (mk_music_act_example.py): its base 18 dB under the voice, ducked at most 2.5 dB under words (so about 20 under them),
 swelling 3 to 8 dB in the wordless gaps, lifted 12 dB to carry a wordless montage (no 10 s window more than 6 LU under
@@ -52,8 +52,11 @@ lay(bed, loop("sfx/K2M_rain.mp3", D - M + 0.5), M - 0.1, -25, [(M - 0.1, 0), (M 
 lay(fx, load("sfx/S05a_cupboards2.wav"), 0.0, -16)                 # the search through the cupboards
 lay(fx, load("sfx/K2M_weights.mp3"), 13.0, -22)                    # the gym memory
 lay(fx, load("sfx/K2M_plate.mp3"), 17.3, -20)                      # the plate pushed away: its slide (+0.33 to +0.50) on the push at 17.75
-lay(fx, load("sfx/K2M_paper.mp3"), 54.90, -16)                     # the gift paper torn: small rip (+0.20) on the first tear, main rip (+0.42) on the big pull at 55.33
-lay(fx, load("sfx/K2M_paper.mp3"), 55.29, -22)                     # the second pull at 55.71: the same rip 6 dB softer
+# the gift opened: the insert's OWN sound from the raw clip, in sync by construction (a library rip lagged, then sounded
+# doubled; L368): raw/S05d_t1.mp4 from its cut to the insert (3.0417 s) laid at that cut in the sequence (54.8333 s)
+tear = load("raw/S05d_t1.mp4", 3.0417, 1.95); fi, fo = int(0.01 * SR), int(0.25 * SR)
+tear[:fi] *= np.linspace(0, 1, fi)[:, None]; tear[-fo:] *= np.linspace(1, 0, fo)[:, None]
+lay(fx, tear, 54.8333, -16)
 lay(fx, load("sfx/K2M_sip.mp3"), 66.3, -18)                        # the first sip (visible)
 lay(fx, load("sfx/K2M_scoop.mp3"), 77.02, -14)                     # the first morning's scoop: its pour (+0.73) on the thick stream at 77.75
 w, wt = load("sfx/K2M_whoosh.mp3"), peak_t("sfx/K2M_whoosh.mp3"); hit = load("sfx/impact_low_phone.wav")
