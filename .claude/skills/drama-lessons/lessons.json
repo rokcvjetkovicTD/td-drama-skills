@@ -12917,7 +12917,7 @@
    "rule": "The HEADROOM block in words is enough for a close shot (MCU of a seated or standing person: eyes moved from 7-24 percent to 27-35 percent on the first take), but not for a medium shot of a standing person who holds a product: there HappyWan keeps the head at the top (eyes 22-24 percent, 1-2 points lower than without the block). Measure the eyes of every new shot with the 1:1 line before calling it fixed, and plan such product shots from the start as an MCU plus a separate product insert, or give the shot a first frame that already has the wanted framing.",
    "why": "Words about empty space above the hair do not move a waist-up composition; the model fills the lower frame with the product and the table.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_TRAKTOR_DE"
    ],
@@ -12932,6 +12932,11 @@
      "date": "2026-12-21",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE retakes of 2026-12-21: a first-frame reference cut from the scene's wide shot (the person's eyes at 42 percent, a lamp above) moved the eyes of the standing medium shot to 29-34 percent only where the prompt ALSO kept the table and the props out of the lower frame ('the table top with the pouch is below the frame', the cup lifted into the picture from below): S12_p2. With the same reference but the three cups and the table still asked for in the picture (S11_p3), the model framed down to show them and the eyes stayed at 21-25 percent."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S11_p4_t1 (2026-12-21): the third take of the pouch shot, written like the successful S12_p2 (first-frame reference, 'the table top is below the frame', the reference that shows the table re-labelled as 'used for her place and jumper only', the pouch kept in her hands to the cut instead of set down on the table), gave eyes at 24 to 26 percent while speaking and 1:1 PASS with no move; the two takes that still asked for the table and the cups in the picture stayed at 21 to 25 percent."
     }
    ]
   },
