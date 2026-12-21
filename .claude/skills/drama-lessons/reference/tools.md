@@ -301,6 +301,12 @@ Rules live in SKILL.md, not here.
   frame and prints it per second; its defaults (--under 21 --gap -4) kept a quiet line's worst second 15 dB clear [L326]
 - --under 15 left a breathy line only 10 to 12 dB over the music, and a plain sidechain left 'Get out.' 2 dB under it.
   Put a riser's peak in a pause; fade an impact's tail before the next line [L326]
+- --under counts from the voice's local peak, so the music sits about 3 dB closer under 200 ms of speech, and much
+  closer under a quiet or whispered word beside loud ones: C20 with --under 18 had a median 15.7 dB and 43 % of the speech
+  windows under 15 dB (the start text's AICC rule asks 15 at least), a whisper 11 dB. --local (default 19 since then)
+  also holds the music under the voice's own 200 ms level: --under 24 --local 19 gave a median 23.4 dB, 4.9 % under
+  15 dB, the whisper 17.9 dB, the music in the pauses only 2 dB lower (C20 v21, editor: 'Spusti glasbo'). Measure from
+  <out>.bed.wav against the voice: the encoded mix minus the voice reads about 3 dB low (AAC residue)
 - Set a clip mix's loudness with one fixed gain measured on the whole mix (ebur128, volume, limiter), never one-pass
   loudnorm: it lifts every voiceless stretch to the lines' level. mix_bed.py does it [L418]
 - mix_bed.py's limiter sits at -1.8 dB so the AAC peak stays under -1.5 dB; then read the level per half second against
