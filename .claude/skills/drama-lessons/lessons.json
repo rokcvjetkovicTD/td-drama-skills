@@ -1,5 +1,5 @@
 {
- "next_id": 518,
+ "next_id": 519,
  "lessons": [
   {
    "id": 1,
@@ -13447,7 +13447,7 @@
   {
    "id": 516,
    "stage": "edit",
-   "rule": "Fix the word at the second the editor names. When a HappyWan clip with two voices hands over from one speaker to the next (a voice-over line, then another person's line), the model can double the word on each side of the switch: the last word of the first line comes again, quiet and creaky, after a short dip ('offen ... offen', 0.33 s), and the first word of the next line comes twice ('Du ... Du bist'). faster-whisper medium does not hear the quiet repeat and gives the first word's time across both. Before cutting anything, list the voice level in 5 ms steps and a spectrogram from 1 s before to 1 s after the named second, against the same words in the dry take: a voiced segment the take does not have is the repeat. Check both sides of the nearest speaker switch, fix the one at the named second, and report any other doubled word you find as a second item. A repeat at the end of a line is muted in the pause after it (L486).",
+   "rule": "Fix the word at the second the editor names, and find where the second copy comes from before you cut anything. Compare the final voice there with the cast take and with the clip's raw Wan audio: voice level in 5 ms steps and a spectrogram from 1 s before to 1 s after, plus faster-whisper on each file (medium does not hear a quiet repeat and stretches the first word's time over both). A word heard twice at a speaker change is usually our own edit: a voice switch between the dry take and the clip's own Wan voice inside the word lets both copies through (L518). The model can also double a word itself (C20 B10: a quiet 'Du' 0.8 s before 'Du bist'). Fix the one at the named second, report any other you find as a second item, and say which file the copy came from.",
    "why": "The editor said '6:38 ponovi besedo dvakrat'. I removed a real doubled 'Du' at 6:40 instead of the 'offen' at 6:38 and had to be told again ('ne nevem kaj si zamenjal ker je podvojena beseda offen').",
    "status": "candidate",
    "seen": 1,
@@ -13461,6 +13461,9 @@
      "ad": "C20_LEITER_DE",
      "text": "C20 v26->v27: the second 'offen' at v26 398.975-399.30 was in the Auphonic-cleaned voice too and missing from take T06 (offen 13.16-13.68, then Du 13.94). The B10 clip's audio was 1.3 s longer there than the take. Whisper medium put 'offen' over 398.46-398.94 (the first one) and heard nothing in the repeat alone."
     }
+   ],
+   "history": [
+    "Fix the word at the second the editor names. When a HappyWan clip with two voices hands over from one speaker to the next (a voice-over line, then another person's line), the model can double the word on each side of the switch: the last word of the first line comes again, quiet and creaky, after a short dip ('offen ... offen', 0.33 s), and the first word of the next line comes twice ('Du ... Du bist'). faster-whisper medium does not hear the quiet repeat and gives the first word's time across both. Before cutting anything, list the voice level in 5 ms steps and a spectrogram from 1 s before to 1 s after the named second, against the same words in the dry take: a voiced segment the take does not have is the repeat. Check both sides of the nearest speaker switch, fix the one at the named second, and report any other doubled word you find as a second item. A repeat at the end of a line is muted in the pause after it (L486)."
    ]
   },
   {
@@ -13479,6 +13482,25 @@
      "date": "2026-12-21",
      "ad": "C20_LEITER_DE",
      "text": "C20 v27: the 7 frames at the tail of Maria's shot and 7 silent voice frames were taken out (v26 9579-9585), and Thomas's row was burned again on v26 9593-9620. The rows now change exactly on the cut (Maria to 9578, Thomas 9579-9613), and the old and new burns match in position and font."
+    }
+   ]
+  },
+  {
+   "id": 518,
+   "stage": "edit",
+   "rule": "When one clip's voice switches between the dry take (voice-over, O21) and the clip's own Wan voice, put every switch in a pause where BOTH are silent, with 10 ms fades. Read the word times of the take and of the raw Wan audio (faster-whisper on each file); never time a switch from the subtitle rows. The Wan performance of the same line runs 0.3-0.7 s later than the take, so a switch timed from the Wan rows falls inside a word: one copy of the word is cut and the other comes through. After building, transcribe 1 s on each side of every switch. When this is found after the editor's Auphonic pass, patch only the switch: take the words from tmp/<clip>_dry.wav (the dry layer as it went into the cut), aligned to the cleaned voice by waveform correlation (0.97-0.99) and level-matched on the neighbouring cleaned words (1-2 dB), with 10 ms crossfades. Mute a doubled phrase with no lips under it in the pause it sits in.",
+   "why": "A hard switch timed from the Wan-timed rows (post_v2 dry_vo: row start minus 0.25 s, row end plus 0.3 s) doubled or cut a word at all three switches in C20. The Auphonic pass kept them, and they reached the editor as a doubled 'offen' twice (v26, v27).",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v28: B10 clip 13.59 'offen ... ffen' -> the take's own end of 'offen'; B11 6.52 'ich hätte ... ich hätte dich' -> the take's copy muted (Petra's lips say only the Wan one); B11 11.62 'In ...r vierten' -> the take's 'In der' put back. Whisper on the final mix: one word each."
     }
    ]
   }
