@@ -37,6 +37,10 @@ Rules live in SKILL.md, not here.
   Christmases'). When the Whisper check of Audio 1 changes or drops a line's first word, find the take's energy onset
   before the aligned start (the loud run that holds the word) and cut the line again from takes/<loc>_iso.mp3 with
   ffmpeg -ss <onset - 0.02>; the old file was a plain cut of that take (C20_NEIGHBOUR_EN line 40, 2026-12-21)
+- `line_edges.py [<first> [<last>]]` lists the line files whose first or last 50 ms is nearly as loud as their speech:
+  cut inside a sound. Run it before each batch on the lines the batch uses and re-cut a flagged word from its source
+  take to the energy boundary (C20_NEIGHBOUR_EN: 20 of lines 41 to 113 flagged; line 53 'Coffee?' had lost its rising
+  end, the source still loud 0.25 s past the cut). A breath at the edge is harmless: listen before re-cutting
 
 ## cc_comfy.py and Command Center jobs
 - HappyWan (wan/happywan): 2 to 45 s, 480p, image references, first and last frame, audio at the same price. What the
