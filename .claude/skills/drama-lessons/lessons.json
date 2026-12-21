@@ -13192,7 +13192,7 @@
    "rule": "A clip that opens exactly on the last frame of the clip before makes a seam, not a cut, and a seam must match to the pixel. A shift of 5 to 10 px at 480p reads as the frame jumping. Measure every such seam (scene_check.py seq now warns above 0.8 % of the width or 1 % of scale). Repair it with join_match.py, or cut the continuing part away so the join becomes a real cut to another setup.",
    "why": "C20 v18 2:55.4: B04a_t3 opened on B03_t3's last frame (Sabine's nod) at scale 1.001 but 10 px to the side (background landmarks). scene_check printed 'centre moved +5 px' without a warning (its limit was 4 % of the width). The editor: 'subtle ampak moteč premik kadra, popravi povezanost'.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_LEITER_DE"
    ],
@@ -13202,6 +13202,11 @@
      "date": "2026-12-21",
      "ad": "C20_LEITER_DE",
      "text": "C20 v20: the 1 s end nod of B03 taken out (silent but for one short hum), Maria's close-up now cuts to Sabine's line; scene_check seq sync 0 ms."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v24-v25: the lip-sync patch B07_p1 cut in after Maria's 'Mmm' from her drinking shot at nearly the same angle and size; the editor: 'kontinuiteta je pokvarjena, po tem ko naredi mmm grdo preskoči kader. Naj bo njen govor kot da je one shot'. join_match.py on the drinking shot's last frame (the patch sat at scale 1.084) held the same framing for 30 frames and eased out by frame 50: one shot from the sip to the end of the question, free."
     }
    ]
   },
