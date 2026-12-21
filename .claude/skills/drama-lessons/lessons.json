@@ -1,5 +1,5 @@
 {
- "next_id": 528,
+ "next_id": 529,
  "lessons": [
   {
    "id": 1,
@@ -13650,7 +13650,7 @@
    "rule": "Give every wide setup with people at different depths its own still made from its Blender view (process.md 3); a 9:16 crop of the frontal master is only ever the plate behind a close single. Show the still beside its Blender view before the clip and compare where the floor in front of the furniture is: a still with no floor on the near side leaves the near person nowhere to stand.",
    "why": "The still's composition wins over LAYOUT, the setup line and the row: C20 S20's wide A used a crop of the frontal kitchen master (the island across the whole frame, the stools in front), and HappyWan stood Emma beside Sarah behind the island instead of on the near side, nearer the camera, as Blender camera A had her; the pouch, jug and scoop named on the island were gone too, because the still's island had only the trays.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -13660,6 +13660,11 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S20 v1 (2026-12-21) 11.9-15.0 s; blocking/L03_view_A.png against tmp/refs_jpg/L03_plate_A.jpg (crop of locations/L03_master_v2.png)"
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S20pA (2026-12-21): the 4 s wide regenerated from a still made from Blender camera A's own empty blockout (props moved to the S20 state) put Emma on the near side in the right foreground and kept the pouch, jug and scoop on the island; same prompt layout words as the failed pilot"
     }
    ]
   },
@@ -13669,7 +13674,7 @@
    "rule": "When a preparation is shown, describe the water where the jug is named ('a plain glass jug of clear, colourless warm water, transparent like tap water'), keep the drink's colour out of that sentence, and name the colour only after the stir and only in the silver cup ('only now, inside the silver cup, it turns into ...').",
    "why": "HappyWan gives a named liquid colour to the nearest vessel: C20 S20 had the jug 'of hot water' and the latte's colour in the same KEY PROPS paragraph, and the jug stood full of light brown latte from the insert's first frame, so the pour showed latte going into the cup (product_and_policy.md 3: warm water, then stirring).",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -13679,6 +13684,11 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S20 v1 (2026-12-21) 4.6-8.0 s insert; prompts/S20_v1.txt KEY PROPS and the 04.60 row"
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S20pD (2026-12-21): with 'a plain glass jug of clear, colourless warm water, transparent like tap water, straight-sided and without a handle' and the colour named only after the stir, inside the cup, the jug stayed clear, the pour was clear water and the cup turned light brown with a pale foam top"
     }
    ]
   },
@@ -13725,6 +13735,25 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN 2026-12-21: images/still_L03_master_t2.png (L523) and images/still_L03_A_s20_t1.png (15.83 credits), handle removed locally in still_L03_A_s20_t1_fix.png"
+    }
+   ]
+  },
+  {
+   "id": 528,
+   "stage": "prompts",
+   "rule": "Give a 4 s insert at most three hand actions; a preparation with five (scoop, tip, lift the jug, pour, set it down, stir, lay the scoop down) needs 5 s or two inserts with a cut between them.",
+   "why": "HappyWan fitted the five actions of C20 S20pD into 4 s by skipping time inside the locked shot: the camera stayed put (scale 1.000, 0 px), but the hands jumped in one frame from setting the jug down to stirring, a visible pop at 2.375 s.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S20pD_v1 (2026-12-21) frames 56-57; spliced into S20 at 7.0 s"
     }
    ]
   }
