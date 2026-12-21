@@ -281,6 +281,12 @@ Rules live in SKILL.md, not here.
   explaining, the person's own close-up in natural light, a real prop insert [L508, replaces L385]
 
 ## Edit lists and joins: assemble_sync.py, roughcut.py, scene_check.py seq, join_match.py
+- roughcut.py runs assemble_sync.py, which re-mixes every entry in mono and normalises it again, and its labelled copy
+  uses a Mac font (/System/Library/Fonts/Helvetica.ttc): to join approved stereo act mixes, join the finished files frame-exact,
+  make the dip with ffmpeg fades, run flash_check.py and arc_sheet.py, and draw the labels with Inter in the cloud
+  (C20_GIFTTAG_EN tmp/roughcut_v1.py, v2.py). flash_check counts each frame of a white glare as a 1-frame shot.
+- A dip between two dark pictures: 4 black frames inserted between an 8-frame fade out and a 12-frame fade in measured
+  as 9 black frames on arc_sheet's DIP line; with no frames inserted the fades alone measured 4 out, 4 black, 9 in (R48)
 - Write edit-list in and out times as math.floor(frames/24*1e5)/1e5, never round(x, 4): round(235/24, 4) = 9.7917 makes
   assemble_sync.py take frame 236, a flash and a 1-frame offset at the join [L243]
 - Never join clips with ffmpeg's concat demuxer when their sound differs in rate or channels: a 44.1 kHz part
