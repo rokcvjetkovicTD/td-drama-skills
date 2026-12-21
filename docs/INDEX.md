@@ -159,6 +159,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/sound_profile.py` | Sound profile of a stretch of speech in 20 ms steps: level, spectral centroid, voicing and pitch. |
 | `scripts/speech_natural.py` | Is the speech in a finished clip natural, or robotic? Measures every line against the cast take, not pitch alone. |
 | `scripts/splice_patch.py` | Splice a regenerated patch shot over a span of a clip's _TV file, picture only, aligned to the clip's own speech. |
+| `scripts/splice_raw.py` | Lay a patch shot's PICTURE over frames [f0, f1) of a raw HappyWan clip, aligned to the clip's own speech; the raw |
 | `scripts/stage.py` | Stage card: everything one stage of a drama ad needs, in one print (standing step 2). |
 | `scripts/steady_shots.py` | Steady the camera of chosen shots of a clip without generating again: the background of each shot is tracked |
 | `scripts/subs_11_check.py` | Check that every burned-in subtitle of a finished clip sits fully inside the 1:1 view (and the 4:5 view). |
