@@ -1,5 +1,7 @@
 """Mix music and stings under a finished clip so the voice always wins (C20_NAN_EN, L323).
-usage: mix_bed.py <clip.mp4> <music.mp3> <out.mp4> [--under 21] [--gap -4] sting=<file>@<start_s>:<gain_dB>[:<fade_out_at_s>] ...
+usage: mix_bed.py <clip.mp4> <music.mp3> <out.mp4> [--under 21] [--gap -4] [--local 19] sting=<file>@<start_s>:<gain_dB>[:<fade_out_at_s>] ...
+--local (default 19, 0 = off): also hold the music this many dB under the voice's own level over 200 ms, so a quiet or whispered word next to
+loud ones is not covered (C20_LEITER_DE v21: --under 24 --local 19 gave a median 23.5 dB under, a whisper 18 dB).
 The music is held <under> dB below the voice wherever the voice sounds (50 ms frames, smoothed), and at <gap> dB of its
 own level in the gaps; stings are laid at their times. Then one fixed gain to -16 LUFS (measured, never dynamic loudnorm) and a limiter that keeps the encoded peak under -1.5 dB. Prints the bed
 against the voice per second where the voice sounds."""
@@ -9,12 +11,13 @@ SR = 44100
 def load(p):
     raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", p, "-vn", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
     return np.frombuffer(raw, np.float32).copy()
-clip, music, out = sys.argv[1:4]; under, gap, stings = 21.0, -4.0, []   # process.md 7 (Levels), L326
+clip, music, out = sys.argv[1:4]; under, gap, local, stings = 21.0, -4.0, 19.0, []   # process.md 7 (Levels), L326; --local 0 turns it off
 a = sys.argv[4:]
 while a:
     x = a.pop(0)
     if x == "--under": under = float(a.pop(0))
     elif x == "--gap": gap = float(a.pop(0))
+    elif x == "--local": local = float(a.pop(0)) or None
     elif x.startswith("sting="): stings.append(x[6:])
 v = load(clip); m = load(music); n = len(v); m = np.pad(m, (0, max(0, n - len(m))))[:n]
 H = int(0.05 * SR); nf = n // H
@@ -22,7 +25,11 @@ def fdb(x): return np.array([20 * np.log10(np.sqrt(np.mean(x[i * H:(i + 1) * H] 
 vdb, mdb = fdb(v), fdb(m)
 k = 10; mdb_s = np.convolve(mdb, np.ones(k) / k, mode="same")                    # music level over 0.5 s
 vmax = np.array([vdb[max(0, i - 3):i + 6].max() for i in range(nf)])              # the voice a little ahead and behind
-g = np.where(vmax > -38, np.minimum(gap, (vmax - under) - mdb_s), gap)
+tgt = vmax - under
+if local is not None:                                                            # quiet words too (--local)
+    vloc = 10 * np.log10(np.convolve(10 ** (vdb / 10), np.ones(4) / 4, mode="same") + 1e-12)
+    tgt = np.minimum(tgt, np.where(vloc > -45, vloc - local, tgt))
+g = np.where(vmax > -38, np.minimum(gap, tgt - mdb_s), gap)
 for i in range(1, nf):                                                            # fast down (100 ms), slow up (600 ms)
     c = 0.5 if g[i] < g[i - 1] else 0.08
     g[i] = g[i - 1] + c * (g[i] - g[i - 1])

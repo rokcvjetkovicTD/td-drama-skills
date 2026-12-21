@@ -133,6 +133,10 @@ Rules live in SKILL.md, not here.
   break and burns again; subs_tv.py does the move itself [L150]
 - First subtitle stretched because the recogniser missed a short opening word ("Aber?"): fix the times in the .ass,
   re-burn on `tmp/<id>_TV.mp4` with the team font dir, trim to the same length.
+- A clip cut in two around a new take (S02 to 7.04 s, the one-take reveal, S03 from 6.17 s): a burned subtitle of a
+  line the new take now speaks can hang into the kept part (S03's line 12 ran 0.7 s over Emma). Burn the kept part again
+  from its raw with its .ass minus the moved lines (ffmpeg ass=, the same style and PlayRes), the finished clip's sound
+  copied; check first that the finished picture is the raw plus subtitles only (mean difference about 1) (C20_NEIGHBOUR_EN)
 
 ## Lip-sync: lip_offset.py and mouth_sheet.py
 - Check the lip-sync of every spoken clip before it is shown and again in the joined scene: lip_offset.py <clip>
@@ -253,10 +257,10 @@ Rules live in SKILL.md, not here.
 - An overlay or insert laid with ffmpeg sits on the 24 fps grid: start at a whole frame (k/24), end exactly on the
   clip's own shot change (hold the last frame with tpad clone), then flash_check.py on the clip [L386]
 - Every gap between an insert and a cut leaves a 1 to 11 frame flash, found otherwise only after a full rebuild [L386]
-- Animated mechanism cut-ins (water under the skin, draining away) can be made free: a still of the approved face,
-  landmarks from drama-ad's face model, soft light-blue glow blobs screen-blended, a slow shimmer [L385]
-- A slow push-in, 2.4 to 3 s per insert, laid as cutaways on the clean clip before finish_clip.sh so the subtitles stay
-  on top. Opaque white or saturated glow reads as make-up or a bruise [L385]
+- Never paint an effect on a person: no glow, highlight, tint or drawn overlay on a face or body to show water under
+  the skin or any other mechanism. The editor rejected the light-blue glow cut-ins this file once described (C20,
+  2026-12-21: 'to ni realistično serija still, tega se nesme počet'). Show a mechanism with real footage: the speaker
+  explaining, the person's own close-up in natural light, a real prop insert [L508, replaces L385]
 
 ## Edit lists and joins: assemble_sync.py, roughcut.py, scene_check.py seq, join_match.py
 - Write edit-list in and out times as math.floor(frames/24*1e5)/1e5, never round(x, 4): round(235/24, 4) = 9.7917 makes
@@ -274,6 +278,8 @@ Rules live in SKILL.md, not here.
   `join_match.py raw/<prev>.mp4 raw/<next>.mp4 raw/<next>_jm.mp4` (the previous raw when it is finished to its end), then
   finish_wan.sh on raw/<next>_jm.mp4 (the cached isolation is reused) and the sequence again; over 1.8 times, or no
   matching view, generate again [L488]
+- preflight.py reads single-letter setup names only (SETUP W, not W6): name a new setup with a free letter of the
+  location, or every row warns 'names no SETUP' (C20_NEIGHBOUR_EN, 2026-12-21)
 
 ## Pace pass: pace_scan.py and pace_cutcheck.py
 - Where speech is: the recogniser's words on the un-subtitled file stretched to the end of their loud run, plus the
@@ -301,6 +307,12 @@ Rules live in SKILL.md, not here.
   frame and prints it per second; its defaults (--under 21 --gap -4) kept a quiet line's worst second 15 dB clear [L326]
 - --under 15 left a breathy line only 10 to 12 dB over the music, and a plain sidechain left 'Get out.' 2 dB under it.
   Put a riser's peak in a pause; fade an impact's tail before the next line [L326]
+- --under counts from the voice's local peak, so the music sits about 3 dB closer under 200 ms of speech, and much
+  closer under a quiet or whispered word beside loud ones: C20 with --under 18 had a median 15.7 dB and 43 % of the speech
+  windows under 15 dB (the start text's AICC rule asks 15 at least), a whisper 11 dB. --local (default 19 since then)
+  also holds the music under the voice's own 200 ms level: --under 24 --local 19 gave a median 23.4 dB, 4.9 % under
+  15 dB, the whisper 17.9 dB, the music in the pauses only 2 dB lower (C20 v21, editor: 'Spusti glasbo'). Measure from
+  <out>.bed.wav against the voice: the encoded mix minus the voice reads about 3 dB low (AAC residue)
 - Set a clip mix's loudness with one fixed gain measured on the whole mix (ebur128, volume, limiter), never one-pass
   loudnorm: it lifts every voiceless stretch to the lines' level. mix_bed.py does it [L418]
 - mix_bed.py's limiter sits at -1.8 dB so the AAC peak stays under -1.5 dB; then read the level per half second against
