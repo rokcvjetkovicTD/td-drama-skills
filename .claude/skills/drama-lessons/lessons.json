@@ -12666,7 +12666,7 @@
    "rule": "On HappyWan a walk out of a garden must be short and leave the model no shortcut: write the way out as the one walkable path, with the low wall named as a wall nobody steps over, and end the shot when the person reaches the open gateway (the next shot picks them up on the pavement). A long path in one row (down the ladder, across the lawn, along the path, through the gate, along the pavement) lets the model step straight over the low wall towards the camera. When the person starts right by the wall and the goal is behind the camera, the walk from there to the gateway is already too long: an edited start frame with the gate wide open and 'his only way out is the stone path through the open gateway' did not stop it. End that shot before the person reaches the wall (he climbs down and turns towards the path, cut) and let the walk to the gate happen off screen under the next shot.",
    "why": "The editor rejected a pilot where James walked over the garden wall; with the same long row the recast clip did it again, while the approved take ended the shot at the gateway.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -12681,6 +12681,11 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S01p_v1, 2026-12-21 (5 s patch of the R shot, 52.75 credits): start frame edited with the gate leaf swung fully open and the lights hanging, the row ending 'by 04.60 he stands in the open gateway', LAYOUT 'his only way out of the garden is the stone path through the open gateway; the low garden wall stays untouched'. James climbed down the ladder, which stands about a metre from the wall, stepped onto the wall at 1.0 s and down onto the pavement at 1.5 s, then walked to the gate from the outside. The hanging lights held for the whole shot."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S01p_v2, 2026-12-21 (second 5 s patch, 52.75 credits, the same edited start frame): the row ended before the wall ('he climbs down, calls out across the road and turns towards the stone path'), LAYOUT 'James stays on the snowy lawn behind the low wall for the whole shot'. James climbed down, called the line facing the road from the lawn and turned away; he never touched the wall. The walk to the gate happens off screen under Sarah's close shot, with the footsteps laid there."
     }
    ],
    "history": [

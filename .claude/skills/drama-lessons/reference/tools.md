@@ -95,8 +95,10 @@ Rules live in SKILL.md, not here.
 - A patch shot in a HappyWan clip: generate it with the clip's own voice of the line as Audio 1, lay its picture into
   the raw with `splice_raw.py <raw> <patch> <f0> <f1> raw/<clip>_<v>p.mp4 --speech <a> <b>` (aligned on that line, the raw
   sound untouched), then finish_wan.sh on the new raw: the isolation comes from the cache. Align on the sound envelope,
-  never on Whisper's word starts (0.3 s off in S01p), and do not trust lip_offset.py on a medium wide shot (r under 0.4
-  even on approved clips) (C20_NEIGHBOUR_EN S01p, 2026-12-21)
+  never on Whisper's word starts (0.3 to 0.5 s early in both S01 patches), and do not trust lip_offset.py on a medium
+  wide shot (r under 0.4 even on approved clips). The script prints a DTW of the two lines: when the patch pauses where
+  the clip does not (S01p_v2: 3.87 s offset for 'whoa, whoa, whoa', 3.72 s for 'don't move'), pass the offsets as
+  --warp anchors with a ramp of at least 0.6 s where nobody moves much (C20_NEIGHBOUR_EN S01p, 2026-12-21)
 
 ## Voice-over: picture_fit.py --vo and vo_block.py
 - picture_fit.py --vo lays the take on a clip with no mouth on screen (R27) and takes each line from its spoken words
