@@ -6,6 +6,11 @@ Rules live in SKILL.md, not here.
 ## Voice library and voice_studio.py
 - Shortlist from the pool, not with 'search' (it mixes in high_quality and foreign-accent voices): page shared-voices by
   language, accent, gender and age, page_size 100; keep category professional and the exact accent [L384]
+- The pool query by language still returns voices whose own language is another (their accent can also read
+  'standard'), and it stops at 1,200 rows a pool: keep language == the market's code and the exact accent on our side.
+  German, 2026-12-22: 206 professional previews with acting, conversational or social tags, 66 without a defect, about
+  25 of those not sold as agent, sales, announcer or narrator voices (8 women of middle age, 1 older woman)
+  (C20_OMA_DE)
 - Drop service and regional voices by their descriptions, then measure every preview with voice_studio.py. An older
   woman: read the descriptions (older, mature, senior); age 'old' held almost no professional British women [L384]
 - In a cloud session a preview_url on api.us.elevenlabs.io is refused: fetch the same path from api.elevenlabs.io with
