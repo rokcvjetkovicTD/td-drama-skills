@@ -121,6 +121,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/bridge_retime.py` | Make a silent first/last-frame bridge continue the shot it follows (L522, tools.md: Edit lists and joins). |
 | `scripts/camera_motion.py` | Background motion of a shot, shared by shake_check.py and steady_shots.py. |
 | `scripts/caps_check.py` | Before a final goes out: every caption burned into it against every word heard in it (C20_TRAKTOR_DE, review |
+| `scripts/caps_patch.py` | Add a caption row to a finished clip, or lengthen one, WITHOUT touching any other frame (a fix version of an |
 | `scripts/caps_reburn.py` | Burn a clip's captions again, ONCE, on its clean picture, with a row added or retimed and everything else exactly as |
 | `scripts/caption_sync.py` | Every burned caption (tmp/<clip>_bold.ass) against the spoken word times (tmp/words/<clip>.json): prints captions |
 | `scripts/cc_comfy.py` | Drama bodies (spoken clips with the scene audio as reference) through Command Center's Comfy address. |
