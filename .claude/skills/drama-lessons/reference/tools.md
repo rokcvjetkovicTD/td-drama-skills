@@ -152,6 +152,10 @@ Rules live in SKILL.md, not here.
   one) changes the clip's sound too: build the new raw from the old raw's sound up to the cut, the new shots' own sound
   (foley, levelled to the raw's room tone) with the off-screen line laid in from the Demucs vocals of the old raw, and
   the old raw's sound from the next shot on, so every on-screen line stays on its lips; then finish_wan.sh on it
+- A long line split over several clips (C20 line 43, a 64 s explanation in five parts over L07d to L07g): the team's
+  finish_clip.sh subtitles and qa_gate.py read the whole line from lines.json. For each clip's finish, set that line's
+  text (and spoken) in lines.json to the clip's part, run finish_wan.sh, then put lines.json back (a backup and a
+  trap on exit). Finish such clips one after another, never two at once, since both read and change lines.json
 
 ## Voice-over: picture_fit.py --vo and vo_block.py
 - picture_fit.py --vo lays the take on a clip with no mouth on screen (R27) and takes each line from its spoken words

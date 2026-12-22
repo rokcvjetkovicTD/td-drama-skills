@@ -1,5 +1,5 @@
 {
- "next_id": 541,
+ "next_id": 542,
  "lessons": [
   {
    "id": 1,
@@ -14077,6 +14077,25 @@
   {
    "id": 539,
    "stage": "prompts",
+   "rule": "Every clip whose prompt names our product passes the product's reference image, close setups included. Where a close shot must not show the product, leave it out of that clip's KEY PROP and rows altogether (no glance at it 'below the frame'), so nothing is described without its image.",
+   "why": "HappyWan paints what the words name: a KEY PROP that places the pouch 'behind them' in words only gave a look-alike in 3 of 4 close clips without its image; the wides with COFFEE.jpg matched the reference. preflight warns (product).",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN kitchen: L07c an orange bag behind Charlotte for 3 s, L07f a beige bag at the frame edge as she looks down at 'This one', L07h a 'Coffee 2.0' with a two-line label behind her for the whole 19 s; L07e, L07g, L07i and the insert L07x with the image were right."
+    }
+   ]
+  },
+  {
+   "id": 540,
+   "stage": "prompts",
    "rule": "When a character holds the silver cup through an emotional push-in or close shot (tears, a breakdown), name the cup's shape in that storyboard row itself ('the egg-shaped, handle-free silver cup held upright in both hands round its body'), not only in KEY PROPS; and when a clip's last frame shows a wrong prop, pass the next clip only a crop of that frame without the prop (a face crop), never the whole frame.",
    "why": "In C20 S29 the G push on a crying Emma turned the egg-shaped tumbler into a straight mug with a handle from the shot's first frame, although KEY PROPS said 'handle-free' twice and the cup reference was passed; S30 then got the shape in its E and A rows and only a face crop of S29's last frame, and its cup stayed right in every shot.",
    "status": "candidate",
@@ -14094,7 +14113,7 @@
    ]
   },
   {
-   "id": 540,
+   "id": 541,
    "stage": "tools",
    "rule": "In a review sequence, lay every line meant for the edit (a phone voice, an off-screen voice) with review_seq.py --lay at the level of the dialogue, caption it like the other lines, and leave out a silent clip's own clips/ sound (finish_wan's -30 LUFS bed): the sequence's one bed runs under it.",
    "why": "C20 L03: James's phone lines 84, 85 and 87 live only in the edit; a sequence without them hid the turn of the scene (the invitation to the front row), the silent clips S28 and S29 had no captions while S30 showed 87 at a guessed time, and their -30 LUFS bed would have jumped 24 dB above the bed under S26, S27 and S30.",
