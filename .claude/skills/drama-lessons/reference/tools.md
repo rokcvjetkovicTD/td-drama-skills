@@ -475,6 +475,12 @@ Rules live in SKILL.md, not here.
      in the decoder, so after any changed packet the samples differ in the 5-22 kHz noise bands, 32 dB under the
      sound and 2 percent of the time, even where every packet is identical.
 
+## ref_breakdown.py (team): the shots of a reference
+- Its default scene threshold (0.28) misses soft cuts and the cuts hidden inside dips and light flashes: on a 418 s
+  reference it found 89 of 104 shots, and two plain hard cuts scored 0.27 and 0.28. Before an opening is rebuilt shot
+  by shot, check every cut of it on frames 0.1 s apart and correct the list by hand in ref/details.md; shots.json
+  stays as the team's script wrote it (C20_OMA_DE, 2026-12-22)
+
 ## Measuring a reference's sound (or our own mix)
 - Stems: `python3 -I -m demucs -n htdemucs -o <dir> <wav>` (about 2 min for 3 min of audio on 4 cores); the rest is
   drums + bass + other, so every number from it is music, effects and rooms together.
@@ -587,10 +593,15 @@ Rules live in SKILL.md, not here.
 - The Google Drive connector downloads at most 10 MB, so a winner reference video (50 to 900 MB) cannot be fetched in a
   cloud session: at stage 0 ask the editor to put the 9:16 reference in the chat or the ad folder [L335]
 
-## Captions against the words heard: caps_check.py, caps_reburn.py
+## Captions against the words heard: caps_check.py, caps_patch.py, caps_reburn.py
 - caps_check.py (from the ad folder, after roughcut.py): finds every burned caption in the pixels of each clip (finished
   clip against its clean picture, tmp/clean_sources.json) and lists words heard with no caption on screen, captions
   outside the 1:1 zone and captions with no word under them. Run it on every final before it is sent.
-- caps_reburn.py <clip> <clean> <approved> <rows.json> <out>: burns the clip's captions once more on the clean picture
-  with a row added or retimed; every other row lands on the same frames and pixels as in the approved clip, the sound
-  is copied. Never lay a caption over a captioned clip.
+- caps_patch.py <approved clip> <out> '<events>': adds a caption row, or lets one start earlier or stay longer, on
+  frames of the approved clip that carry no caption; every other frame stays bit-identical (lossless intermediate, the
+  sound copied). With --new it also swaps the clip's first frames for a new shot and burns its rows there once.
+- caps_reburn.py <clip> <clean> <approved> <rows.json> <out>: burns all the clip's captions once more on the clean
+  picture; for a caption whose words change or that goes away. It re-encodes the whole clip.
+- A fix version of an uploaded final (only the fix may change): caps_patch.py for each changed clip, roughcut.py, the
+  uploaded final's sound track copied in unchanged (ffmpeg -i new -i uploaded -map 0:v -map 1:a -c copy), then the
+  proof: ffmpeg psnr stats of the new final against the uploaded one list exactly the frames that changed.

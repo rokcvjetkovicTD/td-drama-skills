@@ -149,6 +149,11 @@ the lens only crops. shot_spec.py does the arithmetic and writes the SETUP lines
   height. Her chin sits at the middle of the frame. Her whole head stays in the middle of the frame height from the
   first frame to the last." Eyes at 30 to 45 percent from the top; no tilt that starts on the hands in a close shot;
   never the words square, crop or safe zone. A shot that still comes out too high is regenerated (L493).
+  The words alone move a close shot (MCU: eyes from 7-24 to 27-35 percent on the first take), not a medium shot of a
+  standing person with a product in the hands (eyes stay at 22 to 24 percent): that shot is planned as an MCU plus a
+  separate product insert, or gets a first-frame reference with the wanted framing, cut from the wide shot, with the
+  table and props kept below the frame. Measure the eyes of every new shot against the 1:1 line before calling it
+  fixed (L495).
 - Depth of field: wide "deep focus, the room readable"; 40 to 50 mm "background slightly soft"; 65 mm and closer
   "background softly out of focus". Never "creamy bokeh": the room must stay recognisable.
 - The template's LOOK ("shallow depth of field") and FRAMING sizes stay unchanged; shot_spec's SETUP line wins for its

@@ -1,5 +1,5 @@
 {
- "next_id": 550,
+ "next_id": 554,
  "lessons": [
   {
    "id": 1,
@@ -9564,7 +9564,7 @@
    "stage": "prompts",
    "rule": "Unless the script asks to see the preparation (then product_and_policy.md 3 says how), a drink that is prepared in the story stands ready-made on the table from the first shot that shows the table (the silver cup full of coffee beside the pouch); the person only lifts it in both hands, sets it down and the other one drinks. No scooping, pouring or stirring on camera. Give the cup its own reference image and lock line, name 'a second silver cup, a mug, a cup with a handle, a spoon in the cup, milk, pouring' in the negative prompt.",
    "why": "Preparation is several small objects in moving hands, where the model changes counts and shapes (L345); a ready-made cup costs nothing and the viewer does not miss the pouring.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_TRAKTOR_DE",
@@ -9581,6 +9581,11 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S20 v1 (2026-12-21): the script did not ask to see the preparation and the insert showed it anyway; the glass jug came full of the light brown latte before the pour, so Sarah poured latte, not water, into the silver cup (prompt: 'a plain clear glass jug of hot water', the latte colour named in the same KEY PROPS paragraph)"
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "",
+     "text": "retired: merged into product_and_policy.md section 3"
     }
    ],
    "history": [
@@ -9669,7 +9674,7 @@
    "stage": "edit",
    "rule": "In a complicated action (a gift unwrapped, paper torn, a pack opened, a pour), the clip's original HappyWan sound comes first: voice isolation removes it from the voice track, so lay that segment back from the RAW clip wherever the moment is wordless (mapped through the edit's cut frames, 10 ms in, 0.25 s out, at the foreground level; check lag 0 ms against the raw envelope). Before any effect, check clip by clip which actions really lost their sound (play the finished clip or measure the isolated track at the action's moment): loud actions (a bench crack, a clap, a cup set down) often survive the isolation; soft ones (a door, slippers, a blanket) and everything finished as picture plus dry voice-over do not. The order of sources: the raw clip, then the team's drama-ad assets/sfx_library when the location type matches (its sound_and_edit.md: bedroom, kitchen, restaurant, shop), then drama-ad's el_sfx.py. Lay each hit by its own loud part (never by the file's start: an ElevenLabs effect can lead in for 0.2 to 0.9 s) on the picture's own moment, found on a sheet of every frame with burned-in times. Judge it inside the full cut, never in a one-clip review cut. Never add a whole effects pass to clips the editor has not named.",
    "why": "A clean voice over a silent picture of a door opening and a man walking reads as broken sound; the editor heard it at once.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 8,
    "ads": [
     "C20_TRAKTOR_DE",
@@ -9721,6 +9726,11 @@
      "date": "2026-12-22",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN dinner L05 and corridor L06 (2026-12-22): the review copies held only the isolated voice and one even house bed (finish_wan.sh), so the steps in the corridor (up to -30 dBFS in the raw), James's chair (-19 dBFS) and Sarah sitting down (-26 dBFS) were gone; the editor asked 'kaj si zakril vse ostale glasove prostorov in pustil samo glas?'. The Demucs no_vocals of each clip's own sound laid back under the voice brought them back with 0 ms sync and dead air 1 percent; finish_wan.sh now does it for every clip (own_sound.py)."
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "",
+     "text": "retired: merged into process.md section 7"
     }
    ],
    "history": [
@@ -12955,7 +12965,7 @@
    "stage": "prompts",
    "rule": "Frame every shot for all three placements (9:16, 4:5, 1:1) already in the prompt, so the first take is usable: the whole head of anyone who speaks or carries the shot sits inside the middle of the frame height, eyes at 30 to 45 percent from the top, with clear background above the hair. Write it as a HEADROOM block in physical words (the top quarter shows only background; the top of the hair a hand's width below the top edge; the eyes a little above the middle; the chin at the middle), without the words square, crop or safe zone, and avoid a tilt that starts on the hands in a close shot. A shot that comes out too high is REGENERATED with that block; never move the picture down and fill the top (headroom.py, a mirrored or stretched and blurred band): review rejects the blurred top.",
    "why": "A moved shot shows a smeared band where the top of the frame is hair or a sharp object, and the reviewer sees it at once; the repair costs a regeneration and a new upload anyway.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_TRAKTOR_DE",
@@ -12977,6 +12987,11 @@
      "date": "2026-12-21",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN patch L05dp_t1 (2026-12-21): James standing, SETUP J (85 mm MCU, camera level at his eye height), the HEADROOM block asking lower than needed (eyes at the middle, chin a little below it), his sheet and the people-free plate as the only images (no frame of the too-high shot): the model framed a looser medium shot and put his eyes at 25 to 27 percent (the too-high F shot had 20). crop_check 1:1 PASS on the first take, but the top of his hair is cut in 1:1; the same setup's reaction shot in the original clip had 25 to 32."
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "",
+     "text": "retired: merged into R25 and craft.md section 3"
     }
    ]
   },
@@ -13004,7 +13019,7 @@
    "stage": "prompts",
    "rule": "The HEADROOM block in words is enough for a close shot (MCU of a seated or standing person: eyes moved from 7-24 percent to 27-35 percent on the first take), but not for a medium shot of a standing person who holds a product: there HappyWan keeps the head at the top (eyes 22-24 percent, 1-2 points lower than without the block). Measure the eyes of every new shot with the 1:1 line before calling it fixed, and plan such product shots from the start as an MCU plus a separate product insert, or give the shot a first frame that already has the wanted framing.",
    "why": "Words about empty space above the hair do not move a waist-up composition; the model fills the lower frame with the product and the table.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 4,
    "ads": [
     "C20_TRAKTOR_DE",
@@ -13031,6 +13046,11 @@
      "date": "2026-12-21",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN L05d_t1 (2026-12-21): SETUP F, a 50 mm medium shot of James rising from his chair and saying his line standing, with the full FRAMING block (top quarter only room, hair a hand's width below the top, eyes a little above the middle): standing, his eyes sat at 20 percent and his chin at 33 percent for 2.8 s of his line, outside 1:1 (crop_check OUTSIDE CROP 1.1-3.9 s). The seated singles of the same clip (Margaret, Sarah, James MCU) landed fine. A rise into a standing medium shot needs the MCU plan or a frame of the end framing, as the lesson says."
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "",
+     "text": "retired: merged into craft.md section 3"
     }
    ]
   },
@@ -14172,10 +14192,10 @@
   {
    "id": 544,
    "stage": "qa",
-   "rule": "Before a final goes out, run caps_check.py on it: every word heard needs a caption on screen while it is spoken, and every caption sits inside the 1:1 zone. HappyWan sometimes says a phrase twice or adds one; subs.py captions only the script's own occurrence, and it lets a caption leave before a product name or a long compound ends. A phrase said twice gets its own caption on its first occurrence; a caption that starts late or leaves early is retimed; both with caps_reburn.py (one burn on the clean picture, the other rows pixel-identical). The captions are read from the pixels: logs/<clip>_subs.log is overwritten by any later re-finish.",
+   "rule": "Before a final goes out, run caps_check.py on it: every word heard needs a caption on screen while it is spoken, and every caption sits inside the 1:1 zone. HappyWan sometimes says a phrase twice or adds one; subs.py captions only the script's own occurrence, starts a caption on the first word it recognises (an 'Ach,' or a name before a pause is missed and the caption comes a second late) and lets a caption leave before a product name ends. A phrase said twice gets its own caption on its first occurrence; a late or early caption is retimed. On an approved clip do it with caps_patch.py (the row goes on the approved frames that carry no caption, every other frame stays bit-identical); caps_reburn.py only when words change or a caption goes away. Read the captions from the pixels, and look at the frame before telling the editor a caption is missing: logs/<clip>_subs.log is overwritten by any later re-finish.",
    "why": "The speech gate compares words with the scene audio and does not look at what is on screen; a reviewer does.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_TRAKTOR_DE"
    ],
@@ -14185,7 +14205,15 @@
      "date": "2026-12-22",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE, Command Center rejection of 2026-12-22 at 3:53: Sabine says 'Genau hier' twice in S10, only the second had a caption. The same check found three more: 'Maria?' captioned 0.45 s after the word (S04), 'Coffee 2.0' captions leaving a second before the name ends (S11, S23a), and '-Garantie' (S23b)."
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE 2026-12-22, same check: 'Ach,' heard at 0:03.5 while the caption 'Ach, mir geht's gut.' started at 0:05.1; I had told the editor the caption was missing by his own decision, which was wrong (his 'odstrani' of 2026-12-14 was about an inserted sound). After five retimings the check lists no word without a caption."
     }
+   ],
+   "history": [
+    "Before a final goes out, run caps_check.py on it: every word heard needs a caption on screen while it is spoken, and every caption sits inside the 1:1 zone. HappyWan sometimes says a phrase twice or adds one; subs.py captions only the script's own occurrence, and it lets a caption leave before a product name or a long compound ends. A phrase said twice gets its own caption on its first occurrence; a caption that starts late or leaves early is retimed; both with caps_reburn.py (one burn on the clean picture, the other rows pixel-identical). The captions are read from the pixels: logs/<clip>_subs.log is overwritten by any later re-finish."
    ]
   },
   {
@@ -14210,7 +14238,7 @@
   {
    "id": 546,
    "stage": "workflow",
-   "rule": "When Command Center shows a video as rejected, read the reason from td_task: task.rejectReason and task.lastRejected (who, when, each point with its time range and the fix asked for). Fix exactly those points, then check the whole final for the same kind of fault before it goes back (the reviewer asks for that). td_task.preSubmit lists the picture rules every final is sent with (pictureCheck: a frame of every shot looked at for each rule, the findings shown to the editor first).",
+   "rule": "When Command Center shows a video as rejected, read the reason from td_task: task.rejectReason and task.lastRejected (who, when, each point with its time range and the fix asked for). Fix those points, then reload td_task and work through creativeRoles.PO and preSubmit.look on the exported file before it goes back: caps_check.py, the repeat, black and freeze checks, contact sheets with a frame of every shot, larger frames of every shot with our product beside the task's current product references (download them again and compare with refs/products) and the frames at each cut of a weeks sequence. td_upload_link then takes check {ok, text up to 300 characters: version, what changed, what is unresolved} and pictureCheck {looked: the rule ids, findings: [{rule, from, to, why in Slovenian}]}; the editor sees the findings before the upload.",
    "why": "The reason is not in the start text in full and not in the chat; guessing the fault costs a round.",
    "status": "candidate",
    "seen": 1,
@@ -14224,6 +14252,9 @@
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE 2026-12-22: 'preveri razlog zavrnitve v CC in popravi kar je zahtevano'; the task record carried rejectReason (two points with times and the fix for each) and a new preSubmit block."
     }
+   ],
+   "history": [
+    "When Command Center shows a video as rejected, read the reason from td_task: task.rejectReason and task.lastRejected (who, when, each point with its time range and the fix asked for). Fix exactly those points, then check the whole final for the same kind of fault before it goes back (the reviewer asks for that). td_task.preSubmit lists the picture rules every final is sent with (pictureCheck: a frame of every shot looked at for each rule, the findings shown to the editor first)."
    ]
   },
   {
@@ -14266,6 +14297,82 @@
   },
   {
    "id": 549,
+   "stage": "script",
+   "rule": "At stage 1 read the reviewer's rules the task carries (td_task creativeRoles: PRED for the picture, CS for spoken and written words) next to product_and_policy.md 4, and put every rule the script or the brief touches into the flags with its show-instead option: obesity as mockery, before and after bodies, a tape measure on the body, profanity (rejected also when masked).",
+   "why": "The reviewer rejects by these rules, and they are stricter in places than our Meta table; a staging planned against them is paid for and then sent back.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE stage 1, 2026-12-22 (t_r9pgssfm): the CS rule 'Psovke' rejects profanity also masked while lines 1, 8 and 17 carry three swear words; PRED 'Debelost kot posmeh' decided how line 20 ('Dieser Bauch') is framed; 'Pred / po' decided the default for the friend's phone photo; 'Tehtnica, meter' took the tape measure away from the dressmaker."
+    }
+   ]
+  },
+  {
+   "id": 550,
+   "stage": "edit",
+   "rule": "A fix version of an uploaded final changes only the frames of the fix, and that is proved before it goes back: each changed clip is made with caps_patch.py (lossless, the approved frames kept), the cut is made as usual, the uploaded final's sound track is copied in unchanged when the sound must stay, and the new final is compared with the uploaded one frame by frame (ffmpeg psnr stats): the changed time ranges go to the editor and into td_upload_link's check text. A whole-clip re-burn or re-encode changes every frame of the clip by encoder noise, and a new mix can change the sound numerically.",
+   "why": "Command Center's check for a fixed version is 'the same duration, the frames outside the marks unchanged'; only a frame comparison can say that honestly.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE v31 against video 14 (2026-12-22): 10,324 of 11,232 frames bit-identical, 625 next to a change differ by encoder rounding (mse under 1), six ranges changed (283 frames), the sound track the same. The first build mixed the sound anew and differed in 6.4 million samples: a lossless clip has no B-frames, ffmpeg's '-ss 0' then skips the sound's first packet and AAC fills its noise bands with other random numbers (assemble_sync.py load() fixed for clips read from their start)."
+    }
+   ]
+  },
+  {
+   "id": 551,
+   "stage": "prompts",
+   "rule": "A push-in on products standing on a table ends with their bases below the 1:1 zone: they grow from the table up. For a product insert write where the products sit at the END of the move ('when the camera stops, the pouch and the cup lie between 30 and 72 percent of the frame height, clear table below them') and keep the push-in small (about a tenth closer), or hold the frame still and let only the steam move.",
+   "why": "The 1:1 crop keeps 21.9 to 78.1 percent of the height; a product cut at its base reads as a framing fault in the square format.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S23_p2 (2026-12-22, 7 s, pouch and silver cup, 'the camera glides slowly forward'): at the start both lie inside the zone, at the end the cup spans 59 to 86 percent of the height and its lower half is cut in 1:1 (4:5 is whole). One take."
+    }
+   ]
+  },
+  {
+   "id": 552,
+   "stage": "workflow",
+   "rule": "When td_task answers 'No open task <id> of yours', the task has left the editor's open list: it waits for approval or is approved, and nothing can be uploaded to it. Stop, compare the start text's list of open videos with the last one you read, tell the editor which video is in Command Center (the last one uploaded, without any fix made since) and keep the prepared fix local. A rejection can be withdrawn on the review side without a new upload; before a paid fix after a rejection, read the task again.",
+   "why": "The fix is only wanted while the task is rejected; an upload attempt on a closed task is refused, and the editor needs to know which version was approved.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE 2026-12-22: rejected at 10:14 UTC with two points; at 12:13 still rejected; at 13:33 'No open task' and the editor saw 'čaka odobritev' without comments; by 13:46 approved with video 14. Nothing had been uploaded; the prepared fix v31 (one generation, 0.35 USD, six caption and shot changes) was not needed."
+    }
+   ]
+  },
+  {
+   "id": 553,
    "stage": "scenes",
    "rule": "At a change of place that runs on in time, the last shot of the old place shows every person who will already be at the new place leaving for it, with a reason of their own (Sarah carries a box from the van into her house while Emma crosses the road), and the first shot of the new place lets them come out to meet the arriving person. Write each person's place in plan.json states on both sides of the change; scene_check.py pre now warns (WARN place).",
    "why": "In C20 Sarah stood at the van on the road to the end of L01 and was in her doorway at the start of L02: the first shot of L02 already had her come out of the hall, but without her exit the cut read as a jump. scene_check compared states only inside one place.",

@@ -35,6 +35,10 @@ A product is an image reference (`refs/`, `drama-ad/assets/product/`).
   and the scoop by the bag, each with its lock line and reference.
 - Preparation: one level spoon of powder, then warm water, then stirring. No milk unless the script asks for it.
   Powder and drink are the same colour; no spilling.
+- The drink stands ready-made unless the script asks to see the preparation: the silver cup, full, beside the pouch
+  from the first shot that shows the table; the person lifts it in both hands, sets it down, the other one drinks. No
+  scooping, pouring or stirring on camera. The cup has its own reference image and lock line, and the negative prompt
+  names "a second silver cup, a mug, a cup with a handle, a spoon in the cup, milk, pouring" (L364).
 - Logos: only ours. Write "(NO BRAND)" after every other object that could carry one. Laptop: grey with a blank lid.
   Phone: thick black case, screen facing away from the camera.
 

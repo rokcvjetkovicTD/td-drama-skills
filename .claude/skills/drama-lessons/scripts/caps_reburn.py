@@ -1,8 +1,13 @@
 """Burn a clip's captions again, ONCE, on its clean picture, with a row added or retimed and everything else exactly as
 in the approved clip (C20_TRAKTOR_DE, 2026-12-22: a caption added for a phrase the model said twice; captions held to
 the end of a product name). Captions are never laid over an already captioned clip.
+For a row that is only ADDED or lengthened on frames that carry no caption, caps_patch.py is the better tool: it
+keeps every other frame of the approved clip bit-identical. Use this one when a caption's words change or one goes away.
 
-    python3 caps_reburn.py <clip_id> <clean.mp4> <approved.mp4> <rows.json> <out.mp4>      (from the ad folder)
+    python3 caps_reburn.py <clip_id> <clean.mp4> <approved.mp4> <rows.json> <out.mp4> [new_clean.mp4]     (from the ad folder)
+
+[new_clean.mp4]: burn on this picture instead, when a shot of the clip was replaced (same length; <clean.mp4> is still
+the picture the approved clip was finished from, so its captions can be found).
 
 rows.json: one item per caption of the approved clip, in order: {"text": "line one\\Nline two", "t0": 4.35, "t1": 7.07}
 (t0, t1: about when it shows, in seconds of the clip; they only tell the rows apart) with optional "f0" / "f1" to give
@@ -14,7 +19,8 @@ is copied from the approved clip. The report lists the rows and how many frames 
 the approved clip: it must be 0 (a few frames with under 5 percent of the text's pixels are encoding noise)."""
 import cv2, numpy as np, json, math, subprocess, sys, os
 cid,clean,app,rowsf,out=sys.argv[1:6]
-FD='/home/user/td-drama-skills/.claude/skills/drama-ad/assets/fonts'
+onto=sys.argv[6] if len(sys.argv)>6 else clean      # the picture to burn on, when a shot of the clip has been replaced
+FD=os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),'drama-ad','assets','fonts')   # the team's fonts, wherever the repo lives
 HEAD="""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -73,8 +79,8 @@ def burn():
         S=math.floor(r['f0']/24*100)/100; E=math.floor((r['f1']+1)/24*100)/100
         ev+="Dialogue: 0,%s,%s,TV,,0,0,0,,{\\an2\\pos(540,%d)}%s\n"%(ts(S),ts(E),r['y'],r['text'])
     open(f'tmp/{cid}_reburn.ass','w').write(HEAD+ev)
-    subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i',clean,'-frames:v',str(nf),'-vf',f"ass=tmp/{cid}_reburn.ass:fontsdir={FD}",'-an','-c:v','libx264','-crf','17','-preset','medium','-pix_fmt','yuv420p',f'tmp/{cid}_reburn_v.mp4'],check=True)
-    return masks(f'tmp/{cid}_reburn_v.mp4',clean,nf)
+    subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i',onto,'-frames:v',str(nf),'-vf',f"ass=tmp/{cid}_reburn.ass:fontsdir={FD}",'-an','-c:v','libx264','-crf','17','-preset','medium','-pix_fmt','yuv420p',f'tmp/{cid}_reburn_v.mp4'],check=True)
+    return masks(f'tmp/{cid}_reburn_v.mp4',onto,nf)
 def best_y(r):
     """the exact height of a caption that does not sit at the default: try every height near the estimate on one frame"""
     d=r['det']; mid=(max(d[0],r['f0'])+min(d[1],r['f1']))//2; H=MA[mid].shape[0]

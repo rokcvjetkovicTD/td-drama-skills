@@ -118,7 +118,11 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/bag_fix.py` | Remove the handbag from a locked-off shot: the cleaned still (Seedream edit of one frame) is put back only where it |
 | `scripts/bag_fix2.py` | Two cleaned stills for one locked-off shot where a person walks behind the prop: plate A (before they arrive) and plate B |
 | `scripts/blender_set.py` | Build a location as a simple 3D set in Blender and render every camera setup (standing step 4, |
+| `scripts/bridge_retime.py` | Make a silent first/last-frame bridge continue the shot it follows (L522, tools.md: Edit lists and joins). |
 | `scripts/camera_motion.py` | Background motion of a shot, shared by shake_check.py and steady_shots.py. |
+| `scripts/caps_check.py` | Before a final goes out: every caption burned into it against every word heard in it (C20_TRAKTOR_DE, review |
+| `scripts/caps_patch.py` | Add a caption row to a finished clip, or lengthen one, WITHOUT touching any other frame (a fix version of an |
+| `scripts/caps_reburn.py` | Burn a clip's captions again, ONCE, on its clean picture, with a row added or retimed and everything else exactly as |
 | `scripts/caption_sync.py` | Every burned caption (tmp/<clip>_bold.ass) against the spoken word times (tmp/words/<clip>.json): prints captions |
 | `scripts/cc_comfy.py` | Drama bodies (spoken clips with the scene audio as reference) through Command Center's Comfy address. |
 | `scripts/close_mic.py` | The 'close studio microphone' treatment of a voice (editor 2026-12-17: voices realistic and close, as spoken into a |
@@ -139,12 +143,15 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/insert_word.py` | Insert a short word of the approved take into a SILENT gap of a clip (a word the model left out). |
 | `scripts/join_match.py` | Make a clip that continues the one before it open as ONE shot with it: same framing at the cut, then its own. |
 | `scripts/lesson.py` | Lessons store for drama ads. Source: ../lessons.json; readable copy: ../lessons.md (rewritten on every change). |
+| `scripts/line_edges.py` | Line files cut inside a sound: the first 20 ms or the last 50 ms of sound in a takes/lines file is nearly as loud |
 | `scripts/lip_offset.py` | Lip-sync check of one clip (C20_GIFTTAG_EN, editor 2026-12-17 "lipsync ni usklajen"): r of 0.5 or more on clips the editor approved, 0.3 or less means look at mouth_sheet.py. Mouth-to-voice offset of one clip: mouth opening of the largest face (inner lips over face height, 24 fps) against |
 | `scripts/match_luma.py` | Even out a generated shot's exposure to a target mean luma, frame by frame (gamma per frame, smoothed), sound kept. |
 | `scripts/mix_bed.py` | Mix music and stings under a finished clip so the voice always wins (C20_NAN_EN, L323). |
 | `scripts/mix_cut.py` | Lay the music under a whole locked cut so the voice always wins (R31, L323, L326; Command Center: music at least |
 | `scripts/mouth_sheet.py` | Mouth crops every 0.2 s with the voice level printed under each: a quick look at lip-sync. |
 | `scripts/music_mix.py` | Music as the last layer (standing step 9, reference/process.md section 7). The ad is cut and mixed without |
+| `scripts/old_vs_new.py` | Old vs new comparison of a fixed clip, for the editor (asked for on C20_NEIGHBOUR_EN S20, 2026-12-22). |
+| `scripts/own_sound.py` | The clip's own sound back under the finished voice in its review copy (L368: the clips' own HappyWan sounds first; |
 | `scripts/pace_cutcheck.py` | For paced clips: what is in every part that was cut out? Prints the level curve of each cut and the words (with |
 | `scripts/pace_scan.py` | Pace scan of the current rough cut (read only): per edit-list entry the silences, the lead and tail, the shot |
 | `scripts/patch_match.py` | Word swaps that cannot be heard: match the ElevenLabs word to the voice Seedance gave the speaker in this clip, |
@@ -152,6 +159,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/picture_fit.py` | Lay our ElevenLabs take UNTOUCHED on a HappyWan clip and move the PICTURE to it (editor, C20: the voice is never |
 | `scripts/preflight.py` | Preflight: find the problems that caused regenerations BEFORE a clip is generated (standing step 6, rule R17). |
 | `scripts/ref_crops.py` | Location references for every camera setup, cut from one 16:9 master still (standing step 4, |
+| `scripts/review_seq.py` | A review sequence of finished clips in exact sync, with each clip's own sound and one continuous room bed. |
 | `scripts/roughcut.py` | Rough cut for the editor's review, in one step (run from the ad folder): |
 | `scripts/scene_check.py` | The scene check (standing steps 6, 7 and 8): the same three looks at every scene, before and after it is paid. |
 | `scripts/shake_check.py` | Camera steadiness per shot: is a clip shot like the others of the drama (locked-off) or does the frame shake? |
@@ -173,6 +181,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/take_squeak.py` | Word and frame check of ElevenLabs takes before any video (editor 2026-12-16: studio grade, no squealing voices). |
 | `scripts/take_vs_clip.py` | Raw clip against its take, before finish_clip: words with times, cuts, and each speaker's voice. |
 | `scripts/test_bench.py` | Test bench: turn an untested technique into a lesson with a cheap A/B pair (process.md section 9). |
+| `scripts/usage_map.py` | Which frames of every raw clip are already in the cut, and the stretches nobody has used yet: the list to pick a |
 | `scripts/vo_block.py` | Builds a narrator block (voice-over over silent pictures) as clips/VO.mp4. Run from the ad folder: python3 vo_block.py tmp/vo_edl.json |
 | `scripts/voice_balance.py` | voice_balance.py <wav> <name:start:end> ...: each span's tone balance on its VOWEL frames, relative to 0.5-1 kHz (dB). |
 | `scripts/voice_check.py` | Voice check: does each speaker in a finished clip still sound like their cast voice? |
@@ -184,6 +193,8 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/archive/` | old versions, never read during an ad |
 | `scripts/examples/README.md` | Examples from earlier ads |
 | `scripts/examples/build_shots_example.py` |  |
+| `scripts/examples/mix_act_stereo_example.py` | The sound pass of one act as the editor approved it (C20_GIFTTAG_EN kitchen-to-mirror v3a, 116 s, editor 2026-12-21: |
+| `scripts/examples/mk_music_act_example.py` | Music for one act with ElevenLabs Music, as the editor approved it (C20_GIFTTAG_EN kitchen-to-mirror v3a, editor |
 | `scripts/examples/mk_music_example.py` | Music for C20_TAILLE with ElevenLabs Music (editor chose this source on 2026-12-10), three instrumental tracks whose |
 | `scripts/examples/music_sections_example.py` | Lay the three ElevenLabs music tracks under the cut (run from the ad folder): |
 | `scripts/examples/pace_auto_example.py` | Pace plan for the clips after the first 100 s (S07 to S31), made from the classified pauses in tmp/pace_plan.json |
