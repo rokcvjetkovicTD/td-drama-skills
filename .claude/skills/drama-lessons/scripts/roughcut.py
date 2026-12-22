@@ -7,6 +7,7 @@
 usage: roughcut.py <edl.json> <out.mp4> [--no-open] [--label-only]
 writes <out>.mp4, <out>_oznake.mp4 and tmp/<name>_chapters.json ([label, start, end] per clip)."""
 import json, math, os, re, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -22,18 +23,18 @@ if '--label-only' not in flags:
     r = subprocess.run(['python3', f'{HERE}/assemble_sync.py', edl_path, out], capture_output=True, text=True)
     if r.returncode: sys.exit(r.stderr[-800:])
     print(r.stdout.strip().splitlines()[-1][:300])
-    print(subprocess.run(['python3', f'{HERE}/flash_check.py', out], capture_output=True, text=True).stdout.strip().splitlines()[-1][:200])
+    flash = subprocess.Popen(['python3', f'{HERE}/flash_check.py', out], stdout=subprocess.PIPE, text=True)   # one core, beside the sync check and the labels
 
 starts = json.load(open('tmp/asm_starts.json'))            # [file, start, end] per entry, written by assemble_sync.py
 clips = json.load(open(edl_path))['clips']
 assert len(starts) == len(clips), 'tmp/asm_starts.json is not from this edl: run without --label-only'
 
 # sync at every join: the biggest picture change within half a second of the sound join must sit on it
-worst = 0.0
-for f, a, b in starts[1:]:
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{a - 0.5:.3f}', '-t', '1.0', '-i', out, '-vf', 'scale=96:170,format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
+def join_off(s):
+    a = s[1]; raw = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-ss', f'{a - 0.5:.3f}', '-t', '1.0', '-i', out, '-vf', 'scale=96:170,format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
     x = np.frombuffer(raw, np.uint8).reshape(-1, 170, 96).astype(float); d = np.abs(np.diff(x, axis=0)).mean(axis=(1, 2))
-    if d.max() > 12: worst = max(worst, abs((int(np.argmax(d)) + 1) / 24 - 0.5))   # a join inside one continuous shot has no picture change
+    return abs((int(np.argmax(d)) + 1) / 24 - 0.5) if d.max() > 12 else 0.0   # a join inside one continuous shot has no picture change
+with ThreadPoolExecutor(os.cpu_count() or 2) as ex: worst = max([0.0, *ex.map(join_off, starts[1:])])
 print(f"sync: picture cut to sound join, worst of {len(starts) - 1} joins: {worst:.2f} s" + ('' if worst < 0.03 else '   <- PICTURE AND SOUND APART'))
 
 # chapters (entries of the same clip merged) and the label filter (one per entry, with the clip's own time)
@@ -44,11 +45,27 @@ for (f, a, b), c in zip(starts, clips):
     else: ch.append([lab, round(a, 3), round(b, 3)])
     k1 = round(c['in'] * 24) if abs(c['in'] * 24 - round(c['in'] * 24)) < 0.01 else math.ceil(c['in'] * 24 - 1e-6)   # as assemble_sync.py
     off = a - max(0, k1) / 24          # clip time = t - off
-    tt = f"(t-({off:.4f}))"
-    dt.append(f"drawtext=fontfile={FONT}:text='{lab}  %{{eif\\:floor({tt})\\:d}}.%{{eif\\:mod(floor({tt}*10)\\,10)\\:d}} s'"
-              f":x=14:y=14:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=6:enable='between(t,{a:.4f},{b - 0.0005:.4f})'")
+    dt.append((round(a * 24), round(b * 24), lab, off))
 os.makedirs('tmp', exist_ok=True); json.dump(ch, open(f'tmp/{name}_chapters.json', 'w'))
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-vf', ','.join(dt), '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'copy', lab_out], check=True)
+# the labels are drawn on slices of the finished cut, half the cores at a time, and the slices joined without re-encoding
+J = max(1, (os.cpu_count() or 2) // 2); per = dt[-1][1] / (2 * J); slices = [[]]
+for e in dt:
+    if slices[-1] and e[0] - slices[-1][0][0] >= per: slices.append([])
+    slices[-1].append(e)
+def draw(ks):
+    k, s = ks; f0, f1 = s[0][0], s[-1][1]; ss = max(0.0, (f0 - 0.5) / 24); q = f'tmp/{name}_label{k}.mp4'; vf = []
+    for a, b, lab, off in s:
+        tt = f"(t+{ss - off:.4f})"
+        vf.append(f"drawtext=fontfile={FONT}:text='{lab}  %{{eif\\:floor({tt})\\:d}}.%{{eif\\:mod(floor({tt}*10)\\,10)\\:d}} s'"
+                  f":x=14:y=14:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=6:enable='between(t,{(a - 0.25) / 24 - ss:.4f},{(b - 0.75) / 24 - ss:.4f})'")
+    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', f'{ss:.6f}', '-i', out, '-an', '-vf', ','.join(vf) + ',setpts=N/24/TB', '-frames:v', str(f1 - f0), '-r', '24',
+                    '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-bf', '0', '-threads', '2', q], check=True)
+    return q
+with ThreadPoolExecutor(J) as ex: qs = list(ex.map(draw, enumerate(slices)))
+open(f'tmp/{name}_labels.txt', 'w').write("".join(f"file '{os.path.abspath(q)}'\n" for q in qs))
+subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'tmp/{name}_labels.txt', '-i', out, '-map', '0:v', '-map', '1:a?', '-c', 'copy', lab_out], check=True)
+for q in qs: os.remove(q)
+if '--label-only' not in flags: print(flash.communicate()[0].strip().splitlines()[-1][:200])
 print('labelled copy:', lab_out, '|', ' '.join(f"{l} {int(a // 60)}:{int(a % 60):02d}" for l, a, b in ch[-8:]), '| total', round(starts[-1][2], 1), 's')
 if '--no-open' not in flags and sys.platform == 'darwin':   # QuickTime only on a Mac; in the cloud the file is sent
     for _ in range(2): subprocess.run(['open', '-a', 'QuickTime Player', lab_out])

@@ -17,6 +17,7 @@ pre   reads plan.json "states" and "props" (written at stage 5 with the clip tim
                    gloves", "Sarah": "...", "set": "gate open, ladder against the tree"}, "end": {...}}}
       - the cut: the previous clip of the same place (plan.json "clips" order) ends as this one starts, item by item;
         a change at the cut is a WARN (show it on screen, or say it is a jump in time);
+      - the change of place: a person in both clips who stands somewhere else at the new place must be seen leaving or arriving;
       - inside the clip: every change from start to end is named in the storyboard;
       - every state item (gloves, a phone, a tray) is written in the prompt;
       - the join: the first row's SETUP is not the previous clip's last SETUP (a jump), unless the clip opens exactly
@@ -181,6 +182,11 @@ def pre(cid):
                     W("cut", f"{prev} -> {cid}, {who}: ends '{pe[who]}' / starts '{now}': show the change on screen or call it a time jump")
         elif same_place:
             W("states", f"plan.json states.{prev} is missing: the cut {prev} -> {cid} cannot be checked")
+        elif prev in st:                # a change of place: whoever is at the new place must have been seen leaving the old one (C20 S05 -> S06:
+            for who, now in me.get("start", {}).items():       # Sarah stood at the van on the road, then in her doorway; editor 2026-12-22: 'prehod je preveč sunkovit')
+                old = st[prev].get("end", {}).get(who)
+                if who != "set" and old and not re.search(r"\b(gone|left the|leaves|out of (the )?frame|walks? (off|out))\b", old, re.I) and not covered(old.split(",")[0], now.split(",")[0], 0.34):
+                    W("place", f"{prev} -> {cid}, {who}: ends '{old.split(',')[0]}' / starts '{now.split(',')[0]}': show the way there (an exit in the last shot of the old place, an entrance in the first of the new), or call it a time jump")
         for who, end in me.get("end", {}).items():
             start = me.get("start", {}).get(who, "")
             if start and not covered(start, end, 0.75) and not covered(" ".join(set(keywords(end)) - set(keywords(start))), text, 0.5):

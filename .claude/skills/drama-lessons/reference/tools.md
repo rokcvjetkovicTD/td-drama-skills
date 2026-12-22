@@ -347,6 +347,16 @@ Rules live in SKILL.md, not here.
   An entry's own sound without a bed (tmp/edl/<id>.mov: the clip's frames copied, PCM sound) keeps the approved mix of a
   scene when the beds come from rooms: the voice, the placed foley and the clip's own stem, never a review copy whose bed
   would double the room
+- roughcut.py works in parts, half the cores at a time: assemble_sync.py encodes every entry on its own and keeps it in
+  tmp/asm_parts under the MD5 of its picture and frames, so the next version of a cut encodes only the entries that changed;
+  the labels are drawn on slices and the flash check runs beside them (C20 rough cut v2, 34 entries on 4 cores: 3.6 min for
+  the first run instead of about 10, 2.1 min with the parts kept, the same picture to the bit). Parts carry no colour tags and no B-frames, because a mix of tagged and untagged clips
+  changes the stream header at a join; unequal parts fall back to the old single pass. Compare a new version with the last
+  one outside the changed entries (every frame, and the sound in windows): a bed that runs on under later clips shifts with
+  the new length, so only its quiet windows may differ
+- Footsteps under a regenerated walk: read the landings off a sheet of every second frame of the feet and place the single
+  steps cut from the existing file on them, about 0.9 dB down per step when the person walks away (C20 S05x); the old file's
+  own rhythm started a second before her first step
 - A dip between two dark pictures: 4 black frames inserted between an 8-frame fade out and a 12-frame fade in measured
   as 9 black frames on arc_sheet's DIP line; with no frames inserted the fades alone measured 4 out, 4 black, 9 in (R48)
 - Write edit-list in and out times as math.floor(frames/24*1e5)/1e5, never round(x, 4): round(235/24, 4) = 9.7917 makes
@@ -583,10 +593,15 @@ Rules live in SKILL.md, not here.
 - The Google Drive connector downloads at most 10 MB, so a winner reference video (50 to 900 MB) cannot be fetched in a
   cloud session: at stage 0 ask the editor to put the 9:16 reference in the chat or the ad folder [L335]
 
-## Captions against the words heard: caps_check.py, caps_reburn.py
+## Captions against the words heard: caps_check.py, caps_patch.py, caps_reburn.py
 - caps_check.py (from the ad folder, after roughcut.py): finds every burned caption in the pixels of each clip (finished
   clip against its clean picture, tmp/clean_sources.json) and lists words heard with no caption on screen, captions
   outside the 1:1 zone and captions with no word under them. Run it on every final before it is sent.
-- caps_reburn.py <clip> <clean> <approved> <rows.json> <out>: burns the clip's captions once more on the clean picture
-  with a row added or retimed; every other row lands on the same frames and pixels as in the approved clip, the sound
-  is copied. Never lay a caption over a captioned clip.
+- caps_patch.py <approved clip> <out> '<events>': adds a caption row, or lets one start earlier or stay longer, on
+  frames of the approved clip that carry no caption; every other frame stays bit-identical (lossless intermediate, the
+  sound copied). With --new it also swaps the clip's first frames for a new shot and burns its rows there once.
+- caps_reburn.py <clip> <clean> <approved> <rows.json> <out>: burns all the clip's captions once more on the clean
+  picture; for a caption whose words change or that goes away. It re-encodes the whole clip.
+- A fix version of an uploaded final (only the fix may change): caps_patch.py for each changed clip, roughcut.py, the
+  uploaded final's sound track copied in unchanged (ffmpeg -i new -i uploaded -map 0:v -map 1:a -c copy), then the
+  proof: ffmpeg psnr stats of the new final against the uploaded one list exactly the frames that changed.

@@ -10,7 +10,11 @@ SR = 48000
 edl = json.load(open(sys.argv[1])); out = sys.argv[2]
 W, H = map(int, subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height','-of','csv=p=0',edl['clips'][0]['file']],capture_output=True,text=True).stdout.split(',')[:2])   # 480x854 drafts, 1080x1920 after finalizing
 def load(f, a=0, d=None):
-    cmd = ['ffmpeg','-v','error','-ss',str(a)] + (['-t',str(d)] if d else []) + ['-i',f,'-vn','-ac','1','-ar',str(SR),'-f','f32le','-']
+    # From the start of a file: no -ss. "-ss 0" makes ffmpeg seek, and in a file whose picture has no B-frames (a
+    # lossless intermediate, a clip encoded another way) the seek lands after the sound's first packet: AAC then fills
+    # its noise bands with other random numbers and the same clip comes out numerically different (C20_TRAKTOR_DE,
+    # 2026-12-22: a rebuilt clip with a bit-identical sound stream changed the sound of the whole cut).
+    cmd = ['ffmpeg','-v','error'] + (['-ss',str(a)] if a else []) + (['-t',str(d)] if d else []) + ['-i',f,'-vn','-ac','1','-ar',str(SR),'-f','f32le','-']
     return np.frombuffer(subprocess.run(cmd,capture_output=True).stdout, np.float32).astype(np.float64)
 def frame_of(v):   # a time within 0.01 frame of a frame boundary is that frame: round(319/24, 6) = 13.291667 took frame 320
     x = v * 24; r = round(x)   # (C20 rough cut v1, 2026-12-22; tools.md, Edit lists); otherwise the next frame, as before
@@ -26,13 +30,39 @@ for c in clips:
     c['a_in'] = c['k1'] / 24; c['dur'] = (c['k2'] - c['k1'] + 1) / 24
     starts.append(t); t += c['dur']
 total = t; N = int(total * SR) + SR
-# 1 picture: trimmed clips, hard cuts
-fc = []; args = []
-for i, c in enumerate(clips):
-    args += ['-i', c['file']]
-    fc.append(f"[{i}:v]trim=start_frame={c['k1']}:end_frame={c['k2'] + 1},setpts=PTS-STARTPTS,scale={W}:{H},setsar=1,format=yuv420p[v{i}]")
-fc.append("".join(f"[v{i}]" for i in range(len(clips))) + f"concat=n={len(clips)}:v=1:a=0[v]")
-subprocess.run(['ffmpeg','-v','error','-y',*args,'-filter_complex',';'.join(fc),'-map','[v]','-r','24','-c:v','libx264','-crf','17','-preset','medium',os.path.join(TMP, 'asm_v.mp4')],check=True)
+# 1 picture: trimmed clips, hard cuts. Every entry is encoded on its own, half the cores at a time, and kept in tmp/asm_parts under the MD5
+#   of its picture and its frames: a new version of a cut encodes only the entries that changed (C20 rough cut v2, 2026-12-22: one pass over
+#   33 entries took minutes for a cut in which one shot was new). The parts are joined without re-encoding: the same settings, no B-frames
+#   and no colour tags (S01 had none, the rest had bt709: a mix changes the stream header at a join). Anything unequal falls back to one pass.
+import hashlib
+from concurrent.futures import ThreadPoolExecutor
+PARTS = os.path.join(TMP, 'asm_parts'); os.makedirs(PARTS, exist_ok=True); V = os.path.join(TMP, 'asm_v.mp4')
+ENC = ['-r', '24', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium']
+def nfr(p): return int(subprocess.run(['ffprobe','-v','error','-count_packets','-select_streams','v:0','-show_entries','stream=nb_read_packets','-of','csv=p=0',p],capture_output=True,text=True).stdout.strip().strip(',') or 0)
+def header(p): return subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_data_hash','MD5','-show_entries','stream=extradata_hash','-of','csv=p=0',p],capture_output=True,text=True).stdout.strip()
+def part(ic):
+    i, c = ic; n = c['k2'] - c['k1'] + 1
+    md5 = subprocess.run(['ffmpeg','-nostdin','-v','error','-i',c['file'],'-map','0:v:0','-c','copy','-f','md5','-'],capture_output=True,text=True,check=True).stdout.strip()
+    p = os.path.join(PARTS, hashlib.sha1(f"{md5}|{c['k1']}|{c['k2']}|{W}x{H}|crf17 bf0 untagged".encode()).hexdigest()[:20] + '.mp4')
+    if os.path.exists(p) and nfr(p) == n: return p, 0
+    q = p[:-4] + f'.{i}.new.mp4'
+    subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i',c['file'],'-an','-vf',f"trim=start_frame={c['k1']}:end_frame={c['k2'] + 1},setpts=PTS-STARTPTS,scale={W}:{H},setsar=1,format=yuv420p,"
+                    "setparams=range=unspecified:color_primaries=unknown:color_trc=unknown:colorspace=unknown",*ENC,'-bf','0','-threads','2',q],check=True)
+    os.replace(q, p); return p, 1
+with ThreadPoolExecutor(max(1, (os.cpu_count() or 2) // 2)) as ex: made = list(ex.map(part, enumerate(clips)))
+parts = [p for p, _ in made]; want = [c['k2'] - c['k1'] + 1 for c in clips]
+if os.path.exists(V): os.remove(V)   # never take the picture of an earlier run for this one
+if [nfr(p) for p in parts] == want and len({header(p) for p in parts}) == 1:
+    lst = os.path.join(TMP, 'asm_parts.txt'); open(lst, 'w').write("".join(f"file '{os.path.abspath(p)}'\n" for p in parts))
+    subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-f','concat','-safe','0','-i',lst,'-c','copy',V],check=True)
+if not os.path.exists(V) or nfr(V) != sum(want) or len({header(p) for p in parts}) != 1:
+    print('parts not equal: one pass'); fc = []; args = []
+    for i, c in enumerate(clips):
+        args += ['-i', c['file']]
+        fc.append(f"[{i}:v]trim=start_frame={c['k1']}:end_frame={c['k2'] + 1},setpts=PTS-STARTPTS,scale={W}:{H},setsar=1,format=yuv420p[v{i}]")
+    fc.append("".join(f"[v{i}]" for i in range(len(clips))) + f"concat=n={len(clips)}:v=1:a=0[v]")
+    subprocess.run(['ffmpeg','-v','error','-y',*args,'-filter_complex',';'.join(fc),'-map','[v]',*ENC,V],check=True)
+print(f"picture: {sum(want)} frames, {sum(m for _, m in made)} of {len(clips)} entries encoded, the rest reused")
 # 2 production sound: each clip's own audio, 40 ms crossfade at joins
 dia = np.zeros(N); xf = int(0.04 * SR)
 for c, s in zip(clips, starts):

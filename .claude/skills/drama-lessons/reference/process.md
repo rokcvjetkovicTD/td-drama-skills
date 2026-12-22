@@ -236,6 +236,15 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   ducked under voices, rooms for tones. ElevenLabs booms and drones sit under 150 Hz, which a phone does not play:
   add harmonics in 170 to 1400 Hz (scripts/examples/sfx_prep_example.py) until 150 to 400 Hz carries about a quarter of the energy.
   Afterwards: transcript unchanged at every accent, speech level unchanged, no digital silence in any shot.
+- The sound of a wordless action (a gift unwrapped, paper torn, a pack opened, a pour, a door): the clip's own
+  HappyWan sound comes first. Voice isolation takes it out of the voice track, so that segment is laid back from the
+  RAW clip (mapped through the edit's cut frames, 10 ms in, 0.25 s out, at the foreground level, lag 0 ms against the
+  raw envelope). Before any effect, check clip by clip which actions really lost their sound: loud ones (a bench
+  crack, a clap, a cup set down) often survive the isolation; soft ones (a door, slippers, a blanket) and everything
+  finished as picture plus dry voice-over do not. Order of sources: the raw clip, then drama-ad's assets/sfx_library
+  when the location type matches, then el_sfx.py. Each hit is laid by its own loud part (an ElevenLabs effect can lead
+  in for 0.2 to 0.9 s) on the picture's own moment, found on a sheet of every frame with burned-in times, and judged
+  inside the full cut. Never a whole effects pass on clips the editor has not named (L368).
 - An indoor-sounding voice outdoors: keep the speaker's voice and shorten its room tail (dereverb per frequency, EQ
   towards her good outdoor line, level matched); never swap in the dry take (L193).
 - A colour change of a liquid or object keeps the generated pixels and shifts only their shade (a tint under a soft
