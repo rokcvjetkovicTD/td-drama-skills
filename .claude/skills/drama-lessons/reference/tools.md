@@ -119,6 +119,14 @@ Rules live in SKILL.md, not here.
   96 kHz AAC: scene_check.py seq then played every later clip 58 ms ahead of its picture. Finish it again: the script
   now rebuilds the time stamps (asetpts) and writes 48 kHz. Look for the jump with ffprobe frame=pts_time,nb_samples
   (C20_GIFTTAG_EN L05a)
+- Before re-finishing a clip the editor has seen, copy its out/<clip>_review.mp4 aside (finish_wan.sh overwrites it).
+  After the fix, `scripts/old_vs_new.py <old review> <new review> <send folder>/<AD>_<clip>` writes the old and the new
+  one after the other with OLD and NEW labels, and side by side with the new one's sound, the shorter one held on its
+  last frame (editor, C20_NEIGHBOUR_EN S20, 2026-12-22) [L532]
+- A new shot laid into a finished clip with its own length (S20 v3: two calm inserts of 3 and 4 s for a rushed 3.4 s
+  one) changes the clip's sound too: build the new raw from the old raw's sound up to the cut, the new shots' own sound
+  (foley, levelled to the raw's room tone) with the off-screen line laid in from the Demucs vocals of the old raw, and
+  the old raw's sound from the next shot on, so every on-screen line stays on its lips; then finish_wan.sh on it
 
 ## Voice-over: picture_fit.py --vo and vo_block.py
 - picture_fit.py --vo lays the take on a clip with no mouth on screen (R27) and takes each line from its spoken words

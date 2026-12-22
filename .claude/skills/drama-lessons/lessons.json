@@ -1,5 +1,5 @@
 {
- "next_id": 531,
+ "next_id": 533,
  "lessons": [
   {
    "id": 1,
@@ -13728,10 +13728,10 @@
   {
    "id": 527,
    "stage": "locations",
-   "rule": "Call a handle-free water vessel 'a plain straight-sided glass carafe', never 'a jug', in every Seedream still that shares a frame with the silver cup, and zoom on it before the still is approved; a handle that got in anyway is taken out of the reference still as a local fix (R13), never left for the clip to copy.",
+   "rule": "Call a handle-free water vessel 'a plain straight-sided glass carafe', never 'a jug', in every Seedream still and every clip prompt that shares a frame with the silver cup, and zoom on it while it is lifted before the still or clip is approved; a handle that got into a reference still is taken out as a local fix (R13), never left for the clip to copy.",
    "why": "Seedream draws a handle on 'a plain glass jug ... without a handle' whatever the words say: in C20 the kitchen master edit and then the new still from camera A both came with a handled glass pitcher next to where the silver cup stands, which breaks the handle rule and invites a handle on the cup.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -13741,7 +13741,15 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN 2026-12-21: images/still_L03_master_t2.png (L523) and images/still_L03_A_s20_t1.png (15.83 credits), handle removed locally in still_L03_A_s20_t1_fix.png"
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S20pD2 (2026-12-22): HappyWan drew a glass jug with a handle, held by it while pouring (0.9-2.0 s), from 'a plain glass jug of clear, colourless warm water, transparent like tap water, straight-sided and without a handle'; S20pD with the same words had none"
     }
+   ],
+   "history": [
+    "Call a handle-free water vessel 'a plain straight-sided glass carafe', never 'a jug', in every Seedream still that shares a frame with the silver cup, and zoom on it before the still is approved; a handle that got in anyway is taken out of the reference still as a local fix (R13), never left for the clip to copy."
    ]
   },
   {
@@ -13782,7 +13790,7 @@
    "rule": "Plan a preparation shown on screen at its natural pace, about 1.5 to 2 s per hand action (scoop, pour, stir), as its own pause in the dialogue or as two inserts with a cut between them, never squeezed into the gap between two lines; a 4 s insert holds at most two or three hand actions.",
    "why": "HappyWan fitted the five actions of C20 S20pD into 4 s by skipping time inside the locked shot: the camera stayed put (scale 1.000, 0 px), but the hands jumped in one frame from setting the jug down to stirring, a visible pop at 2.375 s.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -13797,6 +13805,11 @@
      "date": "2026-12-22",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S20 v2 (2026-12-22): the editor liked the shots but not the sped-up coffee-making ('mogoče mi ta pohitritev ne potegne'): the insert had 3.4 s between two of Sarah's lines for scoop, pour and stir, each action took 0.3 to 0.7 s and the hands jumped once at 7.0 s"
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S20pD1 and S20pD2 (2026-12-22): one scoop in 3 s and pour plus stir in 4 s came out at a natural pace with no jump (scoop out 1.2 s, tip 1.1 s, pour 1.3 s, stir 1.7 s)"
     }
    ],
    "history": [
@@ -13819,6 +13832,44 @@
      "date": "2026-12-21",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN L05d (2026-12-21): F (the rise and line 29) had his eyes at 20 percent; L05dp_t1, 6 s, 63.3 credits, eyes 25 to 27 percent, first word at 1.96 s with Audio 1 at 0.8 s; spliced L05d_t1 frames 0-24 + L05dp_t1 23-95 + L05d_t1 95-289 (tmp/splice_L05d.py): crop_check 1:1 PASS, speech and voice OK, sync 0 ms in the scene."
+    }
+   ]
+  },
+  {
+   "id": 531,
+   "stage": "prompts",
+   "rule": "For a person facing the camera, name the hand by its screen side ('her hand on screen-left'), never 'her right hand', and keep the same hand on the same prop across the inserts of one action.",
+   "why": "'Her right hand' is ambiguous to HappyWan when the person faces the camera: in C20 S20pD1 'Sarah's right hand' holding the scoop came in from screen-right, in S20pD2 the same words gave the hand from screen-left, so the scoop changes hands at the cut between the two inserts.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S20pD1_v1 and S20pD2_v1 (2026-12-22), the cut at 7.625 s of S20 v3"
+    }
+   ]
+  },
+  {
+   "id": 532,
+   "stage": "workflow",
+   "rule": "Send every fix of pace, timing or staging as an old-vs-new comparison: keep the old review copy before re-finishing, then scripts/old_vs_new.py writes both one after the other with labels and side by side (tools.md, finish_wan.sh section).",
+   "why": "The editor asked for it on C20 S20 ('naredi oba vložka za primerjavo z obstoječim ... primerjave old vs new'): a change of pace is judged best when the old and the new run next to each other.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S20 v2 vs v3 (2026-12-22): send/C20_NEIGHBOUR_EN_L03_S20_old_vs_new.mp4 and _side.mp4"
     }
    ]
   }
