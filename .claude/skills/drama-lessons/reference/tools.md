@@ -245,7 +245,7 @@ Rules live in SKILL.md, not here.
 - A blurred word the same speaker says in another clip of the same place: take it from that clip's Demucs vocals stem
   (phoneme_fix.py only takes donors from the same clip), speed it up with atempo to the slot between the neighbouring
   words' energy dips, level it to the replaced words, lay it over the clip's own no_vocals stem with 10 ms fades, write a
-  new raw with the picture copied and run finish_wan.sh on it (C20 S25 'your body' from S23: 4/4 read right) [L537]
+  new raw with the picture copied and run finish_wan.sh on it (C20 S25 'your body' from S23: 4/4 read right) [L538]
 
 ## Take swaps where no mouth is on screen: auto_swap.py, swap_audit.py, insert_word.py
 - auto_swap.py <raw> <clip> <first> <last> --run <out> (R27: only where no mouth is on screen) takes qa_gate's REAL
