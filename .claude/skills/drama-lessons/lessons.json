@@ -13091,7 +13091,7 @@
    "rule": "A sting that marks a picture (a photo insert, a reveal) is placed from that picture's cut frames, with its audible part on the cut: a swell that rises for 1.2 s starts 1.2 s before the cut. It is never placed from a subtitle row. After every re-edit, check each sting against the picture it belongs to, and drop it if it can no longer sit on its picture.",
    "why": "After the C20 conversation was regenerated, the two swells were rebuilt from the new subtitle rows ('Leider bin das ich' start -0.6 s, 'ganz hinten' row end +0.1 s), and sting_swell is audible only from 1.2 to 2.0 s after its start. Both sounded after the shaking photo inserts had left the screen (0.6 s and 3 s after). The editor: 'po tem ko se slika že odmakne je nek zvočni učinek kratek ki se sproži, odstrani iz obeh primerov'.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_LEITER_DE"
    ],
@@ -13101,6 +13101,11 @@
      "date": "2026-12-21",
      "ad": "C20_LEITER_DE",
      "text": "C20 v19: both photo stings removed from the mix (post_v19.py). v18 and v19 differ only at 2:02.1-2:03.5 and 2:50.7-2:52.0."
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v33 and v35: the editor took out both swell stings that the v2 mix had placed from subtitle rows ('Deine Tochter' and 'nicht gefallen'): 'nepotreben zvočni efekt v ozadju'. Each was heard 1.4 s after its start, right after the next line ('Was?', and before 'Maria, was hast du?'). Still placed from rows in this ad: the three dark stings and the shimmer, which the editor has been asked about."
     }
    ]
   },
