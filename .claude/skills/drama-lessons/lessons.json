@@ -1,5 +1,5 @@
 {
- "next_id": 548,
+ "next_id": 549,
  "lessons": [
   {
    "id": 1,
@@ -14228,6 +14228,25 @@
   },
   {
    "id": 547,
+   "stage": "script",
+   "rule": "At stage 1, map every time marker of the script (six weeks to the dinner, 'Call me in 8 weeks', a call eight weeks later) to a look stage of the transforming lead, and keep the final after for the last marker. When the script shows the result before the product is named and explained, and then promises more time, the scenes before that promise get a clearly better but not final look (between mid and after), and the order is shown to the editor at stage 1 with the question whether the story reads.",
+   "why": "The editor asked how the story could make sense: Sarah was already the final after picture at six weeks, and only then was the product explained and eight more weeks promised. The script has that order; the plan made it worse by putting the 10 out of 10 after sheet at the six-week mirror, so the eight weeks had nothing left to show.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-22, after rough cut v3: lines 20-22 (six weeks to the dinner, the dress closes), 23-30 (the dinner), 43-46 (the explanation, 'Call me in 8 weeks'), the call ('I told you. Eight weeks.'); plan.json characters: after from L04b to L09."
+    }
+   ]
+  },
+  {
+   "id": 548,
    "stage": "workflow",
    "rule": "At stage 0 say in the task summary whether the whole drama is made or only new intros for a live video, quoting the task: an intros-only iteration opens td_task instructions.story with a STOP warning that names the live script and the cut point (PACK 34.75 S3); where the task says nothing and its pack holds both kinds, say so and ask before stage 1.",
    "why": "The two kinds differ by the whole body (here about 9 minutes of clips); a summary that leaves the scope out makes the editor ask what will be generated and paid.",
