@@ -566,3 +566,11 @@ Rules live in SKILL.md, not here.
   environment's real key in the header, so the team script needs no edit [L334]
 - The Google Drive connector downloads at most 10 MB, so a winner reference video (50 to 900 MB) cannot be fetched in a
   cloud session: at stage 0 ask the editor to put the 9:16 reference in the chat or the ad folder [L335]
+
+## Captions against the words heard: caps_check.py, caps_reburn.py
+- caps_check.py (from the ad folder, after roughcut.py): finds every burned caption in the pixels of each clip (finished
+  clip against its clean picture, tmp/clean_sources.json) and lists words heard with no caption on screen, captions
+  outside the 1:1 zone and captions with no word under them. Run it on every final before it is sent.
+- caps_reburn.py <clip> <clean> <approved> <rows.json> <out>: burns the clip's captions once more on the clean picture
+  with a row added or retimed; every other row lands on the same frames and pixels as in the approved clip, the sound
+  is copied. Never lay a caption over a captioned clip.
