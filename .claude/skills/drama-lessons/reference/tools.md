@@ -143,6 +143,11 @@ Rules live in SKILL.md, not here.
   exactly its picture (frames / 24 s), adds its own sound (own_sound.py's stem) and the location's bed, and prints each
   clip's sync in the joined file (+0 ms). Never ffmpeg-concat review copies: their sound is 66 to 104 ms shorter than the
   picture and every later voice ran 30 to 70 ms ahead of the mouths (C20 L03, editor: 'zamujajo usta za glasom') [L536]
+  A silent clip (no line_times in plan.json) brings no sound from clips/: finish_wan.sh gives it its bed at -30 LUFS, 20 dB
+  and more above the bed under the dialogue clips, so in a sequence the room tone jumped up (C20 S28, S29); its raw's own
+  sound goes in instead, when it has one. `--lay <file>@<clip>+<s>[,<dB>]` lays a line that belongs in the edit (a phone
+  voice: C20 James's 84, 85, 87, band-passed 350 to 3400 Hz) at the level of the dialogue; burn its captions on the clip
+  (tmp/<id>_TV.mp4 + tmp/<id>_tv.ass, subs_tv.py --burn) and note where it lies in plan.json (phone_lines) [L540]
 - A new shot laid into a finished clip with its own length (S20 v3: two calm inserts of 3 and 4 s for a rushed 3.4 s
   one) changes the clip's sound too: build the new raw from the old raw's sound up to the cut, the new shots' own sound
   (foley, levelled to the raw's room tone) with the off-screen line laid in from the Demucs vocals of the old raw, and

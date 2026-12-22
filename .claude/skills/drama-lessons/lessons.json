@@ -1,5 +1,5 @@
 {
- "next_id": 539,
+ "next_id": 541,
  "lessons": [
   {
    "id": 1,
@@ -14071,6 +14071,44 @@
      "date": "2026-12-22",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S25 (2026-12-22): S23 8.29-8.77 s into S25 18.16-18.55 s, atempo x1.23; raw/S25_v1b.mp4"
+    }
+   ]
+  },
+  {
+   "id": 539,
+   "stage": "prompts",
+   "rule": "When a character holds the silver cup through an emotional push-in or close shot (tears, a breakdown), name the cup's shape in that storyboard row itself ('the egg-shaped, handle-free silver cup held upright in both hands round its body'), not only in KEY PROPS; and when a clip's last frame shows a wrong prop, pass the next clip only a crop of that frame without the prop (a face crop), never the whole frame.",
+   "why": "In C20 S29 the G push on a crying Emma turned the egg-shaped tumbler into a straight mug with a handle from the shot's first frame, although KEY PROPS said 'handle-free' twice and the cup reference was passed; S30 then got the shape in its E and A rows and only a face crop of S29's last frame, and its cup stayed right in every shot.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S29 v1 (2026-12-22): G 5.88-14.04 s a handled straight mug; S26-S28 and S30 (shape in the rows, S30 with tmp/refs_jpg/S29_v1_last_face.jpg) egg-shaped and handle-free"
+    }
+   ]
+  },
+  {
+   "id": 540,
+   "stage": "tools",
+   "rule": "In a review sequence, lay every line meant for the edit (a phone voice, an off-screen voice) with review_seq.py --lay at the level of the dialogue, caption it like the other lines, and leave out a silent clip's own clips/ sound (finish_wan's -30 LUFS bed): the sequence's one bed runs under it.",
+   "why": "C20 L03: James's phone lines 84, 85 and 87 live only in the edit; a sequence without them hid the turn of the scene (the invitation to the front row), the silent clips S28 and S29 had no captions while S30 showed 87 at a guessed time, and their -30 LUFS bed would have jumped 24 dB above the bed under S26, S27 and S30.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN L03 S26-S30 sequence (2026-12-22): phone lines at -20 to -21 LUFS beside Sarah's -20 to -22; sync +0 ms; dead air 2 %"
     }
    ]
   }
