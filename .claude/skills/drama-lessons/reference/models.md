@@ -109,6 +109,10 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   is then heard about 0.4 s late, like the first speaker. End his row about 1 s after the planned last word, which
   leaves about the 0.5 s of R20 after the word as heard, start the reaction row there, and time the clip's later cuts
   on the late line. In the edit the silence before his first word is cut at the shot change, leaving about 1 s. [L424]
+- Measured on C20_GIFTTAG_EN L06 (2026-12-22): a second speaker placed 2.2 s after the cut came 0.5 s late (line 34 at
+  6.5 s, heard at 7.0 s), as above; the same speaker going on after a cut, his line split at its pause, came 0.5 s early
+  when placed 2.0 s after the cut (31b at 6.9 s, heard at 6.4 s), and the other speaker's line after it in the same take
+  came 0.4 s early and rushed (x0.72). Two pauses cut to 0.4 s in Audio 1 came out at about 0.4 to 0.5 s.
 - A pause inside a line grows by about 1.2 s (0.7 s in Audio 1 came out as 1.5 to 2.5 s): cut it to about 0.7 s in
   Audio 1 when about 2 s is wanted on screen. [L424]
 - A row with no face in frame (an insert) absorbs the drift. A reaction row squeezed into a 0.7 s gap is overrun by the
