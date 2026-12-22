@@ -147,6 +147,9 @@ Rules live in SKILL.md, not here.
   one) changes the clip's sound too: build the new raw from the old raw's sound up to the cut, the new shots' own sound
   (foley, levelled to the raw's room tone) with the off-screen line laid in from the Demucs vocals of the old raw, and
   the old raw's sound from the next shot on, so every on-screen line stays on its lips; then finish_wan.sh on it
+- A clip entry in plan.json written by a clip script needs `first`, `last` and `line_times` ({line: [start, end]} in the
+  scene audio): voice_check.py reads line_times and speech_natural.py first/last. Without them (C20 L07b to L07i) both
+  passed silently; voice_check now prints VOICE NOT CHECKED and scene_check clip warns when speech_natural.py did not run
 - A long line split over several clips (C20 line 43, a 64 s explanation in five parts over L07d to L07g): the team's
   finish_clip.sh subtitles and qa_gate.py read the whole line from lines.json. For each clip's finish, set that line's
   text (and spoken) in lines.json to the clip's part, run finish_wan.sh, then put lines.json back (a backup and a
