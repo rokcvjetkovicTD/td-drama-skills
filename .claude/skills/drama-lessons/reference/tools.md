@@ -389,6 +389,14 @@ Rules live in SKILL.md, not here.
   music and rooms are wide (process.md 7, Levels, Stereo). For a stereo mix lay the voice as dual mono and the music and
   room tones in their own stereo (C20_GIFTTAG_EN kitchen-to-mirror v2 measured an L/R correlation of 1.00 for every
   layer, the benchmark's rest 0.17)
+- Taking one sting out while the rest of the sound stays exactly as approved (C20 v33: the swell after 'Was?'):
+  1. Run mix_bed.py again without that sting, the picture copied as before.
+  2. Write the final file with PyAV: every video and audio packet from the approved file, and only the audio packets
+     around the sting from the new mix, each with its own pts. The first audio packet has pts -1024 (encoder priming),
+     so going through ADTS loses it and the sound plays 23 ms late.
+  3. Check the packets, not the decoded samples. The native AAC encoder's noise substitution (PNS) draws random noise
+     in the decoder, so after any changed packet the samples differ in the 5-22 kHz noise bands, 32 dB under the
+     sound and 2 percent of the time, even where every packet is identical.
 
 ## Measuring a reference's sound (or our own mix)
 - Stems: `python3 -I -m demucs -n htdemucs -o <dir> <wav>` (about 2 min for 3 min of audio on 4 cores); the rest is
