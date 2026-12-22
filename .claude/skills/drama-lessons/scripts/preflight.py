@@ -284,7 +284,7 @@ for sent in re.split(r"(?<=[.;|])\s+|\n", perf_q):
         for m_ in sorted(x for x in males if x and re.search(rf"\b{re.escape(x.lower())}\b", sent)):
             W("emotion", f"{m_} cries in this clip: a man almost never cries; his hurt shows in the jaw, the eyes and the voice (R21, L490), at a tear peak only with the editor's yes")
 hits_here = [h for h in plan.get("hits", []) if clip["first"] <= int(h) <= clip["last"]]
-CUES = r"tear|eyes fill|glisten|wet eyes|chin trembl|quiver|swallow|breath catch|gasp|flinch|face falls|crumple|mouth falls open|freezes|eyes widen|blinks? fast|looks away|hand (?:goes )?to her (?:mouth|chest)|voice (?:breaks|shakes)|jaw clench|nostrils flare|sob|shak|step back|grips|shoulders curl|smile breaks|eyes shine|laughs softly|stands taller"
+CUES = r"tear|eyes fill|glisten|wet eyes|chin trembl|quiver|swallow|breath catch|gasp|flinch|face falls|crumple|mouth falls open|freezes|eyes widen|blinks? fast|looks away|hand (?:goes )?to her (?:mouth|chest)|voice (?:breaks|shakes)|jaw clench|nostrils flare|sob|shak|step back|grips|shoulders curl|smile breaks|eyes shine|laughs softly|stands taller|gaze softens|brows lift|corners slightly down|presses her lips|lips press"   # the last four: L514's moved listener, written as states
 for h in hits_here:
     if str(h) not in {str(k) for k in lt}: continue
     end = lt[int(h)][1]
