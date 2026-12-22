@@ -37,6 +37,10 @@ def main():
     raw = a[a.index("--raw") + 1] if "--raw" in a else None
     gain = float(a[a.index("--gain") + 1]) if "--gain" in a else None
     if raw:                                             # a silent clip: its own sound holds no speech
+        has_audio = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", raw],
+                                   capture_output=True, text=True).stdout.strip()
+        if not has_audio:                               # generated with sound off (C20 S28: James's phone voice is laid in the edit)
+            print(f"{c}: {raw} has no sound of its own (made with sound off): the review copy keeps the bed only"); return
         bg = raw
         if gain is None: gain = 2.0
     else:

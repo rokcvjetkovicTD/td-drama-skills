@@ -139,6 +139,10 @@ Rules live in SKILL.md, not here.
   After the fix, `scripts/old_vs_new.py <old review> <new review> <send folder>/<AD>_<clip>` writes the old and the new
   one after the other with OLD and NEW labels, and side by side with the new one's sound, the shorter one held on its
   last frame (editor, C20_NEIGHBOUR_EN S20, 2026-12-22) [L532]
+- A review sequence of several finished clips: `scripts/review_seq.py <out.mp4> <clip ids...>` cuts each clip's sound to
+  exactly its picture (frames / 24 s), adds its own sound (own_sound.py's stem) and the location's bed, and prints each
+  clip's sync in the joined file (+0 ms). Never ffmpeg-concat review copies: their sound is 66 to 104 ms shorter than the
+  picture and every later voice ran 30 to 70 ms ahead of the mouths (C20 L03, editor: 'zamujajo usta za glasom') [L536]
 - A new shot laid into a finished clip with its own length (S20 v3: two calm inserts of 3 and 4 s for a rushed 3.4 s
   one) changes the clip's sound too: build the new raw from the old raw's sound up to the cut, the new shots' own sound
   (foley, levelled to the raw's room tone) with the off-screen line laid in from the Demucs vocals of the old raw, and
@@ -157,6 +161,9 @@ Rules live in SKILL.md, not here.
   that the voice fills the picture, lay it again with --lead=0.1 --gap=0.12 (defaults 0.3, 0.25) [L388]
 - vo_block.py tmp/vo_edl.json builds a narrator block: silent shots cut frame-exact to the dry take's length, the take
   alone as sound, TV subtitles from the take's character times (takes/VO.json) [L375]
+- A person shot under a voice-over keeps its lips closed: measure the lip gap / face height with face landmarks over the
+  whole shot (closed about 0.01 or less, speech about 0.06). Pick a replacement from `scripts/usage_map.py <master>
+  --skip A-B`, never from memory: it lists the stretches of every raw clip that are not in the cut yet [L536]
 - finish_clip.sh's TV treatment puts a room on every voice, voice-over included. A dry narrator (R27) comes from
   vo_block.py: high-pass 70 Hz, +1.5 dB at 3 kHz, light compression, -16 LUFS [L275]
 
@@ -239,6 +246,10 @@ Rules live in SKILL.md, not here.
 - Crying and excited lines run 4 to 6 semitones above the take (f0_low.py): rebuild from own sounds: a vowel from
   another word at the local pitch, a missing ending from a neighbour word [L185]
 - An extra syllable: mute it (-70 dB) and put a t closure from another word in front [L185]
+- A blurred word the same speaker says in another clip of the same place: take it from that clip's Demucs vocals stem
+  (phoneme_fix.py only takes donors from the same clip), speed it up with atempo to the slot between the neighbouring
+  words' energy dips, level it to the replaced words, lay it over the clip's own no_vocals stem with 10 ms fades, write a
+  new raw with the picture copied and run finish_wan.sh on it (C20 S25 'your body' from S23: 4/4 read right) [L538]
 
 ## Take swaps where no mouth is on screen: auto_swap.py, swap_audit.py, insert_word.py
 - auto_swap.py <raw> <clip> <first> <last> --run <out> (R27: only where no mouth is on screen) takes qa_gate's REAL
