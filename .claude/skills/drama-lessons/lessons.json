@@ -1,5 +1,5 @@
 {
- "next_id": 549,
+ "next_id": 550,
  "lessons": [
   {
    "id": 1,
@@ -14261,6 +14261,25 @@
      "date": "2026-12-22",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE stage 0, 2026-12-22: my summary of t_r9pgssfm (PACK 34.75 S8: one intro, a full body, no warning, no P34.75_S8 file on the shared drive) did not state the scope; the editor asked 'kaj v navodilih ne piše da menjamo samo introte? torej tu je potreba generacija popolne nove drame?'. The warning he remembered is in t_nico2qwf (PACK 34.75 S3)."
+    }
+   ]
+  },
+  {
+   "id": 549,
+   "stage": "scenes",
+   "rule": "At a change of place that runs on in time, the last shot of the old place shows every person who will already be at the new place leaving for it, with a reason of their own (Sarah carries a box from the van into her house while Emma crosses the road), and the first shot of the new place lets them come out to meet the arriving person. Write each person's place in plan.json states on both sides of the change; scene_check.py pre now warns (WARN place).",
+   "why": "In C20 Sarah stood at the van on the road to the end of L01 and was in her doorway at the start of L02: the first shot of L02 already had her come out of the hall, but without her exit the cut read as a jump. scene_check compared states only inside one place.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S05 -> S06, rough cut v1 1:20 (editor 2026-12-22: 'prehod je preveč sunkovit ... naj se soseda v ozadju odpravi v hišo, medtem ko Marija začne hodit proti njej'); fixed with one 5 s silent shot from the same camera (S05x, 52.75 credits), opening exactly on the old shot's first frame, S06 unchanged"
     }
    ]
   }

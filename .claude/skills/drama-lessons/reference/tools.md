@@ -347,6 +347,16 @@ Rules live in SKILL.md, not here.
   An entry's own sound without a bed (tmp/edl/<id>.mov: the clip's frames copied, PCM sound) keeps the approved mix of a
   scene when the beds come from rooms: the voice, the placed foley and the clip's own stem, never a review copy whose bed
   would double the room
+- roughcut.py works in parts, half the cores at a time: assemble_sync.py encodes every entry on its own and keeps it in
+  tmp/asm_parts under the MD5 of its picture and frames, so the next version of a cut encodes only the entries that changed;
+  the labels are drawn on slices and the flash check runs beside them (C20 rough cut v2, 34 entries on 4 cores: 3.6 min for
+  the first run instead of about 10, 2.1 min with the parts kept, the same picture to the bit). Parts carry no colour tags and no B-frames, because a mix of tagged and untagged clips
+  changes the stream header at a join; unequal parts fall back to the old single pass. Compare a new version with the last
+  one outside the changed entries (every frame, and the sound in windows): a bed that runs on under later clips shifts with
+  the new length, so only its quiet windows may differ
+- Footsteps under a regenerated walk: read the landings off a sheet of every second frame of the feet and place the single
+  steps cut from the existing file on them, about 0.9 dB down per step when the person walks away (C20 S05x); the old file's
+  own rhythm started a second before her first step
 - A dip between two dark pictures: 4 black frames inserted between an 8-frame fade out and a 12-frame fade in measured
   as 9 black frames on arc_sheet's DIP line; with no frames inserted the fades alone measured 4 out, 4 black, 9 in (R48)
 - Write edit-list in and out times as math.floor(frames/24*1e5)/1e5, never round(x, 4): round(235/24, 4) = 9.7917 makes
