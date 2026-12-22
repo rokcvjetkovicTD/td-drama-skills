@@ -1,5 +1,5 @@
 {
- "next_id": 537,
+ "next_id": 538,
  "lessons": [
   {
    "id": 1,
@@ -13995,6 +13995,25 @@
      "date": "2026-12-22",
      "ad": "C20_LEITER_DE",
      "text": "C20 v38: C01 piece 10 had reused B07 frames 63-133, where Sabine speaks and the model moved Maria's lips. Piece 11 had reused B07's product insert (frames 170+). Both, also seen at about 4:52-4:57, were replaced by unused B14_t1 frames 0-87 (product by the snowy window) under 'Zu deiner ersten Bestellung gibt es drei kostenlose Geschenke'."
+    }
+   ]
+  },
+  {
+   "id": 537,
+   "stage": "prompts",
+   "rule": "Every clip whose prompt names our product passes the product's reference image, close setups included. Where a close shot must not show the product, leave it out of that clip's KEY PROP and rows altogether (no glance at it 'below the frame'), so nothing is described without its image.",
+   "why": "HappyWan paints what the words name: a KEY PROP that places the pouch 'behind them' in words only gave a look-alike in 3 of 4 close clips without its image; the wides with COFFEE.jpg matched the reference. preflight warns (product).",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN kitchen: L07c an orange bag behind Charlotte for 3 s, L07f a beige bag at the frame edge as she looks down at 'This one', L07h a 'Coffee 2.0' with a two-line label behind her for the whole 19 s; L07e, L07g, L07i and the insert L07x with the image were right."
     }
    ]
   }

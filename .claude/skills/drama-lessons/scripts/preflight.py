@@ -388,6 +388,12 @@ if anchor and any(re.search(r"\bwide\b", t, re.I) for a, b, t in rows):
 _urls = globals().get("urls")
 if "frother" in q and _urls is not None and not any("frother" in u.lower() for u in _urls):
     W("product", "a frother is named but no frother reference image is passed: in words only it turns into a black plunger; attach it or leave it out")
+# the pouch named in words with no image of it (C20_GIFTTAG_EN L07c, L07f, L07h: close shots whose KEY PROP placed it
+# 'behind them' got an orange bag, a beige bag and a two-line 'Coffee 2.0' label; the wides with its image were right)
+_refs_line = next((l for l in P.splitlines() if l.startswith("REFERENCES")), "")
+if re.search(r"\bpouch\b", q) and not re.search(r"@image\d+ is (?:the|our) (?:[^.@]|\.\d)*?\bpouch\b", _refs_line, re.I) \
+        and not (_urls and any(re.search(r"coffee|pouch", u, re.I) for u in _urls)):
+    W("product", "the pouch is named but no image of it is passed: in words only HappyWan paints a look-alike, even in a close shot that should not show it; attach its reference, or leave it out of this clip's KEY PROP and rows")
 held = re.findall(r"\b(?:holds?|holding|hands? (?:round|around)|in (?:her|his) hands?|on (?:her|his) (?:open )?palm)\b[^.;|]{0,80}\b(tumbler|cup|pouch|bag|frother|scoop|spoon)\b", q)
 if held and "five digits" not in q:
     W("product", f"someone holds the {held[0]} but no hand line: write 'one anatomically correct hand with exactly five digits' and where fingers and thumb are")
