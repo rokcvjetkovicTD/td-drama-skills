@@ -34,6 +34,9 @@ for row in open(f"logs/{cid}_subs.log", encoding='utf-8'):
 
 flag = 0
 print(f"{'name':10s} {'cast Hz':>8} {'clip Hz':>8} {'diff':>6}")
+if not take or not got:   # no line_times in plan.json or no subtitle log: nothing was measured, so say so (C20 L07, 2026-12-22)
+    print(f"{cid}: VOICE NOT CHECKED: " + ("plan.json has no line_times for this clip" if not take else f"logs/{cid}_subs.log names no speaker"))
+    sys.exit(0)
 for name in take:
     t, g = take[name], got.get(name, [])
     if len(t) < 20 or len(g) < 20:

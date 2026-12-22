@@ -1,5 +1,5 @@
 {
- "next_id": 540,
+ "next_id": 544,
  "lessons": [
   {
    "id": 1,
@@ -14076,6 +14076,82 @@
   },
   {
    "id": 539,
+   "stage": "prompts",
+   "rule": "Every clip whose prompt names our product passes the product's reference image, close setups included. Where a close shot must not show the product, leave it out of that clip's KEY PROP and rows altogether (no glance at it 'below the frame'), so nothing is described without its image.",
+   "why": "HappyWan paints what the words name: a KEY PROP that places the pouch 'behind them' in words only gave a look-alike in 3 of 4 close clips without its image; the wides with COFFEE.jpg matched the reference. preflight warns (product).",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN kitchen: L07c an orange bag behind Charlotte for 3 s, L07f a beige bag at the frame edge as she looks down at 'This one', L07h a 'Coffee 2.0' with a two-line label behind her for the whole 19 s; L07e, L07g, L07i and the insert L07x with the image were right."
+    }
+   ]
+  },
+  {
+   "id": 540,
+   "stage": "prompts",
+   "rule": "When a character holds the silver cup through an emotional push-in or close shot (tears, a breakdown), name the cup's shape in that storyboard row itself ('the egg-shaped, handle-free silver cup held upright in both hands round its body'), not only in KEY PROPS; and when a clip's last frame shows a wrong prop, pass the next clip only a crop of that frame without the prop (a face crop), never the whole frame.",
+   "why": "In C20 S29 the G push on a crying Emma turned the egg-shaped tumbler into a straight mug with a handle from the shot's first frame, although KEY PROPS said 'handle-free' twice and the cup reference was passed; S30 then got the shape in its E and A rows and only a face crop of S29's last frame, and its cup stayed right in every shot.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S29 v1 (2026-12-22): G 5.88-14.04 s a handled straight mug; S26-S28 and S30 (shape in the rows, S30 with tmp/refs_jpg/S29_v1_last_face.jpg) egg-shaped and handle-free"
+    }
+   ]
+  },
+  {
+   "id": 541,
+   "stage": "tools",
+   "rule": "In a review sequence, lay every line meant for the edit (a phone voice, an off-screen voice) with review_seq.py --lay at the level of the dialogue, caption it like the other lines, and leave out a silent clip's own clips/ sound (finish_wan's -30 LUFS bed): the sequence's one bed runs under it.",
+   "why": "C20 L03: James's phone lines 84, 85 and 87 live only in the edit; a sequence without them hid the turn of the scene (the invitation to the front row), the silent clips S28 and S29 had no captions while S30 showed 87 at a guessed time, and their -30 LUFS bed would have jumped 24 dB above the bed under S26, S27 and S30.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN L03 S26-S30 sequence (2026-12-22): phone lines at -20 to -21 LUFS beside Sarah's -20 to -22; sync +0 ms; dead air 2 %"
+    }
+   ]
+  },
+  {
+   "id": 542,
+   "stage": "scenes",
+   "rule": "Plan every clip join and every cut by who is on screen and from which side, not by the setup letter: two setups of the same single person at the same size from nearly the same direction (under 30 degrees) are a jump cut, at a join and inside a clip (scene_check.py pre now warns). When a listener's push ends a clip, open the next clip on the other person, or put the push into a pause of the speaker's line as a reaction of at most 0.7 s. A join already made is fixed free in the edit: end the clip on the other person and lay up to 0.7 s of the cut reaction into the speaker's pause, picture only, so the sound and its sync stay.",
+   "why": "In C20 S26 ended on Emma's E push (MCU, 85 mm) and S27 opened on Emma's C MCU (135 mm), 3 degrees apart; scene_check compared only the letters, and the editor stopped at the join: 'prehod med kadroma preoster, preskok zmoti ogled'.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S26 v1e (2026-12-22): S26 ends on Sarah's F, E frames 364-378 laid after 'flatter' (10.75-11.375 s), 16.04 -> 13.83 s, sync +0 ms; the cuts with a size step (S27 F MS -> S28 B MCU of Sarah, S26 B -> F) were not flagged"
+    }
+   ]
+  },
+  {
+   "id": 543,
    "stage": "workflow",
    "rule": "A task that reuses an existing video (an intros-only iteration of a live ad) gets a body check at stage 0, before any planning: td_task carries only the Atria reference, so find the old final on the shared drive (search the title for '<pack>_S<n>'; folder [creative] Packs Coffee 2.0 / Pack <n> / <market>), check that it exists in the task's market language and whether its captions are burned in, and tell the editor what is missing.",
    "why": "New intros would be planned and paid for a body that cannot be joined: a body spoken in another language, or with another language's captions burned in, is not reusable for the market.",

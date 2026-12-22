@@ -114,6 +114,10 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   when placed 2.0 s after the cut (31b at 6.9 s, heard at 6.4 s), and the other speaker's line after it in the same take
   came 0.4 s early and rushed (x0.72). Three pauses cut to about 0.4 s in Audio 1 came out at 0.1 to 0.6 s on screen
   (Whisper word times): here they did not grow by the 1.2 s above.
+- Measured on C20_GIFTTAG_EN L07 (nine kitchen clips, 2026-12-22): a clip's first line placed at 1.0 to 1.2 s came at
+  0.5 to 3.0 s (L07g 0.7 s early, L07f 1.8 s late, the mean about 0.6 s late); a speaker's part placed 7.5 s in after a
+  cut came 0.8 s early (L07d), and a line written after an action in its row ('picks up her phone ... taps it once')
+  came 2.5 s late (L07i, 51). With 2.5 to 3 s after the last placed word every end beat survived.
 - A pause inside a line grows by about 1.2 s (0.7 s in Audio 1 came out as 1.5 to 2.5 s): cut it to about 0.7 s in
   Audio 1 when about 2 s is wanted on screen. [L424]
 - A row with no face in frame (an insert) absorbs the drift. A reaction row squeezed into a 0.7 s gap is overrun by the

@@ -21,6 +21,8 @@ pre   reads plan.json "states" and "props" (written at stage 5 with the clip tim
       - every state item (gloves, a phone, a tray) is written in the prompt;
       - the join: the first row's SETUP is not the previous clip's last SETUP (a jump), unless the clip opens exactly
         on its last frame;
+      - a jump cut under two letters, at the join and between two rows: the same single person at the same size from
+        directions under 30 degrees apart (blocking/<loc>_setups.json frames, size, cam, aim; C20 S26 -> S27, E -> C);
       - each SETUP's still is made from its own Blender view at its own lens, and the view has the set built behind
         the person (an empty grey void means the model will invent that background): a sheet view | still is written;
       - the out point: a last row without a line is an end beat; finish with tail "full" so it stays;
@@ -72,6 +74,32 @@ def clip_rows(cid):
     rows = [(float(a), float(b), s, x) for a, b, s, x in
             re.findall(r"^(\d+\.\d\d)-(\d+\.\d\d) \| SETUP (\w+)[.:]?[ \t]*(.*)$", t, re.M)]  # the whole row (a colon-free row ran on into RULES, C20_LEITER_DE 2026-12-21)
     return rows, t
+
+
+SIZES = ["ECU", "CU", "MCU", "MS", "MWS", "WS", "EWS"]
+
+
+def jump_cut(loc, s1, s2):
+    """Two setups that show the same single person at the same size from directions under 30 degrees apart: a cut from
+    one to the other is a jump cut even under two letters (C20_NEIGHBOUR_EN S26 -> S27: Emma's E push ended on an MCU
+    and Emma's C MCU followed, 3 degrees apart; editor 2026-12-22: 'prehod med kadroma preoster, preskok zmoti ogled').
+    Reads blocking/<loc>_setups.json (frames, size, cam, aim). Returns a description or None."""
+    p = f"blocking/{loc}_setups.json"
+    if s1 == s2 or not loc or not os.path.exists(p):
+        return None
+    d = json.load(open(p)); d = d.get("setups", d)
+    a, b = d.get(s1), d.get(s2)
+    if not isinstance(a, dict) or not isinstance(b, dict):
+        return None
+    fa, fb = a.get("frames"), b.get("frames")
+    if not isinstance(fa, list) or fa != fb or len(fa) != 1 or a.get("size") != b.get("size") or a.get("size") not in SIZES:
+        return None
+    try:
+        va = np.subtract(a["aim"][:2], a["cam"][:2]); vb = np.subtract(b["aim"][:2], b["cam"][:2])
+    except (KeyError, TypeError):
+        return None
+    ang = float(np.degrees(np.arccos(np.clip(np.dot(va, vb) / (np.linalg.norm(va) * np.linalg.norm(vb)), -1, 1))))
+    return f"both {a['size']} of {fa[0]}, {ang:.0f} degrees apart" if ang < 30 else None
 
 
 def keywords(t):
@@ -175,6 +203,13 @@ def pre(cid):
         prow, _ = clip_rows(prev)
         if prow and prow[-1][2] == rows[0][2] and not re.search(r"opens exactly on", rows[0][3], re.I):
             W("join", f"{prev} ends on SETUP {prow[-1][2]} and {cid} opens on SETUP {rows[0][2]}: the same angle twice is a jump (R41); open on another setup or on the exact last frame")
+        elif prow and jump_cut(loc_of.get(cid) or "", prow[-1][2], rows[0][2]):
+            W("join", f"{prev} ends on SETUP {prow[-1][2]} and {cid} opens on SETUP {rows[0][2]}: {jump_cut(loc_of.get(cid) or '', prow[-1][2], rows[0][2])}: "
+                      "a jump cut (R41); end the clip before on the other person, or change the size by a step")
+    for r0, r1 in zip(rows, rows[1:]):
+        j = jump_cut(loc_of.get(cid) or "", r0[2], r1[2])
+        if j:
+            W("cut", f"{r1[0]:05.2f} SETUP {r0[2]} -> SETUP {r1[2]}: {j}: a jump cut (R41); put the other person between them, or change the size by a step")
     loc = loc_of.get(cid) or ""
     pairs = []
     for s in dict.fromkeys(r[2] for r in rows):
@@ -247,6 +282,9 @@ def clip(cid, raw, final=None):
     r = subprocess.run([sys.executable, os.path.join(HERE, "speech_natural.py"), cid, raw, final], capture_output=True, text=True)
     out = [x for x in r.stdout.splitlines() if x.strip()]
     print("\n".join(out[-12:]))
+    if r.returncode != 0 or not out:   # a crash or no output is not a pass (C20 L07: no first/last in plan.json, 2026-12-22)
+        err = (r.stderr.strip().splitlines() or ["no output"])[-1][:160]
+        W("speech", f"{cid}: speech_natural.py did not run through ({err}): naturalness NOT checked")
     if any(x.endswith(": LISTEN") for x in out):
         W("speech", f"{cid}: speech_natural.py says LISTEN: play the flagged lines to the editor beside their takes")
     rev = f"out/{cid}_review.mp4"
