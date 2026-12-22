@@ -1,5 +1,5 @@
 {
- "next_id": 538,
+ "next_id": 539,
  "lessons": [
   {
    "id": 1,
@@ -13982,6 +13982,33 @@
   {
    "id": 536,
    "stage": "edit",
+   "rule": "Under a voice-over (the narrator block), a shot of a person needs closed lips for its whole length. Measure the mouth with face landmarks (lip gap / face height) before a person shot goes into a VO block: closed is about 0.01 or less, speech about 0.06. A gape or a broad smile can also reach 0.06-0.13 but reads as a reaction. A clip's 'listening' frames can still move the lips, because HappyWan animates the wrong person during another person's line. Pick the replacement with scripts/usage_map.py <master> --skip A-B, never from memory. It lists every raw clip's stretches that are not yet in the cut. A newer take that opens on the same reference frame looks like the same shot. Best are the plan's own closed-lips shots that never went in, then unused material with no version in the cut. Old takes of a scene that is in the cut are the same scene again.",
+   "why": "The editor saw Maria 'talking' at 8:55 under the closing voice-over and asked whether it was meant as a flashback or as lip sync.",
+   "status": "candidate",
+   "seen": 2,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v38: C01 piece 10 had reused B07 frames 63-133, where Sabine speaks and the model moved Maria's lips. Piece 11 had reused B07's product insert (frames 170+). Both, also seen at about 4:52-4:57, were replaced by unused B14_t1 frames 0-87 (product by the snowy window) under 'Zu deiner ersten Bestellung gibt es drei kostenlose Geschenke'."
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v38: my first pick was B14_t1 0-87, which I said from memory was unused. The map showed B14_t1 24-119 already at 9:00.25, and B14_t2 at 8:29 opens on the same frame, so the same product shot would have run twice within 6 s; it was not sent. Then picked Z1_t1 0-57 (planned 'Sabine ... smile, lips closed', never used; lip gap max 0.008) for the 58 talking frames. In the same block, a man's gape at 8:50 (0.07-0.13) and Maria's broad smile at 9:04 read as reactions and were left as they are."
+    }
+   ],
+   "history": [
+    "Under a voice-over (the narrator block), a shot of a person needs closed lips for its whole length. Measure the mouth with face landmarks before a person shot goes into a VO block. A clip's 'listening' frames can still move the lips: HappyWan animates the wrong person during another person's line. Never fill a VO block with frames that the scene itself already shows (each shot used once). Use unused footage, or a product or object shot whose meaning fits the words, and make a short silent shot only when nothing fits."
+   ]
+  },
+  {
+   "id": 537,
+   "stage": "edit",
    "rule": "Build every review sequence with scripts/review_seq.py (each clip's sound cut to exactly its picture's length before the join) or take scene_check.py seq's file, never an ffmpeg concat of review copies, and read each clip's sync in the joined file before it is sent.",
    "why": "Review copies carry an AAC sound 66 to 104 ms shorter than their picture; joined with concat, every later clip's voice ran 30 to 70 ms ahead and the editor saw the mouths late ('zamujajo usta za glasom'), although each finished clip was in sync within 10 ms.",
    "status": "candidate",
@@ -13999,7 +14026,7 @@
    ]
   },
   {
-   "id": 537,
+   "id": 538,
    "stage": "tools",
    "rule": "A blurred word that the same speaker says in another clip of the same place is rebuilt from that clip's vocals stem: cut it between the energy dips, speed it up without a pitch change (atempo up to about 1.25) to fit the slot between the neighbouring words, level it to the words it replaces, lay it over the clip's own room stem with 10 ms fades, and keep the placement both recognisers read right in a tight and a wide window.",
    "why": "HappyWan blurred 'your body' late in a 19 s line (heard 'your D'); the clip had no other 'body', S23 had 'your body's' in the same voice and room: four placements all read 'so your body can get that fluid moving again' 4/4, pitch -2.6 percent, speech check OK.",

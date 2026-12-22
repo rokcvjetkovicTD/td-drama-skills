@@ -33,6 +33,12 @@ Rules live in SKILL.md, not here.
   speaker's segment): find each line's onset after the previous line's sound has ended, and its end back from the next
   line's onset, keeping the word's own decay (at most 0.3 s, never the other speaker's next breath), then run
   line_edges.py and Whisper on every file (C20_GIFTTAG_EN take N3134)
+- Excited tags move a woman's pitch as much as crying tags: [amazed], [stunned, then excited], [eager], [proud] and
+  [playful] put Charlotte at 300 Hz in one take against 180 Hz in her calm takes (+65 %, another person by the 20 percent
+  rule); [softly, to herself] and [quiet, realising] gave Sarah whispers at 83 to 90 Hz. Measure every take with
+  take_pitch.py per speaker before any clip and re-record with plain tags (C20_GIFTTAG_EN L07, 2026-12-22)
+- Two lines that touch in a dialogue take (no pause between them) leave line_edges.py flags on both cuts: move the cut
+  to the quietest 5 ms within about 0.4 s after the ElevenLabs mark (C20_GIFTTAG_EN N3542 at 5.39 s, N4451 at 22.62 s)
 - A squeak is 0.25 s or more of periodic sound above 300 Hz (man) or 400 Hz (woman); never judge it from a pitch
   tracker's peaks, which sit at the tracker's upper limit on breaths and whispers [L393]
 - Tags like 'panicked, desperate, under his breath' give a whispered line on eleven_v3; re-record with plain tags that
@@ -151,6 +157,9 @@ Rules live in SKILL.md, not here.
   that the voice fills the picture, lay it again with --lead=0.1 --gap=0.12 (defaults 0.3, 0.25) [L388]
 - vo_block.py tmp/vo_edl.json builds a narrator block: silent shots cut frame-exact to the dry take's length, the take
   alone as sound, TV subtitles from the take's character times (takes/VO.json) [L375]
+- A person shot under a voice-over keeps its lips closed: measure the lip gap / face height with face landmarks over the
+  whole shot (closed about 0.01 or less, speech about 0.06). Pick a replacement from `scripts/usage_map.py <master>
+  --skip A-B`, never from memory: it lists the stretches of every raw clip that are not in the cut yet [L536]
 - finish_clip.sh's TV treatment puts a room on every voice, voice-over included. A dry narrator (R27) comes from
   vo_block.py: high-pass 70 Hz, +1.5 dB at 3 kHz, light compression, -16 LUFS [L275]
 
