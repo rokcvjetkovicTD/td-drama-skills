@@ -1,5 +1,5 @@
 {
- "next_id": 531,
+ "next_id": 532,
  "lessons": [
   {
    "id": 1,
@@ -13824,6 +13824,25 @@
      "date": "2026-12-22",
      "ad": "",
      "text": "editor: Editor 2026-12-21/22: 'Popravi Jamesov kader', then 'Potrdi večerjo' on the dinner v2 with the patch cut on James's rise (C20_GIFTTAG_EN L05d)."
+    }
+   ]
+  },
+  {
+   "id": 531,
+   "stage": "locations",
+   "rule": "For the plate behind a close single, generate only the wide setups' stills and cut each close plate from one of them: a 9:16 crop around what stands behind the person in the setup's Blender view, scaled up two times and softened (gblur about 2.5) for the 85 mm look. Seedream turned the tight 85 mm blockouts, which show mostly a flat wall or a doorway, into medium-wide views of the room anyway, so a separate paid still per close setup buys nothing a crop does not give.",
+   "why": "Each close still costs 10.76 credits and came back as a wide; the crop is free, matches the Blender view and is already soft (L524 allows a crop only behind a close single, never for a wide setup with people at different depths).",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN L06 (2026-12-22): stills B (75 mm two-shot), C and D (85 mm singles) came out as medium-wide corridor views with the lamp and the far door; crops of them (720x1280 at x 330, 440, 560) matched the views: the far doorway behind the two-shot, the open dining-room door behind James, the wall with a painting behind Sarah."
     }
    ]
   }
