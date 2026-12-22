@@ -119,9 +119,11 @@ Lock lines (the colleague's Tasty Dose ads; files in their `refs/`, ours from Dr
   or as the brief says, keep clip prompts free of filter words (legs, thighs, waist, body shape), show it clothed,
   brief, in MS and MCU, and name the risk in report.md (L219, L247).
 
-- A brief's symbolic body cut-in (an alarm light, a coloured glow around the belly) is split: the light is a generated
-  prop insert next to the story objects; the glow and its colour change are an edit overlay over a clothed medium
-  shot, never generated on the body (L272).
+- A brief's symbolic body cut-in (an alarm light, a coloured glow around the belly, water under the skin) is never
+  painted on the person: no glow, highlight, tint or drawn overlay on a face or body, in the edit or generated (editor,
+  C20 2026-12-21: 'to ni realistično serija still, tega se nesme počet'; L508 replaces L272's edit overlay). A light
+  can be a generated prop insert next to the story objects; the mechanism itself is shown with real footage: the
+  speaker explaining, the person's own close-up in natural light, a real prop insert (tools.md, Overlays).
 
 ## 5. Filter words (refused even when negated)
 A video model's content filter can refuse these words even when negated (the list comes from BytePlus Seedance,

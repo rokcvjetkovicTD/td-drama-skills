@@ -450,6 +450,13 @@ lens or director names; video-to-video edits of a reference.
 - Last words running up to about 0.6 s over a silent insert of a hand or the product are an L-cut, not an automatic
   regeneration: show it with the times and the priced options. Product and ingredient inserts the brief asks for while
   a character names them may run 1 to 2 s as voice-over cutaways, the speaker back for the line's last words (R20).
+- Pictures under a narrator block (the voice-over that opens or closes the ad): a shot of a person keeps the lips
+  closed for its whole length, measured with face landmarks (lip gap over face height: closed about 0.01 or less,
+  speech about 0.06; a gape or a broad smile reaches 0.06 to 0.13 and reads as a reaction). A clip's listening frames
+  are not safe: HappyWan can move the wrong person's lips during another's line. Pick a replacement with
+  scripts/usage_map.py <master> --skip A-B (tools.md, Voice-over), never from memory: first the plan's own closed-lips
+  shots that never went in, then unused material with no version in the cut. Old takes of a scene in the cut, and a
+  newer take that opens on the same frame, are the same shot again (C20 8:55, L536).
 - Speaker changes in the edit (R49): the cut 0.05 to 0.3 s after the last word, the next line 0.1 to 0.4 s after the
   cut; a pre-lap of 0.1 to 0.3 s into the next speaker is fine. A line may run on over the listener's silent reaction
   for as long as the reaction is the point (R20; benchmark V2 00:19.9, the coach's ultimatum 6.3 s over the mother's
