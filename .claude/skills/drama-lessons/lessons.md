@@ -10,6 +10,11 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
   Why: The editor asked for it on C20 S20 ('naredi oba vložka za primerjavo z obstoječim ... primerjave old vs new'): a change of pace is judged best when the old and the new run next to each other.  
   Seen 1x (C20_NEIGHBOUR_EN); last: C20_NEIGHBOUR_EN S20 v2 vs v3 (2026-12-22): send/C20_NEIGHBOUR_EN_L03_S20_old_vs_new.mp4 and _side.mp4
 
+## Script
+- [L542] *Candidate*: At stage 1, map every time marker of the script (six weeks to the dinner, 'Call me in 8 weeks', a call eight weeks later) to a look stage of the transforming lead, and keep the final after for the last marker. When the script shows the result before the product is named and explained, and then promises more time, the scenes before that promise get a clearly better but not final look (between mid and after), and the order is shown to the editor at stage 1 with the question whether the story reads.  
+  Why: The editor asked how the story could make sense: Sarah was already the final after picture at six weeks, and only then was the product explained and eight more weeks promised. The script has that order; the plan made it worse by putting the 10 out of 10 after sheet at the six-week mirror, so the eight weeks had nothing left to show.  
+  Seen 1x (C20_GIFTTAG_EN); last: C20_GIFTTAG_EN 2026-12-22, after rough cut v3: lines 20-22 (six weeks to the dinner, the dress closes), 23-30 (the dinner), 43-46 (the explanation, 'Call me in 8 weeks'), the call ('I told you. Eight weeks.'); plan.json characters: after from L04b to L09.
+
 ## Characters and sheets
 - [L44] *Candidate*: Give every pair of characters of similar age and gender at least two clearly different visible features in the sheet prompt (beard or clean-shaven, bald or full hair, glasses, build, shirt colour), and compare all sheets side by side before approving.  
   Why: Seedream draws lean grey-haired men of 60 almost alike; a viewer would take the surgeon for the party guest.  
