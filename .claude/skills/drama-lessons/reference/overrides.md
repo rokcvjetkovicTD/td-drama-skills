@@ -175,7 +175,8 @@ when. `Luka:` says whether the team lead has seen it.
 - We: how closely the shots follow the reference (the hook shot by shot, or more) is the editor's choice, asked once at
   stage 0 when the brief asks to follow the original; a reference person's frame or likeness, the actors' names and
   the reference's brand, product, logos and text are never taken (process.md 5, drama-ad Never).
-- Who: editor 2026-12-17 (UK 2.5 S1, the hook shot by shot) and 2026-12-18 (L379). Luka: not recorded.
+- Who: editor 2026-12-17 (UK 2.5 S1, the hook shot by shot), 2026-12-18 (L379) and 2026-12-22 (PACK 34.75 S8: the
+  reference's first three shots shot by shot, with its smashed glass, the rest our own version). Luka: not recorded.
 
 ## O23. The look line: a TV series, not cinematic (stage 6)
 - Team: `drama-ad/reference/seedance_prompt_template.md` "Photorealistic, cinematic, shot on 35mm."
