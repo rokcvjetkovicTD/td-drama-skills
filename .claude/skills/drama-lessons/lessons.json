@@ -1,5 +1,5 @@
 {
- "next_id": 534,
+ "next_id": 535,
  "lessons": [
   {
    "id": 1,
@@ -13091,7 +13091,7 @@
    "rule": "A sting that marks a picture (a photo insert, a reveal) is placed from that picture's cut frames, with its audible part on the cut: a swell that rises for 1.2 s starts 1.2 s before the cut. It is never placed from a subtitle row. After every re-edit, check each sting against the picture it belongs to, and drop it if it can no longer sit on its picture.",
    "why": "After the C20 conversation was regenerated, the two swells were rebuilt from the new subtitle rows ('Leider bin das ich' start -0.6 s, 'ganz hinten' row end +0.1 s), and sting_swell is audible only from 1.2 to 2.0 s after its start. Both sounded after the shaking photo inserts had left the screen (0.6 s and 3 s after). The editor: 'po tem ko se slika že odmakne je nek zvočni učinek kratek ki se sproži, odstrani iz obeh primerov'.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_LEITER_DE"
    ],
@@ -13101,6 +13101,11 @@
      "date": "2026-12-21",
      "ad": "C20_LEITER_DE",
      "text": "C20 v19: both photo stings removed from the mix (post_v19.py). v18 and v19 differ only at 2:02.1-2:03.5 and 2:50.7-2:52.0."
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v33 and v35: the editor took out both swell stings that the v2 mix had placed from subtitle rows ('Deine Tochter' and 'nicht gefallen'): 'nepotreben zvočni efekt v ozadju'. Each was heard 1.4 s after its start, right after the next line ('Was?', and before 'Maria, was hast du?'). Still placed from rows in this ad: the three dark stings and the shimmer, which the editor has been asked about."
     }
    ]
   },
@@ -13522,7 +13527,7 @@
    "rule": "When one clip's voice switches between the dry take (voice-over, O21) and the clip's own Wan voice, put every switch in a pause where BOTH are silent, with 10 ms fades. Read the word times of the take and of the raw Wan audio (faster-whisper on each file); never time a switch from the subtitle rows. The Wan performance of the same line runs 0.3-0.7 s later than the take, so a switch timed from the Wan rows falls inside a word: one copy of the word is cut and the other comes through. After building, transcribe 1 s on each side of every switch. When this is found after the editor's Auphonic pass, patch only the switch: take the words from tmp/<clip>_dry.wav (the dry layer as it went into the cut), aligned to the cleaned voice by waveform correlation (0.97-0.99) and level-matched on the neighbouring cleaned words (1-2 dB), with 10 ms crossfades. Mute a doubled phrase with no lips under it in the pause it sits in.",
    "why": "A hard switch timed from the Wan-timed rows (post_v2 dry_vo: row start minus 0.25 s, row end plus 0.3 s) doubled or cut a word at all three switches in C20. The Auphonic pass kept them, and they reached the editor as a doubled 'offen' twice (v26, v27).",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_LEITER_DE"
    ],
@@ -13532,6 +13537,11 @@
      "date": "2026-12-21",
      "ad": "C20_LEITER_DE",
      "text": "C20 v28: B10 clip 13.59 'offen ... ffen' -> the take's own end of 'offen'; B11 6.52 'ich hätte ... ich hätte dich' -> the take's copy muted (Petra's lips say only the Wan one); B11 11.62 'In ...r vierten' -> the take's 'In der' put back. Whisper on the final mix: one word each."
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v34: the dry window of B11 (0 to 6.52 s) also covered Petra's on-screen 'Maria?' (O21: nothing is laid over a mouth). The take's word came 0.60 s before her lips, and the editor saw 'she is only surprised, but there is voice'. Free fix: the cleaned word and its breath moved 0.600 s as one piece into the following pause, so 'Ma' opens when her lips leave the M closure (face landmarks: closed 5.25-5.42 s, open from 5.46). Check every on-screen line inside a dry window against the lips."
     }
    ]
   },
@@ -13787,10 +13797,10 @@
   {
    "id": 529,
    "stage": "prompts",
-   "rule": "Plan a preparation shown on screen at its natural pace, about 1.5 to 2 s per hand action (scoop, pour, stir), as its own pause in the dialogue or as two inserts with a cut between them, never squeezed into the gap between two lines; a 4 s insert holds at most two or three hand actions.",
+   "rule": "Fit a preparation shown on screen into the gap the dialogue leaves, as one brisk insert with the essential hand actions (scoop, pour, stir; at most three per 4 s, or HappyWan skips time inside the shot), rather than stretching it into its own silent stretch between two lines.",
    "why": "HappyWan fitted the five actions of C20 S20pD into 4 s by skipping time inside the locked shot: the camera stayed put (scale 1.000, 0 px), but the hands jumped in one frame from setting the jug down to stirring, a visible pop at 2.375 s.",
    "status": "candidate",
-   "seen": 3,
+   "seen": 4,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -13810,10 +13820,16 @@
      "date": "2026-12-22",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S20pD1 and S20pD2 (2026-12-22): one scoop in 3 s and pour plus stir in 4 s came out at a natural pace with no jump (scoop out 1.2 s, tip 1.1 s, pour 1.3 s, stir 1.7 s)"
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S20 (2026-12-22): the editor first found the 3.4 s insert rushed ('mogoče mi ta pohitritev ne potegne'), then compared it side by side with two calm inserts of 3 and 4 s (4.6 s without words between two of Sarah's lines, the clip 3.6 s longer) and kept the 3.4 s one: 'Ostani pri stari'"
     }
    ],
    "history": [
-    "Give a 4 s insert at most three hand actions; a preparation with five (scoop, tip, lift the jug, pour, set it down, stir, lay the scoop down) needs 5 s or two inserts with a cut between them."
+    "Give a 4 s insert at most three hand actions; a preparation with five (scoop, tip, lift the jug, pour, set it down, stir, lay the scoop down) needs 5 s or two inserts with a cut between them.",
+    "Plan a preparation shown on screen at its natural pace, about 1.5 to 2 s per hand action (scoop, pour, stir), as its own pause in the dialogue or as two inserts with a cut between them, never squeezed into the gap between two lines; a 4 s insert holds at most two or three hand actions."
    ]
   },
   {
@@ -13894,6 +13910,25 @@
      "date": "2026-12-22",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN L06 (2026-12-22): stills B (75 mm two-shot), C and D (85 mm singles) came out as medium-wide corridor views with the lamp and the far door; crops of them (720x1280 at x 330, 440, 560) matched the views: the far doorway behind the two-shot, the open dining-room door behind James, the wall with a painting behind Sarah."
+    }
+   ]
+  },
+  {
+   "id": 534,
+   "stage": "prompts",
+   "rule": "A storyboard with two rows in the same SETUP ('the camera glides sideways', then 'a hand lifts the cup') makes HappyWan cut between the rows to a slightly closer, shifted framing, because 'Cuts only at the specified points' reads every row as a cut. The result is a jump cut in the middle of the shot. Write a moving shot with an action in it as ONE row with the times inside it ('At 01.50 the hand comes in from the right ...'), or give the second row its own SETUP. Found later in a shot without speech: continue its first half with a video-only HappyWan extend from the frames before the cut; the glide goes on without a seam.",
+   "why": "The editor saw the C20 coffee-cup insert 'skip to another position in the middle of the shot' (8:35) and asked for one continuous shot.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 B14_t1: cut at frame 144 (6.0 s) between its two SETUP E rows, scale and position jump. v36: extend of B14 frames 72-143 (6 s out, 3 s in, 94.95 credits); background glide -0.39 to -0.53 px/frame after the seam against -0.17 before, the same direction, no reversal."
     }
    ]
   }
