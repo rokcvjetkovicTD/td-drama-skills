@@ -13522,7 +13522,7 @@
    "rule": "When one clip's voice switches between the dry take (voice-over, O21) and the clip's own Wan voice, put every switch in a pause where BOTH are silent, with 10 ms fades. Read the word times of the take and of the raw Wan audio (faster-whisper on each file); never time a switch from the subtitle rows. The Wan performance of the same line runs 0.3-0.7 s later than the take, so a switch timed from the Wan rows falls inside a word: one copy of the word is cut and the other comes through. After building, transcribe 1 s on each side of every switch. When this is found after the editor's Auphonic pass, patch only the switch: take the words from tmp/<clip>_dry.wav (the dry layer as it went into the cut), aligned to the cleaned voice by waveform correlation (0.97-0.99) and level-matched on the neighbouring cleaned words (1-2 dB), with 10 ms crossfades. Mute a doubled phrase with no lips under it in the pause it sits in.",
    "why": "A hard switch timed from the Wan-timed rows (post_v2 dry_vo: row start minus 0.25 s, row end plus 0.3 s) doubled or cut a word at all three switches in C20. The Auphonic pass kept them, and they reached the editor as a doubled 'offen' twice (v26, v27).",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_LEITER_DE"
    ],
@@ -13532,6 +13532,11 @@
      "date": "2026-12-21",
      "ad": "C20_LEITER_DE",
      "text": "C20 v28: B10 clip 13.59 'offen ... ffen' -> the take's own end of 'offen'; B11 6.52 'ich hätte ... ich hätte dich' -> the take's copy muted (Petra's lips say only the Wan one); B11 11.62 'In ...r vierten' -> the take's 'In der' put back. Whisper on the final mix: one word each."
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v34: the dry window of B11 (0 to 6.52 s) also covered Petra's on-screen 'Maria?' (O21: nothing is laid over a mouth). The take's word came 0.60 s before her lips, and the editor saw 'she is only surprised, but there is voice'. Free fix: the cleaned word and its breath moved 0.600 s as one piece into the following pause, so 'Ma' opens when her lips leave the M closure (face landmarks: closed 5.25-5.42 s, open from 5.46). Check every on-screen line inside a dry window against the lips."
     }
    ]
   },
