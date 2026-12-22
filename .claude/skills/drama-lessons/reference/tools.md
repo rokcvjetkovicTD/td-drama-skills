@@ -147,7 +147,7 @@ Rules live in SKILL.md, not here.
   and more above the bed under the dialogue clips, so in a sequence the room tone jumped up (C20 S28, S29); its raw's own
   sound goes in instead, when it has one. `--lay <file>@<clip>+<s>[,<dB>]` lays a line that belongs in the edit (a phone
   voice: C20 James's 84, 85, 87, band-passed 350 to 3400 Hz) at the level of the dialogue; burn its captions on the clip
-  (tmp/<id>_TV.mp4 + tmp/<id>_tv.ass, subs_tv.py --burn) and note where it lies in plan.json (phone_lines) [L540]
+  (tmp/<id>_TV.mp4 + tmp/<id>_tv.ass, subs_tv.py --burn) and note where it lies in plan.json (phone_lines) [L541]
 - A new shot laid into a finished clip with its own length (S20 v3: two calm inserts of 3 and 4 s for a rushed 3.4 s
   one) changes the clip's sound too: build the new raw from the old raw's sound up to the cut, the new shots' own sound
   (foley, levelled to the raw's room tone) with the off-screen line laid in from the Demucs vocals of the old raw, and
