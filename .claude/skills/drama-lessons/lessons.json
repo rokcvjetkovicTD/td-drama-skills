@@ -2385,10 +2385,11 @@
    "stage": "characters",
    "rule": "When a before sheet is not puffy or heavy enough for the story, strengthen it with a Seedream edit of that sheet as the only image: 'Keep everything else exactly as it is ... Change ONE thing only, in every panel: her face is clearly puffier ... a clearly visible soft double chin also in the front views and the large portrait, puffy bags under the eyes'. Do this before making the after from its face crop and the mid as an edit of it (craft.md section 2).",
    "why": "The mid and after sheets take their identity from the before face crop, so a weak before weakens the whole transformation.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_FUENFZIG_DE"
+    "C20_FUENFZIG_DE",
+    "C20_OMA_DE"
    ],
    "created": "2026-12-07",
    "evidence": [
@@ -2396,6 +2397,11 @@
      "date": "2026-12-07",
      "ad": "C20_FUENFZIG_DE",
      "text": "C20_FUENFZIG_DE 2026-12-07: Maria_before t1 showed the double chin only in profile; the edit t2 (0.043 USD) made it visible in the front portrait with the same identity."
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE stage 2, 2026-12-22: the same edit wording on Wife_Maria_before gave fuller cheeks and a visible soft double chin in the large portrait on the first take (9.07 credits); the small portraits changed little; the after and the mid were then made from its face crop."
     }
    ],
    "history": [
@@ -8975,10 +8981,11 @@
    "stage": "characters",
    "rule": "To take a forward dome out of a lead's side profiles, never turn her fitted top into a 'loose long tunic': keep the outfit and let an open long cardigan or coat fall straight in front of the stomach in the profiles, or keep the sheet and avoid full-body side views in the blocking.",
    "why": "Seedream made a flared empire-waist tunic that reads as maternity wear, so the profile looks more pregnant, and it dropped the cardigan in the profiles, which breaks outfit continuity.",
-   "status": "candidate",
-   "seen": 2,
+   "status": "confirmed",
+   "seen": 3,
    "ads": [
-    "C20_LEITER_DE"
+    "C20_LEITER_DE",
+    "C20_OMA_DE"
    ],
    "created": "2026-12-15",
    "evidence": [
@@ -8991,6 +8998,11 @@
      "date": "2026-12-15",
      "ad": "C20_LEITER_DE",
      "text": "Maria_before_t4: edit of t2 'the long chunky cardigan hangs straight down in front of her body, its open front edge falling vertically past her stomach to her hips like a curtain' in the two side profiles only: dome gone, weight and outfit kept, approved"
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE stage 2, 2026-12-22: the before sheet in a party dress and an open knit jacket came back with a forward dome in both side profiles and a seam under the bust; a body edit (R13) made the legs and arms heavier and left the dome. Both outfit variants whose edit said 'in the two side views the long cardigan hangs straight down in front of her body' (before_home, before_day2) came back with the cardigan in front of the stomach in both profiles."
     }
    ]
   },
@@ -11027,10 +11039,11 @@
    "stage": "locations",
    "rule": "In a people-free location still, describe only the space and the camera height, never who would stand there or who is looking ('where a group of neighbours could stand for a photo', 'as seen by a man at the top of a ladder'): Seedream draws those people, and the ladder, although the same prompt says the scene is completely empty of people.",
    "why": "Two of fourteen stills came back with strangers in them and need a paid edit; a local inpaint of a group or a man on a ladder leaves a visible smear.",
-   "status": "candidate",
-   "seen": 3,
+   "status": "confirmed",
+   "seen": 4,
    "ads": [
-    "C20_NEIGHBOUR_EN"
+    "C20_NEIGHBOUR_EN",
+    "C20_OMA_DE"
    ],
    "created": "2026-12-17",
    "evidence": [
@@ -11048,6 +11061,11 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN Blender setup still A: 'open pavement ... where two people could stand' brought two strangers by the van; the five setup stills that described only the place came back empty"
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE L01, 2026-12-22: the master prompt called the next room 'a brighter room with warm light' and came back without people; the three setup stills called it 'the brighter party room' and came back with small guests at its tables (clear in still A, faint in B and C), although each prompt said the hallway is completely empty of people. A word that implies people (party) draws them, like a described onlooker."
     }
    ]
   },
