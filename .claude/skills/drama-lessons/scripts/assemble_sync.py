@@ -8,7 +8,11 @@ SR = 48000
 edl = json.load(open(sys.argv[1])); out = sys.argv[2]
 W, H = map(int, subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height','-of','csv=p=0',edl['clips'][0]['file']],capture_output=True,text=True).stdout.split(',')[:2])   # 480x854 drafts, 1080x1920 after finalizing
 def load(f, a=0, d=None):
-    cmd = ['ffmpeg','-v','error','-ss',str(a)] + (['-t',str(d)] if d else []) + ['-i',f,'-vn','-ac','1','-ar',str(SR),'-f','f32le','-']
+    # From the start of a file: no -ss. "-ss 0" makes ffmpeg seek, and in a file whose picture has no B-frames (a
+    # lossless intermediate, a clip encoded another way) the seek lands after the sound's first packet: AAC then fills
+    # its noise bands with other random numbers and the same clip comes out numerically different (C20_TRAKTOR_DE,
+    # 2026-12-22: a rebuilt clip with a bit-identical sound stream changed the sound of the whole cut).
+    cmd = ['ffmpeg','-v','error'] + (['-ss',str(a)] if a else []) + (['-t',str(d)] if d else []) + ['-i',f,'-vn','-ac','1','-ar',str(SR),'-f','f32le','-']
     return np.frombuffer(subprocess.run(cmd,capture_output=True).stdout, np.float32).astype(np.float64)
 clips = edl['clips']; starts = []; t = 0.0
 # FRAME-EXACT (project copy of the team's assemble.py): the team version trims the picture with -ss/-t and emits one

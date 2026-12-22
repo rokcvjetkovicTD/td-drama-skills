@@ -1,5 +1,5 @@
 {
- "next_id": 547,
+ "next_id": 549,
  "lessons": [
   {
    "id": 1,
@@ -14172,10 +14172,10 @@
   {
    "id": 544,
    "stage": "qa",
-   "rule": "Before a final goes out, run caps_check.py on it: every word heard needs a caption on screen while it is spoken, and every caption sits inside the 1:1 zone. HappyWan sometimes says a phrase twice or adds one; subs.py captions only the script's own occurrence, and it lets a caption leave before a product name or a long compound ends. A phrase said twice gets its own caption on its first occurrence; a caption that starts late or leaves early is retimed; both with caps_reburn.py (one burn on the clean picture, the other rows pixel-identical). The captions are read from the pixels: logs/<clip>_subs.log is overwritten by any later re-finish.",
+   "rule": "Before a final goes out, run caps_check.py on it: every word heard needs a caption on screen while it is spoken, and every caption sits inside the 1:1 zone. HappyWan sometimes says a phrase twice or adds one; subs.py captions only the script's own occurrence, starts a caption on the first word it recognises (an 'Ach,' or a name before a pause is missed and the caption comes a second late) and lets a caption leave before a product name ends. A phrase said twice gets its own caption on its first occurrence; a late or early caption is retimed. On an approved clip do it with caps_patch.py (the row goes on the approved frames that carry no caption, every other frame stays bit-identical); caps_reburn.py only when words change or a caption goes away. Read the captions from the pixels, and look at the frame before telling the editor a caption is missing: logs/<clip>_subs.log is overwritten by any later re-finish.",
    "why": "The speech gate compares words with the scene audio and does not look at what is on screen; a reviewer does.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_TRAKTOR_DE"
    ],
@@ -14185,7 +14185,15 @@
      "date": "2026-12-22",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE, Command Center rejection of 2026-12-22 at 3:53: Sabine says 'Genau hier' twice in S10, only the second had a caption. The same check found three more: 'Maria?' captioned 0.45 s after the word (S04), 'Coffee 2.0' captions leaving a second before the name ends (S11, S23a), and '-Garantie' (S23b)."
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE 2026-12-22, same check: 'Ach,' heard at 0:03.5 while the caption 'Ach, mir geht's gut.' started at 0:05.1; I had told the editor the caption was missing by his own decision, which was wrong (his 'odstrani' of 2026-12-14 was about an inserted sound). After five retimings the check lists no word without a caption."
     }
+   ],
+   "history": [
+    "Before a final goes out, run caps_check.py on it: every word heard needs a caption on screen while it is spoken, and every caption sits inside the 1:1 zone. HappyWan sometimes says a phrase twice or adds one; subs.py captions only the script's own occurrence, and it lets a caption leave before a product name or a long compound ends. A phrase said twice gets its own caption on its first occurrence; a caption that starts late or leaves early is retimed; both with caps_reburn.py (one burn on the clean picture, the other rows pixel-identical). The captions are read from the pixels: logs/<clip>_subs.log is overwritten by any later re-finish."
    ]
   },
   {
@@ -14210,7 +14218,7 @@
   {
    "id": 546,
    "stage": "workflow",
-   "rule": "When Command Center shows a video as rejected, read the reason from td_task: task.rejectReason and task.lastRejected (who, when, each point with its time range and the fix asked for). Fix exactly those points, then check the whole final for the same kind of fault before it goes back (the reviewer asks for that). td_task.preSubmit lists the picture rules every final is sent with (pictureCheck: a frame of every shot looked at for each rule, the findings shown to the editor first).",
+   "rule": "When Command Center shows a video as rejected, read the reason from td_task: task.rejectReason and task.lastRejected (who, when, each point with its time range and the fix asked for). Fix those points, then reload td_task and work through creativeRoles.PO and preSubmit.look on the exported file before it goes back: caps_check.py, the repeat, black and freeze checks, contact sheets with a frame of every shot, larger frames of every shot with our product beside the task's current product references (download them again and compare with refs/products) and the frames at each cut of a weeks sequence. td_upload_link then takes check {ok, text up to 300 characters: version, what changed, what is unresolved} and pictureCheck {looked: the rule ids, findings: [{rule, from, to, why in Slovenian}]}; the editor sees the findings before the upload.",
    "why": "The reason is not in the start text in full and not in the chat; guessing the fault costs a round.",
    "status": "candidate",
    "seen": 1,
@@ -14223,6 +14231,47 @@
      "date": "2026-12-22",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE 2026-12-22: 'preveri razlog zavrnitve v CC in popravi kar je zahtevano'; the task record carried rejectReason (two points with times and the fix for each) and a new preSubmit block."
+    }
+   ],
+   "history": [
+    "When Command Center shows a video as rejected, read the reason from td_task: task.rejectReason and task.lastRejected (who, when, each point with its time range and the fix asked for). Fix exactly those points, then check the whole final for the same kind of fault before it goes back (the reviewer asks for that). td_task.preSubmit lists the picture rules every final is sent with (pictureCheck: a frame of every shot looked at for each rule, the findings shown to the editor first)."
+   ]
+  },
+  {
+   "id": 547,
+   "stage": "edit",
+   "rule": "A fix version of an uploaded final changes only the frames of the fix, and that is proved before it goes back: each changed clip is made with caps_patch.py (lossless, the approved frames kept), the cut is made as usual, the uploaded final's sound track is copied in unchanged when the sound must stay, and the new final is compared with the uploaded one frame by frame (ffmpeg psnr stats): the changed time ranges go to the editor and into td_upload_link's check text. A whole-clip re-burn or re-encode changes every frame of the clip by encoder noise, and a new mix can change the sound numerically.",
+   "why": "Command Center's check for a fixed version is 'the same duration, the frames outside the marks unchanged'; only a frame comparison can say that honestly.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE v31 against video 14 (2026-12-22): 10,324 of 11,232 frames bit-identical, 625 next to a change differ by encoder rounding (mse under 1), six ranges changed (283 frames), the sound track the same. The first build mixed the sound anew and differed in 6.4 million samples: a lossless clip has no B-frames, ffmpeg's '-ss 0' then skips the sound's first packet and AAC fills its noise bands with other random numbers (assemble_sync.py load() fixed for clips read from their start)."
+    }
+   ]
+  },
+  {
+   "id": 548,
+   "stage": "prompts",
+   "rule": "A push-in on products standing on a table ends with their bases below the 1:1 zone: they grow from the table up. For a product insert write where the products sit at the END of the move ('when the camera stops, the pouch and the cup lie between 30 and 72 percent of the frame height, clear table below them') and keep the push-in small (about a tenth closer), or hold the frame still and let only the steam move.",
+   "why": "The 1:1 crop keeps 21.9 to 78.1 percent of the height; a product cut at its base reads as a framing fault in the square format.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE S23_p2 (2026-12-22, 7 s, pouch and silver cup, 'the camera glides slowly forward'): at the start both lie inside the zone, at the end the cup spans 59 to 86 percent of the height and its lower half is cut in 1:1 (4:5 is whole). One take."
     }
    ]
   }
