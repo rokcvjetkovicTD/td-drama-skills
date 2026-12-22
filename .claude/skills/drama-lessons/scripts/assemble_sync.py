@@ -1,6 +1,8 @@
 """TV-drama assembly: trims each clip, hard cuts on picture, continuous room tone per location
 (J-cut: the next location's ambience fades in before the cut), short audio crossfades at every join,
-spot sound effects on the action, final loudness -16 LUFS. usage: python3 assemble.py edl.json out.mp4"""
+spot sound effects on the action, final loudness -16 LUFS. usage: python3 assemble.py edl.json out.mp4
+edl["rooms"][loc]: {"file", "db" (under the dialogue), optional "lead": seconds the place's sound leads the picture cut,
+default 0.7; 0 starts it on the cut, as overrides.md O24 asks for a new place at the same time (C20, 2026-12-22)}."""
 import json, sys, os, subprocess, math, numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'drama-ad/scripts'))
 from common import TMP
@@ -14,6 +16,9 @@ def load(f, a=0, d=None):
     # 2026-12-22: a rebuilt clip with a bit-identical sound stream changed the sound of the whole cut).
     cmd = ['ffmpeg','-v','error'] + (['-ss',str(a)] if a else []) + (['-t',str(d)] if d else []) + ['-i',f,'-vn','-ac','1','-ar',str(SR),'-f','f32le','-']
     return np.frombuffer(subprocess.run(cmd,capture_output=True).stdout, np.float32).astype(np.float64)
+def frame_of(v):   # a time within 0.01 frame of a frame boundary is that frame: round(319/24, 6) = 13.291667 took frame 320
+    x = v * 24; r = round(x)   # (C20 rough cut v1, 2026-12-22; tools.md, Edit lists); otherwise the next frame, as before
+    return int(r) if abs(x - r) < 0.01 else math.ceil(x - 1e-6)
 clips = edl['clips']; starts = []; t = 0.0
 # FRAME-EXACT (project copy of the team's assemble.py): the team version trims the picture with -ss/-t and emits one
 # frame more per entry than the sound is long, so the picture falls behind the sound by one frame per entry
@@ -21,7 +26,7 @@ clips = edl['clips']; starts = []; t = 0.0
 # duplicate, and the sound is cut to exactly those frames.
 for c in clips:
     nb = int(subprocess.run(['ffprobe','-v','error','-count_packets','-select_streams','v:0','-show_entries','stream=nb_read_packets','-of','csv=p=0',c['file']],capture_output=True,text=True).stdout.strip().strip(','))
-    c['k1'] = max(0, math.ceil(c['in'] * 24 - 1e-6)); c['k2'] = min(nb - 1, math.ceil(c['out'] * 24 - 1e-6))
+    c['k1'] = max(0, frame_of(c['in'])); c['k2'] = min(nb - 1, frame_of(c['out']))
     c['a_in'] = c['k1'] / 24; c['dur'] = (c['k2'] - c['k1'] + 1) / 24
     starts.append(t); t += c['dur']
 total = t; N = int(total * SR) + SR
@@ -47,13 +52,14 @@ for c, s in zip(clips, starts):
 PRE, POST = 0.7, 0.4
 for loc, a, b in locs:
     room = edl['rooms'][loc]; r = load(room['file']); r /= np.sqrt(np.mean(r ** 2)) + 1e-9
-    a0 = max(0, a - PRE); b0 = min(total, b + POST); L = int((b0 - a0) * SR)
-    bed = np.zeros(L); pos = 0; xr = int(1.0 * SR)
+    lead = room.get('lead', PRE)   # optional: 0 starts a new place's sound on the picture cut (overrides.md O24)
+    a0 = max(0, a - lead); b0 = min(total, b + POST); L = int((b0 - a0) * SR)
+    bed = np.zeros(L); pos = 0; xr = min(int(1.0 * SR), len(r) // 2)   # a file of 1 s or less looped forever (C20, 2026-12-22)
     while pos < L:
         seg = r.copy(); n = min(len(seg), L - pos)
         if pos: k = min(xr, n); seg[:k] *= np.linspace(0, 1, k); bed[pos:pos + k] *= np.linspace(1, 0, k)
         bed[pos:pos + n] += seg[:n]; pos += len(seg) - xr
-    env = np.ones(L); fi = int(PRE * SR) if a > 0 else int(0.3 * SR); fo = int(POST * SR)
+    env = np.ones(L); fi = int(lead * SR) if a > 0 else int(0.3 * SR); fo = int(POST * SR)
     env[:fi] = np.linspace(0, 1, fi); env[-fo:] = np.linspace(1, 0, fo)
     i0 = int(a0 * SR); fx[i0:i0 + L] += bed * env * act * 10 ** (room['db'] / 20)
 # 4 spot effects on the action
@@ -75,7 +81,7 @@ for bd in edl.get('beds', []):
     a0 = max(0.0, a0); b0 = min(total, b0); L = int((b0 - a0) * SR)
     if L <= SR: continue
     r = load(bd['file']); r /= np.sqrt(np.mean(r ** 2)) + 1e-9
-    bed = np.zeros(L); pos = 0; xr = int(1.0 * SR)
+    bed = np.zeros(L); pos = 0; xr = min(int(1.0 * SR), len(r) // 2)   # a file of 1 s or less looped forever (C20, 2026-12-22)
     while pos < L:
         seg = r.copy(); n = min(len(seg), L - pos)
         if pos: k = min(xr, n); seg[:k] *= np.linspace(0, 1, k); bed[pos:pos + k] *= np.linspace(1, 0, k)

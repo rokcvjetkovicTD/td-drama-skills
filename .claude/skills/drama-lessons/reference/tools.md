@@ -340,10 +340,20 @@ Rules live in SKILL.md, not here.
   uses a Mac font (/System/Library/Fonts/Helvetica.ttc): to join approved stereo act mixes, join the finished files frame-exact,
   make the dip with ffmpeg fades, run flash_check.py and arc_sheet.py, and draw the labels with Inter in the cloud
   (C20_GIFTTAG_EN rough cuts v1 and v2, 2026-12-21). flash_check counts each frame of a white glare as a 1-frame shot.
+- roughcut.py now draws its labels with Inter (drama-ad assets) or DejaVu when the Mac font is missing and opens QuickTime
+  only on a Mac. assemble_sync.py rooms take an optional "lead" (seconds the place's sound leads the cut, default 0.7;
+  0 starts a new place at the same time on the cut, overrides.md O24), and its loop no longer hangs on a room or bed file
+  of 1 s or less (a 1 s silent room looped forever: the crossfade was as long as the file; C20 rough cut v1, 2026-12-22).
+  An entry's own sound without a bed (tmp/edl/<id>.mov: the clip's frames copied, PCM sound) keeps the approved mix of a
+  scene when the beds come from rooms: the voice, the placed foley and the clip's own stem, never a review copy whose bed
+  would double the room
 - A dip between two dark pictures: 4 black frames inserted between an 8-frame fade out and a 12-frame fade in measured
   as 9 black frames on arc_sheet's DIP line; with no frames inserted the fades alone measured 4 out, 4 black, 9 in (R48)
 - Write edit-list in and out times as math.floor(frames/24*1e5)/1e5, never round(x, 4): round(235/24, 4) = 9.7917 makes
   assemble_sync.py take frame 236, a flash and a 1-frame offset at the join [L243]
+  assemble_sync.py and roughcut.py now take a time within 0.01 frame of a frame boundary as that frame, so a rounded
+  time no longer adds or skips one (C20 rough cut v1: round(319/24, 6) took S02b's frame 320 and round(343/24, 6) the first
+  frame of S12's replaced reaction; caught before the cut went out). Still write them with floor
 - Never join clips with ffmpeg's concat demuxer when their sound differs in rate or channels: a 44.1 kHz part
   (anullsrc=r=44100) among 48 kHz clips shrinks 8 percent and every later clip speaks early [L457]
 - Join a scene with scene_check.py seq (a trimmed part as <id>=<file.mp4>), a rough cut with roughcut.py. A join of your
@@ -454,6 +464,12 @@ Rules live in SKILL.md, not here.
   3. Check the packets, not the decoded samples. The native AAC encoder's noise substitution (PNS) draws random noise
      in the decoder, so after any changed packet the samples differ in the 5-22 kHz noise bands, 32 dB under the
      sound and 2 percent of the time, even where every packet is identical.
+
+## ref_breakdown.py (team): the shots of a reference
+- Its default scene threshold (0.28) misses soft cuts and the cuts hidden inside dips and light flashes: on a 418 s
+  reference it found 89 of 104 shots, and two plain hard cuts scored 0.27 and 0.28. Before an opening is rebuilt shot
+  by shot, check every cut of it on frames 0.1 s apart and correct the list by hand in ref/details.md; shots.json
+  stays as the team's script wrote it (C20_OMA_DE, 2026-12-22)
 
 ## Measuring a reference's sound (or our own mix)
 - Stems: `python3 -I -m demucs -n htdemucs -o <dir> <wav>` (about 2 min for 3 min of audio on 4 cores); the rest is
