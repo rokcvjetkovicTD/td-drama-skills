@@ -377,6 +377,11 @@ Rules live in SKILL.md, not here.
   exists, lay the clip's own background under the finished voice: `python3 -m demucs --two-stems vocals -n htdemucs`
   on tmp/iso/<clip>_src.wav, its no_vocals.wav high-passed at 60 Hz, about +2 dB (C20 S20: dead air 53 -> 1 percent,
   the scoop and stir sounds on their frames) [L526]
+- A steady bed for a quiet room from the clips themselves: cut the clip with the most room sound (Demucs no_vocals,
+  high-passed at 60 Hz) into quarter seconds, keep those between its 10th and 50th percentile level with quiet
+  neighbours, level each to the same rms, loop them in random order with 60 ms crossfades to about 30 s at -54 dBFS rms,
+  then set it as plan.json "sound" bed (C20 L03: sfx/L03_room_from_clips.wav from S20, a review sequence of seven clips
+  at 0 percent dead air) [L526]
 - finish_wan.sh now ends with own_sound.py: the review copy gets the clip's own sound back under the voice and the bed
   (the Demucs no_vocals stem of tmp/iso/<clip>_src.wav, levelled to the raw clip's balance to the voice + 2 dB; a silent
   clip its raw sound +2 dB), because the isolation keeps only the words (editor 2026-12-22, C20_GIFTTAG_EN dinner and
