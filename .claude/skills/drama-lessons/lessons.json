@@ -13821,7 +13821,7 @@
    "stage": "qa",
    "rule": "When a speaker's shot after a rise (standing up from a chair) comes out too high for 1:1, keep the rise and regenerate only the standing part: a one-shot patch of the person standing in the close setup of the same place (HEADROOM block, the line as Audio 1), cut on the action from the old shot when the person is about two thirds up (eyes still inside 1:1), the patch taken from about 1 s before the first word to 0.5 s after the last, and the rest of the old clip kept after it. Measure the eyes of the whole new clip with the 1:1 check afterwards.",
    "why": "Regenerating the whole clip risks the shots that were right (here the hit 'I know.' and his reaction); a patch of the standing part alone costs the line's seconds only, and the cut on the rise hides the change of setup.",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 1,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -13832,6 +13832,11 @@
      "date": "2026-12-21",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN L05d (2026-12-21): F (the rise and line 29) had his eyes at 20 percent; L05dp_t1, 6 s, 63.3 credits, eyes 25 to 27 percent, first word at 1.96 s with Audio 1 at 0.8 s; spliced L05d_t1 frames 0-24 + L05dp_t1 23-95 + L05d_t1 95-289 (tmp/splice_L05d.py): crop_check 1:1 PASS, speech and voice OK, sync 0 ms in the scene."
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "",
+     "text": "editor: Editor 2026-12-21/22: 'Popravi Jamesov kader', then 'Potrdi večerjo' on the dinner v2 with the patch cut on James's rise (C20_GIFTTAG_EN L05d)."
     }
    ]
   },
