@@ -309,6 +309,23 @@ Sources: the team's sound_and_edit.md (bed and effects), L326 (music), L453 (dea
   `tmp/edl/<clip>_<part>.mp4`, audio with atrim) and goes into edl.json with in 0 and out = its length. In points on a
   shot change are safe. After every assembly `scripts/flash_check.py` must report 0 shots under 12 frames; look at the
   single frames around any join the editor names (L162).
+- After a scene's clips are regenerated, set every edit-list entry's in and out again from the new clip (its storyboard
+  end, the whole end beat) before the cut: the old points were made for the old clips. scene_check.py seq flags 'end
+  beat is cut' and same-setup joins the old clips hid. Once the cleaned voice is fixed, lengthen an end beat with the
+  clip's own isolated voice (breath or silence, one gain to the cleaned level, 10 ms crossfades) and move everything
+  after it, voice and picture, by the same whole frames (C20 2:20, L462).
+- A first/last-frame bridge comes from a still, so its first frames can turn the arriving camera back and flick the
+  eyes away and back: the editor sees the shot rewind. Before showing one, measure 10 frames on each side of each seam:
+  the camera by tracking the background against one frame with a mask on three sides (a top strip alone gave the wrong
+  direction), and the eyes. When either turns back, end the shot before the turn, start the bridge after it with one
+  optical-flow in-between frame, and re-time its camera to carry the arriving motion, settle and reframe in one move
+  (bridge_retime.py, tools.md Edit lists and joins). A look into the camera is never kept (C20 5:27, L522).
+- Every version of the cut is made on one lossless master of the picture (libx264 -qp 0): never re-encode the last
+  review file into the next one. Each pass strengthens the 8x8 block edges, seen as faint horizontal lines on walls,
+  sky and skin once the 480p picture is enlarged (C20: about 12 passes). The review copy is encoded from the master
+  once with -crf 15 -preset slow -x264-params deblock=1,1; an audio-only version copies the video stream. Measure it:
+  the step across rows and columns at multiples of 8 against the others, above the subtitles (sources 1.03-1.05;
+  tools.md ffmpeg and shell; L528).
 
 ## 8. Repairs (R27; tool notes: tools.md)
 - Word repair ladder (R27; editor, 2026-12-16: the start text's order, never ElevenLabs audio over a generated

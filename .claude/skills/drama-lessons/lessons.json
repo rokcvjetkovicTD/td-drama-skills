@@ -12218,7 +12218,7 @@
    "stage": "edit",
    "rule": "After a scene's clips are regenerated, set every edit-list entry's in and out again from the NEW clip (its storyboard end, the whole end beat) before the cut: the old out points were made for the old clips. C20: the new B02b cut to its storyboarded two-shot at 19.67 s, but the old out (21.075 s) left it 1.46 s of 2.38 s, and B03 then opens on a line at its first frame; the editor heard 'prehiter preskok scene' at 2:20. scene_check.py seq flags it as 'end beat is cut'; it also found two same-setup joins (Sabine's C at the end of B03 and B04a, C again at the start of B04a and B04b) that the old clips had hidden. When the cleaned voice track is fixed, lengthen an end beat with the clip's own isolated voice (breath or silence, one gain to the cleaned level, 10 ms crossfade) and move everything after it, voice and picture, by the same whole frames.",
    "why": "Old trims on new clips cut the reactions and leave two quick cuts at the join.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_LEITER_DE"
@@ -12234,6 +12234,11 @@
      "date": "2026-12-18",
      "ad": "",
      "text": "editor: Stika sta v redu (C20 v13: B02a two-shot played to its end at 1:58, Sabine's silent nod dropped at 2:54 so B03 cuts straight to her answer)"
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "",
+     "text": "retired: merged into process.md 7 (Joins and trims)"
     }
    ]
   },
@@ -13323,7 +13328,7 @@
    "stage": "edit",
    "rule": "Never paint a graphic effect on a person (a coloured glow, highlight, tint or drawn overlay on the face or body) to show a mechanism such as water under the skin. It is not realistic and not the TV-series look. A mechanism is shown only with real footage: the speaker explaining, the person's own close-up in natural light, or a real prop insert.",
    "why": "C20 had five cut-ins (since v2, from a tools.md tip) with a light-blue glow painted under Maria's eyes and chin, in the kitchen at 4:18, 4:32, 4:38, 4:58 and 5:17. The editor: 'nevem od kod ta barvni moder efekt na podočnjake in podbradek, to ni realistično serija still. tega se nesme počet'.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_LEITER_DE"
@@ -13334,6 +13339,11 @@
      "date": "2026-12-21",
      "ad": "C20_LEITER_DE",
      "text": "C20 v22: all five out, the original frames of B06 and B07 back (Sabine explaining) with their subtitles; the tools.md tip replaced with this rule."
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "",
+     "text": "retired: merged into product_and_policy.md 4 (the symbolic body cut-in) and tools.md (Overlays and inserts in the edit)"
     }
    ]
   },
@@ -13622,7 +13632,7 @@
    "stage": "edit",
    "rule": "A first/last-frame bridge is generated from a still. The model does not know how the shot before it was moving, so in its first frames the camera can turn back and the eyes can flick away and return; the editor sees the shot rewinding. Before showing a bridge, measure 10 frames on each side of the seam. For the camera, track the background against one reference frame, using a mask on three sides (a top strip alone gave the wrong direction). Also measure the eyes. When either turns back: end the shot before the turn, start the bridge after it with one optical-flow in-between frame (bridge_retime.py join), and re-time the bridge's camera so it carries the arriving motion, settles, then reframes in one move (bridge_retime.py retime). A look into the camera is never kept.",
    "why": "v29's bridge was approved and generated, but the editor rejected it: 'kot da se kader za trenutek zavrti nazaj, namesto da bi se gibanje nadaljevalo'.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_LEITER_DE"
@@ -13643,6 +13653,11 @@
      "date": "2026-12-21",
      "ad": "C20_LEITER_DE",
      "text": "editor: Spoj v v31 je OK (after v29 'kot da se kader za trenutek zavrti nazaj' and v30 'veliko boljši')"
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "",
+     "text": "retired: merged into process.md 7 (Joins and trims) and tools.md (Edit lists and joins: bridge_retime.py)"
     }
    ]
   },
@@ -13782,7 +13797,7 @@
    "stage": "edit",
    "rule": "Never build a new version of the cut by re-encoding the previous version's whole file: every pass strengthens the 8x8 block edges, which show as faint horizontal lines across smooth walls, sky and skin once the 480p picture is enlarged. Keep one lossless master of the picture (libx264 -qp 0) and make every picture change on it. Encode the review copy from the master once, with -crf 15 -preset slow -x264-params deblock=1,1. That kept the edges at the master's level (1.043 against 1.040) at the same sharpness and bitrate; crf 12 or 10 made them stronger (1.084, 1.087). Copy the video stream in audio-only versions (mix_bed.py already copies). Measure it: row and column steps at multiples of 8 against the others, above the subtitle band; the source clips sit at 1.03-1.05.",
    "why": "The editor asked whether the horizontal lines across the picture were their screen. They were not: about 10 full re-encodes since v16 had made the block edges about 10 percent stronger.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_LEITER_DE"
@@ -13803,6 +13818,11 @@
      "date": "2026-12-22",
      "ad": "C20_LEITER_DE",
      "text": "editor: Črte so izginile (v32, after 'kaj je normalno da ima video neke črte vodoravno čez celo?')"
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "",
+     "text": "retired: merged into process.md 7 (Joins and trims) and tools.md (ffmpeg and shell)"
     }
    ],
    "history": [
@@ -13984,7 +14004,7 @@
    "stage": "edit",
    "rule": "Under a voice-over (the narrator block), a shot of a person needs closed lips for its whole length. Measure the mouth with face landmarks (lip gap / face height) before a person shot goes into a VO block: closed is about 0.01 or less, speech about 0.06. A gape or a broad smile can also reach 0.06-0.13 but reads as a reaction. A clip's 'listening' frames can still move the lips, because HappyWan animates the wrong person during another person's line. Pick the replacement with scripts/usage_map.py <master> --skip A-B, never from memory. It lists every raw clip's stretches that are not yet in the cut. A newer take that opens on the same reference frame looks like the same shot. Best are the plan's own closed-lips shots that never went in, then unused material with no version in the cut. Old takes of a scene that is in the cut are the same scene again.",
    "why": "The editor saw Maria 'talking' at 8:55 under the closing voice-over and asked whether it was meant as a flashback or as lip sync.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_LEITER_DE"
@@ -14000,6 +14020,16 @@
      "date": "2026-12-22",
      "ad": "C20_LEITER_DE",
      "text": "C20 v38: my first pick was B14_t1 0-87, which I said from memory was unused. The map showed B14_t1 24-119 already at 9:00.25, and B14_t2 at 8:29 opens on the same frame, so the same product shot would have run twice within 6 s; it was not sent. Then picked Z1_t1 0-57 (planned 'Sabine ... smile, lips closed', never used; lip gap max 0.008) for the 58 talking frames. In the same block, a man's gape at 8:50 (0.07-0.13) and Maria's broad smile at 9:04 read as reactions and were left as they are."
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "",
+     "text": "editor: Editor: 'v38 je OK' (C20, 8:55: Sabine's never-used closed-lips shot Z1 in place of Maria's moving lips under the closing voice-over)"
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "",
+     "text": "retired: merged into craft.md 7 (pictures under a narrator block) and tools.md (Voice-over: usage_map.py)"
     }
    ],
    "history": [
