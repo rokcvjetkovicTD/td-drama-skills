@@ -455,6 +455,12 @@ Rules live in SKILL.md, not here.
      in the decoder, so after any changed packet the samples differ in the 5-22 kHz noise bands, 32 dB under the
      sound and 2 percent of the time, even where every packet is identical.
 
+## ref_breakdown.py (team): the shots of a reference
+- Its default scene threshold (0.28) misses soft cuts and the cuts hidden inside dips and light flashes: on a 418 s
+  reference it found 89 of 104 shots, and two plain hard cuts scored 0.27 and 0.28. Before an opening is rebuilt shot
+  by shot, check every cut of it on frames 0.1 s apart and correct the list by hand in ref/details.md; shots.json
+  stays as the team's script wrote it (C20_OMA_DE, 2026-12-22)
+
 ## Measuring a reference's sound (or our own mix)
 - Stems: `python3 -I -m demucs -n htdemucs -o <dir> <wav>` (about 2 min for 3 min of audio on 4 cores); the rest is
   drums + bass + other, so every number from it is music, effects and rooms together.
