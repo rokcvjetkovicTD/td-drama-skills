@@ -57,6 +57,8 @@ if [ "$a" = "0" ]; then
   echo "clips/$c.mp4: $D s, silent clip (ambience: ${amb:-none})"
   # the clip already carries its bed: the same file is its review copy, so scene_check.py seq does not play it as dry
   [ -n "$amb" ] && cp "clips/$c.mp4" "out/${c}_review.mp4"
+  # and its own sound under it (L368; a silent clip holds no speech, so its raw sound goes in as it is)
+  python3 "$S/own_sound.py" "$c" --raw "$raw" --fresh < /dev/null 2>&1 | tail -1
   python3 "$T/crop_check.py" "clips/$c.mp4" 1:1 < /dev/null 2>&1 | grep -E "PASS|FAIL|OUTSIDE" || true
   exit 0
 fi
@@ -87,4 +89,7 @@ if [ -n "$amb" ]; then
   ffmpeg -nostdin -v error -y -i "clips/$c.mp4" -stream_loop -1 -i "$amb" -filter_complex "[1:a]atrim=0:$L,highpass=f=80,highpass=f=80,loudnorm=I=$(python3 -c "print(round($V-$under,1))"):TP=-3:LRA=7[r];[0:a][r]amix=inputs=2:normalize=0:duration=first[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 256k "out/${c}_review.mp4"
   echo "out/${c}_review.mp4: review copy with the ambience $under dB under the voice (the edit adds it; clips/$c.mp4 stays voice only)"
 fi
+# the clip's own sound (steps, chairs, the room) under the voice of the review copy: the isolation keeps only the words
+# (L368; editor 2026-12-22: 'kaj si zakril vse ostale glasove prostorov in pustil samo glas?')
+python3 "$S/own_sound.py" "$c" --fresh < /dev/null 2>&1 | tail -1
 echo "== scene check";        python3 "$S/scene_check.py" clip "$c" "$raw" "clips/$c.mp4" < /dev/null 2>&1 | grep -v "$F"

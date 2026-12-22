@@ -54,6 +54,9 @@ Rules live in SKILL.md, not here.
   task's comfy.py takes changes: read its usage first (process.md 10) [L277]
 - HappyWan billed 0.050 USD a second at 480P on every job so far (about 10.55 credits a second); Command Center's free
   estimate ignores the length (0.10 to 2.35 USD at 480P): price from the billed figure [L277]
+- HappyWan extend (reference_task_type extend, video only, L520) bills the reference video's seconds as well, at about
+  the same rate. C20 B14_p2: 6 s out + 3 s in = 94.95 credits, about 0.45 USD. cc_comfy's estimate counts only the output
+  ($0.30-0.32), so add the input seconds yourself in the price table. Keep the reference to the 2-3 s the motion needs.
 - HappyWan and HappyWan Prime take audio only as reference_audio and speak the lines again. Only wan/wan2.7-i2v with
   driving_audio plays our audio untouched: 2 to 15 s, one first frame [L315]
 - wan2.7-i2v makes only 720P or 1080P and needs the audio as a public URL: it is not 480p, so it is used only with the
@@ -374,6 +377,11 @@ Rules live in SKILL.md, not here.
   exists, lay the clip's own background under the finished voice: `python3 -m demucs --two-stems vocals -n htdemucs`
   on tmp/iso/<clip>_src.wav, its no_vocals.wav high-passed at 60 Hz, about +2 dB (C20 S20: dead air 53 -> 1 percent,
   the scoop and stir sounds on their frames) [L526]
+- finish_wan.sh now ends with own_sound.py: the review copy gets the clip's own sound back under the voice and the bed
+  (the Demucs no_vocals stem of tmp/iso/<clip>_src.wav, levelled to the raw clip's balance to the voice + 2 dB; a silent
+  clip its raw sound +2 dB), because the isolation keeps only the words (editor 2026-12-22, C20_GIFTTAG_EN dinner and
+  corridor: 'kaj si zakril vse ostale glasove prostorov in pustil samo glas?'). Integrated LUFS fell by up to 2 LU with
+  the steps and chairs in (the gate lets the louder non-speech blocks in): judge the seconds with speech, which stay
 - At a cut to another place it goes out over 0.5 s and comes back with the shot that returns. mix_bed.py's 'n dB under
   the voice' line then counts all layers: read the music alone from a run without them [L460]
 - Footsteps on a ladder or stairs are timed from the picture: track the vertical centre of the clothing (colour mask, 24

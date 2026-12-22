@@ -1,5 +1,5 @@
 {
- "next_id": 535,
+ "next_id": 536,
  "lessons": [
   {
    "id": 1,
@@ -9670,7 +9670,7 @@
    "rule": "In a complicated action (a gift unwrapped, paper torn, a pack opened, a pour), the clip's original HappyWan sound comes first: voice isolation removes it from the voice track, so lay that segment back from the RAW clip wherever the moment is wordless (mapped through the edit's cut frames, 10 ms in, 0.25 s out, at the foreground level; check lag 0 ms against the raw envelope). Before any effect, check clip by clip which actions really lost their sound (play the finished clip or measure the isolated track at the action's moment): loud actions (a bench crack, a clap, a cup set down) often survive the isolation; soft ones (a door, slippers, a blanket) and everything finished as picture plus dry voice-over do not. The order of sources: the raw clip, then the team's drama-ad assets/sfx_library when the location type matches (its sound_and_edit.md: bedroom, kitchen, restaurant, shop), then drama-ad's el_sfx.py. Lay each hit by its own loud part (never by the file's start: an ElevenLabs effect can lead in for 0.2 to 0.9 s) on the picture's own moment, found on a sheet of every frame with burned-in times. Judge it inside the full cut, never in a one-clip review cut. Never add a whole effects pass to clips the editor has not named.",
    "why": "A clean voice over a silent picture of a door opening and a man walking reads as broken sound; the editor heard it at once.",
    "status": "confirmed",
-   "seen": 7,
+   "seen": 8,
    "ads": [
     "C20_TRAKTOR_DE",
     "C20_GIFTTAG_EN"
@@ -9716,6 +9716,11 @@
      "date": "2026-12-21",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN Act 1 v1 approved ('Potrdi prvo dejanje', 2026-12-21): the door and three stretches of steps laid back from the raw clips (S03a, S03e, S04a, S04b), mapped by frame matching to the edit; the raw living room stretches held model music, static and breathing, so the rooms came from the library and clean parts of generated takes."
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN dinner L05 and corridor L06 (2026-12-22): the review copies held only the isolated voice and one even house bed (finish_wan.sh), so the steps in the corridor (up to -30 dBFS in the raw), James's chair (-19 dBFS) and Sarah sitting down (-26 dBFS) were gone; the editor asked 'kaj si zakril vse ostale glasove prostorov in pustil samo glas?'. The Demucs no_vocals of each clip's own sound laid back under the voice brought them back with 0 ms sync and dead air 1 percent; finish_wan.sh now does it for every clip (own_sound.py)."
     }
    ],
    "history": [
@@ -13909,7 +13914,7 @@
    "stage": "locations",
    "rule": "For the plate behind a close single, generate only the wide setups' stills and cut each close plate from one of them: a 9:16 crop around what stands behind the person in the setup's Blender view, scaled up two times and softened (gblur about 2.5) for the 85 mm look. Seedream turned the tight 85 mm blockouts, which show mostly a flat wall or a doorway, into medium-wide views of the room anyway, so a separate paid still per close setup buys nothing a crop does not give.",
    "why": "Each close still costs 10.76 credits and came back as a wide; the crop is free, matches the Blender view and is already soft (L524 allows a crop only behind a close single, never for a wide setup with people at different depths).",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 1,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -13920,11 +13925,43 @@
      "date": "2026-12-22",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN L06 (2026-12-22): stills B (75 mm two-shot), C and D (85 mm singles) came out as medium-wide corridor views with the lamp and the far door; crops of them (720x1280 at x 330, 440, 560) matched the views: the far doorway behind the two-shot, the open dining-room door behind James, the wall with a painting behind Sarah."
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "",
+     "text": "editor: Editor 2026-12-22: 'Potrdi hodnik' on the corridor L06, whose close plates B, C and D were crops of the wider stills (C20_GIFTTAG_EN)."
     }
    ]
   },
   {
    "id": 534,
+   "stage": "prompts",
+   "rule": "A storyboard with two rows in the same SETUP ('the camera glides sideways', then 'a hand lifts the cup') makes HappyWan cut between the rows to a slightly closer, shifted framing, because 'Cuts only at the specified points' reads every row as a cut. A FORMAT line of 'two product shots' asks for the cut outright. The result is a jump cut in the middle of the shot. Write a moving shot with an action in it as ONE row with the times inside it ('At 06.00 the hand comes in from the right ...'), FORMAT 'one single continuous shot', or give the second row its own SETUP. Found later: make the whole shot again that way, one take. A video-only extend from the frames before the cut does keep the motion going, but it came out softer (sharpness about half) and at another speed, and the editor rejected it.",
+   "why": "The editor saw the C20 coffee-cup insert 'skip to another position in the middle of the shot' (8:35) and asked for one continuous shot.",
+   "status": "candidate",
+   "seen": 2,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 B14_t1: cut at frame 144 (6.0 s) between its two SETUP E rows, scale and position jump. v36: extend of B14 frames 72-143 (6 s out, 3 s in, 94.95 credits); background glide -0.39 to -0.53 px/frame after the seam against -0.17 before, the same direction, no reversal."
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v36 to v37: the extend was rejected ('ni enaka hitrost gibanja in slika izgubi na kvaliteti'). B14_t2 was made with one row and a single-shot FORMAT (12 s, 126.6 credits): no cut (largest frame step 6.6 against 38), an even glide of -0.7 to -0.9 px/frame, the pouch label sharp throughout."
+    }
+   ],
+   "history": [
+    "A storyboard with two rows in the same SETUP ('the camera glides sideways', then 'a hand lifts the cup') makes HappyWan cut between the rows to a slightly closer, shifted framing, because 'Cuts only at the specified points' reads every row as a cut. The result is a jump cut in the middle of the shot. Write a moving shot with an action in it as ONE row with the times inside it ('At 01.50 the hand comes in from the right ...'), or give the second row its own SETUP. Found later in a shot without speech: continue its first half with a video-only HappyWan extend from the frames before the cut; the glide goes on without a seam."
+   ]
+  },
+  {
+   "id": 535,
    "stage": "prompts",
    "rule": "In a reverse setup write each person's place by the room ('Sarah on the window side of the island, nearer the camera'), never with the LAYOUT words of the main setups ('behind the island, facing the camera'), and say it again in the row.",
    "why": "Read from the reverse camera, 'behind the island, facing the camera' is the other side of the island: in C20 S19 the reverse wide R put Sarah on the dresser side, while her singles in the same clip show the window behind her.",

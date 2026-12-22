@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""The clip's own sound back under the finished voice in its review copy (L368: the clips' own HappyWan sounds first;
+editor 2026-12-22, C20_GIFTTAG_EN dinner and corridor: 'kaj si zakril vse ostale glasove prostorov in pustil samo glas?').
+voice_iso.py keeps only the words, so a review copy held the voice and one even house bed: no steps, no chair pushed
+back, no one sitting down, no room.
+
+usage (from the ad folder; finish_wan.sh runs it at its end):
+    python3 own_sound.py <clip_id>                       a spoken clip
+    python3 own_sound.py <clip_id> --raw <raw.mp4>       a silent clip: its raw sound as it is (it holds no speech)
+    [--gain <dB>]                                        instead of the computed level
+    [--fresh]                                            the review copy was just made new (finish_wan.sh passes it)
+
+A spoken clip: the Demucs no_vocals stem of tmp/iso/<clip>_src.wav (the clip's own sound that voice_iso.py kept; stems in
+tmp/stems, made once), high-passed at 60 Hz and levelled so it keeps the raw clip's balance to the voice (the finished
+voice's loudness minus the raw vocals stem's) + 2 dB (tools.md, Room tone and footsteps, L526); a silent clip +2 dB.
+It is mixed under out/<clip>_review.mp4, or under clips/<clip>.mp4 when there is no review copy yet. The copy without
+it stays as out/<clip>_review_bedonly.mp4 and a run without --fresh starts from it. clips/<clip>.mp4 stays voice only for the edit.
+The integrated loudness can fall by about 2 LU once steps and chairs are in (the gate lets the louder non-speech blocks
+in): judge the seconds with speech, which do not change; the script prints both."""
+import os, re, shutil, subprocess, sys
+
+def lufs(f):
+    r = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", f, "-af", "ebur128=framelog=quiet", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    m = re.findall(r"I:\s+(-?[0-9.]+) LUFS", r)
+    return float(m[-1]) if m else None
+
+def dur(f):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f],
+                                capture_output=True, text=True).stdout)
+
+def main():
+    a = sys.argv[1:]
+    if not a or a[0].startswith("-"):
+        print(__doc__); raise SystemExit(1)
+    c = a[0]
+    raw = a[a.index("--raw") + 1] if "--raw" in a else None
+    gain = float(a[a.index("--gain") + 1]) if "--gain" in a else None
+    if raw:                                             # a silent clip: its own sound holds no speech
+        bg = raw
+        if gain is None: gain = 2.0
+    else:
+        src = f"tmp/iso/{c}_src.wav"
+        if not os.path.exists(src):
+            print(f"WARN {c}: no {src} (voice_iso.py keeps it): the review copy stays without the clip's own sound"); return
+        st = f"tmp/stems/htdemucs/{c}_src"
+        if not (os.path.exists(f"{st}/no_vocals.wav") and os.path.getmtime(f"{st}/no_vocals.wav") >= os.path.getmtime(src)):
+            try:
+                subprocess.run([sys.executable, "-m", "demucs", "--two-stems", "vocals", "-n", "htdemucs", "-o", "tmp/stems", src],
+                               check=True, capture_output=True)
+            except Exception as e:
+                print(f"WARN {c}: Demucs failed ({type(e).__name__}): the review copy stays without the clip's own sound"); return
+        bg = f"{st}/no_vocals.wav"
+        if gain is None:
+            v_fin, v_raw = lufs(f"clips/{c}.mp4"), lufs(f"{st}/vocals.wav")
+            gain = (v_fin - v_raw + 2.0) if (v_fin is not None and v_raw is not None) else 2.0
+    rev, keep = f"out/{c}_review.mp4", f"out/{c}_review_bedonly.mp4"
+    os.makedirs("out", exist_ok=True)
+    if "--fresh" in a or not os.path.exists(keep):     # --fresh: finish_wan.sh has just made a new copy without it
+        shutil.copy(rev if os.path.exists(rev) else f"clips/{c}.mp4", keep)
+    D = dur(keep)
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", keep, "-i", bg, "-filter_complex",
+                    f"[1:a]aresample=48000,aformat=channel_layouts=stereo,highpass=f=60:poles=2,volume={gain:.2f}dB,apad,atrim=0:{D:.6f}[b];"
+                    f"[0:a]aresample=48000,aformat=channel_layouts=stereo[v];[v][b]amix=inputs=2:normalize=0:duration=first,asetpts=N/SR/TB[a]",
+                    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", rev], check=True)
+    print(f"{rev}: the clip's own sound under the voice ({gain:+.1f} dB), {lufs(rev):.1f} LUFS integrated "
+          f"(without it {lufs(keep):.1f}; the gate, not the voice, moves this figure)")
+
+if __name__ == "__main__":
+    main()
