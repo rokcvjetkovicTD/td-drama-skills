@@ -1,5 +1,5 @@
 {
- "next_id": 534,
+ "next_id": 535,
  "lessons": [
   {
    "id": 1,
@@ -13910,6 +13910,25 @@
      "date": "2026-12-22",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN L06 (2026-12-22): stills B (75 mm two-shot), C and D (85 mm singles) came out as medium-wide corridor views with the lamp and the far door; crops of them (720x1280 at x 330, 440, 560) matched the views: the far doorway behind the two-shot, the open dining-room door behind James, the wall with a painting behind Sarah."
+    }
+   ]
+  },
+  {
+   "id": 534,
+   "stage": "prompts",
+   "rule": "A storyboard with two rows in the same SETUP ('the camera glides sideways', then 'a hand lifts the cup') makes HappyWan cut between the rows to a slightly closer, shifted framing, because 'Cuts only at the specified points' reads every row as a cut. The result is a jump cut in the middle of the shot. Write a moving shot with an action in it as ONE row with the times inside it ('At 01.50 the hand comes in from the right ...'), or give the second row its own SETUP. Found later in a shot without speech: continue its first half with a video-only HappyWan extend from the frames before the cut; the glide goes on without a seam.",
+   "why": "The editor saw the C20 coffee-cup insert 'skip to another position in the middle of the shot' (8:35) and asked for one continuous shot.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 B14_t1: cut at frame 144 (6.0 s) between its two SETUP E rows, scale and position jump. v36: extend of B14 frames 72-143 (6 s out, 3 s in, 94.95 credits); background glide -0.39 to -0.53 px/frame after the seam against -0.17 before, the same direction, no reversal."
     }
    ]
   }
