@@ -112,7 +112,8 @@ what depends on the model: its call, its limits, how it behaves and what it cost
 - Measured on C20_GIFTTAG_EN L06 (2026-12-22): a second speaker placed 2.2 s after the cut came 0.5 s late (line 34 at
   6.5 s, heard at 7.0 s), as above; the same speaker going on after a cut, his line split at its pause, came 0.5 s early
   when placed 2.0 s after the cut (31b at 6.9 s, heard at 6.4 s), and the other speaker's line after it in the same take
-  came 0.4 s early and rushed (x0.72). Two pauses cut to 0.4 s in Audio 1 came out at about 0.4 to 0.5 s.
+  came 0.4 s early and rushed (x0.72). Three pauses cut to about 0.4 s in Audio 1 came out at 0.1 to 0.6 s on screen
+  (Whisper word times): here they did not grow by the 1.2 s above.
 - A pause inside a line grows by about 1.2 s (0.7 s in Audio 1 came out as 1.5 to 2.5 s): cut it to about 0.7 s in
   Audio 1 when about 2 s is wanted on screen. [L424]
 - A row with no face in frame (an insert) absorbs the drift. A reaction row squeezed into a 0.7 s gap is overrun by the
