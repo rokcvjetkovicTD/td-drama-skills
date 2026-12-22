@@ -1,5 +1,5 @@
 {
- "next_id": 530,
+ "next_id": 531,
  "lessons": [
   {
    "id": 1,
@@ -12946,9 +12946,10 @@
    "rule": "Frame every shot for all three placements (9:16, 4:5, 1:1) already in the prompt, so the first take is usable: the whole head of anyone who speaks or carries the shot sits inside the middle of the frame height, eyes at 30 to 45 percent from the top, with clear background above the hair. Write it as a HEADROOM block in physical words (the top quarter shows only background; the top of the hair a hand's width below the top edge; the eyes a little above the middle; the chin at the middle), without the words square, crop or safe zone, and avoid a tilt that starts on the hands in a close shot. A shot that comes out too high is REGENERATED with that block; never move the picture down and fill the top (headroom.py, a mirrored or stretched and blurred band): review rejects the blurred top.",
    "why": "A moved shot shows a smeared band where the top of the frame is hair or a sharp object, and the reviewer sees it at once; the repair costs a regeneration and a new upload anyway.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
-    "C20_TRAKTOR_DE"
+    "C20_TRAKTOR_DE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-21",
    "evidence": [
@@ -12961,6 +12962,11 @@
      "date": "2026-12-21",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE patch S23_p1_t1 (2026-12-21): the HEADROOM block with a level, locked-off MCU setup, a wide frame of the scene and a tight face crop as references (no frame of the old, too-high shot) gave eyes at about 29 percent and clear background above the hair on the first take; crop_check 1:1 PASS with no move. The words asked for 'eyes a little above the middle': the model lands higher than asked, so ask lower than needed."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN patch L05dp_t1 (2026-12-21): James standing, SETUP J (85 mm MCU, camera level at his eye height), the HEADROOM block asking lower than needed (eyes at the middle, chin a little below it), his sheet and the people-free plate as the only images (no frame of the too-high shot): the model framed a looser medium shot and put his eyes at 25 to 27 percent (the too-high F shot had 20). crop_check 1:1 PASS on the first take, but the top of his hair is cut in 1:1; the same setup's reaction shot in the original clip had 25 to 32."
     }
    ]
   },
@@ -13741,10 +13747,10 @@
   {
    "id": 528,
    "stage": "edit",
-   "rule": "Never build a new version of the cut by re-encoding the previous version's whole file: every pass at libx264 crf 15 strengthens the 8x8 block edges, which show as faint horizontal lines across smooth walls, sky and skin once the 480p picture is enlarged. Keep one lossless master of the picture (libx264 -qp 0 or FFV1) and make every picture change on it. Encode the review copy from the master once, and copy the video stream in audio-only versions (mix_bed.py already copies). Measure it: row and column steps at multiples of 8 against the others, above the subtitle band; the source clips sit at 1.03-1.05.",
+   "rule": "Never build a new version of the cut by re-encoding the previous version's whole file: every pass strengthens the 8x8 block edges, which show as faint horizontal lines across smooth walls, sky and skin once the 480p picture is enlarged. Keep one lossless master of the picture (libx264 -qp 0) and make every picture change on it. Encode the review copy from the master once, with -crf 15 -preset slow -x264-params deblock=1,1. That kept the edges at the master's level (1.043 against 1.040) at the same sharpness and bitrate; crf 12 or 10 made them stronger (1.084, 1.087). Copy the video stream in audio-only versions (mix_bed.py already copies). Measure it: row and column steps at multiples of 8 against the others, above the subtitle band; the source clips sit at 1.03-1.05.",
    "why": "The editor asked whether the horizontal lines across the picture were their screen. They were not: about 10 full re-encodes since v16 had made the block edges about 10 percent stronger.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
     "C20_LEITER_DE"
    ],
@@ -13754,7 +13760,20 @@
      "date": "2026-12-21",
      "ad": "C20_LEITER_DE",
      "text": "C20 v1-v13 (cut assembled fresh from the clips): 1.04-1.05. v16 1.056, v19 1.076, v22 1.090, v25 1.112, v28 1.135, v31 1.146 rows / 1.123 columns; clips/B07 1.029, raw/B07_t1 1.051. idet: progressive. No fixed full-width line apart from the subtitles."
+    },
+    {
+     "date": "2026-12-21",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v32: the picture edits v17-v31 were replayed from v16 with -qp 0 intermediates (tmp/hq/replay.py: 11 steps, each checked against the original version; every frame of the master within 2.4 levels of v31), then encoded once. Block edges: v31 1.146/1.123 rows/columns, lossless master 1.056/1.049, v32 encoded with deblock 1,1. The mix is sample-identical to v31's."
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "C20_LEITER_DE",
+     "text": "editor: Črte so izginile (v32, after 'kaj je normalno da ima video neke črte vodoravno čez celo?')"
     }
+   ],
+   "history": [
+    "Never build a new version of the cut by re-encoding the previous version's whole file: every pass at libx264 crf 15 strengthens the 8x8 block edges, which show as faint horizontal lines across smooth walls, sky and skin once the 480p picture is enlarged. Keep one lossless master of the picture (libx264 -qp 0 or FFV1) and make every picture change on it. Encode the review copy from the master once, and copy the video stream in audio-only versions (mix_bed.py already copies). Measure it: row and column steps at multiples of 8 against the others, above the subtitle band; the source clips sit at 1.03-1.05."
    ]
   },
   {
@@ -13782,6 +13801,25 @@
    ],
    "history": [
     "Give a 4 s insert at most three hand actions; a preparation with five (scoop, tip, lift the jug, pour, set it down, stir, lay the scoop down) needs 5 s or two inserts with a cut between them."
+   ]
+  },
+  {
+   "id": 530,
+   "stage": "qa",
+   "rule": "When a speaker's shot after a rise (standing up from a chair) comes out too high for 1:1, keep the rise and regenerate only the standing part: a one-shot patch of the person standing in the close setup of the same place (HEADROOM block, the line as Audio 1), cut on the action from the old shot when the person is about two thirds up (eyes still inside 1:1), the patch taken from about 1 s before the first word to 0.5 s after the last, and the rest of the old clip kept after it. Measure the eyes of the whole new clip with the 1:1 check afterwards.",
+   "why": "Regenerating the whole clip risks the shots that were right (here the hit 'I know.' and his reaction); a patch of the standing part alone costs the line's seconds only, and the cut on the rise hides the change of setup.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-21",
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN L05d (2026-12-21): F (the rise and line 29) had his eyes at 20 percent; L05dp_t1, 6 s, 63.3 credits, eyes 25 to 27 percent, first word at 1.96 s with Audio 1 at 0.8 s; spliced L05d_t1 frames 0-24 + L05dp_t1 23-95 + L05d_t1 95-289 (tmp/splice_L05d.py): crop_check 1:1 PASS, speech and voice OK, sync 0 ms in the scene."
+    }
    ]
   }
  ]

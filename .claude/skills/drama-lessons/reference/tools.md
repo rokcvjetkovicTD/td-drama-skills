@@ -439,6 +439,13 @@ Rules live in SKILL.md, not here.
   USD a minute) goes into report.md with its minutes and one line to the editor [L289]
 
 ## ffmpeg and shell
+- Generation loss (L528): a picture change goes onto a lossless master (libx264 -qp 0, about 1.35 GB for 9 min at
+  480x854). The review copy is encoded from the master once, with `-crf 15 -preset slow -x264-params deblock=1,1`.
+- Undoing generation loss after the fact (C20 v32): replay every picture build from the last clean version, in copies
+  of the scripts with -qp 0 in place of every -crf and out_hq/ paths (C20: the replay script in tmp/hq of the ad folder). Back up
+  the side files they rewrite (voices, chapters, specs, ASS) and restore them afterwards. Check each step against the
+  original version (frame count, sampled mean difference under 6 levels). Then put the approved voice under the picture
+  again. Eleven steps took 66 minutes.
 - A script that imports drama-ad's common.py prints its own docstring and exits with status 1 when it runs without
   arguments: give a plan run an argument (--plan) and never chain a no-argument run with && before a paid --go (C20_GIFTTAG_EN
   2026-12-21: the music's --go after it never started)
