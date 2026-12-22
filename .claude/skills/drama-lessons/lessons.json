@@ -1,5 +1,5 @@
 {
- "next_id": 543,
+ "next_id": 548,
  "lessons": [
   {
    "id": 1,
@@ -14133,6 +14133,101 @@
   },
   {
    "id": 542,
+   "stage": "scenes",
+   "rule": "Plan every clip join and every cut by who is on screen and from which side, not by the setup letter: two setups of the same single person at the same size from nearly the same direction (under 30 degrees) are a jump cut, at a join and inside a clip (scene_check.py pre now warns). When a listener's push ends a clip, open the next clip on the other person, or put the push into a pause of the speaker's line as a reaction of at most 0.7 s. A join already made is fixed free in the edit: end the clip on the other person and lay up to 0.7 s of the cut reaction into the speaker's pause, picture only, so the sound and its sync stay.",
+   "why": "In C20 S26 ended on Emma's E push (MCU, 85 mm) and S27 opened on Emma's C MCU (135 mm), 3 degrees apart; scene_check compared only the letters, and the editor stopped at the join: 'prehod med kadroma preoster, preskok zmoti ogled'.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S26 v1e (2026-12-22): S26 ends on Sarah's F, E frames 364-378 laid after 'flatter' (10.75-11.375 s), 16.04 -> 13.83 s, sync +0 ms; the cuts with a size step (S27 F MS -> S28 B MCU of Sarah, S26 B -> F) were not flagged"
+    }
+   ]
+  },
+  {
+   "id": 543,
+   "stage": "workflow",
+   "rule": "A task that reuses an existing video (an intros-only iteration of a live ad) gets a body check at stage 0, before any planning: td_task carries only the Atria reference, so find the old final on the shared drive (search the title for '<pack>_S<n>'; folder [creative] Packs Coffee 2.0 / Pack <n> / <market>), check that it exists in the task's market language and whether its captions are burned in, and tell the editor what is missing.",
+   "why": "New intros would be planned and paid for a body that cannot be joined: a body spoken in another language, or with another language's captions burned in, is not reusable for the market.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_EN"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_DUBAI_EN",
+     "text": "C20_DUBAI_EN stage 0, 2026-12-22: t_nico2qwf (UK, three new intros for the live P24.5 S6). The only finals of P24.5 S6 are DE and NL (shared drive, uploaded 2026-10-31 by another editor; Pack 24.5 has no UK folder); the Atria reference is the DE master with burned German captions. Editor: 'gledam po CC in ne vidim ne videa ne linka do drive'."
+    }
+   ]
+  },
+  {
+   "id": 544,
+   "stage": "qa",
+   "rule": "Before a final goes out, run caps_check.py on it: every word heard needs a caption on screen while it is spoken, and every caption sits inside the 1:1 zone. HappyWan sometimes says a phrase twice or adds one; subs.py captions only the script's own occurrence, and it lets a caption leave before a product name or a long compound ends. A phrase said twice gets its own caption on its first occurrence; a caption that starts late or leaves early is retimed; both with caps_reburn.py (one burn on the clean picture, the other rows pixel-identical). The captions are read from the pixels: logs/<clip>_subs.log is overwritten by any later re-finish.",
+   "why": "The speech gate compares words with the scene audio and does not look at what is on screen; a reviewer does.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE, Command Center rejection of 2026-12-22 at 3:53: Sabine says 'Genau hier' twice in S10, only the second had a caption. The same check found three more: 'Maria?' captioned 0.45 s after the word (S04), 'Coffee 2.0' captions leaving a second before the name ends (S11, S23a), and '-Garantie' (S23b)."
+    }
+   ]
+  },
+  {
+   "id": 545,
+   "stage": "scenes",
+   "rule": "Each shot is used once in an ad, product shots too: when a clip needs two product inserts (the product named, later the offer), write them as two different shots: another side and background, another camera move (a slide, then a push-in) and where the words allow another content (the pouch and the cup; then the pouch with the three gifts). Never the same SETUP row twice in one clip, and before sending compare every pair of shots of the final (near-identical frames) for a repeat.",
+   "why": "Two rows with the same setup come back as the same picture with the same move; the reviewer reads it as one shot used twice.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE, Command Center rejection of 2026-12-22 at 7:01 and 7:26: S23's two inserts of the pouch and the steaming cup were both written as SETUP B with a slide to the right ('the same moving product shot is used twice; the second repeats the original camera movement')."
+    }
+   ]
+  },
+  {
+   "id": 546,
+   "stage": "workflow",
+   "rule": "When Command Center shows a video as rejected, read the reason from td_task: task.rejectReason and task.lastRejected (who, when, each point with its time range and the fix asked for). Fix exactly those points, then check the whole final for the same kind of fault before it goes back (the reviewer asks for that). td_task.preSubmit lists the picture rules every final is sent with (pictureCheck: a frame of every shot looked at for each rule, the findings shown to the editor first).",
+   "why": "The reason is not in the start text in full and not in the chat; guessing the fault costs a round.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_TRAKTOR_DE"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_TRAKTOR_DE",
+     "text": "C20_TRAKTOR_DE 2026-12-22: 'preveri razlog zavrnitve v CC in popravi kar je zahtevano'; the task record carried rejectReason (two points with times and the fix for each) and a new preSubmit block."
+    }
+   ]
+  },
+  {
+   "id": 547,
    "stage": "script",
    "rule": "At stage 1, map every time marker of the script (six weeks to the dinner, 'Call me in 8 weeks', a call eight weeks later) to a look stage of the transforming lead, and keep the final after for the last marker. When the script shows the result before the product is named and explained, and then promises more time, the scenes before that promise get a clearly better but not final look (between mid and after), and the order is shown to the editor at stage 1 with the question whether the story reads.",
    "why": "The editor asked how the story could make sense: Sarah was already the final after picture at six weeks, and only then was the product explained and eight more weeks promised. The script has that order; the plan made it worse by putting the 10 out of 10 after sheet at the six-week mirror, so the eight weeks had nothing left to show.",
