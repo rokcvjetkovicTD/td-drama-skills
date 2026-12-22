@@ -1,5 +1,5 @@
 {
- "next_id": 534,
+ "next_id": 535,
  "lessons": [
   {
    "id": 1,
@@ -13666,7 +13666,7 @@
    "rule": "Give every wide setup with people at different depths its own still made from its Blender view (process.md 3); a 9:16 crop of the frontal master is only ever the plate behind a close single. Show the still beside its Blender view before the clip and compare where the floor in front of the furniture is: a still with no floor on the near side leaves the near person nowhere to stand.",
    "why": "The still's composition wins over LAYOUT, the setup line and the row: C20 S20's wide A used a crop of the frontal kitchen master (the island across the whole frame, the stools in front), and HappyWan stood Emma beside Sarah behind the island instead of on the near side, nearer the camera, as Blender camera A had her; the pouch, jug and scoop named on the island were gone too, because the still's island had only the trays.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -13681,6 +13681,11 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S20pA (2026-12-21): the 4 s wide regenerated from a still made from Blender camera A's own empty blockout (props moved to the S20 state) put Emma on the near side in the right foreground and kept the pouch, jug and scoop on the island; same prompt layout words as the failed pilot"
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S24 and S25 (2026-12-22): with the camera A still made from its own view, both wides kept Emma on the near side in the right foreground and Sarah behind the island, the pouch, carafe and scoop in place"
     }
    ]
   },
@@ -13714,7 +13719,7 @@
    "rule": "Check a new ambience bed's loudness after the 80 Hz high-pass before it goes into a review copy (finish_wan.sh now warns under -60 LUFS). For a quiet indoor room do not ask ElevenLabs again: build the bed from the clips' own background (Demucs two-stem no_vocals of tmp/iso/<clip>_src.wav, high-passed at 60 Hz, about +2 dB under the finished voice).",
    "why": "loudnorm gates out everything under -70 LUFS: C20's 'quiet kitchen' bed was -72 dBFS with 78 percent of it a 50 Hz hum, so the S20 review copy stayed 53 percent dead air; with the clip's own background it went to 1 percent, the scoop and stir sounds on their frames.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -13729,6 +13734,11 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN 2026-12-21: a second ElevenLabs kitchen bed (sfx/L03_kitchen_evening_v2.mp3, 'steady, clearly audible room tone ... fridge, wall clock, boiler') was again 98 percent under 100 Hz and -78 dBFS above 120 Hz, -70.0 LUFS after the high-pass"
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN L03 batch 1 (2026-12-22): sfx/L03_room_from_clips.wav, 17 quiet quarter-seconds of S20's own Demucs no_vocals, each levelled, looped with 60 ms crossfades to 32 s at -54 dBFS rms (50 ms levels -59 to -51): the S19-S25 review sequence went from 17 to 0 percent dead air"
     }
    ],
    "history": [
@@ -13910,6 +13920,25 @@
      "date": "2026-12-22",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN L06 (2026-12-22): stills B (75 mm two-shot), C and D (85 mm singles) came out as medium-wide corridor views with the lamp and the far door; crops of them (720x1280 at x 330, 440, 560) matched the views: the far doorway behind the two-shot, the open dining-room door behind James, the wall with a painting behind Sarah."
+    }
+   ]
+  },
+  {
+   "id": 534,
+   "stage": "prompts",
+   "rule": "In a reverse setup write each person's place by the room ('Sarah on the window side of the island, nearer the camera'), never with the LAYOUT words of the main setups ('behind the island, facing the camera'), and say it again in the row.",
+   "why": "Read from the reverse camera, 'behind the island, facing the camera' is the other side of the island: in C20 S19 the reverse wide R put Sarah on the dresser side, while her singles in the same clip show the window behind her.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S19_v1 (2026-12-22) 2.4-5.4 s, setup R against setups B and F"
     }
    ]
   }
