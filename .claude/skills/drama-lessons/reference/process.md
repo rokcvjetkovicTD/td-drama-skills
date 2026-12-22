@@ -17,6 +17,12 @@ Built on 7 Dec 2026 from the AI CC meeting of 4 Dec 2026 and the cost, source an
 - German drama scripts: about 130 spoken words per minute (1,272 words in lines.json is about 9 to 10 min).
 
 ## 2. Sources and downloads
+- Look in td_task first (seen 2026-12-22, C20_OMA_DE, a cloud session): `reference.download` fetches the reference
+  video through Command Center with plain curl (an Atria reference of 51 MB), `products` gives every product image
+  under its element name (PNG with a transparent background), `fileNames` the task's file name per intro (written to
+  project.json "final_name" and shown to the editor instead of asking for it) and `comfy.happywan.guide` the
+  HappyWan guide. The links last 24 hours: call td_task again for new ones. The lines below are for what td_task
+  does not carry.
 - Atria links (app.tryatria.com/ad/...) open without login: open the page in the built-in browser, press play, read
   the video element's src (cdn.tryatria.com/adfiles/<id>.mp4) and curl it to `ref/reference.mp4`.
 - Coffee 2.0 product images: Drive shared drive "Tasty Dose", folder "COFFEE 2.0 COFFEE" (COFFEE PACK.png), the
