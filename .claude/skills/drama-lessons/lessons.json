@@ -1,5 +1,5 @@
 {
- "next_id": 533,
+ "next_id": 534,
  "lessons": [
   {
    "id": 1,
@@ -13091,7 +13091,7 @@
    "rule": "A sting that marks a picture (a photo insert, a reveal) is placed from that picture's cut frames, with its audible part on the cut: a swell that rises for 1.2 s starts 1.2 s before the cut. It is never placed from a subtitle row. After every re-edit, check each sting against the picture it belongs to, and drop it if it can no longer sit on its picture.",
    "why": "After the C20 conversation was regenerated, the two swells were rebuilt from the new subtitle rows ('Leider bin das ich' start -0.6 s, 'ganz hinten' row end +0.1 s), and sting_swell is audible only from 1.2 to 2.0 s after its start. Both sounded after the shaking photo inserts had left the screen (0.6 s and 3 s after). The editor: 'po tem ko se slika že odmakne je nek zvočni učinek kratek ki se sproži, odstrani iz obeh primerov'.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_LEITER_DE"
    ],
@@ -13101,6 +13101,11 @@
      "date": "2026-12-21",
      "ad": "C20_LEITER_DE",
      "text": "C20 v19: both photo stings removed from the mix (post_v19.py). v18 and v19 differ only at 2:02.1-2:03.5 and 2:50.7-2:52.0."
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v33 and v35: the editor took out both swell stings that the v2 mix had placed from subtitle rows ('Deine Tochter' and 'nicht gefallen'): 'nepotreben zvočni efekt v ozadju'. Each was heard 1.4 s after its start, right after the next line ('Was?', and before 'Maria, was hast du?'). Still placed from rows in this ad: the three dark stings and the shimmer, which the editor has been asked about."
     }
    ]
   },
@@ -13522,7 +13527,7 @@
    "rule": "When one clip's voice switches between the dry take (voice-over, O21) and the clip's own Wan voice, put every switch in a pause where BOTH are silent, with 10 ms fades. Read the word times of the take and of the raw Wan audio (faster-whisper on each file); never time a switch from the subtitle rows. The Wan performance of the same line runs 0.3-0.7 s later than the take, so a switch timed from the Wan rows falls inside a word: one copy of the word is cut and the other comes through. After building, transcribe 1 s on each side of every switch. When this is found after the editor's Auphonic pass, patch only the switch: take the words from tmp/<clip>_dry.wav (the dry layer as it went into the cut), aligned to the cleaned voice by waveform correlation (0.97-0.99) and level-matched on the neighbouring cleaned words (1-2 dB), with 10 ms crossfades. Mute a doubled phrase with no lips under it in the pause it sits in.",
    "why": "A hard switch timed from the Wan-timed rows (post_v2 dry_vo: row start minus 0.25 s, row end plus 0.3 s) doubled or cut a word at all three switches in C20. The Auphonic pass kept them, and they reached the editor as a doubled 'offen' twice (v26, v27).",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_LEITER_DE"
    ],
@@ -13532,6 +13537,11 @@
      "date": "2026-12-21",
      "ad": "C20_LEITER_DE",
      "text": "C20 v28: B10 clip 13.59 'offen ... ffen' -> the take's own end of 'offen'; B11 6.52 'ich hätte ... ich hätte dich' -> the take's copy muted (Petra's lips say only the Wan one); B11 11.62 'In ...r vierten' -> the take's 'In der' put back. Whisper on the final mix: one word each."
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v34: the dry window of B11 (0 to 6.52 s) also covered Petra's on-screen 'Maria?' (O21: nothing is laid over a mouth). The take's word came 0.60 s before her lips, and the editor saw 'she is only surprised, but there is voice'. Free fix: the cleaned word and its breath moved 0.600 s as one piece into the following pause, so 'Ma' opens when her lips leave the M closure (face landmarks: closed 5.25-5.42 s, open from 5.46). Check every on-screen line inside a dry window against the lips."
     }
    ]
   },
@@ -13881,6 +13891,25 @@
      "date": "2026-12-22",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S20 v2 vs v3 (2026-12-22): send/C20_NEIGHBOUR_EN_L03_S20_old_vs_new.mp4 and _side.mp4"
+    }
+   ]
+  },
+  {
+   "id": 533,
+   "stage": "locations",
+   "rule": "For the plate behind a close single, generate only the wide setups' stills and cut each close plate from one of them: a 9:16 crop around what stands behind the person in the setup's Blender view, scaled up two times and softened (gblur about 2.5) for the 85 mm look. Seedream turned the tight 85 mm blockouts, which show mostly a flat wall or a doorway, into medium-wide views of the room anyway, so a separate paid still per close setup buys nothing a crop does not give.",
+   "why": "Each close still costs 10.76 credits and came back as a wide; the crop is free, matches the Blender view and is already soft (L524 allows a crop only behind a close single, never for a wide setup with people at different depths).",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-22",
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN L06 (2026-12-22): stills B (75 mm two-shot), C and D (85 mm singles) came out as medium-wide corridor views with the lamp and the far door; crops of them (720x1280 at x 330, 440, 560) matched the views: the far doorway behind the two-shot, the open dining-room door behind James, the wall with a painting behind Sarah."
     }
    ]
   }

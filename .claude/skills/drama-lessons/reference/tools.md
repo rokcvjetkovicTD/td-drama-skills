@@ -26,6 +26,13 @@ Rules live in SKILL.md, not here.
   the alignment so take_pitch.py still works [L342]
 - After every take run take_squeak.py takes/<name>.mp3:<line> ... --ref <a calm sample of the same voice>: it flags a
   whispered line (under 45 percent voiced), a squeak and a pitch over 20 percent from the ref [L393]
+- A pitch FAIL from take_squeak.py on a pleading man's line (154 Hz against his calm sample's 108) came from its tracker
+  counting breathy and strained frames: take_pitch.py measured the same line at 97 Hz, his usual. Check a pitch FAIL with
+  take_pitch.py before re-recording (C20_GIFTTAG_EN line 31, 2026-12-22)
+- ElevenLabs voice segments can end before a line's last syllable ('anniversary' ran past its mark into the next
+  speaker's segment): find each line's onset after the previous line's sound has ended, and its end back from the next
+  line's onset, keeping the word's own decay (at most 0.3 s, never the other speaker's next breath), then run
+  line_edges.py and Whisper on every file (C20_GIFTTAG_EN take N3134)
 - A squeak is 0.25 s or more of periodic sound above 300 Hz (man) or 400 Hz (woman); never judge it from a pitch
   tracker's peaks, which sit at the tracker's upper limit on breaths and whispers [L393]
 - Tags like 'panicked, desperate, under his breath' give a whispered line on eleven_v3; re-record with plain tags that
@@ -469,6 +476,9 @@ Rules live in SKILL.md, not here.
   at full CPU. Muted stretches carry noise at -90 dB; the bed still goes on top (R45) [L195]
 - Every ffmpeg call from a script gets -nostdin and a timeout; a build of minutes runs in the background with a
   notification, so one stuck step cannot freeze the chat [L195]
+- Cutting a line out of a take with -ss/-to after -i and an afade in the same call: the fade's start counts on the take's
+  clock, not the line's, so every later line came out silent (and Whisper then heard 'Thank you very much.'). Trim inside
+  the filter (atrim=start:end,asetpts=PTS-STARTPTS, then the fades) (C20_GIFTTAG_EN take N3134, 2026-12-22)
 - In a bash while-read loop over 'id first last' rows give every python or ffmpeg command < /dev/null (or ffmpeg
   -nostdin), or loop over a fixed list: a tool that reads stdin eats the next rows [L316]
 - Eaten rows arrive as cut ids ('02', '9p8ad') and checks read cov 0; ffmpeg takes a 'q' in eaten text as quit and
