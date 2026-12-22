@@ -377,6 +377,11 @@ Rules live in SKILL.md, not here.
   exists, lay the clip's own background under the finished voice: `python3 -m demucs --two-stems vocals -n htdemucs`
   on tmp/iso/<clip>_src.wav, its no_vocals.wav high-passed at 60 Hz, about +2 dB (C20 S20: dead air 53 -> 1 percent,
   the scoop and stir sounds on their frames) [L526]
+- finish_wan.sh now ends with own_sound.py: the review copy gets the clip's own sound back under the voice and the bed
+  (the Demucs no_vocals stem of tmp/iso/<clip>_src.wav, levelled to the raw clip's balance to the voice + 2 dB; a silent
+  clip its raw sound +2 dB), because the isolation keeps only the words (editor 2026-12-22, C20_GIFTTAG_EN dinner and
+  corridor: 'kaj si zakril vse ostale glasove prostorov in pustil samo glas?'). Integrated LUFS fell by up to 2 LU with
+  the steps and chairs in (the gate lets the louder non-speech blocks in): judge the seconds with speech, which stay
 - At a cut to another place it goes out over 0.5 s and comes back with the shot that returns. mix_bed.py's 'n dB under
   the voice' line then counts all layers: read the music alone from a run without them [L460]
 - Footsteps on a ladder or stairs are timed from the picture: track the vertical centre of the clothing (colour mask, 24

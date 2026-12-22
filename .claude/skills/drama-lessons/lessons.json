@@ -9670,7 +9670,7 @@
    "rule": "In a complicated action (a gift unwrapped, paper torn, a pack opened, a pour), the clip's original HappyWan sound comes first: voice isolation removes it from the voice track, so lay that segment back from the RAW clip wherever the moment is wordless (mapped through the edit's cut frames, 10 ms in, 0.25 s out, at the foreground level; check lag 0 ms against the raw envelope). Before any effect, check clip by clip which actions really lost their sound (play the finished clip or measure the isolated track at the action's moment): loud actions (a bench crack, a clap, a cup set down) often survive the isolation; soft ones (a door, slippers, a blanket) and everything finished as picture plus dry voice-over do not. The order of sources: the raw clip, then the team's drama-ad assets/sfx_library when the location type matches (its sound_and_edit.md: bedroom, kitchen, restaurant, shop), then drama-ad's el_sfx.py. Lay each hit by its own loud part (never by the file's start: an ElevenLabs effect can lead in for 0.2 to 0.9 s) on the picture's own moment, found on a sheet of every frame with burned-in times. Judge it inside the full cut, never in a one-clip review cut. Never add a whole effects pass to clips the editor has not named.",
    "why": "A clean voice over a silent picture of a door opening and a man walking reads as broken sound; the editor heard it at once.",
    "status": "confirmed",
-   "seen": 7,
+   "seen": 8,
    "ads": [
     "C20_TRAKTOR_DE",
     "C20_GIFTTAG_EN"
@@ -9716,6 +9716,11 @@
      "date": "2026-12-21",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN Act 1 v1 approved ('Potrdi prvo dejanje', 2026-12-21): the door and three stretches of steps laid back from the raw clips (S03a, S03e, S04a, S04b), mapped by frame matching to the edit; the raw living room stretches held model music, static and breathing, so the rooms came from the library and clean parts of generated takes."
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN dinner L05 and corridor L06 (2026-12-22): the review copies held only the isolated voice and one even house bed (finish_wan.sh), so the steps in the corridor (up to -30 dBFS in the raw), James's chair (-19 dBFS) and Sarah sitting down (-26 dBFS) were gone; the editor asked 'kaj si zakril vse ostale glasove prostorov in pustil samo glas?'. The Demucs no_vocals of each clip's own sound laid back under the voice brought them back with 0 ms sync and dead air 1 percent; finish_wan.sh now does it for every clip (own_sound.py)."
     }
    ],
    "history": [
