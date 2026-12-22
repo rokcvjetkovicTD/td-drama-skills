@@ -282,6 +282,9 @@ def clip(cid, raw, final=None):
     r = subprocess.run([sys.executable, os.path.join(HERE, "speech_natural.py"), cid, raw, final], capture_output=True, text=True)
     out = [x for x in r.stdout.splitlines() if x.strip()]
     print("\n".join(out[-12:]))
+    if r.returncode != 0 or not out:   # a crash or no output is not a pass (C20 L07: no first/last in plan.json, 2026-12-22)
+        err = (r.stderr.strip().splitlines() or ["no output"])[-1][:160]
+        W("speech", f"{cid}: speech_natural.py did not run through ({err}): naturalness NOT checked")
     if any(x.endswith(": LISTEN") for x in out):
         W("speech", f"{cid}: speech_natural.py says LISTEN: play the flagged lines to the editor beside their takes")
     rev = f"out/{cid}_review.mp4"
