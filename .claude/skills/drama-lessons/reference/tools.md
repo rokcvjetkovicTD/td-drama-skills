@@ -126,6 +126,14 @@ Rules live in SKILL.md, not here.
   96 kHz AAC: scene_check.py seq then played every later clip 58 ms ahead of its picture. Finish it again: the script
   now rebuilds the time stamps (asetpts) and writes 48 kHz. Look for the jump with ffprobe frame=pts_time,nb_samples
   (C20_GIFTTAG_EN L05a)
+- Before re-finishing a clip the editor has seen, copy its out/<clip>_review.mp4 aside (finish_wan.sh overwrites it).
+  After the fix, `scripts/old_vs_new.py <old review> <new review> <send folder>/<AD>_<clip>` writes the old and the new
+  one after the other with OLD and NEW labels, and side by side with the new one's sound, the shorter one held on its
+  last frame (editor, C20_NEIGHBOUR_EN S20, 2026-12-22) [L532]
+- A new shot laid into a finished clip with its own length (S20 v3: two calm inserts of 3 and 4 s for a rushed 3.4 s
+  one) changes the clip's sound too: build the new raw from the old raw's sound up to the cut, the new shots' own sound
+  (foley, levelled to the raw's room tone) with the off-screen line laid in from the Demucs vocals of the old raw, and
+  the old raw's sound from the next shot on, so every on-screen line stays on its lips; then finish_wan.sh on it
 
 ## Voice-over: picture_fit.py --vo and vo_block.py
 - picture_fit.py --vo lays the take on a clip with no mouth on screen (R27) and takes each line from its spoken words
@@ -396,6 +404,14 @@ Rules live in SKILL.md, not here.
   music and rooms are wide (process.md 7, Levels, Stereo). For a stereo mix lay the voice as dual mono and the music and
   room tones in their own stereo (C20_GIFTTAG_EN kitchen-to-mirror v2 measured an L/R correlation of 1.00 for every
   layer, the benchmark's rest 0.17)
+- Taking one sting out while the rest of the sound stays exactly as approved (C20 v33: the swell after 'Was?'):
+  1. Run mix_bed.py again without that sting, the picture copied as before.
+  2. Write the final file with PyAV: every video and audio packet from the approved file, and only the audio packets
+     around the sting from the new mix, each with its own pts. The first audio packet has pts -1024 (encoder priming),
+     so going through ADTS loses it and the sound plays 23 ms late.
+  3. Check the packets, not the decoded samples. The native AAC encoder's noise substitution (PNS) draws random noise
+     in the decoder, so after any changed packet the samples differ in the 5-22 kHz noise bands, 32 dB under the
+     sound and 2 percent of the time, even where every packet is identical.
 
 ## Measuring a reference's sound (or our own mix)
 - Stems: `python3 -I -m demucs -n htdemucs -o <dir> <wav>` (about 2 min for 3 min of audio on 4 cores); the rest is
