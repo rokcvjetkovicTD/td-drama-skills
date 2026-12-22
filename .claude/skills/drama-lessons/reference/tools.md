@@ -153,6 +153,9 @@ Rules live in SKILL.md, not here.
   that the voice fills the picture, lay it again with --lead=0.1 --gap=0.12 (defaults 0.3, 0.25) [L388]
 - vo_block.py tmp/vo_edl.json builds a narrator block: silent shots cut frame-exact to the dry take's length, the take
   alone as sound, TV subtitles from the take's character times (takes/VO.json) [L375]
+- A person shot under a voice-over keeps its lips closed: measure the lip gap / face height with face landmarks over the
+  whole shot (closed about 0.01 or less, speech about 0.06). Pick a replacement from `scripts/usage_map.py <master>
+  --skip A-B`, never from memory: it lists the stretches of every raw clip that are not in the cut yet [L536]
 - finish_clip.sh's TV treatment puts a room on every voice, voice-over included. A dry narrator (R27) comes from
   vo_block.py: high-pass 70 Hz, +1.5 dB at 3 kHz, light compression, -16 LUFS [L275]
 
