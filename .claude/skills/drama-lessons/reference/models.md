@@ -118,6 +118,9 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   0.5 to 3.0 s (L07g 0.7 s early, L07f 1.8 s late, the mean about 0.6 s late); a speaker's part placed 7.5 s in after a
   cut came 0.8 s early (L07d), and a line written after an action in its row ('picks up her phone ... taps it once')
   came 2.5 s late (L07i, 51). With 2.5 to 3 s after the last placed word every end beat survived.
+- Measured on C20_GIFTTAG_EN L04c (2026-12-23): a 22.4 s take with its pauses cut to 0.2 to 0.45 s (17.7 s, no word touched)
+  kept that rhythm on screen: each phrase 0.3 to 0.7 s later than placed, the last word 0.9 s early, five cuts within
+  0.05 s of the storyboard, six shots in 24 s. Tighten the take, not the clip, to get a faster scene.
 - A pause inside a line grows by about 1.2 s (0.7 s in Audio 1 came out as 1.5 to 2.5 s): cut it to about 0.7 s in
   Audio 1 when about 2 s is wanted on screen. [L424]
 - A row with no face in frame (an insert) absorbs the drift. A reaction row squeezed into a 0.7 s gap is overrun by the

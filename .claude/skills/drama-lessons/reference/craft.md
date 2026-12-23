@@ -104,6 +104,10 @@ with few buyers means check the hold; record the change and the new number as a 
   visibly younger, less puffy face (eyes open, jaw and chin showing) and a slightly slimmer figure, the after still a
   shock; an edit of the before sheet barely moves the face (editor 2026-12-18, L341). Never thin everywhere with the
   stomach unchanged (it read as pregnant, L93). Option the editor may pick (L63): after a more glamorous redo, the earlier softer after becomes the mid.
+  A second step between mid and after (the script shows a result and promises more time, L547) is the same recipe one
+  stage on: the mid face crop as identity, the after face crop as direction, "only half of the way there, exactly in the
+  middle", the figure given as a dress size against both; HappyWan keeps it when the character line says the same full,
+  soft build "exactly as on her sheet in every shot" (approved, C20_GIFTTAG_EN 2026-12-23, 0.059 USD on the first take).
 - Wardrobe by story day (editor, L126): every new day of the story and every special activity (sport, sleep, party,
   cooking) gets its own outfit variant; scenes of the same day without one keep the outfit. Write the wardrobe table
   (day, clips, outfit per character) at stage 1 and make all variants at stage 2, before any clip, for every
