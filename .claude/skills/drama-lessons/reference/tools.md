@@ -538,6 +538,10 @@ Rules live in SKILL.md, not here.
 - When a cut is frozen or a clip approved, copy tmp/<clip>_TV.mp4 trimmed like the clip to clips_clean/<clip>.mp4 and
   keep its .ass: the recipe needs them, and a re-finish overwrites the _TV file [L390]
 
+- Before a final goes out, `scripts/repeat_check.py <video>` (30 s for 9 min) lists footage shown twice, frozen and
+  black frames. On C20 v38 it named every replayed scene shot the CC reviewer had listed, at the same times; v39 came
+  back with none. A still with a push-in over it is not caught: look at the last shot (C20, 2026-12-23) [L561, L562]
+
 ## report.md and costs: router.py report, td_aicc_cost
 - router.py report rewrites report.md from scratch: keep the ad's own report in ad_report.md and append it after the
   LAST router.py report; after any later run, append it again [L409]
