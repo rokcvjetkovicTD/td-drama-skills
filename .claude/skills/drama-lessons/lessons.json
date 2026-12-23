@@ -1,5 +1,5 @@
 {
- "next_id": 554,
+ "next_id": 556,
  "lessons": [
   {
    "id": 1,
@@ -14278,7 +14278,7 @@
   {
    "id": 547,
    "stage": "script",
-   "rule": "At stage 1, map every time marker of the script (six weeks to the dinner, 'Call me in 8 weeks', a call eight weeks later) to a look stage of the transforming lead, and keep the final after for the last marker. When the script shows the result before the product is named and explained, and then promises more time, the scenes before that promise get a clearly better but not final look (between mid and after), and the order is shown to the editor at stage 1 with the question whether the story reads.",
+   "rule": "At stage 1, map every time marker of the script to the look the brief gives for it, in the brief's own words, and write down what is still new at each later marker (C20_GIFTTAG_EN: after six weeks 'glowing, elegant, very attractive', after eight weeks 'even more confident', so the eight weeks pay off in her life and in the husband's face, not in a slimmer body). Read the brief's character lines again before telling the editor that a look came too early.",
    "why": "The editor asked how the story could make sense: Sarah was already the final after picture at six weeks, and only then was the product explained and eight more weeks promised. The script has that order; the plan made it worse by putting the 10 out of 10 after sheet at the six-week mirror, so the eight weeks had nothing left to show.",
    "status": "candidate",
    "seen": 1,
@@ -14292,6 +14292,9 @@
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-22, after rough cut v3: lines 20-22 (six weeks to the dinner, the dress closes), 23-30 (the dinner), 43-46 (the explanation, 'Call me in 8 weeks'), the call ('I told you. Eight weeks.'); plan.json characters: after from L04b to L09."
     }
+   ],
+   "history": [
+    "At stage 1, map every time marker of the script (six weeks to the dinner, 'Call me in 8 weeks', a call eight weeks later) to a look stage of the transforming lead, and keep the final after for the last marker. When the script shows the result before the product is named and explained, and then promises more time, the scenes before that promise get a clearly better but not final look (between mid and after), and the order is shown to the editor at stage 1 with the question whether the story reads."
    ]
   },
   {
@@ -14318,10 +14321,11 @@
    "stage": "script",
    "rule": "At stage 1 read the reviewer's rules the task carries (td_task creativeRoles: PRED for the picture, CS for spoken and written words) next to product_and_policy.md 4, and put every rule the script or the brief touches into the flags with its show-instead option: obesity as mockery, before and after bodies, a tape measure on the body, profanity (rejected also when masked).",
    "why": "The reviewer rejects by these rules, and they are stricter in places than our Meta table; a staging planned against them is paid for and then sent back.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_OMA_DE"
+    "C20_OMA_DE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-22",
    "evidence": [
@@ -14329,6 +14333,11 @@
      "date": "2026-12-22",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE stage 1, 2026-12-22 (t_r9pgssfm): the CS rule 'Psovke' rejects profanity also masked while lines 1, 8 and 17 carry three swear words; PRED 'Debelost kot posmeh' decided how line 20 ('Dieser Bauch') is framed; 'Pred / po' decided the default for the friend's phone photo; 'Tehtnica, meter' took the tape measure away from the dressmaker."
+    },
+    {
+     "date": "2026-12-23",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "UK: the task's creativeRoles forbid the word 'free' in any form (line 69 'Three free gifts' must be 'Three gifts'), and list an insult of a bigger body as contextual (line 14 'Before the belly.'); neither was in stage1_flags.md, found only at stage 8."
     }
    ]
   },
@@ -14405,6 +14414,44 @@
      "date": "2026-12-22",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S05 -> S06, rough cut v1 1:20 (editor 2026-12-22: 'prehod je preveč sunkovit ... naj se soseda v ozadju odpravi v hišo, medtem ko Marija začne hodit proti njej'); fixed with one 5 s silent shot from the same camera (S05x, 52.75 credits), opening exactly on the old shot's first frame, S06 unchanged"
+    }
+   ]
+  },
+  {
+   "id": 554,
+   "stage": "script",
+   "rule": "Find the scene that answers the story's last open question (will she take him back?) and keep the product's explanation before it. When a script explains the product after that answer, propose to the editor to move the explanation ahead of the last decision, every word untouched (the order is the scriptwriter's to confirm), and show it as a free test cut from finished clips before any generation.",
+   "why": "After the answer the viewer has nothing left to wait for: in C20_GIFTTAG_EN 'Tomorrow. You're gone.' came at 52 percent and a 3-minute kitchen explanation followed. With the kitchen first it comes at about 75 percent, she decides because of what she has just learned, and his '26 years, Sarah' is answered at once by 'Twenty-six years of marriage ...'.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-23",
+   "evidence": [
+    {
+     "date": "2026-12-23",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "Editor 2026-12-22: 'kako lahko ima ta zgodba smisel? ... sele proti koncu je obrazlozeno kaj je produkt'; 2026-12-23: 'drama mora biti drama kot so ostale ... mocen hold rate'. Test: out/C20_GIFTTAG_EN_vecer_preizkus.mp4."
+    }
+   ]
+  },
+  {
+   "id": 555,
+   "stage": "scenes",
+   "rule": "When the brief says to follow an original video, compare each finished scene with it before the next one is generated: the second at which each line falls, the number of shots, the median and the longest shot (ref/transcript.json and ref/shots.json against the cut). A preflight 'rhythm' warning is answered in the prompt (closer setups, a silent listener's row every 6 to 8 s, the picture for each thought), never waved through because 'the edit will break it up': an edit can only cut to pictures that exist.",
+   "why": "The C20_GIFTTAG_EN kitchen was generated with one-takes of 17 to 28 s although preflight called them ping-pong; it has 24 shots, median 6.0 s, longest 26.2 s, against 54 shots, 2.7 s and 5.5 s in the original for the same words, and only one usable silent listening shot (2.3 s) to cut to.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-23",
+   "evidence": [
+    {
+     "date": "2026-12-23",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-23: to the end of the kitchen 511 s against 376 s; the affair confessed at 24 s against 16 s; the first act over at 131 s against 75 s."
     }
    ]
   }
