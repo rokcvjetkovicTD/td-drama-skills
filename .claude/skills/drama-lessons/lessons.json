@@ -1,5 +1,5 @@
 {
- "next_id": 554,
+ "next_id": 555,
  "lessons": [
   {
    "id": 1,
@@ -14405,6 +14405,25 @@
      "date": "2026-12-22",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S05 -> S06, rough cut v1 1:20 (editor 2026-12-22: 'prehod je preveč sunkovit ... naj se soseda v ozadju odpravi v hišo, medtem ko Marija začne hodit proti njej'); fixed with one 5 s silent shot from the same camera (S05x, 52.75 credits), opening exactly on the old shot's first frame, S06 unchanged"
+    }
+   ]
+  },
+  {
+   "id": 554,
+   "stage": "voices",
+   "rule": "A library preview's pitch does not carry into the eleven_v3 takes: judge the pitch gap between characters who share scenes from each voice's first takes, not from the previews. Before the full set is recorded, record the first line of every newly cast voice, measure it with take_pitch.py and compare the characters who share a scene; a pair closer than about 15 percent goes back to the editor with both takes to hear.",
+   "why": "Pitch separation is the reason a lower voice is cast beside the lead (R14); a preview read in another model and mood sat 23 percent higher than the same voice in the ad's takes, so the planned gap had almost gone.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-23",
+   "evidence": [
+    {
+     "date": "2026-12-23",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE, 2026-12-23, 79 takes: Louisa (lead) preview 198 Hz, median of her 34 takes 153 Hz (-23 percent), so she sits 8 percent above Tanja (friend, preview 136, takes 142) instead of 45 percent; Barbel preview 142, take 204 Hz (+44 percent); Tatjana +19, Miri +18; the other eight voices within 11 percent"
     }
    ]
   }

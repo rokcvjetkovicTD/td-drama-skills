@@ -82,6 +82,11 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
   Why: Seedream draws a handle on 'a plain glass jug ... without a handle' whatever the words say: in C20 the kitchen master edit and then the new still from camera A both came with a handled glass pitcher next to where the silver cup stands, which breaks the handle rule and invites a handle on the cup.  
   Seen 2x (C20_NEIGHBOUR_EN); last: C20_NEIGHBOUR_EN S20pD2 (2026-12-22): HappyWan drew a glass jug with a handle, held by it while pouring (0.9-2.0 s), from 'a plain glass jug of clear, colourless warm water, transparent like tap water, straight-sided and without a handle'; S20pD with the same words had none
 
+## Voices
+- [L554] *Candidate*: A library preview's pitch does not carry into the eleven_v3 takes: judge the pitch gap between characters who share scenes from each voice's first takes, not from the previews. Before the full set is recorded, record the first line of every newly cast voice, measure it with take_pitch.py and compare the characters who share a scene; a pair closer than about 15 percent goes back to the editor with both takes to hear.  
+  Why: Pitch separation is the reason a lower voice is cast beside the lead (R14); a preview read in another model and mood sat 23 percent higher than the same voice in the ad's takes, so the planned gap had almost gone.  
+  Seen 1x (C20_OMA_DE); last: C20_OMA_DE, 2026-12-23, 79 takes: Louisa (lead) preview 198 Hz, median of her 34 takes 153 Hz (-23 percent), so she sits 8 percent above Tanja (friend, preview 136, takes 142) instead of 45 percent; Barbel preview 142, take 204 Hz (+44 percent); Tatjana +19, Miri +18; the other eight voices within 11 percent
+
 ## Dialogue takes
 - [L61] *Candidate*: In 'spoken' (never in 'text'), write hard words the way they are said and stress the key word: 'Kordyzeps', 'Reischi', 'Pilz-Kaffee' (hyphen, after a pause when it follows the brand), and capitals for a word that carries the meaning ('Du starrst SIE ... an'). Check the result with an isolated transcription of a tight window around the word; a wide window lets the recogniser drift ('eines' for 'deines').  
   Why: ElevenLabs v3 read 'Cordyceps' and 'Reishi' with English sounds, 'Pilzkaffee' right after 'Coffee Two Point Oh' as 'Pits Coffee', and 'sie' so it was heard as 'dich'.  
