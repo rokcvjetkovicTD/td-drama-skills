@@ -1,5 +1,5 @@
 {
- "next_id": 565,
+ "next_id": 567,
  "lessons": [
   {
    "id": 1,
@@ -14534,10 +14534,10 @@
   {
    "id": 559,
    "stage": "edit",
-   "rule": "Before a patch clip is laid in at a cut the model made inside a clip, transcribe 1 s on each side of that cut in the original take: the line before it often runs on over the next shot (an L-cut), and the patch's picture and voice then cut its last words off. Let the line finish first: keep the original's next frames, the listener with closed lips, under its last words, and start the patch after them. Take the missing words from the cleaned voice as it was before the patch was laid (cross-correlate; the same voice matches to 1.000).",
+   "rule": "Before a patch clip is laid in at a cut the model made inside a clip, transcribe 1 s on each side of that cut in the original take: the line before it often runs on over the next shot (an L-cut), and the patch's own voice then cuts its last words off. Let the line finish over the patch's first frames when the speaker is hardly seen or smiles there, and start the patch's laughter after the words. Before the original's next frames are used instead, read why the patch was made: they can be the very fault it removed (C20: the neighbour in the wife's place). Take the missing words from the cleaned voice as it was before the patch was laid (cross-correlate; the same voice matches to 1.000).",
    "why": "A sentence cut off in the middle of its last word is heard at once, and the caption still shows the whole sentence.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_LEITER_DE"
    ],
@@ -14547,7 +14547,15 @@
      "date": "2026-12-23",
      "ad": "C20_LEITER_DE",
      "text": "C20 v38 8:07.7: B13_p2 was laid at B13's own cut (frame 492) while Thomas said 'geheiratet habe'; it became 'geheirat' and laughter, and CC rejected it. v39: B13 492-510 (Sabine listening) carry '-ratet habe.' from tmp/voice_v13.wav, B13_p2 starts 16 frames later."
+    },
+    {
+     "date": "2026-12-23",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v39: '-ratet habe.' from voice_v13 runs over B13_p2 frames 10-26, where Thomas smiles at the left edge; the second laugh follows the sentence. B13 492-510 (Sabine beside him) were built in first and taken out: the editor had reported exactly that shot in v14."
     }
+   ],
+   "history": [
+    "Before a patch clip is laid in at a cut the model made inside a clip, transcribe 1 s on each side of that cut in the original take: the line before it often runs on over the next shot (an L-cut), and the patch's picture and voice then cut its last words off. Let the line finish first: keep the original's next frames, the listener with closed lips, under its last words, and start the patch after them. Take the missing words from the cleaned voice as it was before the patch was laid (cross-correlate; the same voice matches to 1.000)."
    ]
   },
   {
@@ -14555,7 +14563,7 @@
    "stage": "voices",
    "rule": "An ElevenLabs take can say its last words again after the real end of the text, or end on a stray sound. A take laid whole carries that tail into the cut. End every take at the last character's end time from its alignment json plus the natural decay, and transcribe anything after it; mute the rest at the quietest point behind the last word.",
    "why": "The tail is heard as a last word that is cut off when the video ends inside it.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_LEITER_DE"
@@ -14566,6 +14574,11 @@
      "date": "2026-12-23",
      "ad": "C20_LEITER_DE",
      "text": "C20 closing voice-over T08_VO: the text ends at 48.56 s, then 'die Leiter runtergekommen' comes again to 49.86 s. The video ended inside the repeat, and CC wrote 'the export ends during Maria's final spoken word'. v39: muted from the quiet point 0.07 s after the line; the line ends whole with 1.2 s after it."
+    },
+    {
+     "date": "2026-12-23",
+     "ad": "",
+     "text": "retired: wrong: there was no repeat; the alignment json was 1.3 s early (see the new lesson on alignment times)"
     }
    ]
   },
@@ -14642,6 +14655,44 @@
      "date": "2026-12-23",
      "ad": "C20_GIFTTAG_EN",
      "text": "images/sheet_Sarah_sixweeks_t1.png against sheets/Sarah_sixweeks.png, 2026-12-23, 0.059 USD."
+    }
+   ]
+  },
+  {
+   "id": 565,
+   "stage": "voices",
+   "rule": "The alignment json of an ElevenLabs take can run ahead of its own sound, more towards the end. Never decide from the json where a line ends, that words repeat, or what may be muted: transcribe the last 5 s of the take itself and look for the word there. A voice-over block runs to the end of the last word in the sound plus about 1 s; before anything is muted, transcribe the result and check that every script word is still there.",
+   "why": "A block cut at the json's times loses the end of the last word, and a wrong 'repeat' would have removed half a sentence.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-23",
+   "evidence": [
+    {
+     "date": "2026-12-23",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 T08_VO: the json ends 'runtergekommen' at 48.56 s, the sound at 49.94 s. v38 stopped at 49.79 s, inside the last syllable (CC rejection of video 15); I then took the real ending for a repeat and muted it, which only the transcript of the new voice showed."
+    }
+   ]
+  },
+  {
+   "id": 566,
+   "stage": "workflow",
+   "rule": "Before unused or older footage goes back into a cut, search the chat and the prompts for why it was left out: a take that was replaced is often one the editor rejected. scripts/usage_map.py shows only that it is unused, not why.",
+   "why": "A rejected shot that comes back costs the editor the same note twice.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-23",
+   "evidence": [
+    {
+     "date": "2026-12-23",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v39: the unused mirror take Y1_t1 fitted the line and had closed lips, but the editor had rejected it in v14 (blue light, fingers under the eyes); B13's frames after 492 were the shot the patch B13_p2 had replaced."
     }
    ]
   }
