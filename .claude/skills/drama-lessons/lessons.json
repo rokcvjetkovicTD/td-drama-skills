@@ -14278,9 +14278,9 @@
   {
    "id": 547,
    "stage": "script",
-   "rule": "At stage 1, map every time marker of the script to the look the brief gives for it, in the brief's own words, and write down what is still new at each later marker (C20_GIFTTAG_EN: after six weeks 'glowing, elegant, very attractive', after eight weeks 'even more confident', so the eight weeks pay off in her life and in the husband's face, not in a slimmer body). Read the brief's character lines again before telling the editor that a look came too early.",
+   "rule": "At stage 1, map every time marker of the script to one look stage of the transforming lead and keep the final after for the last marker. When the script shows a result and then promises more time (C20_GIFTTAG_EN: six weeks, then 'Call me in 8 weeks'), the scenes before the promise get their own sheet between mid and after: clearly better, the dress closes, strong enough for what the others say about her, but fuller, with simpler hair and less make-up. The after is then revealed full figure at the last marker, not in a video call that shows only the face.",
    "why": "The editor asked how the story could make sense: Sarah was already the final after picture at six weeks, and only then was the product explained and eight more weeks promised. The script has that order; the plan made it worse by putting the 10 out of 10 after sheet at the six-week mirror, so the eight weeks had nothing left to show.",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 1,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -14291,10 +14291,16 @@
      "date": "2026-12-22",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-22, after rough cut v3: lines 20-22 (six weeks to the dinner, the dress closes), 23-30 (the dinner), 43-46 (the explanation, 'Call me in 8 weeks'), the call ('I told you. Eight weeks.'); plan.json characters: after from L04b to L09."
+    },
+    {
+     "date": "2026-12-23",
+     "ad": "",
+     "text": "editor: da ostane skripta tako kot mora ampak se ustavi not mid verzijo in šele nato after (2026-12-23)"
     }
    ],
    "history": [
-    "At stage 1, map every time marker of the script (six weeks to the dinner, 'Call me in 8 weeks', a call eight weeks later) to a look stage of the transforming lead, and keep the final after for the last marker. When the script shows the result before the product is named and explained, and then promises more time, the scenes before that promise get a clearly better but not final look (between mid and after), and the order is shown to the editor at stage 1 with the question whether the story reads."
+    "At stage 1, map every time marker of the script (six weeks to the dinner, 'Call me in 8 weeks', a call eight weeks later) to a look stage of the transforming lead, and keep the final after for the last marker. When the script shows the result before the product is named and explained, and then promises more time, the scenes before that promise get a clearly better but not final look (between mid and after), and the order is shown to the editor at stage 1 with the question whether the story reads.",
+    "At stage 1, map every time marker of the script to the look the brief gives for it, in the brief's own words, and write down what is still new at each later marker (C20_GIFTTAG_EN: after six weeks 'glowing, elegant, very attractive', after eight weeks 'even more confident', so the eight weeks pay off in her life and in the husband's face, not in a slimmer body). Read the brief's character lines again before telling the editor that a look came too early."
    ]
   },
   {
@@ -14420,7 +14426,7 @@
   {
    "id": 554,
    "stage": "script",
-   "rule": "Find the scene that answers the story's last open question (will she take him back?) and keep the product's explanation before it. When a script explains the product after that answer, propose to the editor to move the explanation ahead of the last decision, every word untouched (the order is the scriptwriter's to confirm), and show it as a free test cut from finished clips before any generation.",
+   "rule": "When a script explains the product after its last open question is answered (will she take him back?), keep the script's order and give the explanation a question of its own: the lead is visibly not finished yet, the friend's promise ('Call me in 8 weeks') is played as the hook into the last act, a picture carries each thought (about a third of the explanation) and the listener's face returns every 6 to 8 s. Moving scenes is offered only as a free test cut; the editor kept the script's order (C20_GIFTTAG_EN, 2026-12-23).",
    "why": "After the answer the viewer has nothing left to wait for: in C20_GIFTTAG_EN 'Tomorrow. You're gone.' came at 52 percent and a 3-minute kitchen explanation followed. With the kitchen first it comes at about 75 percent, she decides because of what she has just learned, and his '26 years, Sarah' is answered at once by 'Twenty-six years of marriage ...'.",
    "status": "candidate",
    "seen": 1,
@@ -14434,6 +14440,9 @@
      "ad": "C20_GIFTTAG_EN",
      "text": "Editor 2026-12-22: 'kako lahko ima ta zgodba smisel? ... sele proti koncu je obrazlozeno kaj je produkt'; 2026-12-23: 'drama mora biti drama kot so ostale ... mocen hold rate'. Test: out/C20_GIFTTAG_EN_vecer_preizkus.mp4."
     }
+   ],
+   "history": [
+    "Find the scene that answers the story's last open question (will she take him back?) and keep the product's explanation before it. When a script explains the product after that answer, propose to the editor to move the explanation ahead of the last decision, every word untouched (the order is the scriptwriter's to confirm), and show it as a free test cut from finished clips before any generation."
    ]
   },
   {
