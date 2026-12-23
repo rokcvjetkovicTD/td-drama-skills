@@ -1,5 +1,5 @@
 {
- "next_id": 554,
+ "next_id": 555,
  "lessons": [
   {
    "id": 1,
@@ -14119,7 +14119,7 @@
    "rule": "When a character holds the silver cup through an emotional push-in or close shot (tears, a breakdown), name the cup's shape in that storyboard row itself ('the egg-shaped, handle-free silver cup held upright in both hands round its body'), not only in KEY PROPS; and when a clip's last frame shows a wrong prop, pass the next clip only a crop of that frame without the prop (a face crop), never the whole frame.",
    "why": "In C20 S29 the G push on a crying Emma turned the egg-shaped tumbler into a straight mug with a handle from the shot's first frame, although KEY PROPS said 'handle-free' twice and the cup reference was passed; S30 then got the shape in its E and A rows and only a face crop of S29's last frame, and its cup stayed right in every shot.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -14129,6 +14129,11 @@
      "date": "2026-12-22",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S29 v1 (2026-12-22): G 5.88-14.04 s a handled straight mug; S26-S28 and S30 (shape in the rows, S30 with tmp/refs_jpg/S29_v1_last_face.jpg) egg-shaped and handle-free"
+    },
+    {
+     "date": "2026-12-23",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "S29 fixed (2026-12-23, editor 'Popravi S29'): the shape in the row plus a right opening still (an unused frame of an earlier push, graded to the neighbours) gave the egg-shaped cup without a handle in all 193 frames of an 8 s tear push"
     }
    ]
   },
@@ -14387,6 +14392,25 @@
      "date": "2026-12-22",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S05 -> S06, rough cut v1 1:20 (editor 2026-12-22: 'prehod je preveč sunkovit ... naj se soseda v ozadju odpravi v hišo, medtem ko Marija začne hodit proti njej'); fixed with one 5 s silent shot from the same camera (S05x, 52.75 credits), opening exactly on the old shot's first frame, S06 unchanged"
+    }
+   ]
+  },
+  {
+   "id": 554,
+   "stage": "prompts",
+   "rule": "When one shot is generated again on its own, attach the background plate of its setup next to the opening still, and write in SET only what that camera sees: HappyWan does not always open exactly on the still, and where it opens wider it fills the room from the SET text. Compare the first frame with the still in numbers before judging the clip, and judge the room against the location's approved wide from the same direction, not from memory. An extra object at the edge goes out by reframing at up to 1.15 along one smooth path.",
+   "why": "The S29 patch had the still and the SET text of the whole kitchen but no plate: it opened wider than the still and put the Christmas tree by the door instead of in the corner by the window. The window it showed left of the dresser looked wrong too, until S19's wide showed that it stands exactly there.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-23",
+   "evidence": [
+    {
+     "date": "2026-12-23",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S29pG v1 (2026-12-23): first frame against the still mean difference 21 of 255; S05x with its background reference attached: 7.7; reframed 1.15 (reframe path 0 to 63 px), the face as sharp as in the uncropped shot"
     }
    ]
   }
