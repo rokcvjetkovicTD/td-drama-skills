@@ -26,7 +26,7 @@ Rules live in SKILL.md, not here.
   voice's library preview as --ref (three runs at a time, about 25 min for 9 min of takes) (C20_OMA_DE, 2026-12-23)
 - take_squeak.py's own tracker reads creaky and hissing frames at its shortest lag (668 Hz): a p90 near 600 Hz with
   no squeak listed is that, not a squeal (runs under 0.2 s, 11 to 22 percent of a woman's voiced frames). Its pitch
-  FAIL compares with the preview, which can sit far from the same voice's takes (L554): judge pitch with take_pitch.py
+  FAIL compares with the preview, which can sit far from the same voice's takes (L556): judge pitch with take_pitch.py
   against the speaker's own median (C20_OMA_DE)
 - A [pause] tag in a German eleven_v3 line measured 1.2 to 2.6 s of digital silence (20 lines): plan it as clip
   seconds or shorten it in Audio 1. A one-word line ending in an ellipsis came out with an open last vowel
