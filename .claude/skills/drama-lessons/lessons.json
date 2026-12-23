@@ -1,5 +1,5 @@
 {
- "next_id": 557,
+ "next_id": 558,
  "lessons": [
   {
    "id": 1,
@@ -14480,6 +14480,25 @@
      "date": "2026-12-23",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE, 2026-12-23, 79 takes: Louisa (lead) preview 198 Hz, median of her 34 takes 153 Hz (-23 percent), so she sits 8 percent above Tanja (friend, preview 136, takes 142) instead of 45 percent; Barbel preview 142, take 204 Hz (+44 percent); Tatjana +19, Miri +18; the other eight voices within 11 percent"
+    }
+   ]
+  },
+  {
+   "id": 557,
+   "stage": "characters",
+   "rule": "When a sheet between two looks is made with the later look's face crop as the direction image, zoom on all fifteen portraits before it goes out: the direction face leaks whole into a few of them (made-up eyes, styled waves), and one mixed panel gives a changing face in every clip. Replace such a panel locally with a good portrait of the same sheet (free, R13) and cover a side view whose stomach passes the bust line with the backdrop.",
+   "why": "C20_GIFTTAG_EN Sarah_sixweeks: two of the bottom-row portraits were the finished after face; the rest of the sheet was right on the first take with L341's recipe (layout, the mid face as identity, the after face as direction, 'only half of the way there, exactly in the middle').",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-23",
+   "evidence": [
+    {
+     "date": "2026-12-23",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "images/sheet_Sarah_sixweeks_t1.png against sheets/Sarah_sixweeks.png, 2026-12-23, 0.059 USD."
     }
    ]
   }
