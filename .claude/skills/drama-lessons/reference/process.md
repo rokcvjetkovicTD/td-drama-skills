@@ -6,7 +6,8 @@ Built on 7 Dec 2026 from the AI CC meeting of 4 Dec 2026 and the cost, source an
 ## 1. Planning figures
 - Clips: the video model's billed price per second (models.md 2 and 3). Estimate = spoken minutes x 60 x that price,
   plus 10 to 15 percent for tails and lead-ins, before regenerations.
-- Seedream 5.5 billed 0.035 USD with no reference image, 0.043 with one, 0.051 with two; the router estimate prints
+- Seedream 5.5 billed 0.035 USD with no reference image, 0.043 with one, 0.051 with two, 0.059 with three (12.45
+  credits for a 2560x1440 sheet, C20_OMA_DE, 2026-12-22: each further image adds about 0.008); the router estimate prints
   two decimals, so quote the billed figure (R35).
 - A Seedream 5.5 image at 3840x2160 (the 16:9 master) is billed about twice a 2K image, about 0.087 USD (18.36 credits)
   against 0.043; the estimate shows 0.04 for both, so price 4K masters by hand (L228, L230).

@@ -6,6 +6,11 @@ Rules live in SKILL.md, not here.
 ## Voice library and voice_studio.py
 - Shortlist from the pool, not with 'search' (it mixes in high_quality and foreign-accent voices): page shared-voices by
   language, accent, gender and age, page_size 100; keep category professional and the exact accent [L384]
+- The pool query by language still returns voices whose own language is another (their accent can also read
+  'standard'), and it stops at 1,200 rows a pool: keep language == the market's code and the exact accent on our side.
+  German, 2026-12-22: 206 professional previews with acting, conversational or social tags, 66 without a defect, about
+  25 of those not sold as agent, sales, announcer or narrator voices (8 women of middle age, 1 older woman)
+  (C20_OMA_DE)
 - Drop service and regional voices by their descriptions, then measure every preview with voice_studio.py. An older
   woman: read the descriptions (older, mature, senior); age 'old' held almost no professional British women [L384]
 - In a cloud session a preview_url on api.us.elevenlabs.io is refused: fetch the same path from api.elevenlabs.io with
@@ -16,6 +21,16 @@ Rules live in SKILL.md, not here.
   changes the company's shared workspace: ask once, with the first take's credits [L392]
 
 ## Takes: take_align.py, take_squeak.py, take_pitch.py
+- One take per line (O7) with the team script unchanged: `el_dialogue.py N<nnn> <n> <n>` (take id N001 for line 1),
+  four at a time with xargs -P 4 and no retry; 79 takes took 67 s. Then one take_squeak.py run per speaker with that
+  voice's library preview as --ref (three runs at a time, about 25 min for 9 min of takes) (C20_OMA_DE, 2026-12-23)
+- take_squeak.py's own tracker reads creaky and hissing frames at its shortest lag (668 Hz): a p90 near 600 Hz with
+  no squeak listed is that, not a squeal (runs under 0.2 s, 11 to 22 percent of a woman's voiced frames). Its pitch
+  FAIL compares with the preview, which can sit far from the same voice's takes (L556): judge pitch with take_pitch.py
+  against the speaker's own median (C20_OMA_DE)
+- A [pause] tag in a German eleven_v3 line measured 1.2 to 2.6 s of digital silence (20 lines): plan it as clip
+  seconds or shorten it in Audio 1. A one-word line ending in an ellipsis came out with an open last vowel
+  ('Sabine …' heard as 'Sabina'): write a full stop instead (C20_OMA_DE)
 - Lay, cut and measure speech by its times in the sound (10 ms energy, words stretched to their loud run), never by
   align.json or ElevenLabs segment marks, nor by subtitle rows alone [L204, L242, L249, L273, L342, L375, L378]
 - align.json drifts later in a long take: a voice-over laid by it lost word ends (line 82 aligned to end at 42.14 s,

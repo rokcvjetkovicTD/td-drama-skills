@@ -1,5 +1,5 @@
 {
- "next_id": 555,
+ "next_id": 564,
  "lessons": [
   {
    "id": 1,
@@ -2385,10 +2385,11 @@
    "stage": "characters",
    "rule": "When a before sheet is not puffy or heavy enough for the story, strengthen it with a Seedream edit of that sheet as the only image: 'Keep everything else exactly as it is ... Change ONE thing only, in every panel: her face is clearly puffier ... a clearly visible soft double chin also in the front views and the large portrait, puffy bags under the eyes'. Do this before making the after from its face crop and the mid as an edit of it (craft.md section 2).",
    "why": "The mid and after sheets take their identity from the before face crop, so a weak before weakens the whole transformation.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_FUENFZIG_DE"
+    "C20_FUENFZIG_DE",
+    "C20_OMA_DE"
    ],
    "created": "2026-12-07",
    "evidence": [
@@ -2396,6 +2397,11 @@
      "date": "2026-12-07",
      "ad": "C20_FUENFZIG_DE",
      "text": "C20_FUENFZIG_DE 2026-12-07: Maria_before t1 showed the double chin only in profile; the edit t2 (0.043 USD) made it visible in the front portrait with the same identity."
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE stage 2, 2026-12-22: the same edit wording on Wife_Maria_before gave fuller cheeks and a visible soft double chin in the large portrait on the first take (9.07 credits); the small portraits changed little; the after and the mid were then made from its face crop."
     }
    ],
    "history": [
@@ -8975,10 +8981,11 @@
    "stage": "characters",
    "rule": "To take a forward dome out of a lead's side profiles, never turn her fitted top into a 'loose long tunic': keep the outfit and let an open long cardigan or coat fall straight in front of the stomach in the profiles, or keep the sheet and avoid full-body side views in the blocking.",
    "why": "Seedream made a flared empire-waist tunic that reads as maternity wear, so the profile looks more pregnant, and it dropped the cardigan in the profiles, which breaks outfit continuity.",
-   "status": "candidate",
-   "seen": 2,
+   "status": "confirmed",
+   "seen": 3,
    "ads": [
-    "C20_LEITER_DE"
+    "C20_LEITER_DE",
+    "C20_OMA_DE"
    ],
    "created": "2026-12-15",
    "evidence": [
@@ -8991,6 +8998,11 @@
      "date": "2026-12-15",
      "ad": "C20_LEITER_DE",
      "text": "Maria_before_t4: edit of t2 'the long chunky cardigan hangs straight down in front of her body, its open front edge falling vertically past her stomach to her hips like a curtain' in the two side profiles only: dome gone, weight and outfit kept, approved"
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE stage 2, 2026-12-22: the before sheet in a party dress and an open knit jacket came back with a forward dome in both side profiles and a seam under the bust; a body edit (R13) made the legs and arms heavier and left the dome. Both outfit variants whose edit said 'in the two side views the long cardigan hangs straight down in front of her body' (before_home, before_day2) came back with the cardigan in front of the stomach in both profiles."
     }
    ]
   },
@@ -11037,10 +11049,11 @@
    "stage": "locations",
    "rule": "In a people-free location still, describe only the space and the camera height, never who would stand there or who is looking ('where a group of neighbours could stand for a photo', 'as seen by a man at the top of a ladder'): Seedream draws those people, and the ladder, although the same prompt says the scene is completely empty of people.",
    "why": "Two of fourteen stills came back with strangers in them and need a paid edit; a local inpaint of a group or a man on a ladder leaves a visible smear.",
-   "status": "candidate",
-   "seen": 3,
+   "status": "confirmed",
+   "seen": 4,
    "ads": [
-    "C20_NEIGHBOUR_EN"
+    "C20_NEIGHBOUR_EN",
+    "C20_OMA_DE"
    ],
    "created": "2026-12-17",
    "evidence": [
@@ -11058,6 +11071,11 @@
      "date": "2026-12-17",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN Blender setup still A: 'open pavement ... where two people could stand' brought two strangers by the van; the five setup stills that described only the place came back empty"
+    },
+    {
+     "date": "2026-12-22",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE L01, 2026-12-22: the master prompt called the next room 'a brighter room with warm light' and came back without people; the three setup stills called it 'the brighter party room' and came back with small guests at its tables (clear in still A, faint in B and C), although each prompt said the hallway is completely empty of people. A word that implies people (party) draws them, like a described onlooker."
     }
    ]
   },
@@ -12498,7 +12516,7 @@
    "stage": "edit",
    "rule": "The closing 'photo' effect the editor asked for (C20): play the last shot, then freeze its last frame; blur it up and back to sharp (Gaussian radius 0 -> 7 px at 480 wide from 0.15 to 0.7 s, held to 1.1 s, sharp again by 2.0 s) while the frame pushes in slowly (1.00 -> 1.10 with an ease over the whole freeze). Build the frames from the clean raw frames (PIL), then burn the subtitles over them, so the captions stay sharp while the picture blurs.",
    "why": "A blur over burned subtitles makes them unreadable.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_LEITER_DE"
@@ -12509,6 +12527,11 @@
      "date": "2026-12-18",
      "ad": "C20_LEITER_DE",
      "text": "C20 v15 end 9:05.5-9:17.75"
+    },
+    {
+     "date": "2026-12-23",
+     "ad": "",
+     "text": "retired: Command Center's final check rejects a frozen picture (PO rule 'Vrinjen, črn, podvojen kader', AICC team lesson 21); replaced by the lesson that the last shot plays through"
     }
    ]
   },
@@ -14265,9 +14288,9 @@
   {
    "id": 547,
    "stage": "script",
-   "rule": "At stage 1, map every time marker of the script (six weeks to the dinner, 'Call me in 8 weeks', a call eight weeks later) to a look stage of the transforming lead, and keep the final after for the last marker. When the script shows the result before the product is named and explained, and then promises more time, the scenes before that promise get a clearly better but not final look (between mid and after), and the order is shown to the editor at stage 1 with the question whether the story reads.",
+   "rule": "At stage 1, map every time marker of the script to one look stage of the transforming lead and keep the final after for the last marker. When the script shows a result and then promises more time (C20_GIFTTAG_EN: six weeks, then 'Call me in 8 weeks'), the scenes before the promise get their own sheet between mid and after: clearly better, the dress closes, strong enough for what the others say about her, but fuller, with simpler hair and less make-up. The after is then revealed full figure at the last marker, not in a video call that shows only the face.",
    "why": "The editor asked how the story could make sense: Sarah was already the final after picture at six weeks, and only then was the product explained and eight more weeks promised. The script has that order; the plan made it worse by putting the 10 out of 10 after sheet at the six-week mirror, so the eight weeks had nothing left to show.",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 1,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -14278,7 +14301,16 @@
      "date": "2026-12-22",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-22, after rough cut v3: lines 20-22 (six weeks to the dinner, the dress closes), 23-30 (the dinner), 43-46 (the explanation, 'Call me in 8 weeks'), the call ('I told you. Eight weeks.'); plan.json characters: after from L04b to L09."
+    },
+    {
+     "date": "2026-12-23",
+     "ad": "",
+     "text": "editor: da ostane skripta tako kot mora ampak se ustavi not mid verzijo in šele nato after (2026-12-23)"
     }
+   ],
+   "history": [
+    "At stage 1, map every time marker of the script (six weeks to the dinner, 'Call me in 8 weeks', a call eight weeks later) to a look stage of the transforming lead, and keep the final after for the last marker. When the script shows the result before the product is named and explained, and then promises more time, the scenes before that promise get a clearly better but not final look (between mid and after), and the order is shown to the editor at stage 1 with the question whether the story reads.",
+    "At stage 1, map every time marker of the script to the look the brief gives for it, in the brief's own words, and write down what is still new at each later marker (C20_GIFTTAG_EN: after six weeks 'glowing, elegant, very attractive', after eight weeks 'even more confident', so the eight weeks pay off in her life and in the husband's face, not in a slimmer body). Read the brief's character lines again before telling the editor that a look came too early."
    ]
   },
   {
@@ -14305,10 +14337,11 @@
    "stage": "script",
    "rule": "At stage 1 read the reviewer's rules the task carries (td_task creativeRoles: PRED for the picture, CS for spoken and written words) next to product_and_policy.md 4, and put every rule the script or the brief touches into the flags with its show-instead option: obesity as mockery, before and after bodies, a tape measure on the body, profanity (rejected also when masked).",
    "why": "The reviewer rejects by these rules, and they are stricter in places than our Meta table; a staging planned against them is paid for and then sent back.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_OMA_DE"
+    "C20_OMA_DE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-22",
    "evidence": [
@@ -14316,6 +14349,11 @@
      "date": "2026-12-22",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE stage 1, 2026-12-22 (t_r9pgssfm): the CS rule 'Psovke' rejects profanity also masked while lines 1, 8 and 17 carry three swear words; PRED 'Debelost kot posmeh' decided how line 20 ('Dieser Bauch') is framed; 'Pred / po' decided the default for the friend's phone photo; 'Tehtnica, meter' took the tape measure away from the dressmaker."
+    },
+    {
+     "date": "2026-12-23",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "UK: the task's creativeRoles forbid the word 'free' in any form (line 69 'Three free gifts' must be 'Three gifts'), and list an insult of a bigger body as contextual (line 14 'Before the belly.'); neither was in stage1_flags.md, found only at stage 8."
     }
    ]
   },
@@ -14397,6 +14435,180 @@
   },
   {
    "id": 554,
+   "stage": "script",
+   "rule": "When a script explains the product after its last open question is answered (will she take him back?), keep the script's order and give the explanation a question of its own: the lead is visibly not finished yet, the friend's promise ('Call me in 8 weeks') is played as the hook into the last act, a picture carries each thought (about a third of the explanation) and the listener's face returns every 6 to 8 s. Moving scenes is offered only as a free test cut; the editor kept the script's order (C20_GIFTTAG_EN, 2026-12-23).",
+   "why": "After the answer the viewer has nothing left to wait for: in C20_GIFTTAG_EN 'Tomorrow. You're gone.' came at 52 percent and a 3-minute kitchen explanation followed. With the kitchen first it comes at about 75 percent, she decides because of what she has just learned, and his '26 years, Sarah' is answered at once by 'Twenty-six years of marriage ...'.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-23",
+   "evidence": [
+    {
+     "date": "2026-12-23",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "Editor 2026-12-22: 'kako lahko ima ta zgodba smisel? ... sele proti koncu je obrazlozeno kaj je produkt'; 2026-12-23: 'drama mora biti drama kot so ostale ... mocen hold rate'. Test: out/C20_GIFTTAG_EN_vecer_preizkus.mp4."
+    }
+   ],
+   "history": [
+    "Find the scene that answers the story's last open question (will she take him back?) and keep the product's explanation before it. When a script explains the product after that answer, propose to the editor to move the explanation ahead of the last decision, every word untouched (the order is the scriptwriter's to confirm), and show it as a free test cut from finished clips before any generation."
+   ]
+  },
+  {
+   "id": 555,
+   "stage": "scenes",
+   "rule": "When the brief says to follow an original video, compare each finished scene with it before the next one is generated: the second at which each line falls, the number of shots, the median and the longest shot (ref/transcript.json and ref/shots.json against the cut). A preflight 'rhythm' warning is answered in the prompt (closer setups, a silent listener's row every 6 to 8 s, the picture for each thought), never waved through because 'the edit will break it up': an edit can only cut to pictures that exist.",
+   "why": "The C20_GIFTTAG_EN kitchen was generated with one-takes of 17 to 28 s although preflight called them ping-pong; it has 24 shots, median 6.0 s, longest 26.2 s, against 54 shots, 2.7 s and 5.5 s in the original for the same words, and only one usable silent listening shot (2.3 s) to cut to.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-23",
+   "evidence": [
+    {
+     "date": "2026-12-23",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-23: to the end of the kitchen 511 s against 376 s; the affair confessed at 24 s against 16 s; the first act over at 131 s against 75 s."
+    }
+   ]
+  },
+  {
+   "id": 556,
+   "stage": "voices",
+   "rule": "A library preview's pitch does not carry into the eleven_v3 takes: judge the pitch gap between characters who share scenes from each voice's first takes, not from the previews. Before the full set is recorded, record the first line of every newly cast voice, measure it with take_pitch.py and compare the characters who share a scene; a pair closer than about 15 percent goes back to the editor with both takes to hear.",
+   "why": "Pitch separation is the reason a lower voice is cast beside the lead (R14); a preview read in another model and mood sat 23 percent higher than the same voice in the ad's takes, so the planned gap had almost gone.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-23",
+   "evidence": [
+    {
+     "date": "2026-12-23",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE, 2026-12-23, 79 takes: Louisa (lead) preview 198 Hz, median of her 34 takes 153 Hz (-23 percent), so she sits 8 percent above Tanja (friend, preview 136, takes 142) instead of 45 percent; Barbel preview 142, take 204 Hz (+44 percent); Tatjana +19, Miri +18; the other eight voices within 11 percent"
+    }
+   ]
+  },
+  {
+   "id": 557,
+   "stage": "edit",
+   "rule": "Any text laid over the picture (a week card, a label, a badge) sits wholly inside the 1:1 zone, its background box included, and clear of the captions: the box top at or below y=440 of a 1080x1920 frame (196 of 854). Measure the overlay's own alpha box before burning it; subs_11_check.py and the caption checks look at the captions only. To move a card that is already burned in, take the old area back from the clean source frames (matched frame by frame) and lay the same card again with its own fade.",
+   "why": "Command Center rejects added text whose box reaches above the 1:1 crop, even when the letters are inside it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-23",
+   "evidence": [
+    {
+     "date": "2026-12-23",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 video 15 (v38): the WOCHE 1-4 boxes ran from y=375 to 506 of 1920; reviewer: 'Move all four week labels down ... below y=440 on the 1080x1920 canvas'. v39: 34 px lower at 854 (452-582), old area restored, card model residual 1.9 levels."
+    }
+   ]
+  },
+  {
+   "id": 558,
+   "stage": "prompts",
+   "rule": "In a group shot with other people, a named person can be copied onto an extra. Give every named person one fixed place and say their clothes are unique in the frame ('the only person in a blue coat, the only one in a grey knitted beret and the only woman with glasses'), give the extras a different plain look (dark coats, dark hats, none in the named people's colours, none with glasses), put 'the same person twice' and the person's garment into the negative prompt, and look at several frames of every group shot for a doubled person before it goes into the cut.",
+   "why": "A doubled neighbour in a group photo is a certain rejection, and the same clip usually fills several places in the cut.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-23",
+   "evidence": [
+    {
+     "date": "2026-12-23",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 video 15: Petra (red hair, round glasses, grey beret, blue coat) stood left and again behind the couple in both group shots of B13 and in the last shot. B13_p3 (14 s, 7 references, these lines) had her once in every frame; its arranging, still pose and flash filled the three places."
+    }
+   ]
+  },
+  {
+   "id": 559,
+   "stage": "edit",
+   "rule": "Before a patch clip is laid in at a cut the model made inside a clip, transcribe 1 s on each side of that cut in the original take: the line before it often runs on over the next shot (an L-cut), and the patch's picture and voice then cut its last words off. Let the line finish first: keep the original's next frames, the listener with closed lips, under its last words, and start the patch after them. Take the missing words from the cleaned voice as it was before the patch was laid (cross-correlate; the same voice matches to 1.000).",
+   "why": "A sentence cut off in the middle of its last word is heard at once, and the caption still shows the whole sentence.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-23",
+   "evidence": [
+    {
+     "date": "2026-12-23",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v38 8:07.7: B13_p2 was laid at B13's own cut (frame 492) while Thomas said 'geheiratet habe'; it became 'geheirat' and laughter, and CC rejected it. v39: B13 492-510 (Sabine listening) carry '-ratet habe.' from tmp/voice_v13.wav, B13_p2 starts 16 frames later."
+    }
+   ]
+  },
+  {
+   "id": 560,
+   "stage": "voices",
+   "rule": "An ElevenLabs take can say its last words again after the real end of the text, or end on a stray sound. A take laid whole carries that tail into the cut. End every take at the last character's end time from its alignment json plus the natural decay, and transcribe anything after it; mute the rest at the quietest point behind the last word.",
+   "why": "The tail is heard as a last word that is cut off when the video ends inside it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-23",
+   "evidence": [
+    {
+     "date": "2026-12-23",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 closing voice-over T08_VO: the text ends at 48.56 s, then 'die Leiter runtergekommen' comes again to 49.86 s. The video ended inside the repeat, and CC wrote 'the export ends during Maria's final spoken word'. v39: muted from the quiet point 0.07 s after the line; the line ends whole with 1.2 s after it."
+    }
+   ]
+  },
+  {
+   "id": 561,
+   "stage": "edit",
+   "rule": "The closing montage under the narrator shows only pictures that are not in the ad yet, also when a repeat was meant as a callback: Command Center rejects replayed footage there and names every shot with its first time. List the closing's pictures at the scene stage, price them with the other clips as short silent shots (2 to 14 s) that show what each line says, and prove it before the upload with scripts/usage_map.py or a frame match of the whole cut against itself.",
+   "why": "New closing shots after a rejection cost a second round and went over the ad's budget.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-23",
+   "evidence": [
+    {
+     "date": "2026-12-23",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 video 15: ten closing shots repeated scene footage (product insert 4:57, reaction 7:25, cup 5:52, close-up 7:28, calendar 6:24, window product 8:29, couple 7:45, group 8:26). v39: six new silent clips, 46 s, 485 credits (about 2.30 USD)."
+    }
+   ]
+  },
+  {
+   "id": 562,
+   "stage": "edit",
+   "rule": "No frozen frame anywhere, the end of the ad included, not even with a push-in or a blur over it: the last shot is a real clip long enough to run through the last word and about 1 s after it. Order it 1 to 2 s longer than its place.",
+   "why": "Command Center's final check rejects a frozen picture, and a held last frame of several seconds is easy to see.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-23",
+   "evidence": [
+    {
+     "date": "2026-12-23",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v38 held B13's last frame for 8.2 s with a push-in to 108 percent; v39 ends on C01_s5 (14 s, used 12.25 s)."
+    }
+   ]
+  },
+  {
+   "id": 563,
    "stage": "prompts",
    "rule": "When one shot is generated again on its own, attach the background plate of its setup next to the opening still, and write in SET only what that camera sees: HappyWan does not always open exactly on the still, and where it opens wider it fills the room from the SET text. Compare the first frame with the still in numbers before judging the clip, and judge the room against the location's approved wide from the same direction, not from memory. An extra object at the edge goes out by reframing at up to 1.15 along one smooth path.",
    "why": "The S29 patch had the still and the SET text of the whole kitchen but no plate: it opened wider than the still and put the Christmas tree by the door instead of in the corner by the window. The window it showed left of the dresser looked wrong too, until S19's wide showed that it stands exactly there.",
