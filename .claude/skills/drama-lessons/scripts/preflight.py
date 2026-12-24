@@ -39,6 +39,7 @@ Checks, each from a failure we already paid for:
   contin.  plan.json "continuity" states (glasses off, a bag handed over) restated in every clip of their range
   look     the first clip of the ad (the pilot): plan.json "look" with a thesis, three to five rules and one break (R46)
   tone     the speaker's guide takes against the other voices' (voice_tone.py): a dark take gives a muffled clip
+  level    Audio 1 quieter than -17.5 LUFS: the quieter the guide, the poorer the voice HappyWan gives back
   voice    a guide line whose voice breaks twice within 0.35 s (take_breaks.py): the model copies the skip; single places
            are printed as LISTEN, for the message in which the editor gets the guide audio
 Prints WARN lines with the fix; 'PREFLIGHT OK' when nothing is found. Fix every WARN or say why it stays."""
@@ -516,6 +517,14 @@ try:
     for n, d in muffled(voices(["--takes"])).items():
         if n in says: W("tone", f"{n}'s takes are {d:.0f} dB darker at 3.5 to 9 kHz than the other voices': the clip will sound muffled; record them clearer or brighten Audio 1 and the voice sample first (voice_tone.py --takes)")
 except (ImportError, FileNotFoundError, IndexError, ValueError) as e: print(f"tone check skipped: {type(e).__name__}")
+
+# ---- level: the clips with quiet guides came back with the worst voices (25 clips of C20_GIFTTAG_EN, r = 0.68 within one speaker) ----
+try:
+    import subprocess
+    lu = lambda f: float((re.findall(r"I:\s+(-?[0-9.]+) LUFS", subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", f, "-af", "ebur128=framelog=quiet", "-f", "null", "-"], capture_output=True, text=True).stderr) or ["nan"])[-1])
+    g = next((f for f in (f"tmp/dlg/{cid}_audio1.wav", f"tmp/dlg/{cid}_audio.wav", f"scenes/{cid}.mp3") if os.path.exists(f)), None); v = lu(g) if g and not clip.get("silent") else None
+    if v is not None and -60 < v < -17.5: W("level", f"{g} is at {v:.0f} LUFS: bring Audio 1 (and the voice samples) to -16 before the clip is generated: ffmpeg -i <in> -af \"volume={-16 - v:.1f}dB,alimiter=limit=0.89:level=false\" <out>; quiet guides came back with the poorest voices")
+except (FileNotFoundError, ValueError) as e: print(f"level check skipped: {type(e).__name__}")
 
 # ---- voice: a skip in the guide line comes back in the clip (C20_GIFTTAG_EN L07j t1, 'You will think I'm crazy.') ----
 listen = []

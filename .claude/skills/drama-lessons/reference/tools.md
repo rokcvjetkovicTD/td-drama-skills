@@ -301,6 +301,13 @@ Rules live in SKILL.md, not here.
 - `scripts/voice_tone.py --takes` (guide takes) or `--clips <ids>` prints every voice's bands and names a MUFFLED one, 8 dB
   or more under the others at 3.5 to 9 kHz; preflight.py runs it on the clip's speakers (WARN tone). HappyWan keeps the
   tone of Audio 1 within 1 to 3 dB up to 6 kHz and is darker above it.
+- `scripts/voice_score.py <clip> [<clip> ...]` scores how good the voice sounds at every stage (guide, Wan raw, isolated,
+  finished, restored) with two public listening models at one loudness, about 4 s per stage after the start; WARN under
+  7.0 and where a step of ours lowered it. `--files <name>=<file>@<from>-<to>` for a cut or a reference drama. First run
+  416 MB from huggingface.co. Restarting many downloads there is refused for a minute (rate limit): it tries again.
+- `scripts/voice_restore.py <clip>` writes tmp/voice_new/<clip>.wav, the restored voice (process.md 7, Voice chain), and
+  prints LOST and LAG where a laugh, a last consonant or the timing did not come through. First run 1 GB. Model: Sidon
+  v0.1 (MIT licence). The NISQA quality models are for non-commercial use only: not for our ads.
 - `scripts/clear_voice.py <clip> [<spec.json>]` repairs a muffled clip from its own voice, free, about 40 s: an equaliser,
   a shelf per phrase, and the band over 5.6 kHz written new by an open speech super-resolution model (fetched once,
   440 MB), because above about 7 kHz a muffled voice holds only codec hiss and an equaliser alone lifts that. Then
