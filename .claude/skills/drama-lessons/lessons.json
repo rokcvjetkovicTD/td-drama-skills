@@ -1,5 +1,5 @@
 {
- "next_id": 598,
+ "next_id": 600,
  "lessons": [
   {
    "id": 1,
@@ -14906,7 +14906,7 @@
    "rule": "Shoot a dialogue between two or more people as coverage: one speaker per clip (that speaker's lines in scene order, the partner silent or out of frame, plus a few seconds of pure listening), and make the rhythm in the edit with intercut.py; keep two speakers in one clip only when both must be seen talking in the same frame",
    "why": "a second speaker inside a clip starts 2 to 2.5 s after the cut to him and every shot waits for its words, so scenes from two-speaker clips run long and slow; from one-speaker clips each reaction can sit exactly on its hit and a line can run on over the listener's face",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -14916,6 +14916,11 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-24, dinner and hallway: five one-speaker clips (79 s, 3.95 USD), all five used from the first take; 28 shots in 70 s, mean 2.5 s, against 85 s for the version from two-speaker clips"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "the kitchen, lines 35 to 51 with a product explanation: 7 new one-speaker or silent clips and 5 approved clips of the friend gave 65 shots in 153 s, mean 2.35 s; every reaction sits on its word"
     }
    ]
   },
@@ -15293,10 +15298,11 @@
    "stage": "prompts",
    "rule": "A medium shot comes back from HappyWan with the head about ten points higher than the Blender view planned: write the full HEADROOM block in every medium shot too ('the top quarter of the frame shows only the background ... the eyes sit a little above the middle of the frame height'), because 'the top fifth' and 'a third of the frame height' leave the eyes on the 1:1 line; then measure with face_height.py",
    "why": "S32e's walking reveal was planned with the eyes at 35 percent and came back at 21 to 26.5 (median 24.6, 1:1 starts at 21.9); the same person framing with the full block (S26, S27 of the same ad) gave 25 to 30 percent",
-   "status": "candidate",
-   "seen": 2,
+   "status": "confirmed",
+   "seen": 3,
    "ads": [
-    "C20_NEIGHBOUR_EN"
+    "C20_NEIGHBOUR_EN",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-24",
    "evidence": [
@@ -15309,6 +15315,11 @@
      "date": "2026-12-24",
      "ad": "",
      "text": "C20_OMA_DE, 2026-12-24: 85 mm singles with the full HEADROOM block came back with the eyes at 23 to 28 percent (S03 Sabine 28, S06 Sabine 23 to 25 while seated and looking up, Thomas 27); with one more sentence in the block ('The framing is loose: the shoulders and upper arms are in frame, and the eyes sit two fifths of the way down the frame') the same setups gave 30.5 (S08), 30.6 (S09) and 33.4 (S10, the same seated Sabine) by face_height.py; the 140 mm over-the-shoulder shots sat at 30 to 40 without it."
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "four kitchen clips with the full HEADROOM block in every medium shot (L07k, L07l, L07m, L07v): eyes at 24.2 to 31 percent from the top in all of them, inside 1:1 without a crop"
     }
    ]
   },
@@ -15404,6 +15415,44 @@
      "date": "2026-12-24",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE 2026-12-24: Wife, Husband, Sabine and the Waiter from the 1080x1920 master of P24.5 S6: all four sheets matched on the first take (14.14, 14.14, 12.45 and 10.76 credits for 4, 4, 3 and 2 input images); the Wife's face came from the terrace close-ups at 2:36 and 2:49, her dress from the dinner wide. Her two side profiles pushed the stomach past the bust line and were covered with the backdrop (L383)."
+    }
+   ]
+  },
+  {
+   "id": 598,
+   "stage": "scenes",
+   "rule": "Give the listener of a long explanation one silent clip of her own: 4 rows in 3 setups, one state per row that turns into the next (caught smile > the smile goes, she swallows, eyes close > hope > hand smooths the dress, small proud smile), 3 to 7 s a row. The edit then has a different reaction for every thought from one job.",
+   "why": "A listener's rows inside the speaker's clips come late or not at all, and every extra reaction asked for later is a new job; one silent clip costs the same per second and nothing in it has to wait for a word",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "L07m 17 s, first take, 0.85 USD: five reaction shots, 13.1 of its 17 s are in the kitchen cut v3, each one a different feeling"
+    }
+   ]
+  },
+  {
+   "id": 599,
+   "stage": "prompts",
+   "rule": "The first line of a HappyWan clip does not wait for the action written before it: it can start more than a second before its place in Audio 1. Never plan the only copy of a silent reaction in front of a clip's first line; put it after a line, in a row of its own, or into the silent clip.",
+   "why": "The model starts to speak with the first frames when the row's action and the line belong together, and the look that should come first is spoken over",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "L07k: line planned at 1.5 s (she looks up from the pouch first) was heard at 0.24 s; in the same batch the first line of L07l came 0.86 s and of L07v 1.4 s late. The puzzled look was taken from the 2.7 s after the line"
     }
    ]
   }
