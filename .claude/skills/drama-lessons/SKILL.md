@@ -174,15 +174,14 @@ subtitles show the script words, and a remix never takes the reference's people,
    changed. When a test from `test_bench.py list` fits a clip of this ad, offer it with its price next to the batch
    (R39, process.md 9).
 7. **After every clip** (stage 7). First take the one-frame-a-second jumps out of a HappyWan raw clip (free, under a
-   minute): `scripts/skip_smooth.py <raw> --sheet tmp/<clip_id>_skips.jpg`, look at the sheet and use
-   `<raw>_smooth.mp4` from there on (L577, tools.md "Small jumps inside a shot"). A HappyWan clip is finished with
-   `scripts/finish_wan.sh <clip_id> <raw> <first> <last> full` (R45: one voice chain, the end beat kept, the scene's
-   bed on the review copy). It runs the subtitles and the voice, 1:1 subtitle, 1:1 face and speech checks (R25) and
-   ends with `scene_check.py clip`: the length, the first and the last shot at least 1 s (R41), speech naturalness
-   against the takes and dead air (L453). Every LISTEN line is played to the editor beside its take. Review craft by
-   craft with every hit frozen (R26, craft.md 8); run focus_check.py on every focus pull and tick the QA list in
-   product_and_policy.md. Repair the cheapest way, never with ElevenLabs audio over a generated mouth (R27, process.md
-   8).
+   minute): `scripts/skip_smooth.py <raw> --sheet tmp/<clip_id>_skips.jpg`, look at the sheet and use `<raw>_smooth.mp4`
+   from there on (L577, tools.md "Small jumps inside a shot"). A HappyWan clip is finished with `scripts/finish_wan.sh <clip_id> <raw> <first>
+   <last> full` (R45: one voice chain, the end beat kept, the scene's bed on the review copy). It runs the subtitles and
+   the voice, 1:1 subtitle, 1:1 face and speech checks (R25) and ends with `scene_check.py clip`: the length, the first
+   and the last shot at least 1 s (R41), speech naturalness against the takes and dead air (L453). Every LISTEN line is
+   played to the editor beside its take. Review craft by craft with every hit frozen (R26, craft.md 8); run
+   focus_check.py on every focus pull and tick the QA list in product_and_policy.md. Repair the cheapest way, never with
+   ElevenLabs audio over a generated mouth (R27, process.md 8).
 8. **After every batch: the scene in sequence** (stages 7 to 9). Before the editor sees a new clip run
    `scene_check.py seq <the scene's clip ids in story order>`: the approved and the new clips with their beds as one
    file, a sheet of every shot's first and last frame, flashes, the same setup across a join, the framing where a clip continues the last shot
