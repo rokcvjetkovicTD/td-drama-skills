@@ -315,11 +315,14 @@ for sent in re.split(r"(?<=[.;|])\s+|\n", perf_q):
         for m_ in sorted(x for x in males if x and re.search(rf"\b{re.escape(x.lower())}\b", sent)):
             W("emotion", f"{m_} cries in this clip: a man almost never cries; his hurt shows in the jaw, the eyes and the voice (R21, L490), at a tear peak only with the editor's yes")
 hits_here = [h for h in plan.get("hits", []) if clip["first"] <= int(h) <= clip["last"]]
+# on HappyWan a row ends up to 2 s after its line's planned end (the line itself ends near the cut, L587): the reaction
+# row then starts that much later than the written word
+LATE = 2.2 if "happywan" in str(plan.get("video_model", "")).lower() else 1.0
 CUES = r"tear|eyes fill|glisten|wet eyes|chin trembl|quiver|swallow|breath catch|gasp|flinch|face falls|crumple|mouth falls open|freezes|eyes widen|blinks? fast|looks away|hand (?:goes )?to her (?:mouth|chest)|voice (?:breaks|shakes)|jaw clench|nostrils flare|sob|shak|step back|grips|shoulders curl|smile breaks|eyes shine|laughs softly|stands taller|gaze softens|brows lift|corners slightly down|presses her lips|lips press"   # the last four: L514's moved listener, written as states
 for h in hits_here:
     if str(h) not in {str(k) for k in lt}: continue
     end = lt[int(h)][1]
-    react = [r for r in rows if r[0] >= end - 0.3 and r[0] <= end + 1.0]
+    react = [r for r in rows if r[0] >= end - 0.3 and r[0] <= end + LATE]
     txt = " ".join(r[2] for r in react).lower()
     n_cues = len(set(re.findall(CUES, txt)))
     if not react:   # a reveal played as one take (R21, L505): the reaction is written inside the take, after the line
@@ -362,7 +365,7 @@ if rows and n_moves >= 2 and n_moves > len(rows) / 3:
 for h in hits_here:
     if int(h) not in lt: continue
     st_, en_ = lt[int(h)]
-    span = [r for r in rows if r[1] > st_ and r[0] <= en_ + 1.0]
+    span = [r for r in rows if r[1] > st_ and r[0] <= en_ + LATE]
     if span and not any(row_intent(r[2]) or re.search(HOLD, r[2], re.I) for r in span):
         W("intent", f"hit line {h}: neither its row nor the reaction has a camera intention: write the hold ('the camera holds on her face'), or a move where it adds meaning (R44)")
 

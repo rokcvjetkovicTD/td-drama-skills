@@ -1,5 +1,5 @@
 {
- "next_id": 588,
+ "next_id": 590,
  "lessons": [
   {
    "id": 1,
@@ -15125,6 +15125,44 @@
      "date": "2026-12-24",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE S03_t1 against S04_t1, 2026-12-24 (the same hallway, the same sheets, voice samples for every speaker): S03 lines ended at 5.25 / 10.67 / 19.03 s with cuts at 5.67 / 10.67 / 19.04 s; S04 lines ended at 6.4 / 12.4 s with cuts at 6.67 / 13.17 s and the last line 2.1 s before the end of the clip; speech_natural tempo x0.96 to x1.12 in both."
+    }
+   ]
+  },
+  {
+   "id": 588,
+   "stage": "prompts",
+   "rule": "A hit that is not a planned tear peak may still end with wet, red-rimmed eyes and a crumpling face when the take's tags carry it (voice shaking, hurt) and the moment is a real betrayal: shown the clip with the wet eyes named and a redo priced, the editor kept it. Name it and offer the redo; do not regenerate it unasked, and keep running tears for the planned peak, which must then go one step further (a tear that falls).",
+   "why": "R21 keeps tears for the one or two peaks; the first close shot of the lead at the betrayal came out tearful without a tear written, and the question was whether that spends the peak.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE S04_t1, 2026-12-24: Maria over Thomas's shoulder on 'Dreißig Jahre, Thomas. Dreißig Jahre.' (line 11, not in tear_peaks 20 and 61): wet red eyes, no tear running; the prompt wrote 'her face falls, she blinks fast, her pressed lips quiver and she swallows hard ... her chin trembling once'. Editor: 'S04 ostane'."
+    }
+   ]
+  },
+  {
+   "id": 589,
+   "stage": "reference",
+   "rule": "At stage 1 quote to the editor, side by side, every place where the brief's picture instruction for the intro shows more than the script's own stage direction (here: the instruction says the mistress 'kisses' him against the wall and 'like the reference', the script only that she has him 'pressed against the wall'), and say which of the two the plan follows.",
+   "why": "The editor asked at stage 6, with five clips made, whether the CS really meant the kiss to be seen; the answer had to be dug out of the task's instruction field.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE, 2026-12-24: task field instructions.intro_1_instruction against the INTRO 1 stage direction of the script; the reference opens on 11.7 s of the kiss; the editor's answer after seeing both quotes: 'Poljub ostane'."
     }
    ]
   }
