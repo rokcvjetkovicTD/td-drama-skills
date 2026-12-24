@@ -1,5 +1,5 @@
 {
- "next_id": 571,
+ "next_id": 574,
  "lessons": [
   {
    "id": 1,
@@ -14774,6 +14774,63 @@
      "date": "2026-12-24",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN rough cut v3, S28 5.4-9.0 s and S29 2.3-5.9 s (editor 2026-12-24: 'kar pa me moti je zgrešen lipsync na možu ko je na drevesu in govori po telefonu'); preflight.py now warns when someone talks in a clip without Audio 1"
+    }
+   ]
+  },
+  {
+   "id": 571,
+   "stage": "scenes",
+   "rule": "Shoot a dialogue between two or more people as coverage: one speaker per clip (that speaker's lines in scene order, the partner silent or out of frame, plus a few seconds of pure listening), and make the rhythm in the edit with intercut.py; keep two speakers in one clip only when both must be seen talking in the same frame",
+   "why": "a second speaker inside a clip starts 2 to 2.5 s after the cut to him and every shot waits for its words, so scenes from two-speaker clips run long and slow; from one-speaker clips each reaction can sit exactly on its hit and a line can run on over the listener's face",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-24, dinner and hallway: five one-speaker clips (79 s, 3.95 USD), all five used from the first take; 28 shots in 70 s, mean 2.5 s, against 85 s for the version from two-speaker clips"
+    }
+   ]
+  },
+  {
+   "id": 572,
+   "stage": "prompts",
+   "rule": "For anyone filmed from the chest up in satin or another shiny close-fitting fabric, write a smooth, plain bodice without darts into the wardrobe line, and look at the chest at full size on the still and on the clip; when darts still show, frame the shot from the collarbones up in the edit, never paint the picture (R27)",
+   "why": "HappyWan ends the bust darts of a satin dress in two bright points that read as something else on a phone, and an ad cannot carry that",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-24, Olivia's blue satin dress in L05f: seen on all three close shots at the final check; a retouch was made and thrown away (R27), zoom 1.24 with the head kept in the 1:1 square solved it at no cost"
+    }
+   ]
+  },
+  {
+   "id": 573,
+   "stage": "edit",
+   "rule": "After every punch-in or crop, look at the four edges of the new frame through the whole shot (every second frame on a sheet), not at one still",
+   "why": "what was a whole gesture in the wide frame becomes a scrap at the edge: a fingertip flickered in the corner for a quarter of a second",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-24, dinner cut v4, shot 10: Olivia's raised finger left only its red tip in the lower left corner for about six frames; moving the crop 7.5 percent to the right removed it"
     }
    ]
   }

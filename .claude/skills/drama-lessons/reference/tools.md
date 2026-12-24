@@ -426,6 +426,28 @@ Rules live in SKILL.md, not here.
     lines on the left edge of the bridge (up to 17 percent of the edge pixels; the editor saw them). Fixed in v31. After
     every warp, count edge pixels with U and V both under 100: the original clip has none.
 
+## intercut.py and finish_lines.py: a scene from one-speaker clips
+- Coverage: each clip holds ONE speaker's lines in the order of the scene, the partner silent or out of frame, plus a few
+  seconds of listening; the scene is then cut from these clips. Second speakers inside a clip start 2 to 2.5 s late and
+  the shot waits for them; with one speaker per clip the edit decides the rhythm. C20_GIFTTAG_EN dinner and hallway
+  (2026-12-24): five new clips, all first takes, with six kept shots gave 28 shots in 70 s, mean 2.5 s (the version cut
+  from two-speaker clips: 85 s).
+- `scripts/finish_lines.py <clip> <raw> [<dialogue plan>]` finishes a clip that holds only some lines, or parts of lines
+  (tmp/dlg/<clip>_plan.json "lines": speaker, start, end, file, text, and "caption" when the caption is written
+  differently, 26 for Twenty-six). It lends finish_wan.sh temporary line numbers from 901 and puts lines.json and
+  plan.json back as they were. Several clips can run side by side.
+- `scripts/intercut.py <edl.json> <out.mp4>` cuts the scene from the ad folder: picture from raw/<clip>_clean.mp4, voice
+  from clips/<clip>.mp4 (L-cuts and J-cuts by giving "voice" its own seconds), the clip's own sounds with their hum
+  turned down (it differs by up to 28 dB between takes and jumps at every cut), one bed under everything, layers for
+  sounds and music with their own level curve, captions moved to the scene's clock and ended at the cut when the voice
+  has ended. A 70 s scene renders in about 25 s. The EDL is kept in the ad folder (edl_<scene>_v<n>.json).
+- Before it goes out: repeat_check.py and flash_check.py on the file, lone_sounds.py on tmp/<name>_voice.wav (a step or
+  chair that slipped into the voice stem: start the voice range at the word), Whisper on the whole scene, and the
+  captions on a sheet with the 1:1 lines drawn in.
+- A shot starts just before its voice: when the speaker's turn is written early the model holds the mouth a little open
+  until the word comes. When a voice sits 60 to 80 ms after the lips on a short line, move that voice range, not the
+  picture (third number of the range).
+
 ## Pace pass: pace_scan.py and pace_cutcheck.py
 - Where speech is: the recogniser's words on the un-subtitled file stretched to the end of their loud run, plus the
   subtitle rows (logs/<clip>_subs.log). A cut takes only frames outside that and 18 dB under speech [L204, L242]
