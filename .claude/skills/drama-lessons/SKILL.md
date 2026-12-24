@@ -81,7 +81,7 @@ s = a step of the old SKILL.md, a file name = an old reference file (both in `re
 
 ### Locations and sets (stage 2)
 - **R9.** Before any still: the blocking plan, the setups file through shot_spec.py and a Blender set through blender_set.py; fix every WARN or say why it stays. [s5, s14, s16, L35, L79, L85]
-- **R10.** The photoreal master is an edit of the empty 16:9 Blender master render (the only image, 3840x2160) with the time of day and the visible light source named; never pass a grey render to the video model, and an approved master that deviates from the set becomes the layout (process.md 3 and 4). [L85, L97, L107]
+- **R10.** The photoreal master (outdoors one wide per direction) is an edit of the empty Blender master render (3840x2160; beside it at most the approved look of the same place) with the time of day and the visible light source named; never pass a grey render to the video model, and an approved master that deviates from the set becomes the layout (process.md 3 and 4). [L85, L97, L107]
 - **R11.** Design every set object by object: each object makes sense for the place, the time and the story moment, and furniture and props are used as real people use them (process.md 4; shop products: product_and_policy.md 3). [L98, L99, L101, L104, L125, L131, L138, L266]
 - **R12.** Logic in every still, written in its LOGIC line and checked by zooming in before approval: doors, light sources, object states, one house, and an added object in the same place in every view (process.md 4). [L26, L45, L131, L144]
 - **R13.** Fix a still or a sheet by editing it ("Edit the reference image. Keep everything exactly the same ... Change ONE thing only: ..."); regenerate only when the composition is wrong. A small fix (an eye colour, a stray mark) is a local edit of the pixels, not a paid edit (start text). [L53]
@@ -89,7 +89,7 @@ s = a step of the old SKILL.md, a file name = an old reference file (both in `re
 ### Voices and takes (stages 3 and 4)
 - **R14.** Voices sound like a professional film: mature, clean, clear and realistic, fitted to the character's age and look, the room and the situation, never customer-care, voice-agent, UGC or announcer voices; the editor listens on headphones and picks from a shortlist of measured professional library voices, since no audition is generated (craft.md 5, overrides.md O6). [L16, L57, L220, L350, L389, L402, L466]
 - **R15.** Hits must be heard: cruel tags on the attack and audible hurt in the answer, never flat-only tags; crying or breaking tags only at the ad's tear peaks, almost never on a man (R21). emotion_check.py checks it before recording. [s19, L87, L490]
-- **R16.** Every take is transcribed and cleaned before it becomes Audio 1: each line with cov under 0.9 alone with the medium model, every spoken product name checked, the take through audio isolation (voice_iso.py; craft.md 5). [L17, L202, L430]
+- **R16.** Every take is transcribed and cleaned before it becomes Audio 1: each line with cov under 0.9 alone with the medium model, every spoken product name checked, no break in the voice (take_breaks.py; of several recordings of a line the clean one is used), the take through audio isolation (voice_iso.py; craft.md 5). The editor gets the clip's exact guide audio to hear together with its price. [L17, L202, L430]
 
 ### Prompts and clips (stages 5 and 6)
 - **R17.** Before every generation find what in the prompt or references limits the result and fix it; run preflight and fix every WARN or say why it stays, before the price; every paid failure becomes a new check (risky_words.json, preflight.py), and each prompt is sealed: nothing points at another clip unless it is an attached @image (craft.md 6). [s11, L22, L58, L165]
@@ -158,9 +158,9 @@ subtitles show the script words, and a remix never takes the reference's people,
    blender_set.py, and fix every WARN (R9, craft.md 3). Give every setup its lens and camera intention from the beat (a
    locked-off frame unless a move adds meaning), inside the ad's look (R44, R46, craft.md 3). Then play the scene once
    as a moving storyboard with the recorded lines (previs.py, free; process.md 4) and send it to the editor with the plan. Live adjustments in the editor's open Blender go through the `blender`
-   plugin and are copied back into the setups file (process.md 4, Live Blender). Then the photoreal master and a still
-   for every setup from its Blender view (R10, R23, process.md 3 and 4), and every story element's own reference image
-   (R23). Check every still for object sense and logic before approving (R11 to R13).
+   plugin and are copied back into the setups file (process.md 4, Live Blender). Then the photoreal wide (outdoors one per
+   direction) and every setup's background as a free crop of it with ref_crops.py; a paid still of its own only where the
+   script warns or the shot needs more (R10, R23, process.md 3 and 4), and every story element's own reference image (R23). Check every still for object sense and logic before approving (R11 to R13).
 5. **Takes carry the emotion** (stages 3 and 4). Shortlist and measure professional voices, the editor listens and picks (R14). Before
    el_dialogue.py run emotion_check.py and fix every hit without audible pain (R15, craft.md 5). After recording,
    transcribe every weak line on its own, clean every take (R16) and re-record a flat or broken line once, before any
@@ -171,7 +171,8 @@ subtitles show the script words, and a remix never takes the reference's people,
    ad folder run `python3 "<this skill's folder>/scripts/scene_check.py" pre <clip_id>` and look at
    tmp/<clip_id>_setups.png (each setup's Blender view beside its still: same framing, same lens, the set built behind
    the person), then `python3 "<this skill's folder>/scripts/preflight.py" <clip_id> tmp/<clip_id>_t<k>.json`. Fix
-   every WARN of both or say why it stays, then price (R17). A changed prompt is shown whole, with one line on what
+   every WARN of both or say why it stays, then price (R17), with the clip's exact guide audio as an mp3 beside the price:
+   the model copies its faults (R16). A changed prompt is shown whole, with one line on what
    changed. When a test from `test_bench.py list` fits a clip of this ad, offer it with its price next to the batch
    (R39, process.md 9).
 7. **After every clip** (stage 7). First take the one-frame-a-second jumps out of a HappyWan raw clip (free, under a

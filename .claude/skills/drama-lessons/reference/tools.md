@@ -69,6 +69,16 @@ Rules live in SKILL.md, not here.
   cut inside a sound. Run it before each batch on the lines the batch uses and re-cut a flagged word from its source
   take to the energy boundary (C20_NEIGHBOUR_EN: 20 of lines 41 to 113 flagged; line 53 'Coffee?' had lost its rising
   end, the source still loud 0.25 s past the cut). A breath at the edge is harmless: listen before re-cutting
+- `take_breaks.py <file>[@start+seconds]` names the places where a loud vowel loses its period for 25 to 250 ms and comes back:
+  SKIP = two within 0.35 s (the ear hears a skip, the model copies it), LISTEN = one place (a cry, a hard start, a glottal t
+  read the same: the editor's ear decides). `--clip <id>` reads the guide lines of a clip, `--compare` ranks several recordings
+  of one line. take_squeak.py and preflight.py run it by themselves. C20_GIFTTAG_EN L07j (2026-12-24): the take of 'You will
+  think I'm crazy.' fell from 207 to 100 Hz twice (50 and 90 ms); the paid clip had both breaks at the same words. Of the ad's
+  34 line takes only this one is marked SKIP. The second recording of the line, already paid for, was clean.
+- A word that stands alone after half a second of silence ('... Christmas, | and | he gave it') was swallowed by the model; in
+  the recording where it follows at once Whisper is sure of it (0.85 against 0.55). Compare that number between recordings.
+- Before the price: join the clip's guide lines as the model gets them (pauses shortened to 0.6 s) into one mp3 and send it.
+  A measurement cannot hear; the editor can, before anything is paid.
 
 ## cc_comfy.py and Command Center jobs
 - Read the house script's usage by running it without arguments (python3 comfy.py), never with cat or sed: the file carries
@@ -240,6 +250,9 @@ Rules live in SKILL.md, not here.
   each word onset and close in each pause? [L448]
 - The per-span lag of short emotional lines scatters up to 600 ms with a right picture: never read it alone. Finishing
   moves the voice 0 to 5 ms, a join more: measure clip by clip in the joined file (scene_check.py seq) [L448]
+- The proof on short lines is the closed sounds: on m, b, p, f and v the lips must be shut in the frames where the voice
+  drops (b, p, f) or hums (m). mouth_sheet.py with step 0.042 around five or six such words shows it. C20_GIFTTAG_EN L07j
+  read -333 and -542 ms (r 0.36 to 0.74) and was exact on all six: the correlation had locked on the neighbouring syllable.
 
 ## Voice tone across clips: voice_balance.py and EQ
 - Measure a HappyWan voice's tone on vowel frames with voice_balance.py against the clips the editor approved: on all
@@ -340,6 +353,8 @@ Rules live in SKILL.md, not here.
   fills the band with the frame's top rows, stretched and blurred [L253]
 - Only when the top of the frame is out-of-focus background. In a clip, list the shots in tmp/<clip>_headroom.json and
   finish_wan.sh runs headroom_spans.py; how many px: craft.md 3 [L253]
+- face_height.py <clip or still> [every n frames] [from] [to] prints forehead, eyes and chin of every face in percent of the frame
+  height: compare it with the Blender view's number before deciding whether a shot is too high (C20_NEIGHBOUR_EN S32e, 2026-12-24)
 - Otherwise enlarge that one shot about 12 percent, anchored at the top centre, on the raw file before finishing, then
   crop_check.py 1:1 again (a push-in on a hand-on-middle MS put the eyes at 21 to 22 percent) [L343]
 
@@ -429,6 +444,11 @@ Rules live in SKILL.md, not here.
   picture, no Audio 1, a person of the clip's rows without a sheet, a wrong length); before that it stopped on
   Seedance's 'content'. A clip of a parallel batch still gets the R23 warning (no last frame of the clip before
   exists yet): say so and attach the stills of its own setups.
+- preflight.py on a coverage clip (plan.json clips[] "coverage": true: one camera, one speaker, cut in the edit): since 2026-12-24
+  it asks only for the sheets of the people in the clip's "states", reads only the lines in its line_times, and leaves out the
+  R23 warning and the reaction after a hit (another clip's shot; the EDL gives it 1.5 to 3 s). Before that 14 clips gave 60
+  false WARNs, and the real ones (a negated action, a wrong word in the states) were lost among them
+- scene_check.py pre: a cut that jumps in time on purpose is written as plan.json states.<clip>.jump = "a minute later, ..."
 - preflight.py's rhythm WARN on a one-take reveal in short lines (R21, L505) stays with that reason, and it counts a
   hit's reaction only by its own words (swallow, jaw clench, looks away, breath catches, eyes shine, a smile breaks,
   laughs...), so write the reaction's actions with those words (C20_GIFTTAG_EN L05, 2026-12-21)
@@ -453,9 +473,27 @@ Rules live in SKILL.md, not here.
     lines on the left edge of the bridge (up to 17 percent of the edge pixels; the editor saw them). Fixed in v31. After
     every warp, count edge pixels with U and V both under 100: the original clip has none.
 
+## ref_crops.py: every setup's background out of one or two wides
+- Setups file: "masters": {"N": {"cam", "aim", "lens", "size", "hide"}}, one wide per direction the scene looks in; the best
+  camera is one the scene has already (the widest setup, moved back). `blender_set.py blocking/<Lxx>_setups.json --quick
+  --only <any setup>` renders their empty views, one Seedream edit each makes them photoreal (R10), then add "image" and
+  run `ref_crops.py blocking/<Lxx>_setups.json` (8 s for 21 setups): locations/<Lxx>_set_<setup>.png, the JPG for the clip
+  and tmp/<Lxx>_plates.jpg, every Blender view beside its crop.
+- It fits edges, not the picture: when the photo has moved something (Seedream set the garden gate 2 m further right on
+  C20_NEIGHBOUR_EN L04), the crop is where the set has it. So look at the sheet. "loose fit" comes mostly from close singles,
+  where near and far things shift against each other: compare what is right behind the head, and place it by hand with
+  "master" and "crop" on the setup when it is off (C20: 7 of 21 were placed by hand).
+- A thing whose build matters is modelled with its real parts for the wide: with plain slabs for a step-ladder the photo
+  gets an invented one, with side rails, treads and rear legs in the blockout it stood right on the first try.
+- A still with people (a group photo) is its own order: the wide's crop as the place, each person's sheet, "exactly five
+  people" and each one's place. The place then matches the shots around it (20.89 credits with 8 references).
+
 ## people_check.py: a person in a shot who should not be there
 - `scripts/people_check.py <clip>` runs by itself at the end of finish_wan.sh; `--edl <edl.json>` checks every shot of a cut
   made with intercut.py: run it, with flash_check.py, before the editor sees the cut (4 s a clip, 25 s for 28 shots).
+- Until 2026-12-24 it read only rows written `SETUP C:`; rows written `SETUP C, @image2 as the place:` gave 0 shots and a false
+  'PEOPLE CHECK OK'. Now 0 shots is a WARN: an OK is worth nothing before you see how many shots it counted. With no path it
+  takes the raw take in use (plan.json, then progress.json "best", with its _smooth copy)
 - It counts people with an open detector and compares them with "frames" of the shot's SETUP in blocking/. An over-the-shoulder
   shot and a mirror show one person more and are fine; look at tmp/<name>_people.png. On C20_GIFTTAG_EN it flagged 8 of
   42 clips: one real fault (L06d), six shoulders in the foreground, one mirror (2026-12-24).
@@ -479,6 +517,9 @@ Rules live in SKILL.md, not here.
   has ended. A 70 s scene renders in about 25 s. The EDL is kept in the ad folder (edl_<scene>_v<n>.json).
 - Words that run on under pictures: `"voices": [{"clip", "in", "out", "at"}]` lays them at a second of the scene, the shots get
   `"voice": null`. WARN lips names each shot whose mouth is more than a frame off its own words, with the right "in".
+- The light of one clip: `"grades": {"L07j": "<ffmpeg filter>"}` beside "shots" (or "grade" on one shot) grades the whole picture
+  of that clip. Measure light, dark parts, bright parts, red and yellow on the skin of both clips first; a curve that lifts the
+  dark parts came nearer than gamma alone. It cannot change a shape: a fuller neck stays (R27: regenerate).
 - Captions and faces: `"cap_auto": true` puts every shot's captions under the chin and inside the 1:1 zone by itself; without
   it a WARN caption names the shot and the height. A mouth that stays covered at the bottom of the zone is a framing fault:
   lift the face (zoom and a minus dy). An approved cut had a caption on the listener's chin that nobody had seen
