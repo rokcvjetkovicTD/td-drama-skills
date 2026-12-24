@@ -409,6 +409,10 @@ Sources: the team's sound_and_edit.md (bed and effects), L326 (music), L453 (dea
   that end with the patch's head or tail so they become one shot (L205).
 - Never lay footage of a talking person over other words, even a wide with small faces; reuse a wide only where the
   person is silent, otherwise regenerate it lip-synced to the clip's sound (L259).
+- A sound the editor wants out of the finished film: when they ask to be shown the spot first, change nothing yet and
+  send a clip of a few seconds: the place as it is, then the same picture with only the found sound, louder, a red frame
+  while it sounds and the film's own time on top. Name its start and end to a tenth of a second and what it is (editor,
+  C20, 2026-12-24; L569).
 - After every clip measure each speaker's loudness (ebur128 on their spans); a speaker more than about 1.5 LU off
   the others is lifted with a voice-only gain (demucs vocals about +3.5 dB, +2.5 dB at 3 kHz, +1.5 dB at 220 Hz,
   remixed with no_vocals); the room stays as it was (L241).

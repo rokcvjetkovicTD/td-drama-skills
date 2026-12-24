@@ -42,8 +42,10 @@ def main(a):
     if a[0] == "--edl":
         e = json.load(open(a[1])); name = os.path.splitext(os.path.basename(a[1]))[0]; Q = []; t0 = 0
         for i, s in enumerate(e["shots"], 1):
-            m = (s["in"] + s["out"]) / 2; w = next((r for r in rows(s["clip"]) if r[0] <= m < r[1]), None); v = e.get("pics", {}).get(s["clip"]) or C[s["clip"]]["take"]
-            Q.append((f"shot {i} at {int(t0 // 60)}:{t0 % 60:04.1f} ({s['clip']})", v, s["in"], s["out"], w[2] if w else "?", w[3] if w else None)); t0 += s["out"] - s["in"]
+            c = s.get("clip") or re.sub(r"_(t\d+\w*|clean|pic)$", "", os.path.splitext(os.path.basename(s["pic"]))[0]); m = (s["in"] + s["out"]) / 2; t1 = t0 + s["out"] - s["in"]
+            if c not in C: t0 = t1; continue        # a placeholder still of a rhythm preview
+            w = next((r for r in rows(c) if r[0] <= m < r[1]), None); v = s.get("pic") or e.get("pics", {}).get(c) or C[c]["take"]
+            Q.append((f"shot {i} at {int(t0 // 60)}:{t0 % 60:04.1f} ({c})", v, s["in"], s["out"], w[2] if w else "?", w[3] if w else None)); t0 += s["out"] - s["in"]
     else: name = a[0]; v = a[1] if len(a) > 1 else C[name].get("take") or f"raw/{name}_t1.mp4"; Q = [(f"{name} {r[0]:.1f}-{r[1]:.1f} s", v, r[0] + .1, r[1] - .1, r[2], r[3]) for r in rows(name)]
     run = net(); bad = 0; sheet = []; cap = {}
     for lab, v, t, u, k, who in Q:

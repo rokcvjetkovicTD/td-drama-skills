@@ -181,6 +181,11 @@ Rules live in SKILL.md, not here.
   text (and spoken) in lines.json to the clip's part, run finish_wan.sh, then put lines.json back (a backup and a
   trap on exit). Finish such clips one after another, never two at once, since both read and change lines.json
 
+- speech_natural.py reads the ad's language from project.json "lang" (2026-12-24): with its old English model a German
+  clip gave 'line not found' for every line and one false RUSHED x0.77 (C20_OMA_DE S03: the line was x1.05). Its take
+  files are takes/lines/<nnn>_<Name>.wav: write there the line as the model got it (pauses already cut for Audio 1),
+  so tempo is compared like with like. Numbers are compared as words ('30 Jahre' is 'Dreißig Jahre')
+
 ## Voice-over: picture_fit.py --vo and vo_block.py
 - picture_fit.py --vo lays the take on a clip with no mouth on screen (R27) and takes each line from its spoken words
   out to the silence, not from ElevenLabs segment marks; NOTE or WARN shows where they disagree [L378]
@@ -487,6 +492,20 @@ Rules live in SKILL.md, not here.
   turned down (it differs by up to 28 dB between takes and jumps at every cut), one bed under everything, layers for
   sounds and music with their own level curve, captions moved to the scene's clock and ended at the cut when the voice
   has ended. A 70 s scene renders in about 25 s. The EDL is kept in the ad folder (edl_<scene>_v<n>.json).
+- Words that run on under pictures: `"voices": [{"clip", "in", "out", "at"}]` lays them at a second of the scene, the shots get
+  `"voice": null`. WARN lips names each shot whose mouth is more than a frame off its own words, with the right "in".
+- Captions and faces: `"cap_auto": true` puts every shot's captions under the chin and inside the 1:1 zone by itself; without
+  it a WARN caption names the shot and the height. A mouth that stays covered at the bottom of the zone is a framing fault:
+  lift the face (zoom and a minus dy). An approved cut had a caption on the listener's chin that nobody had seen
+  (C20_GIFTTAG_EN dinner v6, 0:31).
+- A free rhythm preview before a long scene is paid for: the finished voices (or the guide takes) at their scene seconds, every
+  approved shot that stays, and for each shot still to be made a labelled still (`"pic"`: a frame of the same person in the
+  same look, or the original's frame in grey). It gives the length, the order of the faces and the seconds each new clip
+  must hold, so the price is exact. C20_GIFTTAG_EN kitchen (2026-12-24): 60 shots, 156 s, of them 97 s new, ordered as
+  113 s of clips; the nine clips of the first version were 188 s. Keep the preview's builder in the ad folder: the final cut uses the same clock.
+- Before a kept clip is given up for a wrong object or an old look at its edge, try a crop of 1.5 and look at it frame by frame:
+  two kitchen clips with a look-alike pouch kept five shots so (12 s, C20_GIFTTAG_EN L07c and L07h). The crop only cuts away;
+  nothing is painted (R27).
 - Before it goes out: repeat_check.py and flash_check.py on the file, lone_sounds.py on tmp/<name>_voice.wav (a step or
   chair that slipped into the voice stem: start the voice range at the word), Whisper on the whole scene, and the
   captions on a sheet with the 1:1 lines drawn in.
