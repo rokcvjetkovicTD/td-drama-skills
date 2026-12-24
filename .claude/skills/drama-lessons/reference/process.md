@@ -448,7 +448,8 @@ test (overrides.md O4).
 - The house route: the task's comfy.py, downloaded again before every run as the start text says (`mkdir -p
   comfy-<task> && cd comfy-<task> && curl -sSf -o comfy.py https://command-center.tasty-dose.com/api/aicc/kit/<task>`,
   or the team's `router.py script`). Read its usage first: what it makes changes with Command Center, and the start
-  text of the day and `python3 comfy.py` win over the notes here. Since 2026-12-15 it takes audio references for
+  text of the day and `python3 comfy.py` win over the notes here. Before any price goes to the editor run `kit_check.py` on the
+  job files: free, it names every job the kit would refuse (tools.md, cc_comfy.py). Since 2026-12-15 it takes audio references for
   Seedance and HappyWan (L338); HappyWan dialogue is planned with `python3 comfy.py --dialogue plan.json` (start text).
 - Our route, for a body the house script cannot express (a 16:9 or 4K still, a HappyWan body with its own
   negative_prompt from wan_body.py): the same address directly, `TD_TASK=<task id> python3 scripts/cc_comfy.py
