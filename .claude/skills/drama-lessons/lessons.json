@@ -1,5 +1,5 @@
 {
- "next_id": 568,
+ "next_id": 570,
  "lessons": [
   {
    "id": 1,
@@ -14712,6 +14712,44 @@
      "date": "2026-12-24",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE, 2026-12-24: of 8 views made from blockouts with the master as image 2, three moved fixtures: the kitchen three weeks later got a sink in the far run and the hob beside the fridge (master: sink under the window, hob in the middle); the view behind the table got a door and a second hob and kettle on the window wall; the gym's view of the visitor's place was drawn from behind the chair with the window behind the trainer. The two views that were edits or crops of the master (the pantry door ajar, the hallway wall) kept everything."
+    }
+   ]
+  },
+  {
+   "id": 568,
+   "stage": "voices",
+   "rule": "Before a line cut out of a take goes to the model as dialogue audio, listen to or measure its first second: a sound of about 100 ms that stands alone before the first word is the end of the word or hum before the cut. Silence it in the audio first, or the model speaks it and opens the mouth on it. In a finished cut run scripts/lone_sounds.py on the voice track; a leftover is only silenced (nothing moves), and the music then dips on the real first word.",
+   "why": "The music ducks for the leftover, so it stands alone in near silence and the editor hears it at once.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 5:29.3, after the 5:27 bridge: 100 ms, -21 dB, the end of Maria's 'Mmm' in tmp/B07_p1_audio1.wav (0.47-0.57 s), heard by the editor in v39; silenced in v40, picture bit-identical, only 5:29.0-5:30.0 of the mix changed."
+    }
+   ]
+  },
+  {
+   "id": 569,
+   "stage": "workflow",
+   "rule": "When the editor asks to be shown the spot before a sound is removed, change nothing yet and send a clip of a few seconds: first the place as it is, then the same picture with only the found sound, louder, a red frame while it sounds and the cut's own time on top. Name the start and end to a tenth of a second and what the sound is.",
+   "why": "The editor and the measurement can mean two different sounds; a wrong removal takes something that belongs there.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v39: 'Preden ga odstraniš, mi potrdi, da si našel točno tisti del'; the clip of 5:26-5:32 was answered with 'Pravi del, odstrani'."
     }
    ]
   }
