@@ -61,6 +61,8 @@ what we do instead; the stage card marks those lines in the team's text.
   lesson is lost.
 - Another session saved lessons meanwhile: the script merges `lessons.json` by lesson id by itself and renumbers
   your new lessons after main's (it prints `L213 -> L215`: use the new ids from then on). Never merge the JSON by hand.
+  A line `WARN L<n>: both sessions reworded this rule` means main's wording of that rule is now only in its history:
+  combine the two wordings with `lesson.py edit` (main's is printed under the line) and save again.
 - If the push to `main` is refused, the script pushes a branch instead and prints a link: give it to the editor to
   merge. Any `FAIL` line: tell the editor before the session ends.
 - Changes to the rulebook, the standing steps or reference files of drama-lessons follow the same path, with a commit
