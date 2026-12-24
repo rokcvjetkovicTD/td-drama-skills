@@ -14758,7 +14758,7 @@
    "stage": "workflow",
    "rule": "When the editor asks to be shown the spot before a sound is removed, change nothing yet and send a clip of a few seconds: first the place as it is, then the same picture with only the found sound, louder, a red frame while it sounds and the cut's own time on top. Name the start and end to a tenth of a second and what the sound is.",
    "why": "The editor and the measurement can mean two different sounds; a wrong removal takes something that belongs there.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_LEITER_DE"
@@ -14769,6 +14769,11 @@
      "date": "2026-12-24",
      "ad": "C20_LEITER_DE",
      "text": "C20 v39: 'Preden ga odstraniš, mi potrdi, da si našel točno tisti del'; the clip of 5:26-5:32 was answered with 'Pravi del, odstrani'."
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "",
+     "text": "retired: merged into process.md 8 (Repairs: sound and patch shots)"
     }
    ]
   },

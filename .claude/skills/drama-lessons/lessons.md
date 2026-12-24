@@ -3,9 +3,6 @@
 Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor said so or it held in 2 ads. *Candidate* = seen once: apply it, but say so when it drives a decision.
 
 ## Workflow and talking to the editor
-- [L569] **Confirmed**: When the editor asks to be shown the spot before a sound is removed, change nothing yet and send a clip of a few seconds: first the place as it is, then the same picture with only the found sound, louder, a red frame while it sounds and the cut's own time on top. Name the start and end to a tenth of a second and what the sound is.  
-  Why: The editor and the measurement can mean two different sounds; a wrong removal takes something that belongs there.  
-  Seen 1x (C20_LEITER_DE); last: C20 v39: 'Preden ga odstraniš, mi potrdi, da si našel točno tisti del'; the clip of 5:26-5:32 was answered with 'Pravi del, odstrani'.
 - [L421] *Candidate*: When the editor allows several clips at once, send the clips of an approved location as one batch on one priced yes, but in this order: re-read the stage card before the batch, generate and review the first clip, find the cause of every new fault, change the prompts of the clips not yet sent, then send the rest together. Build the clips of one location from one template file so LAYOUT, BACKGROUNDS, KEY PROP, CHARACTERS and LOOK are word for word the same, and pass every clip the end of the clip before it in story order (its last frame and each person's latest angle), never frames of an older state (R23).  
   Why: The editor's words (2026-12-17): you may generate several clips at once; check the skills first and use the lessons from earlier faults; when a review shows a new fault, find why and apply it to the next clips.  
   Seen 1x (C20_GIFTTAG_EN); last: C20_GIFTTAG_EN hallway: S03b sent alone first with a changed lead for James's line, S03c to S03e built from tmp/build_L02.py and held back until S03b was reviewed.
