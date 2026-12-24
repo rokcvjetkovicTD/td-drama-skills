@@ -1,5 +1,5 @@
 {
- "next_id": 602,
+ "next_id": 603,
  "lessons": [
   {
    "id": 1,
@@ -14764,10 +14764,11 @@
    "rule": "A second view of an approved room is not made from its blockout again: Seedream re-invents the fixtures although the master is passed as the look image. For another hour in the same room, relight the approved view with an edit ('Keep everything exactly the same. Change ONE thing only: the light ...'). For another direction, take a crop of the 4K master first; buy a new view only for a wall the master does not show, name every fixture of that wall by its place, and compare it with the master object by object before any clip uses it.",
    "why": "Every clip of a place passes these stills, so a sink or a door that moves between two stills moves between two scenes; a relight edit and a crop cannot move anything.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_OMA_DE",
-    "C20_NEIGHBOUR_EN"
+    "C20_NEIGHBOUR_EN",
+    "C20_DANCE_EN"
    ],
    "created": "2026-12-24",
    "evidence": [
@@ -14780,6 +14781,11 @@
      "date": "2026-12-24",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN L04 (2026-12-24): every view of the green and of the red-door side is a crop of the wide looking that way; house, wall lights, tree and ladder are the same in all of them"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN L01, 2026-12-24: the body's approved kitchen still shows the window, the wall cabinets and the hob. The wall with the glazed back door was bought as one new 9:16 view from the blockout of a wide setup (image 1) with the approved still as image 2 and every fixture named by its place: the first take matched cabinets, knobs, worktop, tiles, window and plant, the door hangs on its frame and stands open as written (10.76 credits). Only the sink's overflow slots, which read like small glyphs, were painted out locally."
     }
    ]
   },
@@ -15531,6 +15537,25 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "L07k: line planned at 1.5 s (she looks up from the pouch first) was heard at 0.24 s; in the same batch the first line of L07l came 0.86 s and of L07v 1.4 s late. The puzzled look was taken from the 2.7 s after the line"
+    }
+   ]
+  },
+  {
+   "id": 602,
+   "stage": "characters",
+   "rule": "When a sheet edit puts a layer over an outfit (a coat over a dress, a cardigan over a blouse), write into the ONE change which part of the outfit stays visible under it and how (the low square neckline between the lapels, the hem under the coat): Seedream redraws the covered garment to suit the new layer.",
+   "why": "The person then wears a slightly different dress under the coat than in the scenes without it, and the sheet no longer says what 'the same dress' is.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DANCE_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN 2026-12-24, Rival_Sophie_coat_t1 (an edit of the body's sheet, 'Keep everything exactly the same ... Change ONE thing only: over the dress she wears a long camel wool coat, open'): face, hair, boots and all six panels were kept, but the dress's low square neckline came back as a round neck."
     }
    ]
   }

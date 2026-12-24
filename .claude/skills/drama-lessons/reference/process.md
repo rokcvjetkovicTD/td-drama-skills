@@ -10,6 +10,9 @@ Built on 7 Dec 2026 from the AI CC meeting of 4 Dec 2026 and the cost, source an
   megapixels (1440x2560, 2560x1440, 2048x2048), 0.079 USD (16.67 credits) at 8.3 megapixels (3840x2160, 2880x2880), plus
   0.008 USD (1.69 credits) for each reference image. `cc_comfy.py estimate` counts both to the credit: quote its figure
   (R35). `router.py estimate` shows 0.04 for every still. (L228, L230)
+- A 1k still (720x1280) is cheaper: one with one reference was billed 5.91 credits (0.028 USD), so about 4.2 credits
+  for the image plus 1.69 for the reference; a 2k still (1440x2560) with two references was billed 10.76 credits, as
+  the line above says (C20_DANCE_EN, 2026-12-24, both through the house comfy.py).
 - ElevenLabs: quote from the price list (eleven_v3 takes 0.5 credit per character, tags included; voice isolation
   1,000 credits per minute; a sound effect with a set duration 40 credits per second). The workspace counter is shared
   by the team and moves some minutes after a call: read it before and a few minutes after a batch and report the
