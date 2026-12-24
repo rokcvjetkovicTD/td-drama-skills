@@ -71,6 +71,10 @@ Rules live in SKILL.md, not here.
   end, the source still loud 0.25 s past the cut). A breath at the edge is harmless: listen before re-cutting
 
 ## cc_comfy.py and Command Center jobs
+- Read the house script's usage by running it without arguments (python3 comfy.py), never with cat or sed: the file carries
+  the task's token, and its first 60 lines print it into the session
+- HappyWan "edit": true changes a supplied clip and bills its source seconds as well (a 4 s shot costs 8 s). Not tried with a
+  line in Audio 1 yet: a test first, priced and asked (R39)
 - HappyWan (wan/happywan): 2 to 45 s, 480p, image references, first and last frame, audio at the same price. What the
   task's comfy.py takes changes: read its usage first (process.md 10) [L277]
 - HappyWan billed 0.050 USD a second at 480P on every job so far (about 10.55 credits a second); Command Center's free
@@ -124,6 +128,8 @@ Rules live in SKILL.md, not here.
   of the transcript [L171]
 
 ## voice_iso.py: isolation and mutes
+- The service refuses sound under 4.6 s (HTTP 400 audio_too_short): voice_iso.py now sends a short clip with silence behind it
+  and cuts the answer back to the clip (C20_NEIGHBOUR_EN S29pW, 4.05 s)
 - voice_iso.py caches the isolation per clip by a hash of the clip's sound, so a second finish costs nothing. After
   finishing a new take, check that tmp/iso/<id>_voice.wav correlates near 1 with the raw clip's envelope [L366, L440]
 - A word the model says twice ('You, you helped me'): mute the first in the isolated voice (finish_wan.sh ... -- --mute
@@ -432,6 +438,28 @@ Rules live in SKILL.md, not here.
     lines on the left edge of the bridge (up to 17 percent of the edge pixels; the editor saw them). Fixed in v31. After
     every warp, count edge pixels with U and V both under 100: the original clip has none.
 
+## intercut.py and finish_lines.py: a scene from one-speaker clips
+- Coverage: each clip holds ONE speaker's lines in the order of the scene, the partner silent or out of frame, plus a few
+  seconds of listening; the scene is then cut from these clips. Second speakers inside a clip start 2 to 2.5 s late and
+  the shot waits for them; with one speaker per clip the edit decides the rhythm. C20_GIFTTAG_EN dinner and hallway
+  (2026-12-24): five new clips, all first takes, with six kept shots gave 28 shots in 70 s, mean 2.5 s (the version cut
+  from two-speaker clips: 85 s).
+- `scripts/finish_lines.py <clip> <raw> [<dialogue plan>]` finishes a clip that holds only some lines, or parts of lines
+  (tmp/dlg/<clip>_plan.json "lines": speaker, start, end, file, text, and "caption" when the caption is written
+  differently, 26 for Twenty-six). It lends finish_wan.sh temporary line numbers from 901 and puts lines.json and
+  plan.json back as they were. Several clips can run side by side.
+- `scripts/intercut.py <edl.json> <out.mp4>` cuts the scene from the ad folder: picture from raw/<clip>_clean.mp4, voice
+  from clips/<clip>.mp4 (L-cuts and J-cuts by giving "voice" its own seconds), the clip's own sounds with their hum
+  turned down (it differs by up to 28 dB between takes and jumps at every cut), one bed under everything, layers for
+  sounds and music with their own level curve, captions moved to the scene's clock and ended at the cut when the voice
+  has ended. A 70 s scene renders in about 25 s. The EDL is kept in the ad folder (edl_<scene>_v<n>.json).
+- Before it goes out: repeat_check.py and flash_check.py on the file, lone_sounds.py on tmp/<name>_voice.wav (a step or
+  chair that slipped into the voice stem: start the voice range at the word), Whisper on the whole scene, and the
+  captions on a sheet with the 1:1 lines drawn in.
+- A shot starts just before its voice: when the speaker's turn is written early the model holds the mouth a little open
+  until the word comes. When a voice sits 60 to 80 ms after the lips on a short line, move that voice range, not the
+  picture (third number of the range).
+
 ## Pace pass: pace_scan.py and pace_cutcheck.py
 - Where speech is: the recogniser's words on the un-subtitled file stretched to the end of their loud run, plus the
   subtitle rows (logs/<clip>_subs.log). A cut takes only frames outside that and 18 dB under speech [L204, L242]
@@ -554,6 +582,13 @@ Rules live in SKILL.md, not here.
 - Before a final goes out, `scripts/repeat_check.py <video>` (30 s for 9 min) lists footage shown twice, frozen and
   black frames. On C20 v38 it named every replayed scene shot the CC reviewer had listed, at the same times; v39 came
   back with none. A still with a push-in over it is not caught: look at the last shot (C20, 2026-12-23) [L561, L562]
+- Small jumps inside a shot: `scripts/skip_check.py <video>` (40 s for 9 min). HappyWan leaves one frame a second out of
+  every clip it delivers (raw frames 24, 48, 72 ...: a double step; our download does not touch the file), seen only
+  where a hand, a head or the camera moves fast just then. The repair keeps length and sound: the two frames at the jump
+  (n-1, n) are made anew from the two real ones at 1/6 and 5/6 of the way, so the double step becomes three equal ones,
+  with RIFE 4.25 lite (ONNX, MIT, `t9749/rife-4.25-lite-onnx`, 0.6 s a frame on the CPU; pad to multiples of 64). Never
+  across a cut: each shot has its own phase. Hands, faces, captions and the pack stayed clean on six of the strongest
+  places. Optical flow and minterpolate tear a fast hand (C20, 2026-12-24)
 
 ## report.md and costs: router.py report, td_aicc_cost
 - router.py report rewrites report.md from scratch: keep the ad's own report in ad_report.md and append it after the
