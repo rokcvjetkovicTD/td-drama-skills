@@ -45,7 +45,7 @@ def rows(cid):
         except (OSError, KeyError, ValueError): continue
         for k, line in q.items():
             if isinstance(line, str) and line in t: W[k] = src.get(k, {}).get("frames")
-    return [(float(a), float(b), k, W.get(k)) for a, b, k in re.findall(r"^(\d+\.\d+)-(\d+\.\d+) \| (?:SETUP )?(\w+)[:,]", t, re.M)]   # "SETUP C: ..." and "SETUP C, @image2 behind her: ..."
+    return [(float(a), float(b), k, W.get(k)) for a, b, k in re.findall(r"^(\d+\.\d+)-(\d+\.\d+) \| (?:SETUP )?(\w+)[:,.]", t, re.M)]   # "SETUP C: ..." and "SETUP C, @image2 behind her: ..."
 def main(a):
     if a[0] == "--edl":
         e = json.load(open(a[1])); name = os.path.splitext(os.path.basename(a[1]))[0]; Q = []; t0 = 0

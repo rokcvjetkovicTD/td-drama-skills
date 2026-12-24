@@ -1,5 +1,5 @@
 {
- "next_id": 595,
+ "next_id": 599,
  "lessons": [
   {
    "id": 1,
@@ -12540,10 +12540,11 @@
    "stage": "locations",
    "rule": "Never ask Seedream to turn a long-lens close setup's blockout into a still: a blockout that is mostly one flat surface (the wall or the van side behind a person at 85 to 135 mm) gives it nothing to keep, and it returns the look image (image 2) almost unchanged as a wide view. Use blockout-to-photoreal only for setups whose blockout shows several distinct shapes (wides, medium wides). For a close setup take the background from what exists: crop the matching part of an approved wide still that looks the same way, or use the last frame of the previous clip at that place (R23).",
    "why": "Six close-setup stills of one batch came back as the same wide view of the house and the van, useless as backgrounds for over-the-shoulder and close shots, and the money was spent.",
-   "status": "candidate",
-   "seen": 2,
+   "status": "confirmed",
+   "seen": 3,
    "ads": [
-    "C20_NEIGHBOUR_EN"
+    "C20_NEIGHBOUR_EN",
+    "C20_DUBAI_DE"
    ],
    "created": "2026-12-18",
    "evidence": [
@@ -12556,6 +12557,11 @@
      "date": "2026-12-18",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S01-S05 v2, editor 2026-12-18: every close setup (B, C, E, K) came from crops of the approved wides (Q, S, A) instead of Seedream stills, and the editor's whole verdict on v2 besides two notes (the fairy lights, the 35 s join) was 'ostalo pa je odlično bravo!'."
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-24: two medium-wide blockouts with few shapes (two window panes with a mullion, the table top, one orchid dome and a flute; setups D and P of the dinner room) with a people-free window crop and a table crop of the live video as look images: both stills came back as wide views of the whole table from another corner, not from the blockout's camera, though the look (herringbone wood, orchids, mullions, skyline) matched at once. One of them serves as the room's wide view; the exact angles come from the live video's own frames."
     }
    ]
   },
@@ -14221,12 +14227,13 @@
   {
    "id": 543,
    "stage": "workflow",
-   "rule": "A task that reuses an existing video (an intros-only iteration of a live ad) gets a body check at stage 0, before any planning: td_task carries only the Atria reference, so find the old final on the shared drive (search the title for '<pack>_S<n>'; folder [creative] Packs Coffee 2.0 / Pack <n> / <market>), check that it exists in the task's market language and whether its captions are burned in, and tell the editor what is missing.",
+   "rule": "A task that reuses an existing video (an intros-only iteration of a live ad) gets a body check at stage 0, before any planning: get the old final (td_task reference.download when it is the finished ad itself; when td_task carries only the Atria reference, find it on the shared drive: search the title for '<pack>_S<n>'; folder [creative] Packs Coffee 2.0 / Pack <n> / <market>), check that it exists in the task's market language and whether its captions are burned in, find the frame where the body starts and how the old intro is joined to it, compare the body's words with the task's script, and tell the editor what is missing or differs. When the body exists only in another market's language, that market is made first (td_aicc_market on the same task gives its text and file names) and the task's own market gets its own decision, because its speaking shots would all have to be made again. The old ad's people, places, voices and prompts are in its Media folder (process.md 2).",
    "why": "New intros would be planned and paid for a body that cannot be joined: a body spoken in another language, or with another language's captions burned in, is not reusable for the market.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_DUBAI_EN"
+    "C20_DUBAI_EN",
+    "C20_DANCE_EN"
    ],
    "created": "2026-12-22",
    "evidence": [
@@ -14234,7 +14241,22 @@
      "date": "2026-12-22",
      "ad": "C20_DUBAI_EN",
      "text": "C20_DUBAI_EN stage 0, 2026-12-22: t_nico2qwf (UK, three new intros for the live P24.5 S6). The only finals of P24.5 S6 are DE and NL (shared drive, uploaded 2026-10-31 by another editor; Pack 24.5 has no UK folder); the Atria reference is the DE master with burned German captions. Editor: 'gledam po CC in ne vidim ne videa ne linka do drive'."
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "",
+     "text": "editor: Editor 2026-12-24, C20_DUBAI_DE: 'torej menjamo introte prvo za DE market in potem bomo de lokalizirali v UK, najbolj smiselno jeres?', then 'začni z DE introti, like vzemi iz masterja'. td_aicc_market t_nico2qwf DE gave the German intros and the DE file names at once."
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN stage 0, 2026-12-24: t_u9269v56 (UK-3.5 S4, new I2 and I3 for the live UK2.5 S2). Here td_task reference.download was the finished UK final itself (110 MB by curl): English, English captions burned in, so the body is reusable; it starts at frame 1270 of 24 fps behind a white glare of 10 frames whose fading half is baked into its first 6 frames. The offer VO of the final lacks two script phrases (three gifts, sell out fast): flagged, not changed."
     }
+   ],
+   "history": [
+    "A task that reuses an existing video (an intros-only iteration of a live ad) gets a body check at stage 0, before any planning: td_task carries only the Atria reference, so find the old final on the shared drive (search the title for '<pack>_S<n>'; folder [creative] Packs Coffee 2.0 / Pack <n> / <market>), check that it exists in the task's market language and whether its captions are burned in, and tell the editor what is missing.",
+    "A task that reuses an existing video (an intros-only iteration of a live ad) gets a body check at stage 0, before any planning: td_task carries only the Atria reference, so find the old final on the shared drive (search the title for '<pack>_S<n>'; folder [creative] Packs Coffee 2.0 / Pack <n> / <market>), check that it exists in the task's market language and whether its captions are burned in, and tell the editor what is missing. When the body exists only in another market's language, that market is made first (td_aicc_market on the same task gives its text and file names) and the task's own market gets its own decision, because its speaking shots would all have to be made again.",
+    "A task that reuses an existing video (an intros-only iteration of a live ad) gets a body check at stage 0, before any planning: get the old final (td_task reference.download when it is the finished ad itself; when td_task carries only the Atria reference, the shared drive: list the pack's folder, [creative] Packs Coffee 2.0 / Pack <n> / <market>), check that it exists in the task's market language and whether its captions are burned in, find the frame where the body starts and how the old intro is joined to it, compare the body's words with the task's script, and tell the editor what is missing or differs. The old ad's people, places, voices and prompts are in its Media folder (process.md 2)."
    ]
   },
   {
@@ -14338,10 +14360,11 @@
    "stage": "workflow",
    "rule": "At stage 0 say in the task summary whether the whole drama is made or only new intros for a live video, quoting the task: an intros-only iteration opens td_task instructions.story with a STOP warning that names the live script and the cut point (PACK 34.75 S3); where the task says nothing and its pack holds both kinds, say so and ask before stage 1.",
    "why": "The two kinds differ by the whole body (here about 9 minutes of clips); a summary that leaves the scope out makes the editor ask what will be generated and paid.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_OMA_DE"
+    "C20_OMA_DE",
+    "C20_DANCE_EN"
    ],
    "created": "2026-12-22",
    "evidence": [
@@ -14349,19 +14372,25 @@
      "date": "2026-12-22",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE stage 0, 2026-12-22: my summary of t_r9pgssfm (PACK 34.75 S8: one intro, a full body, no warning, no P34.75_S8 file on the shared drive) did not state the scope; the editor asked 'kaj v navodilih ne piše da menjamo samo introte? torej tu je potreba generacija popolne nove drame?'. The warning he remembered is in t_nico2qwf (PACK 34.75 S3)."
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN stage 0, 2026-12-24: t_u9269v56 opens instructions.story with 'EXISTING BODY. DO NOT CHANGE ANYTHING' and intro_1_instruction says 'Final output: 2 videos (intro 2 + existing body, intro 3 + existing body)', while fileNames still lists three names (I1 to I3). The summary quoted both lines and said that only I2 and I3 are made."
     }
    ]
   },
   {
    "id": 549,
    "stage": "script",
-   "rule": "At stage 1 read the reviewer's rules the task carries (td_task creativeRoles: PRED for the picture, CS for spoken and written words) next to product_and_policy.md 4, and put every rule the script or the brief touches into the flags with its show-instead option: obesity as mockery, before and after bodies, a tape measure on the body, profanity (rejected also when masked).",
+   "rule": "At stage 1 read the reviewer's rules the task carries (td_task creativeRoles: PRED for the picture, CS for spoken and written words) next to product_and_policy.md 4, and put every rule the script or the brief touches into the flags with its show-instead option: obesity as mockery, before and after bodies, a tape measure on the body, profanity (rejected also when masked). Read the delivery rules (PO) as well for a rule that what the approved script or its brief orders is not the editor's error (UK:DRAMA version 24: 'Naročeno v navodilih ni napaka', before every other rule): say in the flag that the brief orders the shot, so the editor picks between the briefed shot and the show-instead knowing it.",
    "why": "The reviewer rejects by these rules, and they are stricter in places than our Meta table; a staging planned against them is paid for and then sent back.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_OMA_DE",
-    "C20_GIFTTAG_EN"
+    "C20_GIFTTAG_EN",
+    "C20_DANCE_EN"
    ],
    "created": "2026-12-22",
    "evidence": [
@@ -14374,7 +14403,15 @@
      "date": "2026-12-23",
      "ad": "C20_GIFTTAG_EN",
      "text": "UK: the task's creativeRoles forbid the word 'free' in any form (line 69 'Three free gifts' must be 'Three gifts'), and list an insult of a bigger body as contextual (line 14 'Before the belly.'); neither was in stage1_flags.md, found only at stage 8."
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN stage 1, 2026-12-24 (t_u9269v56, two new intros): the brief's shots touch PRED 12 (obesity as mockery), CS 11 and 18 (insult of a larger body, UK) and PRED 15 (before and after); the same list (UK:DRAMA version 24) carries PO 64: what the approved script or its brief orders (a shot, a title, a look, before and after) is never the editor's error and comes before every other rule, also in the UK. The flags named each rule with its show-instead and that the brief orders the shot."
     }
+   ],
+   "history": [
+    "At stage 1 read the reviewer's rules the task carries (td_task creativeRoles: PRED for the picture, CS for spoken and written words) next to product_and_policy.md 4, and put every rule the script or the brief touches into the flags with its show-instead option: obesity as mockery, before and after bodies, a tape measure on the body, profanity (rejected also when masked)."
    ]
   },
   {
@@ -15199,8 +15236,8 @@
    "stage": "qa",
    "rule": "Before a pilot is shown, set the person beside frames of the approved scene the story comes from (same evening, same look), all cropped to the same face size with the neck and the shoulders in the crop, and compare the neck, the jaw and the light on the skin. Measuring the face alone passes a clip in which she looks heavier than an hour before.",
    "why": "The viewer compares her with the shot before; a look that jumps back spoils the story, and the pilot sets the look of every clip after it.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -15210,6 +15247,16 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN L07j t1, 2026-12-24: face width, jaw and skin tone lay inside the range of the approved shots, but the neck was visibly fuller than at the dinner the same evening (L05g)"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN L07j t2 (2026-12-24): beside the dinner at the same face size the corrected pilot has the same neck and jaw, skin L 47-51 (dinner 48-49), bright:dark cheek 1.4 (dinner 1.3, first pilot 2.0). scripts of the ad: tmp/face_compare.py"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "",
+     "text": "editor: Potrdi in posnemi (editor, 2026-12-24, after the pilot was shown beside the dinner frames)"
     }
    ]
   },
@@ -15218,8 +15265,8 @@
    "stage": "prompts",
    "rule": "A close shot of a woman who must look good (on her way or after) is lit 2:1, bright and soft, the key high and in front, also at night, and she stands tall with her head up ('when she looks down, only her eyes go down'). Light 'from the lamps above her' at 3:1 and a lowered head put a shadow under her chin and make her neck look fuller. Attach a clean frame of her from the approved scene of the same evening, close and head and shoulders.",
    "why": "The same sheet and the same words for her build gave a slim neck at the dinner (2:1) and a full one in the kitchen (3:1 from above).",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -15229,6 +15276,16 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-24: L05g (2:1, bright and soft) against L07j t1 (3:1, lamps above her, eyes and head lowered); the retake with this wording is prepared, not proven yet"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN L07j t2: 2:1 light from the front, head up, a clean dinner frame of her attached: the neck and jaw came back as at the dinner in one take"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "",
+     "text": "editor: Potrdi in posnemi (editor, 2026-12-24: the pilot in soft 2:1 light, head up, is approved)"
     }
    ]
   },
@@ -15237,8 +15294,8 @@
    "stage": "voices",
    "rule": "The video model copies a fault of the guide take at the same words: a vowel whose voice breaks for 50 to 90 ms comes back as a skip, and a word standing alone after half a second of silence is swallowed. Before a clip is priced, check its guide lines (preflight runs take_breaks.py), compare every recording of the line that is already paid for and use the clean one, and send the editor the clip's exact guide audio with the price.",
    "why": "A take costs cents, the clip a dollar; the editor heard the skip only in the paid pilot, while a clean second recording of the same line had been lying in takes/ for two days. Measurements cannot hear, the editor can.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -15248,6 +15305,21 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-24: 'You will think I'm crazy.' (first recording: 207 to 100 Hz at 0.47 and 0.67 s) gave the skip at the same words in both clips made from it (L07b, L07j t1); the second recording has none and its 'and' after 'Christmas' is clear"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN L07j t2: with the clean second recording as Audio 1 the skip in 'You will think I'm crazy' is gone and 'and he gave it' is spoken whole (Whisper 0.99); take_breaks.py: no break in the finished voice"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "",
+     "text": "editor: 'če je preskok v govoru že v elevenLabs ... potem je enak preskok tudi v wan glasu' (editor, 2026-12-24); the clip made from the clean recording was approved: 'Potrdi in posnemi'"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN lines 41 and 49 (2026-12-24): the words 'thought you' broke in 3 of 5 recordings of line 41; three new recordings of each marked line alone (276 credits for both lines, 184 characters a version) gave one clean version of 41 and three of 49; take_breaks.py --compare put the clean one first"
     }
    ]
   },
@@ -15257,7 +15329,7 @@
    "rule": "A medium shot comes back from HappyWan with the head about ten points higher than the Blender view planned: write the full HEADROOM block in every medium shot too ('the top quarter of the frame shows only the background ... the eyes sit a little above the middle of the frame height'), because 'the top fifth' and 'a third of the frame height' leave the eyes on the 1:1 line; then measure with face_height.py",
    "why": "S32e's walking reveal was planned with the eyes at 35 percent and came back at 21 to 26.5 (median 24.6, 1:1 starts at 21.9); the same person framing with the full block (S26, S27 of the same ad) gave 25 to 30 percent",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -15267,6 +15339,11 @@
      "date": "2026-12-24",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S32e pilot against S26 F and S27 F, measured 2026-12-24"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "",
+     "text": "C20_OMA_DE, 2026-12-24: 85 mm singles with the full HEADROOM block came back with the eyes at 23 to 28 percent (S03 Sabine 28, S06 Sabine 23 to 25 while seated and looking up, Thomas 27); with one more sentence in the block ('The framing is loose: the shoulders and upper arms are in frame, and the eyes sit two fifths of the way down the frame') the same setups gave 30.5 (S08), 30.6 (S09) and 33.4 (S10, the same seated Sabine) by face_height.py; the 140 mm over-the-shoulder shots sat at 30 to 40 without it."
     },
     {
      "date": "2026-12-24",
@@ -15296,6 +15373,82 @@
   },
   {
    "id": 594,
+   "stage": "prompts",
+   "rule": "A hit that is not a planned tear peak may still end with wet, red-rimmed eyes and a crumpling face when the take's tags carry it (voice shaking, hurt) and the moment is a real betrayal: shown the clip with the wet eyes named and a redo priced, the editor kept it. Name it and offer the redo; do not regenerate it unasked, and keep running tears for the planned peak, which must then go one step further (a tear that falls).",
+   "why": "R21 keeps tears for the one or two peaks; the first close shot of the lead at the betrayal came out tearful without a tear written, and the question was whether that spends the peak.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE S04_t1, 2026-12-24: Maria over Thomas's shoulder on 'Dreißig Jahre, Thomas. Dreißig Jahre.' (line 11, not in tear_peaks 20 and 61): wet red eyes, no tear running; the prompt wrote 'her face falls, she blinks fast, her pressed lips quiver and she swallows hard ... her chin trembling once'. Editor: 'S04 ostane'."
+    }
+   ]
+  },
+  {
+   "id": 595,
+   "stage": "reference",
+   "rule": "At stage 1 quote to the editor, side by side, every place where the brief's picture instruction for the intro shows more than the script's own stage direction (here: the instruction says the mistress 'kisses' him against the wall and 'like the reference', the script only that she has him 'pressed against the wall'), and say which of the two the plan follows.",
+   "why": "The editor asked at stage 6, with five clips made, whether the CS really meant the kiss to be seen; the answer had to be dug out of the task's instruction field.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE, 2026-12-24: task field instructions.intro_1_instruction against the INTRO 1 stage direction of the script; the reference opens on 11.7 s of the kiss; the editor's answer after seeing both quotes: 'Poljub ostane'."
+    }
+   ]
+  },
+  {
+   "id": 596,
+   "stage": "qa",
+   "rule": "Judge the lip-sync of a short line by its closed sounds, not by a correlation: at every m, b and p the lips must be shut, and lip_closures.py lays all of a clip's closed sounds over each other and gives one lag for the clip (right HappyWan clips read -46 to -88 ms, the lips a little ahead). The lag lip_offset.py prints for a line under about 4 s is noise.",
+   "why": "Loudness and mouth opening repeat with every syllable, so on two or three syllables the correlation locks on the wrong one; a closed lip is one exact moment.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-24: lip_offset.py read -583 to +625 ms (r 0.29 to 0.69) on L07j t2 and L07r, whose lips are exact on 15 of 16 closed sounds; a voice moved on purpose by 0.15 to 0.30 s was found in all four clips tried (L07j, L07r, L07d, L07h)"
+    }
+   ]
+  },
+  {
+   "id": 597,
+   "stage": "characters",
+   "rule": "When new clips must match the people of a finished video whose project is gone (an intros-only iteration), make each person's sheet from the video itself: after the layout image pass one or two tight, caption-free face crops from the closest shots anywhere in the video (two angles) and one crop of the outfit and hair from the scene to match, name them in the prompt ('the second and third attached images are the identity: the SAME woman, seen from two angles; keep her facial identity exactly ...; the fourth shows her at the dinner: copy her dress, her necklace and her hairstyle exactly') and describe the person again in words. Seedream accepts faces from our own earlier video.",
+   "why": "Without the original sheets the new clips show other faces a few seconds before the old footage; a face seen only small in the scene itself is found large in a later scene.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-24: Wife, Husband, Sabine and the Waiter from the 1080x1920 master of P24.5 S6: all four sheets matched on the first take (14.14, 14.14, 12.45 and 10.76 credits for 4, 4, 3 and 2 input images); the Wife's face came from the terrace close-ups at 2:36 and 2:49, her dress from the dinner wide. Her two side profiles pushed the stomach past the bust line and were covered with the backdrop (L383)."
+    }
+   ]
+  },
+  {
+   "id": 598,
    "stage": "edit",
    "rule": "When a generated clip swallows the first word or two of a line and the rest is right, repair it in the cut instead of ordering it again: take the missing words from the speaker's own recorded take of the line (same voice, colour and level matched), join them inside a nasal or a stop just before the clip's own next word, and let the line start over the listener's face (J-cut), so no mouth is seen on the borrowed words. Prove it with two recognisers and with speech_look.py: every word there, no step in pitch or level at the join.",
    "why": "The clip's performance is kept, it costs nothing, and the listener's face at the start of a line that hurts him is the better picture anyway.",
