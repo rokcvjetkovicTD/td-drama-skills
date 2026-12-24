@@ -123,6 +123,10 @@ Rules live in SKILL.md, not here.
 - `comfy.py --dialogue` refuses a line whose file is longer than its end minus its start ('The line by X at 4.3s
   overruns its shot'): set end = start + the file's length rounded up, plus 0.01 s; rounding to the nearest 0.01 s
   can leave it a few samples short (C20_NEIGHBOUR_EN S18, 2026-12-21)
+- Before a price goes to the editor: `kit_check.py comfy-<task>/jobs_<clip>.json ...` asks the task's own kit whether it takes
+  each job (free, nothing is sent). One refused job stops the whole batch, and the words of a spoken line count: "three free
+  gifts" without our three gifts among the images was refused after 14 clips had been priced and approved
+  (C20_NEIGHBOUR_EN S37, 2026-12-24). Never word a line round the check.
 - The task's kit of 2026-12-21 refuses a HappyWan job without audio, a silent clip too ('manjka Audio 1 za HappyWan';
   nothing is sent or paid). Give the silent clip its own length of digital silence as Audio 1, with "sound": true, and
   say in its DIALOGUE block that @audio1 is silence and everyone keeps their lips closed. Same price; the clip came back
@@ -240,6 +244,8 @@ Rules live in SKILL.md, not here.
   un-subtitled file); still look at the first frame after every cut on the contact sheet [L356]
 - subs_tv.py keeps a line with a pause before its hit word in one caption, so the hit word shows before it is spoken:
   split it into one caption per part in tmp/<id>_tv.ass, then subs_tv.py <id> --burn [L426]
+- subs_tv.py --burn gives the clip its approved voice chain back when plan.json "voice_chain" is "close" (until 2026-12-24 it
+  left the TV chain in the clip: five clips changed their voice with a caption).
 - After a correction by hand in tmp/<id>_tv.ass burn with subs_tv.py <id> --burn: a plain run writes the .ass again from
   the subs.py rows and drops the correction [L198]
 - After any re-burn compare a frame of every shot with the old clip outside the changed area: a wrong .ass puts lines
@@ -264,6 +270,10 @@ Rules live in SKILL.md, not here.
   shut, and all of them together give the lag between lips and voice. Finishing runs it by itself ("== lips"). Our
   HappyWan clips read -46 to -88 ms (the lips a little ahead, as in life). A voice moved on purpose by 0.15 s and more
   was found in all four clips tried; with fewer than 4 such sounds it gives no verdict: look at the mouth sheet.
+- lip_closures.py with two people in the picture: one run per speaker, --face left|right and the seconds they speak (0 1.7 3.6 5.1);
+  without it the larger face is measured and there is no verdict. "Not shut there" can also be a word time that is 0.1 to 0.3 s
+  off: put the speaker's mouth beside the voice level frame by frame (mouth_sheet.py, step 0.042) before anything is
+  repaired. C20_NEIGHBOUR_EN's Christmas scene: three clips flagged, all three right on the sheet.
 - Check the lip-sync of every spoken clip before it is shown and again in the joined scene: lip_offset.py <clip>
   <cleaned voice> <spans>; clips the editor approved read r 0.5 to 0.76 [L448]
 - At r 0.3 or less look frame by frame: mouth_sheet.py <clip> <voice> <t0> <t1> <out.jpg> 0.083. Does the mouth open on
@@ -498,6 +508,19 @@ Rules live in SKILL.md, not here.
     lines on the left edge of the bridge (up to 17 percent of the edge pixels; the editor saw them). Fixed in v31. After
     every warp, count edge pixels with U and V both under 100: the original clip has none.
 
+## speech_look.py: is the word missing, dragged or late?
+- Word times cannot tell. Whisper stretches the first word of a line back over the silence or breath before it: finish_wan.sh
+  then says DRAGGED (x1.40, x2.01) on a line that is right and subs_tv.py starts the caption up to 3.5 s early; and it writes a
+  swallowed word as if it had been said. `speech_look.py <clip>` prints the voiced stretches of the clip beside its guide
+  lines; `speech_look.py out.png raw/x.mp4:0.4:2.2:"raw" takes/y.wav:0:1.5:"take"` shows both as spectrograms. Eight warnings of
+  C20_NEIGHBOUR_EN's 13 Christmas clips came down to one real fault this way (S32's swallowed "I'm").
+
+## head_plan.py: what stands above each head
+- `head_plan.py blocking/<Lxx>_setups.json` draws each framed person's planned head on the still or empty background of every
+  setup (tmp/<Lxx>_heads.jpg); ref_crops.py and scene_check.py pre draw the same outlines on their sheets. LOOK before the
+  order: a lit branch stood exactly above Emma's hair in three shots of C20_NEIGHBOUR_EN S35 and read as antlers, and the
+  next clip's porch roof would have been a hat; moving the crop sideways was free (L588).
+
 ## ref_crops.py: every setup's background out of one or two wides
 - Setups file: "masters": {"N": {"cam", "aim", "lens", "size", "hide"}}, one wide per direction the scene looks in; the best
   camera is one the scene has already (the widest setup, moved back). `blender_set.py blocking/<Lxx>_setups.json --quick
@@ -560,9 +583,17 @@ Rules live in SKILL.md, not here.
 - Before a kept clip is given up for a wrong object or an old look at its edge, try a crop of 1.5 and look at it frame by frame:
   two kitchen clips with a look-alike pouch kept five shots so (12 s, C20_GIFTTAG_EN L07c and L07h). The crop only cuts away;
   nothing is painted (R27).
-- Before it goes out: repeat_check.py and flash_check.py on the file, lone_sounds.py on tmp/<name>_voice.wav (a step or
-  chair that slipped into the voice stem: start the voice range at the word), Whisper on the whole scene, and the
-  captions on a sheet with the 1:1 lines drawn in.
+- Before it goes out: repeat_check.py and flash_check.py on the file, lone_sounds.py on tmp/<name>_voice.wav (it reads only a
+  wav), Whisper on the whole scene, and the captions on a sheet with the 1:1 lines drawn in.
+- WARN voice track (since 2026-12-24) names sound in the voice track where no caption speaks. The voice isolation keeps steps,
+  thuds and breaths where nobody speaks, and the voice chain's compressor lifts them to the level of speech: the steps of
+  James coming off the ladder were 20 dB under his line in the raw take and 3 dB under it in the finished clip
+  (C20_NEIGHBOUR_EN S32j), a laugh came from -13 to -4 dB. Give that shot "voice": null or a range that starts at the word:
+  its own sound has the steps at their right level. Lower a laugh with the range's fourth number (-5).
+- WARN caption "comes up x s before its words": the row starts at Whisper's stretched first word. Read the real start with
+  speech_look.py, correct tmp/<clip>_tv.ass, burn it with subs_tv.py <clip> --burn and cut again.
+- A beep, a bell or a shutter in "layers" lies at least 24 dB under the bed's voice level while somebody speaks: at -10 dB a timer
+  beep took the word "Ten" (same scene, 0:46).
 - A shot starts just before its voice: when the speaker's turn is written early the model holds the mouth a little open
   until the word comes. When a voice sits 60 to 80 ms after the lips on a short line, move that voice range, not the
   picture (third number of the range).

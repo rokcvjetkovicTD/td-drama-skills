@@ -1,5 +1,5 @@
 {
- "next_id": 600,
+ "next_id": 602,
  "lessons": [
   {
    "id": 1,
@@ -12540,10 +12540,11 @@
    "stage": "locations",
    "rule": "Never ask Seedream to turn a long-lens close setup's blockout into a still: a blockout that is mostly one flat surface (the wall or the van side behind a person at 85 to 135 mm) gives it nothing to keep, and it returns the look image (image 2) almost unchanged as a wide view. Use blockout-to-photoreal only for setups whose blockout shows several distinct shapes (wides, medium wides). For a close setup take the background from what exists: crop the matching part of an approved wide still that looks the same way, or use the last frame of the previous clip at that place (R23).",
    "why": "Six close-setup stills of one batch came back as the same wide view of the house and the van, useless as backgrounds for over-the-shoulder and close shots, and the money was spent.",
-   "status": "candidate",
-   "seen": 2,
+   "status": "confirmed",
+   "seen": 3,
    "ads": [
-    "C20_NEIGHBOUR_EN"
+    "C20_NEIGHBOUR_EN",
+    "C20_DUBAI_DE"
    ],
    "created": "2026-12-18",
    "evidence": [
@@ -12556,6 +12557,11 @@
      "date": "2026-12-18",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S01-S05 v2, editor 2026-12-18: every close setup (B, C, E, K) came from crops of the approved wides (Q, S, A) instead of Seedream stills, and the editor's whole verdict on v2 besides two notes (the fairy lights, the 35 s join) was 'ostalo pa je odlično bravo!'."
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-24: two medium-wide blockouts with few shapes (two window panes with a mullion, the table top, one orchid dome and a flute; setups D and P of the dinner room) with a people-free window crop and a table crop of the live video as look images: both stills came back as wide views of the whole table from another corner, not from the blockout's camera, though the look (herringbone wood, orchids, mullions, skyline) matched at once. One of them serves as the room's wide view; the exact angles come from the live video's own frames."
     }
    ]
   },
@@ -14377,13 +14383,14 @@
   {
    "id": 549,
    "stage": "script",
-   "rule": "At stage 1 read the reviewer's rules the task carries (td_task creativeRoles: PRED for the picture, CS for spoken and written words) next to product_and_policy.md 4, and put every rule the script or the brief touches into the flags with its show-instead option: obesity as mockery, before and after bodies, a tape measure on the body, profanity (rejected also when masked).",
+   "rule": "At stage 1 read the reviewer's rules the task carries (td_task creativeRoles: PRED for the picture, CS for spoken and written words) next to product_and_policy.md 4, and put every rule the script or the brief touches into the flags with its show-instead option: obesity as mockery, before and after bodies, a tape measure on the body, profanity (rejected also when masked). Read the delivery rules (PO) as well for a rule that what the approved script or its brief orders is not the editor's error (UK:DRAMA version 24: 'Naročeno v navodilih ni napaka', before every other rule): say in the flag that the brief orders the shot, so the editor picks between the briefed shot and the show-instead knowing it.",
    "why": "The reviewer rejects by these rules, and they are stricter in places than our Meta table; a staging planned against them is paid for and then sent back.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_OMA_DE",
-    "C20_GIFTTAG_EN"
+    "C20_GIFTTAG_EN",
+    "C20_DANCE_EN"
    ],
    "created": "2026-12-22",
    "evidence": [
@@ -14396,7 +14403,15 @@
      "date": "2026-12-23",
      "ad": "C20_GIFTTAG_EN",
      "text": "UK: the task's creativeRoles forbid the word 'free' in any form (line 69 'Three free gifts' must be 'Three gifts'), and list an insult of a bigger body as contextual (line 14 'Before the belly.'); neither was in stage1_flags.md, found only at stage 8."
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN stage 1, 2026-12-24 (t_u9269v56, two new intros): the brief's shots touch PRED 12 (obesity as mockery), CS 11 and 18 (insult of a larger body, UK) and PRED 15 (before and after); the same list (UK:DRAMA version 24) carries PO 64: what the approved script or its brief orders (a shot, a title, a look, before and after) is never the editor's error and comes before every other rule, also in the UK. The flags named each rule with its show-instead and that the brief orders the shot."
     }
+   ],
+   "history": [
+    "At stage 1 read the reviewer's rules the task carries (td_task creativeRoles: PRED for the picture, CS for spoken and written words) next to product_and_policy.md 4, and put every rule the script or the brief touches into the flags with its show-instead option: obesity as mockery, before and after bodies, a tape measure on the body, profanity (rejected also when masked)."
    ]
   },
   {
@@ -14845,10 +14860,11 @@
    "stage": "voices",
    "rule": "The isolated voice of a HappyWan patch still carries the model's own noises (steps in the snow, a crowd, cloth) in its wordless places, above all over a silent insert at its start. Before the patch is laid in, or in the finished cut, compare its voice with the words and with the cleaned voice that stood there before: whatever is neither a word nor a scripted breath, gasp or laugh becomes the silence of the cleaned voice, and the word before the patch keeps its own natural end. Check every patch of the ad at once, not only the place the editor names.",
    "why": "Such noises stand alone, and the music ducks for them, so they sound like random effects in the background.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_LEITER_DE"
+    "C20_LEITER_DE",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-24",
    "evidence": [
@@ -14856,6 +14872,11 @@
      "date": "2026-12-24",
      "ad": "C20_LEITER_DE",
      "text": "C20 v40 7:19.4-7:20.0 (-18 dB) and 7:20.4-7:20.8 (-35 dB) over the heels shot, from B12_p2; editor: 'spet neki random zvoki v ozadju shota hoje v petah'. v41: silence from voice_v13 (match 1.000), picture unchanged; the gasp at 7:28.0 is in the cleaned voice and stays."
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "S32j: James's steps off the ladder stayed in the isolated voice of a silent stretch and the voice chain lifted them from 20 dB to 3 dB under his line; the shot got \"voice\": null in intercut.py, which now names such places itself (WARN voice track)"
     }
    ]
   },
@@ -14905,10 +14926,11 @@
    "stage": "scenes",
    "rule": "Shoot a dialogue between two or more people as coverage: one speaker per clip (that speaker's lines in scene order, the partner silent or out of frame, plus a few seconds of pure listening), and make the rhythm in the edit with intercut.py; keep two speakers in one clip only when both must be seen talking in the same frame",
    "why": "a second speaker inside a clip starts 2 to 2.5 s after the cut to him and every shot waits for its words, so scenes from two-speaker clips run long and slow; from one-speaker clips each reaction can sit exactly on its hit and a line can run on over the listener's face",
-   "status": "candidate",
-   "seen": 2,
+   "status": "confirmed",
+   "seen": 3,
    "ads": [
-    "C20_GIFTTAG_EN"
+    "C20_GIFTTAG_EN",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-24",
    "evidence": [
@@ -14916,6 +14938,11 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-24, dinner and hallway: five one-speaker clips (79 s, 3.95 USD), all five used from the first take; 28 shots in 70 s, mean 2.5 s, against 85 s for the version from two-speaker clips"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "Christmas Eve, 13 clips of one speaker each (plus one two-shot take), two waves side by side: all 13 first takes usable, 32 shots in 84 s, mean 2.6 s, James's face carries Sarah's line while his smile dies"
     },
     {
      "date": "2026-12-24",
@@ -15185,10 +15212,10 @@
   {
    "id": 588,
    "stage": "locations",
-   "rule": "Before a still with people is approved, look enlarged at what sits exactly behind each head: a thing of the background that touches the hair is read as worn (a tree's red bow became a hair bow, lights a tiara, a branch antlers). Move the person or the thing in the set first; on a finished still take it out with a local fix that copies the same background next to it, and check the hair line enlarged.",
+   "rule": "Before a still with people is approved, and before a clip is ordered on an empty background, look enlarged at what sits exactly behind and above each head: a thing of the background that touches the hair is read as worn (a tree's red bow became a hair bow, lights a tiara, a lit branch antlers, a porch roof a hat). An empty background shows it only with the planned head drawn on it: head_plan.py, also on the sheets of ref_crops.py and scene_check.py pre. Move the crop, the person or the thing in the set first; on a finished still take it out with a local fix that copies the same background next to it, and check the hair line enlarged.",
    "why": "The viewer reads the outline of the head as one shape; the fault is invisible in the thumbnail and would go into every clip that takes the still as its reference.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -15198,7 +15225,15 @@
      "date": "2026-12-24",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN L04 group photo (2026-12-24): a red ribbon bow of the Christmas tree sat behind Emma's head and looked like a hair bow; taken out for free from 0.15 percent of the picture"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "S35 (Christmas Eve): the background had been made as an empty crop with a lit young tree in its middle; the clip came back with two lit branches right above Emma's hair in three shots, like antlers; S37's empty background had a porch roof at the same place and was moved sideways before the order, free"
     }
+   ],
+   "history": [
+    "Before a still with people is approved, look enlarged at what sits exactly behind each head: a thing of the background that touches the hair is read as worn (a tree's red bow became a hair bow, lights a tiara, a branch antlers). Move the person or the thing in the set first; on a finished still take it out with a local fix that copies the same background next to it, and check the hair line enlarged."
    ]
   },
   {
@@ -15299,7 +15334,7 @@
    "rule": "A medium shot comes back from HappyWan with the head about ten points higher than the Blender view planned: write the full HEADROOM block in every medium shot too ('the top quarter of the frame shows only the background ... the eyes sit a little above the middle of the frame height'), because 'the top fifth' and 'a third of the frame height' leave the eyes on the 1:1 line; then measure with face_height.py",
    "why": "S32e's walking reveal was planned with the eyes at 35 percent and came back at 21 to 26.5 (median 24.6, 1:1 starts at 21.9); the same person framing with the full block (S26, S27 of the same ad) gave 25 to 30 percent",
    "status": "confirmed",
-   "seen": 3,
+   "seen": 4,
    "ads": [
     "C20_NEIGHBOUR_EN",
     "C20_GIFTTAG_EN"
@@ -15315,6 +15350,11 @@
      "date": "2026-12-24",
      "ad": "",
      "text": "C20_OMA_DE, 2026-12-24: 85 mm singles with the full HEADROOM block came back with the eyes at 23 to 28 percent (S03 Sabine 28, S06 Sabine 23 to 25 while seated and looking up, Thomas 27); with one more sentence in the block ('The framing is loose: the shoulders and upper arms are in frame, and the eyes sit two fifths of the way down the frame') the same setups gave 30.5 (S08), 30.6 (S09) and 33.4 (S10, the same seated Sabine) by face_height.py; the 140 mm over-the-shoulder shots sat at 30 to 40 without it."
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "ten Christmas clips with the full HEADROOM block: eyes at 25 to 47 percent of the height in every one (medians 25.9 to 46.0), all inside 1:1, no clip ordered again for its framing"
     },
     {
      "date": "2026-12-24",
@@ -15420,6 +15460,44 @@
   },
   {
    "id": 598,
+   "stage": "edit",
+   "rule": "When a generated clip swallows the first word or two of a line and the rest is right, repair it in the cut instead of ordering it again: take the missing words from the speaker's own recorded take of the line (same voice, colour and level matched), join them inside a nasal or a stop just before the clip's own next word, and let the line start over the listener's face (J-cut), so no mouth is seen on the borrowed words. Prove it with two recognisers and with speech_look.py: every word there, no step in pitch or level at the join.",
+   "why": "The clip's performance is kept, it costs nothing, and the listener's face at the start of a line that hurts him is the better picture anyway.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "S32 'Actually, I'm not the one who belongs in the front row tonight.': the model breathed for 0.9 s and squeezed 'Actually, I'm not' into 0.5 s; joined inside the n of 'I'm not', heard whole by both recognisers; James's smile dies under the words. 0 credits instead of 84.40"
+    }
+   ]
+  },
+  {
+   "id": 599,
+   "stage": "reference",
+   "rule": "New intros for a finished ad whose body stays (an intros-only iteration) follow our current look, not the body's older style: a steady camera with hard cuts, people moving in the frame, real reactions, a camera move only where the brief orders one and tears only at the brief's peak. Ask it once at stage 1, with the old intro's measured pace beside the question (shots, median length, how many move), and write the answer into plan.json look.",
+   "why": "The body of an older ad can be cut in the style our rules have since left (a push-in on almost every shot, theatrical faces); copying it into new intros would bring that style back, and not asking would leave the join between two styles to chance.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DANCE_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN stage 1, 2026-12-24 (t_u9269v56): asked 'steady by our rules or the body's style' with the old intro's numbers (25 shots in 53 s, 21 with a moving camera) and a sheet of its shots; the editor answered 'Mirna kamera'."
+    }
+   ]
+  },
+  {
+   "id": 600,
    "stage": "scenes",
    "rule": "Give the listener of a long explanation one silent clip of her own: 4 rows in 3 setups, one state per row that turns into the next (caught smile > the smile goes, she swallows, eyes close > hope > hand smooths the dress, small proud smile), 3 to 7 s a row. The edit then has a different reaction for every thought from one job.",
    "why": "A listener's rows inside the speaker's clips come late or not at all, and every extra reaction asked for later is a new job; one silent clip costs the same per second and nothing in it has to wait for a word",
@@ -15438,7 +15516,7 @@
    ]
   },
   {
-   "id": 599,
+   "id": 601,
    "stage": "prompts",
    "rule": "The first line of a HappyWan clip does not wait for the action written before it: it can start more than a second before its place in Audio 1. Never plan the only copy of a silent reaction in front of a clip's first line; put it after a line, in a row of its own, or into the silent clip.",
    "why": "The model starts to speak with the first frames when the row's action and the line belong together, and the look that should come first is spoken over",

@@ -169,6 +169,11 @@ what depends on the model: its call, its limits, how it behaves and what it cost
 - Refusals: HappyWan's content filter is not measured. Keep the words of product_and_policy.md 5 out of every clip
   prompt. The start text names refused jobs for an accent named by a nationality or a negation, and for a face made
   outside our Comfy account. [start text]
+- One measurement of that filter, from another editor's finished ad (UK2.5 S2, 21 HappyWan jobs on 2026-12-17, the
+  prompts read from their `.json` on Drive; C20_DANCE_EN): every job was made although its prompt had "belly" (21 of
+  21), "waist" (20), "bodies" (21), "hips" (8), "legs" (5), "chest" (3), "from behind" (2) or "bed" (1), most of them in
+  the outfit and AVOID lines ("a big round belly at the waist", "a bare belly"). So these words did not refuse a
+  HappyWan job; the Meta rules on what the picture may show stay as they are (product_and_policy.md 4).
 
 ### Sound
 - With sound on, it adds sound of its own around the voice: room sound, a tonal bed, swells, stings and music-like

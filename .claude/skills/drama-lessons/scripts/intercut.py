@@ -31,10 +31,11 @@ the height it needs. A mouth that stays covered even at 1490 (the bottom of the 
 
 Picture: raw/<clip>_clean.mp4 (the finished clip without captions), else its take in plan.json. Voice: clips/<clip>.mp4 (the
 finished voice chain). Own sound: the no_vocals stem of the clip (own_sound.py), levelled as own_sound.py does; a silent clip:
-its raw's own sound + 2 dB. The stem keeps some of the speaker's own consonants ("differently": its d was as loud as the word): a WARN names
+its raw's own sound + 2 dB (none when it was made with its sound off). The stem keeps some of the speaker's own consonants ("differently": its d was as loud as the word): a WARN names
 the seconds; "own_db" -10 to -14 on that shot takes them out. Bed: one continuous loop under the whole scene, <bed_under> dB under the voice.
 Captions: the rows of tmp/<clip>_tv.ass whose words are in a laid voice, moved to the scene's time and burned once at the end; a
-row keeps its height; a row never starts before its voice or runs into the next row. Writes <out.mp4>, <out>_list.json
+row keeps its height; a row never starts before its voice or runs into the next row, nor stands on the last frame of the shot before; WARN caption names a row that comes up before its
+words, WARN voice track names sound in the voice track where no caption speaks. Writes <out.mp4>, <out>_list.json
 (the shots with their scene times) and tmp/<out>_captions.ass, and prints every shot, the mean length and the loudness."""
 import json, os, re, subprocess, sys
 import numpy as np, soundfile as sf
@@ -68,7 +69,9 @@ cache = {}
 def sound(c):
     """(finished voice or None, own sound at its level) of a clip, both on the clip's clock"""
     if c in cache: return cache[c]
-    if CL[c].get("silent"): cache[c] = (None, expand(hp60(pcm(CL[c]["take"])) * 10 ** (2 / 20))); return cache[c]
+    if CL[c].get("silent"):
+        x = pcm(CL[c]["take"])              # a clip made with its sound off has none: silence (60 s covers any clip)
+        cache[c] = (None, expand(hp60(x) * 10 ** (2 / 20)) if len(x) > SR // 10 else np.zeros((60 * SR, 2))); return cache[c]
     v = pcm(f"clips/{c}.mp4"); st = f"tmp/stems/htdemucs/{c}_src"; g = lufs(f"clips/{c}.mp4") - lufs(f"{st}/vocals.wav") + 2.0
     cache[c] = (v, expand(hp60(pcm(f"{st}/no_vocals.wav")) * 10 ** (g / 20))); return cache[c]
 S = E["shots"]; t = 0
@@ -142,11 +145,12 @@ for c, a, b, at in laid:
     s = open(f"tmp/{c}_tv.ass", encoding="utf-8").read(); head = head or s[:s.index("Dialogue:")]
     for m in re.finditer(r"^Dialogue: 0,([^,]+),([^,]+),(.*)$", s, re.M):
         u, w = ts(m[1]), ts(m[2])
-        if min(w, b) - max(u, a) > .5 * (w - u): rows.append([at + max(u, a - .05) - a, at + min(w, b + .3) - a, m[3], at + w - .25 - a])
+        if min(w, b) - max(u, a) > .5 * (w - u): rows.append([at + max(u, a - .05) - a, at + min(w, b + .3) - a, m[3], at + min(w - .25, b) - a])
 rows.sort(key=lambda r: r[0]); cuts = [x["at"] / FPS for x in S[1:]]
 for r in rows:
     for c in cuts:
-        if r[0] < c < r[1] + .001 and c >= r[3] - .09: r[1] = c - .01; break
+        if r[0] < c <= r[0] + .09: r[0] = c + .001                             # not on the last frame of the shot before
+        elif r[0] < c < r[1] + .001 and c >= r[3] - .09: r[1] = c - .01; break  # the words end with the shot: so does the row
 for r in rows:                              # a punched-in shot with its own caption height
     k = next((x for x in S if x["at"] / FPS <= r[0] + .06 < (x["at"] + x["n"]) / FPS), None)
     if k and k.get("cap_y"): r[2] = re.sub(r"pos\((\d+),\d+\)", lambda m: f"pos({m[1]},{k['cap_y']})", r[2])
@@ -181,6 +185,26 @@ def cap_fit(rows, auto):
         if worst > 1490: print(f"WARN caption  {x:.2f} s, shot {k + 1}: the caption covers the mouth even at the bottom of the 1:1 zone: lift the face (zoom and a minus dy)")
         elif not auto: print(f'WARN caption  {x:.2f} s, shot {k + 1}: the caption lies on the face: set "cap_y": {y} on that shot, or "cap_auto": true')
 cap_fit(rows, E.get("cap_auto"))
+def cap_words(rows):
+    """each row against the laid voice: a row that comes up before its words (whisper stretches a first word over the silence or the breath
+    before it), and sound in the voice track where no row speaks (steps that the isolation kept, a laugh, a missing row)"""
+    lev = 20 * np.log10(np.sqrt((voice.mean(1)[:len(voice) // 480 * 480].reshape(-1, 480) ** 2).mean(1)) + 1e-9) - vl
+    def runs(on, gap):
+        q = []
+        for i in np.flatnonzero(on):
+            if q and i / 100 - q[-1][1] < gap: q[-1][1] = (i + 1) / 100
+            else: q.append([i / 100, (i + 1) / 100])
+        return q
+    words = [q for q in runs(lev > -24, .15) if q[1] - q[0] >= .22]
+    for r in rows:
+        w = re.sub(r"\{[^}]*\}", "", r[2].split(",", 6)[-1])[:40]; q = next((q for q in words if q[1] > r[0] and q[0] < r[1]), None)
+        if q and q[0] - r[0] > .3: print(f'WARN caption  {r[0]:.2f} s: "{w}" comes up {q[0] - r[0]:.1f} s before its words: correct the row in tmp/<clip>_tv.ass (subs_tv.py <clip> --burn)')
+    free = lev > -24
+    for r in rows: free[max(0, int((r[0] - .1) * 100)):int((r[1] + .1) * 100) + 1] = False
+    for a, b in runs(free, 1.0):
+        k = free[int(a * 100):int(b * 100)]; top = lev[int(a * 100):int(b * 100)][k].max()
+        if k.sum() >= 12: print(f"WARN voice track  {a:.2f}-{b:.2f} s: {k.sum() / 100:.1f} s of sound where no caption speaks, up to {top:+.0f} dB to the voice: steps or a thud the isolation kept (narrow that shot's \"voice\", its own sound has them), a breath, a laugh, or a missing row")
+cap_words(rows)
 rows = [r[:3] for r in rows]
 for q, r in zip(rows, rows[1:]): q[1] = min(q[1], r[0] - .02)
 open(f"tmp/{NAME}_captions.ass", "w", encoding="utf-8").write(head + "\n".join(f"Dialogue: 0,{st(max(0, a))},{st(min(b, TOT / FPS))},{x}" for a, b, x in rows) + "\n")
