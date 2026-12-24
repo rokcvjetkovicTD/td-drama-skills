@@ -6,6 +6,7 @@ cd "$(git rev-parse --show-toplevel)" || exit 1
 L=.claude/skills/drama-lessons
 msg="${1:?usage: scripts/save_lessons.sh \"<AD_CODE>: <what was learned>\"}"
 PY=python3; python3 -c 'import sys; sys.exit(sys.version_info < (3, 8))' 2>/dev/null || PY=~/.claude/oglasi-venv/bin/python3
+after=""   # a last line for the session: set when the merge displaced main's wording of a rule
 # Pointers that no longer point anywhere (a rule, lesson, script or section that is named but gone). Never stops the save.
 [ -f scripts/lint_skill.py ] && { $PY scripts/lint_skill.py 2>/dev/null | grep '^WARN' || true; }
 
@@ -34,11 +35,15 @@ if [ "$both" = 1 ]; then
   t=$(mktemp -d)
   git show "$base:$L/lessons.json" > "$t/base.json" && git show "$ours_rev:$L/lessons.json" > "$t/ours.json" \
     && git show "origin/main:$L/lessons.json" > "$t/theirs.json" \
-    && $PY scripts/merge_lessons.py "$t/base.json" "$t/ours.json" "$t/theirs.json" "$L/lessons.json" \
-    || { git merge --abort 2>/dev/null; echo "FAIL: lessons merge"; exit 1; }
+    && $PY scripts/merge_lessons.py "$t/base.json" "$t/ours.json" "$t/theirs.json" "$L/lessons.json" > "$t/merge.log" \
+    || { cat "$t/merge.log" 2>/dev/null; git merge --abort 2>/dev/null; echo "FAIL: lessons merge"; exit 1; }
+  cat "$t/merge.log"
   $PY "$L/scripts/lesson.py" render >/dev/null
   git add "$L/lessons.json" "$L/lessons.md"
   echo "Merged with lessons another session saved meanwhile (renumbered ids are listed above: use the new ones)."
+  # A rule both sessions reworded keeps ours; main's wording is then only in the history (merge_lessons.py prints it).
+  ids=$(grep -o '^WARN L[0-9]*' "$t/merge.log" | sed 's/^WARN //' | tr '\n' ' ' | sed 's/ *$//')
+  [ -n "$ids" ] && after="WARN: reworded by both sessions: $ids. Main's wording is only in the history now: combine the two with lesson.py edit (main's is printed above), then run this script again."
 elif git diff --name-only --diff-filter=U | grep -q "^$L/lessons.md$"; then
   $PY "$L/scripts/lesson.py" render >/dev/null; git add "$L/lessons.md"
 fi
@@ -49,13 +54,15 @@ $PY scripts/lint_skill.py 2>/dev/null | grep -E '^WARN (lessons|store)' | grep -
 
 url=$(git remote get-url origin | sed -E 's#^git@github.com:#https://github.com/#; s#\.git$##; s#https://[^@]*@#https://#')
 if git push -q origin HEAD:main 2>/dev/null; then
-  echo "SAVED to main ($(git log -1 --format=%h))"; exit 0
+  echo "SAVED to main ($(git log -1 --format=%h))"; [ -n "$after" ] && echo "$after"; exit 0
 fi
 cur=$(git rev-parse --abbrev-ref HEAD)
 ad=$(echo "${msg%%:*}" | tr -c 'A-Za-z0-9_.-' '_' | sed 's/_*$//')
 for b in $([ "$cur" != main ] && [ "$cur" != HEAD ] && echo "$cur") "lessons/$ad"; do
   if git push -q origin "HEAD:refs/heads/$b" 2>/dev/null; then
-    echo "SAVED to branch $b (main refused the push). Tell the editor to merge it: $url/compare/main...$b"; exit 0
+    echo "SAVED to branch $b (main refused the push). Tell the editor to merge it: $url/compare/main...$b"
+    [ -n "$after" ] && echo "$after"; exit 0
   fi
 done
+[ -n "$after" ] && echo "$after"
 echo "FAIL: GitHub refused every push. The commit is kept here; tell the editor before the session ends."; exit 1

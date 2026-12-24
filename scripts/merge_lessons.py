@@ -7,6 +7,9 @@ theirs = main (the foundation, kept as it is); ours = this session's changes, la
 - a lesson only we changed (seen, confirm, edit, retire) takes our version;
 - a lesson both changed keeps every evidence line of both, the union of ads, the stronger status
   (retired > confirmed > candidate), and our rewording if we reworded it;
+- a rule BOTH reworded, each in its own words, keeps ours as well: main's wording then lives only in the lesson's
+  history. The merge prints "WARN L<id>: both sessions reworded this rule ..." with main's wording under it:
+  combine the two with `lesson.py edit` and save again, or main's change is lost from the rule;
 - a lesson we added gets the next free id on main (printed as "L213 -> L215"), so ids never collide.
 """
 import copy, json, sys
@@ -44,13 +47,20 @@ def main(base_p, ours_p, theirs_p, out_p):
             m["ads"] = m.get("ads", []) + [a for a in o.get("ads", []) if a not in m.get("ads", [])]
             if RANK.get(o["status"], 0) > RANK.get(m["status"], 0):
                 m["status"] = o["status"]
+            displaced = None
             if o["rule"] != b[i]["rule"]:
+                if m["rule"] not in (b[i]["rule"], o["rule"]):
+                    displaced = m["rule"]          # main reworded it too, in other words than ours
                 hist = m.get("history", [])
                 for h in o.get("history", []) + [m["rule"]]:
                     if h not in hist and h != o["rule"]:
                         hist.append(h)
                 m["history"], m["rule"] = hist, o["rule"]
             print(f"L{i}: merged both sessions' changes")
+            if displaced:
+                print(f"WARN L{i}: both sessions reworded this rule; ours is kept and main's wording is only in the "
+                      f"history: read both and combine them with lesson.py edit")
+                print("  main's wording: " + " ".join(displaced.split()))
         else:
             n = copy.deepcopy(o)
             n["id"] = next_id

@@ -1,5 +1,5 @@
 {
- "next_id": 597,
+ "next_id": 598,
  "lessons": [
   {
    "id": 1,
@@ -14221,12 +14221,13 @@
   {
    "id": 543,
    "stage": "workflow",
-   "rule": "A task that reuses an existing video (an intros-only iteration of a live ad) gets a body check at stage 0, before any planning: td_task carries only the Atria reference, so find the old final on the shared drive (search the title for '<pack>_S<n>'; folder [creative] Packs Coffee 2.0 / Pack <n> / <market>), check that it exists in the task's market language and whether its captions are burned in, and tell the editor what is missing. When the body exists only in another market's language, that market is made first (td_aicc_market on the same task gives its text and file names) and the task's own market gets its own decision, because its speaking shots would all have to be made again.",
+   "rule": "A task that reuses an existing video (an intros-only iteration of a live ad) gets a body check at stage 0, before any planning: get the old final (td_task reference.download when it is the finished ad itself; when td_task carries only the Atria reference, find it on the shared drive: search the title for '<pack>_S<n>'; folder [creative] Packs Coffee 2.0 / Pack <n> / <market>), check that it exists in the task's market language and whether its captions are burned in, find the frame where the body starts and how the old intro is joined to it, compare the body's words with the task's script, and tell the editor what is missing or differs. When the body exists only in another market's language, that market is made first (td_aicc_market on the same task gives its text and file names) and the task's own market gets its own decision, because its speaking shots would all have to be made again. The old ad's people, places, voices and prompts are in its Media folder (process.md 2).",
    "why": "New intros would be planned and paid for a body that cannot be joined: a body spoken in another language, or with another language's captions burned in, is not reusable for the market.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_DUBAI_EN"
+    "C20_DUBAI_EN",
+    "C20_DANCE_EN"
    ],
    "created": "2026-12-22",
    "evidence": [
@@ -14239,10 +14240,17 @@
      "date": "2026-12-24",
      "ad": "",
      "text": "editor: Editor 2026-12-24, C20_DUBAI_DE: 'torej menjamo introte prvo za DE market in potem bomo de lokalizirali v UK, najbolj smiselno jeres?', then 'začni z DE introti, like vzemi iz masterja'. td_aicc_market t_nico2qwf DE gave the German intros and the DE file names at once."
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN stage 0, 2026-12-24: t_u9269v56 (UK-3.5 S4, new I2 and I3 for the live UK2.5 S2). Here td_task reference.download was the finished UK final itself (110 MB by curl): English, English captions burned in, so the body is reusable; it starts at frame 1270 of 24 fps behind a white glare of 10 frames whose fading half is baked into its first 6 frames. The offer VO of the final lacks two script phrases (three gifts, sell out fast): flagged, not changed."
     }
    ],
    "history": [
-    "A task that reuses an existing video (an intros-only iteration of a live ad) gets a body check at stage 0, before any planning: td_task carries only the Atria reference, so find the old final on the shared drive (search the title for '<pack>_S<n>'; folder [creative] Packs Coffee 2.0 / Pack <n> / <market>), check that it exists in the task's market language and whether its captions are burned in, and tell the editor what is missing."
+    "A task that reuses an existing video (an intros-only iteration of a live ad) gets a body check at stage 0, before any planning: td_task carries only the Atria reference, so find the old final on the shared drive (search the title for '<pack>_S<n>'; folder [creative] Packs Coffee 2.0 / Pack <n> / <market>), check that it exists in the task's market language and whether its captions are burned in, and tell the editor what is missing.",
+    "A task that reuses an existing video (an intros-only iteration of a live ad) gets a body check at stage 0, before any planning: td_task carries only the Atria reference, so find the old final on the shared drive (search the title for '<pack>_S<n>'; folder [creative] Packs Coffee 2.0 / Pack <n> / <market>), check that it exists in the task's market language and whether its captions are burned in, and tell the editor what is missing. When the body exists only in another market's language, that market is made first (td_aicc_market on the same task gives its text and file names) and the task's own market gets its own decision, because its speaking shots would all have to be made again.",
+    "A task that reuses an existing video (an intros-only iteration of a live ad) gets a body check at stage 0, before any planning: get the old final (td_task reference.download when it is the finished ad itself; when td_task carries only the Atria reference, the shared drive: list the pack's folder, [creative] Packs Coffee 2.0 / Pack <n> / <market>), check that it exists in the task's market language and whether its captions are burned in, find the frame where the body starts and how the old intro is joined to it, compare the body's words with the task's script, and tell the editor what is missing or differs. The old ad's people, places, voices and prompts are in its Media folder (process.md 2)."
    ]
   },
   {
@@ -14346,10 +14354,11 @@
    "stage": "workflow",
    "rule": "At stage 0 say in the task summary whether the whole drama is made or only new intros for a live video, quoting the task: an intros-only iteration opens td_task instructions.story with a STOP warning that names the live script and the cut point (PACK 34.75 S3); where the task says nothing and its pack holds both kinds, say so and ask before stage 1.",
    "why": "The two kinds differ by the whole body (here about 9 minutes of clips); a summary that leaves the scope out makes the editor ask what will be generated and paid.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_OMA_DE"
+    "C20_OMA_DE",
+    "C20_DANCE_EN"
    ],
    "created": "2026-12-22",
    "evidence": [
@@ -14357,6 +14366,11 @@
      "date": "2026-12-22",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE stage 0, 2026-12-22: my summary of t_r9pgssfm (PACK 34.75 S8: one intro, a full body, no warning, no P34.75_S8 file on the shared drive) did not state the scope; the editor asked 'kaj v navodilih ne piše da menjamo samo introte? torej tu je potreba generacija popolne nove drame?'. The warning he remembered is in t_nico2qwf (PACK 34.75 S3)."
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN stage 0, 2026-12-24: t_u9269v56 opens instructions.story with 'EXISTING BODY. DO NOT CHANGE ANYTHING' and intro_1_instruction says 'Final output: 2 videos (intro 2 + existing body, intro 3 + existing body)', while fileNames still lists three names (I1 to I3). The summary quoted both lines and said that only I2 and I3 are made."
     }
    ]
   },
@@ -15280,7 +15294,7 @@
    "rule": "A medium shot comes back from HappyWan with the head about ten points higher than the Blender view planned: write the full HEADROOM block in every medium shot too ('the top quarter of the frame shows only the background ... the eyes sit a little above the middle of the frame height'), because 'the top fifth' and 'a third of the frame height' leave the eyes on the 1:1 line; then measure with face_height.py",
    "why": "S32e's walking reveal was planned with the eyes at 35 percent and came back at 21 to 26.5 (median 24.6, 1:1 starts at 21.9); the same person framing with the full block (S26, S27 of the same ad) gave 25 to 30 percent",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -15290,6 +15304,11 @@
      "date": "2026-12-24",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S32e pilot against S26 F and S27 F, measured 2026-12-24"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "",
+     "text": "C20_OMA_DE, 2026-12-24: 85 mm singles with the full HEADROOM block came back with the eyes at 23 to 28 percent (S03 Sabine 28, S06 Sabine 23 to 25 while seated and looking up, Thomas 27); with one more sentence in the block ('The framing is loose: the shoulders and upper arms are in frame, and the eyes sit two fifths of the way down the frame') the same setups gave 30.5 (S08), 30.6 (S09) and 33.4 (S10, the same seated Sabine) by face_height.py; the 140 mm over-the-shoulder shots sat at 30 to 40 without it."
     }
    ]
   },
@@ -15366,6 +15385,25 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-24: lip_offset.py read -583 to +625 ms (r 0.29 to 0.69) on L07j t2 and L07r, whose lips are exact on 15 of 16 closed sounds; a voice moved on purpose by 0.15 to 0.30 s was found in all four clips tried (L07j, L07r, L07d, L07h)"
+    }
+   ]
+  },
+  {
+   "id": 597,
+   "stage": "characters",
+   "rule": "When new clips must match the people of a finished video whose project is gone (an intros-only iteration), make each person's sheet from the video itself: after the layout image pass one or two tight, caption-free face crops from the closest shots anywhere in the video (two angles) and one crop of the outfit and hair from the scene to match, name them in the prompt ('the second and third attached images are the identity: the SAME woman, seen from two angles; keep her facial identity exactly ...; the fourth shows her at the dinner: copy her dress, her necklace and her hairstyle exactly') and describe the person again in words. Seedream accepts faces from our own earlier video.",
+   "why": "Without the original sheets the new clips show other faces a few seconds before the old footage; a face seen only small in the scene itself is found large in a later scene.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-24: Wife, Husband, Sabine and the Waiter from the 1080x1920 master of P24.5 S6: all four sheets matched on the first take (14.14, 14.14, 12.45 and 10.76 credits for 4, 4, 3 and 2 input images); the Wife's face came from the terrace close-ups at 2:36 and 2:49, her dress from the dinner wide. Her two side profiles pushed the stomach past the bust line and were covered with the backdrop (L383)."
     }
    ]
   }

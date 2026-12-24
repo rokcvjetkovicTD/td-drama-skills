@@ -5,10 +5,13 @@ voice stem keeps residue of the sound HappyWan adds, and any room tone mixed in 
 is pumped up between the words by its compressor. The isolated voice is the clip's own voice (same speaker, same timing)
 with nothing between the words; ambience is added only after the treatment, in the edit.
 
-    python3 voice_iso.py <clip_id> <raw.mp4> [--mute a-b ...]      run from the ad folder
+    python3 voice_iso.py <clip_id> <raw.mp4> [--mute a-b ...] [--raw a-b ...]      run from the ad folder
         -> tmp/iso/<clip_id>_iso.mp3 (cached answer of the service) and raw/<clip_id>_clean.mp4 (picture + clean voice)
 
 --mute a-b   seconds of the voice to silence (a doubled word, an extra syllable), with 20 ms fades.
+--raw a-b    seconds where the clip's own raw sound is kept instead of the isolated voice, with 30 ms crossfades: a word
+             the isolation blurred although the raw clip says it clearly (C20_OMA_DE S08 'benehmen', 2026-12-24: the
+             quiet second half of the word came back as 'binden nehmen'). It is the same voice at the same time (R27).
 The isolated track comes back a few milliseconds late: the lag against the raw sound is measured and taken out.
 The key goes in the header from ELEVENLABS_API_KEY; in a cloud session the proxy replaces a dummy value.
 Prints the level of the voice, the floor between loud parts and the lag. Costs ElevenLabs credits by the minute of sound."""
@@ -17,13 +20,13 @@ import numpy as np
 from scipy.io import wavfile
 
 cid, raw = sys.argv[1], sys.argv[2]
-mutes = []
+mutes = []; raws = []
 a = sys.argv[3:]
 while a:
     x = a.pop(0)
-    if x == "--mute":
+    if x in ("--mute", "--raw"):
         while a and not a[0].startswith("--"):
-            s, e = a.pop(0).split("-"); mutes.append((float(s), float(e)))
+            s, e = a.pop(0).split("-"); (mutes if x == "--mute" else raws).append((float(s), float(e)))
 SR = 48000
 def load(p):
     return np.frombuffer(subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", p, "-vn", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout, np.float32).copy()
@@ -53,6 +56,10 @@ seg = r[s0:s1]; ref = np.pad(v, (M, M))[s0:s1 + 2 * M]
 cc = np.correlate(ref[::4], seg[::4], "valid"); lag = (int(np.argmax(cc)) * 4) - M          # samples the isolated track is late
 v = v[lag:] if lag > 0 else np.pad(v, (-lag, 0))
 v = np.pad(v, (0, max(0, len(r) - len(v))))[:len(r)]
+for a_, b_ in raws:      # the clip's own sound for a word the isolation blurred
+    i0, i1, f = max(int(a_ * SR), 0), min(int(b_ * SR), len(r)), int(0.03 * SR)
+    w = np.ones(i1 - i0, np.float32); w[:f] = np.linspace(0, 1, f); w[-f:] = np.linspace(1, 0, f)
+    v[i0:i1] = v[i0:i1] * (1 - w) + r[i0:i1] * w
 for a_, b_ in mutes:
     i0, i1, f = int(a_ * SR), int(b_ * SR), int(0.02 * SR)
     v[i0 - f:i0] *= np.linspace(1, 0, f); v[i0:i1] = 0; v[i1:i1 + f] *= np.linspace(0, 1, len(v[i1:i1 + f]))
@@ -62,4 +69,4 @@ out = f"raw/{cid}_clean.mp4"
 subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", raw, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", out], check=True)
 db = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)
 fr = np.array([db(v[i:i + H]) for i in range(0, len(v) - H, H)])
-print(f"{out}: voice {np.percentile(fr, 90):.0f} dB at its loud parts, {np.percentile(fr, 10):.0f} dB between them, lag taken out {lag / SR * 1000:.0f} ms" + (f", muted {mutes}" if mutes else ""))
+print(f"{out}: voice {np.percentile(fr, 90):.0f} dB at its loud parts, {np.percentile(fr, 10):.0f} dB between them, lag taken out {lag / SR * 1000:.0f} ms" + (f", muted {mutes}" if mutes else "") + (f", raw sound kept at {raws}" if raws else ""))

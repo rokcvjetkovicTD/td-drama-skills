@@ -19,6 +19,11 @@ What an ad taught: `git log --grep <AD_CODE>`.
 `save_lessons.sh` merges main in. When both sessions changed `lessons.json`, `scripts/merge_lessons.py` merges it by
 lesson id: main stays the foundation, our new lessons get the next free ids (printed `L213 -> L215`), a lesson both
 changed keeps both sessions' evidence and the stronger status. `lessons.md` is then rewritten from the JSON.
+A rule both sessions reworded, each in its own words, keeps this session's wording; main's goes into the lesson's
+history, and the script prints `WARN L<n>: both sessions reworded this rule` with main's wording under it and names
+the lesson once more in its last line. Combine the two with `lesson.py edit` and save again: until then main's
+change is missing from the rule (2026-12-24: an editor's decision was left out of a rule this way).
+`python3 scripts/test_merge_lessons.py` checks the merge after a change to `merge_lessons.py`.
 A conflict in any other file stops the script with `FAIL` and nothing is pushed: the editor decides.
 
 ## Team skills (drama-ad, comfy-router)
