@@ -1,5 +1,5 @@
 {
- "next_id": 600,
+ "next_id": 601,
  "lessons": [
   {
    "id": 1,
@@ -15482,6 +15482,25 @@
      "date": "2026-12-24",
      "ad": "C20_DANCE_EN",
      "text": "C20_DANCE_EN stage 1, 2026-12-24 (t_u9269v56): asked 'steady by our rules or the body's style' with the old intro's numbers (25 shots in 53 s, 21 with a moving camera) and a sheet of its shots; the editor answered 'Mirna kamera'."
+    }
+   ]
+  },
+  {
+   "id": 600,
+   "stage": "voices",
+   "rule": "When the takes must match a voice that already exists (a reused body, a returning cast), do not record a whole role on the strength of a library preview's pitch: record two lines per speaker first, one calm and one hurt, measure them with take_pitch.py against the existing voice, and assign or swap the picked voices by their take register before the rest is recorded.",
+   "why": "A preview's pitch does not predict the voice's register on our tags, so a whole role is paid for and has to be recorded again.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-24: previews Jenny 187 Hz and Louisa 200 Hz against the body's Wife 174 and Sabine 206. In 16 takes Jenny ran 195 to 244 Hz on quiet hurt lines (+12 to +40 percent) and Louisa 138 to 189 Hz on warm and calm lines (-8 to -33 percent): each fits the other role. Lennard (preview 116, body 108) ran 83 and 87 Hz with 'low, cold, cutting' and 'charming, warm, admiring' and 100 and 125 Hz with 'flat, cold, clear' and 'clear, confident'."
     }
    ]
   }
