@@ -69,6 +69,16 @@ Rules live in SKILL.md, not here.
   cut inside a sound. Run it before each batch on the lines the batch uses and re-cut a flagged word from its source
   take to the energy boundary (C20_NEIGHBOUR_EN: 20 of lines 41 to 113 flagged; line 53 'Coffee?' had lost its rising
   end, the source still loud 0.25 s past the cut). A breath at the edge is harmless: listen before re-cutting
+- `take_breaks.py <file>[@start+seconds]` names the places where a loud vowel loses its period for 25 to 250 ms and comes back:
+  SKIP = two within 0.35 s (the ear hears a skip, the model copies it), LISTEN = one place (a cry, a hard start, a glottal t
+  read the same: the editor's ear decides). `--clip <id>` reads the guide lines of a clip, `--compare` ranks several recordings
+  of one line. take_squeak.py and preflight.py run it by themselves. C20_GIFTTAG_EN L07j (2026-12-24): the take of 'You will
+  think I'm crazy.' fell from 207 to 100 Hz twice (50 and 90 ms); the paid clip had both breaks at the same words. Of the ad's
+  34 line takes only this one is marked SKIP. The second recording of the line, already paid for, was clean.
+- A word that stands alone after half a second of silence ('... Christmas, | and | he gave it') was swallowed by the model; in
+  the recording where it follows at once Whisper is sure of it (0.85 against 0.55). Compare that number between recordings.
+- Before the price: join the clip's guide lines as the model gets them (pauses shortened to 0.6 s) into one mp3 and send it.
+  A measurement cannot hear; the editor can, before anything is paid.
 
 ## cc_comfy.py and Command Center jobs
 - Read the house script's usage by running it without arguments (python3 comfy.py), never with cat or sed: the file carries
@@ -240,6 +250,9 @@ Rules live in SKILL.md, not here.
   each word onset and close in each pause? [L448]
 - The per-span lag of short emotional lines scatters up to 600 ms with a right picture: never read it alone. Finishing
   moves the voice 0 to 5 ms, a join more: measure clip by clip in the joined file (scene_check.py seq) [L448]
+- The proof on short lines is the closed sounds: on m, b, p, f and v the lips must be shut in the frames where the voice
+  drops (b, p, f) or hums (m). mouth_sheet.py with step 0.042 around five or six such words shows it. C20_GIFTTAG_EN L07j
+  read -333 and -542 ms (r 0.36 to 0.74) and was exact on all six: the correlation had locked on the neighbouring syllable.
 
 ## Voice tone across clips: voice_balance.py and EQ
 - Measure a HappyWan voice's tone on vowel frames with voice_balance.py against the clips the editor approved: on all
@@ -504,6 +517,9 @@ Rules live in SKILL.md, not here.
   has ended. A 70 s scene renders in about 25 s. The EDL is kept in the ad folder (edl_<scene>_v<n>.json).
 - Words that run on under pictures: `"voices": [{"clip", "in", "out", "at"}]` lays them at a second of the scene, the shots get
   `"voice": null`. WARN lips names each shot whose mouth is more than a frame off its own words, with the right "in".
+- The light of one clip: `"grades": {"L07j": "<ffmpeg filter>"}` beside "shots" (or "grade" on one shot) grades the whole picture
+  of that clip. Measure light, dark parts, bright parts, red and yellow on the skin of both clips first; a curve that lifts the
+  dark parts came nearer than gamma alone. It cannot change a shape: a fuller neck stays (R27: regenerate).
 - Captions and faces: `"cap_auto": true` puts every shot's captions under the chin and inside the 1:1 zone by itself; without
   it a WARN caption names the shot and the height. A mouth that stays covered at the bottom of the zone is a framing fault:
   lift the face (zoom and a minus dy). An approved cut had a caption on the listener's chin that nobody had seen
