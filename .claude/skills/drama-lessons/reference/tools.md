@@ -448,6 +448,21 @@ Rules live in SKILL.md, not here.
     lines on the left edge of the bridge (up to 17 percent of the edge pixels; the editor saw them). Fixed in v31. After
     every warp, count edge pixels with U and V both under 100: the original clip has none.
 
+## ref_crops.py: every setup's background out of one or two wides
+- Setups file: "masters": {"N": {"cam", "aim", "lens", "size", "hide"}}, one wide per direction the scene looks in; the best
+  camera is one the scene has already (the widest setup, moved back). `blender_set.py blocking/<Lxx>_setups.json --quick
+  --only <any setup>` renders their empty views, one Seedream edit each makes them photoreal (R10), then add "image" and
+  run `ref_crops.py blocking/<Lxx>_setups.json` (8 s for 21 setups): locations/<Lxx>_set_<setup>.png, the JPG for the clip
+  and tmp/<Lxx>_plates.jpg, every Blender view beside its crop.
+- It fits edges, not the picture: when the photo has moved something (Seedream set the garden gate 2 m further right on
+  C20_NEIGHBOUR_EN L04), the crop is where the set has it. So look at the sheet. "loose fit" comes mostly from close singles,
+  where near and far things shift against each other: compare what is right behind the head, and place it by hand with
+  "master" and "crop" on the setup when it is off (C20: 7 of 21 were placed by hand).
+- A thing whose build matters is modelled with its real parts for the wide: with plain slabs for a step-ladder the photo
+  gets an invented one, with side rails, treads and rear legs in the blockout it stood right on the first try.
+- A still with people (a group photo) is its own order: the wide's crop as the place, each person's sheet, "exactly five
+  people" and each one's place. The place then matches the shots around it (20.89 credits with 8 references).
+
 ## people_check.py: a person in a shot who should not be there
 - `scripts/people_check.py <clip>` runs by itself at the end of finish_wan.sh; `--edl <edl.json>` checks every shot of a cut
   made with intercut.py: run it, with flash_check.py, before the editor sees the cut (4 s a clip, 25 s for 28 shots).

@@ -24,6 +24,10 @@ Per setup, optional: "positions": {"James": {...}, "Claire": null} for a later m
 null = not here), so one file holds a whole scene and no set piece can move between two staging files;
 "cam": [x, y, z] and "aim": [x, y, z] to place a camera by hand; "target": a furniture name or
 [x, y, z] for an INSERT; "top_down": true for a top-down insert.
+"masters": {"N": {"cam": [x, y, z], "aim": [x, y, z], "lens": 26, "size": [2880, 2880], "hide": ["street_tree"], "image": "..."}}:
+one or two wide views chosen by hand in place of the camera-side master (an exterior, a place seen from two sides); each empty
+view goes to locations/<Lxx>_blockout_master<N>.png; "image" is its photoreal version, from which ref_crops.py cuts the
+background of every setup. "lens" counts on the picture's longer side, "hide" takes pieces out that stand in the way.
 Writes: locations/<Lxx>_blockout_<setup>.png (9:16, no people: the reference to make photoreal),
 locations/<Lxx>_blockout_master.png (16:9, 3840x2160, no people), blocking/<Lxx>_view_<setup>.png (9:16 with grey
 mannequins: to check the blocking), blocking/<Lxx>_views.png (all views side by side), blocking/<Lxx>_set.blend (open it
@@ -432,7 +436,17 @@ for k, st in setups.items():
                     "and size: " + ("; ".join(items) if items else "keep the empty room") + ". " + LOGIC)
     report["setups"][k] = {"size": size, "cam": [round(c, 3) for c in pos], "aim": [round(c, 3) for c in aim], "lens": lens,
                            "distance": round(dist, 2), "faces": faces, "notes": notes, "ref": ref}
-if MASTER:
+for m, v in (D.get("masters", {}) if MASTER else {}).items():   # the wides that ref_crops.py cuts every setup's background from
+    w_, h_ = v.get("size", [3840, 2160]); mc = make_cam(f"MASTER_{m}", v["cam"], v["aim"], v["lens"], vertical=h_ > w_)
+    SC.render.resolution_x, SC.render.resolution_y = w_ // 2, h_ // 2; SC.render.resolution_percentage = 50 if QUICK else 100
+    gone = [o for o in bpy.data.objects if not o.hide_render and any(o.name == n or o.name.startswith((n + ".", n + "_")) for n in v.get("hide", []))]
+    for o in gone: o.hide_render = True
+    mref = f"locations/{LOC}_blockout_master{m}.png"; render(mc, mref, False); items = [x for x in visible_items(mc) if not any(x.endswith(": " + FURN[n].get("desc", n)) for n in v.get("hide", []) if n in FURN)]
+    for o in gone: o.hide_render = False
+    prompts[mref] = ("Edit the reference image. Turn this grey 3D blockout into a photoreal wide photograph of " + style + ". Keep exactly the layout, the camera, lens and perspective and the light direction. "
+                     "Every simple shape becomes the real object in the same place and size: " + "; ".join(items) + ". " + LOGIC)
+    report.setdefault("masters", {})[m] = {"cam": v["cam"], "aim": v["aim"], "lens": v["lens"], "ref": mref}; say(f"wide {m}: {mref} ({w_} x {h_} for the photo, {v['lens']} mm)")
+if MASTER and not D.get("masters"):
     zc = 1.5; D_ = DP - 0.3; lens = max(14, min(35, round(36 * D_ / (W * 1.05))))
     mc = make_cam("MASTER", (0, -DP / 2 + 0.15, zc), (0, DP / 2, 1.2), lens, vertical=False); set_res(False)
     mref = f"locations/{LOC}_blockout_master.png"; render(mc, mref, False)

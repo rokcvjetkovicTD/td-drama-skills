@@ -81,7 +81,7 @@ s = a step of the old SKILL.md, a file name = an old reference file (both in `re
 
 ### Locations and sets (stage 2)
 - **R9.** Before any still: the blocking plan, the setups file through shot_spec.py and a Blender set through blender_set.py; fix every WARN or say why it stays. [s5, s14, s16, L35, L79, L85]
-- **R10.** The photoreal master is an edit of the empty 16:9 Blender master render (the only image, 3840x2160) with the time of day and the visible light source named; never pass a grey render to the video model, and an approved master that deviates from the set becomes the layout (process.md 3 and 4). [L85, L97, L107]
+- **R10.** The photoreal master (outdoors one wide per direction) is an edit of the empty Blender master render (3840x2160; beside it at most the approved look of the same place) with the time of day and the visible light source named; never pass a grey render to the video model, and an approved master that deviates from the set becomes the layout (process.md 3 and 4). [L85, L97, L107]
 - **R11.** Design every set object by object: each object makes sense for the place, the time and the story moment, and furniture and props are used as real people use them (process.md 4; shop products: product_and_policy.md 3). [L98, L99, L101, L104, L125, L131, L138, L266]
 - **R12.** Logic in every still, written in its LOGIC line and checked by zooming in before approval: doors, light sources, object states, one house, and an added object in the same place in every view (process.md 4). [L26, L45, L131, L144]
 - **R13.** Fix a still or a sheet by editing it ("Edit the reference image. Keep everything exactly the same ... Change ONE thing only: ..."); regenerate only when the composition is wrong. A small fix (an eye colour, a stray mark) is a local edit of the pixels, not a paid edit (start text). [L53]
@@ -158,9 +158,9 @@ subtitles show the script words, and a remix never takes the reference's people,
    blender_set.py, and fix every WARN (R9, craft.md 3). Give every setup its lens and camera intention from the beat (a
    locked-off frame unless a move adds meaning), inside the ad's look (R44, R46, craft.md 3). Then play the scene once
    as a moving storyboard with the recorded lines (previs.py, free; process.md 4) and send it to the editor with the plan. Live adjustments in the editor's open Blender go through the `blender`
-   plugin and are copied back into the setups file (process.md 4, Live Blender). Then the photoreal master and a still
-   for every setup from its Blender view (R10, R23, process.md 3 and 4), and every story element's own reference image
-   (R23). Check every still for object sense and logic before approving (R11 to R13).
+   plugin and are copied back into the setups file (process.md 4, Live Blender). Then the photoreal wide (outdoors one per
+   direction) and every setup's background as a free crop of it with ref_crops.py; a paid still of its own only where the
+   script warns or the shot needs more (R10, R23, process.md 3 and 4), and every story element's own reference image (R23). Check every still for object sense and logic before approving (R11 to R13).
 5. **Takes carry the emotion** (stages 3 and 4). Shortlist and measure professional voices, the editor listens and picks (R14). Before
    el_dialogue.py run emotion_check.py and fix every hit without audible pain (R15, craft.md 5). After recording,
    transcribe every weak line on its own, clean every take (R16) and re-record a flat or broken line once, before any
