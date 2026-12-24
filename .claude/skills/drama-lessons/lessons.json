@@ -1,5 +1,5 @@
 {
- "next_id": 584,
+ "next_id": 585,
  "lessons": [
   {
    "id": 1,
@@ -15046,6 +15046,25 @@
      "date": "2026-12-24",
      "ad": "C20_LEITER_DE",
      "text": "C20 v43: our own rebuild of B06 and B07 had left out 6 frames and shown 6 others twice, and the last frame before the cut at 4:29 stepped back 2.35 px; found only when every jump was listed with its raw frame (v44, 2026-12-24)."
+    }
+   ]
+  },
+  {
+   "id": 584,
+   "stage": "workflow",
+   "rule": "Read the task again (td_task: rejectReason, lastRejected and the PO rules' version) at the start of every round of fixes after a rejection and once more before the final version goes out; check the new file against the reason that stands there then, and tell the editor when it has changed.",
+   "why": "The reviewer can narrow or change the reason while the fixes are being made, and the review rules change within days: work, money or a yes can then rest on an old list.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_LEITER_DE",
+     "text": "C20_LEITER_DE: the rejection of 2026-12-22 named five points; on 2026-12-23 09:22 UTC it was replaced by one (Thomas's cut sentence, 'No new generation. Nothing else to change'), 16 minutes after the last new shot was made, and it was read only on 2026-12-24; the PO rules went from version 7 to 24 in the same two days."
     }
    ]
   }
