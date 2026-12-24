@@ -15583,10 +15583,11 @@
    "stage": "voices",
    "rule": "Never put a compressor on a HappyWan voice. close_mic.py's 3:1 compressor (threshold -22 dB, 8 ms attack) lifts the coding noise between the harmonics: the finished voice sounds poorer than the isolated one. Even the level per phrase instead, with the gain changing only in the pauses (voice_restore.py), and hold only the peaks.",
    "why": "The model's voice is a coded voice with noise just under it; anything that raises quiet parts inside a word raises that noise, and no check of words, pitch or lips sees it",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_GIFTTAG_EN"
+    "C20_GIFTTAG_EN",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-24",
    "evidence": [
@@ -15594,6 +15595,11 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "each step alone on 4 clips, PQ of voice_score.py: isolated 6.74, dereverb 6.75, EQ 6.62, de-esser 6.75, expander 6.99, compressor 6.26, loudnorm 6.67; the treatment lowered 12 of 12 kitchen clips (6.66 to 6.37). Editor 2026-12-24: 'glasovi so slabe kvalitete'"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN L04: the 3:1 of close_mic.py left 7.45 where the same voices without hiss read 7.72; a light 1.8:1 after the noise model made no difference (7.72 with, 7.73 without), so the ratio is what harms"
     }
    ]
   },
@@ -15621,10 +15627,11 @@
    "stage": "qa",
    "rule": "Score the voice of every finished clip with voice_score.py (guide > Wan raw > isolated > finished) before the editor sees it: under 7.0, or lower than the step before, it is repaired first (voice_restore.py, free). Words, pitch, lips and loudness can all be right on a voice that sounds poor.",
    "why": "Our checks looked only at words, pitch, timing and level, so the editor was the first to hear a poor voice, in several dramas",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_GIFTTAG_EN"
+    "C20_GIFTTAG_EN",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-24",
    "evidence": [
@@ -15632,6 +15639,11 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN kitchen v3: every voice check was OK, and the editor called the voices bad; the scale reads 5.8 for that passage, 7.4 for the ElevenLabs takes and 7.7 for the restored voice"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN L04, 12 clips, 2026-12-24: studio takes 7.86, Wan raw 6.72, close_mic.py 7.45, clean_voice.py 7.72, voice_restore.py 7.85; the clips the editor heard as static were the lowest (S37c 6.3, S31o 6.7, S31j 7.1)"
     }
    ]
   },

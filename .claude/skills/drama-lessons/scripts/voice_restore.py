@@ -13,6 +13,7 @@ between the harmonics. This chain has no compressor and needs no ElevenLabs isol
 Sounds the isolation step muted (words the model invented) stay muted when tmp/iso/<clip>_voice.wav is there.
 
     python3 voice_restore.py <clip_id> [<raw.mp4>] [--guide <audio 1>] [--out <out.wav>]     from the ad folder
+    python3 voice_restore.py <clip_id> <clip_id> ...                                         the model is loaded once: 4 to 7 s a clip
         -> tmp/voice_new/<clip_id>.wav. Hear it in the cut: intercut.py EDL "voice_files": {"<clip>": "tmp/voice_new/<clip>.wav"}
 The first run fetches the model (1 GB) from huggingface.co into ~/.cache/td_voice; then about 1 s of work per second of sound.
 Prints LOST for a sound of the person (laugh, sob, last consonant) that did not come through and LAG when the timing moved:
@@ -29,7 +30,11 @@ def load(f, sr=SR, af=None):
     return np.frombuffer(r.stdout, np.float32).astype(np.float64)
 
 def model():
-    import torch, transformers
+    import torch
+    pkg = os.path.expanduser("~/.cache/td_voice/pkg"); sys.path.append(pkg)
+    try: import transformers
+    except ImportError:                       # a fresh cloud machine has no transformers: into the tool's own folder, nothing of the system changes
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-deps", "--target", pkg, "transformers==5.27.1", "tokenizers>=0.23.1,<0.24.0", "regex"], check=True, capture_output=True); import importlib; importlib.invalidate_caches(); import transformers
     os.makedirs(HOME, exist_ok=True)
     for f, size in (("feature_extractor_cpu.pt", 795498929), ("decoder_cpu.pt", 209824877)):
         p = f"{HOME}/{f}"
@@ -46,8 +51,8 @@ def restore(x, m, step=20.0, pad=1.0):
     """x at 16 kHz -> 48 kHz, in pieces of <step> s with <pad> s of context on both sides, faded over each other"""
     torch, pre, fe, de = m; n = len(x); peak = np.abs(x).max() + 1e-9; x = (x / peak * .9).astype(np.float32); out = np.zeros(n * 3 + SR); w = np.zeros_like(out); S, P = int(step * 16000), int(pad * 16000)
     for a in range(0, n, S):
-        i, j = max(0, a - P), min(n, a + S + P); c = np.pad(x[i:j], (160, 160))
-        with torch.inference_mode(): y = de(fe(pre(c, sampling_rate=16000, return_tensors="pt")["input_features"])["last_hidden_state"].transpose(1, 2)).reshape(-1).numpy()
+        i, j = max(0, a - P), min(n, a + S + P); c = np.pad(x[i:j], (160, 4800 if j == n else 160))
+        with torch.inference_mode(): y = de(fe(pre(c, sampling_rate=16000, return_tensors="pt")["input_features"])["last_hidden_state"].transpose(1, 2)).reshape(-1).numpy()[:-960]   # its last 10 ms are a click as loud as the voice: silence behind the clip, and the end cut off
         o = i * 3 - 480; k = np.arange(len(y)); r = np.minimum(1, np.minimum((k + 1) / 24000, (len(y) - k) / 24000)) if n > S else np.ones(len(y)); lo = max(0, -o); e = min(len(y), len(out) - o)
         out[o + lo:o + e] += (y * r)[lo:e]; w[o + lo:o + e] += r[lo:e]
     return (out / np.maximum(w, 1e-6))[:n * 3] / .9 * peak
@@ -95,14 +100,12 @@ def spans(on, least):
             i = j
         i += 1
 
-if __name__ == "__main__":
-    a = [x for x in sys.argv[1:] if not x.startswith("--")]; opt = {sys.argv[i]: sys.argv[i + 1] for i in range(1, len(sys.argv) - 1) if sys.argv[i].startswith("--")}; a = [x for x in a if x not in opt.values()]
-    if not a: sys.exit(__doc__)
-    c = a[0]; P = json.load(open("plan.json")) if os.path.exists("plan.json") else {}
-    take = next((q.get("take") for q in (P.get("clips") or []) + [q for l in P.get("locations", []) for q in l.get("clips", [])] if q.get("id") == c), None)
-    raw = a[1] if len(a) > 1 else take or sys.exit(f"no take for {c} in plan.json: name the raw clip")
+def one(c, M, raw=None, opt={}):
+    P = json.load(open("plan.json")) if os.path.exists("plan.json") else {}
+    take = next((q.get("take") for q in (P.get("clips") or []) + [q for l in P.get("locations", []) for q in l.get("clips", [])] if q.get("id") == c and q.get("take")), None)   # a plan with "clips" and "locations" holds the id twice, the take only once
+    raw = raw or take or sys.exit(f"no take for {c} in plan.json: name the raw clip")
     guide = opt.get("--guide") or next((f for f in (f"tmp/dlg/{c}_audio1.wav", f"scenes/{c}.mp3", f"tmp/dlg/{c}_audio.wav") if os.path.exists(f)), None); out = opt.get("--out", f"tmp/voice_new/{c}.wav"); os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
-    y = restore(load(raw, 16000, "highpass=f=50"), model())
+    y = restore(load(raw, 16000, "highpass=f=50"), M)
     if guide: y, d = match(y, load(guide)); print("tone to the guide, dB:", " ".join(f"{b}:{v:+.0f}" for b, v in zip(BANDS, d) if abs(v) >= 1.5) or "within 1.5 dB")
     else: print("WARN no guide found: the tone is not matched to the cast voice")
     iso, vo = next(iter(glob.glob(f"tmp/iso/{c}_iso.*")), None), f"tmp/iso/{c}_voice.wav"
@@ -116,3 +119,11 @@ if __name__ == "__main__":
     k = [float(np.dot(np.clip(A[20:n - 20], -40, 0) + 40, np.clip(np.roll(B[:n], -s)[20:n - 20], -40, 0) + 40)) for s in range(-8, 9)]; s = int(np.argmax(k)) - 8
     if abs(s) > 1: print(f"LAG {s * 10:+d} ms against the raw sound: check the lips")
     print(f"{out}: {len(y) / SR:.1f} s, phrases moved by {min([q[2] for q in rd], default=0):+.1f} to {max([q[2] for q in rd], default=0):+.1f} dB, loudest peak {pk:+.1f} dB before the limiter")
+
+if __name__ == "__main__":
+    a = [x for x in sys.argv[1:] if not x.startswith("--")]; opt = {sys.argv[i]: sys.argv[i + 1] for i in range(1, len(sys.argv) - 1) if sys.argv[i].startswith("--")}; a = [x for x in a if x not in opt.values()]
+    if not a: sys.exit(__doc__)
+    M = model()
+    if len(a) == 2 and os.path.splitext(a[1])[1]: one(a[0], M, a[1], opt)      # <clip> <raw.mp4>
+    else:
+        for c in a: print(c); one(c, M, None, opt)

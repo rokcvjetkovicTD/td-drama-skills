@@ -334,6 +334,15 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   the guide take and evens the phrases without a compressor; words and timing stay. Free, about 1 s of work per second of
   sound. voice_score.py shows for each clip which stage lowers the voice; hear both in one cut with intercut.py
   "voice_files".
+- "clean" and "restore" side by side (C20_NEIGHBOUR_EN L04, 12 clips, 2026-12-24, sent to the editor as A and B): mean PQ
+  studio takes 7.86, Wan raw 6.72, close_mic.py 7.45, clean 7.72, restore 7.85; the voice's own tone over its noise (CPPS)
+  7.8 / 6.9 / 7.1 / 7.3 / 7.7. Both keep words, timing, breaths and a laugh. "clean" keeps the performance to the cent and
+  takes the hiss out between the words; "restore" speaks it again, so it also loses the grit inside the words, and the
+  pitch differs by 13 to 23 cents (48 on a clip with 1 s of speech). A 1.8:1 compressor in "clean" made no difference (7.72
+  against 7.73); the harm L604 describes is close_mic.py's 3:1.
+  The meters are split, so none of them chooses: against the takes the shimmer of "clean" is 0.5 points higher and of
+  "restore" 1.9 (22 lines, speech_natural.py), HNR 0.4 and 0.7 dB lower, and one restored line was flagged ROUGH. Send both
+  in one listening file (the same five lines, A then B) and let the editor's ear pick one chain for the whole ad.
 - The scene's bed (room tone or the place's ambience, then foley) is laid after the treatment, clean and never
   amplified, at the levels below: a bed mixed in before the compressor pumps up into hiss (L351), and a clip without
   one is dead air and reads as a dub (L453). No clip is reviewed dry: finish_wan.sh takes the bed from plan.json

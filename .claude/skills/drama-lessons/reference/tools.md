@@ -311,9 +311,11 @@ Rules live in SKILL.md, not here.
   finished, restored) with two public listening models at one loudness, about 4 s per stage after the start; WARN under
   7.0 and where a step of ours lowered it. `--files <name>=<file>@<from>-<to>` for a cut or a reference drama. First run
   416 MB from huggingface.co. Restarting many downloads there is refused for a minute (rate limit): it tries again.
-- `scripts/voice_restore.py <clip>` writes tmp/voice_new/<clip>.wav, the restored voice (process.md 7, Voice chain), and
+- `scripts/voice_restore.py <clip> [<clip> ...]` (4 to 7 s a clip when given together) writes tmp/voice_new/<clip>.wav, the restored voice (process.md 7, Voice chain), and
   prints LOST and LAG where a laugh, a last consonant or the timing did not come through. First run 1 GB. Model: Sidon
-  v0.1 (MIT licence). The NISQA quality models are for non-commercial use only: not for our ads.
+  v0.1 (MIT licence). The NISQA quality models are for non-commercial use only: not for our ads. The model writes a click as
+  loud as the voice into the last 10 ms of what it is given; the script cuts it off. It also brings back what the isolation
+  took away (an inhale before the first word of S32): check the head of each clip's voice against the isolated one.
 - `scripts/clear_voice.py <clip> [<spec.json>]` repairs a muffled clip from its own voice, free, about 40 s: an equaliser,
   a shelf per phrase, and the band over 5.6 kHz written new by an open speech super-resolution model (fetched once,
   440 MB), because above about 7 kHz a muffled voice holds only codec hiss and an equaliser alone lifts that. Then
