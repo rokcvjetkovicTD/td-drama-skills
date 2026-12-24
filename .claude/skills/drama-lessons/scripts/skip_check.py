@@ -6,7 +6,8 @@ over four frames; a place is listed when most points of one area agree. Cuts are
 HappyWan delivers its clips with one frame a second left out (the step into frames 24, 48, 72 ... of the raw clip is
 double), so inside a shot the places come 24 frames apart; it shows only where something moves fast at that moment.
 Strongest first. Look at the frames before changing anything: a fast hand or a nod can measure the same.
-About 40 s for a 9-minute video. The repair: tools.md, "Small jumps inside a shot"."""
+About 40 s for a 9-minute video. The repair: skip_smooth.py on the raw clip before the cut; on a finished film tools.md, "Small jumps
+inside a shot"."""
 import argparse, json, subprocess
 from concurrent.futures import ProcessPoolExecutor
 import cv2, numpy as np

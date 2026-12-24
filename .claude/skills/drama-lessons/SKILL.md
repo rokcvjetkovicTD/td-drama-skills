@@ -174,7 +174,9 @@ subtitles show the script words, and a remix never takes the reference's people,
    every WARN of both or say why it stays, then price (R17). A changed prompt is shown whole, with one line on what
    changed. When a test from `test_bench.py list` fits a clip of this ad, offer it with its price next to the batch
    (R39, process.md 9).
-7. **After every clip** (stage 7). A HappyWan clip is finished with `scripts/finish_wan.sh <clip_id> <raw> <first>
+7. **After every clip** (stage 7). First take the one-frame-a-second jumps out of a HappyWan raw clip (free, under a
+   minute): `scripts/skip_smooth.py <raw> --sheet tmp/<clip_id>_skips.jpg`, look at the sheet and use `<raw>_smooth.mp4`
+   from there on (L577, tools.md "Small jumps inside a shot"). A HappyWan clip is finished with `scripts/finish_wan.sh <clip_id> <raw> <first>
    <last> full` (R45: one voice chain, the end beat kept, the scene's bed on the review copy). It runs the subtitles and
    the voice, 1:1 subtitle, 1:1 face and speech checks (R25) and ends with `scene_check.py clip`: the length, the first
    and the last shot at least 1 s (R41), speech naturalness against the takes, the people in every shot against its SETUP
