@@ -12812,12 +12812,13 @@
   {
    "id": 485,
    "stage": "prompts",
-   "rule": "A character whose sheet is passed to a lip-sync patch tends to appear in every shot of it, even where the storyboard keeps her elsewhere: C20 B12_p2 (Maria's arrival) put Maria behind Sabine and behind Michael in the reaction shots, while they look to screen-right where she should stand. Review every shot of a patch for people who should not be there; keep only the clean shots (here the heels, Thomas's turn and her reveal) and leave the original reactions, or regenerate the reactions without her sheet and with 'she stays out of the frame at screen-right'.",
+   "rule": "A character whose sheet is attached, or whom LAYOUT places behind the speaker, tends to stand in every shot of the clip, also where the row keeps them out of frame: a close shot of the speaker, who looks at the partner beside the lens, then shows the partner behind her, and the viewer sees a second man. Give such a close shot its own job: only the speaker's sheet, a clean frame of the approved shot before it as the opening frame, a background without an open doorway, and not a word about the partner ('her eyes rest on one point close beside the lens', 'the only person in the frame, from edge to edge'; prepared so on C20_GIFTTAG_EN L06e). people_check.py counts the people of every shot after every clip and in every cut; from a clip that has the fault keep only the clean shots",
    "why": "A reaction shot with the person they react to standing behind them breaks the geography the patch was made to fix.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_LEITER_DE"
+    "C20_LEITER_DE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-18",
    "evidence": [
@@ -12825,7 +12826,15 @@
      "date": "2026-12-18",
      "ad": "C20_LEITER_DE",
      "text": "C20_LEITER_DE B12_p2_t1 6.67-14.0 s"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "editor 2026-12-24 on the dinner and hallway cut v5: 'na 1:05 je kar postava moškega za Saro ko govori možu direktno, to mora bit odstranjeno'. HappyWan L06d, SETUP P: James's sheet was attached, LAYOUT placed him behind her 'between her and the glowing doorway' for the whole clip, and the wall's still showed the open dining room; he stood there although the row named only the wall. Seen by neither the clip check nor the cut check: people_check.py finds it now"
     }
+   ],
+   "history": [
+    "A character whose sheet is passed to a lip-sync patch tends to appear in every shot of it, even where the storyboard keeps her elsewhere: C20 B12_p2 (Maria's arrival) put Maria behind Sabine and behind Michael in the reaction shots, while they look to screen-right where she should stand. Review every shot of a patch for people who should not be there; keep only the clean shots (here the heels, Thomas's turn and her reveal) and leave the original reactions, or regenerate the reactions without her sheet and with 'she stays out of the frame at screen-right'."
    ]
   },
   {

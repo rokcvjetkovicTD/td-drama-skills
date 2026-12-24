@@ -448,6 +448,15 @@ Rules live in SKILL.md, not here.
     lines on the left edge of the bridge (up to 17 percent of the edge pixels; the editor saw them). Fixed in v31. After
     every warp, count edge pixels with U and V both under 100: the original clip has none.
 
+## people_check.py: a person in a shot who should not be there
+- `scripts/people_check.py <clip>` runs by itself at the end of finish_wan.sh; `--edl <edl.json>` checks every shot of a cut
+  made with intercut.py: run it, with flash_check.py, before the editor sees the cut (4 s a clip, 25 s for 28 shots).
+- It counts people with an open detector and compares them with "frames" of the shot's SETUP in blocking/. An over-the-shoulder
+  shot and a mirror show one person more and are fine; look at tmp/<name>_people.png. On C20_GIFTTAG_EN it flagged 8 of
+  42 clips: one real fault (L06d), six shoulders in the foreground, one mirror (2026-12-24).
+- Free repair in the cut: lay the line over the listener's face (from the first frame after the cut) and show the speaker just before
+  it in a clean shot in which she turns to the partner; a crop alone fails when the person stands close to her face.
+
 ## intercut.py and finish_lines.py: a scene from one-speaker clips
 - Coverage: each clip holds ONE speaker's lines in the order of the scene, the partner silent or out of frame, plus a few
   seconds of listening; the scene is then cut from these clips. Second speakers inside a clip start 2 to 2.5 s late and
