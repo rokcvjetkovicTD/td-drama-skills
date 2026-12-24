@@ -36,14 +36,15 @@ when. `Luka:` says whether the team lead has seen it.
 - Who: the start text ("A landscape image or character sheet, another size or any input the model takes"). Luka: not
   recorded.
 
-## O4. Locations: a Blender set and a still per setup (stages 2, 5 and 6)
+## O4. Locations: a Blender set, one or two wides, a background per setup (stages 2, 5 and 6)
 - Team: `drama-ad/reference/decision_log.md` "One establishing still per location (2K since the Router move), then frames from the approved clips"
 - Team: `drama-ad/SKILL.md` "Locations: one establishing still per location (2K, the image model's highest allowed)"
 - Team: `drama-ad/reference/checklists.md` "One establishing still per location: photoreal, empty of people, no readable text."
 - Team: `drama-ad/SKILL.md` "After the first approved clip of a location, use a wide frame from that clip instead of the still."
 - Team: `drama-ad/reference/router_generation.md` "use it instead of the still for the later clips of that location"
-- We: a Blender set and an empty 16:9 photoreal master per location (R9, R10); every setup gets its own still from
-  its Blender view (R23); a close single's start frame comes from the person's sheet and the plate behind, never from
+- We: a Blender set and an empty photoreal wide per location, outdoors one per direction (R9, R10); every setup gets its
+  own background, cut from the wide where the set says it lies (ref_crops.py), or its own still where the wide does not
+  show it (R23); a close single's start frame comes from the person's sheet and the plate behind, never from
   the wide master (start text, process.md 3; test T12 closed); a later clip passes the end of the clip before it
   (R23).
 - Who: editor (R9, R10; R23 2026-12-18); the start text. Luka: not recorded.

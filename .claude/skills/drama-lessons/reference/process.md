@@ -6,12 +6,10 @@ Built on 7 Dec 2026 from the AI CC meeting of 4 Dec 2026 and the cost, source an
 ## 1. Planning figures
 - Clips: the video model's billed price per second (models.md 2 and 3). Estimate = spoken minutes x 60 x that price,
   plus 10 to 15 percent for tails and lead-ins, before regenerations.
-- Seedream 5.5 billed 0.035 USD with no reference image, 0.043 with one, 0.051 with two, 0.059 with three (12.45
-  credits for a 2560x1440 sheet, C20_OMA_DE, 2026-12-22: each further image adds about 0.008); the router estimate prints
-  two decimals, so quote the billed figure (R35).
-- A Seedream 5.5 image at 3840x2160 (the 16:9 master) is billed about twice a 2K image, about 0.087 USD (18.36 credits)
-  against 0.043; the estimate shows 0.04 for both, so price 4K masters by hand (L228, L230).
-  With a second input image (the same house's look) the 4K master cost 20.05 credits, 0.095 USD (C20_OMA_DE, 2026-12-24)
+- Seedream 5.5, as billed on 82 stills (C20_NEIGHBOUR_EN, December 2026): 0.035 USD (7.39 credits) up to about 4.2
+  megapixels (1440x2560, 2560x1440, 2048x2048), 0.079 USD (16.67 credits) at 8.3 megapixels (3840x2160, 2880x2880), plus
+  0.008 USD (1.69 credits) for each reference image. `cc_comfy.py estimate` counts both to the credit: quote its figure
+  (R35). `router.py estimate` shows 0.04 for every still. (L228, L230)
 - ElevenLabs: quote from the price list (eleven_v3 takes 0.5 credit per character, tags included; voice isolation
   1,000 credits per minute; a sound effect with a set duration 40 credits per second). The workspace counter is shared
   by the team and moves some minutes after a call: read it before and a few minutes after a batch and report the
@@ -36,16 +34,23 @@ Built on 7 Dec 2026 from the AI CC meeting of 4 Dec 2026 and the cost, source an
   not as base64. Copy it into the ad folder and compare its byte size with the Drive metadata.
 
 ## 3. References
-- With a Blender set the photoreal 16:9 master (3840x2160) is the room's source, and every setup gets its own still,
-  made from that setup's Blender view at its own lens with the set built behind the person (R23; scene_check.py pre
-  shows each view beside its still). A close single's start frame comes from that person's sheet and at most the
-  plate behind them, never from the wide master (start text). Passing the master plus words for close setups (L105)
-  is retired.
+- With a Blender set the place is bought as one or two wide photoreal stills, and every setup's background is a free crop
+  of them, so the houses, the tree and the furniture are the same in every shot (R23, L533, L567; C20_NEIGHBOUR_EN L04: 21
+  setups from two wides and one group photo in place of eight stills). In a room the wide is the 16:9 master (3840x2160);
+  outdoors, or where the scene looks in two directions, name one wide per direction under "masters" in the setups file
+  and blender_set.py renders their empty views. After the photoreal versions, `scripts/ref_crops.py
+  blocking/<Lxx>_setups.json` lays the set's edges as each setup's camera sees them over the wide and cuts the 9:16
+  background at that place and size (tools.md, ref_crops.py). A setup gets its own paid still, made from its Blender view at
+  its own lens, only where the script warns that the wides show the place from another side or too small, or where the
+  shot needs what they do not hold (a group photo, an open door). scene_check.py pre shows each view beside its
+  background.
+- A close single's start frame comes from that person's sheet and at most the plate behind them, never from the wide
+  master (start text). Passing the master plus words for close setups (L105) is retired.
 - An empty grey view means the model invents the background: every setup's still has the set built behind the person
   (R23). A later state always wins: no reference shows a prop, a garment or a place in an older state (L444, L446).
 - Rooms under about 3 x 3 m and exteriors fail as 16:9 masters: make those views as 9:16 setup images (L103).
 - Fallback without a Blender set: `scripts/ref_crops.py blocking/<Lxx>_setups.json locations/<Lxx>_master.png` cuts
-  9:16 references; a crop under 900 px tall is too soft, so make that view as an edit of the crop.
+  9:16 references by shot size; a crop under 900 px tall is too soft, so make that view as an edit of the crop.
 - Name each passed reference in REFERENCES ("@image4 is the background behind Maria in SETUP B").
 - A later clip at the same place passes the end of the clip before it in story order: its last frame, plus a frame
   of each person's latest approved angle (R23, L365); preflight asks for it. Another day with other outfits: the

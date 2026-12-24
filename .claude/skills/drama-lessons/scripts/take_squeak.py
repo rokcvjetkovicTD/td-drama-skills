@@ -8,6 +8,8 @@ a sigh, a whisper) and the longest pause, then OK or the reasons; it writes take
 How a frame is judged: the peak of the normalised autocorrelation between 70 and 650 Hz. 0.5 or more is voiced, under
 0.35 is noise. A pitch tracker alone is NOT enough: on breaths and whispers it reports a 'pitch' at its own upper limit
 (590 Hz with fmax 600, 485 Hz with fmax 500), which reads like a squeal and is not one (C20_GIFTTAG_EN, 2026-12-17).
+Since 2026-12-24 it also names the places where the voice breaks for a moment (take_breaks.py): SKIP = two breaks within 0.35 s, which
+the model copies and the ear hears as a skip: take another recording of the line; LISTEN = one place, the editor's ear decides.
 Limits: under 45 percent voiced is a whispered line; compare with --ref (a calm sample of the same voice) when unsure.
 A measurement cannot approve a voice: the editor listens before the clip is generated."""
 import json, os, re, sys, warnings
@@ -68,7 +70,10 @@ if __name__ == "__main__":
         if r["squeaks"]: bad.append("squeak " + ", ".join(f"{x}-{y_} s at {h} Hz" for x, y_, h in r["squeaks"]))
         if r["voiced"] < 0.45: bad.append(f"whispered or breathy line ({100 * r['voiced']:.0f}% voiced)")
         if ref and ref["median_hz"] and abs(r["median_hz"] - ref["median_hz"]) / ref["median_hz"] > 0.20: bad.append(f"pitch {r['median_hz']} Hz is over 20 percent from the reference {ref['median_hz']} Hz")
-        r["verdict"] = "OK" if not bad else "FAIL: " + "; ".join(bad)
+        import take_breaks as tb
+        b = tb.breaks(tb.load(path)); r["breaks"] = [list(x) for x in b]
+        if tb.skip(b): bad.append("the voice breaks: " + tb.show(b, words))
+        r["verdict"] = ("OK" if not bad else "FAIL: " + "; ".join(bad)) + (" | " + tb.show(b, words) if b and not tb.skip(b) else "")
         json.dump(r, open(os.path.splitext(path)[0] + ".squeak.json", "w"), indent=1)
         print(f"{os.path.basename(path)}  {r['dur']} s  voiced {100 * r['voiced']:.0f}%  median {r['median_hz']} Hz  p90 {r['p90_hz']} Hz  breathy {r['breathy']}  longest pause {r['longest_pause']}  {r['verdict']}")
         print("   heard:", r["heard"])

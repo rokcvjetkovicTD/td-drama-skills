@@ -179,6 +179,9 @@ def pre(cid):
         if same_place and prev in st:
             pe = st[prev].get("end", {})
             for who, now in me.get("start", {}).items():
+                if me.get("jump"):              # plan.json states.<clip>.jump: "a minute later, after the photograph": a cut in time, on purpose
+                    if who == next(iter(me["start"])): print(f"note cut {prev} -> {cid}: a jump in time on purpose ({me['jump']})")
+                    continue
                 if who in pe and not covered(pe[who], now, 0.75):
                     W("cut", f"{prev} -> {cid}, {who}: ends '{pe[who]}' / starts '{now}': show the change on screen or call it a time jump")
         elif same_place:
@@ -286,10 +289,11 @@ def clip(cid, raw, final=None):
         cont = bool(rows) and bool(re.search(r"opens exactly on", rows[0][3], re.I))
         if first < 1.0 and not cont: W("shot", f"{final}: the first shot runs {first:.2f} s (at least 1 s, or cut it off whole)")
         if last < 1.0: W("shot", f"{final}: the last shot runs {last:.2f} s from {cuts[-1] / fps:.2f} s (at least 1 s, or cut it off whole)")
-    r = subprocess.run([sys.executable, os.path.join(HERE, "speech_natural.py"), cid, raw, final], capture_output=True, text=True)
-    out = [x for x in r.stdout.splitlines() if x.strip()]
+    silent = any(c.get("id") == cid and c.get("lines") == [] for c in clip_list(plan())) or bool(rows) and not re.search(r"[\"“]", " ".join(x[3] for x in rows))
+    r = None if silent else subprocess.run([sys.executable, os.path.join(HERE, "speech_natural.py"), cid, raw, final], capture_output=True, text=True)
+    out = [x for x in r.stdout.splitlines() if x.strip()] if r else [f"{cid}: silent clip, no speech to check"]
     print("\n".join(out[-12:]))
-    if r.returncode != 0 or not out:   # a crash or no output is not a pass (C20 L07: no first/last in plan.json, 2026-12-22)
+    if r and (r.returncode != 0 or not out):   # a crash or no output is not a pass (C20 L07: no first/last in plan.json, 2026-12-22)
         err = (r.stderr.strip().splitlines() or ["no output"])[-1][:160]
         W("speech", f"{cid}: speech_natural.py did not run through ({err}): naturalness NOT checked")
     if any(x.endswith(": LISTEN") for x in out):
@@ -482,7 +486,9 @@ if __name__ == "__main__":
     if not os.path.exists("plan.json"):
         sys.exit("run from the ad folder (plan.json)")
     if a[0] == "pre": pre(a[1])
-    elif a[0] == "clip": clip(a[1], a[2] if len(a) > 2 else f"raw/{a[1]}_t1.mp4", a[3] if len(a) > 3 else None)
+    elif a[0] == "clip":
+        sys.path.insert(0, HERE); from people_check import raw_of   # the take in use
+        clip(a[1], a[2] if len(a) > 2 else raw_of(a[1]), a[3] if len(a) > 3 else None)
     else: seq(a[1:])
     tag = a[1] if a[0] != "seq" else f"{a[1].split('=')[0]}-{a[-1].split('=')[0]}"
     print("\n".join(warn))

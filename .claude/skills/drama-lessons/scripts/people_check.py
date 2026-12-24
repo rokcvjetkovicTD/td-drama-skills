@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """people_check.py: is there a person in a shot who should not be there? Counts the people in every shot and compares them with the people of its SETUP.
-    python3 people_check.py <clip> [<video>]            (from the ad folder) a generated clip, raw/<clip>_t1.mp4 or plan.json "take" by default
+    python3 people_check.py <clip> [<video>]            (from the ad folder) a generated clip; by default plan.json "take", or else the take marked best in progress.json
     python3 people_check.py --edl <edl.json>            every shot of a cut made with intercut.py
 Run it on every new clip and on every cut before the editor sees it. The model draws a person whose sheet is attached, or whom LAYOUT places "behind her", into shots whose row keeps him
 out of frame (L485): C20_GIFTTAG_EN L06d (2026-12-24) had the husband standing behind the wife while she looked at him beside the lens; the editor saw a second man.
@@ -27,6 +27,14 @@ def people(run, img, conf=.45):
     if not len(p): return []
     i = np.array(cv2.dnn.NMSBoxes(b.tolist(), p.tolist(), conf, .5)).reshape(-1); return [(b[j][0] / W, b[j][1] / H, (b[j][0] + b[j][2]) / W, (b[j][1] + b[j][3]) / H, float(p[j])) for j in i if b[j][2] / W > .05 and b[j][3] / H > .05]
 P = json.load(open("plan.json")); C = {c["id"]: dict(c, loc=c.get("loc") or l["id"]) for l in P["locations"] for c in l.get("clips", [])}
+def raw_of(cid):
+    """the raw video of the take in use: plan.json "take", or progress.json "best" (t1, v1 ...; its skip_smooth.py copy when there is one), or the newest raw/<clip>_t* or _v*"""
+    if C.get(cid, {}).get("take"): return C[cid]["take"]
+    try: best = json.load(open("progress.json"))["clips"][cid]["best"]
+    except (OSError, KeyError, ValueError): best = ""
+    for f in ([f"raw/{cid}_{best}_smooth.mp4", f"raw/{cid}_{best}.mp4"] if best else []) + sorted((g for g in glob.glob(f"raw/{cid}_*.mp4") if re.search(r"_[tv]\d+\w?\.mp4$", g)), key=os.path.getmtime, reverse=True):
+        if os.path.exists(f): return f
+    return f"raw/{cid}_t1.mp4"
 def rows(cid):
     """[(from, to, SETUP letter, its people or None)] of a clip's storyboard"""
     f = f"prompts/{cid}.txt"
@@ -37,7 +45,7 @@ def rows(cid):
         except (OSError, KeyError, ValueError): continue
         for k, line in q.items():
             if isinstance(line, str) and line in t: W[k] = src.get(k, {}).get("frames")
-    return [(float(a), float(b), k, W.get(k)) for a, b, k in re.findall(r"^(\d+\.\d+)-(\d+\.\d+) \| (?:SETUP )?(\w+):", t, re.M)]
+    return [(float(a), float(b), k, W.get(k)) for a, b, k in re.findall(r"^(\d+\.\d+)-(\d+\.\d+) \| (?:SETUP )?(\w+)[:,]", t, re.M)]   # "SETUP C: ..." and "SETUP C, @image2 behind her: ..."
 def main(a):
     if a[0] == "--edl":
         e = json.load(open(a[1])); name = os.path.splitext(os.path.basename(a[1]))[0]; Q = []; t0 = 0
@@ -46,7 +54,8 @@ def main(a):
             if c not in C: t0 = t1; continue        # a placeholder still of a rhythm preview
             w = next((r for r in rows(c) if r[0] <= m < r[1]), None); v = s.get("pic") or e.get("pics", {}).get(c) or C[c]["take"]
             Q.append((f"shot {i} at {int(t0 // 60)}:{t0 % 60:04.1f} ({c})", v, s["in"], s["out"], w[2] if w else "?", w[3] if w else None)); t0 += s["out"] - s["in"]
-    else: name = a[0]; v = a[1] if len(a) > 1 else C[name].get("take") or f"raw/{name}_t1.mp4"; Q = [(f"{name} {r[0]:.1f}-{r[1]:.1f} s", v, r[0] + .1, r[1] - .1, r[2], r[3]) for r in rows(name)]
+    else: name = a[0]; v = a[1] if len(a) > 1 else C[name].get("take") or raw_of(name); Q = [(f"{name} {r[0]:.1f}-{r[1]:.1f} s", v, r[0] + .1, r[1] - .1, r[2], r[3]) for r in rows(name)]
+    if not Q: print(f"WARN people  {name}: no storyboard rows read (prompts/{name}.txt, rows '00.00-02.60 | SETUP C: ...'): NOTHING was counted, count the people in every shot by eye"); return 1
     run = net(); bad = 0; sheet = []; cap = {}
     for lab, v, t, u, k, who in Q:
         q = cap.setdefault(v, cv2.VideoCapture(v)); n = []; im = []

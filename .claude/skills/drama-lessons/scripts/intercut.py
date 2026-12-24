@@ -20,6 +20,8 @@ independent of the shots (an explanation that runs on under pictures); give the 
 clip while its words are heard must run on the same clock: WARN lips names every shot whose mouth is more than a frame away.
 A shot may name a file instead of a clip: {"pic": "tmp/still_01.mp4", "in": 0, "out": 2.4}: a picture without its own sound (a
 placeholder in a rhythm preview; never in a cut for delivery).
+"grades": {"L07j": "eq=gamma=1.11:saturation=.96"} beside "shots" (or "grade" on one shot) is an ffmpeg filter over the whole picture of a clip: the light of a new clip
+brought to the shots around it; measure the skin of both first. It changes the light of the shot, never a part of it (R27).
 Captions and faces: every caption is compared with the faces of the uncaptioned picture. "cap_auto": true beside "shots" sets the height of each shot's
 captions by itself (its own height, else the first of 1350, 1420, 1490 that lies under the chin; "cap_y" on a shot wins); without it a WARN caption names the shot and
 the height it needs. A mouth that stays covered even at 1490 (the bottom of the 1:1 zone) is a framing fault: lift the face with "zoom" and a minus "dy".
@@ -61,6 +63,7 @@ def expand(x, over=9, ratio=3.0, floor=-20):
     g = np.clip((e - thr) * (ratio - 1), floor, 0); g = uniform_filter1d(maximum_filter1d(g, 13), 7)
     return x * 10 ** (np.interp(np.arange(len(x)), np.arange(m) * h + h / 2, g) / 20)[:, None]
 src = lambda s: s.get("pic") or pic(s["clip"])
+grade = lambda s: (lambda g: "," + g if g else "")(s.get("grade") or E.get("grades", {}).get(s.get("clip") or src(s)))
 cache = {}
 def sound(c):
     """(finished voice or None, own sound at its level) of a clip, both on the clip's clock"""
@@ -77,7 +80,7 @@ files = sorted({src(s) for s in S}); idx = {f: i for i, f in enumerate(files)}; 
 for i, s in enumerate(S):
     z, dy, dx = s.get("zoom", 1), s.get("dy", 0), s.get("dx", 0)
     crop = f",scale=iw*{z}:ih*{z}:flags=lanczos,crop=480:854:clip((iw-480)/2+{dx}*480\\,0\\,iw-480):max(0\\,(ih-854)/2-{dy}*854)" if z != 1 or dy or dx else ""
-    fc.append(f"[{idx[src(s)]}:v]trim=start_frame={s['fa']}:end_frame={s['fb']},setpts=PTS-STARTPTS,scale=480:854:flags=lanczos{crop},setsar=1,format=yuv420p[p{i}]")
+    fc.append(f"[{idx[src(s)]}:v]trim=start_frame={s['fa']}:end_frame={s['fb']},setpts=PTS-STARTPTS,scale=480:854:flags=lanczos{crop}{grade(s)},setsar=1,format=yuv420p[p{i}]")
 fc.append("".join(f"[p{i}]" for i in range(len(S))) + f"concat=n={len(S)}:v=1:a=0[v]")
 run(*sum((["-i", f] for f in files), []), "-filter_complex", ";".join(fc), "-map", "[v]", "-r", str(FPS), "-c:v", "libx264", "-qp", "0", "-preset", "ultrafast", f"tmp/{NAME}_pic.mp4")
 # sound: the voices at their clip's own times, the own sounds with their shots (40 ms crossfades), one bed under all
