@@ -582,13 +582,27 @@ Rules live in SKILL.md, not here.
 - Before a final goes out, `scripts/repeat_check.py <video>` (30 s for 9 min) lists footage shown twice, frozen and
   black frames. On C20 v38 it named every replayed scene shot the CC reviewer had listed, at the same times; v39 came
   back with none. A still with a push-in over it is not caught: look at the last shot (C20, 2026-12-23) [L561, L562]
-- Small jumps inside a shot: `scripts/skip_check.py <video>` (40 s for 9 min). HappyWan leaves one frame a second out of
-  every clip it delivers (raw frames 24, 48, 72 ...: a double step; our download does not touch the file), seen only
-  where a hand, a head or the camera moves fast just then. The repair keeps length and sound: the two frames at the jump
-  (n-1, n) are made anew from the two real ones at 1/6 and 5/6 of the way, so the double step becomes three equal ones,
-  with RIFE 4.25 lite (ONNX, MIT, `t9749/rife-4.25-lite-onnx`, 0.6 s a frame on the CPU; pad to multiples of 64). Never
-  across a cut: each shot has its own phase. Hands, faces, captions and the pack stayed clean on six of the strongest
-  places. Optical flow and minterpolate tear a fast hand (C20, 2026-12-24)
+- Small jumps inside a shot. HappyWan leaves one frame a second out of every clip it delivers (raw frames 24, 48, 72 ...:
+  a double step; one clip of the ad every 20; our download does not touch the file). Seen where a hand, a head or the
+  camera moves just then; an editor who has noticed one sees them all.
+  - Before the cut: `scripts/skip_smooth.py <raw clip> [...] --sheet s.jpg` right after the clip is approved writes
+    `<clip>_smooth.mp4` (same frames, length and sound; 22 s of clip in about 45 s). Give that file to finish_wan.sh.
+    Doing it here costs a minute a clip; on the finished film the same work took half a day, because captions, zooms, our
+    own cuts and every shot's own phase then have to be told apart.
+  - After the cut: `scripts/skip_check.py <video>` (40 s for 9 min) lists the places left, strongest first. On C20 v43 it
+    listed 155, after smoothing 18, all of them gestures without a missing frame.
+  - How: the two frames at the jump (n-1, n) are made anew so the double step becomes three even ones. Their place comes
+    from the optical flow times the share of the way, their texture from the nearest real frame; RIFE 4.25 lite (ONNX, MIT)
+    only where the flow does not hold. RIFE alone is not enough: asked for 1/6 of the way it leaves movements under 6 px at
+    4 to 8 percent, so the jump is softened, not gone, while sharpness and light measure perfect. A hand too fast to
+    follow stays within 1/6 of a real frame (further out it turns transparent or doubles its fingertips).
+  - Measure the movement, not the look: follow points through the frames around the place, before and after. The speed must
+    not change by more than its neighbours do. C20: steps that measure double 289 before, 1 after (made again on its own)
+    [L577, L578]
+  - The same look with another cause: a still photo with a slow zoom built from whole-pixel crops shakes by up to 0.8 px a
+    frame (crop with cv2.warpAffine at fractional places, never `zoompan` or a rounded crop) [L579], and our own retiming
+    that leaves one frame out and shows another one twice: neither the length nor repeat_check.py reports it, only the raw
+    frame numbers do [L580] (C20, 2026-12-24)
 
 ## report.md and costs: router.py report, td_aicc_cost
 - router.py report rewrites report.md from scratch: keep the ad's own report in ad_report.md and append it after the
