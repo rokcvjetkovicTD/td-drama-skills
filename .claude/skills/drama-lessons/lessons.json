@@ -12540,10 +12540,11 @@
    "stage": "locations",
    "rule": "Never ask Seedream to turn a long-lens close setup's blockout into a still: a blockout that is mostly one flat surface (the wall or the van side behind a person at 85 to 135 mm) gives it nothing to keep, and it returns the look image (image 2) almost unchanged as a wide view. Use blockout-to-photoreal only for setups whose blockout shows several distinct shapes (wides, medium wides). For a close setup take the background from what exists: crop the matching part of an approved wide still that looks the same way, or use the last frame of the previous clip at that place (R23).",
    "why": "Six close-setup stills of one batch came back as the same wide view of the house and the van, useless as backgrounds for over-the-shoulder and close shots, and the money was spent.",
-   "status": "candidate",
-   "seen": 2,
+   "status": "confirmed",
+   "seen": 3,
    "ads": [
-    "C20_NEIGHBOUR_EN"
+    "C20_NEIGHBOUR_EN",
+    "C20_DUBAI_DE"
    ],
    "created": "2026-12-18",
    "evidence": [
@@ -12556,6 +12557,11 @@
      "date": "2026-12-18",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S01-S05 v2, editor 2026-12-18: every close setup (B, C, E, K) came from crops of the approved wides (Q, S, A) instead of Seedream stills, and the editor's whole verdict on v2 besides two notes (the fairy lights, the 35 s join) was 'ostalo pa je odlično bravo!'."
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-24: two medium-wide blockouts with few shapes (two window panes with a mullion, the table top, one orchid dome and a flute; setups D and P of the dinner room) with a people-free window crop and a table crop of the live video as look images: both stills came back as wide views of the whole table from another corner, not from the blockout's camera, though the look (herringbone wood, orchids, mullions, skyline) matched at once. One of them serves as the room's wide view; the exact angles come from the live video's own frames."
     }
    ]
   },
