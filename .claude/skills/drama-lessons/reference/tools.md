@@ -71,6 +71,10 @@ Rules live in SKILL.md, not here.
   end, the source still loud 0.25 s past the cut). A breath at the edge is harmless: listen before re-cutting
 
 ## cc_comfy.py and Command Center jobs
+- Read the house script's usage by running it without arguments (python3 comfy.py), never with cat or sed: the file carries
+  the task's token, and its first 60 lines print it into the session
+- HappyWan "edit": true changes a supplied clip and bills its source seconds as well (a 4 s shot costs 8 s). Not tried with a
+  line in Audio 1 yet: a test first, priced and asked (R39)
 - HappyWan (wan/happywan): 2 to 45 s, 480p, image references, first and last frame, audio at the same price. What the
   task's comfy.py takes changes: read its usage first (process.md 10) [L277]
 - HappyWan billed 0.050 USD a second at 480P on every job so far (about 10.55 credits a second); Command Center's free
@@ -124,6 +128,8 @@ Rules live in SKILL.md, not here.
   of the transcript [L171]
 
 ## voice_iso.py: isolation and mutes
+- The service refuses sound under 4.6 s (HTTP 400 audio_too_short): voice_iso.py now sends a short clip with silence behind it
+  and cuts the answer back to the clip (C20_NEIGHBOUR_EN S29pW, 4.05 s)
 - voice_iso.py caches the isolation per clip by a hash of the clip's sound, so a second finish costs nothing. After
   finishing a new take, check that tmp/iso/<id>_voice.wav correlates near 1 with the raw clip's envelope [L366, L440]
 - A word the model says twice ('You, you helped me'): mute the first in the isolated voice (finish_wan.sh ... -- --mute

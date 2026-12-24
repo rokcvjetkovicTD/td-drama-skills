@@ -1,5 +1,5 @@
 {
- "next_id": 571,
+ "next_id": 572,
  "lessons": [
   {
    "id": 1,
@@ -14764,7 +14764,7 @@
    "rule": "Lay a line in the edit only where the speaker's mouth cannot be read: off screen, from behind, or as a small soft figure in the background. A speaker seen from the thighs up (a face of about 70 px at 480p), also through a window or with a phone, is on-screen speech: generate the shot with the line in Audio 1 and take the voice from that clip, the phone filter after it. A line that runs over two shots of the speaker with a listener between them is made as one continuous take and cut into both shots, so both stay in sync.",
    "why": "In C20 L03 James's phone line 85 was planned for the edit because he stands outside the window; his two window shots were made without sound, he talked and smiled in his own rhythm, and it was the one thing the editor named in an otherwise praised rough cut.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -14774,6 +14774,30 @@
      "date": "2026-12-24",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN rough cut v3, S28 5.4-9.0 s and S29 2.3-5.9 s (editor 2026-12-24: 'kar pa me moti je zgrešen lipsync na možu ko je na drevesu in govori po telefonu'); preflight.py now warns when someone talks in a clip without Audio 1"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "fixed 2026-12-24: both window shots made again with their part of line 85 in Audio 1; his own speech from the clips on his lips (phone filter, voice within 1 ms of the clip), the take only over the listener between them; pitch 112 against 109 Hz and 102 against 102 Hz, the bands within 1 dB, so the call sounds like one voice"
+    }
+   ]
+  },
+  {
+   "id": 571,
+   "stage": "prompts",
+   "rule": "To make an approved shot again with only one thing changed (the lips, a prop), attach the shot's own first frame ('the shot opens exactly on it and keeps this framing to the end'), one later frame of it for the pose it reaches, and the place, and write the same actions with their times. Order a second more than the slot, because the first word comes 0.7 s after its time in Audio 1; then cut exactly the old number of frames into the old slot, so every cut stays where it was.",
+   "why": "The editor wanted the same two shots with the same framing, length and cuts and only the lips right; a new free take would have been another shot, and HappyWan's edit mode bills the source seconds as well (twice the price) and is untested with a line.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S28pW and S29pW (2026-12-24, 94.95 credits): scale within 0.6 percent and shift within 4.4 px of the old shots over the whole length, the same gestures, all words; 10954 frames and 107 cuts as before"
     }
    ]
   }

@@ -30,6 +30,9 @@ def load(p):
 os.makedirs("tmp/iso", exist_ok=True)
 iso = f"tmp/iso/{cid}_iso.mp3"; src = f"tmp/iso/{cid}_src.wav"
 subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", raw, "-vn", "-ac", "2", "-ar", "48000", "-c:a", "pcm_s16le", src], check=True)
+# the service refuses sound under 4.6 s (C20_NEIGHBOUR_EN S29pW, 4.05 s): a short clip goes out with silence behind it, and the answer is cut back to the clip below
+if len(load(raw)) < 4.8 * SR:
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", raw, "-vn", "-af", "apad=whole_dur=5.2", "-ac", "2", "-ar", "48000", "-c:a", "pcm_s16le", src], check=True)
 stamp = f"tmp/iso/{cid}_src.txt"
 # the cache is the same sound only when its content is the same: a regenerated take of the same length has the same
 # file size, and a size-only key laid the old take's cleaned voice under the new picture (C20_NEIGHBOUR_EN S01_t2)
