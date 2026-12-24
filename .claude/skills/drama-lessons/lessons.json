@@ -1,5 +1,5 @@
 {
- "next_id": 597,
+ "next_id": 598,
  "lessons": [
   {
    "id": 1,
@@ -15274,7 +15274,7 @@
    "rule": "A medium shot comes back from HappyWan with the head about ten points higher than the Blender view planned: write the full HEADROOM block in every medium shot too ('the top quarter of the frame shows only the background ... the eyes sit a little above the middle of the frame height'), because 'the top fifth' and 'a third of the frame height' leave the eyes on the 1:1 line; then measure with face_height.py",
    "why": "S32e's walking reveal was planned with the eyes at 35 percent and came back at 21 to 26.5 (median 24.6, 1:1 starts at 21.9); the same person framing with the full block (S26, S27 of the same ad) gave 25 to 30 percent",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -15284,6 +15284,11 @@
      "date": "2026-12-24",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S32e pilot against S26 F and S27 F, measured 2026-12-24"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "",
+     "text": "C20_OMA_DE, 2026-12-24: 85 mm singles with the full HEADROOM block came back with the eyes at 23 to 28 percent (S03 Sabine 28, S06 Sabine 23 to 25 while seated and looking up, Thomas 27); with one more sentence in the block ('The framing is loose: the shoulders and upper arms are in frame, and the eyes sit two fifths of the way down the frame') the same setups gave 30.5 (S08), 30.6 (S09) and 33.4 (S10, the same seated Sabine) by face_height.py; the 140 mm over-the-shoulder shots sat at 30 to 40 without it."
     }
    ]
   },
@@ -15360,6 +15365,25 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-24: lip_offset.py read -583 to +625 ms (r 0.29 to 0.69) on L07j t2 and L07r, whose lips are exact on 15 of 16 closed sounds; a voice moved on purpose by 0.15 to 0.30 s was found in all four clips tried (L07j, L07r, L07d, L07h)"
+    }
+   ]
+  },
+  {
+   "id": 597,
+   "stage": "characters",
+   "rule": "When new clips must match the people of a finished video whose project is gone (an intros-only iteration), make each person's sheet from the video itself: after the layout image pass one or two tight, caption-free face crops from the closest shots anywhere in the video (two angles) and one crop of the outfit and hair from the scene to match, name them in the prompt ('the second and third attached images are the identity: the SAME woman, seen from two angles; keep her facial identity exactly ...; the fourth shows her at the dinner: copy her dress, her necklace and her hairstyle exactly') and describe the person again in words. Seedream accepts faces from our own earlier video.",
+   "why": "Without the original sheets the new clips show other faces a few seconds before the old footage; a face seen only small in the scene itself is found large in a later scene.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-24: Wife, Husband, Sabine and the Waiter from the 1080x1920 master of P24.5 S6: all four sheets matched on the first take (14.14, 14.14, 12.45 and 10.76 credits for 4, 4, 3 and 2 input images); the Wife's face came from the terrace close-ups at 2:36 and 2:49, her dress from the dinner wide. Her two side profiles pushed the stomach past the bust line and were covered with the backdrop (L383)."
     }
    ]
   }
