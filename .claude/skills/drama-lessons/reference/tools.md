@@ -138,6 +138,11 @@ Rules live in SKILL.md, not here.
   of the transcript [L171]
 
 ## voice_iso.py: isolation and mutes
+- `--raw a-b` keeps the clip's own raw sound for those seconds instead of the isolated voice (30 ms crossfades): for a
+  word the isolation blurred although the raw clip says it clearly. C20_OMA_DE S08: 'benehmen', said with a small
+  break after its first syllable as in the take, came back from the isolation as 'binden nehmen' for two of three
+  Whisper models; `finish_wan.sh S08 raw/S08_t1.mp4 18 19 full -- --raw 3.40-4.80` gave SPEECH OK. Check a REAL ERROR
+  of the final speech check on the raw clip first: when the raw is clean, the fault came from the cleaning
 - The service refuses sound under 4.6 s (HTTP 400 audio_too_short): voice_iso.py now sends a short clip with silence behind it
   and cuts the answer back to the clip (C20_NEIGHBOUR_EN S29pW, 4.05 s)
 - voice_iso.py caches the isolation per clip by a hash of the clip's sound, so a second finish costs nothing. After
@@ -149,6 +154,10 @@ Rules live in SKILL.md, not here.
   part (--mute), look at its mouth frames (fine when the lips barely move or smile), transcribe again [L150]
 
 ## finish_wan.sh and re-finishing an ad
+- Storyboard rows written 'SS.SS-SS.SS | SETUP C. From the first frame ...' (a full stop after the letter) and prompts
+  that keep the quoted lines in the DIALOGUE block are read too (2026-12-24): people_check.py took only 'SETUP C:'
+  and counted nothing, and scene_check.py clip called a spoken clip silent because no row held a quote, so
+  speech_natural.py did not run (C20_OMA_DE S07). A clip is spoken when plan.json gives it lines
 - Re-finishing a whole ad the R45 way, one case per script. A dialogue clip: finish_wan.sh <clip> <raw> <first> <last>
   full, with tmp/<clip>_headroom.json for shots whose eyes sit above 22.5 percent [L366]
 - A voice-over clip: the picture with the dry take only (picture_fit.py --vo, or the VO wav padded to the picture's

@@ -15237,7 +15237,7 @@
    "rule": "A medium shot comes back from HappyWan with the head about ten points higher than the Blender view planned: write the full HEADROOM block in every medium shot too ('the top quarter of the frame shows only the background ... the eyes sit a little above the middle of the frame height'), because 'the top fifth' and 'a third of the frame height' leave the eyes on the 1:1 line; then measure with face_height.py",
    "why": "S32e's walking reveal was planned with the eyes at 35 percent and came back at 21 to 26.5 (median 24.6, 1:1 starts at 21.9); the same person framing with the full block (S26, S27 of the same ad) gave 25 to 30 percent",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -15247,6 +15247,11 @@
      "date": "2026-12-24",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S32e pilot against S26 F and S27 F, measured 2026-12-24"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "",
+     "text": "C20_OMA_DE, 2026-12-24: 85 mm singles with the full HEADROOM block came back with the eyes at 23 to 28 percent (S03 Sabine 28, S06 Sabine 23 to 25 while seated and looking up, Thomas 27); with one more sentence in the block ('The framing is loose: the shoulders and upper arms are in frame, and the eyes sit two fifths of the way down the frame') the same setups gave 30.5 (S08), 30.6 (S09) and 33.4 (S10, the same seated Sabine) by face_height.py; the 140 mm over-the-shoulder shots sat at 30 to 40 without it."
     }
    ]
   },
