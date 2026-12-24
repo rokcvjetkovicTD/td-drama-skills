@@ -15,6 +15,14 @@ Times are seconds of the clip (24 fps, rounded to frames). Per shot also "zoom":
 moved down by 2 percent of the height; "dx": 0.07 looks 7 percent of the width further right), "cap_y": 1410 (the height of the captions that start on this
 shot, of 1920, when a punch-in brings the chin down to them), "note" (printed in the list). A voice range is [from, to], [from, to, move seconds], [from, to, move, gain dB] or
 [from, to, move, gain dB, fade-out seconds] (a laugh that runs out under the next shot).
+"voices": [{"clip": "L07d", "in": 11.2, "out": 14.25, "at": 52.3, "db": 0}, ...] beside "shots" lays words at a second of the scene,
+independent of the shots (an explanation that runs on under pictures); give the shots "voice": null then. A shot that shows the same
+clip while its words are heard must run on the same clock: WARN lips names every shot whose mouth is more than a frame away.
+A shot may name a file instead of a clip: {"pic": "tmp/still_01.mp4", "in": 0, "out": 2.4}: a picture without its own sound (a
+placeholder in a rhythm preview; never in a cut for delivery).
+Captions and faces: every caption is compared with the faces of the uncaptioned picture. "cap_auto": true beside "shots" sets the height of each shot's
+captions by itself (its own height, else the first of 1350, 1420, 1490 that lies under the chin; "cap_y" on a shot wins); without it a WARN caption names the shot and
+the height it needs. A mouth that stays covered even at 1490 (the bottom of the 1:1 zone) is a framing fault: lift the face with "zoom" and a minus "dy".
 "lufs": -16 brings the whole mix to that loudness (limiter at -2 dB).
 "layers": [{"file", "at": scene second, "in", "out", "db" or "env": [[scene second, dB], ...], "fade_in", "fade_out", "lp", "hp",
 "loop": seconds, "room": seconds of a dark tail (the next room), "music": true}] lays sounds and music (stems: <out>_fx.wav, _music.wav).
@@ -52,6 +60,7 @@ def expand(x, over=9, ratio=3.0, floor=-20):
     e = 10 * np.log10((x[:m * h] ** 2).mean(axis=1).reshape(m, h).mean(1) + 1e-12); thr = np.percentile(e, 25) + over
     g = np.clip((e - thr) * (ratio - 1), floor, 0); g = uniform_filter1d(maximum_filter1d(g, 13), 7)
     return x * 10 ** (np.interp(np.arange(len(x)), np.arange(m) * h + h / 2, g) / 20)[:, None]
+src = lambda s: s.get("pic") or pic(s["clip"])
 cache = {}
 def sound(c):
     """(finished voice or None, own sound at its level) of a clip, both on the clip's clock"""
@@ -64,11 +73,11 @@ for s in S:
     s["fa"], s["fb"] = round(s["in"] * FPS), round(s["out"] * FPS); s["n"] = s["fb"] - s["fa"]; s["at"] = t; t += s["n"]
 TOT = t
 # picture: every shot cut on its frames from the clean picture, joined once
-files = sorted({pic(s["clip"]) for s in S}); idx = {f: i for i, f in enumerate(files)}; fc = []
+files = sorted({src(s) for s in S}); idx = {f: i for i, f in enumerate(files)}; fc = []
 for i, s in enumerate(S):
     z, dy, dx = s.get("zoom", 1), s.get("dy", 0), s.get("dx", 0)
     crop = f",scale=iw*{z}:ih*{z}:flags=lanczos,crop=480:854:clip((iw-480)/2+{dx}*480\\,0\\,iw-480):max(0\\,(ih-854)/2-{dy}*854)" if z != 1 or dy or dx else ""
-    fc.append(f"[{idx[pic(s['clip'])]}:v]trim=start_frame={s['fa']}:end_frame={s['fb']},setpts=PTS-STARTPTS,scale=480:854:flags=lanczos{crop},setsar=1,format=yuv420p[p{i}]")
+    fc.append(f"[{idx[src(s)]}:v]trim=start_frame={s['fa']}:end_frame={s['fb']},setpts=PTS-STARTPTS,scale=480:854:flags=lanczos{crop},setsar=1,format=yuv420p[p{i}]")
 fc.append("".join(f"[p{i}]" for i in range(len(S))) + f"concat=n={len(S)}:v=1:a=0[v]")
 run(*sum((["-i", f] for f in files), []), "-filter_complex", ";".join(fc), "-map", "[v]", "-r", str(FPS), "-c:v", "libx264", "-qp", "0", "-preset", "ultrafast", f"tmp/{NAME}_pic.mp4")
 # sound: the voices at their clip's own times, the own sounds with their shots (40 ms crossfades), one bed under all
@@ -79,12 +88,19 @@ def add(dst, x, at, f_in, f_out):
     if b: x[-b:] *= np.cos(np.linspace(0, np.pi / 2, b))[:, None] ** 2
     i0 = max(0, -at); x = x[i0:]; at = max(0, at); x = x[:len(dst) - at]; dst[at:at + len(x)] += x
 for i, s in enumerate(S):
+    if s.get("pic"): continue
     v, o = sound(s["clip"]); a, b = s["fa"] * SPF, s["fb"] * SPF; k = int(.02 * SR); a0, b0 = max(0, a - k), min(len(o), b + k)
     add(own, o[a0:b0] * 10 ** (s.get("own_db", 0) / 20), s["at"] * SPF - (a - a0), .04, .04)
     r = s["voice"] if "voice" in s else [s["fa"] / FPS, s["fb"] / FPS]
     if v is not None and r:
         for q in (r if isinstance(r[0], list) else [r]):
             x = v[int(q[0] * SR):int(q[1] * SR)]; at = s["at"] / FPS + q[0] - s["fa"] / FPS + (q[2] if len(q) > 2 else 0); add(voice, x * 10 ** ((q[3] if len(q) > 3 else 0) / 20), int(round(at * SR)), .008, q[4] if len(q) > 4 else .02); laid.append((s["clip"], q[0], q[1], at))
+for y in E.get("voices", []):
+    v = sound(y["clip"])[0]; add(voice, v[int(y["in"] * SR):int(y["out"] * SR)] * 10 ** (y.get("db", 0) / 20), int(round(y["at"] * SR)), .008, y.get("fade_out", .02)); laid.append((y["clip"], y["in"], y["out"], y["at"]))
+    for s in S:                             # the mouth of the same clip on screen while its words are heard: the same clock, to a frame
+        t0, t1 = s["at"] / FPS, (s["at"] + s["n"]) / FPS; ov = min(t1, y["at"] + y["out"] - y["in"]) - max(t0, y["at"]); off = (y["at"] - t0) - (y["in"] - s["fa"] / FPS)
+        if not s.get("pic") and s["clip"] == y["clip"] and ov > .15 and abs(off) > 1.01 / FPS and not s.get("mouth_hidden"):
+            print(f"WARN lips  {t0:.2f}-{t1:.2f} s: {s['clip']} is on screen but its words are heard {off * 1000:+.0f} ms from its mouth: set its \"in\" to {y['in'] - (y['at'] - t0):.3f}")
 def db(x): return 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9)
 # the no_vocals stem keeps some of the speaker's own consonants: under the words they double them and the voice sounds thick
 from scipy.signal import butter, sosfiltfilt
@@ -125,14 +141,45 @@ for r in rows:
 for r in rows:                              # a punched-in shot with its own caption height
     k = next((x for x in S if x["at"] / FPS <= r[0] + .06 < (x["at"] + x["n"]) / FPS), None)
     if k and k.get("cap_y"): r[2] = re.sub(r"pos\((\d+),\d+\)", lambda m: f"pos({m[1]},{k['cap_y']})", r[2])
+def faces(name):
+    """seconds -> [(top of the face, lower lip, chin, left and right corner of the mouth)] of every large face there, in the captions' 1080 x 1920"""
+    import cv2, mediapipe as mp; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "drama-ad", "scripts"))
+    from common import FACE_MODEL; from mediapipe.tasks.python import vision, BaseOptions
+    lm = vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(base_options=BaseOptions(model_asset_path=FACE_MODEL), num_faces=2, min_face_detection_confidence=.4)); c = cv2.VideoCapture(name)
+    def f(x):
+        c.set(cv2.CAP_PROP_POS_FRAMES, min(TOT - 1, max(0, round(x * FPS)))); ok, i = c.read()
+        q = lm.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(i, cv2.COLOR_BGR2RGB))).face_landmarks if ok else []
+        return [(p[10].y * 1920, p[17].y * 1920, p[152].y * 1920, min(p[61].x, p[291].x) * 1080, max(p[61].x, p[291].x) * 1080) for p in q if p[152].y - p[10].y > .12]
+    f.close = lm.close; return f
+def cap_fit(rows, auto):
+    """captions under the chin: sets (auto) or names the height that a shot's captions need"""
+    try: f = faces(f"tmp/{NAME}_pic.mp4")
+    except Exception as e: print(f"note  captions not compared with the faces: {e}"); return
+    need = {}; of = lambda r: next((i for i, x in enumerate(S) if x["at"] / FPS <= r[0] + .06 < (x["at"] + x["n"]) / FPS), None)
+    for r in rows:
+        m = re.search(r"pos\((\d+),(\d+)\)", r[2]); T = re.sub(r"\{[^}]*\}", "", r[2].split(",", 6)[-1]).split("\\N"); h = 66 * len(T); y, X, w = int(m[2]), int(m[1]), 13.5 * max(map(len, T))
+        for x in (r[0] + .08, (r[0] + r[1]) / 2, r[1] - .08):
+            for top, lo, chin, a, b in f(x):
+                if b < X - w or a > X + w or top > y or chin < y - h - 10: continue      # beside, above or under the face
+                n = chin + 12 + h; q = need.setdefault(of(r), [y, []]); q[0] = max(q[0], next((v for v in (y, 1350, 1420, 1490) if v >= n), 1490)); q[1].append((lo + 6 + h, x))
+    f.close()
+    for k, (y, L) in need.items():
+        if k is None: continue
+        if auto and not S[k].get("cap_y"):
+            for r in rows:
+                if of(r) == k: r[2] = re.sub(r"pos\((\d+),\d+\)", lambda m: f"pos({m[1]},{y})", r[2])
+        worst, x = max(L)
+        if worst > 1490: print(f"WARN caption  {x:.2f} s, shot {k + 1}: the caption covers the mouth even at the bottom of the 1:1 zone: lift the face (zoom and a minus dy)")
+        elif not auto: print(f'WARN caption  {x:.2f} s, shot {k + 1}: the caption lies on the face: set "cap_y": {y} on that shot, or "cap_auto": true')
+cap_fit(rows, E.get("cap_auto"))
 rows = [r[:3] for r in rows]
 for q, r in zip(rows, rows[1:]): q[1] = min(q[1], r[0] - .02)
 open(f"tmp/{NAME}_captions.ass", "w", encoding="utf-8").write(head + "\n".join(f"Dialogue: 0,{st(max(0, a))},{st(min(b, TOT / FPS))},{x}" for a, b, x in rows) + "\n")
 G = (E["lufs"] - lufs(f"tmp/{NAME}_mix.wav")) if E.get("lufs") else 0
 run("-i", f"tmp/{NAME}_pic.mp4", "-i", f"tmp/{NAME}_mix.wav", "-vf", f"ass=tmp/{NAME}_captions.ass:fontsdir={FD}", "-map", "0:v", "-map", "1:a", "-r", str(FPS), "-c:v", "libx264", "-crf", "17", "-preset", "medium",
     "-pix_fmt", "yuv420p", "-af", f"volume={G:.2f}dB,alimiter=limit=0.8:level=false", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", OUT)
-json.dump([{**{k: s[k] for k in ("clip", "in", "out")}, "t0": round(s["at"] / FPS, 3), "t1": round((s["at"] + s["n"]) / FPS, 3), "note": s.get("note", "")} for s in S], open(OUT[:-4] + "_list.json", "w"), indent=1, ensure_ascii=False)
-for s in S: print(f"{s['at'] / FPS:7.2f} {s['n'] / FPS:5.2f} s  {s['clip']} {s['fa'] / FPS:6.2f}-{s['fb'] / FPS:6.2f}  {s.get('note', '')}")
+json.dump([{**{k: s.get(k) for k in ("clip", "pic", "in", "out") if k in s}, "t0": round(s["at"] / FPS, 3), "t1": round((s["at"] + s["n"]) / FPS, 3), "note": s.get("note", "")} for s in S], open(OUT[:-4] + "_list.json", "w"), indent=1, ensure_ascii=False)
+for s in S: print(f"{s['at'] / FPS:7.2f} {s['n'] / FPS:5.2f} s  {s.get('clip') or os.path.basename(s['pic'])} {s['fa'] / FPS:6.2f}-{s['fb'] / FPS:6.2f}  {s.get('note', '')}")
 r = subprocess.run(["ffmpeg", "-nostdin", "-i", OUT, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
 L = [s["n"] / FPS for s in S]
 print(f"{OUT}: {TOT / FPS:.2f} s, {len(S)} shots, mean {np.mean(L):.2f} s, longest {max(L):.2f}, shortest {min(L):.2f}; {len(rows)} captions; {re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1]} LUFS, peak {re.findall(r'Peak:\s+(-?[\d.]+) dBFS', r)[-1]}")

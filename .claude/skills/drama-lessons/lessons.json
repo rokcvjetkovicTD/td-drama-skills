@@ -1,5 +1,5 @@
 {
- "next_id": 585,
+ "next_id": 587,
  "lessons": [
   {
    "id": 1,
@@ -15051,6 +15051,47 @@
   },
   {
    "id": 584,
+   "stage": "scenes",
+   "rule": "When a scene is made again, or already has approved shots or voices, its free moving storyboard (L580) is a rhythm preview cut with intercut.py: the voices at their scene seconds, every approved shot that stays, and a labelled still for each shot still to be made. Order clips only for the seconds that are missing in it.",
+   "why": "It shows the order of the faces, the length and the exact seconds to buy while a change still costs nothing; faults of the kept clips (a piece of the next shot at a cut, a look-alike product at the edge) come out before the money is spent.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN kitchen, 2026-12-24: 60 shots, 156 s, 97 s of them new, ordered as 113 s of clips (first version: nine clips, 188 s); the preview showed three cuts with 1 to 10 frames of a neighbouring shot, one line 100 ms off its mouth and five faces too low for a caption"
+    }
+   ],
+   "history": [
+    "Before a long dialogue scene is generated (or generated again), cut it once for free as a rhythm preview: the voices at their scene seconds, every approved shot that stays, and a labelled still for each shot still to be made. Order clips only for the seconds that are missing in it."
+   ]
+  },
+  {
+   "id": 585,
+   "stage": "edit",
+   "rule": "Compare every caption with the faces under it before a cut goes out: under the chin and inside the 1:1 zone, never on the mouth, also of a listener who lowers his head (intercut.py: cap_auto, WARN caption).",
+   "why": "In close framing the standard caption height lies on chins and mouths; on a contact sheet of whole shots it is easy to miss.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN: the approved dinner cut v6 has a caption on the chin of the listening husband at 0:31; in the kitchen preview 27 of 58 captions had to go to the bottom of the zone (2026-12-24)"
+    }
+   ]
+  },
+  {
+   "id": 586,
    "stage": "workflow",
    "rule": "Read the task again (td_task: rejectReason, lastRejected and the PO rules' version) at the start of every round of fixes after a rejection and once more before the final version goes out; check the new file against the reason that stands there then, and tell the editor when it has changed.",
    "why": "The reviewer can narrow or change the reason while the fixes are being made, and the review rules change within days: work, money or a yes can then rest on an old list.",
