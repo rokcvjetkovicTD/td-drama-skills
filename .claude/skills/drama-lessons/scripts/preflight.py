@@ -39,6 +39,8 @@ Checks, each from a failure we already paid for:
   contin.  plan.json "continuity" states (glasses off, a bag handed over) restated in every clip of their range
   look     the first clip of the ad (the pilot): plan.json "look" with a thesis, three to five rules and one break (R46)
   tone     the speaker's guide takes against the other voices' (voice_tone.py): a dark take gives a muffled clip
+  voice    a guide line whose voice breaks twice within 0.35 s (take_breaks.py): the model copies the skip; single places
+           are printed as LISTEN, for the message in which the editor gets the guide audio
 Prints WARN lines with the fix; 'PREFLIGHT OK' when nothing is found. Fix every WARN or say why it stays."""
 import glob, json, os, re, sys
 
@@ -500,5 +502,14 @@ try:
         if n in says: W("tone", f"{n}'s takes are {d:.0f} dB darker at 3.5 to 9 kHz than the other voices': the clip will sound muffled; record them clearer or brighten Audio 1 and the voice sample first (voice_tone.py --takes)")
 except (ImportError, FileNotFoundError, IndexError, ValueError) as e: print(f"tone check skipped: {type(e).__name__}")
 
-print("\n".join(warn) if warn else "", end="\n" if warn else "")
+# ---- voice: a skip in the guide line comes back in the clip (C20_GIFTTAG_EN L07j t1, 'You will think I'm crazy.') ----
+listen = []
+try:
+    import take_breaks as tb
+    for n, who, text, f, b in (tb.clip_lines(cid) if os.path.exists(f"tmp/dlg/{cid}_plan.json") else []):
+        if tb.skip(b): W("voice", f"{who}, '{text[:50]}': the voice breaks at {tb.show(b)[5:]} in {f}; the model copies it: use another recording of the line (take_breaks.py --compare) or record it again")
+        elif b: listen.append(f"LISTEN {who}, '{text[:50]}': {tb.show(b)[7:]} in {f}")
+except (ImportError, KeyError, ValueError) as e: print(f"voice check skipped: {type(e).__name__}")
+
+print("\n".join(warn + listen) if warn or listen else "", end="\n" if warn or listen else "")
 print(f"{cid}: " + (f"PREFLIGHT {len(warn)} WARNING(S): fix them or say why they stay" if warn else "PREFLIGHT OK"))

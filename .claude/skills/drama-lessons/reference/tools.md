@@ -69,6 +69,16 @@ Rules live in SKILL.md, not here.
   cut inside a sound. Run it before each batch on the lines the batch uses and re-cut a flagged word from its source
   take to the energy boundary (C20_NEIGHBOUR_EN: 20 of lines 41 to 113 flagged; line 53 'Coffee?' had lost its rising
   end, the source still loud 0.25 s past the cut). A breath at the edge is harmless: listen before re-cutting
+- `take_breaks.py <file>[@start+seconds]` names the places where a loud vowel loses its period for 25 to 250 ms and comes back:
+  SKIP = two within 0.35 s (the ear hears a skip, the model copies it), LISTEN = one place (a cry, a hard start, a glottal t
+  read the same: the editor's ear decides). `--clip <id>` reads the guide lines of a clip, `--compare` ranks several recordings
+  of one line. take_squeak.py and preflight.py run it by themselves. C20_GIFTTAG_EN L07j (2026-12-24): the take of 'You will
+  think I'm crazy.' fell from 207 to 100 Hz twice (50 and 90 ms); the paid clip had both breaks at the same words. Of the ad's
+  34 line takes only this one is marked SKIP. The second recording of the line, already paid for, was clean.
+- A word that stands alone after half a second of silence ('... Christmas, | and | he gave it') was swallowed by the model; in
+  the recording where it follows at once Whisper is sure of it (0.85 against 0.55). Compare that number between recordings.
+- Before the price: join the clip's guide lines as the model gets them (pauses shortened to 0.6 s) into one mp3 and send it.
+  A measurement cannot hear; the editor can, before anything is paid.
 
 ## cc_comfy.py and Command Center jobs
 - Read the house script's usage by running it without arguments (python3 comfy.py), never with cat or sed: the file carries

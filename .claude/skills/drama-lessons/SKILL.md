@@ -89,7 +89,7 @@ s = a step of the old SKILL.md, a file name = an old reference file (both in `re
 ### Voices and takes (stages 3 and 4)
 - **R14.** Voices sound like a professional film: mature, clean, clear and realistic, fitted to the character's age and look, the room and the situation, never customer-care, voice-agent, UGC or announcer voices; the editor listens on headphones and picks from a shortlist of measured professional library voices, since no audition is generated (craft.md 5, overrides.md O6). [L16, L57, L220, L350, L389, L402, L466]
 - **R15.** Hits must be heard: cruel tags on the attack and audible hurt in the answer, never flat-only tags; crying or breaking tags only at the ad's tear peaks, almost never on a man (R21). emotion_check.py checks it before recording. [s19, L87, L490]
-- **R16.** Every take is transcribed and cleaned before it becomes Audio 1: each line with cov under 0.9 alone with the medium model, every spoken product name checked, the take through audio isolation (voice_iso.py; craft.md 5). [L17, L202, L430]
+- **R16.** Every take is transcribed and cleaned before it becomes Audio 1: each line with cov under 0.9 alone with the medium model, every spoken product name checked, no break in the voice (take_breaks.py; of several recordings of a line the clean one is used), the take through audio isolation (voice_iso.py; craft.md 5). The editor gets the clip's exact guide audio to hear together with its price. [L17, L202, L430]
 
 ### Prompts and clips (stages 5 and 6)
 - **R17.** Before every generation find what in the prompt or references limits the result and fix it; run preflight and fix every WARN or say why it stays, before the price; every paid failure becomes a new check (risky_words.json, preflight.py), and each prompt is sealed: nothing points at another clip unless it is an attached @image (craft.md 6). [s11, L22, L58, L165]
@@ -171,7 +171,8 @@ subtitles show the script words, and a remix never takes the reference's people,
    ad folder run `python3 "<this skill's folder>/scripts/scene_check.py" pre <clip_id>` and look at
    tmp/<clip_id>_setups.png (each setup's Blender view beside its still: same framing, same lens, the set built behind
    the person), then `python3 "<this skill's folder>/scripts/preflight.py" <clip_id> tmp/<clip_id>_t<k>.json`. Fix
-   every WARN of both or say why it stays, then price (R17). A changed prompt is shown whole, with one line on what
+   every WARN of both or say why it stays, then price (R17), with the clip's exact guide audio as an mp3 beside the price:
+   the model copies its faults (R16). A changed prompt is shown whole, with one line on what
    changed. When a test from `test_bench.py list` fits a clip of this ad, offer it with its price next to the batch
    (R39, process.md 9).
 7. **After every clip** (stage 7). First take the one-frame-a-second jumps out of a HappyWan raw clip (free, under a
