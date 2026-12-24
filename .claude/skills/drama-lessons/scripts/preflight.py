@@ -119,7 +119,18 @@ for sent in re.split(r"(?<=[.;])\s|\n", re.sub(r'"[^"]*"', '""', sb)):
 # ---- a mouth that talks in a silent clip -------------------------------------------------------
 # C20_NEIGHBOUR_EN S28, S29: James talked into his phone through a window in clips made without sound, his line was laid in the edit; at a medium wide
 # (a face of about 70 px at 480p) the lips read, and the editor saw it at once (2026-12-24: 'moti me zgrešen lipsync na možu').
-try: _silent = len(sys.argv) > 2 and os.path.exists(sys.argv[2]) and '"audio_url"' not in open(sys.argv[2], encoding="utf-8").read()
+def _speech(b):
+    """a body that carries speech: "audio_url" (our own body) or the house kit's "audio" list, whose first file is Audio 1 (a silent clip gets a file of silence there)"""
+    if '"audio_url"' in b: return True
+    try: a = (json.loads(b).get("audio") or [None])[0]
+    except (ValueError, AttributeError): return False
+    if not a: return False
+    f = next((q for q in (a, re.sub(r"^\.\./", "", a)) if os.path.exists(q)), None)
+    if not f: return True
+    import subprocess
+    m = re.search(r"max_volume: (-?[0-9.]+) dB", subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", f, "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr)
+    return bool(m) and float(m[1]) > -60
+try: _silent = len(sys.argv) > 2 and os.path.exists(sys.argv[2]) and not _speech(open(sys.argv[2], encoding="utf-8").read())
 except OSError: _silent = False
 if _silent:
     for a, b, t in rows:

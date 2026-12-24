@@ -29,7 +29,8 @@ pre   reads plan.json "states" and "props" (written at stage 5 with the clip tim
       - the out point: a last row without a line is an end beat; finish with tail "full" so it stays;
       - the sound plan: plan.json "sound" {"<loc>": {"bed": "sfx/<file>", "under": 22, "foley": [...]}} has a bed.
 clip  the final against the raw: length (the end beat kept), first and last shot at least 1 s, speech naturalness
-      (speech_natural.py), and dead air in the review copy with the bed (out/<id>_review.mp4).
+      (speech_natural.py), the people in every shot against its SETUP (people_check.py), and dead air in the review copy
+      with the bed (out/<id>_review.mp4).
 seq   joins the review copies (or the clips, flagged dry; or the part named after '=', such as a trimmed edit part
       S05c=tmp/S05c_edit.mp4) into out/seq_<first>-<last>.mp4, frame-exact and with one sound format (48 kHz: the
       concat demuxer shifts every clip after a part of another sample rate, L457), and writes a sheet with the
@@ -293,6 +294,11 @@ def clip(cid, raw, final=None):
         W("speech", f"{cid}: speech_natural.py did not run through ({err}): naturalness NOT checked")
     if any(x.endswith(": LISTEN") for x in out):
         W("speech", f"{cid}: speech_natural.py says LISTEN: play the flagged lines to the editor beside their takes")
+    # a person in a shot who should not be there (L485; C20_GIFTTAG_EN L06d: the husband behind the wife while she looks at him beside the lens)
+    r = subprocess.run([sys.executable, os.path.join(HERE, "people_check.py"), cid, raw], capture_output=True, text=True)
+    pp = [x for x in r.stdout.splitlines() if x.startswith("WARN people")]
+    for x in pp: W("people", re.sub(r"^WARN people\s+", "", x))
+    if not pp: print((r.stdout.strip().splitlines() or [""])[-1] if r.returncode == 0 and r.stdout.strip() else f"{cid}: people_check.py did not run through ({(r.stderr.strip().splitlines() or ['no output'])[-1][:120]}): count the people in every shot by eye")
     rev = f"out/{cid}_review.mp4"
     if os.path.exists(rev):
         d = dead_air(rev)

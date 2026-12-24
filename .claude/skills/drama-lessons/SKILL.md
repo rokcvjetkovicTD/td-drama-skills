@@ -176,7 +176,8 @@ subtitles show the script words, and a remix never takes the reference's people,
 7. **After every clip** (stage 7). A HappyWan clip is finished with `scripts/finish_wan.sh <clip_id> <raw> <first>
    <last> full` (R45: one voice chain, the end beat kept, the scene's bed on the review copy). It runs the subtitles and
    the voice, 1:1 subtitle, 1:1 face and speech checks (R25) and ends with `scene_check.py clip`: the length, the first
-   and the last shot at least 1 s (R41), speech naturalness against the takes and dead air (L453). Every LISTEN line is
+   and the last shot at least 1 s (R41), speech naturalness against the takes, the people in every shot against its SETUP
+   (people_check.py, L485) and dead air (L453). Every LISTEN line is
    played to the editor beside its take. Review craft by craft with every hit frozen (R26, craft.md 8); run
    focus_check.py on every focus pull and tick the QA list in product_and_policy.md. Repair the cheapest way, never with
    ElevenLabs audio over a generated mouth (R27, process.md 8).
