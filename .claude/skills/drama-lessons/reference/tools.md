@@ -472,6 +472,20 @@ Rules live in SKILL.md, not here.
   turned down (it differs by up to 28 dB between takes and jumps at every cut), one bed under everything, layers for
   sounds and music with their own level curve, captions moved to the scene's clock and ended at the cut when the voice
   has ended. A 70 s scene renders in about 25 s. The EDL is kept in the ad folder (edl_<scene>_v<n>.json).
+- Words that run on under pictures: `"voices": [{"clip", "in", "out", "at"}]` lays them at a second of the scene, the shots get
+  `"voice": null`. WARN lips names each shot whose mouth is more than a frame off its own words, with the right "in".
+- Captions and faces: `"cap_auto": true` puts every shot's captions under the chin and inside the 1:1 zone by itself; without
+  it a WARN caption names the shot and the height. A mouth that stays covered at the bottom of the zone is a framing fault:
+  lift the face (zoom and a minus dy). An approved cut had a caption on the listener's chin that nobody had seen
+  (C20_GIFTTAG_EN dinner v6, 0:31).
+- A free rhythm preview before a long scene is paid for: the finished voices (or the guide takes) at their scene seconds, every
+  approved shot that stays, and for each shot still to be made a labelled still (`"pic"`: a frame of the same person in the
+  same look, or the original's frame in grey). It gives the length, the order of the faces and the seconds each new clip
+  must hold, so the price is exact. C20_GIFTTAG_EN kitchen (2026-12-24): 60 shots, 156 s, of them 97 s new, ordered as
+  113 s of clips; the nine clips of the first version were 188 s. Keep the builder (tmp/mk_<scene>_ani.py): the final cut uses the same clock.
+- Before a kept clip is given up for a wrong object or an old look at its edge, try a crop of 1.5 and look at it frame by frame:
+  two kitchen clips with a look-alike pouch kept five shots so (12 s, C20_GIFTTAG_EN L07c and L07h). The crop only cuts away;
+  nothing is painted (R27).
 - Before it goes out: repeat_check.py and flash_check.py on the file, lone_sounds.py on tmp/<name>_voice.wav (a step or
   chair that slipped into the voice stem: start the voice range at the word), Whisper on the whole scene, and the
   captions on a sheet with the 1:1 lines drawn in.
