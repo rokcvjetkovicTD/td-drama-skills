@@ -1,6 +1,8 @@
 """Build a location as a simple 3D set in Blender and render every camera setup (standing step 4,
 reference/process.md section 4). Run from the ad folder with plain python3; it starts Blender in the background:
-    python3 blender_set.py blocking/<Lxx>_setups.json [--quick] [--no-master]
+    python3 blender_set.py blocking/<Lxx>_setups.json [--quick] [--no-master] [--views] [--only A,B]
+--quick renders at half size, --views renders only the pictures with the mannequins, --only renders the named setups and
+keeps the rest: while staging use --quick --no-master --views --only <changed setups> (about 2 s a setup), at the end one full run.
 It reads the setups file of shot_spec.py plus these keys (metres; x to the right as seen from the camera side, y away
 from the camera side into the room, z up; the room is centred on 0, 0; all cameras stay on the -y side of the action):
   "room": {"w": 5.0, "d": 4.5, "h": 2.6,
@@ -9,14 +11,18 @@ from the camera side into the room, z up; the room is centred on 0, 0; all camer
            "open_walls": []}                         walls N, S, E, W; "at" = centre along the wall (x for N and S, y for E and W)
   "style": "a cosy German living room, oak floor, warm white walls"            (for the photoreal prompts)
   "furniture": [{"name": "table", "x": 0, "y": 0.3, "w": 1.2, "d": 0.7, "h": 0.74, "rot": 0, "desc": "an oak dining table",
-                 "color": "wood"}]                   color: wood | fabric | white | dark | [r, g, b]
+                 "color": "wood"}]                   color: wood | fabric | white | dark | [r, g, b]; optional "shape": box (default) |
+                 cone (a fir tree: w, d at its foot, h) | cylinder | sphere
   "positions": {"Maria": {"x": -0.85, "y": 0.3, "face": "Thomas"}}   face: a person's name or degrees (0 = away from
                  the camera side, 180 = towards it); posture comes from "people" (standing | sitting);
                  optional "z": metres above the ground (standing on a ladder rung or a step), "look": where the head
                  turns, like "face" (a person on a ladder faces the tree and looks back over the shoulder at the street)
+  "colors": {"Emma": [0.75, 0.05, 0.05]}           the mannequin wears the colour of the person's clothes (else a fixed colour each)
   "light" (as for shot_spec) may add "pos": [x, y, z]; otherwise a source that names a window lights from the first
   window, one that names a lamp from the furniture item named "lamp", else a sun from the given side.
-Per setup, optional: "cam": [x, y, z] and "aim": [x, y, z] to place a camera by hand; "target": a furniture name or
+Per setup, optional: "positions": {"James": {...}, "Claire": null} for a later moment on the same set (this setup only;
+null = not here), so one file holds a whole scene and no set piece can move between two staging files;
+"cam": [x, y, z] and "aim": [x, y, z] to place a camera by hand; "target": a furniture name or
 [x, y, z] for an INSERT; "top_down": true for a top-down insert.
 Writes: locations/<Lxx>_blockout_<setup>.png (9:16, no people: the reference to make photoreal),
 locations/<Lxx>_blockout_master.png (16:9, 3840x2160, no people), blocking/<Lxx>_view_<setup>.png (9:16 with grey
@@ -57,11 +63,14 @@ if not IN_BLENDER:
     if r.returncode != 0 or not any("SET DONE" in l for l in lines):
         print("Blender stopped with an error:\n" + "\n".join((r.stdout + r.stderr).splitlines()[-25:])); sys.exit(1)
     loc = json.load(open(sys.argv[1], encoding="utf-8")).get("location", "Lxx")
-    views = sorted(glob.glob(f"blocking/{loc}_view_*.png"))
-    if views:
-        ins = sum((["-i", v] for v in views), [])
-        fc = "".join(f"[{i}]scale=-2:720[s{i}];" for i in range(len(views))) + "".join(f"[s{i}]" for i in range(len(views))) + \
-            (f"hstack={len(views)}" if len(views) > 1 else "null")
+    names = [k for k in json.load(open(sys.argv[1], encoding="utf-8")).get("setups", {}) if os.path.exists(f"blocking/{loc}_view_{k}.png")]
+    views = [f"blocking/{loc}_view_{k}.png" for k in names]
+    if views:   # rows of eight, in the order of the file
+        n = min(8, len(views)); ins = sum((["-i", v] for v in views), [])
+        font = next((f for f in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/System/Library/Fonts/Supplemental/Arial Bold.ttf") if os.path.exists(f)), None)
+        tag = lambda k: f",drawtext=fontfile='{font}':text='{k}':x=12:y=8:fontsize=40:fontcolor=yellow:box=1:boxcolor=black:boxborderw=8" if font else ""
+        fc = "".join(f"[{i}]scale=360:640{tag(k)}[s{i}];" for i, k in enumerate(names)) + "".join(f"[s{i}]" for i in range(len(views))) + \
+            (f"xstack=inputs={len(views)}:fill=black:layout=" + "|".join(f"{(i % n) * 364}_{(i // n) * 644}" for i in range(len(views))) if len(views) > 1 else "null")
         subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", fc, "-frames:v", "1", f"blocking/{loc}_views.png"])
         print(f"views side by side: blocking/{loc}_views.png")
     sys.exit(0)
@@ -74,7 +83,8 @@ from bpy_extras.object_utils import world_to_camera_view
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 os.chdir(argv[argv.index("--cwd") + 1])
-SRC = argv[0]; QUICK = "--quick" in argv; MASTER = "--no-master" not in argv
+SRC = argv[0]; QUICK = "--quick" in argv; MASTER = "--no-master" not in argv; VIEWS = "--views" in argv
+ONLY = set(argv[argv.index("--only") + 1].split(",")) if "--only" in argv else None
 D = json.load(open(SRC, encoding="utf-8"))
 LOC = D.get("location", "Lxx")
 R = {"w": 5.0, "d": 4.5, "h": 2.6, "doors": [], "windows": [], "open_walls": []}; R.update(D.get("room", {}))
@@ -111,8 +121,11 @@ def mat(rgb, emit=0.0):
     return m
 
 
-def box(name, center, dims, rgb, rot=0.0, emit=0.0):
-    bpy.ops.mesh.primitive_cube_add(size=1, location=center)
+def box(name, center, dims, rgb, rot=0.0, emit=0.0, shape="box"):
+    if shape == "cone": bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.5, radius2=0.02, depth=1, location=center)
+    elif shape == "cylinder": bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.5, depth=1, location=center)
+    elif shape == "sphere": bpy.ops.mesh.primitive_uv_sphere_add(radius=0.5, location=center)
+    else: bpy.ops.mesh.primitive_cube_add(size=1, location=center)
     o = bpy.context.object; o.name = name; o.scale = dims; o.rotation_euler = (0, 0, math.radians(rot))
     o.data.materials.append(mat(rgb, emit))
     return o
@@ -154,7 +167,7 @@ FURN = {}
 for f in D.get("furniture", []):
     rgb = f.get("color", (0.6, 0.6, 0.6)); rgb = COLORS.get(rgb, (0.6, 0.6, 0.6)) if isinstance(rgb, str) else tuple(rgb)
     hh = f.get("h", 0.75); z0 = f.get("z", 0.0)
-    o = box(f["name"], (f["x"], f["y"], z0 + hh / 2), (f.get("w", 0.5), f.get("d", 0.5), hh), rgb, f.get("rot", 0))
+    o = box(f["name"], (f["x"], f["y"], z0 + hh / 2), (f.get("w", 0.5), f.get("d", 0.5), hh), rgb, f.get("rot", 0), shape=f.get("shape", "box"))
     if f.get("tilt"):   # degrees about the item's own x axis: a ladder leaning towards +y (positive) or -y; x, y is its centre
         o.rotation_euler = (math.radians(-f["tilt"]), 0, math.radians(f.get("rot", 0)))
     FURN[f["name"]] = f
@@ -176,26 +189,37 @@ def eye(name):
     p = POS[name]; return Vector((p["x"], p["y"], EYE_Z[POST.get(name, "standing")] + p.get("z", 0.0)))   # "z": standing on a rung, a step, a stage
 
 
-for i, (n, p) in enumerate(POS.items()):
-    post = POST.get(n, "standing"); rgb = PERSON_COLORS[i % len(PERSON_COLORS)]; a = facing_angle(n)
-    e = eye(n); objs = []
-    fwd = Vector((math.sin(a), math.cos(a), 0))
-    if post == "sitting":
-        objs.append(box(f"{n}_chair", (p["x"] - fwd.x * 0.05, p["y"] - fwd.y * 0.05, 0.23), (0.45, 0.45, 0.46), (0.25, 0.2, 0.15), math.degrees(-a)))
-        objs.append(box(f"{n}_legs", (p["x"] + fwd.x * 0.2, p["y"] + fwd.y * 0.2, 0.5), (0.32, 0.45, 0.14), rgb, math.degrees(-a)))
-        torso_z = 0.78
-    else:
-        objs.append(box(f"{n}_legs", (p["x"], p["y"], 0.44 + p.get("z", 0.0)), (0.30, 0.20, 0.88), rgb, math.degrees(-a)))
-        torso_z = 1.18 + p.get("z", 0.0)
-    objs.append(box(f"{n}_body", (p["x"], p["y"], torso_z), (0.40, 0.24, 0.60), rgb, math.degrees(-a)))
-    objs.append(box(f"{n}_neck", (p["x"], p["y"], e.z - 0.13), (0.10, 0.10, 0.10), (0.85, 0.70, 0.60)))
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.09, location=(p["x"], p["y"], e.z + 0.03)); hd = bpy.context.object
-    hd.name = f"{n}_head"; hd.data.materials.append(mat((0.85, 0.70, 0.60))); bpy.ops.object.shade_smooth(); objs.append(hd)
-    al = facing_angle(n, "look"); lk = Vector((math.sin(al), math.cos(al), 0))
-    objs.append(box(f"{n}_nose", (p["x"] + lk.x * 0.09, p["y"] + lk.y * 0.09, e.z - 0.01), (0.03, 0.03, 0.04), (0.75, 0.55, 0.45)))
-    for o in objs:
-        for c in list(o.users_collection): c.objects.unlink(o)
-        people_col.objects.link(o)
+ORDER = list(D.get("people", {})) + [n for n in POS if n not in D.get("people", {})]   # a person keeps their colour in every setup
+
+
+def build_people():
+    """the mannequins of POS; called again for a setup that brings its own "positions" (a later moment on the same set)"""
+    for o in list(people_col.objects): bpy.data.objects.remove(o, do_unlink=True)
+    for i, (n, p) in enumerate(POS.items()):
+        post = POST.get(n, "standing"); a = facing_angle(n)
+        own = D.get("colors", {}).get(n); rgb = tuple(own) if own else PERSON_COLORS[ORDER.index(n) % len(PERSON_COLORS)]
+        e = eye(n); objs = []
+        fwd = Vector((math.sin(a), math.cos(a), 0))
+        if post == "sitting":
+            objs.append(box(f"{n}_chair", (p["x"] - fwd.x * 0.05, p["y"] - fwd.y * 0.05, 0.23), (0.45, 0.45, 0.46), (0.25, 0.2, 0.15), math.degrees(-a)))
+            objs.append(box(f"{n}_legs", (p["x"] + fwd.x * 0.2, p["y"] + fwd.y * 0.2, 0.5), (0.32, 0.45, 0.14), rgb, math.degrees(-a)))
+            torso_z = 0.78
+        else:
+            objs.append(box(f"{n}_legs", (p["x"], p["y"], 0.44 + p.get("z", 0.0)), (0.30, 0.20, 0.88), rgb, math.degrees(-a)))
+            torso_z = 1.18 + p.get("z", 0.0)
+        objs.append(box(f"{n}_body", (p["x"], p["y"], torso_z), (0.40, 0.24, 0.60), rgb, math.degrees(-a)))
+        objs.append(box(f"{n}_neck", (p["x"], p["y"], e.z - 0.13), (0.10, 0.10, 0.10), (0.85, 0.70, 0.60)))
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.09, location=(p["x"], p["y"], e.z + 0.03)); hd = bpy.context.object
+        hd.name = f"{n}_head"; hd.data.materials.append(mat((0.85, 0.70, 0.60))); bpy.ops.object.shade_smooth(); objs.append(hd)
+        al = facing_angle(n, "look"); lk = Vector((math.sin(al), math.cos(al), 0))
+        objs.append(box(f"{n}_nose", (p["x"] + lk.x * 0.09, p["y"] + lk.y * 0.09, e.z - 0.01), (0.03, 0.03, 0.04), (0.75, 0.55, 0.45)))
+        for o in objs:
+            for c in list(o.users_collection): c.objects.unlink(o)
+            people_col.objects.link(o)
+
+
+build_people()
+BASE_POS = dict(POS)
 
 
 # ---- light ---------------------------------------------------------------------------------------------------------
@@ -357,7 +381,11 @@ LOGIC = ("Every door fully closed or clearly open, light only from the visible w
          "clear state. No people, no readable text, no logos, no brands.")
 style = D.get("style", "a real lived-in room")
 for k, st in setups.items():
+    if ONLY and k not in ONLY: continue
     size = st.get("size", "MS").upper()
+    now = {**BASE_POS, **st.get("positions", {})}; now = {n: p for n, p in now.items() if p}   # null = this person is not here now
+    if now != POS:
+        POS.clear(); POS.update(now); build_people(); bpy.context.view_layer.update(); depsgraph = bpy.context.evaluated_depsgraph_get()
     pos, aim, lens, h, notes = place(k, st)
     cam = make_cam(f"SETUP_{k}", pos, aim, lens); set_res(True); bpy.context.view_layer.update()
     faces, fr = [], [n for n in st.get("frames", []) if n in POS]
@@ -395,7 +423,8 @@ for k, st in setups.items():
     dist = (aim - pos).length
     say(f"| {k} | {pos.x:.2f}, {pos.y:.2f}, {pos.z:.2f} | {lens} mm, {dist:.1f} m | {'; '.join(faces) or '-'} | {'; '.join(notes) or '-'} |")
     render(cam, f"blocking/{LOC}_view_{k}.png", True)
-    ref = f"locations/{LOC}_blockout_{k}.png"; render(cam, ref, False)
+    ref = f"locations/{LOC}_blockout_{k}.png"
+    if not VIEWS: render(cam, ref, False)
     items = visible_items(cam)
     prompts[ref] = ("Edit the reference image. Turn this grey 3D blockout into a photoreal photograph of " + style +
                     ". Keep exactly the room layout, the camera position, lens and perspective, the walls, door and window "
@@ -413,8 +442,17 @@ if MASTER:
                      "Every simple shape becomes the real object in the same place and size: " + "; ".join(items) + ". " + LOGIC)
     say(f"master 16:9: {mref} ({lens} mm from the camera-side wall)")
     report["master"] = {"lens": lens, "ref": mref}
-json.dump(prompts, open(f"tmp/{LOC}_photoreal_prompts.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-json.dump(report, open(f"blocking/{LOC}_cameras.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+def keep(path, new, key=None):
+    """a run of --only setups updates its own entries and keeps the others"""
+    if not (ONLY and os.path.exists(path)): return new
+    old = json.load(open(path, encoding="utf-8")); (old.get(key, {}) if key else old).update(new[key] if key else new); return old
+
+
+pp, cp = f"tmp/{LOC}_photoreal_prompts.json", f"blocking/{LOC}_cameras.json"
+if not VIEWS or not os.path.exists(pp): json.dump(keep(pp, prompts), open(pp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump(keep(cp, report, "setups"), open(cp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+if POS != BASE_POS: POS.clear(); POS.update(BASE_POS); build_people()
+people_col.hide_render = False
 bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(f"blocking/{LOC}_set.blend"))
 say(f"renders: blocking/{LOC}_view_<setup>.png (with mannequins), locations/{LOC}_blockout_<setup>.png (empty, to make photoreal)")
 say(f"photoreal prompts: tmp/{LOC}_photoreal_prompts.json; scene: blocking/{LOC}_set.blend")

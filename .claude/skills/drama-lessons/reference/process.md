@@ -87,7 +87,15 @@ backlight, crossed lines, wrong gaze, a camera moved because the room is small).
   where they can be seen. Zoom on doors, lamps, edges, text and bent wall surfaces before approving.
 - Run from the ad folder: `python3 "<this skill's folder>/scripts/blender_set.py" blocking/<Lxx>_setups.json`
   (`--quick` while blocking). Fix every WARN. When the editor moves things in `blocking/<Lxx>_set.blend`, copy the
-  positions back (or give a setup "cam" and "aim").
+  positions back (or give a setup "cam" and "aim"). While staging, `--quick --no-master --views --only <setups>`
+  redraws only what changed (about 2 s a setup); one full run at the end.
+- A whole scene lives in one setups file: a setup of a later moment brings its own "positions" (null = not here), and
+  "colors" gives each mannequin the colour of its clothes, so no set piece moves between two staging files.
+- **Moving storyboard (free, before any paid still or clip):** `scripts/previs.py blocking/<Lxx>_previs.json` plays every
+  shot at its planned length from its own camera, with the walks, the hand-overs and the recorded lines; its table gives
+  the median shot length and WARN lines. `scripts/set_map.py blocking/<Lxx>_setups.json blocking/<Lxx>_previs.json`
+  draws the top-down map with the cameras and the walks. The editor gets both with the plan; the shot lengths and line
+  times go from there into plan.json (C20 L04).
 - A different staging of a location for one beat (a reveal played as one take) gets its own copy with its own id:
   blocking/L01w_setups.json with "location": "L01w". Every output is named after "location", so a copy that kept
   "L01" overwrote L01's .blend, cameras, views and photoreal prompts (C20_NEIGHBOUR_EN, 2026-12-21); blender_set.py

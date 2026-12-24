@@ -1,5 +1,5 @@
 {
- "next_id": 579,
+ "next_id": 581,
  "lessons": [
   {
    "id": 1,
@@ -14939,6 +14939,44 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "editor 2026-12-24 on C20_GIFTTAG_EN dinner v4: 'Olivijin glas v pogovoru s Sarah zamolkel. Popravi ga, da bo tako jasen kot Sarin.' Her takes read 14 dB darker than the other voices at 3.5 to 9 kHz, the clip 11 dB; repaired free in v5"
+    }
+   ]
+  },
+  {
+   "id": 579,
+   "stage": "scenes",
+   "rule": "Plan the finale as a mirror of the opening: list the lines and actions of the first scene that come back, and give each the setup of its first appearance (same size, same side, same action) with only the one thing changed that the story changed",
+   "why": "the viewer recognises the shot before the words and feels the change without an explanation; with new setups the callback lines stay words only",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN L04 2026-12-24: 'Who is that?', 'Don't move', 'Let me get that' and the ladder of the first 13 s come back at Christmas Eve; plan with the opening's setups, waiting for the editor"
+    }
+   ]
+  },
+  {
+   "id": 580,
+   "stage": "scenes",
+   "rule": "Before the first paid still or clip of a scene, play it as a moving storyboard: every shot at its planned length from its own Blender camera, the walks and hand-overs, the recorded lines (previs.py), and send it to the editor with the plan",
+   "why": "pace, sides, walks and joins show in 90 seconds of mannequins for nothing; the same faults found after the clips cost a regeneration each",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN L04 2026-12-24: the storyboard showed a head turned the wrong way, a walk crossing the frame and a gift box out of frame before any money was spent"
     }
    ]
   }
