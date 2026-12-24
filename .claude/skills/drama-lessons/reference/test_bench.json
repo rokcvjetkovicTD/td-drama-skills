@@ -181,6 +181,16 @@
    "needs": "a dialogue clip with a reaction row of 2 to 6 s under the other person's line (R20, R49; editor's yes 2026-12-21, L501)",
    "rule_if_b": "Silent listening shots for the edit's L-cuts are written this way.",
    "status": "open"
+  },
+  {
+   "id": "T19",
+   "name": "voice_source_reused_body",
+   "block": "",
+   "wording_b": "",
+   "measure": "Observation test, two jobs built by hand for the same clip (new clips for a finished ad whose voices must stay): A = one ElevenLabs take per line as Audio 1 plus the body's voice samples as Audio 2 and 3; B = the lines only in the prompt and the body's voice samples as Audio 1 and 2, as the body was made. Compare each speaker with the body: the pitch of every line against the same speaker's lines in the body, the words against the script, and the editor's ear on headphones.",
+   "needs": "the pilot of new intros for a finished ad whose body was made without guide takes (editor's yes for the test, 2026-12-24, C20_DANCE_EN)",
+   "rule_if_b": "New clips for a body that was made without guide takes are made the body's way: the lines in the prompt and the body's own voice samples, no guide take.",
+   "status": "open"
   }
  ]
 }

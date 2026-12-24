@@ -10,6 +10,9 @@ Built on 7 Dec 2026 from the AI CC meeting of 4 Dec 2026 and the cost, source an
   megapixels (1440x2560, 2560x1440, 2048x2048), 0.079 USD (16.67 credits) at 8.3 megapixels (3840x2160, 2880x2880), plus
   0.008 USD (1.69 credits) for each reference image. `cc_comfy.py estimate` counts both to the credit: quote its figure
   (R35). `router.py estimate` shows 0.04 for every still. (L228, L230)
+- A 1k still (720x1280) is cheaper: one with one reference was billed 5.91 credits (0.028 USD), so about 4.2 credits
+  for the image plus 1.69 for the reference; a 2k still (1440x2560) with two references was billed 10.76 credits, as
+  the line above says (C20_DANCE_EN, 2026-12-24, both through the house comfy.py).
 - ElevenLabs: quote from the price list (eleven_v3 takes 0.5 credit per character, tags included; voice isolation
   1,000 credits per minute; a sound effect with a set duration 40 credits per second). The workspace counter is shared
   by the team and moves some minutes after a call: read it before and a few minutes after a batch and report the
@@ -318,6 +321,11 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   guide and is never laid over the mouths), cleaned with voice isolation, then either the team's TV dialogue treatment
   ("tv") or scripts/close_mic.py ("close", the editor's close studio sound, 2026-12-17), never both.
 - After isolation only the sounds the model invented at speech level are muted; the breaths next to a line stay (L408).
+- Candidate chain "restore" (2026-12-24, waits for the editor's ear; the default stays as it is until then):
+  scripts/voice_restore.py makes the voice from the clip's RAW sound with an open restoration model, matches its tone to
+  the guide take and evens the phrases without a compressor; words and timing stay. Free, about 1 s of work per second of
+  sound. voice_score.py shows for each clip which stage lowers the voice; hear both in one cut with intercut.py
+  "voice_files".
 - The scene's bed (room tone or the place's ambience, then foley) is laid after the treatment, clean and never
   amplified, at the levels below: a bed mixed in before the compressor pumps up into hiss (L351), and a clip without
   one is dead air and reads as a dub (L453). No clip is reviewed dry: finish_wan.sh takes the bed from plan.json

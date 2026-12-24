@@ -170,6 +170,12 @@ Rules live in SKILL.md, not here.
   break after its first syllable as in the take, came back from the isolation as 'binden nehmen' for two of three
   Whisper models; `finish_wan.sh S08 raw/S08_t1.mp4 18 19 full -- --raw 3.40-4.80` gave SPEECH OK. Check a REAL ERROR
   of the final speech check on the raw clip first: when the raw is clean, the fault came from the cleaning
+- A BLURRED flag on a word the recogniser can spell two ways ('und' or 'Und' after a sentence pause, 'morgen' or
+  'Morgen') can be a false alarm: its score is split between the two spellings, in the cleaned take too. Compare the
+  word's score in the take (takes/lines/<nnn>_<Name>.wav), the raw clip and the finished clip, and ask the large-v3
+  model: the same low score in all three and a clear word for large-v3 mean nothing is blurred, and `--raw` changes
+  nothing (C20_OMA_DE S17: 'und' 0.14, 0.89, 0.12 and 'Morgen' 0.62, 0.44, 0.53 with medium; 0.97 and 0.94 in the
+  finished clip with large-v3)
 - The service refuses sound under 4.6 s (HTTP 400 audio_too_short): voice_iso.py now sends a short clip with silence behind it
   and cuts the answer back to the clip (C20_NEIGHBOUR_EN S29pW, 4.05 s)
 - voice_iso.py caches the isolation per clip by a hash of the clip's sound, so a second finish costs nothing. After
@@ -317,6 +323,13 @@ Rules live in SKILL.md, not here.
 - `scripts/voice_tone.py --takes` (guide takes) or `--clips <ids>` prints every voice's bands and names a MUFFLED one, 8 dB
   or more under the others at 3.5 to 9 kHz; preflight.py runs it on the clip's speakers (WARN tone). HappyWan keeps the
   tone of Audio 1 within 1 to 3 dB up to 6 kHz and is darker above it.
+- `scripts/voice_score.py <clip> [<clip> ...]` scores how good the voice sounds at every stage (guide, Wan raw, isolated,
+  finished, restored) with two public listening models at one loudness, about 4 s per stage after the start; WARN under
+  7.0 and where a step of ours lowered it. `--files <name>=<file>@<from>-<to>` for a cut or a reference drama. First run
+  416 MB from huggingface.co. Restarting many downloads there is refused for a minute (rate limit): it tries again.
+- `scripts/voice_restore.py <clip>` writes tmp/voice_new/<clip>.wav, the restored voice (process.md 7, Voice chain), and
+  prints LOST and LAG where a laugh, a last consonant or the timing did not come through. First run 1 GB. Model: Sidon
+  v0.1 (MIT licence). The NISQA quality models are for non-commercial use only: not for our ads.
 - `scripts/clear_voice.py <clip> [<spec.json>]` repairs a muffled clip from its own voice, free, about 40 s: an equaliser,
   a shelf per phrase, and the band over 5.6 kHz written new by an open speech super-resolution model (fetched once,
   440 MB), because above about 7 kHz a muffled voice holds only codec hiss and an equaliser alone lifts that. Then
