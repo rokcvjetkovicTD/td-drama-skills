@@ -14799,7 +14799,7 @@
   {
    "id": 572,
    "stage": "prompts",
-   "rule": "On HappyWan never ask for a soft, out-of-focus foreground object at the frame edge of a shot with a person's sheet attached ('the soft edge of the stone pier fills the right edge of the frame in the near foreground'): it drew a soft figure from the nearest sheet there instead (the woman's blonde hair and pink shoulder), which reads as a third person for as long as the edge is in frame. Let a travelling shot start clean on the people, name the pillar or door frame only as part of the wall behind them, and get parallax from the background alone.",
+   "rule": "On HappyWan never ask for a soft, out-of-focus foreground object at the frame edge of a shot with a person's sheet attached ('the soft edge of the stone pier fills the right edge of the frame in the near foreground'): it drew a soft figure from the nearest sheet there instead (the woman's blonde hair and pink shoulder), which reads as a third person for as long as the edge is in frame. Let a travelling shot start clean on the people, name the pillar or door frame only as part of the wall behind them, and get parallax from the background alone. Shown the take with the figure named, the editor kept it (2026-12-24: 'Pilot ostane'): name it and offer the new take, it is not a reason to regenerate unasked.",
    "why": "The first seconds of the pilot are the hook: a figure nobody knows in the foreground of the first frame is what the viewer looks at, and the rule 'the frame holds only the set and the named people' did not stop it.",
    "status": "candidate",
    "seen": 1,
@@ -14813,6 +14813,9 @@
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE S01_t1, 2026-12-24 (18 s, one push-in on a kissing couple, two sheets and the hallway still attached): for the first 2.5 s a blurred blonde figure with a pink shoulder stood in the right foreground where LAYOUT and the storyboard row asked for the stone pier's edge; everything else held (31 of 31 words, no cut, sides, hands, voices within 6 percent of the takes)."
     }
+   ],
+   "history": [
+    "On HappyWan never ask for a soft, out-of-focus foreground object at the frame edge of a shot with a person's sheet attached ('the soft edge of the stone pier fills the right edge of the frame in the near foreground'): it drew a soft figure from the nearest sheet there instead (the woman's blonde hair and pink shoulder), which reads as a third person for as long as the edge is in frame. Let a travelling shot start clean on the people, name the pillar or door frame only as part of the wall behind them, and get parallax from the background alone."
    ]
   }
  ]
