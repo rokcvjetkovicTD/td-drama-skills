@@ -74,7 +74,9 @@ Rules live in SKILL.md, not here.
   read the same: the editor's ear decides). `--clip <id>` reads the guide lines of a clip, `--compare` ranks several recordings
   of one line. take_squeak.py and preflight.py run it by themselves. C20_GIFTTAG_EN L07j (2026-12-24): the take of 'You will
   think I'm crazy.' fell from 207 to 100 Hz twice (50 and 90 ms); the paid clip had both breaks at the same words. Of the ad's
-  34 line takes only this one is marked SKIP. The second recording of the line, already paid for, was clean.
+  34 line takes only this one is marked SKIP. The second recording of the line, already paid for, was clean. With no
+  clean recording: ask for three new ones of that line alone in one go (about 0.5 credit a character each) and run --compare on them:
+  of five recordings of 'I thought you had surgery.' one was clean at 'thought you', of four of line 49 three.
 - A word that stands alone after half a second of silence ('... Christmas, | and | he gave it') was swallowed by the model; in
   the recording where it follows at once Whisper is sure of it (0.85 against 0.55). Compare that number between recordings.
 - Before the price: join the clip's guide lines as the model gets them (pauses shortened to 0.6 s) into one mp3 and send it.

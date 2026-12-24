@@ -13,7 +13,7 @@ Checks, each from a failure we already paid for:
   ending   the last clip of a location needs a finished end beat and >= 2 s after the last word (S01)
   refs     same-day later clip of a location must use locations/<Lxx>_frame.png; another day must not (S05)
   VO       a voice-over line needs the 'does NOT move her mouth' sentence
-  rules    template sections present; no square / safe-zone words; toolbox lines present
+  rules    template sections present; no square / safe-zone words; toolbox lines present; no leftover of the building script ({...}, None, nan)
   policy   team onboarding rules (reference/product_and_policy.md), outside the quoted dialogue: Meta-risky
            scene words (body focus, bed, mirror, medicine, creams), generator filter words, negated accessories
            ('no earrings'), 'no @ELEMENT', the retired black tumbler, handles or foreign cups next to the silver cup, frother switched on,
@@ -55,7 +55,7 @@ warn = []
 W = lambda kind, msg: warn.append(f"WARN {kind:7s} {msg}")
 # a coverage clip (plan.json clips[].coverage: one camera, one speaker, cut together in the edit, L574): its people are those of its states, its lines those of line_times,
 # and its neighbours in the list are not its neighbours in the film (C20_NEIGHBOUR_EN L04: 60 false WARNs on 14 clips hid the real ones, 2026-12-24)
-COV = bool(next((c.get("coverage") for c in plan.get("clips", []) if c.get("id") == cid), None))
+COV = bool(clip.get("coverage") or next((c.get("coverage") for c in plan.get("clips", []) if c.get("id") == cid), None))   # the flag stands in the location's clip or in the plan's own list
 _st = plan.get("states", {}).get(cid, {}); HERE = {n for part in ("start", "end") for n in _st.get(part, {})} if COV and _st else None
 LINES = sorted(int(k) for k in clip.get("line_times", {})) if COV and clip.get("line_times") else list(range(clip["first"], clip["last"] + 1))
 if COV and not clip.get("line_times"): LINES = []
@@ -64,6 +64,8 @@ if COV and not clip.get("line_times"): LINES = []
 rows = [(float(a), float(b), t) for a, b, t in re.findall(r"^(\d\d\.\d\d)-(\d\d\.\d\d) \|(.*)$", P, re.M)]
 # ---- template leftovers: a prompt built from a template must not carry {...} (C20_GIFTTAG_EN S05: a note sent as "{c.get('note','')}")
 for m in re.findall(r"\{[^{}\n]{0,60}\}", P): W("rules", f"a template leftover is still in the prompt: {m}")
+# a value the building script did not have is printed as a word ("None, at 03.60 and 10.80": three cuts where the script knew only one and two; C20_GIFTTAG_EN L07m, found before it was paid for)
+for m in re.findall(r"[^\n]{0,25}\b(?:None|nan|NaN|undefined|null)\b[^\n]{0,25}", P): W("rules", f"an empty value of the building script is in the prompt: '...{m.strip()}...'")
 lt = {int(k): v for k, v in clip.get("line_times", {}).items()}
 for a, b, t in rows:
     m = re.search(r"At (\d\d\.\d\d) (?:\w+ )?(?:says|continues)", t)
