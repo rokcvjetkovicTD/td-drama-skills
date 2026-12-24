@@ -1,5 +1,5 @@
 {
- "next_id": 600,
+ "next_id": 604,
  "lessons": [
   {
    "id": 1,
@@ -14764,10 +14764,11 @@
    "rule": "A second view of an approved room is not made from its blockout again: Seedream re-invents the fixtures although the master is passed as the look image. For another hour in the same room, relight the approved view with an edit ('Keep everything exactly the same. Change ONE thing only: the light ...'). For another direction, take a crop of the 4K master first; buy a new view only for a wall the master does not show, name every fixture of that wall by its place, and compare it with the master object by object before any clip uses it.",
    "why": "Every clip of a place passes these stills, so a sink or a door that moves between two stills moves between two scenes; a relight edit and a crop cannot move anything.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_OMA_DE",
-    "C20_NEIGHBOUR_EN"
+    "C20_NEIGHBOUR_EN",
+    "C20_DANCE_EN"
    ],
    "created": "2026-12-24",
    "evidence": [
@@ -14780,6 +14781,11 @@
      "date": "2026-12-24",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN L04 (2026-12-24): every view of the green and of the red-door side is a crop of the wide looking that way; house, wall lights, tree and ladder are the same in all of them"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN L01, 2026-12-24: the body's approved kitchen still shows the window, the wall cabinets and the hob. The wall with the glazed back door was bought as one new 9:16 view from the blockout of a wide setup (image 1) with the approved still as image 2 and every fixture named by its place: the first take matched cabinets, knobs, worktop, tiles, window and plant, the door hangs on its frame and stands open as written (10.76 credits). Only the sink's overflow slots, which read like small glyphs, were painted out locally."
     }
    ]
   },
@@ -14927,7 +14933,7 @@
    "rule": "Shoot a dialogue between two or more people as coverage: one speaker per clip (that speaker's lines in scene order, the partner silent or out of frame, plus a few seconds of pure listening), and make the rhythm in the edit with intercut.py; keep two speakers in one clip only when both must be seen talking in the same frame",
    "why": "a second speaker inside a clip starts 2 to 2.5 s after the cut to him and every shot waits for its words, so scenes from two-speaker clips run long and slow; from one-speaker clips each reaction can sit exactly on its hit and a line can run on over the listener's face",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN",
     "C20_NEIGHBOUR_EN"
@@ -14943,6 +14949,11 @@
      "date": "2026-12-24",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "Christmas Eve, 13 clips of one speaker each (plus one two-shot take), two waves side by side: all 13 first takes usable, 32 shots in 84 s, mean 2.6 s, James's face carries Sarah's line while his smile dies"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "the kitchen, lines 35 to 51 with a product explanation: 7 new one-speaker or silent clips and 5 approved clips of the friend gave 65 shots in 153 s, mean 2.35 s; every reaction sits on its word"
     }
    ]
   },
@@ -15328,10 +15339,11 @@
    "stage": "prompts",
    "rule": "A medium shot comes back from HappyWan with the head about ten points higher than the Blender view planned: write the full HEADROOM block in every medium shot too ('the top quarter of the frame shows only the background ... the eyes sit a little above the middle of the frame height'), because 'the top fifth' and 'a third of the frame height' leave the eyes on the 1:1 line; then measure with face_height.py",
    "why": "S32e's walking reveal was planned with the eyes at 35 percent and came back at 21 to 26.5 (median 24.6, 1:1 starts at 21.9); the same person framing with the full block (S26, S27 of the same ad) gave 25 to 30 percent",
-   "status": "candidate",
-   "seen": 3,
+   "status": "confirmed",
+   "seen": 4,
    "ads": [
-    "C20_NEIGHBOUR_EN"
+    "C20_NEIGHBOUR_EN",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-24",
    "evidence": [
@@ -15349,6 +15361,11 @@
      "date": "2026-12-24",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "ten Christmas clips with the full HEADROOM block: eyes at 25 to 47 percent of the height in every one (medians 25.9 to 46.0), all inside 1:1, no clip ordered again for its framing"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "four kitchen clips with the full HEADROOM block in every medium shot (L07k, L07l, L07m, L07v): eyes at 24.2 to 31 percent from the top in all of them, inside 1:1 without a crop"
     }
    ]
   },
@@ -15482,6 +15499,82 @@
      "date": "2026-12-24",
      "ad": "C20_DANCE_EN",
      "text": "C20_DANCE_EN stage 1, 2026-12-24 (t_u9269v56): asked 'steady by our rules or the body's style' with the old intro's numbers (25 shots in 53 s, 21 with a moving camera) and a sheet of its shots; the editor answered 'Mirna kamera'."
+    }
+   ]
+  },
+  {
+   "id": 600,
+   "stage": "scenes",
+   "rule": "Give the listener of a long explanation one silent clip of her own: 4 rows in 3 setups, one state per row that turns into the next (caught smile > the smile goes, she swallows, eyes close > hope > hand smooths the dress, small proud smile), 3 to 7 s a row. The edit then has a different reaction for every thought from one job.",
+   "why": "A listener's rows inside the speaker's clips come late or not at all, and every extra reaction asked for later is a new job; one silent clip costs the same per second and nothing in it has to wait for a word",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "L07m 17 s, first take, 0.85 USD: five reaction shots, 13.1 of its 17 s are in the kitchen cut v3, each one a different feeling"
+    }
+   ]
+  },
+  {
+   "id": 601,
+   "stage": "prompts",
+   "rule": "The first line of a HappyWan clip does not wait for the action written before it: it can start more than a second before its place in Audio 1. Never plan the only copy of a silent reaction in front of a clip's first line; put it after a line, in a row of its own, or into the silent clip.",
+   "why": "The model starts to speak with the first frames when the row's action and the line belong together, and the look that should come first is spoken over",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "L07k: line planned at 1.5 s (she looks up from the pouch first) was heard at 0.24 s; in the same batch the first line of L07l came 0.86 s and of L07v 1.4 s late. The puzzled look was taken from the 2.7 s after the line"
+    }
+   ]
+  },
+  {
+   "id": 602,
+   "stage": "voices",
+   "rule": "When the takes must match a voice that already exists (a reused body, a returning cast), do not record a whole role on the strength of a library preview's pitch: record two lines per speaker first, one calm and one hurt, measure them with take_pitch.py against the existing voice, and assign or swap the picked voices by their take register before the rest is recorded.",
+   "why": "A preview's pitch does not predict the voice's register on our tags, so a whole role is paid for and has to be recorded again.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-24: previews Jenny 187 Hz and Louisa 200 Hz against the body's Wife 174 and Sabine 206. In 16 takes Jenny ran 195 to 244 Hz on quiet hurt lines (+12 to +40 percent) and Louisa 138 to 189 Hz on warm and calm lines (-8 to -33 percent): each fits the other role. Lennard (preview 116, body 108) ran 83 and 87 Hz with 'low, cold, cutting' and 'charming, warm, admiring' and 100 and 125 Hz with 'flat, cold, clear' and 'clear, confident'."
+    }
+   ]
+  },
+  {
+   "id": 603,
+   "stage": "characters",
+   "rule": "When a sheet edit puts a layer over an outfit (a coat over a dress, a cardigan over a blouse), write into the ONE change which part of the outfit stays visible under it and how (the low square neckline between the lapels, the hem under the coat): Seedream redraws the covered garment to suit the new layer.",
+   "why": "The person then wears a slightly different dress under the coat than in the scenes without it, and the sheet no longer says what 'the same dress' is.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DANCE_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN 2026-12-24, Rival_Sophie_coat_t1 (an edit of the body's sheet, 'Keep everything exactly the same ... Change ONE thing only: over the dress she wears a long camel wool coat, open'): face, hair, boots and all six panels were kept, but the dress's low square neckline came back as a round neck."
     }
    ]
   }

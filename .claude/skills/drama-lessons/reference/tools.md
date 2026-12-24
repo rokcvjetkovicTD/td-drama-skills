@@ -154,6 +154,12 @@ Rules live in SKILL.md, not here.
   break after its first syllable as in the take, came back from the isolation as 'binden nehmen' for two of three
   Whisper models; `finish_wan.sh S08 raw/S08_t1.mp4 18 19 full -- --raw 3.40-4.80` gave SPEECH OK. Check a REAL ERROR
   of the final speech check on the raw clip first: when the raw is clean, the fault came from the cleaning
+- A BLURRED flag on a word the recogniser can spell two ways ('und' or 'Und' after a sentence pause, 'morgen' or
+  'Morgen') can be a false alarm: its score is split between the two spellings, in the cleaned take too. Compare the
+  word's score in the take (takes/lines/<nnn>_<Name>.wav), the raw clip and the finished clip, and ask the large-v3
+  model: the same low score in all three and a clear word for large-v3 mean nothing is blurred, and `--raw` changes
+  nothing (C20_OMA_DE S17: 'und' 0.14, 0.89, 0.12 and 'Morgen' 0.62, 0.44, 0.53 with medium; 0.97 and 0.94 in the
+  finished clip with large-v3)
 - The service refuses sound under 4.6 s (HTTP 400 audio_too_short): voice_iso.py now sends a short clip with silence behind it
   and cuts the answer back to the clip (C20_NEIGHBOUR_EN S29pW, 4.05 s)
 - voice_iso.py caches the isolation per clip by a hash of the clip's sound, so a second finish costs nothing. After
@@ -557,7 +563,8 @@ Rules live in SKILL.md, not here.
 - `scripts/finish_lines.py <clip> <raw> [<dialogue plan>]` finishes a clip that holds only some lines, or parts of lines
   (tmp/dlg/<clip>_plan.json "lines": speaker, start, end, file, text, and "caption" when the caption is written
   differently, 26 for Twenty-six). It lends finish_wan.sh temporary line numbers from 901 and puts lines.json and
-  plan.json back as they were. Several clips can run side by side.
+  plan.json back as they were, also when the run is stopped. Several clips can run side by side: start them in the
+  background without a time limit (three at once took 2 to 3 minutes; a limit of 115 s cut all three off in the last checks).
 - `scripts/intercut.py <edl.json> <out.mp4>` cuts the scene from the ad folder: picture from raw/<clip>_clean.mp4, voice
   from clips/<clip>.mp4 (L-cuts and J-cuts by giving "voice" its own seconds), the clip's own sounds with their hum
   turned down (it differs by up to 28 dB between takes and jumps at every cut), one bed under everything, layers for
@@ -565,6 +572,8 @@ Rules live in SKILL.md, not here.
   has ended. A 70 s scene renders in about 25 s. The EDL is kept in the ad folder (edl_<scene>_v<n>.json).
 - Words that run on under pictures: `"voices": [{"clip", "in", "out", "at"}]` lays them at a second of the scene, the shots get
   `"voice": null`. WARN lips names each shot whose mouth is more than a frame off its own words, with the right "in".
+- WARN cut names a shot that runs past a hard cut of its own clip (the clip's next shot flashes up for some frames; a hold
+  added after a line does this easily). End the shot before that second.
 - The light of one clip: `"grades": {"L07j": "<ffmpeg filter>"}` beside "shots" (or "grade" on one shot) grades the whole picture
   of that clip. Measure light, dark parts, bright parts, red and yellow on the skin of both clips first; a curve that lifts the
   dark parts came nearer than gamma alone. It cannot change a shape: a fuller neck stays (R27: regenerate).

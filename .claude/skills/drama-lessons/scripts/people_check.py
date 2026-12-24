@@ -6,7 +6,7 @@ Run it on every new clip and on every cut before the editor sees it. The model d
 out of frame (L485): C20_GIFTTAG_EN L06d (2026-12-24) had the husband standing behind the wife while she looked at him beside the lens; the editor saw a second man.
 How: the people of a shot are "frames" of its SETUP in blocking/<place>*_setups.json (the file whose SETUP line stands in the prompt word for word); the people seen are counted by an open
 detector (YOLOX, 35 MB, fetched once from Hugging Face into ~/.cache/td_people) on five frames of the shot. WARN when more people than that are seen in two frames or more, with
-tmp/<name>_people.png: those frames with every box. The partner's soft shoulder in the foreground (over the shoulder) and a mirror are counted too, and are fine when the shot is meant so: look at the sheet, then decide.
+tmp/<name>_people.png: those frames with every box. The partner's soft shoulder in the foreground (over the shoulder; her hair and her shoulder are one person) and a mirror are counted too, and are fine when the shot is meant so: look at the sheet, then decide.
 Fewer people than planned is a note, not a fault (a person half out of frame). About 25 s for a cut of 28 shots."""
 import sys, os, re, json, glob, cv2, numpy as np
 K = os.path.expanduser("~/.cache/td_people"); F = "object_detection_yolox_2022nov.onnx"; S = 640
@@ -26,6 +26,18 @@ def people(run, img, conf=.45):
     o = run(c.transpose(2, 0, 1)[None]).copy(); xy = (o[:, :2] + G) * T; wh = np.exp(o[:, 2:4]) * T; p = o[:, 4] * o[:, 5]; k = p > conf; b = np.c_[xy - wh / 2, wh][k] / r; p = p[k]
     if not len(p): return []
     i = np.array(cv2.dnn.NMSBoxes(b.tolist(), p.tolist(), conf, .5)).reshape(-1); return [(b[j][0] / W, b[j][1] / H, (b[j][0] + b[j][2]) / W, (b[j][1] + b[j][3]) / H, float(p[j])) for j in i if b[j][2] / W > .05 and b[j][3] / H > .05]
+def heads(b):
+    """how many people the boxes are. The partner of an over-the-shoulder shot stands at the edge as hair and a shoulder, two or three boxes: the parts at one edge that lie one above the
+    other, or one inside the other, are one person (C20_GIFTTAG_EN L07v, 2026-12-24: 2 women, 4 boxes); two figures side by side at an edge overlap in height and stay two."""
+    n = len(b)
+    for side in (lambda z: z[0] < .02 and z[2] < .42, lambda z: z[2] > .98 and z[0] > .58):
+        e = sorted((z for z in b if side(z)), key=lambda z: -(z[2] - z[0]) * (z[3] - z[1])); own = []
+        for z in e:
+            for o in own:
+                y = max(0, min(z[3], o[3]) - max(z[1], o[1])) / (z[3] - z[1]); x = max(0, min(z[2], o[2]) - max(z[0], o[0])) / (z[2] - z[0])
+                if x > .6 and (y < .15 or y > .9): n -= 1; break
+            else: own.append(z)
+    return n
 P = json.load(open("plan.json")); C = {c["id"]: dict(c, loc=c.get("loc") or l["id"]) for l in P["locations"] for c in l.get("clips", [])}
 def raw_of(cid):
     """the raw video of the take in use: plan.json "take", or progress.json "best" (t1, v1 ...; its skip_smooth.py copy when there is one), or the newest raw/<clip>_t* or _v*"""
@@ -61,7 +73,7 @@ def main(a):
         q = cap.setdefault(v, cv2.VideoCapture(v)); n = []; im = []
         for x in np.linspace(t + .04, u - .08, 5):
             q.set(cv2.CAP_PROP_POS_FRAMES, round(x * 24)); ok, f = q.read()
-            if ok: b = people(run, f); n.append(len(b)); im.append((x, f, b))
+            if ok: b = people(run, f); n.append(heads(b)); im.append((x, f, b))
         if who is None: print(f"note  {lab}: SETUP {k} has no people in blocking/, seen {n}"); continue
         over = [i for i, m in enumerate(n) if m > len(who)]
         if len(over) >= 2:
