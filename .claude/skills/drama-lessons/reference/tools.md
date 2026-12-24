@@ -270,6 +270,10 @@ Rules live in SKILL.md, not here.
   shut, and all of them together give the lag between lips and voice. Finishing runs it by itself ("== lips"). Our
   HappyWan clips read -46 to -88 ms (the lips a little ahead, as in life). A voice moved on purpose by 0.15 s and more
   was found in all four clips tried; with fewer than 4 such sounds it gives no verdict: look at the mouth sheet.
+- lip_closures.py with two people in the picture: one run per speaker, --face left|right and the seconds they speak (0 1.7 3.6 5.1);
+  without it the larger face is measured and there is no verdict. "Not shut there" can also be a word time that is 0.1 to 0.3 s
+  off: put the speaker's mouth beside the voice level frame by frame (mouth_sheet.py, step 0.042) before anything is
+  repaired. C20_NEIGHBOUR_EN's Christmas scene: three clips flagged, all three right on the sheet.
 - Check the lip-sync of every spoken clip before it is shown and again in the joined scene: lip_offset.py <clip>
   <cleaned voice> <spans>; clips the editor approved read r 0.5 to 0.76 [L448]
 - At r 0.3 or less look frame by frame: mouth_sheet.py <clip> <voice> <t0> <t1> <out.jpg> 0.083. Does the mouth open on
@@ -553,7 +557,8 @@ Rules live in SKILL.md, not here.
 - `scripts/finish_lines.py <clip> <raw> [<dialogue plan>]` finishes a clip that holds only some lines, or parts of lines
   (tmp/dlg/<clip>_plan.json "lines": speaker, start, end, file, text, and "caption" when the caption is written
   differently, 26 for Twenty-six). It lends finish_wan.sh temporary line numbers from 901 and puts lines.json and
-  plan.json back as they were. Several clips can run side by side.
+  plan.json back as they were, also when the run is stopped. Several clips can run side by side: start them in the
+  background without a time limit (three at once took 2 to 3 minutes; a limit of 115 s cut all three off in the last checks).
 - `scripts/intercut.py <edl.json> <out.mp4>` cuts the scene from the ad folder: picture from raw/<clip>_clean.mp4, voice
   from clips/<clip>.mp4 (L-cuts and J-cuts by giving "voice" its own seconds), the clip's own sounds with their hum
   turned down (it differs by up to 28 dB between takes and jumps at every cut), one bed under everything, layers for
@@ -561,6 +566,8 @@ Rules live in SKILL.md, not here.
   has ended. A 70 s scene renders in about 25 s. The EDL is kept in the ad folder (edl_<scene>_v<n>.json).
 - Words that run on under pictures: `"voices": [{"clip", "in", "out", "at"}]` lays them at a second of the scene, the shots get
   `"voice": null`. WARN lips names each shot whose mouth is more than a frame off its own words, with the right "in".
+- WARN cut names a shot that runs past a hard cut of its own clip (the clip's next shot flashes up for some frames; a hold
+  added after a line does this easily). End the shot before that second.
 - The light of one clip: `"grades": {"L07j": "<ffmpeg filter>"}` beside "shots" (or "grade" on one shot) grades the whole picture
   of that clip. Measure light, dark parts, bright parts, red and yellow on the skin of both clips first; a curve that lifts the
   dark parts came nearer than gamma alone. It cannot change a shape: a fuller neck stays (R27: regenerate).

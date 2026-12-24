@@ -12,7 +12,7 @@ with their own takes (a part's "caption" key, when it has one, is what the capti
 <raw> <first> <last> full, and takes the block out again, also after an error. Nothing else in plan.json or lines.json is
 touched (each change is one read, change and write under a lock), so two clips can be finished at the same time.
 Makes scenes/<clip_id>.mp3 from the clip's Audio 1 when it is missing. The checks and outputs are finish_wan.sh's."""
-import fcntl, json, os, re, shutil, subprocess, sys
+import fcntl, json, os, re, shutil, signal, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIN = os.path.join(HERE, "finish_wan.sh")
@@ -43,7 +43,10 @@ def main():
         for i, x in enumerate(D):
             d[str(n + i)] = {"n": n + i, "label": label.get(x["speaker"], ""), "name": x["speaker"], "text": x.get("caption", x["text"]), "direction": "", "spoken": x["text"]}
         return n
-    n0 = change("lines.json", add); nums = list(range(n0, n0 + len(D))); takes = []; old = {}
+    # a run that is stopped from outside (timeout, TaskStop) also puts the two files back: without a handler SIGTERM ends
+    # Python without its finally, and the 901 block stayed in lines.json and plan.json (C20_GIFTTAG_EN, 2026-12-24)
+    for sig in (signal.SIGTERM, signal.SIGHUP): signal.signal(sig, lambda n, _: sys.exit(128 + n))
+    n0 = change("lines.json", add); nums = list(range(n0, n0 + len(D))); takes = []; old = {}; run = None
     try:
         for n, x in zip(nums, D):
             f = next((q for q in (x["file"], os.path.join("tmp", x["file"]), os.path.join(base, os.path.basename(x["file"]))) if os.path.exists(q)), None)
@@ -54,8 +57,11 @@ def main():
             c.update(first=nums[0], last=nums[-1], line_times={str(n): [x["start"], x["end"]] for n, x in zip(nums, D)})
         change("plan.json", block)
         print(f"{cid}: " + " | ".join(f"{n} {x['speaker']} {x['start']}-{x['end']} {x['text'][:40]}" for n, x in zip(nums, D)), flush=True)
-        r = subprocess.run(["bash", FIN, cid, raw, str(nums[0]), str(nums[-1]), "full"]).returncode
+        run = subprocess.Popen(["bash", FIN, cid, raw, str(nums[0]), str(nums[-1]), "full"], start_new_session=True); r = run.wait()
     finally:
+        if run and run.poll() is None:                    # stopped in the middle: the steps finish_wan.sh started end with it
+            try: os.killpg(run.pid, signal.SIGTERM)
+            except ProcessLookupError: pass
         def back(p):
             c = entry(p, cid)
             for k, v in old.items():

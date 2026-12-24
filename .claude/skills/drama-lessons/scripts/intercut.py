@@ -86,6 +86,12 @@ for i, s in enumerate(S):
     fc.append(f"[{idx[src(s)]}:v]trim=start_frame={s['fa']}:end_frame={s['fb']},setpts=PTS-STARTPTS,scale=480:854:flags=lanczos{crop}{grade(s)},setsar=1,format=yuv420p[p{i}]")
 fc.append("".join(f"[p{i}]" for i in range(len(S))) + f"concat=n={len(S)}:v=1:a=0[v]")
 run(*sum((["-i", f] for f in files), []), "-filter_complex", ";".join(fc), "-map", "[v]", "-r", str(FPS), "-c:v", "libx264", "-qp", "0", "-preset", "ultrafast", f"tmp/{NAME}_pic.mp4")
+# a shot that runs past a hard cut of its own clip shows the clip's next shot for a moment: 7 frames of the wife in her old look (C20_GIFTTAG_EN kitchen v3, 2026-12-24)
+w = np.frombuffer(subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", f"tmp/{NAME}_pic.mp4", "-vf", "scale=64:114:flags=area", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout, np.uint8).reshape(-1, 114 * 64 * 3).astype(np.int16)
+dd = np.array([np.abs(w[i] - w[i - 1]).mean() for i in range(1, len(w))]); joins = {s["at"] for s in S}
+for i in np.nonzero(dd > 14)[0] + 1:
+    if i not in joins:
+        s = next(x for x in S if x["at"] <= i < x["at"] + x["n"]); print(f"WARN cut    {i / FPS:.2f} s: {s.get('clip') or s['pic']} has a hard cut of its own at {(s['fa'] + i - s['at']) / FPS:.3f} s, inside this shot ({s['in']:.2f}-{s['out']:.2f}): end the shot before it, or start after it")
 # sound: the voices at their clip's own times, the own sounds with their shots (40 ms crossfades), one bed under all
 voice, own, laid = np.zeros((TOT * SPF, 2)), np.zeros((TOT * SPF, 2)), []
 def add(dst, x, at, f_in, f_out):
