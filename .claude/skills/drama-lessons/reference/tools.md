@@ -442,6 +442,9 @@ Rules live in SKILL.md, not here.
 - Skip cuts under 0.5 s and never cut inside a pour or another continuous action [L204]
 
 ## Room tone and footsteps: el_sfx.py sounds
+- Describe a room tone by what is heard at a normal level, never by how quiet it is: 'very quiet, a faint distant
+  murmur ... calm steady ambience' came back at -67.6 LUFS, under the level that can be laid (22 s, 880 credits by the
+  price list, C20_OMA_DE hallway, 2026-12-24). Measure every new bed with ebur128 before it goes into plan.json "sound"
 - High-pass an ElevenLabs room tone (el_sfx.py) at 80 Hz, 4 poles, before levelling it: a 'quiet kitchen' held 72
   percent of its energy under 40 Hz, which set its level and cost 0.4 dB of peak headroom [L460]
 - Set it 25 LU (quiet room) to 22 LU (street, cafe) under the voice track, loop it with 1.5 s crossfades, lay it clean
