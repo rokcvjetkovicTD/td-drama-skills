@@ -17,6 +17,7 @@ pre   reads plan.json "states" and "props" (written at stage 5 with the clip tim
                    gloves", "Sarah": "...", "set": "gate open, ladder against the tree"}, "end": {...}}}
       - the cut: the previous clip of the same place (plan.json "clips" order) ends as this one starts, item by item;
         a change at the cut is a WARN (show it on screen, or say it is a jump in time);
+        a cut that jumps in time on purpose is written into the states: "S31": {"jump": "four weeks later", "start": ...}: noted, not warned;
       - the change of place: a person in both clips who stands somewhere else at the new place must be seen leaving or arriving;
       - inside the clip: every change from start to end is named in the storyboard;
       - every state item (gloves, a phone, a tray) is written in the prompt;
@@ -235,16 +236,18 @@ def pre(cid):
         pairs.append((s, views[-1], stills[-1] if stills else None))
     if pairs:
         from PIL import Image, ImageDraw
-        tiles = []
+        import head_plan
+        D, C = head_plan.load(loc); tiles = []
         for s, v, st_ in pairs:
-            for f, lab in ((v, f"{s} view"), (st_, f"{s} still")):
-                im = Image.open(f).convert("RGB").resize((180, 320)) if f else Image.new("RGB", (180, 320))
+            for f, lab in ((v, f"{s} view"), (st_, f"{s} still, the planned head on it")):
+                im = Image.open(f).convert("RGB").resize((270, 480)) if f else Image.new("RGB", (270, 480))
+                if f and f == st_ and D: head_plan.draw(im, head_plan.boxes(D, s, C))
                 ImageDraw.Draw(im).text((4, 4), lab, fill=(255, 255, 0)); tiles.append(im)
-        sheet = Image.new("RGB", (180 * len(tiles), 320))
+        sheet = Image.new("RGB", (270 * len(tiles), 480))
         for i, im in enumerate(tiles):
-            sheet.paste(im, (180 * i, 0))
+            sheet.paste(im, (270 * i, 0))
         os.makedirs("tmp", exist_ok=True); sheet.save(f"tmp/{cid}_setups.png")
-        print(f"tmp/{cid}_setups.png: each setup's Blender view beside its still: same framing, same lens, same things behind the person?")
+        print(f"tmp/{cid}_setups.png: each setup's Blender view beside its still: same framing, same lens, same things behind the person? Nothing bright or pointed right above a head (L588)?")
     if rows and not re.search(r'says|calls out|continues|"', rows[-1][3]):
         print(f"end beat: the last row ({rows[-1][0]:.2f}-{rows[-1][1]:.2f}, SETUP {rows[-1][2]}) has no line: finish with tail 'full' so it stays")
     # props (L467, R38): plan.json "props" {"<name>": {"what": ..., "timeline": [{"clip", "start", "end", "action"}]}}.

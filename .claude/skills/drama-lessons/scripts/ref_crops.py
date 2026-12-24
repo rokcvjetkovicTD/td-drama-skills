@@ -12,7 +12,8 @@ For each setup the edges of the set's furniture are projected through the setup'
 point another piece hides does not count); one scale and one shift that lay the first on the second are the crop. The wide
 that fits best is taken; "master": "W" on a setup forces one, "crop": {"x", "y", "h"} (below) places it by hand.
 Writes locations/<Lxx>_set_<setup>.png (1440x2560, softened for 50 mm and longer) and tmp/refs_jpg/<Lxx>_set_<setup>.jpg,
-blocking/<Lxx>_plates.json (the crops) and tmp/<Lxx>_plates.jpg: every Blender view beside its crop. LOOK at it. A still
+blocking/<Lxx>_plates.json (the crops) and tmp/<Lxx>_plates.jpg: every Blender view beside its crop, with the planned
+heads drawn on it (head_plan.py). LOOK at it. A still
 that this script did not make is kept (--force replaces it). It warns when the wide shows the place from another side, when
 the fit is loose, and when the crop is too small: that setup needs its own still.
 
@@ -23,6 +24,7 @@ insert reference as its own image).
 Writes locations/<Lxx>_<setup>.png (9:16) and locations/<Lxx>_crops.png (all crops side by side to check), and warns
 when a crop is under 900 px tall (below the 480p video's own height: too soft: make that view as a Seedream edit of the crop instead)."""
 import json, math, os, subprocess, sys
+import head_plan
 from concurrent.futures import ThreadPoolExecutor
 
 
@@ -133,8 +135,9 @@ def fitted(D, src, only, force):
         for i, k in enumerate(sheet):
             x, y = i % cols * (2 * w + 12), i // cols * (h + 22); d.text((x + 4, y + 5), f"{k}  {S[k].get('size', 'MS')}  {done[k]['master']}  fit {done[k]['fit']:.0%}", fill=(255, 214, 90))
             for j, f in enumerate((f"blocking/{loc}_view_{k}.png", f"locations/{loc}_set_{k}.png")):
-                if os.path.exists(f): W.paste(Image.open(f).convert("RGB").resize((w, h)), (x + j * w, y + 20))
-        W.save(f"tmp/{loc}_plates.jpg", quality=88); print(f"tmp/{loc}_plates.jpg: every Blender view beside its crop. LOOK: the same things behind the person, the same size?")
+                if os.path.exists(f):
+                    im = Image.open(f).convert("RGB").resize((w, h)); W.paste(head_plan.draw(im, head_plan.boxes(D, k, C)) if j else im, (x + j * w, y + 20))
+        W.save(f"tmp/{loc}_plates.jpg", quality=88); print(f"tmp/{loc}_plates.jpg: every Blender view beside its crop, the planned heads drawn on the crop. LOOK: the same things behind the person, the same size? Nothing bright or pointed right above a head (L588)?")
     print("\n".join(warn) if warn else f"{loc}: CROPS OK")
 
 
