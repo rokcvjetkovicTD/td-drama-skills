@@ -1,5 +1,5 @@
 {
- "next_id": 578,
+ "next_id": 579,
  "lessons": [
   {
    "id": 1,
@@ -14726,7 +14726,7 @@
    "rule": "Before a line cut out of a take goes to the model as dialogue audio, listen to or measure its first second: a sound of about 100 ms that stands alone before the first word is the end of the word or hum before the cut. Silence it in the audio first, or the model speaks it and opens the mouth on it. In a finished cut run scripts/lone_sounds.py on the voice track; a leftover is only silenced (nothing moves), and the music then dips on the real first word.",
    "why": "The music ducks for the leftover, so it stands alone in near silence and the editor hears it at once.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_LEITER_DE"
    ],
@@ -14736,6 +14736,11 @@
      "date": "2026-12-24",
      "ad": "C20_LEITER_DE",
      "text": "C20 5:29.3, after the 5:27 bridge: 100 ms, -21 dB, the end of Maria's 'Mmm' in tmp/B07_p1_audio1.wav (0.47-0.57 s), heard by the editor in v39; silenced in v40, picture bit-identical, only 5:29.0-5:30.0 of the mix changed."
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v41 to v42: lone_sounds.py also found 3:24.0 (160 ms, -10 dB) over a silent cutaway of the neighbours. Shown with two quiet ones (-40 dB in the mix), the editor had only that one removed: 'odstrani samo na 3:24'."
     }
    ]
   },
@@ -14804,7 +14809,7 @@
   {
    "id": 572,
    "stage": "prompts",
-   "rule": "On HappyWan never ask for a soft, out-of-focus foreground object at the frame edge of a shot with a person's sheet attached ('the soft edge of the stone pier fills the right edge of the frame in the near foreground'): it drew a soft figure from the nearest sheet there instead (the woman's blonde hair and pink shoulder), which reads as a third person for as long as the edge is in frame. Let a travelling shot start clean on the people, name the pillar or door frame only as part of the wall behind them, and get parallax from the background alone.",
+   "rule": "On HappyWan never ask for a soft, out-of-focus foreground object at the frame edge of a shot with a person's sheet attached ('the soft edge of the stone pier fills the right edge of the frame in the near foreground'): it drew a soft figure from the nearest sheet there instead (the woman's blonde hair and pink shoulder), which reads as a third person for as long as the edge is in frame. Let a travelling shot start clean on the people, name the pillar or door frame only as part of the wall behind them, and get parallax from the background alone. Shown the take with the figure named, the editor kept it (2026-12-24: 'Pilot ostane'): name it and offer the new take, it is not a reason to regenerate unasked.",
    "why": "The first seconds of the pilot are the hook: a figure nobody knows in the foreground of the first frame is what the viewer looks at, and the rule 'the frame holds only the set and the named people' did not stop it.",
    "status": "candidate",
    "seen": 1,
@@ -14818,6 +14823,9 @@
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE S01_t1, 2026-12-24 (18 s, one push-in on a kissing couple, two sheets and the hallway still attached): for the first 2.5 s a blurred blonde figure with a pink shoulder stood in the right foreground where LAYOUT and the storyboard row asked for the stone pier's edge; everything else held (31 of 31 words, no cut, sides, hands, voices within 6 percent of the takes)."
     }
+   ],
+   "history": [
+    "On HappyWan never ask for a soft, out-of-focus foreground object at the frame edge of a shot with a person's sheet attached ('the soft edge of the stone pier fills the right edge of the frame in the near foreground'): it drew a soft figure from the nearest sheet there instead (the woman's blonde hair and pink shoulder), which reads as a third person for as long as the edge is in frame. Let a travelling shot start clean on the people, name the pillar or door frame only as part of the wall behind them, and get parallax from the background alone."
    ]
   },
   {
@@ -14898,6 +14906,25 @@
   },
   {
    "id": 577,
+   "stage": "qa",
+   "rule": "HappyWan delivers its clips with one frame a second left out: the step into raw frames 24, 48, 72 ... is double. Where a hand, a head or the camera moves fast at that moment the viewer sees a small jump although there is no cut. Before a final goes out run skip_check.py on the film, smooth the places it lists inside a shot (two frames made anew, tools.md 'Small jumps inside a shot') and only then send it, so the editor does not find them one by one.",
+   "why": "The file comes like this from the provider (our download does not re-encode), so there is no original to go back to. A measurement over the whole picture misses a jump in one person: points on the person have to be followed.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v42 7:11.17: Thomas's head moved 5 px instead of 2, his waving hand dropped 175 px in one step (B12_t1 raw 143 to 144); editor: 'zelo majhen ampak opazen preskok v mozu'. In the raw clips nearly all jumps found sit at frames divisible by 24 (B12_t1 and B13_t1 13 of 13); in the film 137 of 155, 48 of them 4 px or more."
+    }
+   ]
+  },
+  {
+   "id": 578,
    "stage": "voices",
    "rule": "Before the clips of a scene are generated, compare the tone of every speaker's guide takes and voice sample (voice_tone.py --takes; preflight WARN tone): a voice 8 dB or more darker than its partners at 3.5 to 9 kHz is recorded again clearer, or brightened, before it becomes Audio 1; in a finished clip clear_voice.py brings it to the partner's clarity without a new take",
    "why": "HappyWan keeps the tone of the guide take, so a dark ElevenLabs take gives a muffled clip that passes the speech, pitch and loudness checks, and beside a clear partner the ear hears it at once",
