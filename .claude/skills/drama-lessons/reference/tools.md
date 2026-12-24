@@ -245,6 +245,16 @@ Rules live in SKILL.md, not here.
   earlier EQ of ours, then add air, not a mid boost: a 1 to 3.5 kHz lift on a dull line sounds like a phone [L313]
 - Compare the bands (1 to 3.5, 3.5 to 8, 8 to 16 kHz against the total) with the speaker's good line; a high shelf from
   3.5 or 8 kHz plus a little aexciter, mids untouched; the pauses above 6 kHz must not rise [L313]
+- `scripts/voice_tone.py --takes` (guide takes) or `--clips <ids>` prints every voice's bands and names a MUFFLED one, 8 dB
+  or more under the others at 3.5 to 9 kHz; preflight.py runs it on the clip's speakers (WARN tone). HappyWan keeps the
+  tone of Audio 1 within 1 to 3 dB up to 6 kHz and is darker above it.
+- `scripts/clear_voice.py <clip> [<spec.json>]` repairs a muffled clip from its own voice, free, about 40 s: an equaliser,
+  a shelf per phrase, and the band over 5.6 kHz written new by an open speech super-resolution model (fetched once,
+  440 MB), because above about 7 kHz a muffled voice holds only codec hiss and an equaliser alone lifts that. Then
+  close_mic.py as always. Lower the phrases that turn sharp (a word full of s: -6) and the laughs and breaths (-4 to -6),
+  measure against the partner's lines, and check pitch, timing and words after it. A second finish_wan.sh undoes it.
+  C20_GIFTTAG_EN L05f (2026-12-24): vowels at 4 to 12 kHz from -40 to -29 dB (Sarah -28), pitch and timing unchanged.
+- A voice can also sound thick because the own-sound stem carries its consonants a second time: see intercut.py's WARN.
 
 ## continuity_pair.py and the scene by numbers
 - continuity_pair.py can stop on a clip whose end frame it cannot extract (ffmpeg exit 254): build the pairs by hand,
@@ -437,6 +447,15 @@ Rules live in SKILL.md, not here.
   - Any warp of YUV planes fills its border by replication, never with 0. U and V at 0 are green: C20 v30 showed green
     lines on the left edge of the bridge (up to 17 percent of the edge pixels; the editor saw them). Fixed in v31. After
     every warp, count edge pixels with U and V both under 100: the original clip has none.
+
+## people_check.py: a person in a shot who should not be there
+- `scripts/people_check.py <clip>` runs by itself at the end of finish_wan.sh; `--edl <edl.json>` checks every shot of a cut
+  made with intercut.py: run it, with flash_check.py, before the editor sees the cut (4 s a clip, 25 s for 28 shots).
+- It counts people with an open detector and compares them with "frames" of the shot's SETUP in blocking/. An over-the-shoulder
+  shot and a mirror show one person more and are fine; look at tmp/<name>_people.png. On C20_GIFTTAG_EN it flagged 8 of
+  42 clips: one real fault (L06d), six shoulders in the foreground, one mirror (2026-12-24).
+- Free repair in the cut: lay the line over the listener's face (from the first frame after the cut) and show the speaker just before
+  it in a clean shot in which she turns to the partner; a crop alone fails when the person stands close to her face.
 
 ## intercut.py and finish_lines.py: a scene from one-speaker clips
 - Coverage: each clip holds ONE speaker's lines in the order of the scene, the partner silent or out of frame, plus a few
