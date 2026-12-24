@@ -270,6 +270,10 @@ Rules live in SKILL.md, not here.
   shut, and all of them together give the lag between lips and voice. Finishing runs it by itself ("== lips"). Our
   HappyWan clips read -46 to -88 ms (the lips a little ahead, as in life). A voice moved on purpose by 0.15 s and more
   was found in all four clips tried; with fewer than 4 such sounds it gives no verdict: look at the mouth sheet.
+- lip_closures.py with two people in the picture: one run per speaker, --face left|right and the seconds they speak (0 1.7 3.6 5.1);
+  without it the larger face is measured and there is no verdict. "Not shut there" can also be a word time that is 0.1 to 0.3 s
+  off: put the speaker's mouth beside the voice level frame by frame (mouth_sheet.py, step 0.042) before anything is
+  repaired. C20_NEIGHBOUR_EN's Christmas scene: three clips flagged, all three right on the sheet.
 - Check the lip-sync of every spoken clip before it is shown and again in the joined scene: lip_offset.py <clip>
   <cleaned voice> <spans>; clips the editor approved read r 0.5 to 0.76 [L448]
 - At r 0.3 or less look frame by frame: mouth_sheet.py <clip> <voice> <t0> <t1> <out.jpg> 0.083. Does the mouth open on
