@@ -351,6 +351,12 @@ Rules live in SKILL.md, not here.
   explaining, the person's own close-up in natural light, a real prop insert [L508, replaces L385]
 
 ## Edit lists and joins: assemble_sync.py, roughcut.py, scene_check.py seq, join_match.py
+- scene_check.py pre reads plan.json in fixed shapes and stops with a traceback on another one: "states" is
+  {clip: {"start": {person or "set": "..."}, "end": {...}}}, "props" is {name: {"what", "timeline": [{"clip", "start",
+  "end", "action"}]}}, "sound" is {place: {"bed": "sfx/<file>", "under": 22}}, and each entry of "clips" carries "loc".
+  It looks for a setup's still as locations/<place>*_set_<setup>.png and for its view with the same wildcard, so a
+  variant staging whose id starts with the place's id (L01b beside L01) can be paired with the wrong view: look at
+  tmp/<clip>_setups.png and compare the right pair yourself (C20_OMA_DE S01, 2026-12-24)
 - roughcut.py runs assemble_sync.py, which re-mixes every entry in mono and normalises it again, and its labelled copy
   uses a Mac font (/System/Library/Fonts/Helvetica.ttc): to join approved stereo act mixes, join the finished files frame-exact,
   make the dip with ffmpeg fades, run flash_check.py and arc_sheet.py, and draw the labels with Inter in the cloud
