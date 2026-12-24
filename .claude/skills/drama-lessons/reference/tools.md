@@ -181,6 +181,11 @@ Rules live in SKILL.md, not here.
   text (and spoken) in lines.json to the clip's part, run finish_wan.sh, then put lines.json back (a backup and a
   trap on exit). Finish such clips one after another, never two at once, since both read and change lines.json
 
+- speech_natural.py reads the ad's language from project.json "lang" (2026-12-24): with its old English model a German
+  clip gave 'line not found' for every line and one false RUSHED x0.77 (C20_OMA_DE S03: the line was x1.05). Its take
+  files are takes/lines/<nnn>_<Name>.wav: write there the line as the model got it (pauses already cut for Audio 1),
+  so tempo is compared like with like. Numbers are compared as words ('30 Jahre' is 'Dreißig Jahre')
+
 ## Voice-over: picture_fit.py --vo and vo_block.py
 - picture_fit.py --vo lays the take on a clip with no mouth on screen (R27) and takes each line from its spoken words
   out to the silence, not from ElevenLabs segment marks; NOTE or WARN shows where they disagree [L378]
@@ -450,6 +455,21 @@ Rules live in SKILL.md, not here.
   - Any warp of YUV planes fills its border by replication, never with 0. U and V at 0 are green: C20 v30 showed green
     lines on the left edge of the bridge (up to 17 percent of the edge pixels; the editor saw them). Fixed in v31. After
     every warp, count edge pixels with U and V both under 100: the original clip has none.
+
+## ref_crops.py: every setup's background out of one or two wides
+- Setups file: "masters": {"N": {"cam", "aim", "lens", "size", "hide"}}, one wide per direction the scene looks in; the best
+  camera is one the scene has already (the widest setup, moved back). `blender_set.py blocking/<Lxx>_setups.json --quick
+  --only <any setup>` renders their empty views, one Seedream edit each makes them photoreal (R10), then add "image" and
+  run `ref_crops.py blocking/<Lxx>_setups.json` (8 s for 21 setups): locations/<Lxx>_set_<setup>.png, the JPG for the clip
+  and tmp/<Lxx>_plates.jpg, every Blender view beside its crop.
+- It fits edges, not the picture: when the photo has moved something (Seedream set the garden gate 2 m further right on
+  C20_NEIGHBOUR_EN L04), the crop is where the set has it. So look at the sheet. "loose fit" comes mostly from close singles,
+  where near and far things shift against each other: compare what is right behind the head, and place it by hand with
+  "master" and "crop" on the setup when it is off (C20: 7 of 21 were placed by hand).
+- A thing whose build matters is modelled with its real parts for the wide: with plain slabs for a step-ladder the photo
+  gets an invented one, with side rails, treads and rear legs in the blockout it stood right on the first try.
+- A still with people (a group photo) is its own order: the wide's crop as the place, each person's sheet, "exactly five
+  people" and each one's place. The place then matches the shots around it (20.89 credits with 8 references).
 
 ## people_check.py: a person in a shot who should not be there
 - `scripts/people_check.py <clip>` runs by itself at the end of finish_wan.sh; `--edl <edl.json>` checks every shot of a cut

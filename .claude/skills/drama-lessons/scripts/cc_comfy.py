@@ -103,10 +103,21 @@ def wan_params(body):
     return (par.get("duration"), str(par.get("resolution", "")).lower()) if par else None
 
 
+def images(body):
+    """the reference images of a still's body"""
+    x = body.get("image") or []; return x if isinstance(x, list) else [x]
+
+
 def price(model, body):
     wp = wan_params(body)
     if wp and model in OWN_PER_SECOND and wp[1] in OWN_PER_SECOND[model] and wp[0]:
         lo, hi = OWN_PER_SECOND[model][wp[1]]; return lo * wp[0], hi * wp[0]
+    # Seedream 5.5 as billed (C20_NEIGHBOUR_EN, 82 stills, December 2026): 0.035 USD up to about 4.2 megapixels, 0.079 at 8.3 (3840x2160,
+    # 2880x2880), and 0.008 for each reference image. The router's list knows one price for all of them; in between: both ends are shown.
+    size = re.fullmatch(r"(\d+)x(\d+)", str(body.get("size", "")))
+    if "seedream-5-5" in model and size:
+        mp = int(size[1]) * int(size[2]) / 1e6; refs = 0.008 * len(images(body))
+        return (0.035 if mp < 8 else 0.079) + refs, (0.035 if mp <= 4.3 else 0.079) + refs
     cfg = json.load(open(ROUTER_CFG)); p = cfg.get("prices_usd", {}).get(PRICE_ID.get(model, ""), {})
     if "duration" in body and body.get("resolution") in p:
         lo, hi = p[body["resolution"]]["per_second"]; return lo * body["duration"], hi * body["duration"]
@@ -246,9 +257,11 @@ def main():
         else:
             audio = sum(1 for c in body.get("content", []) if c.get("type") == "audio_url"); img = sum(1 for c in body.get("content", []) if c.get("type") == "image_url")
             res, dur, snd = body.get("resolution", ""), body.get("duration", ""), body.get("generate_audio")
+            if body.get("size"):      # a still
+                print(f"{j['clip']:<22} {j['model']:<30} {body['size']}  refs {len(images(body))} img  ${pr[0]:.3f}" + (f" to ${pr[1]:.3f}" if pr[1] - pr[0] > 1e-6 else "")); continue
         print(f"{j['clip']:<12} {j['model']:<42} {res} {dur} s  refs {img} img + {audio} audio  sound {'on' if snd else 'off'}  ${pr[0]:.2f}-${pr[1]:.2f}")
     so_far = spent(project); budget = json.load(open("project.json")).get("budget_per_project_usd", 50)
-    print(f"Total: ${total_lo:.2f}-${total_hi:.2f}\nProject so far: ${so_far:.2f} of ${budget}")
+    print(f"Total: ${total_lo:.3f}-${total_hi:.3f} (at the 211 credits to the dollar of December 2026: {total_lo * 211:.2f}-{total_hi * 211:.2f} credits)\nProject so far: ${so_far:.2f} of ${budget}")
     if cmd == "estimate":
         return
     if "--approved" not in flags:

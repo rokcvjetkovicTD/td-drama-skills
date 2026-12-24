@@ -18,7 +18,7 @@ Line spans come from plan.json (locations[].clips[] first/last) and lines.json. 
 NATURAL OK, or LISTEN with the flagged lines, which the editor hears side by side with the take before anything is paid.
 Needs praat-parselmouth (scripts/setup.sh) and faster-whisper.
 """
-import difflib, json, subprocess, sys
+import difflib, json, os, re, subprocess, sys
 import numpy as np
 
 if len(sys.argv) < 3:
@@ -43,12 +43,27 @@ def pcm(path, a=None, b=None):
                                       "-f", "f32le", "-"], capture_output=True).stdout, np.float32).astype(np.float64)
     return y if a is None else y[int(a * SR):int(b * SR)]
 
-def norm(t):
-    return " ".join(w.strip(".,!?;:\"'").lower() for w in t.replace("-", " ").split())
+# the ad's language (project.json "lang", as the team's tools read it): with the English model a German clip was
+# transcribed as noise and every line came back "not found" (C20_OMA_DE S03, S04, 2026-12-24)
+try:
+    LANG = (os.environ.get("DRAMA_LANG") or json.load(open("project.json")).get("lang") or "en").lower()
+except Exception:
+    LANG = "en"
 
-model = WhisperModel("small.en", device="cpu", compute_type="int8")
+def _num(m):
+    try:
+        from num2words import num2words
+        return num2words(int(m.group()), lang=LANG)
+    except Exception:
+        return m.group()
+
+def norm(t):
+    t = re.sub(r"\d+", _num, t)            # "30 Jahre" and "Dreißig Jahre" are the same words
+    return " ".join(w.strip(".,!?;:\"'„“”…").lower() for w in t.replace("-", " ").split())
+
+model = WhisperModel("small.en" if LANG == "en" else "small", device="cpu", compute_type="int8")
 def words(path):
-    segs, _ = model.transcribe(path, word_timestamps=True, language="en")
+    segs, _ = model.transcribe(path, word_timestamps=True, language=LANG)
     return [(w.start, w.end, norm(w.word)) for s in segs for w in s.words if norm(w.word)]
 
 def find(ws, text):

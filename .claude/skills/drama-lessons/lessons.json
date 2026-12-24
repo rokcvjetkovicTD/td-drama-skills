@@ -1,5 +1,5 @@
 {
- "next_id": 588,
+ "next_id": 591,
  "lessons": [
   {
    "id": 1,
@@ -13992,9 +13992,10 @@
    "rule": "For the plate behind a close single, generate only the wide setups' stills and cut each close plate from one of them: a 9:16 crop around what stands behind the person in the setup's Blender view, scaled up two times and softened (gblur about 2.5) for the 85 mm look. Seedream turned the tight 85 mm blockouts, which show mostly a flat wall or a doorway, into medium-wide views of the room anyway, so a separate paid still per close setup buys nothing a crop does not give.",
    "why": "Each close still costs 10.76 credits and came back as a wide; the crop is free, matches the Blender view and is already soft (L524 allows a crop only behind a close single, never for a wide setup with people at different depths).",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_GIFTTAG_EN"
+    "C20_GIFTTAG_EN",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-22",
    "evidence": [
@@ -14007,6 +14008,11 @@
      "date": "2026-12-22",
      "ad": "",
      "text": "editor: Editor 2026-12-22: 'Potrdi hodnik' on the corridor L06, whose close plates B, C and D were crops of the wider stills (C20_GIFTTAG_EN)."
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN L04 (2026-12-24): two wide stills (20.05 credits each) and one group photo gave all 21 backgrounds of the Christmas Eve scene as free crops, wides included, in place of eight planned stills; the crops are now fitted on the Blender set by ref_crops.py"
     }
    ]
   },
@@ -14720,10 +14726,11 @@
    "stage": "locations",
    "rule": "A second view of an approved room is not made from its blockout again: Seedream re-invents the fixtures although the master is passed as the look image. For another hour in the same room, relight the approved view with an edit ('Keep everything exactly the same. Change ONE thing only: the light ...'). For another direction, take a crop of the 4K master first; buy a new view only for a wall the master does not show, name every fixture of that wall by its place, and compare it with the master object by object before any clip uses it.",
    "why": "Every clip of a place passes these stills, so a sink or a door that moves between two stills moves between two scenes; a relight edit and a crop cannot move anything.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_OMA_DE"
+    "C20_OMA_DE",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-24",
    "evidence": [
@@ -14731,6 +14738,11 @@
      "date": "2026-12-24",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE, 2026-12-24: of 8 views made from blockouts with the master as image 2, three moved fixtures: the kitchen three weeks later got a sink in the far run and the hob beside the fridge (master: sink under the window, hob in the middle); the view behind the table got a door and a second hob and kettle on the window wall; the gym's view of the visitor's place was drawn from behind the chair with the window behind the trainer. The two views that were edits or crops of the master (the pantry door ajar, the hallway wall) kept everything."
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN L04 (2026-12-24): every view of the green and of the red-door side is a crop of the wide looking that way; house, wall lights, tree and ladder are the same in all of them"
     }
    ]
   },
@@ -14763,7 +14775,7 @@
    "stage": "workflow",
    "rule": "When the editor asks to be shown the spot before a sound is removed, change nothing yet and send a clip of a few seconds: first the place as it is, then the same picture with only the found sound, louder, a red frame while it sounds and the cut's own time on top. Name the start and end to a tenth of a second and what the sound is.",
    "why": "The editor and the measurement can mean two different sounds; a wrong removal takes something that belongs there.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_LEITER_DE"
@@ -14774,6 +14786,11 @@
      "date": "2026-12-24",
      "ad": "C20_LEITER_DE",
      "text": "C20 v39: 'Preden ga odstraniš, mi potrdi, da si našel točno tisti del'; the clip of 5:26-5:32 was answered with 'Pravi del, odstrani'."
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "",
+     "text": "retired: merged into process.md 8 (Repairs: sound and patch shots)"
     }
    ]
   },
@@ -15102,6 +15119,63 @@
   },
   {
    "id": 586,
+   "stage": "workflow",
+   "rule": "Read the task again (td_task: rejectReason, lastRejected and the PO rules' version) at the start of every round of fixes after a rejection and once more before the final version goes out; check the new file against the reason that stands there then, and tell the editor when it has changed.",
+   "why": "The reviewer can narrow or change the reason while the fixes are being made, and the review rules change within days: work, money or a yes can then rest on an old list.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_LEITER_DE",
+     "text": "C20_LEITER_DE: the rejection of 2026-12-22 named five points; on 2026-12-23 09:22 UTC it was replaced by one (Thomas's cut sentence, 'No new generation. Nothing else to change'), 16 minutes after the last new shot was made, and it was read only on 2026-12-24; the PO rules went from version 7 to 24 in the same two days."
+    }
+   ]
+  },
+  {
+   "id": 587,
+   "stage": "prompts",
+   "rule": "On HappyWan a line ends where its storyboard row ends, so the cut can land on the last word. In every row with a line, write the end of the line as a timed state ('By 11.60 he has finished; from 11.60 to 13.10 his lips are closed, his jaw set'), leave 1.4 s between the planned last word and the cut for the clip's first speaker and 2 s for a second speaker, cut the pauses inside a line to about 0.3 s in Audio 1 (they come out at about 0.8 s), and write states, not a list of silent actions, before a second speaker's line: each written action is played out before he speaks.",
+   "why": "With 1 s after each line and four silent actions before the second speaker's line, two of three lines ended exactly on their cuts and one came 1.8 s late; with the timed end state and the longer room every line ended 0.3 to 0.75 s before its cut.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE S03_t1 against S04_t1, 2026-12-24 (the same hallway, the same sheets, voice samples for every speaker): S03 lines ended at 5.25 / 10.67 / 19.03 s with cuts at 5.67 / 10.67 / 19.04 s; S04 lines ended at 6.4 / 12.4 s with cuts at 6.67 / 13.17 s and the last line 2.1 s before the end of the clip; speech_natural tempo x0.96 to x1.12 in both."
+    }
+   ]
+  },
+  {
+   "id": 588,
+   "stage": "locations",
+   "rule": "Before a still with people is approved, look enlarged at what sits exactly behind each head: a thing of the background that touches the hair is read as worn (a tree's red bow became a hair bow, lights a tiara, a branch antlers). Move the person or the thing in the set first; on a finished still take it out with a local fix that copies the same background next to it, and check the hair line enlarged.",
+   "why": "The viewer reads the outline of the head as one shape; the fault is invisible in the thumbnail and would go into every clip that takes the still as its reference.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN L04 group photo (2026-12-24): a red ribbon bow of the Christmas tree sat behind Emma's head and looked like a hair bow; taken out for free from 0.15 percent of the picture"
+    }
+   ]
+  },
+  {
+   "id": 589,
    "stage": "qa",
    "rule": "Before a pilot is shown, set the person beside frames of the approved scene the story comes from (same evening, same look), all cropped to the same face size with the neck and the shoulders in the crop, and compare the neck, the jaw and the light on the skin. Measuring the face alone passes a clip in which she looks heavier than an hour before.",
    "why": "The viewer compares her with the shot before; a look that jumps back spoils the story, and the pilot sets the look of every clip after it.",
@@ -15120,7 +15194,7 @@
    ]
   },
   {
-   "id": 587,
+   "id": 590,
    "stage": "prompts",
    "rule": "A close shot of a woman who must look good (on her way or after) is lit 2:1, bright and soft, the key high and in front, also at night, and she stands tall with her head up ('when she looks down, only her eyes go down'). Light 'from the lamps above her' at 3:1 and a lowered head put a shadow under her chin and make her neck look fuller. Attach a clean frame of her from the approved scene of the same evening, close and head and shoulders.",
    "why": "The same sheet and the same words for her build gave a slim neck at the dinner (2:1) and a full one in the kitchen (3:1 from above).",
