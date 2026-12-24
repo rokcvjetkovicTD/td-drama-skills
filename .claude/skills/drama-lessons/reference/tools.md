@@ -148,6 +148,12 @@ Rules live in SKILL.md, not here.
   break after its first syllable as in the take, came back from the isolation as 'binden nehmen' for two of three
   Whisper models; `finish_wan.sh S08 raw/S08_t1.mp4 18 19 full -- --raw 3.40-4.80` gave SPEECH OK. Check a REAL ERROR
   of the final speech check on the raw clip first: when the raw is clean, the fault came from the cleaning
+- A BLURRED flag on a word the recogniser can spell two ways ('und' or 'Und' after a sentence pause, 'morgen' or
+  'Morgen') can be a false alarm: its score is split between the two spellings, in the cleaned take too. Compare the
+  word's score in the take (takes/lines/<nnn>_<Name>.wav), the raw clip and the finished clip, and ask the large-v3
+  model: the same low score in all three and a clear word for large-v3 mean nothing is blurred, and `--raw` changes
+  nothing (C20_OMA_DE S17: 'und' 0.14, 0.89, 0.12 and 'Morgen' 0.62, 0.44, 0.53 with medium; 0.97 and 0.94 in the
+  finished clip with large-v3)
 - The service refuses sound under 4.6 s (HTTP 400 audio_too_short): voice_iso.py now sends a short clip with silence behind it
   and cuts the answer back to the clip (C20_NEIGHBOUR_EN S29pW, 4.05 s)
 - voice_iso.py caches the isolation per clip by a hash of the clip's sound, so a second finish costs nothing. After
