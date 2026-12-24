@@ -80,7 +80,20 @@ Rules live in SKILL.md, not here.
 - A word that stands alone after half a second of silence ('... Christmas, | and | he gave it') was swallowed by the model; in
   the recording where it follows at once Whisper is sure of it (0.85 against 0.55). Compare that number between recordings.
 - Before the price: join the clip's guide lines as the model gets them (pauses shortened to 0.6 s) into one mp3 and send it.
+- About one single-line eleven_v3 take in four ends inside its last sound (the file stops while the last vowel or nasal is still at speech level:
+  12 of 40 takes on C20_DUBAI_DE, 2026-12-24), so line_edges.py flags the cleaned line although every word is there. A raised-cosine fade over
+  the last 130 ms plus 50 ms of silence gives the word a natural release and passes the check (70 ms did not); keep the unfaded file aside and
+  transcribe the last word again. Tags did not change a voice's speed: three recordings of a 16-word line ran 6.2 to 6.6 s of speech.
+- Voice isolation bills a sound under 4.6 s as the 5.3 s it is padded to: clean the short takes of one speaker in one file (the takes in a
+  row with 0.6 s of silence between them, cut apart again by their known offsets) and pay for the real seconds (C20_DUBAI_DE: 16 takes, 64.6 s).
   A measurement cannot hear; the editor can, before anything is paid.
+
+## previs.py: the moving storyboard
+- Since 2026-12-24 it seats everyone the setups file marks "sitting" (0.40 m lower, as blender_set.py builds them): before, every mannequin
+  stood, and at a dinner table the close setups showed a torso or a frame filled by the foreground person's back (C20_DUBAI_DE L01). A "z"
+  in a position still wins.
+- A line that runs on over the next shot is split at a pause into two entries of the same file ("from", "to"), one per row. Footage that
+  already exists (the body of an intros-only iteration) is joined after the storyboard with ffmpeg concat at 540x960, 24 fps, 48 kHz.
 
 ## cc_comfy.py and Command Center jobs
 - Read the house script's usage by running it without arguments (python3 comfy.py), never with cat or sed: the file carries
@@ -126,6 +139,9 @@ Rules live in SKILL.md, not here.
 - `comfy.py --dialogue` refuses a line whose file is longer than its end minus its start ('The line by X at 4.3s
   overruns its shot'): set end = start + the file's length rounded up, plus 0.01 s; rounding to the nearest 0.01 s
   can leave it a few samples short (C20_NEIGHBOUR_EN S18, 2026-12-21)
+- kit_check.py reads a job's files from the folder it is run in, the kit from its own folder: write refs and audio relative to
+  comfy-<task>/ ("../tmp/refs_jpg/...") and run `cd comfy-<task> && python3 <scripts>/kit_check.py jobs_<clip>.json`; run from the ad folder
+  it answers 'refs are at most 10 image files that are there' (C20_DUBAI_DE, 2026-12-24).
 - Before a price goes to the editor: `kit_check.py comfy-<task>/jobs_<clip>.json ...` asks the task's own kit whether it takes
   each job (free, nothing is sent). One refused job stops the whole batch, and the words of a spoken line count: "three free
   gifts" without our three gifts among the images was refused after 14 clips had been priced and approved
@@ -315,6 +331,13 @@ Rules live in SKILL.md, not here.
 - `scripts/voice_tone.py --takes` (guide takes) or `--clips <ids>` prints every voice's bands and names a MUFFLED one, 8 dB
   or more under the others at 3.5 to 9 kHz; preflight.py runs it on the clip's speakers (WARN tone). HappyWan keeps the
   tone of Audio 1 within 1 to 3 dB up to 6 kHz and is darker above it.
+- `scripts/voice_score.py <clip> [<clip> ...]` scores how good the voice sounds at every stage (guide, Wan raw, isolated,
+  finished, restored) with two public listening models at one loudness, about 4 s per stage after the start; WARN under
+  7.0 and where a step of ours lowered it. `--files <name>=<file>@<from>-<to>` for a cut or a reference drama. First run
+  416 MB from huggingface.co. Restarting many downloads there is refused for a minute (rate limit): it tries again.
+- `scripts/voice_restore.py <clip>` writes tmp/voice_new/<clip>.wav, the restored voice (process.md 7, Voice chain), and
+  prints LOST and LAG where a laugh, a last consonant or the timing did not come through. First run 1 GB. Model: Sidon
+  v0.1 (MIT licence). The NISQA quality models are for non-commercial use only: not for our ads.
 - `scripts/clear_voice.py <clip> [<spec.json>]` repairs a muffled clip from its own voice, free, about 40 s: an equaliser,
   a shelf per phrase, and the band over 5.6 kHz written new by an open speech super-resolution model (fetched once,
   440 MB), because above about 7 kHz a muffled voice holds only codec hiss and an equaliser alone lifts that. Then
