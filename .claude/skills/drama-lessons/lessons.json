@@ -1,5 +1,5 @@
 {
- "next_id": 593,
+ "next_id": 597,
  "lessons": [
   {
    "id": 1,
@@ -14221,9 +14221,9 @@
   {
    "id": 543,
    "stage": "workflow",
-   "rule": "A task that reuses an existing video (an intros-only iteration of a live ad) gets a body check at stage 0, before any planning: td_task carries only the Atria reference, so find the old final on the shared drive (search the title for '<pack>_S<n>'; folder [creative] Packs Coffee 2.0 / Pack <n> / <market>), check that it exists in the task's market language and whether its captions are burned in, and tell the editor what is missing.",
+   "rule": "A task that reuses an existing video (an intros-only iteration of a live ad) gets a body check at stage 0, before any planning: td_task carries only the Atria reference, so find the old final on the shared drive (search the title for '<pack>_S<n>'; folder [creative] Packs Coffee 2.0 / Pack <n> / <market>), check that it exists in the task's market language and whether its captions are burned in, and tell the editor what is missing. When the body exists only in another market's language, that market is made first (td_aicc_market on the same task gives its text and file names) and the task's own market gets its own decision, because its speaking shots would all have to be made again.",
    "why": "New intros would be planned and paid for a body that cannot be joined: a body spoken in another language, or with another language's captions burned in, is not reusable for the market.",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 1,
    "ads": [
     "C20_DUBAI_EN"
@@ -14234,7 +14234,15 @@
      "date": "2026-12-22",
      "ad": "C20_DUBAI_EN",
      "text": "C20_DUBAI_EN stage 0, 2026-12-22: t_nico2qwf (UK, three new intros for the live P24.5 S6). The only finals of P24.5 S6 are DE and NL (shared drive, uploaded 2026-10-31 by another editor; Pack 24.5 has no UK folder); the Atria reference is the DE master with burned German captions. Editor: 'gledam po CC in ne vidim ne videa ne linka do drive'."
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "",
+     "text": "editor: Editor 2026-12-24, C20_DUBAI_DE: 'torej menjamo introte prvo za DE market in potem bomo de lokalizirali v UK, najbolj smiselno jeres?', then 'začni z DE introti, like vzemi iz masterja'. td_aicc_market t_nico2qwf DE gave the German intros and the DE file names at once."
     }
+   ],
+   "history": [
+    "A task that reuses an existing video (an intros-only iteration of a live ad) gets a body check at stage 0, before any planning: td_task carries only the Atria reference, so find the old final on the shared drive (search the title for '<pack>_S<n>'; folder [creative] Packs Coffee 2.0 / Pack <n> / <market>), check that it exists in the task's market language and whether its captions are burned in, and tell the editor what is missing."
    ]
   },
   {
@@ -15248,6 +15256,82 @@
   },
   {
    "id": 592,
+   "stage": "prompts",
+   "rule": "A medium shot comes back from HappyWan with the head about ten points higher than the Blender view planned: write the full HEADROOM block in every medium shot too ('the top quarter of the frame shows only the background ... the eyes sit a little above the middle of the frame height'), because 'the top fifth' and 'a third of the frame height' leave the eyes on the 1:1 line; then measure with face_height.py",
+   "why": "S32e's walking reveal was planned with the eyes at 35 percent and came back at 21 to 26.5 (median 24.6, 1:1 starts at 21.9); the same person framing with the full block (S26, S27 of the same ad) gave 25 to 30 percent",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S32e pilot against S26 F and S27 F, measured 2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": 593,
+   "stage": "prompts",
+   "rule": "Never compare someone in PERFORMANCE with another person ('hurries like a boy', 'like a man directing his own film'): anyone the prompt names can appear in the frame; say how the body moves instead ('hurries back, light on his feet')",
+   "why": "the model draws the people and roles it reads, wherever they stand in the prompt",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN L04 prompts, found in review before the order, 2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": 594,
+   "stage": "prompts",
+   "rule": "A hit that is not a planned tear peak may still end with wet, red-rimmed eyes and a crumpling face when the take's tags carry it (voice shaking, hurt) and the moment is a real betrayal: shown the clip with the wet eyes named and a redo priced, the editor kept it. Name it and offer the redo; do not regenerate it unasked, and keep running tears for the planned peak, which must then go one step further (a tear that falls).",
+   "why": "R21 keeps tears for the one or two peaks; the first close shot of the lead at the betrayal came out tearful without a tear written, and the question was whether that spends the peak.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE S04_t1, 2026-12-24: Maria over Thomas's shoulder on 'Dreißig Jahre, Thomas. Dreißig Jahre.' (line 11, not in tear_peaks 20 and 61): wet red eyes, no tear running; the prompt wrote 'her face falls, she blinks fast, her pressed lips quiver and she swallows hard ... her chin trembling once'. Editor: 'S04 ostane'."
+    }
+   ]
+  },
+  {
+   "id": 595,
+   "stage": "reference",
+   "rule": "At stage 1 quote to the editor, side by side, every place where the brief's picture instruction for the intro shows more than the script's own stage direction (here: the instruction says the mistress 'kisses' him against the wall and 'like the reference', the script only that she has him 'pressed against the wall'), and say which of the two the plan follows.",
+   "why": "The editor asked at stage 6, with five clips made, whether the CS really meant the kiss to be seen; the answer had to be dug out of the task's instruction field.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE, 2026-12-24: task field instructions.intro_1_instruction against the INTRO 1 stage direction of the script; the reference opens on 11.7 s of the kiss; the editor's answer after seeing both quotes: 'Poljub ostane'."
+    }
+   ]
+  },
+  {
+   "id": 596,
    "stage": "qa",
    "rule": "Judge the lip-sync of a short line by its closed sounds, not by a correlation: at every m, b and p the lips must be shut, and lip_closures.py lays all of a clip's closed sounds over each other and gives one lag for the clip (right HappyWan clips read -46 to -88 ms, the lips a little ahead). The lag lip_offset.py prints for a line under about 4 s is noise.",
    "why": "Loudness and mouth opening repeat with every syllable, so on two or three syllables the correlation locks on the wrong one; a closed lip is one exact moment.",

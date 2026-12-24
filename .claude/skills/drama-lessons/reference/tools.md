@@ -125,6 +125,11 @@ Rules live in SKILL.md, not here.
   nothing is sent or paid). Give the silent clip its own length of digital silence as Audio 1, with "sound": true, and
   say in its DIALOGUE block that @audio1 is silence and everyone keeps their lips closed. Same price; the clip came back
   with closed lips and only its own quiet room sounds, about -43 LUFS (C20_GIFTTAG_EN L05a, 6 s)
+- Another market of the same drama in the same chat: `td_aicc_market` with the drama's task id and the market (curl
+  API, the editor names the market). From then on `td_task` for that task returns that market's translation, file
+  names, csWarnings and creativeRoles (PRED, CS), and every generation on the task counts for that market; the original
+  market switches it back. Keep the first market's td_task answer before switching (C20_DUBAI_DE: t_nico2qwf from UK
+  to DE, 2026-12-24)
 
 ## Higgsfield batches and hf_put.py
 - Long prompts go to Higgsfield without retyping: one requests JSON ({requests:[{index, params}]}) with the exact prompt
@@ -362,6 +367,8 @@ Rules live in SKILL.md, not here.
   fills the band with the frame's top rows, stretched and blurred [L253]
 - Only when the top of the frame is out-of-focus background. In a clip, list the shots in tmp/<clip>_headroom.json and
   finish_wan.sh runs headroom_spans.py; how many px: craft.md 3 [L253]
+- face_height.py <clip or still> [every n frames] [from] [to] prints forehead, eyes and chin of every face in percent of the frame
+  height: compare it with the Blender view's number before deciding whether a shot is too high (C20_NEIGHBOUR_EN S32e, 2026-12-24)
 - Otherwise enlarge that one shot about 12 percent, anchored at the top centre, on the raw file before finishing, then
   crop_check.py 1:1 again (a push-in on a hand-on-middle MS put the eyes at 21 to 22 percent) [L343]
 
@@ -451,6 +458,11 @@ Rules live in SKILL.md, not here.
   picture, no Audio 1, a person of the clip's rows without a sheet, a wrong length); before that it stopped on
   Seedance's 'content'. A clip of a parallel batch still gets the R23 warning (no last frame of the clip before
   exists yet): say so and attach the stills of its own setups.
+- preflight.py on a coverage clip (plan.json clips[] "coverage": true: one camera, one speaker, cut in the edit): since 2026-12-24
+  it asks only for the sheets of the people in the clip's "states", reads only the lines in its line_times, and leaves out the
+  R23 warning and the reaction after a hit (another clip's shot; the EDL gives it 1.5 to 3 s). Before that 14 clips gave 60
+  false WARNs, and the real ones (a negated action, a wrong word in the states) were lost among them
+- scene_check.py pre: a cut that jumps in time on purpose is written as plan.json states.<clip>.jump = "a minute later, ..."
 - preflight.py's rhythm WARN on a one-take reveal in short lines (R21, L505) stays with that reason, and it counts a
   hit's reaction only by its own words (swallow, jaw clench, looks away, breath catches, eyes shine, a smile breaks,
   laughs...), so write the reaction's actions with those words (C20_GIFTTAG_EN L05, 2026-12-21)
@@ -493,6 +505,9 @@ Rules live in SKILL.md, not here.
 ## people_check.py: a person in a shot who should not be there
 - `scripts/people_check.py <clip>` runs by itself at the end of finish_wan.sh; `--edl <edl.json>` checks every shot of a cut
   made with intercut.py: run it, with flash_check.py, before the editor sees the cut (4 s a clip, 25 s for 28 shots).
+- Until 2026-12-24 it read only rows written `SETUP C:`; rows written `SETUP C, @image2 as the place:` gave 0 shots and a false
+  'PEOPLE CHECK OK'. Now 0 shots is a WARN: an OK is worth nothing before you see how many shots it counted. With no path it
+  takes the raw take in use (plan.json, then progress.json "best", with its _smooth copy)
 - It counts people with an open detector and compares them with "frames" of the shot's SETUP in blocking/. An over-the-shoulder
   shot and a mirror show one person more and are fine; look at tmp/<name>_people.png. On C20_GIFTTAG_EN it flagged 8 of
   42 clips: one real fault (L06d), six shoulders in the foreground, one mirror (2026-12-24).
@@ -751,6 +766,13 @@ Rules live in SKILL.md, not here.
   environment's real key in the header, so the team script needs no edit [L334]
 - The Google Drive connector downloads at most 10 MB, so a winner reference video (50 to 900 MB) cannot be fetched in a
   cloud session: at stage 0 ask the editor to put the 9:16 reference in the chat or the ad folder [L335]
+- A large file the editor uploads in the chat lands under `/mnt/user-data/uploads/<id>/` (read-only): a 131 MB master
+  arrived whole. Compare its byte size with the Drive metadata, decode it once (`ffmpeg -v error -i f -f null -`) and
+  copy it into the ad folder. `td_download_link` does not help for a private Drive file: it returns an address that
+  answers 502 (C20_DUBAI_DE, 2026-12-24)
+- The ad folder in a cloud session: `~/Documents/Oglasi` as a link to `<repo>/Oglasi` (git ignores it) keeps the team's
+  path and lets the editor open every file in the app; it survived a restart of the machine two days later
+  (C20_DUBAI_DE, 2026-12-22 to 24)
 
 ## Captions against the words heard: caps_check.py, caps_patch.py, caps_reburn.py
 - caps_check.py (from the ad folder, after roughcut.py): finds every burned caption in the pixels of each clip (finished
