@@ -26,6 +26,9 @@ tilt_down | pan_left | pan_right | rack_focus; craft.md section 3 maps each to i
 rack_focus, each without commas: "the silver cup on the counter 0.8 m from the camera", "Maria's face 1.6 m behind it"),
 arrangement (single | ots | side | face | depth), over (the person whose shoulder is in the near foreground),
 screen and look (left | right) for a single, sides ({"Name": "left"|"right"}) for several people.
+"line_ok": "<reason>" on a setup where a person changes the screen side on purpose (another partner, in place in the set),
+"eyeline_ok": "<reason>" for the file when two people look the same way on purpose (both at the street): no WARN then.
+With "cam" placed by hand and "positions" (blender_set.py) the width check measures the people from that camera.
 Prints the setup table for blocking/<Lxx>.md section 4, the SETUP lines for FRAMING, the LIGHT line for LOOK and
 WARN lines; writes blocking/<Lxx>_setups.out.json, which preflight.py compares with every clip prompt.
 --sb also prints, per setup, the window.__sb.set({...}) object for a picture in assets/shot_builder.html."""
@@ -154,6 +157,11 @@ def main():
                 W(f"SETUP {k}: over {st['over']}'s shoulder the camera must stand behind them, about {need:.1f} m from {speaker}; {f} mm at {d:.1f} m would stand in front of {st['over']}. Use about {f_need} mm for this {size}, or a looser size")
         # ---- width: do the framed people fit side by side in 9:16? ----
         need = {"side": 0.5 * len(fr) + 0.15 * (len(fr) - 1), "face": 1.6 if len(fr) >= 2 else 0.5}.get(arr, 0.5)
+        ps = {**D.get("positions", {}), **st.get("positions", {})}; ps = [ps[n] for n in fr if ps.get(n)]
+        if st.get("cam") and len(ps) == len(fr) >= 2:   # a camera placed by hand: the people as they stand, from where it stands
+            cx, cy = st["cam"][:2]; ax, ay = st.get("aim", [0, 0])[0] - cx, st.get("aim", [0, 0])[1] - cy; al = math.hypot(ax, ay) or 1
+            edge = max((abs((q["x"] - cx) * ay - (q["y"] - cy) * ax) / al + 0.22) / max(0.1, ((q["x"] - cx) * ax + (q["y"] - cy) * ay) / al) for q in ps)
+            width, need = 2 * math.tan(math.radians(hfov / 2)), 2 * edge * 0.92   # both per metre of distance; a shoulder may touch the edge
         if len(fr) >= 2 and arr in ("side", "face") and need > width:
             fit = next((s for s in ("MWS", "WS") if SIZES[s][0] * ASPECT >= need), "WS")
             W(f"SETUP {k}: {len(fr)} people {('side by side' if arr == 'side' else 'face to face')} need {need:.2f} m of width; a 9:16 {size} is {width:.2f} m wide. Use over-the-shoulder, stagger them in depth, singles, or a {fit}")
@@ -161,7 +169,7 @@ def main():
         sd = dict(st.get("sides", {}))
         if speaker and st.get("screen"): sd[speaker] = st["screen"]
         for n, s in sd.items():
-            if n in sides and sides[n] != s: W(f"SETUP {k}: {n} is screen-{s} here but screen-{sides[n]} in another setup: the camera crossed the line")
+            if n in sides and sides[n] != s and not st.get("line_ok"): W(f"SETUP {k}: {n} is screen-{s} here but screen-{sides[n]} in another setup: the camera crossed the line")
             sides.setdefault(n, s)
         if st.get("screen") and st.get("look") and st["screen"] == st["look"]:
             W(f"SETUP {k}: {speaker} is screen-{st['screen']} and looks screen-{st['look']}, into the near edge (short-sided, cornered); keep only if intended")
@@ -228,7 +236,7 @@ def main():
     for i in range(len(names)):
         for j in range(i + 1, len(names)):
             if single[names[i]] == single[names[j]]:
-                W(f"eyeline: {names[i]} and {names[j]} both look screen-{single[names[i]]} in their singles, so they seem to look past each other; one looks screen-left, the other screen-right")
+                if not D.get("eyeline_ok"): W(f"eyeline: {names[i]} and {names[j]} both look screen-{single[names[i]]} in their singles, so they seem to look past each other; one looks screen-left, the other screen-right")
     out["sides"] = sides
     base = os.path.splitext(src)[0]
     json.dump(out, open(base + ".out.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
