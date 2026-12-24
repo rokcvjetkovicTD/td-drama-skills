@@ -289,7 +289,10 @@ def clip(cid, raw, final=None):
         cont = bool(rows) and bool(re.search(r"opens exactly on", rows[0][3], re.I))
         if first < 1.0 and not cont: W("shot", f"{final}: the first shot runs {first:.2f} s (at least 1 s, or cut it off whole)")
         if last < 1.0: W("shot", f"{final}: the last shot runs {last:.2f} s from {cuts[-1] / fps:.2f} s (at least 1 s, or cut it off whole)")
-    silent = any(c.get("id") == cid and c.get("lines") == [] for c in clip_list(plan())) or bool(rows) and not re.search(r"[\"“]", " ".join(x[3] for x in rows))
+    # a prompt may keep the quoted lines in its DIALOGUE block and out of the rows (the house dialogue block): such a clip
+    # is spoken when plan.json gives it lines (C20_OMA_DE S07 was called silent, 2026-12-24)
+    spoken = any(c.get("id") == cid and (c.get("line_times") or c.get("first")) for l in plan().get("locations", []) for c in l.get("clips", []))
+    silent = any(c.get("id") == cid and c.get("lines") == [] for c in clip_list(plan())) or bool(rows) and not spoken and not re.search(r"[\"“]", " ".join(x[3] for x in rows))
     r = None if silent else subprocess.run([sys.executable, os.path.join(HERE, "speech_natural.py"), cid, raw, final], capture_output=True, text=True)
     out = [x for x in r.stdout.splitlines() if x.strip()] if r else [f"{cid}: silent clip, no speech to check"]
     print("\n".join(out[-12:]))
