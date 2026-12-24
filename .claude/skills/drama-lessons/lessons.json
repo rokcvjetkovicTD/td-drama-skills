@@ -1,5 +1,5 @@
 {
- "next_id": 567,
+ "next_id": 568,
  "lessons": [
   {
    "id": 1,
@@ -14693,6 +14693,25 @@
      "date": "2026-12-23",
      "ad": "C20_LEITER_DE",
      "text": "C20 v39: the unused mirror take Y1_t1 fitted the line and had closed lips, but the editor had rejected it in v14 (blue light, fingers under the eyes); B13's frames after 492 were the shot the patch B13_p2 had replaced."
+    }
+   ]
+  },
+  {
+   "id": 567,
+   "stage": "locations",
+   "rule": "A second view of an approved room is not made from its blockout again: Seedream re-invents the fixtures although the master is passed as the look image. For another hour in the same room, relight the approved view with an edit ('Keep everything exactly the same. Change ONE thing only: the light ...'). For another direction, take a crop of the 4K master first; buy a new view only for a wall the master does not show, name every fixture of that wall by its place, and compare it with the master object by object before any clip uses it.",
+   "why": "Every clip of a place passes these stills, so a sink or a door that moves between two stills moves between two scenes; a relight edit and a crop cannot move anything.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE, 2026-12-24: of 8 views made from blockouts with the master as image 2, three moved fixtures: the kitchen three weeks later got a sink in the far run and the hob beside the fridge (master: sink under the window, hob in the middle); the view behind the table got a door and a second hob and kettle on the window wall; the gym's view of the visitor's place was drawn from behind the chair with the window behind the trainer. The two views that were edits or crops of the master (the pantry door ajar, the hallway wall) kept everything."
     }
    ]
   }
