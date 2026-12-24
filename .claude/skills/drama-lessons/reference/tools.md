@@ -340,6 +340,8 @@ Rules live in SKILL.md, not here.
   fills the band with the frame's top rows, stretched and blurred [L253]
 - Only when the top of the frame is out-of-focus background. In a clip, list the shots in tmp/<clip>_headroom.json and
   finish_wan.sh runs headroom_spans.py; how many px: craft.md 3 [L253]
+- face_height.py <clip or still> [every n frames] [from] [to] prints forehead, eyes and chin of every face in percent of the frame
+  height: compare it with the Blender view's number before deciding whether a shot is too high (C20_NEIGHBOUR_EN S32e, 2026-12-24)
 - Otherwise enlarge that one shot about 12 percent, anchored at the top centre, on the raw file before finishing, then
   crop_check.py 1:1 again (a push-in on a hand-on-middle MS put the eyes at 21 to 22 percent) [L343]
 
@@ -429,6 +431,11 @@ Rules live in SKILL.md, not here.
   picture, no Audio 1, a person of the clip's rows without a sheet, a wrong length); before that it stopped on
   Seedance's 'content'. A clip of a parallel batch still gets the R23 warning (no last frame of the clip before
   exists yet): say so and attach the stills of its own setups.
+- preflight.py on a coverage clip (plan.json clips[] "coverage": true: one camera, one speaker, cut in the edit): since 2026-12-24
+  it asks only for the sheets of the people in the clip's "states", reads only the lines in its line_times, and leaves out the
+  R23 warning and the reaction after a hit (another clip's shot; the EDL gives it 1.5 to 3 s). Before that 14 clips gave 60
+  false WARNs, and the real ones (a negated action, a wrong word in the states) were lost among them
+- scene_check.py pre: a cut that jumps in time on purpose is written as plan.json states.<clip>.jump = "a minute later, ..."
 - preflight.py's rhythm WARN on a one-take reveal in short lines (R21, L505) stays with that reason, and it counts a
   hit's reaction only by its own words (swallow, jaw clench, looks away, breath catches, eyes shine, a smile breaks,
   laughs...), so write the reaction's actions with those words (C20_GIFTTAG_EN L05, 2026-12-21)
@@ -471,6 +478,9 @@ Rules live in SKILL.md, not here.
 ## people_check.py: a person in a shot who should not be there
 - `scripts/people_check.py <clip>` runs by itself at the end of finish_wan.sh; `--edl <edl.json>` checks every shot of a cut
   made with intercut.py: run it, with flash_check.py, before the editor sees the cut (4 s a clip, 25 s for 28 shots).
+- Until 2026-12-24 it read only rows written `SETUP C:`; rows written `SETUP C, @image2 as the place:` gave 0 shots and a false
+  'PEOPLE CHECK OK'. Now 0 shots is a WARN: an OK is worth nothing before you see how many shots it counted. With no path it
+  takes the raw take in use (plan.json, then progress.json "best", with its _smooth copy)
 - It counts people with an open detector and compares them with "frames" of the shot's SETUP in blocking/. An over-the-shoulder
   shot and a mirror show one person more and are fine; look at tmp/<name>_people.png. On C20_GIFTTAG_EN it flagged 8 of
   42 clips: one real fault (L06d), six shoulders in the foreground, one mirror (2026-12-24).

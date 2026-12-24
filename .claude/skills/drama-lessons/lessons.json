@@ -1,5 +1,5 @@
 {
- "next_id": 589,
+ "next_id": 591,
  "lessons": [
   {
    "id": 1,
@@ -15161,6 +15161,44 @@
      "date": "2026-12-24",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN L04 group photo (2026-12-24): a red ribbon bow of the Christmas tree sat behind Emma's head and looked like a hair bow; taken out for free from 0.15 percent of the picture"
+    }
+   ]
+  },
+  {
+   "id": 589,
+   "stage": "prompts",
+   "rule": "A medium shot comes back from HappyWan with the head about ten points higher than the Blender view planned: write the full HEADROOM block in every medium shot too ('the top quarter of the frame shows only the background ... the eyes sit a little above the middle of the frame height'), because 'the top fifth' and 'a third of the frame height' leave the eyes on the 1:1 line; then measure with face_height.py",
+   "why": "S32e's walking reveal was planned with the eyes at 35 percent and came back at 21 to 26.5 (median 24.6, 1:1 starts at 21.9); the same person framing with the full block (S26, S27 of the same ad) gave 25 to 30 percent",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S32e pilot against S26 F and S27 F, measured 2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": 590,
+   "stage": "prompts",
+   "rule": "Never compare someone in PERFORMANCE with another person ('hurries like a boy', 'like a man directing his own film'): anyone the prompt names can appear in the frame; say how the body moves instead ('hurries back, light on his feet')",
+   "why": "the model draws the people and roles it reads, wherever they stand in the prompt",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN L04 prompts, found in review before the order, 2026-12-24"
     }
    ]
   }

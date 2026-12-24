@@ -51,6 +51,12 @@ if "first" not in clip or "last" not in clip:   # a silent montage or cutaway wi
     clip = dict(clip, first=1, last=0)
 warn = []
 W = lambda kind, msg: warn.append(f"WARN {kind:7s} {msg}")
+# a coverage clip (plan.json clips[].coverage: one camera, one speaker, cut together in the edit, L574): its people are those of its states, its lines those of line_times,
+# and its neighbours in the list are not its neighbours in the film (C20_NEIGHBOUR_EN L04: 60 false WARNs on 14 clips hid the real ones, 2026-12-24)
+COV = bool(next((c.get("coverage") for c in plan.get("clips", []) if c.get("id") == cid), None))
+_st = plan.get("states", {}).get(cid, {}); HERE = {n for part in ("start", "end") for n in _st.get(part, {})} if COV and _st else None
+LINES = sorted(int(k) for k in clip.get("line_times", {})) if COV and clip.get("line_times") else list(range(clip["first"], clip["last"] + 1))
+if COV and not clip.get("line_times"): LINES = []
 
 # ---- timing ------------------------------------------------------------------------------------
 rows = [(float(a), float(b), t) for a, b, t in re.findall(r"^(\d\d\.\d\d)-(\d\d\.\d\d) \|(.*)$", P, re.M)]
@@ -77,7 +83,7 @@ LEARNED = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__))
 pairs = {"mir": "mich", "mich": "mir", "dir": "dich", "dich": "dir"}
 dlg = P.split("DIALOGUE AND LIP-SYNC")[1].split("PERFORMANCE:")[0].lower() if "DIALOGUE AND LIP-SYNC" in P else ""
 cands = []   # (priority, line, word, why); 1 = seen failing before, 2 = pronoun pair, 3 = merge risk, 4 = long word
-for n in range(clip["first"], clip["last"] + 1):
+for n in LINES:
     text = L[str(n)]["text"]; low = text.lower()
     for k, v in LEARNED.items():
         if k.startswith("_"): continue
@@ -157,10 +163,11 @@ if body and os.path.exists(body):
         if not b.get("sound") or not b.get("audio"): W("refs", "a HappyWan job needs sound on and Audio 1 (a silent clip: its length of silence)")
     ids_here = [c["id"] for c in loc["clips"]]
     prev = ids_here[ids_here.index(cid) - 1] if cid in ids_here and ids_here.index(cid) > 0 else None
-    if prev and not any(prev in u or "lastframe" in u.lower() for u in urls):
+    if prev and not COV and not any(prev in u or "lastframe" in u.lower() for u in urls):
         W("refs", f"{cid} follows {prev} at {loc['id']}: pass the end of {prev} (its last frame, each person's latest angle), not an older frame or the still alone (R23)")
     for name in loc.get("cast", {}):
         if house and not any(re.search(rf"\b{re.escape(name)}\b", r[2]) for r in rows): continue      # not in this clip's rows
+        if HERE is not None and name not in HERE: continue                                              # not in this coverage clip
         if not any(name in u for u in urls): W("refs", f"{name} is in the cast of {loc['id']} but no sheet of {name} is passed")
     if b.get("duration") != clip.get("duration"): W("refs", f"body duration {b.get('duration')} != clip duration {clip.get('duration')}")
     if len(urls) > 10: W("refs", f"{len(urls)} reference images; at most 10 per job (router_generation.md): drop the least needed crop or prop")
@@ -168,15 +175,15 @@ if body and os.path.exists(body):
     if used_img and max(used_img) > len(urls): W("refs", f"the prompt names @image{max(used_img)} but the body passes only {len(urls)} image(s)")
 
 # ---- VO ----------------------------------------------------------------------------------------
-if any("VO" in L[str(n)]["label"] for n in range(clip["first"], clip["last"] + 1)) and "does NOT move" not in P:
+if any("VO" in L[str(n)]["label"] for n in LINES) and "does NOT move" not in P:
     W("VO", "this clip has a voice-over line but no 'is on screen but does NOT move her mouth' sentence")
 
 # ---- rules -------------------------------------------------------------------------------------
-for sec in ["DURATION:", "FORMAT:", "REFERENCES:", "CHARACTERS AND FIXED POSITIONS:", "LOOK:", "FRAMING:", "DIALOGUE AND LIP-SYNC (STRICT):", "PERFORMANCE:", "STORYBOARD", "RULES:", "FINAL INSTRUCTION:"]:
+for sec in ["DURATION:", "FORMAT:", "REFERENCES:", "CHARACTERS AND FIXED POSITIONS:", "LOOK:", "FRAMING:"] + (["DIALOGUE AND LIP-SYNC (STRICT):"] if LINES or not COV else []) + [ "PERFORMANCE:", "STORYBOARD", "RULES:", "FINAL INSTRUCTION:"]:
     if sec not in P: W("rules", f"template section missing: {sec}")
 for bad in ["safe zone", "square", "1:1", "centre square"]:
     if bad in P.lower(): W("rules", f"forbidden framing word in the prompt: '{bad}'")
-for need, label in [("camera does not cut on its own", "no-extra-cuts rule"), ("Objects have weight", "physics line"), ("frame holds only", "frame-only line"), ("one light source", "single light source")]:
+for need, label in [("camera never cuts" if "one continuous take" in P.lower() and "camera never cuts" in P.lower() else "camera does not cut on its own", "no-extra-cuts rule"), ("Objects have weight", "physics line"), ("frame holds only", "frame-only line"), ("one light source", "single light source")]:
     if need.lower() not in P.lower(): W("rules", f"toolbox line missing: {label}")
 
 # ---- policy (team onboarding, reference/product_and_policy.md) ------------------------------------
@@ -314,7 +321,7 @@ for sent in re.split(r"(?<=[.;|])\s+|\n", perf_q):
     if re.search(TEAR, sent):
         for m_ in sorted(x for x in males if x and re.search(rf"\b{re.escape(x.lower())}\b", sent)):
             W("emotion", f"{m_} cries in this clip: a man almost never cries; his hurt shows in the jaw, the eyes and the voice (R21, L490), at a tear peak only with the editor's yes")
-hits_here = [h for h in plan.get("hits", []) if clip["first"] <= int(h) <= clip["last"]]
+hits_here = [h for h in plan.get("hits", []) if int(h) in LINES]
 CUES = r"tear|eyes fill|glisten|wet eyes|chin trembl|quiver|swallow|breath catch|gasp|flinch|face falls|crumple|mouth falls open|freezes|eyes widen|blinks? fast|looks away|hand (?:goes )?to her (?:mouth|chest)|voice (?:breaks|shakes)|jaw clench|nostrils flare|sob|shak|step back|grips|shoulders curl|smile breaks|eyes shine|laughs softly|stands taller|gaze softens|brows lift|corners slightly down|presses her lips|lips press"   # the last four: L514's moved listener, written as states
 for h in hits_here:
     if str(h) not in {str(k) for k in lt}: continue
@@ -322,6 +329,8 @@ for h in hits_here:
     react = [r for r in rows if r[0] >= end - 0.3 and r[0] <= end + 1.0]
     txt = " ".join(r[2] for r in react).lower()
     n_cues = len(set(re.findall(CUES, txt)))
+    if COV and n_cues < 2:   # the answer to the line is another clip's shot: see it in the storyboard and in the EDL, not here
+        print(f"note hit line {h}: coverage clip, its reaction is another clip's shot; the EDL (intercut.py) must give it 1.5 to 3 s"); continue
     if not react:   # a reveal played as one take (R21, L505): the reaction is written inside the take, after the line
         take = next((r for r in rows if r[0] <= end < r[1] and r[1] - end >= 1.5 and re.search(r"\bone (?:continuous |single )?take\b", r[2], re.I)), None)
         if take is not None:
@@ -438,7 +447,8 @@ if cid in order_ids:
     for st_ in plan.get("continuity", []):
         a_ = order_ids.index(st_["from"]) if st_.get("from") in order_ids else 0
         b_ = order_ids.index(st_["until"]) if st_.get("until") in order_ids else len(order_ids) - 1
-        if a_ <= ci <= b_ and st_.get("who", "") in P:
+        who_ = st_.get("who", ""); chars_ = re.findall(r"^- ([A-ZÄÖÜ]+) \(@image", P, re.M)
+        if a_ <= ci <= b_ and who_ in P and (not chars_ or who_.upper() in chars_ or " " in who_):   # named in a line or as someone outside the frame is not on screen
             key = [w for w in re.findall(r"[a-zäöüß]{4,}", st_["text"].lower()) if w not in ("their", "with", "from", "this", "that", "still")]
             if key and not all(k in P.lower() for k in key[:3]):
                 W("contin.", f"{st_['who']}: '{st_['text']}' holds from {st_.get('from', 'the start')} to {st_.get('until', 'the end')} but this prompt does not say it")
