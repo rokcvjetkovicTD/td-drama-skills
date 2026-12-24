@@ -1,5 +1,5 @@
 {
- "next_id": 581,
+ "next_id": 586,
  "lessons": [
   {
    "id": 1,
@@ -14916,7 +14916,7 @@
   {
    "id": 577,
    "stage": "qa",
-   "rule": "HappyWan delivers its clips with one frame a second left out: the step into raw frames 24, 48, 72 ... is double. Where a hand, a head or the camera moves fast at that moment the viewer sees a small jump although there is no cut. Before a final goes out run skip_check.py on the film, smooth the places it lists inside a shot (two frames made anew, tools.md 'Small jumps inside a shot') and only then send it, so the editor does not find them one by one.",
+   "rule": "HappyWan delivers its clips with one frame a second left out: the step into raw frames 24, 48, 72 ... is double (a few clips: every 20). Where a hand, a head or the camera moves at that moment the viewer sees a small jump although there is no cut. Take it out of every raw clip right after the generation and before the cut: skip_smooth.py <raw> (same frames, length and sound), look at its sheet, go on with <raw>_smooth.mp4; before a final goes out run skip_check.py on the film and look at what it still lists.",
    "why": "The file comes like this from the provider (our download does not re-encode), so there is no original to go back to. A measurement over the whole picture misses a jump in one person: points on the person have to be followed.",
    "status": "candidate",
    "seen": 1,
@@ -14930,6 +14930,9 @@
      "ad": "C20_LEITER_DE",
      "text": "C20 v42 7:11.17: Thomas's head moved 5 px instead of 2, his waving hand dropped 175 px in one step (B12_t1 raw 143 to 144); editor: 'zelo majhen ampak opazen preskok v mozu'. In the raw clips nearly all jumps found sit at frames divisible by 24 (B12_t1 and B13_t1 13 of 13); in the film 137 of 155, 48 of them 4 px or more."
     }
+   ],
+   "history": [
+    "HappyWan delivers its clips with one frame a second left out: the step into raw frames 24, 48, 72 ... is double. Where a hand, a head or the camera moves fast at that moment the viewer sees a small jump although there is no cut. Before a final goes out run skip_check.py on the film, smooth the places it lists inside a shot (two frames made anew, tools.md 'Small jumps inside a shot') and only then send it, so the editor does not find them one by one."
    ]
   },
   {
@@ -14954,6 +14957,101 @@
   {
    "id": 579,
    "stage": "scenes",
+   "rule": "Plan the finale as a mirror of the opening: list the lines and actions of the first scene that come back, and give each the setup of its first appearance (same size, same side, same action) with only the one thing changed that the story changed",
+   "why": "the viewer recognises the shot before the words and feels the change without an explanation; with new setups the callback lines stay words only",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN L04 2026-12-24: 'Who is that?', 'Don't move', 'Let me get that' and the ladder of the first 13 s come back at Christmas Eve; plan with the opening's setups, waiting for the editor"
+    }
+   ]
+  },
+  {
+   "id": 580,
+   "stage": "scenes",
+   "rule": "Before the first paid still or clip of a scene, play it as a moving storyboard: every shot at its planned length from its own Blender camera, the walks and hand-overs, the recorded lines (previs.py), and send it to the editor with the plan",
+   "why": "pace, sides, walks and joins show in 90 seconds of mannequins for nothing; the same faults found after the clips cost a regeneration each",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN L04 2026-12-24: the storyboard showed a head turned the wrong way, a walk crossing the frame and a gift box out of frame before any money was spent"
+    }
+   ]
+  },
+  {
+   "id": 581,
+   "stage": "edit",
+   "rule": "After frames are made anew (interpolation, retiming, a smoothed jump), measure how far along the way they stand: follow points through the frames around the place, before and after, and compare the steps with their neighbours. Sharpness, light and a clean look do not show it.",
+   "why": "New frames can look perfect and still stand almost on the old ones: the jump is only softened and the editor sees it again.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v44, 2026-12-24: 354 places made with RIFE looked and measured clean, but the new frames stood at 7 percent of the way instead of 17 (RIFE leaves movements under 6 px almost in place); made again with optical flow for the place and the real frame for the texture: median error .002 of the way."
+    }
+   ]
+  },
+  {
+   "id": 582,
+   "stage": "edit",
+   "rule": "A slow zoom or push-in over a still photo is sampled at fractional places (cv2.warpAffine or a transform with sub-pixel shifts), never as a crop rounded to whole pixels or ffmpeg zoompan at output size: the rounding makes the photo tremble.",
+   "why": "The eye takes a trembling photo for a fault in the film; a frame check for jumps lists it frame after frame.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v43 at 2:00.58 and 2:44.58: both photos shook by up to 0.8 px from frame to frame; sampled anew 0.005 px, sharpness 99 percent (v44, 2026-12-24)."
+    }
+   ]
+  },
+  {
+   "id": 583,
+   "stage": "edit",
+   "rule": "After every splice, retiming or rebuild of a clip compare the raw frame number of every film frame: inside a shot it goes up by one each time, none left out, none shown twice.",
+   "why": "One frame left out and one shown twice a second later keeps the length right, so neither the length nor repeat_check.py reports it, but the picture stumbles twice.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v43: our own rebuild of B06 and B07 had left out 6 frames and shown 6 others twice, and the last frame before the cut at 4:29 stepped back 2.35 px; found only when every jump was listed with its raw frame (v44, 2026-12-24)."
+    }
+   ]
+  },
+  {
+   "id": 584,
+   "stage": "scenes",
    "rule": "Before a long dialogue scene is generated (or generated again), cut it once for free as a rhythm preview: the voices at their scene seconds, every approved shot that stays, and a labelled still for each shot still to be made. Order clips only for the seconds that are missing in it.",
    "why": "It shows the order of the faces, the length and the exact seconds to buy while a change still costs nothing; faults of the kept clips (a piece of the next shot at a cut, a look-alike product at the edge) come out before the money is spent.",
    "status": "candidate",
@@ -14971,7 +15069,7 @@
    ]
   },
   {
-   "id": 580,
+   "id": 585,
    "stage": "edit",
    "rule": "Compare every caption with the faces under it before a cut goes out: under the chin and inside the 1:1 zone, never on the mouth, also of a listener who lowers his head (intercut.py: cap_auto, WARN caption).",
    "why": "In close framing the standard caption height lies on chins and mouths; on a contact sheet of whole shots it is easy to miss.",

@@ -156,7 +156,8 @@ subtitles show the script words, and a remix never takes the reference's people,
 4. **Plan each location before its stills** (stage 2, refined at stage 5 with the clip times). Write
    `blocking/<Lxx>.md` from blocking_template.md, the setups file through shot_spec.py and the Blender set through
    blender_set.py, and fix every WARN (R9, craft.md 3). Give every setup its lens and camera intention from the beat (a
-   locked-off frame unless a move adds meaning), inside the ad's look (R44, R46, craft.md 3). Live adjustments in the editor's open Blender go through the `blender`
+   locked-off frame unless a move adds meaning), inside the ad's look (R44, R46, craft.md 3). Then play the scene once
+   as a moving storyboard with the recorded lines (previs.py, free; process.md 4) and send it to the editor with the plan. Live adjustments in the editor's open Blender go through the `blender`
    plugin and are copied back into the setups file (process.md 4, Live Blender). Then the photoreal master and a still
    for every setup from its Blender view (R10, R23, process.md 3 and 4), and every story element's own reference image
    (R23). Check every still for object sense and logic before approving (R11 to R13).
@@ -173,7 +174,9 @@ subtitles show the script words, and a remix never takes the reference's people,
    every WARN of both or say why it stays, then price (R17). A changed prompt is shown whole, with one line on what
    changed. When a test from `test_bench.py list` fits a clip of this ad, offer it with its price next to the batch
    (R39, process.md 9).
-7. **After every clip** (stage 7). A HappyWan clip is finished with `scripts/finish_wan.sh <clip_id> <raw> <first>
+7. **After every clip** (stage 7). First take the one-frame-a-second jumps out of a HappyWan raw clip (free, under a
+   minute): `scripts/skip_smooth.py <raw> --sheet tmp/<clip_id>_skips.jpg`, look at the sheet and use `<raw>_smooth.mp4`
+   from there on (L577, tools.md "Small jumps inside a shot"). A HappyWan clip is finished with `scripts/finish_wan.sh <clip_id> <raw> <first>
    <last> full` (R45: one voice chain, the end beat kept, the scene's bed on the review copy). It runs the subtitles and
    the voice, 1:1 subtitle, 1:1 face and speech checks (R25) and ends with `scene_check.py clip`: the length, the first
    and the last shot at least 1 s (R41), speech naturalness against the takes, the people in every shot against its SETUP
