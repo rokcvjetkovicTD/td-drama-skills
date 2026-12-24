@@ -17,10 +17,10 @@ Sounds the isolation step muted (words the model invented) stay muted when tmp/i
 The first run fetches the model (1 GB) from huggingface.co into ~/.cache/td_voice; then about 1 s of work per second of sound.
 Prints LOST for a sound of the person (laugh, sob, last consonant) that did not come through and LAG when the timing moved:
 listen there, and keep the isolated voice for that place. How it sounds is the editor's to judge."""
-import glob, json, os, re, subprocess, sys
+import glob, json, os, re, subprocess, sys, warnings
 import numpy as np, soundfile as sf
 from scipy.signal import fftconvolve, firwin2
-HOME = os.path.expanduser("~/.cache/td_voice/sidon"); URL = "https://huggingface.co/sarulab-speech/sidon-v0.1/resolve/main"; SR = 48000
+warnings.filterwarnings("ignore"); HOME = os.path.expanduser("~/.cache/td_voice/sidon"); URL = "https://huggingface.co/sarulab-speech/sidon-v0.1/resolve/main"; SR = 48000
 BANDS = np.array([80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000, 5000, 6300, 8000, 10000, 12500, 16000])
 
 def load(f, sr=SR, af=None):
