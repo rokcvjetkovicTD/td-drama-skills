@@ -609,7 +609,7 @@ Rules live in SKILL.md, not here.
     Doing it here costs a minute a clip; on the finished film the same work took half a day, because captions, zooms, our
     own cuts and every shot's own phase then have to be told apart.
   - After the cut: `scripts/skip_check.py <video>` (40 s for 9 min) lists the places left, strongest first. On C20 v43 it
-    listed 155, after smoothing 18, all of them gestures without a missing frame.
+    listed 155, after smoothing 18: gestures without a missing frame and places already evened.
   - How: the two frames at the jump (n-1, n) are made anew so the double step becomes three even ones. Their place comes
     from the optical flow times the share of the way, their texture from the nearest real frame; RIFE 4.25 lite (ONNX, MIT)
     only where the flow does not hold. RIFE alone is not enough: asked for 1/6 of the way it leaves movements under 6 px at
@@ -617,11 +617,11 @@ Rules live in SKILL.md, not here.
     follow stays within 1/6 of a real frame (further out it turns transparent or doubles its fingertips).
   - Measure the movement, not the look: follow points through the frames around the place, before and after. The speed must
     not change by more than its neighbours do. C20: steps that measure double 289 before, 1 after (made again on its own)
-    [L577, L578]
+    [L577, L581]
   - The same look with another cause: a still photo with a slow zoom built from whole-pixel crops shakes by up to 0.8 px a
-    frame (crop with cv2.warpAffine at fractional places, never `zoompan` or a rounded crop) [L579], and our own retiming
+    frame (crop with cv2.warpAffine at fractional places, never `zoompan` or a rounded crop) [L582], and our own retiming
     that leaves one frame out and shows another one twice: neither the length nor repeat_check.py reports it, only the raw
-    frame numbers do [L580] (C20, 2026-12-24)
+    frame numbers do [L583] (C20, 2026-12-24)
 
 ## report.md and costs: router.py report, td_aicc_cost
 - router.py report rewrites report.md from scratch: keep the ad's own report in ad_report.md and append it after the
