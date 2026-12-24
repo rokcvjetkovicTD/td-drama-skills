@@ -1,5 +1,5 @@
 {
- "next_id": 572,
+ "next_id": 574,
  "lessons": [
   {
    "id": 1,
@@ -14784,6 +14784,44 @@
   },
   {
    "id": 571,
+   "stage": "voices",
+   "rule": "The isolated voice of a HappyWan patch still carries the model's own noises (steps in the snow, a crowd, cloth) in its wordless places, above all over a silent insert at its start. Before the patch is laid in, or in the finished cut, compare its voice with the words and with the cleaned voice that stood there before: whatever is neither a word nor a scripted breath, gasp or laugh becomes the silence of the cleaned voice, and the word before the patch keeps its own natural end. Check every patch of the ad at once, not only the place the editor names.",
+   "why": "Such noises stand alone, and the music ducks for them, so they sound like random effects in the background.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v40 7:19.4-7:20.0 (-18 dB) and 7:20.4-7:20.8 (-35 dB) over the heels shot, from B12_p2; editor: 'spet neki random zvoki v ozadju shota hoje v petah'. v41: silence from voice_v13 (match 1.000), picture unchanged; the gasp at 7:28.0 is in the cleaned voice and stays."
+    }
+   ]
+  },
+  {
+   "id": 572,
+   "stage": "prompts",
+   "rule": "On HappyWan never ask for a soft, out-of-focus foreground object at the frame edge of a shot with a person's sheet attached ('the soft edge of the stone pier fills the right edge of the frame in the near foreground'): it drew a soft figure from the nearest sheet there instead (the woman's blonde hair and pink shoulder), which reads as a third person for as long as the edge is in frame. Let a travelling shot start clean on the people, name the pillar or door frame only as part of the wall behind them, and get parallax from the background alone.",
+   "why": "The first seconds of the pilot are the hook: a figure nobody knows in the foreground of the first frame is what the viewer looks at, and the rule 'the frame holds only the set and the named people' did not stop it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE S01_t1, 2026-12-24 (18 s, one push-in on a kissing couple, two sheets and the hallway still attached): for the first 2.5 s a blurred blonde figure with a pink shoulder stood in the right foreground where LAYOUT and the storyboard row asked for the stone pier's edge; everything else held (31 of 31 words, no cut, sides, hands, voices within 6 percent of the takes)."
+    }
+   ]
+  },
+  {
+   "id": 573,
    "stage": "prompts",
    "rule": "To make an approved shot again with only one thing changed (the lips, a prop), attach the shot's own first frame ('the shot opens exactly on it and keeps this framing to the end'), one later frame of it for the pose it reaches, and the place, and write the same actions with their times. Order a second more than the slot, because the first word comes 0.7 s after its time in Audio 1; then cut exactly the old number of frames into the old slot, so every cut stays where it was.",
    "why": "The editor wanted the same two shots with the same framing, length and cuts and only the lips right; a new free take would have been another shot, and HappyWan's edit mode bills the source seconds as well (twice the price) and is untested with a line.",

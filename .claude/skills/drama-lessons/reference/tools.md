@@ -357,6 +357,12 @@ Rules live in SKILL.md, not here.
   explaining, the person's own close-up in natural light, a real prop insert [L508, replaces L385]
 
 ## Edit lists and joins: assemble_sync.py, roughcut.py, scene_check.py seq, join_match.py
+- scene_check.py pre reads plan.json in fixed shapes and stops with a traceback on another one: "states" is
+  {clip: {"start": {person or "set": "..."}, "end": {...}}}, "props" is {name: {"what", "timeline": [{"clip", "start",
+  "end", "action"}]}}, "sound" is {place: {"bed": "sfx/<file>", "under": 22}}, and each entry of "clips" carries "loc".
+  It looks for a setup's still as locations/<place>*_set_<setup>.png and for its view with the same wildcard, so a
+  variant staging whose id starts with the place's id (L01b beside L01) can be paired with the wrong view: look at
+  tmp/<clip>_setups.png and compare the right pair yourself (C20_OMA_DE S01, 2026-12-24)
 - roughcut.py runs assemble_sync.py, which re-mixes every entry in mono and normalises it again, and its labelled copy
   uses a Mac font (/System/Library/Fonts/Helvetica.ttc): to join approved stereo act mixes, join the finished files frame-exact,
   make the dip with ffmpeg fades, run flash_check.py and arc_sheet.py, and draw the labels with Inter in the cloud
@@ -403,10 +409,14 @@ Rules live in SKILL.md, not here.
   use 1 percent of scale and 0.8 percent of the width (S08 after the repair: 0.998, 1.007, 1.001 at frames 3, 8, 16)
 - preflight.py reads single-letter setup names only (SETUP W, not W6): name a new setup with a free letter of the
   location, or every row warns 'names no SETUP' (C20_NEIGHBOUR_EN, 2026-12-21)
-- preflight.py on a HappyWan clip: run it without the body argument (its body reader expects Seedance's 'content'); its
-  rhythm WARN on a one-take reveal in short lines (R21, L505) stays with that reason, and it counts a hit's reaction only
-  by its own words (swallow, jaw clench, looks away, breath catches, eyes shine, a smile breaks, laughs...), so write the
-  reaction's actions with those words (C20_GIFTTAG_EN L05, 2026-12-21)
+- preflight.py on a HappyWan clip: pass the house comfy.py's job file as the second argument
+  (`preflight.py L05f tmp/L05f_t1.json`): since 2026-12-24 it reads its "refs", "seconds" and "audio" (a missing
+  picture, no Audio 1, a person of the clip's rows without a sheet, a wrong length); before that it stopped on
+  Seedance's 'content'. A clip of a parallel batch still gets the R23 warning (no last frame of the clip before
+  exists yet): say so and attach the stills of its own setups.
+- preflight.py's rhythm WARN on a one-take reveal in short lines (R21, L505) stays with that reason, and it counts a
+  hit's reaction only by its own words (swallow, jaw clench, looks away, breath catches, eyes shine, a smile breaks,
+  laughs...), so write the reaction's actions with those words (C20_GIFTTAG_EN L05, 2026-12-21)
 - When join_match is not enough (the editor still sees the jump; C20 5:27: pose and framing 8 percent apart), put a silent
   HappyWan first/last-frame bridge in a pause (L520). Set first_frame to the frame after the last one shown and last_frame
   to the first frame of the next take, with 2 s, audio off, both as data: PNG at 480x854, and ratio 9:16. Then continue
@@ -438,6 +448,9 @@ Rules live in SKILL.md, not here.
 - Skip cuts under 0.5 s and never cut inside a pour or another continuous action [L204]
 
 ## Room tone and footsteps: el_sfx.py sounds
+- Describe a room tone by what is heard at a normal level, never by how quiet it is: 'very quiet, a faint distant
+  murmur ... calm steady ambience' came back at -67.6 LUFS, under the level that can be laid (22 s, 880 credits by the
+  price list, C20_OMA_DE hallway, 2026-12-24). Measure every new bed with ebur128 before it goes into plan.json "sound"
 - High-pass an ElevenLabs room tone (el_sfx.py) at 80 Hz, 4 poles, before levelling it: a 'quiet kitchen' held 72
   percent of its energy under 40 Hz, which set its level and cost 0.4 dB of peak headroom [L460]
 - Set it 25 LU (quiet room) to 22 LU (street, cafe) under the voice track, loop it with 1.5 s crossfades, lay it clean
