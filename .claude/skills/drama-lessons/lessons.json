@@ -1,5 +1,5 @@
 {
- "next_id": 604,
+ "next_id": 605,
  "lessons": [
   {
    "id": 1,
@@ -15575,6 +15575,25 @@
      "date": "2026-12-24",
      "ad": "C20_DANCE_EN",
      "text": "C20_DANCE_EN 2026-12-24, Rival_Sophie_coat_t1 (an edit of the body's sheet, 'Keep everything exactly the same ... Change ONE thing only: over the dress she wears a long camel wool coat, open'): face, hair, boots and all six panels were kept, but the dress's low square neckline came back as a round neck."
+    }
+   ]
+  },
+  {
+   "id": 604,
+   "stage": "voices",
+   "rule": "Before a scene goes to the editor, read the hiss between the words in all three layers (voice, the clips' own sounds, bed) at 1 to 4 kHz against the speech: over -52 dB it is heard as static, and the layer is cleaned at its source, not covered or gated",
+   "why": "The video model lays a steady hiss under every clip that sinks under the words and swells between them; the isolation can leave it in the voice, the own-sound layer brings it back, and a street recording adds its own; a finishing chain with 3:1 compression lifts all of it",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN L04 scene v6 (12 clips): editor 2026-12-24 'glasovi morajo biti bolj realistični, brez statike oz šumenja kot da je posneto slabo'. Voice -27 to -35 dB in S31o, S31j, S32j, S35j, S37c; own sounds -35 to -49 dB in most shots; bed -43 dB. Repaired free with clean_voice.py, dehiss.py and a low-passed bed: -56, -66 and -56 dB; 15 of 31 older clips carry the same hiss"
     }
    ]
   }

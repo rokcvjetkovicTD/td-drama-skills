@@ -319,7 +319,15 @@ drives the editor's open Blender and is only for adjusting a built set live and 
 - One chain per ad, chosen by ear on the pilot with the listening ladder (take, raw clip, isolated, finished; L453) and
   written in plan.json "voice_chain": the clip's own generated voice (HappyWan re-performs the take; the take is the
   guide and is never laid over the mouths), cleaned with voice isolation, then either the team's TV dialogue treatment
-  ("tv") or scripts/close_mic.py ("close", the editor's close studio sound, 2026-12-17), never both.
+  ("tv") or scripts/close_mic.py ("close", the editor's close studio sound, 2026-12-17) or scripts/clean_voice.py
+  ("clean", 2026-12-24: a noise model after the isolation, the tone of the clip's own studio take, light levelling;
+  sent to the editor on C20_NEIGHBOUR_EN L04, a candidate until the editor's ear says yes), only one of them.
+- Hiss between the words has three doors, and all three stood open when the editor heard "static, as if badly recorded"
+  (C20_NEIGHBOUR_EN L04, 2026-12-24): (1) the voice: the isolation left the video model's hiss 27 to 35 dB under the
+  speech in 5 of 12 clips and the compressor of close_mic.py lifted it; (2) the clip's own sound: the no_vocals stem
+  carries the same hiss, which sinks under the words and swells between them, and the own-sound layer brings it back
+  (dehiss.py); (3) the bed: a street recording with energy at 1 to 4 kHz is hiss by itself (low-pass it, do not only turn
+  it down). voice_iso.py warns of (1), intercut.py of all three (WARN hiss, per shot). No scene goes out with one.
 - After isolation only the sounds the model invented at speech level are muted; the breaths next to a line stay (L408).
 - The scene's bed (room tone or the place's ambience, then foley) is laid after the treatment, clean and never
   amplified, at the levels below: a bed mixed in before the compressor pumps up into hiss (L351), and a clip without
@@ -341,7 +349,8 @@ Every other level in these files points here (cleanup 2026-12-18: four different
 
 | Layer | Level against the dialogue | How |
 |---|---|---|
-| Finished voice | -16 LUFS, peak under -1.5 dB | close_mic.py or the team's TV treatment, one of them (R45) |
+| Finished voice | -16 LUFS, peak under -1.5 dB | close_mic.py, clean_voice.py or the team's TV treatment, one of them (R45) |
+| Hiss between the words, every layer | under -52 dB to the speech at 1 to 4 kHz | intercut.py WARN hiss (clean cut: voice under -56, own sounds under -66, bed -56) |
 | The bed: room tone or the place's ambience | 22 dB under (street, cafe) to 25 dB under (quiet room) | after the treatment, clean, never amplified from a near-silent file; finish_wan.sh lays it on the review copy from plan.json "sound" |
 | Foreground action (footsteps, a box set down, a gate) | 14 to 18 dB under | drama-ad el_sfx.py, on the frame of the action |
 | Small background detail | 19 to 24 dB under | |

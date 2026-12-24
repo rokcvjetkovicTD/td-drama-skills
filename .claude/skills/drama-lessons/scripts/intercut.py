@@ -136,6 +136,22 @@ for y in E.get("layers", []):
         n = int(y["room"] * SR); r = np.random.default_rng(5).normal(size=n) * np.exp(-5 * np.arange(n) / n); r /= np.sqrt((r ** 2).sum()); x = .55 * x + .6 * np.stack([fftconvolve(x[:, i], r)[:len(x)] for i in (0, 1)], 1)
     e = y.get("env", [[0, y.get("db", 0)]]); g = np.interp(np.arange(len(x)) / SR + y["at"], [p[0] for p in e], [p[1] for p in e]); x = x * 10 ** (g / 20)[:, None]
     add(MUS if y.get("music") else LAY, x, int(round(y["at"] * SR)), y.get("fade_in", .01), min(y.get("fade_out", .03), len(x) / SR / 2))
+# hiss between the words, layer by layer, at 1 to 4 kHz where the ear hears it: "static, as if badly recorded" (C20_NEIGHBOUR_EN L04, editor 2026-12-24)
+# was a bed at -43, own sounds at -35 to -49 in most shots and voices at -38 and -46 dB to the speech; the repaired cut: -56, under -66, under -56
+from scipy.ndimage import uniform_filter1d
+band = lambda x: (lambda y: 10 * np.log10((y[:len(y) // 480 * 480].reshape(-1, 480) ** 2).mean(1) + 1e-12))(sosfiltfilt(butter(4, [1000, 4000], "band", fs=SR, output="sos"), x.mean(1)))
+ev = 10 * np.log10((voice.mean(1)[:len(voice) // 480 * 480].reshape(-1, 480) ** 2).mean(1) + 1e-12)
+if (ev > -45).sum() > 50:
+    sp = np.percentile(ev[ev > -45], 60); quiet = ~(uniform_filter1d((ev > sp - 24).astype(float), 41) > 0); bv, bo = band(voice), band(own); bad = {"voice": [], "own sound": []}
+    for s in S:
+        i, j = int(s["at"] / FPS * 100) + 3, int((s["at"] + s["n"]) / FPS * 100) - 3; w = quiet[i:j]
+        if s.get("pic") or w.sum() < 12: continue
+        for n, x in (("voice", bv), ("own sound", bo)):
+            if np.median(x[i:j][w]) - sp > -52: bad[n].append(f"{s['at'] / FPS:.1f} s {s['clip']} {np.median(x[i:j][w]) - sp:.0f}")
+    for n, fix in (("voice", 'clean_voice.py, plan.json "voice_chain": "clean"'), ("own sound", "a real sound of the place, or dehiss.py missed it: look at the stem")):
+        if bad[n]: print(f"WARN hiss  {n} between the words (dB to the speech at 1 to 4 kHz, clean is under -52): " + ", ".join(bad[n][:14]) + f": {fix}")
+    if E.get("bed") and quiet.any() and np.median(band(bed)[:len(quiet)][quiet]) - sp > -52:
+        print(f"WARN hiss  the bed is {np.median(band(bed)[:len(quiet)][quiet]) - sp:.0f} dB to the speech at 1 to 4 kHz (clean is under -52): between the lines it reads as static; low-pass it (6 dB per octave from about 600 Hz and again from 2.6 kHz), do not only turn it down")
 mix = mix + LAY + MUS; sf.write(f"tmp/{NAME}_music.wav", MUS.astype(np.float32), SR); sf.write(f"tmp/{NAME}_fx.wav", (own + LAY).astype(np.float32), SR)
 k = int(.02 * SR); mix[:k] *= np.linspace(0, 1, k)[:, None]; mix[-k:] *= np.linspace(1, 0, k)[:, None]
 sf.write(f"tmp/{NAME}_mix.wav", mix.astype(np.float32), SR); sf.write(f"tmp/{NAME}_voice.wav", voice.astype(np.float32), SR)

@@ -111,7 +111,7 @@ when. `Luka:` says whether the team lead has seen it.
 - Team: `drama-ad/reference/sound_and_edit.md` "TV dialogue treatment on Seedance's own audio"
 - Team: `drama-ad/SKILL.md` "(TV treatment, subtitles under the mouth, trim, 4:5 check, final speech check, contact sheet)"
 - We: one voice chain per ad, chosen by ear on the pilot: the clip's own voice, voice isolation, then the team's TV
-  treatment or close_mic.py, never both; the scene's bed is laid clean afterwards; finish_wan.sh does it (R45).
+  treatment, close_mic.py or clean_voice.py, only one of them; the scene's bed is laid clean afterwards; finish_wan.sh does it (R45).
 - Who: editor (2026-12-16 and 2026-12-17; L351, L453). Luka: not recorded.
 
 ## O13. The product faces the camera (stage 6)

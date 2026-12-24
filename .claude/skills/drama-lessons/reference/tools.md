@@ -250,7 +250,7 @@ Rules live in SKILL.md, not here.
   un-subtitled file); still look at the first frame after every cut on the contact sheet [L356]
 - subs_tv.py keeps a line with a pause before its hit word in one caption, so the hit word shows before it is spoken:
   split it into one caption per part in tmp/<id>_tv.ass, then subs_tv.py <id> --burn [L426]
-- subs_tv.py --burn gives the clip its approved voice chain back when plan.json "voice_chain" is "close" (until 2026-12-24 it
+- subs_tv.py --burn gives the clip its approved voice chain back when plan.json "voice_chain" is "close" or "clean" (until 2026-12-24 it
   left the TV chain in the clip: five clips changed their voice with a caption).
 - After a correction by hand in tmp/<id>_tv.ass burn with subs_tv.py <id> --burn: a plain run writes the .ass again from
   the subs.py rows and drops the correction [L198]
@@ -314,6 +314,15 @@ Rules live in SKILL.md, not here.
   measure against the partner's lines, and check pitch, timing and words after it. A second finish_wan.sh undoes it.
   C20_GIFTTAG_EN L05f (2026-12-24): vowels at 4 to 12 kHz from -40 to -29 dB (Sarah -28), pitch and timing unchanged.
 - A voice can also sound thick because the own-sound stem carries its consonants a second time: see intercut.py's WARN.
+- `scripts/clean_voice.py <clip> ...` (chain "clean", or by hand on clips already finished; free, about 10 s a clip): the noise model
+  MossFormer2_SE_48K on the isolated voice (never on the raw clip: 3.23 against 3.34 on Microsoft's speech score), one equaliser to the third
+  octaves of the clip's own studio take, phrases brought together by 55 percent, inhales eased, compression 1.8:1, one gain.
+  C20_NEIGHBOUR_EN L04: hiss between the words -27 to -35 dB -> -58 to -80, lag 0 ms, pitch within 1 to 3 cents, breaths and a laugh kept.
+  It prints the hiss before and after, WARN when some stays or the voice moved. The clip before it stays in clips/voice_v1.
+- Not Resemble Enhance for on-screen voices: it scored as high, but wiped a laugh and the breaths and moved the pitch 5 to 23 cents.
+- `scripts/dehiss.py <in> <out.wav>`: a clip's own sound without the video model's hiss, events kept; intercut.py and own_sound.py do it themselves.
+  Read a noise like this at its plateau (70th percentile over time per frequency): it is missing under the words, so its lowest level says nothing.
+- A noise is seen best as a picture: speech_look.py on raw, isolated, finished and the studio take, one under the other.
 
 ## continuity_pair.py and the scene by numbers
 - continuity_pair.py can stop on a clip whose end frame it cannot extract (ffmpeg exit 254): build the pairs by hand,
