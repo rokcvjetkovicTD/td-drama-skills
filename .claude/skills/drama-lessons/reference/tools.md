@@ -482,7 +482,7 @@ Rules live in SKILL.md, not here.
   approved shot that stays, and for each shot still to be made a labelled still (`"pic"`: a frame of the same person in the
   same look, or the original's frame in grey). It gives the length, the order of the faces and the seconds each new clip
   must hold, so the price is exact. C20_GIFTTAG_EN kitchen (2026-12-24): 60 shots, 156 s, of them 97 s new, ordered as
-  113 s of clips; the nine clips of the first version were 188 s. Keep the builder (tmp/mk_<scene>_ani.py): the final cut uses the same clock.
+  113 s of clips; the nine clips of the first version were 188 s. Keep the preview's builder in the ad folder: the final cut uses the same clock.
 - Before a kept clip is given up for a wrong object or an old look at its edge, try a crop of 1.5 and look at it frame by frame:
   two kitchen clips with a look-alike pouch kept five shots so (12 s, C20_GIFTTAG_EN L07c and L07h). The crop only cuts away;
   nothing is painted (R27).

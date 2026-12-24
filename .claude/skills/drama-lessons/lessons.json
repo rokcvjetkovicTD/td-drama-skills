@@ -15052,7 +15052,7 @@
   {
    "id": 584,
    "stage": "scenes",
-   "rule": "Before a long dialogue scene is generated (or generated again), cut it once for free as a rhythm preview: the voices at their scene seconds, every approved shot that stays, and a labelled still for each shot still to be made. Order clips only for the seconds that are missing in it.",
+   "rule": "When a scene is made again, or already has approved shots or voices, its free moving storyboard (L580) is a rhythm preview cut with intercut.py: the voices at their scene seconds, every approved shot that stays, and a labelled still for each shot still to be made. Order clips only for the seconds that are missing in it.",
    "why": "It shows the order of the faces, the length and the exact seconds to buy while a change still costs nothing; faults of the kept clips (a piece of the next shot at a cut, a look-alike product at the edge) come out before the money is spent.",
    "status": "candidate",
    "seen": 1,
@@ -15066,6 +15066,9 @@
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN kitchen, 2026-12-24: 60 shots, 156 s, 97 s of them new, ordered as 113 s of clips (first version: nine clips, 188 s); the preview showed three cuts with 1 to 10 frames of a neighbouring shot, one line 100 ms off its mouth and five faces too low for a caption"
     }
+   ],
+   "history": [
+    "Before a long dialogue scene is generated (or generated again), cut it once for free as a rhythm preview: the voices at their scene seconds, every approved shot that stays, and a labelled still for each shot still to be made. Order clips only for the seconds that are missing in it."
    ]
   },
   {
