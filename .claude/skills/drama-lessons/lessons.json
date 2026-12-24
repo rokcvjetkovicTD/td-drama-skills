@@ -1,5 +1,5 @@
 {
- "next_id": 609,
+ "next_id": 610,
  "lessons": [
   {
    "id": 1,
@@ -14541,10 +14541,11 @@
    "stage": "voices",
    "rule": "A library preview's pitch does not carry into the eleven_v3 takes: judge the pitch gap between characters who share scenes from each voice's first takes, not from the previews. Before the full set is recorded, record the first line of every newly cast voice, measure it with take_pitch.py and compare the characters who share a scene; a pair closer than about 15 percent goes back to the editor with both takes to hear.",
    "why": "Pitch separation is the reason a lower voice is cast beside the lead (R14); a preview read in another model and mood sat 23 percent higher than the same voice in the ad's takes, so the planned gap had almost gone.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_OMA_DE"
+    "C20_OMA_DE",
+    "C20_DUBAI_DE"
    ],
    "created": "2026-12-23",
    "evidence": [
@@ -14552,6 +14553,11 @@
      "date": "2026-12-23",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE, 2026-12-23, 79 takes: Louisa (lead) preview 198 Hz, median of her 34 takes 153 Hz (-23 percent), so she sits 8 percent above Tanja (friend, preview 136, takes 142) instead of 45 percent; Barbel preview 142, take 204 Hz (+44 percent); Tatjana +19, Miri +18; the other eight voices within 11 percent"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-24: previews Jenny 187 Hz and Louisa 200 Hz; in 32 takes Jenny ran 191 to 244 Hz and Louisa 138 to 189 Hz whatever the role and the tags, so the order of the two voices turned round against the previews."
     }
    ]
   },
@@ -15543,7 +15549,7 @@
   {
    "id": 602,
    "stage": "voices",
-   "rule": "When the takes must match a voice that already exists (a reused body, a returning cast), do not record a whole role on the strength of a library preview's pitch: record two lines per speaker first, one calm and one hurt, measure them with take_pitch.py against the existing voice, and assign or swap the picked voices by their take register before the rest is recorded.",
+   "rule": "When the takes must match voices that already exist (a reused body, a returning cast), measure the existing voice on every line of its first 90 s, not on one sample (take_pitch.py's method: pyin 80 to 500 Hz per line): a generated body's voice can swing by half an octave between lines, and one sample then gives a false target. Compare the first two takes of each newly cast voice (L556), one calm and one hurt, with that median and range, and with the body's tone (voice_tone.py) before the rest is recorded or a voice is swapped.",
    "why": "A preview's pitch does not predict the voice's register on our tags, so a whole role is paid for and has to be recorded again.",
    "status": "candidate",
    "seen": 1,
@@ -15557,6 +15563,9 @@
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE 2026-12-24: previews Jenny 187 Hz and Louisa 200 Hz against the body's Wife 174 and Sabine 206. In 16 takes Jenny ran 195 to 244 Hz on quiet hurt lines (+12 to +40 percent) and Louisa 138 to 189 Hz on warm and calm lines (-8 to -33 percent): each fits the other role. Lennard (preview 116, body 108) ran 83 and 87 Hz with 'low, cold, cutting' and 'charming, warm, admiring' and 100 and 125 Hz with 'flat, cold, clear' and 'clear, confident'."
     }
+   ],
+   "history": [
+    "When the takes must match a voice that already exists (a reused body, a returning cast), do not record a whole role on the strength of a library preview's pitch: record two lines per speaker first, one calm and one hurt, measure them with take_pitch.py against the existing voice, and assign or swap the picked voices by their take register before the rest is recorded."
    ]
   },
   {
@@ -15668,6 +15677,25 @@
   },
   {
    "id": 608,
+   "stage": "scenes",
+   "rule": "A brief's seconds for an intro are counted on its English script: plan the length from the recorded takes of the market's language and tell the editor the measured figure with the moving storyboard, before any clip is priced.",
+   "why": "The German lines run longer, so an intro planned by the brief's seconds is either rushed or a third longer than expected, and the clip seconds and the price change with it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-24: intro 3 ran 54.6 s of new footage from the German takes (inner pauses already cut to 0.35 s) against the brief's 'about 40 s', intro 1 19.7 s against 'about 15 s'."
+    }
+   ]
+  },
+  {
+   "id": 609,
    "stage": "voices",
    "rule": "Before a scene goes to the editor, read the hiss between the words in all three layers (voice, the clips' own sounds, bed) at 1 to 4 kHz against the speech: over -52 dB it is heard as static, and the layer is cleaned at its source, not covered or gated",
    "why": "The video model lays a steady hiss under every clip that sinks under the words and swells between them; the isolation can leave it in the voice, the own-sound layer brings it back, and a street recording adds its own; a finishing chain with 3:1 compression lifts all of it",

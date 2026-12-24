@@ -47,6 +47,7 @@ if IN:
     os.chdir(a[0]); D = json.load(open(a[1], encoding="utf-8")); want = {int(x) for x in a[2].split(",")}
     S = json.load(open(f"blocking/{D['location']}_setups.json", encoding="utf-8")); out = a[3]; W_, H_ = D.get("size", [432, 768]); FPS = D.get("fps", 12)
     SC = bpy.context.scene
+    SIT_Z = -0.40
     for o in list(bpy.data.objects):   # the set stays, its mannequins and cameras go
         if o.type == "CAMERA" or any(c.name == "people" for c in o.users_collection): bpy.data.objects.remove(o, do_unlink=True)
 
@@ -123,7 +124,8 @@ if IN:
         for f in range(N):
             t = f / FPS; xy = {}
             for n, p in pos.items():
-                q = track([[k[0], k[1], k[2], k[3] if len(k) > 3 else p.get("z", 0.0)] for k in paths[n]], t) if n in paths else [p["x"], p["y"], p.get("z", 0.0)]
+                z0 = p.get("z", SIT_Z if S.get("people", {}).get(n) == "sitting" else 0.0)   # a seated person sits 0.40 m lower, as blender_set.py builds them (EYE_Z)
+                q = track([[k[0], k[1], k[2], k[3] if len(k) > 3 else z0] for k in paths[n]], t) if n in paths else [p["x"], p["y"], z0]
                 xy[n] = q
             ang = lambda n, v: bearing(xy[n], xy[v]) if isinstance(v, str) and v in xy else (float(v) if not isinstance(v, str) else 180.0)
             held = {k: [w for s0, w in v if s0 <= t][-1] for k, v in hold.items()}

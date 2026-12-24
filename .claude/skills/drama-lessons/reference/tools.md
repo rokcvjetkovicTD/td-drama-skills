@@ -80,7 +80,20 @@ Rules live in SKILL.md, not here.
 - A word that stands alone after half a second of silence ('... Christmas, | and | he gave it') was swallowed by the model; in
   the recording where it follows at once Whisper is sure of it (0.85 against 0.55). Compare that number between recordings.
 - Before the price: join the clip's guide lines as the model gets them (pauses shortened to 0.6 s) into one mp3 and send it.
+- About one single-line eleven_v3 take in four ends inside its last sound (the file stops while the last vowel or nasal is still at speech level:
+  12 of 40 takes on C20_DUBAI_DE, 2026-12-24), so line_edges.py flags the cleaned line although every word is there. A raised-cosine fade over
+  the last 130 ms plus 50 ms of silence gives the word a natural release and passes the check (70 ms did not); keep the unfaded file aside and
+  transcribe the last word again. Tags did not change a voice's speed: three recordings of a 16-word line ran 6.2 to 6.6 s of speech.
+- Voice isolation bills a sound under 4.6 s as the 5.3 s it is padded to: clean the short takes of one speaker in one file (the takes in a
+  row with 0.6 s of silence between them, cut apart again by their known offsets) and pay for the real seconds (C20_DUBAI_DE: 16 takes, 64.6 s).
   A measurement cannot hear; the editor can, before anything is paid.
+
+## previs.py: the moving storyboard
+- Since 2026-12-24 it seats everyone the setups file marks "sitting" (0.40 m lower, as blender_set.py builds them): before, every mannequin
+  stood, and at a dinner table the close setups showed a torso or a frame filled by the foreground person's back (C20_DUBAI_DE L01). A "z"
+  in a position still wins.
+- A line that runs on over the next shot is split at a pause into two entries of the same file ("from", "to"), one per row. Footage that
+  already exists (the body of an intros-only iteration) is joined after the storyboard with ffmpeg concat at 540x960, 24 fps, 48 kHz.
 
 ## cc_comfy.py and Command Center jobs
 - Read the house script's usage by running it without arguments (python3 comfy.py), never with cat or sed: the file carries
@@ -107,7 +120,10 @@ Rules live in SKILL.md, not here.
 - A run that still ends in '401 Unauthorized' at the download: refresh comfy.py and run the same batch again; the job
   resumes by its request id and is fetched, not billed twice [L329]
 - A HappyWan batch through cc_comfy.py runs fastest as about six runs started side by side, balanced by seconds: one run
-  makes its clips one after another, 10 to 20 min each (18 clips, 466 s, in 35 min) [L371]
+  makes its clips one after another, 10 to 20 min each (18 clips, 466 s, in 35 min) [L371]. A batch file started as
+  one run can still be split: stop its python process (the wrapper shell alone leaves it running), then start one
+  batch file per clip; the clip already sent resumes from tmp/<clip>.cc.json by its request id, nothing is sent twice,
+  and each result is fetched by one run only (C20_OMA_DE S19 to S23)
 - HappyWan queue times vary within a day (22 s in 8 min in the morning, 13 s in 35 min in the afternoon, status
   IN_PROGRESS): run batches in the background, check the status address before calling a job hung [L347]
 - Cancelling or resubmitting a slow job pays twice; keep the free work (finishing, rough cut, next prompts) for the wait
@@ -123,6 +139,9 @@ Rules live in SKILL.md, not here.
 - `comfy.py --dialogue` refuses a line whose file is longer than its end minus its start ('The line by X at 4.3s
   overruns its shot'): set end = start + the file's length rounded up, plus 0.01 s; rounding to the nearest 0.01 s
   can leave it a few samples short (C20_NEIGHBOUR_EN S18, 2026-12-21)
+- kit_check.py reads a job's files from the folder it is run in, the kit from its own folder: write refs and audio relative to
+  comfy-<task>/ ("../tmp/refs_jpg/...") and run `cd comfy-<task> && python3 <scripts>/kit_check.py jobs_<clip>.json`; run from the ad folder
+  it answers 'refs are at most 10 image files that are there' (C20_DUBAI_DE, 2026-12-24).
 - Before a price goes to the editor: `kit_check.py comfy-<task>/jobs_<clip>.json ...` asks the task's own kit whether it takes
   each job (free, nothing is sent). One refused job stops the whole batch, and the words of a spoken line count: "three free
   gifts" without our three gifts among the images was refused after 14 clips had been priced and approved
@@ -221,6 +240,11 @@ Rules live in SKILL.md, not here.
   clip gave 'line not found' for every line and one false RUSHED x0.77 (C20_OMA_DE S03: the line was x1.05). Its take
   files are takes/lines/<nnn>_<Name>.wav: write there the line as the model got it (pauses already cut for Audio 1),
   so tempo is compared like with like. Numbers are compared as words ('30 Jahre' is 'Dreißig Jahre')
+- A long line cut into cues over several clips (2026-12-24): speech_natural.py looked for the whole line of lines.json
+  and printed 'line not found' for a clip that holds only some of its sentences, and takes/lines/<nnn> held the part
+  of whichever clip was built last (C20_OMA_DE S21, S23). It now reads scenes/<clip>/dialogue_plan.json (the house
+  dialogue tool's input: each cue with its own file and text), compares the words and files this clip got, and marks
+  the row '(the part of the line in this clip)'. Keep one file per cue in that plan, as the house tool asks
 
 ## Voice-over: picture_fit.py --vo and vo_block.py
 - picture_fit.py --vo lays the take on a clip with no mouth on screen (R27) and takes each line from its spoken words
