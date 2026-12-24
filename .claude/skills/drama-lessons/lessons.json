@@ -1,5 +1,5 @@
 {
- "next_id": 577,
+ "next_id": 578,
  "lessons": [
   {
    "id": 1,
@@ -14898,6 +14898,25 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-24, dinner cut v4, shot 10: Olivia's raised finger left only its red tip in the lower left corner for about six frames; moving the crop 7.5 percent to the right removed it"
+    }
+   ]
+  },
+  {
+   "id": 577,
+   "stage": "qa",
+   "rule": "HappyWan delivers its clips with one frame a second left out: the step into raw frames 24, 48, 72 ... is double. Where a hand, a head or the camera moves fast at that moment the viewer sees a small jump although there is no cut. Before a final goes out run skip_check.py on the film, smooth the places it lists inside a shot (two frames made anew, tools.md 'Small jumps inside a shot') and only then send it, so the editor does not find them one by one.",
+   "why": "The file comes like this from the provider (our download does not re-encode), so there is no original to go back to. A measurement over the whole picture misses a jump in one person: points on the person have to be followed.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v42 7:11.17: Thomas's head moved 5 px instead of 2, his waving hand dropped 175 px in one step (B12_t1 raw 143 to 144); editor: 'zelo majhen ampak opazen preskok v mozu'. In the raw clips nearly all jumps found sit at frames divisible by 24 (B12_t1 and B13_t1 13 of 13); in the film 137 of 155, 48 of them 4 px or more."
     }
    ]
   }
