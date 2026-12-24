@@ -1,5 +1,5 @@
 {
- "next_id": 599,
+ "next_id": 600,
  "lessons": [
   {
    "id": 1,
@@ -15463,6 +15463,25 @@
      "date": "2026-12-24",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "S32 'Actually, I'm not the one who belongs in the front row tonight.': the model breathed for 0.9 s and squeezed 'Actually, I'm not' into 0.5 s; joined inside the n of 'I'm not', heard whole by both recognisers; James's smile dies under the words. 0 credits instead of 84.40"
+    }
+   ]
+  },
+  {
+   "id": 599,
+   "stage": "reference",
+   "rule": "New intros for a finished ad whose body stays (an intros-only iteration) follow our current look, not the body's older style: a steady camera with hard cuts, people moving in the frame, real reactions, a camera move only where the brief orders one and tears only at the brief's peak. Ask it once at stage 1, with the old intro's measured pace beside the question (shots, median length, how many move), and write the answer into plan.json look.",
+   "why": "The body of an older ad can be cut in the style our rules have since left (a push-in on almost every shot, theatrical faces); copying it into new intros would bring that style back, and not asking would leave the join between two styles to chance.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DANCE_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN stage 1, 2026-12-24 (t_u9269v56): asked 'steady by our rules or the body's style' with the old intro's numbers (25 shots in 53 s, 21 with a moving camera) and a sheet of its shots; the editor answered 'Mirna kamera'."
     }
    ]
   }
