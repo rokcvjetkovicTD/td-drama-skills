@@ -125,6 +125,11 @@ Rules live in SKILL.md, not here.
   nothing is sent or paid). Give the silent clip its own length of digital silence as Audio 1, with "sound": true, and
   say in its DIALOGUE block that @audio1 is silence and everyone keeps their lips closed. Same price; the clip came back
   with closed lips and only its own quiet room sounds, about -43 LUFS (C20_GIFTTAG_EN L05a, 6 s)
+- Another market of the same drama in the same chat: `td_aicc_market` with the drama's task id and the market (curl
+  API, the editor names the market). From then on `td_task` for that task returns that market's translation, file
+  names, csWarnings and creativeRoles (PRED, CS), and every generation on the task counts for that market; the original
+  market switches it back. Keep the first market's td_task answer before switching (C20_DUBAI_DE: t_nico2qwf from UK
+  to DE, 2026-12-24)
 
 ## Higgsfield batches and hf_put.py
 - Long prompts go to Higgsfield without retyping: one requests JSON ({requests:[{index, params}]}) with the exact prompt
@@ -252,7 +257,11 @@ Rules live in SKILL.md, not here.
   from its raw with its .ass minus the moved lines (ffmpeg ass=, the same style and PlayRes), the finished clip's sound
   copied; check first that the finished picture is the raw plus subtitles only (mean difference about 1) (C20_NEIGHBOUR_EN)
 
-## Lip-sync: lip_offset.py and mouth_sheet.py
+## Lip-sync: lip_closures.py, lip_offset.py and mouth_sheet.py
+- lip_closures.py <clip.mp4> <cleaned voice.wav> tmp/words/<clip>.json decides: at every m, b and p the lips must be
+  shut, and all of them together give the lag between lips and voice. Finishing runs it by itself ("== lips"). Our
+  HappyWan clips read -46 to -88 ms (the lips a little ahead, as in life). A voice moved on purpose by 0.15 s and more
+  was found in all four clips tried; with fewer than 4 such sounds it gives no verdict: look at the mouth sheet.
 - Check the lip-sync of every spoken clip before it is shown and again in the joined scene: lip_offset.py <clip>
   <cleaned voice> <spans>; clips the editor approved read r 0.5 to 0.76 [L448]
 - At r 0.3 or less look frame by frame: mouth_sheet.py <clip> <voice> <t0> <t1> <out.jpg> 0.083. Does the mouth open on
@@ -262,6 +271,11 @@ Rules live in SKILL.md, not here.
 - The proof on short lines is the closed sounds: on m, b, p, f and v the lips must be shut in the frames where the voice
   drops (b, p, f) or hums (m). mouth_sheet.py with step 0.042 around five or six such words shows it. C20_GIFTTAG_EN L07j
   read -333 and -542 ms (r 0.36 to 0.74) and was exact on all six: the correlation had locked on the neighbouring syllable.
+
+## The same person as in the approved scene: face_compare.py
+- face_compare.py <out.jpg> "label|clip|second" ... lays one person's face from several clips side by side at the same
+  face size, neck and shoulders included, and prints skin tone and light. Run it on every pilot against the approved
+  scene of the same evening, and send the picture with the pilot [L589] [L590]
 
 ## Voice tone across clips: voice_balance.py and EQ
 - Measure a HappyWan voice's tone on vowel frames with voice_balance.py against the clips the editor approved: on all
@@ -761,6 +775,13 @@ Rules live in SKILL.md, not here.
   environment's real key in the header, so the team script needs no edit [L334]
 - The Google Drive connector downloads at most 10 MB, so a winner reference video (50 to 900 MB) cannot be fetched in a
   cloud session: at stage 0 ask the editor to put the 9:16 reference in the chat or the ad folder [L335]
+- A large file the editor uploads in the chat lands under `/mnt/user-data/uploads/<id>/` (read-only): a 131 MB master
+  arrived whole. Compare its byte size with the Drive metadata, decode it once (`ffmpeg -v error -i f -f null -`) and
+  copy it into the ad folder. `td_download_link` does not help for a private Drive file: it returns an address that
+  answers 502 (C20_DUBAI_DE, 2026-12-24)
+- The ad folder in a cloud session: `~/Documents/Oglasi` as a link to `<repo>/Oglasi` (git ignores it) keeps the team's
+  path and lets the editor open every file in the app; it survived a restart of the machine two days later
+  (C20_DUBAI_DE, 2026-12-22 to 24)
 
 ## Captions against the words heard: caps_check.py, caps_patch.py, caps_reburn.py
 - caps_check.py (from the ad folder, after roughcut.py): finds every burned caption in the pixels of each clip (finished
