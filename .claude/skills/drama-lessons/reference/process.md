@@ -321,6 +321,11 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   guide and is never laid over the mouths), cleaned with voice isolation, then either the team's TV dialogue treatment
   ("tv") or scripts/close_mic.py ("close", the editor's close studio sound, 2026-12-17), never both.
 - After isolation only the sounds the model invented at speech level are muted; the breaths next to a line stay (L408).
+- Candidate chain "restore" (2026-12-24, waits for the editor's ear; the default stays as it is until then):
+  scripts/voice_restore.py makes the voice from the clip's RAW sound with an open restoration model, matches its tone to
+  the guide take and evens the phrases without a compressor; words and timing stay. Free, about 1 s of work per second of
+  sound. voice_score.py shows for each clip which stage lowers the voice; hear both in one cut with intercut.py
+  "voice_files".
 - The scene's bed (room tone or the place's ambience, then foley) is laid after the treatment, clean and never
   amplified, at the levels below: a bed mixed in before the compressor pumps up into hiss (L351), and a clip without
   one is dead air and reads as a dub (L453). No clip is reviewed dry: finish_wan.sh takes the bed from plan.json
