@@ -30,7 +30,7 @@ the height it needs. A mouth that stays covered even at 1490 (the bottom of the 
 "loop": seconds, "room": seconds of a dark tail (the next room), "music": true}] lays sounds and music (stems: <out>_fx.wav, _music.wav).
 
 Picture: raw/<clip>_clean.mp4 (the finished clip without captions), else its take in plan.json. Voice: clips/<clip>.mp4 (the
-finished voice chain). Own sound: the no_vocals stem of the clip (own_sound.py), levelled as own_sound.py does; a silent clip:
+finished voice chain). Own sound: the no_vocals stem of the clip (own_sound.py), without the model's hiss (dehiss.py), levelled as own_sound.py does; a silent clip:
 its raw's own sound + 2 dB (none when it was made with its sound off). The stem keeps some of the speaker's own consonants ("differently": its d was as loud as the word): a WARN names
 the seconds; "own_db" -10 to -14 on that shot takes them out. Bed: one continuous loop under the whole scene, <bed_under> dB under the voice.
 Captions: the rows of tmp/<clip>_tv.ass whose words are in a laid voice, moved to the scene's time and burned once at the end; a
@@ -39,6 +39,7 @@ words, WARN voice track names sound in the voice track where no caption speaks. 
 (the shots with their scene times) and tmp/<out>_captions.ass, and prints every shot, the mean length and the loudness."""
 import json, os, re, subprocess, sys
 import numpy as np, soundfile as sf
+from dehiss import dehiss
 SR, FPS, SPF = 48000, 24, 2000
 FD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "drama-ad", "assets", "fonts")
 E = json.load(open(sys.argv[1])); OUT = sys.argv[2]; NAME = os.path.basename(OUT)[:-4]
@@ -71,9 +72,9 @@ def sound(c):
     if c in cache: return cache[c]
     if CL[c].get("silent"):
         x = pcm(CL[c]["take"])              # a clip made with its sound off has none: silence (60 s covers any clip)
-        cache[c] = (None, expand(hp60(x) * 10 ** (2 / 20)) if len(x) > SR // 10 else np.zeros((60 * SR, 2))); return cache[c]
+        cache[c] = (None, expand(dehiss(hp60(x) * 10 ** (2 / 20))) if len(x) > SR // 10 else np.zeros((60 * SR, 2))); return cache[c]
     v = pcm(f"clips/{c}.mp4"); st = f"tmp/stems/htdemucs/{c}_src"; g = lufs(f"clips/{c}.mp4") - lufs(f"{st}/vocals.wav") + 2.0
-    cache[c] = (v, expand(hp60(pcm(f"{st}/no_vocals.wav")) * 10 ** (g / 20))); return cache[c]
+    cache[c] = (v, expand(dehiss(hp60(pcm(f"{st}/no_vocals.wav")) * 10 ** (g / 20)))); return cache[c]
 S = E["shots"]; t = 0
 for s in S:
     s["fa"], s["fb"] = round(s["in"] * FPS), round(s["out"] * FPS); s["n"] = s["fb"] - s["fa"]; s["at"] = t; t += s["n"]

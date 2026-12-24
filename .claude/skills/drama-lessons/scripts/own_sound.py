@@ -12,7 +12,8 @@ usage (from the ad folder; finish_wan.sh runs it at its end):
 
 A spoken clip: the Demucs no_vocals stem of tmp/iso/<clip>_src.wav (the clip's own sound that voice_iso.py kept; stems in
 tmp/stems, made once), high-passed at 60 Hz and levelled so it keeps the raw clip's balance to the voice (the finished
-voice's loudness minus the raw vocals stem's) + 2 dB (tools.md, Room tone and footsteps, L526); a silent clip +2 dB.
+voice's loudness minus the raw vocals stem's) + 2 dB (tools.md, Room tone and footsteps, L526); a silent clip +2 dB. The
+video model's steady hiss is taken out of it first (dehiss.py), its events stay.
 It is mixed under out/<clip>_review.mp4, or under clips/<clip>.mp4 when there is no review copy yet. The copy without
 it stays as out/<clip>_review_bedonly.mp4 and a run without --fresh starts from it. clips/<clip>.mp4 stays voice only for the edit.
 The integrated loudness can fall by about 2 LU once steps and chairs are in (the gate lets the louder non-speech blocks
@@ -58,6 +59,10 @@ def main():
         if gain is None:
             v_fin, v_raw = lufs(f"clips/{c}.mp4"), lufs(f"{st}/vocals.wav")
             gain = (v_fin - v_raw + 2.0) if (v_fin is not None and v_raw is not None) else 2.0
+    # the model's hiss stays out: the isolation takes it off the voice, this layer brought it back between the lines (dehiss.py)
+    import soundfile as sf
+    from dehiss import dehiss, read
+    os.makedirs("tmp", exist_ok=True); sf.write(f"tmp/{c}_own.wav", dehiss(read(bg)).astype("float32"), 48000); bg = f"tmp/{c}_own.wav"
     rev, keep = f"out/{c}_review.mp4", f"out/{c}_review_bedonly.mp4"
     os.makedirs("out", exist_ok=True)
     if "--fresh" in a or not os.path.exists(keep):     # --fresh: finish_wan.sh has just made a new copy without it
