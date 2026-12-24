@@ -11,6 +11,7 @@ Built on 7 Dec 2026 from the AI CC meeting of 4 Dec 2026 and the cost, source an
   two decimals, so quote the billed figure (R35).
 - A Seedream 5.5 image at 3840x2160 (the 16:9 master) is billed about twice a 2K image, about 0.087 USD (18.36 credits)
   against 0.043; the estimate shows 0.04 for both, so price 4K masters by hand (L228, L230).
+  With a second input image (the same house's look) the 4K master cost 20.05 credits, 0.095 USD (C20_OMA_DE, 2026-12-24)
 - ElevenLabs: quote from the price list (eleven_v3 takes 0.5 credit per character, tags included; voice isolation
   1,000 credits per minute; a sound effect with a set duration 40 credits per second). The workspace counter is shared
   by the team and moves some minutes after a call: read it before and a few minutes after a batch and report the
@@ -115,6 +116,15 @@ backlight, crossed lines, wrong gaze, a camera moved because the room is small).
   cameras of a conversation on one side of the line, draw a top-down map with the cameras for the editor, then make
   each shot's 9:16 photoreal still with the empty blockout as image 1 and the approved location stills as the look,
   and pass that still as the place of its shot (L439).
+- Camera placing in blender_set.py, three facts (C20_OMA_DE, 15 staging files, 2026-12-23): a 'depth' setup puts the
+  camera in front of the first name in "frames", so list the person nearest the camera first (with the far person
+  first it landed behind them at the far wall: 'the camera crossed the line', faces blocked by the wall cabinets); a
+  wide of three or four people gets "cam" and "aim" by hand; a single is shot from its partner's side, so the plate
+  behind a person is the side wall behind them, not the far wall, and the 16:9 master shows a side wall only as a
+  sliver: plan one view for every side wall that stands behind a face.
+- A place still shows no prop that comes into the clip from its own reference image (the product bag, the silver
+  cup, a phone): copy the staging file as `<id>x` without those furniture items and with only the setups whose view
+  is needed, and render it with --no-master; the still is made from that blockout (C20_OMA_DE: L04x, L05x).
 - A later state of the set (the story props moved, a new prop on the table) gets its own empty blockout of the setup
   without touching the set file: `blender -b blocking/<Lxx>_set.blend --python-expr "..."` moves the props, adds plain
   boxes for new ones (a dark box for the pouch, a flat disc for a tray), hides the `people` collection, sets 1080x1920
