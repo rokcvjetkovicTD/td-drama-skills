@@ -1,5 +1,5 @@
 {
- "next_id": 586,
+ "next_id": 588,
  "lessons": [
   {
    "id": 1,
@@ -12815,7 +12815,7 @@
    "rule": "A character whose sheet is attached, or whom LAYOUT places behind the speaker, tends to stand in every shot of the clip, also where the row keeps them out of frame: a close shot of the speaker, who looks at the partner beside the lens, then shows the partner behind her, and the viewer sees a second man. Give such a close shot its own job: only the speaker's sheet, a clean frame of the approved shot before it as the opening frame, a background without an open doorway, and not a word about the partner ('her eyes rest on one point close beside the lens', 'the only person in the frame, from edge to edge'; prepared so on C20_GIFTTAG_EN L06e). people_check.py counts the people of every shot after every clip and in every cut; from a clip that has the fault keep only the clean shots",
    "why": "A reaction shot with the person they react to standing behind them breaks the geography the patch was made to fix.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_LEITER_DE",
     "C20_GIFTTAG_EN"
@@ -12831,6 +12831,11 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "editor 2026-12-24 on the dinner and hallway cut v5: 'na 1:05 je kar postava moškega za Saro ko govori možu direktno, to mora bit odstranjeno'. HappyWan L06d, SETUP P: James's sheet was attached, LAYOUT placed him behind her 'between her and the glowing doorway' for the whole clip, and the wall's still showed the open dining room; he stood there although the row named only the wall. Seen by neither the clip check nor the cut check: people_check.py finds it now"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN L07j 2026-12-24: only Sarah's sheet and the empty kitchen still, no doorway, no word about the partner: 21 s in two setups, nobody else in the frame on the first take"
     }
    ],
    "history": [
@@ -15055,7 +15060,7 @@
    "rule": "When a scene is made again, or already has approved shots or voices, its free moving storyboard (L580) is a rhythm preview cut with intercut.py: the voices at their scene seconds, every approved shot that stays, and a labelled still for each shot still to be made. Order clips only for the seconds that are missing in it.",
    "why": "It shows the order of the faces, the length and the exact seconds to buy while a change still costs nothing; faults of the kept clips (a piece of the next shot at a cut, a look-alike product at the edge) come out before the money is spent.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -15065,6 +15070,11 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN kitchen, 2026-12-24: 60 shots, 156 s, 97 s of them new, ordered as 113 s of clips (first version: nine clips, 188 s); the preview showed three cuts with 1 to 10 frames of a neighbouring shot, one line 100 ms off its mouth and five faces too low for a caption"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN kitchen 2026-12-24: the editor approved the plan on the rhythm preview at the first showing ('Potrdi in pilot'); new clips ordered for 122 s, only what the preview lacked"
     }
    ],
    "history": [
@@ -15087,6 +15097,44 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN: the approved dinner cut v6 has a caption on the chin of the listening husband at 0:31; in the kitchen preview 27 of 58 captions had to go to the bottom of the zone (2026-12-24)"
+    }
+   ]
+  },
+  {
+   "id": 586,
+   "stage": "qa",
+   "rule": "Before a pilot is shown, set the person beside frames of the approved scene the story comes from (same evening, same look), all cropped to the same face size with the neck and the shoulders in the crop, and compare the neck, the jaw and the light on the skin. Measuring the face alone passes a clip in which she looks heavier than an hour before.",
+   "why": "The viewer compares her with the shot before; a look that jumps back spoils the story, and the pilot sets the look of every clip after it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN L07j t1, 2026-12-24: face width, jaw and skin tone lay inside the range of the approved shots, but the neck was visibly fuller than at the dinner the same evening (L05g)"
+    }
+   ]
+  },
+  {
+   "id": 587,
+   "stage": "prompts",
+   "rule": "A close shot of a woman who must look good (on her way or after) is lit 2:1, bright and soft, the key high and in front, also at night, and she stands tall with her head up ('when she looks down, only her eyes go down'). Light 'from the lamps above her' at 3:1 and a lowered head put a shadow under her chin and make her neck look fuller. Attach a clean frame of her from the approved scene of the same evening, close and head and shoulders.",
+   "why": "The same sheet and the same words for her build gave a slim neck at the dinner (2:1) and a full one in the kitchen (3:1 from above).",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-24: L05g (2:1, bright and soft) against L07j t1 (3:1, lamps above her, eyes and head lowered); the retake with this wording is prepared, not proven yet"
     }
    ]
   }

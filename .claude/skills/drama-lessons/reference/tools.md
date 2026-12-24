@@ -235,6 +235,9 @@ Rules live in SKILL.md, not here.
   each word onset and close in each pause? [L448]
 - The per-span lag of short emotional lines scatters up to 600 ms with a right picture: never read it alone. Finishing
   moves the voice 0 to 5 ms, a join more: measure clip by clip in the joined file (scene_check.py seq) [L448]
+- The proof on short lines is the closed sounds: on m, b, p, f and v the lips must be shut in the frames where the voice
+  drops (b, p, f) or hums (m). mouth_sheet.py with step 0.042 around five or six such words shows it. C20_GIFTTAG_EN L07j
+  read -333 and -542 ms (r 0.36 to 0.74) and was exact on all six: the correlation had locked on the neighbouring syllable.
 
 ## Voice tone across clips: voice_balance.py and EQ
 - Measure a HappyWan voice's tone on vowel frames with voice_balance.py against the clips the editor approved: on all
@@ -474,6 +477,9 @@ Rules live in SKILL.md, not here.
   has ended. A 70 s scene renders in about 25 s. The EDL is kept in the ad folder (edl_<scene>_v<n>.json).
 - Words that run on under pictures: `"voices": [{"clip", "in", "out", "at"}]` lays them at a second of the scene, the shots get
   `"voice": null`. WARN lips names each shot whose mouth is more than a frame off its own words, with the right "in".
+- The light of one clip: `"grades": {"L07j": "<ffmpeg filter>"}` beside "shots" (or "grade" on one shot) grades the whole picture
+  of that clip. Measure light, dark parts, bright parts, red and yellow on the skin of both clips first; a curve that lifts the
+  dark parts came nearer than gamma alone. It cannot change a shape: a fuller neck stays (R27: regenerate).
 - Captions and faces: `"cap_auto": true` puts every shot's captions under the chin and inside the 1:1 zone by itself; without
   it a WARN caption names the shot and the height. A mouth that stays covered at the bottom of the zone is a framing fault:
   lift the face (zoom and a minus dy). An approved cut had a caption on the listener's chin that nobody had seen
