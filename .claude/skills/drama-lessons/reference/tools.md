@@ -397,10 +397,11 @@ Rules live in SKILL.md, not here.
   use 1 percent of scale and 0.8 percent of the width (S08 after the repair: 0.998, 1.007, 1.001 at frames 3, 8, 16)
 - preflight.py reads single-letter setup names only (SETUP W, not W6): name a new setup with a free letter of the
   location, or every row warns 'names no SETUP' (C20_NEIGHBOUR_EN, 2026-12-21)
-- preflight.py on a HappyWan clip: run it without the body argument (its body reader expects Seedance's 'content'); its
-  rhythm WARN on a one-take reveal in short lines (R21, L505) stays with that reason, and it counts a hit's reaction only
-  by its own words (swallow, jaw clench, looks away, breath catches, eyes shine, a smile breaks, laughs...), so write the
-  reaction's actions with those words (C20_GIFTTAG_EN L05, 2026-12-21)
+- preflight.py on a HappyWan clip: pass the house comfy.py's job file as the second argument
+  (`preflight.py L05f tmp/L05f_t1.json`): since 2026-12-24 it reads its "refs", "seconds" and "audio" (a missing
+  picture, no Audio 1, a person of the clip's rows without a sheet, a wrong length); before that it stopped on
+  Seedance's 'content'. A clip of a parallel batch still gets the R23 warning (no last frame of the clip before
+  exists yet): say so and attach the stills of its own setups.
 - When join_match is not enough (the editor still sees the jump; C20 5:27: pose and framing 8 percent apart), put a silent
   HappyWan first/last-frame bridge in a pause (L520). Set first_frame to the frame after the last one shown and last_frame
   to the first frame of the next take, with 2 s, audio off, both as data: PNG at 480x854, and ratio 9:16. Then continue

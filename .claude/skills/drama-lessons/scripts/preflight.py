@@ -124,12 +124,21 @@ if last_of_loc:
 
 # ---- references --------------------------------------------------------------------------------
 if body and os.path.exists(body):
-    b = json.load(open(body)); urls = [x.get("image_url", {}).get("url", "") for x in b["content"] if x["type"] == "image_url"]
+    b = json.load(open(body))
+    # a job of the house comfy.py (HappyWan) names its pictures in "refs" and its length in "seconds"; a team body in "content" and "duration"
+    house = "content" not in b
+    urls = list(b.get("refs", [])) if house else [x.get("image_url", {}).get("url", "") for x in b["content"] if x["type"] == "image_url"]
+    if house:
+        b["duration"] = b.get("seconds")
+        for u in urls:                     # the kit runs in comfy-<task>/, so its paths start with ../
+            if not os.path.exists(re.sub(r"^\.\./", "", u)): W("refs", f"{u} does not exist")
+        if not b.get("sound") or not b.get("audio"): W("refs", "a HappyWan job needs sound on and Audio 1 (a silent clip: its length of silence)")
     ids_here = [c["id"] for c in loc["clips"]]
     prev = ids_here[ids_here.index(cid) - 1] if cid in ids_here and ids_here.index(cid) > 0 else None
     if prev and not any(prev in u or "lastframe" in u.lower() for u in urls):
         W("refs", f"{cid} follows {prev} at {loc['id']}: pass the end of {prev} (its last frame, each person's latest angle), not an older frame or the still alone (R23)")
     for name in loc.get("cast", {}):
+        if house and not any(re.search(rf"\b{re.escape(name)}\b", r[2]) for r in rows): continue      # not in this clip's rows
         if not any(name in u for u in urls): W("refs", f"{name} is in the cast of {loc['id']} but no sheet of {name} is passed")
     if b.get("duration") != clip.get("duration"): W("refs", f"body duration {b.get('duration')} != clip duration {clip.get('duration')}")
     if len(urls) > 10: W("refs", f"{len(urls)} reference images; at most 10 per job (router_generation.md): drop the least needed crop or prop")
