@@ -402,6 +402,9 @@ Rules live in SKILL.md, not here.
   picture, no Audio 1, a person of the clip's rows without a sheet, a wrong length); before that it stopped on
   Seedance's 'content'. A clip of a parallel batch still gets the R23 warning (no last frame of the clip before
   exists yet): say so and attach the stills of its own setups.
+- preflight.py's rhythm WARN on a one-take reveal in short lines (R21, L505) stays with that reason, and it counts a
+  hit's reaction only by its own words (swallow, jaw clench, looks away, breath catches, eyes shine, a smile breaks,
+  laughs...), so write the reaction's actions with those words (C20_GIFTTAG_EN L05, 2026-12-21)
 - When join_match is not enough (the editor still sees the jump; C20 5:27: pose and framing 8 percent apart), put a silent
   HappyWan first/last-frame bridge in a pause (L520). Set first_frame to the frame after the last one shown and last_frame
   to the first frame of the next take, with 2 s, audio off, both as data: PNG at 480x854, and ratio 9:16. Then continue
