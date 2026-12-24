@@ -1,5 +1,5 @@
 {
- "next_id": 571,
+ "next_id": 572,
  "lessons": [
   {
    "id": 1,
@@ -14774,6 +14774,25 @@
      "date": "2026-12-24",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN rough cut v3, S28 5.4-9.0 s and S29 2.3-5.9 s (editor 2026-12-24: 'kar pa me moti je zgrešen lipsync na možu ko je na drevesu in govori po telefonu'); preflight.py now warns when someone talks in a clip without Audio 1"
+    }
+   ]
+  },
+  {
+   "id": 571,
+   "stage": "voices",
+   "rule": "The isolated voice of a HappyWan patch still carries the model's own noises (steps in the snow, a crowd, cloth) in its wordless places, above all over a silent insert at its start. Before the patch is laid in, or in the finished cut, compare its voice with the words and with the cleaned voice that stood there before: whatever is neither a word nor a scripted breath, gasp or laugh becomes the silence of the cleaned voice, and the word before the patch keeps its own natural end. Check every patch of the ad at once, not only the place the editor names.",
+   "why": "Such noises stand alone, and the music ducks for them, so they sound like random effects in the background.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LEITER_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v40 7:19.4-7:20.0 (-18 dB) and 7:20.4-7:20.8 (-35 dB) over the heels shot, from B12_p2; editor: 'spet neki random zvoki v ozadju shota hoje v petah'. v41: silence from voice_v13 (match 1.000), picture unchanged; the gasp at 7:28.0 is in the cleaned voice and stays."
     }
    ]
   }
