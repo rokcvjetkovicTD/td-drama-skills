@@ -245,6 +245,16 @@ Rules live in SKILL.md, not here.
   earlier EQ of ours, then add air, not a mid boost: a 1 to 3.5 kHz lift on a dull line sounds like a phone [L313]
 - Compare the bands (1 to 3.5, 3.5 to 8, 8 to 16 kHz against the total) with the speaker's good line; a high shelf from
   3.5 or 8 kHz plus a little aexciter, mids untouched; the pauses above 6 kHz must not rise [L313]
+- `scripts/voice_tone.py --takes` (guide takes) or `--clips <ids>` prints every voice's bands and names a MUFFLED one, 8 dB
+  or more under the others at 3.5 to 9 kHz; preflight.py runs it on the clip's speakers (WARN tone). HappyWan keeps the
+  tone of Audio 1 within 1 to 3 dB up to 6 kHz and is darker above it.
+- `scripts/clear_voice.py <clip> [<spec.json>]` repairs a muffled clip from its own voice, free, about 40 s: an equaliser,
+  a shelf per phrase, and the band over 5.6 kHz written new by an open speech super-resolution model (fetched once,
+  440 MB), because above about 7 kHz a muffled voice holds only codec hiss and an equaliser alone lifts that. Then
+  close_mic.py as always. Lower the phrases that turn sharp (a word full of s: -6) and the laughs and breaths (-4 to -6),
+  measure against the partner's lines, and check pitch, timing and words after it. A second finish_wan.sh undoes it.
+  C20_GIFTTAG_EN L05f (2026-12-24): vowels at 4 to 12 kHz from -40 to -29 dB (Sarah -28), pitch and timing unchanged.
+- A voice can also sound thick because the own-sound stem carries its consonants a second time: see intercut.py's WARN.
 
 ## continuity_pair.py and the scene by numbers
 - continuity_pair.py can stop on a clip whose end frame it cannot extract (ffmpeg exit 254): build the pairs by hand,

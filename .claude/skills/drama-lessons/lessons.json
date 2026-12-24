@@ -1,5 +1,5 @@
 {
- "next_id": 577,
+ "next_id": 578,
  "lessons": [
   {
    "id": 1,
@@ -14893,6 +14893,25 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-24, dinner cut v4, shot 10: Olivia's raised finger left only its red tip in the lower left corner for about six frames; moving the crop 7.5 percent to the right removed it"
+    }
+   ]
+  },
+  {
+   "id": 577,
+   "stage": "voices",
+   "rule": "Before the clips of a scene are generated, compare the tone of every speaker's guide takes and voice sample (voice_tone.py --takes; preflight WARN tone): a voice 8 dB or more darker than its partners at 3.5 to 9 kHz is recorded again clearer, or brightened, before it becomes Audio 1; in a finished clip clear_voice.py brings it to the partner's clarity without a new take",
+   "why": "HappyWan keeps the tone of the guide take, so a dark ElevenLabs take gives a muffled clip that passes the speech, pitch and loudness checks, and beside a clear partner the ear hears it at once",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "editor 2026-12-24 on C20_GIFTTAG_EN dinner v4: 'Olivijin glas v pogovoru s Sarah zamolkel. Popravi ga, da bo tako jasen kot Sarin.' Her takes read 14 dB darker than the other voices at 3.5 to 9 kHz, the clip 11 dB; repaired free in v5"
     }
    ]
   }

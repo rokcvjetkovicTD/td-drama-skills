@@ -21,7 +21,8 @@ shot, of 1920, when a punch-in brings the chin down to them), "note" (printed in
 
 Picture: raw/<clip>_clean.mp4 (the finished clip without captions), else its take in plan.json. Voice: clips/<clip>.mp4 (the
 finished voice chain). Own sound: the no_vocals stem of the clip (own_sound.py), levelled as own_sound.py does; a silent clip:
-its raw's own sound + 2 dB. Bed: one continuous loop under the whole scene, <bed_under> dB under the voice.
+its raw's own sound + 2 dB. The stem keeps some of the speaker's own consonants ("differently": its d was as loud as the word): a WARN names
+the seconds; "own_db" -10 to -14 on that shot takes them out. Bed: one continuous loop under the whole scene, <bed_under> dB under the voice.
 Captions: the rows of tmp/<clip>_tv.ass whose words are in a laid voice, moved to the scene's time and burned once at the end; a
 row keeps its height; a row never starts before its voice or runs into the next row. Writes <out.mp4>, <out>_list.json
 (the shots with their scene times) and tmp/<out>_captions.ass, and prints every shot, the mean length and the loudness."""
@@ -85,6 +86,11 @@ for i, s in enumerate(S):
         for q in (r if isinstance(r[0], list) else [r]):
             x = v[int(q[0] * SR):int(q[1] * SR)]; at = s["at"] / FPS + q[0] - s["fa"] / FPS + (q[2] if len(q) > 2 else 0); add(voice, x * 10 ** ((q[3] if len(q) > 3 else 0) / 20), int(round(at * SR)), .008, q[4] if len(q) > 4 else .02); laid.append((s["clip"], q[0], q[1], at))
 def db(x): return 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9)
+# the no_vocals stem keeps some of the speaker's own consonants: under the words they double them and the voice sounds thick
+from scipy.signal import butter, sosfiltfilt
+hf = lambda x: (lambda y: 10 * np.log10((y[:len(y) // 480 * 480].reshape(-1, 480) ** 2).mean(1) + 1e-12))(sosfiltfilt(butter(4, [2500, 9000], "band", fs=SR, output="sos"), x.mean(1)))
+hv, ho = hf(voice), hf(own); lk = [i for i in range(len(ho)) if hv[i] > -50 and ho[i] > hv[i] - 6 and ho[i] == ho[max(0, i - 20):i + 21].max()]
+if lk: print("WARN own sound as loud as the word it falls on, a leaked consonant or a real object? Look, then lower that shot's own_db: " + ", ".join(f"{i / 100:.2f} s" for i in lk[:12]))
 lv = [db(voice[i:i + 4800]) for i in range(0, len(voice) - 4800, 4800)]; vl = np.percentile([v for v in lv if v > -45], 60)
 mix = voice + own
 if E.get("bed"):

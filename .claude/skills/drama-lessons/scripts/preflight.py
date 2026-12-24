@@ -38,6 +38,7 @@ Checks, each from a failure we already paid for:
   product  a frother without its reference image, a held product without the five-digit hand line, "reads the label"
   contin.  plan.json "continuity" states (glasses off, a bag handed over) restated in every clip of their range
   look     the first clip of the ad (the pilot): plan.json "look" with a thesis, three to five rules and one break (R46)
+  tone     the speaker's guide takes against the other voices' (voice_tone.py): a dark take gives a muffled clip
 Prints WARN lines with the fix; 'PREFLIGHT OK' when nothing is found. Fix every WARN or say why it stays."""
 import glob, json, os, re, sys
 
@@ -478,6 +479,15 @@ if cid == next((c["id"] for l_ in plan["locations"] for c in l_.get("clips", [])
         W("look", f"plan.json \"look\" has no {', '.join(miss)}: write the thesis, three to five rules and the one break before the pilot (R46, craft.md 9)")
     elif not 3 <= len(lk["rules"]) <= 5:
         W("look", f"plan.json \"look\" has {len(lk['rules'])} rule(s); three to five, each from one lever of craft.md 9")
+
+# ---- tone: the model keeps the tone of the guide take, so a dark take gives a muffled clip (C20_GIFTTAG_EN L05f) ----
+try:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from voice_tone import voices, muffled
+    says = {L[str(n)].get("name") or (L[str(n)].get("label") or "?").split()[0] for n in range(int(clip["first"]), int(clip["last"]) + 1) if str(n) in L}
+    if os.path.exists(f"tmp/dlg/{cid}_plan.json"): says |= {x["speaker"] for x in json.load(open(f"tmp/dlg/{cid}_plan.json")).get("lines", [])}
+    for n, d in muffled(voices(["--takes"])).items():
+        if n in says: W("tone", f"{n}'s takes are {d:.0f} dB darker at 3.5 to 9 kHz than the other voices': the clip will sound muffled; record them clearer or brighten Audio 1 and the voice sample first (voice_tone.py --takes)")
+except (ImportError, FileNotFoundError, IndexError, ValueError) as e: print(f"tone check skipped: {type(e).__name__}")
 
 print("\n".join(warn) if warn else "", end="\n" if warn else "")
 print(f"{cid}: " + (f"PREFLIGHT {len(warn)} WARNING(S): fix them or say why they stay" if warn else "PREFLIGHT OK"))
