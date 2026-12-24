@@ -181,6 +181,11 @@ Rules live in SKILL.md, not here.
   text (and spoken) in lines.json to the clip's part, run finish_wan.sh, then put lines.json back (a backup and a
   trap on exit). Finish such clips one after another, never two at once, since both read and change lines.json
 
+- speech_natural.py reads the ad's language from project.json "lang" (2026-12-24): with its old English model a German
+  clip gave 'line not found' for every line and one false RUSHED x0.77 (C20_OMA_DE S03: the line was x1.05). Its take
+  files are takes/lines/<nnn>_<Name>.wav: write there the line as the model got it (pauses already cut for Audio 1),
+  so tempo is compared like with like. Numbers are compared as words ('30 Jahre' is 'Dreißig Jahre')
+
 ## Voice-over: picture_fit.py --vo and vo_block.py
 - picture_fit.py --vo lays the take on a clip with no mouth on screen (R27) and takes each line from its spoken words
   out to the silence, not from ElevenLabs segment marks; NOTE or WARN shows where they disagree [L378]

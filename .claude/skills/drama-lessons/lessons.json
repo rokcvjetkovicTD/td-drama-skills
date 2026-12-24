@@ -1,5 +1,5 @@
 {
- "next_id": 587,
+ "next_id": 588,
  "lessons": [
   {
    "id": 1,
@@ -15111,6 +15111,25 @@
      "date": "2026-12-24",
      "ad": "C20_LEITER_DE",
      "text": "C20_LEITER_DE: the rejection of 2026-12-22 named five points; on 2026-12-23 09:22 UTC it was replaced by one (Thomas's cut sentence, 'No new generation. Nothing else to change'), 16 minutes after the last new shot was made, and it was read only on 2026-12-24; the PO rules went from version 7 to 24 in the same two days."
+    }
+   ]
+  },
+  {
+   "id": 587,
+   "stage": "prompts",
+   "rule": "On HappyWan a line ends where its storyboard row ends, so the cut can land on the last word. In every row with a line, write the end of the line as a timed state ('By 11.60 he has finished; from 11.60 to 13.10 his lips are closed, his jaw set'), leave 1.4 s between the planned last word and the cut for the clip's first speaker and 2 s for a second speaker, cut the pauses inside a line to about 0.3 s in Audio 1 (they come out at about 0.8 s), and write states, not a list of silent actions, before a second speaker's line: each written action is played out before he speaks.",
+   "why": "With 1 s after each line and four silent actions before the second speaker's line, two of three lines ended exactly on their cuts and one came 1.8 s late; with the timed end state and the longer room every line ended 0.3 to 0.75 s before its cut.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE S03_t1 against S04_t1, 2026-12-24 (the same hallway, the same sheets, voice samples for every speaker): S03 lines ended at 5.25 / 10.67 / 19.03 s with cuts at 5.67 / 10.67 / 19.04 s; S04 lines ended at 6.4 / 12.4 s with cuts at 6.67 / 13.17 s and the last line 2.1 s before the end of the clip; speech_natural tempo x0.96 to x1.12 in both."
     }
    ]
   }

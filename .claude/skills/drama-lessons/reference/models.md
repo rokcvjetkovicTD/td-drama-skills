@@ -125,6 +125,14 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   with a cast-voice sample from the first clip: the four lines came 0.3, 0.3, 0.3 and 0.9 s after their place in Audio
   1 (gaps of 0.6 s in Audio 1), each within 9 percent of its take's length and within 6 percent of its pitch; the last
   word ended 2.3 s before the end with 3.1 s planned. Without a cut the second speaker does not wait the 2.3 s above.
+- Measured on C20_OMA_DE S03 and S04 (2026-12-24, single shots B, G, B, T and C, F, C): every line ended within 0.4 s
+  of the end of its row, whatever its place in Audio 1. With 1 s between the planned last word and the cut (S03) the
+  second speaker, who had four silent actions written before her line, began 1.8 s late (3.9 s after the cut) and her
+  last word ended on the cut; the first speaker, back after that cut, began 1.3 s early (0.9 s after it) and her pauses
+  of 0.4 s in Audio 1 came out at 1.2 to 1.9 s, the last word again on the cut. With 1.4 to 2 s between the planned
+  last word and the cut, pauses cut to 0.3 s in Audio 1, and each row ending 'By <t> she has finished; from <t> to
+  <cut> her lips are closed' (S04), the lines ended 0.3 and 0.75 s before their cuts, the second speaker began 0.8 s
+  late, pauses came out at about 0.8 s and tempo stayed within x0.96 to x1.11 of the takes.
 - A pause inside a line grows by about 1.2 s (0.7 s in Audio 1 came out as 1.5 to 2.5 s): cut it to about 0.7 s in
   Audio 1 when about 2 s is wanted on screen. [L424]
 - A row with no face in frame (an insert) absorbs the drift. A reaction row squeezed into a 0.7 s gap is overrun by the
