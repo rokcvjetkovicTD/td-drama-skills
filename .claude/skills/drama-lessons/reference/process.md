@@ -10,6 +10,9 @@ Built on 7 Dec 2026 from the AI CC meeting of 4 Dec 2026 and the cost, source an
   megapixels (1440x2560, 2560x1440, 2048x2048), 0.079 USD (16.67 credits) at 8.3 megapixels (3840x2160, 2880x2880), plus
   0.008 USD (1.69 credits) for each reference image. `cc_comfy.py estimate` counts both to the credit: quote its figure
   (R35). `router.py estimate` shows 0.04 for every still. (L228, L230)
+- A 1k still (720x1280) is cheaper: one with one reference was billed 5.91 credits (0.028 USD), so about 4.2 credits
+  for the image plus 1.69 for the reference; a 2k still (1440x2560) with two references was billed 10.76 credits, as
+  the line above says (C20_DANCE_EN, 2026-12-24, both through the house comfy.py).
 - ElevenLabs: quote from the price list (eleven_v3 takes 0.5 credit per character, tags included; voice isolation
   1,000 credits per minute; a sound effect with a set duration 40 credits per second). The workspace counter is shared
   by the team and moves some minutes after a call: read it before and a few minutes after a batch and report the
@@ -192,6 +195,14 @@ drives the editor's open Blender and is only for adjusting a built set live and 
 
 - An iteration remix (ITER task): take only story beats, pacing and character types from the winner; places, season
   and colour palette come from the brief, so Meta does not see the same ad (L213).
+- When the reference is our own finished ad and its body stays (new intros only; C20_DANCE_EN, 2026-12-24, L543): the
+  subagent's `ref/details.md` covers the old intro and every body scene the brief names: a shot list with size, camera
+  and caption, each place as the camera shows it (doors, where tables and the stage stand), wardrobe per person per
+  scene, how the lead moves, the median shot length and how many shots move. The old prompts (section 2) give LAYOUT
+  and CHARACTERS word for word. Scan the final for its time cards (large white text in the upper band) so a new card
+  matches them, and note where the body breaks its own continuity (there: a dress fitted in most shots and flared in
+  one): the new intro follows the sheet. Its pace and camera numbers are the measure when the brief's seconds and our
+  look disagree: ask the editor which of the two the intros follow before any prompt.
 
 ## 6. Coverage and continuity
 - About 40 s of dialogue or more in a location: at least four setups besides inserts (the master, one close setup per
@@ -457,7 +468,8 @@ test (overrides.md O4).
 - The house route: the task's comfy.py, downloaded again before every run as the start text says (`mkdir -p
   comfy-<task> && cd comfy-<task> && curl -sSf -o comfy.py https://command-center.tasty-dose.com/api/aicc/kit/<task>`,
   or the team's `router.py script`). Read its usage first: what it makes changes with Command Center, and the start
-  text of the day and `python3 comfy.py` win over the notes here. Since 2026-12-15 it takes audio references for
+  text of the day and `python3 comfy.py` win over the notes here. Before any price goes to the editor run `kit_check.py` on the
+  job files: free, it names every job the kit would refuse (tools.md, cc_comfy.py). Since 2026-12-15 it takes audio references for
   Seedance and HappyWan (L338); HappyWan dialogue is planned with `python3 comfy.py --dialogue plan.json` (start text).
 - Our route, for a body the house script cannot express (a 16:9 or 4K still, a HappyWan body with its own
   negative_prompt from wan_body.py): the same address directly, `TD_TASK=<task id> python3 scripts/cc_comfy.py
