@@ -148,8 +148,8 @@ def main():
             W(f"SETUP {k}: a {size} at {f} mm needs {d:.1f} m of distance but the room is {depth:g} m deep; use {fmax} mm or wider, never more distance")
         if not interior and time == "noon" and size in ("MCU", "CU"): W(f"SETUP {k}: midday sun on a {size} gives hard shadows in the eyes; move into shade or overcast")
         # ---- over-the-shoulder: the camera must stand behind the listener (needs "positions", as for blender_set.py) ----
-        POSN = D.get("positions", {})
-        if st.get("over") and speaker in POSN and st["over"] in POSN:
+        POSN = {**D.get("positions", {}), **st.get("positions", {})}   # the setup's own moment wins; null = not here
+        if st.get("over") and POSN.get(speaker) and POSN.get(st["over"]):
             a_, b_ = POSN[speaker], POSN[st["over"]]
             dist_p = math.hypot(a_["x"] - b_["x"], a_["y"] - b_["y"])
             if d < dist_p + 0.5:
