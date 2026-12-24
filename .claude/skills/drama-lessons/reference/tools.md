@@ -243,7 +243,11 @@ Rules live in SKILL.md, not here.
   from its raw with its .ass minus the moved lines (ffmpeg ass=, the same style and PlayRes), the finished clip's sound
   copied; check first that the finished picture is the raw plus subtitles only (mean difference about 1) (C20_NEIGHBOUR_EN)
 
-## Lip-sync: lip_offset.py and mouth_sheet.py
+## Lip-sync: lip_closures.py, lip_offset.py and mouth_sheet.py
+- lip_closures.py <clip.mp4> <cleaned voice.wav> tmp/words/<clip>.json decides: at every m, b and p the lips must be
+  shut, and all of them together give the lag between lips and voice. Finishing runs it by itself ("== lips"). Our
+  HappyWan clips read -46 to -88 ms (the lips a little ahead, as in life). A voice moved on purpose by 0.15 s and more
+  was found in all four clips tried; with fewer than 4 such sounds it gives no verdict: look at the mouth sheet.
 - Check the lip-sync of every spoken clip before it is shown and again in the joined scene: lip_offset.py <clip>
   <cleaned voice> <spans>; clips the editor approved read r 0.5 to 0.76 [L448]
 - At r 0.3 or less look frame by frame: mouth_sheet.py <clip> <voice> <t0> <t1> <out.jpg> 0.083. Does the mouth open on
@@ -253,6 +257,11 @@ Rules live in SKILL.md, not here.
 - The proof on short lines is the closed sounds: on m, b, p, f and v the lips must be shut in the frames where the voice
   drops (b, p, f) or hums (m). mouth_sheet.py with step 0.042 around five or six such words shows it. C20_GIFTTAG_EN L07j
   read -333 and -542 ms (r 0.36 to 0.74) and was exact on all six: the correlation had locked on the neighbouring syllable.
+
+## The same person as in the approved scene: face_compare.py
+- face_compare.py <out.jpg> "label|clip|second" ... lays one person's face from several clips side by side at the same
+  face size, neck and shoulders included, and prints skin tone and light. Run it on every pilot against the approved
+  scene of the same evening, and send the picture with the pilot [L589] [L590]
 
 ## Voice tone across clips: voice_balance.py and EQ
 - Measure a HappyWan voice's tone on vowel frames with voice_balance.py against the clips the editor approved: on all

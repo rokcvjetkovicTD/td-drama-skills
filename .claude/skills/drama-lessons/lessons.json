@@ -1,5 +1,5 @@
 {
- "next_id": 592,
+ "next_id": 593,
  "lessons": [
   {
    "id": 1,
@@ -15180,7 +15180,7 @@
    "rule": "Before a pilot is shown, set the person beside frames of the approved scene the story comes from (same evening, same look), all cropped to the same face size with the neck and the shoulders in the crop, and compare the neck, the jaw and the light on the skin. Measuring the face alone passes a clip in which she looks heavier than an hour before.",
    "why": "The viewer compares her with the shot before; a look that jumps back spoils the story, and the pilot sets the look of every clip after it.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -15190,6 +15190,11 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN L07j t1, 2026-12-24: face width, jaw and skin tone lay inside the range of the approved shots, but the neck was visibly fuller than at the dinner the same evening (L05g)"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN L07j t2 (2026-12-24): beside the dinner at the same face size the corrected pilot has the same neck and jaw, skin L 47-51 (dinner 48-49), bright:dark cheek 1.4 (dinner 1.3, first pilot 2.0). scripts of the ad: tmp/face_compare.py"
     }
    ]
   },
@@ -15199,7 +15204,7 @@
    "rule": "A close shot of a woman who must look good (on her way or after) is lit 2:1, bright and soft, the key high and in front, also at night, and she stands tall with her head up ('when she looks down, only her eyes go down'). Light 'from the lamps above her' at 3:1 and a lowered head put a shadow under her chin and make her neck look fuller. Attach a clean frame of her from the approved scene of the same evening, close and head and shoulders.",
    "why": "The same sheet and the same words for her build gave a slim neck at the dinner (2:1) and a full one in the kitchen (3:1 from above).",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -15209,6 +15214,11 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-24: L05g (2:1, bright and soft) against L07j t1 (3:1, lamps above her, eyes and head lowered); the retake with this wording is prepared, not proven yet"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN L07j t2: 2:1 light from the front, head up, a clean dinner frame of her attached: the neck and jaw came back as at the dinner in one take"
     }
    ]
   },
@@ -15217,6 +15227,30 @@
    "stage": "voices",
    "rule": "The video model copies a fault of the guide take at the same words: a vowel whose voice breaks for 50 to 90 ms comes back as a skip, and a word standing alone after half a second of silence is swallowed. Before a clip is priced, check its guide lines (preflight runs take_breaks.py), compare every recording of the line that is already paid for and use the clean one, and send the editor the clip's exact guide audio with the price.",
    "why": "A take costs cents, the clip a dollar; the editor heard the skip only in the paid pilot, while a clean second recording of the same line had been lying in takes/ for two days. Measurements cannot hear, the editor can.",
+   "status": "candidate",
+   "seen": 2,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-24: 'You will think I'm crazy.' (first recording: 207 to 100 Hz at 0.47 and 0.67 s) gave the skip at the same words in both clips made from it (L07b, L07j t1); the second recording has none and its 'and' after 'Christmas' is clear"
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN L07j t2: with the clean second recording as Audio 1 the skip in 'You will think I'm crazy' is gone and 'and he gave it' is spoken whole (Whisper 0.99); take_breaks.py: no break in the finished voice"
+    }
+   ]
+  },
+  {
+   "id": 592,
+   "stage": "qa",
+   "rule": "Judge the lip-sync of a short line by its closed sounds, not by a correlation: at every m, b and p the lips must be shut, and lip_closures.py lays all of a clip's closed sounds over each other and gives one lag for the clip (right HappyWan clips read -46 to -88 ms, the lips a little ahead). The lag lip_offset.py prints for a line under about 4 s is noise.",
+   "why": "Loudness and mouth opening repeat with every syllable, so on two or three syllables the correlation locks on the wrong one; a closed lip is one exact moment.",
    "status": "candidate",
    "seen": 1,
    "ads": [
@@ -15227,7 +15261,7 @@
     {
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
-     "text": "C20_GIFTTAG_EN 2026-12-24: 'You will think I'm crazy.' (first recording: 207 to 100 Hz at 0.47 and 0.67 s) gave the skip at the same words in both clips made from it (L07b, L07j t1); the second recording has none and its 'and' after 'Christmas' is clear"
+     "text": "C20_GIFTTAG_EN 2026-12-24: lip_offset.py read -583 to +625 ms (r 0.29 to 0.69) on L07j t2 and L07r, whose lips are exact on 15 of 16 closed sounds; a voice moved on purpose by 0.15 to 0.30 s was found in all four clips tried (L07j, L07r, L07d, L07h)"
     }
    ]
   }

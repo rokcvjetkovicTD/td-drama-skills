@@ -77,6 +77,10 @@ echo "== subtitles in 1:1";  python3 "$S/subs_11_check.py" "$c" "tmp/${c}_tv.ass
 echo "== voice";             python3 "$S/voice_check.py" "$c" < /dev/null 2>&1 | grep -v "$F" | tail -6
 echo "== faces in 1:1";      python3 "$T/crop_check.py" "clips/$c.mp4" 1:1 < /dev/null 2>&1 | grep -E "PASS|FAIL|OUTSIDE" || true
 echo "== speech";            python3 "$T/qa_gate.py" "clips/$c.mp4" "scenes/$c.mp3" "$a" "$b" < /dev/null 2>&1 | grep -E "SPEECH|ERROR|BLUR|heard" || true
+# the lips on the closed sounds m, b, p (L448): decides on short lines, where lip_offset.py finds no clear match
+if [ -f "tmp/words/$c.json" ] && [ -f "tmp/iso/${c}_voice.wav" ]; then
+  echo "== lips";              python3 "$S/lip_closures.py" "clips/$c.mp4" "tmp/iso/${c}_voice.wav" "tmp/words/$c.json" --quiet < /dev/null 2>/dev/null | tail -1 || true
+fi
 if [ -n "$amb" ]; then
   L=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "clips/$c.mp4")
   V=$(ffmpeg -nostdin -i "clips/$c.mp4" -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1 | awk '{print $2}')
