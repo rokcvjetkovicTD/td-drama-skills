@@ -23,6 +23,15 @@ Built on 7 Dec 2026 from the AI CC meeting of 4 Dec 2026 and the cost, source an
   project.json "final_name" and shown to the editor instead of asking for it) and `comfy.happywan.guide` the
   HappyWan guide. The links last 24 hours: call td_task again for new ones. The lines below are for what td_task
   does not carry.
+- An earlier ad of ours whose body, people, places or voices are reused (seen 2026-12-24, C20_DANCE_EN: new intros
+  for the live UK2.5 S2; L543): on the shared drive its script folder holds `Export/<market>/` with the final and
+  `Media/` with `AICC/Reference` (every reference image and voice sample, `ref_<hash>.png` or `.wav`), `IMG`
+  (Seedream stills) and `Video/<part>` (raw clips with their own sound), each generation with a `.json` beside it
+  (prompt, model, refs, parameters). Walk up from the final's folder and list by `parentId`; a title search
+  returns unrelated files. The prompts name the files ("SARAH = Image 1", "Audio 1 is only a sample of SARAH's
+  voice"): build the table of who and what is which file from them and check it on one contact sheet before stage
+  1. A subagent downloads them with the Drive connector, comparing byte sizes; it refuses a file over 10 MB (7 of
+  21 raw clips), so ask the editor for such a clip only when a frame or a voice from it is needed.
 - Atria links (app.tryatria.com/ad/...) open without login: open the page in the built-in browser, press play, read
   the video element's src (cdn.tryatria.com/adfiles/<id>.mp4) and curl it to `ref/reference.mp4`.
 - Coffee 2.0 product images: Drive shared drive "Tasty Dose", folder "COFFEE 2.0 COFFEE" (COFFEE PACK.png), the
