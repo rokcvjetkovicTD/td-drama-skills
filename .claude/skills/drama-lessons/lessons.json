@@ -1,5 +1,5 @@
 {
- "next_id": 598,
+ "next_id": 599,
  "lessons": [
   {
    "id": 1,
@@ -15419,6 +15419,25 @@
      "date": "2026-12-24",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE 2026-12-24: Wife, Husband, Sabine and the Waiter from the 1080x1920 master of P24.5 S6: all four sheets matched on the first take (14.14, 14.14, 12.45 and 10.76 credits for 4, 4, 3 and 2 input images); the Wife's face came from the terrace close-ups at 2:36 and 2:49, her dress from the dinner wide. Her two side profiles pushed the stomach past the bust line and were covered with the backdrop (L383)."
+    }
+   ]
+  },
+  {
+   "id": 598,
+   "stage": "reference",
+   "rule": "New intros for a finished ad whose body stays (an intros-only iteration) follow our current look, not the body's older style: a steady camera with hard cuts, people moving in the frame, real reactions, a camera move only where the brief orders one and tears only at the brief's peak. Ask it once at stage 1, with the old intro's measured pace beside the question (shots, median length, how many move), and write the answer into plan.json look.",
+   "why": "The body of an older ad can be cut in the style our rules have since left (a push-in on almost every shot, theatrical faces); copying it into new intros would bring that style back, and not asking would leave the join between two styles to chance.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DANCE_EN"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN stage 1, 2026-12-24 (t_u9269v56): asked 'steady by our rules or the body's style' with the old intro's numbers (25 shots in 53 s, 21 with a moving camera) and a sheet of its shots; the editor answered 'Mirna kamera'."
     }
    ]
   }
