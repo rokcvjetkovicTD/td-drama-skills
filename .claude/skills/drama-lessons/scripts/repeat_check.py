@@ -12,6 +12,8 @@ import subprocess, sys, numpy as np
 f = sys.argv[1]; W, H = 60, 106
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-vf', f'scale={W}:{H}:flags=area,format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
 G = np.frombuffer(raw, np.uint8).reshape(-1, H, W).astype(np.float32); n = len(G)
+want = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=nb_frames', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.strip()
+if want.isdigit() and n < int(want) - 2: print(f'FAIL {f}: only {n} of {want} frames could be read (is it still being written?): the rest was not checked'); sys.exit(2)
 k = np.ones((H, W), bool); k[int(H * .55):int(H * .80)] = False
 X = G[:, k]; step = np.abs(np.diff(X, axis=0)).mean(1); mean = X.mean(1)
 t = lambda i: f'{int(i / 1440)}:{i / 24 % 60:05.2f}'
