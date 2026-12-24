@@ -115,6 +115,16 @@ for sent in re.split(r"(?<=[.;])\s|\n", re.sub(r'"[^"]*"', '""', sb)):
         if not re.search(r"towards the camera|away from the camera|back to the camera|from behind|facing the camera|screen-left|screen-right|out of frame|through the|to the stairs|down the stairs|up the|UP|into|out through|away from her body|down the drain", sent, re.I):
             W("motion", f"movement without a direction relative to the camera: '{sent.strip()[:90]}'")
 
+# ---- a mouth that talks in a silent clip -------------------------------------------------------
+# C20_NEIGHBOUR_EN S28, S29: James talked into his phone through a window in clips made without sound, his line was laid in the edit; at a medium wide
+# (a face of about 70 px at 480p) the lips read, and the editor saw it at once (2026-12-24: 'moti me zgrešen lipsync na možu').
+try: _silent = len(sys.argv) > 2 and os.path.exists(sys.argv[2]) and '"audio_url"' not in open(sys.argv[2], encoding="utf-8").read()
+except OSError: _silent = False
+if _silent:
+    for a, b, t in rows:
+        m = re.search(r"\b(talk(?:s|ing)?|speak(?:s|ing)?|says|shout(?:s|ing)?|whisper(?:s|ing)?)\b", re.sub(r"nobody speaks", "", t, flags=re.I), re.I)
+        if m: W("lips", f"row {a:05.2f}-{b:05.2f}: someone '{m.group(1)}' on screen, but this clip has no Audio 1: the mouth will match no line. Generate the shot with its line, or keep the mouth closed or out of sight (R27)")
+
 # ---- ending ------------------------------------------------------------------------------------
 last_of_loc = loc["clips"][-1]["id"] == cid
 if last_of_loc:
