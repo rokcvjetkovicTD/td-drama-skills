@@ -1,5 +1,5 @@
 {
- "next_id": 596,
+ "next_id": 597,
  "lessons": [
   {
    "id": 1,
@@ -15312,6 +15312,25 @@
      "date": "2026-12-24",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE, 2026-12-24: task field instructions.intro_1_instruction against the INTRO 1 stage direction of the script; the reference opens on 11.7 s of the kiss; the editor's answer after seeing both quotes: 'Poljub ostane'."
+    }
+   ]
+  },
+  {
+   "id": 596,
+   "stage": "characters",
+   "rule": "When new clips must match the people of a finished video whose project is gone (an intros-only iteration), make each person's sheet from the video itself: after the layout image pass one or two tight, caption-free face crops from the closest shots anywhere in the video (two angles) and one crop of the outfit and hair from the scene to match, name them in the prompt ('the second and third attached images are the identity: the SAME woman, seen from two angles; keep her facial identity exactly ...; the fourth shows her at the dinner: copy her dress, her necklace and her hairstyle exactly') and describe the person again in words. Seedream accepts faces from our own earlier video.",
+   "why": "Without the original sheets the new clips show other faces a few seconds before the old footage; a face seen only small in the scene itself is found large in a later scene.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-24",
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-24: Wife, Husband, Sabine and the Waiter from the 1080x1920 master of P24.5 S6: all four sheets matched on the first take (14.14, 14.14, 12.45 and 10.76 credits for 4, 4, 3 and 2 input images); the Wife's face came from the terrace close-ups at 2:36 and 2:49, her dress from the dinner wide. Her two side profiles pushed the stomach past the bust line and were covered with the backdrop (L383)."
     }
    ]
   }
