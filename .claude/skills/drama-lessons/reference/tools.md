@@ -71,6 +71,10 @@ Rules live in SKILL.md, not here.
   end, the source still loud 0.25 s past the cut). A breath at the edge is harmless: listen before re-cutting
 
 ## cc_comfy.py and Command Center jobs
+- Read the house script's usage by running it without arguments (python3 comfy.py), never with cat or sed: the file carries
+  the task's token, and its first 60 lines print it into the session
+- HappyWan "edit": true changes a supplied clip and bills its source seconds as well (a 4 s shot costs 8 s). Not tried with a
+  line in Audio 1 yet: a test first, priced and asked (R39)
 - HappyWan (wan/happywan): 2 to 45 s, 480p, image references, first and last frame, audio at the same price. What the
   task's comfy.py takes changes: read its usage first (process.md 10) [L277]
 - HappyWan billed 0.050 USD a second at 480P on every job so far (about 10.55 credits a second); Command Center's free
@@ -124,6 +128,8 @@ Rules live in SKILL.md, not here.
   of the transcript [L171]
 
 ## voice_iso.py: isolation and mutes
+- The service refuses sound under 4.6 s (HTTP 400 audio_too_short): voice_iso.py now sends a short clip with silence behind it
+  and cuts the answer back to the clip (C20_NEIGHBOUR_EN S29pW, 4.05 s)
 - voice_iso.py caches the isolation per clip by a hash of the clip's sound, so a second finish costs nothing. After
   finishing a new take, check that tmp/iso/<id>_voice.wav correlates near 1 with the raw clip's envelope [L366, L440]
 - A word the model says twice ('You, you helped me'): mute the first in the isolated voice (finish_wan.sh ... -- --mute
@@ -351,6 +357,12 @@ Rules live in SKILL.md, not here.
   explaining, the person's own close-up in natural light, a real prop insert [L508, replaces L385]
 
 ## Edit lists and joins: assemble_sync.py, roughcut.py, scene_check.py seq, join_match.py
+- scene_check.py pre reads plan.json in fixed shapes and stops with a traceback on another one: "states" is
+  {clip: {"start": {person or "set": "..."}, "end": {...}}}, "props" is {name: {"what", "timeline": [{"clip", "start",
+  "end", "action"}]}}, "sound" is {place: {"bed": "sfx/<file>", "under": 22}}, and each entry of "clips" carries "loc".
+  It looks for a setup's still as locations/<place>*_set_<setup>.png and for its view with the same wildcard, so a
+  variant staging whose id starts with the place's id (L01b beside L01) can be paired with the wrong view: look at
+  tmp/<clip>_setups.png and compare the right pair yourself (C20_OMA_DE S01, 2026-12-24)
 - roughcut.py runs assemble_sync.py, which re-mixes every entry in mono and normalises it again, and its labelled copy
   uses a Mac font (/System/Library/Fonts/Helvetica.ttc): to join approved stereo act mixes, join the finished files frame-exact,
   make the dip with ffmpeg fades, run flash_check.py and arc_sheet.py, and draw the labels with Inter in the cloud
@@ -458,6 +470,9 @@ Rules live in SKILL.md, not here.
 - Skip cuts under 0.5 s and never cut inside a pour or another continuous action [L204]
 
 ## Room tone and footsteps: el_sfx.py sounds
+- Describe a room tone by what is heard at a normal level, never by how quiet it is: 'very quiet, a faint distant
+  murmur ... calm steady ambience' came back at -67.6 LUFS, under the level that can be laid (22 s, 880 credits by the
+  price list, C20_OMA_DE hallway, 2026-12-24). Measure every new bed with ebur128 before it goes into plan.json "sound"
 - High-pass an ElevenLabs room tone (el_sfx.py) at 80 Hz, 4 poles, before levelling it: a 'quiet kitchen' held 72
   percent of its energy under 40 Hz, which set its level and cost 0.4 dB of peak headroom [L460]
 - Set it 25 LU (quiet room) to 22 LU (street, cafe) under the voice track, loop it with 1.5 s crossfades, lay it clean
