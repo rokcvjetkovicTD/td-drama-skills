@@ -107,7 +107,10 @@ Rules live in SKILL.md, not here.
 - A run that still ends in '401 Unauthorized' at the download: refresh comfy.py and run the same batch again; the job
   resumes by its request id and is fetched, not billed twice [L329]
 - A HappyWan batch through cc_comfy.py runs fastest as about six runs started side by side, balanced by seconds: one run
-  makes its clips one after another, 10 to 20 min each (18 clips, 466 s, in 35 min) [L371]
+  makes its clips one after another, 10 to 20 min each (18 clips, 466 s, in 35 min) [L371]. A batch file started as
+  one run can still be split: stop its python process (the wrapper shell alone leaves it running), then start one
+  batch file per clip; the clip already sent resumes from tmp/<clip>.cc.json by its request id, nothing is sent twice,
+  and each result is fetched by one run only (C20_OMA_DE S19 to S23)
 - HappyWan queue times vary within a day (22 s in 8 min in the morning, 13 s in 35 min in the afternoon, status
   IN_PROGRESS): run batches in the background, check the status address before calling a job hung [L347]
 - Cancelling or resubmitting a slow job pays twice; keep the free work (finishing, rough cut, next prompts) for the wait
@@ -221,6 +224,11 @@ Rules live in SKILL.md, not here.
   clip gave 'line not found' for every line and one false RUSHED x0.77 (C20_OMA_DE S03: the line was x1.05). Its take
   files are takes/lines/<nnn>_<Name>.wav: write there the line as the model got it (pauses already cut for Audio 1),
   so tempo is compared like with like. Numbers are compared as words ('30 Jahre' is 'Dreißig Jahre')
+- A long line cut into cues over several clips (2026-12-24): speech_natural.py looked for the whole line of lines.json
+  and printed 'line not found' for a clip that holds only some of its sentences, and takes/lines/<nnn> held the part
+  of whichever clip was built last (C20_OMA_DE S21, S23). It now reads scenes/<clip>/dialogue_plan.json (the house
+  dialogue tool's input: each cue with its own file and text), compares the words and files this clip got, and marks
+  the row '(the part of the line in this clip)'. Keep one file per cue in that plan, as the house tool asks
 
 ## Voice-over: picture_fit.py --vo and vo_block.py
 - picture_fit.py --vo lays the take on a clip with no mouth on screen (R27) and takes each line from its spoken words
