@@ -14726,7 +14726,7 @@
    "rule": "Before a line cut out of a take goes to the model as dialogue audio, listen to or measure its first second: a sound of about 100 ms that stands alone before the first word is the end of the word or hum before the cut. Silence it in the audio first, or the model speaks it and opens the mouth on it. In a finished cut run scripts/lone_sounds.py on the voice track; a leftover is only silenced (nothing moves), and the music then dips on the real first word.",
    "why": "The music ducks for the leftover, so it stands alone in near silence and the editor hears it at once.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_LEITER_DE"
    ],
@@ -14736,6 +14736,11 @@
      "date": "2026-12-24",
      "ad": "C20_LEITER_DE",
      "text": "C20 5:29.3, after the 5:27 bridge: 100 ms, -21 dB, the end of Maria's 'Mmm' in tmp/B07_p1_audio1.wav (0.47-0.57 s), heard by the editor in v39; silenced in v40, picture bit-identical, only 5:29.0-5:30.0 of the mix changed."
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_LEITER_DE",
+     "text": "C20 v41 to v42: lone_sounds.py also found 3:24.0 (160 ms, -10 dB) over a silent cutaway of the neighbours. Shown with two quiet ones (-40 dB in the mix), the editor had only that one removed: 'odstrani samo na 3:24'."
     }
    ]
   },
