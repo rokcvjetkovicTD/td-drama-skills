@@ -192,6 +192,14 @@ drives the editor's open Blender and is only for adjusting a built set live and 
 
 - An iteration remix (ITER task): take only story beats, pacing and character types from the winner; places, season
   and colour palette come from the brief, so Meta does not see the same ad (L213).
+- When the reference is our own finished ad and its body stays (new intros only; C20_DANCE_EN, 2026-12-24, L543): the
+  subagent's `ref/details.md` covers the old intro and every body scene the brief names: a shot list with size, camera
+  and caption, each place as the camera shows it (doors, where tables and the stage stand), wardrobe per person per
+  scene, how the lead moves, the median shot length and how many shots move. The old prompts (section 2) give LAYOUT
+  and CHARACTERS word for word. Scan the final for its time cards (large white text in the upper band) so a new card
+  matches them, and note where the body breaks its own continuity (there: a dress fitted in most shots and flared in
+  one): the new intro follows the sheet. Its pace and camera numbers are the measure when the brief's seconds and our
+  look disagree: ask the editor which of the two the intros follow before any prompt.
 
 ## 6. Coverage and continuity
 - About 40 s of dialogue or more in a location: at least four setups besides inserts (the master, one close setup per

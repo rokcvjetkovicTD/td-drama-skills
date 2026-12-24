@@ -14377,13 +14377,14 @@
   {
    "id": 549,
    "stage": "script",
-   "rule": "At stage 1 read the reviewer's rules the task carries (td_task creativeRoles: PRED for the picture, CS for spoken and written words) next to product_and_policy.md 4, and put every rule the script or the brief touches into the flags with its show-instead option: obesity as mockery, before and after bodies, a tape measure on the body, profanity (rejected also when masked).",
+   "rule": "At stage 1 read the reviewer's rules the task carries (td_task creativeRoles: PRED for the picture, CS for spoken and written words) next to product_and_policy.md 4, and put every rule the script or the brief touches into the flags with its show-instead option: obesity as mockery, before and after bodies, a tape measure on the body, profanity (rejected also when masked). Read the delivery rules (PO) as well for a rule that what the approved script or its brief orders is not the editor's error (UK:DRAMA version 24: 'Naročeno v navodilih ni napaka', before every other rule): say in the flag that the brief orders the shot, so the editor picks between the briefed shot and the show-instead knowing it.",
    "why": "The reviewer rejects by these rules, and they are stricter in places than our Meta table; a staging planned against them is paid for and then sent back.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_OMA_DE",
-    "C20_GIFTTAG_EN"
+    "C20_GIFTTAG_EN",
+    "C20_DANCE_EN"
    ],
    "created": "2026-12-22",
    "evidence": [
@@ -14396,7 +14397,15 @@
      "date": "2026-12-23",
      "ad": "C20_GIFTTAG_EN",
      "text": "UK: the task's creativeRoles forbid the word 'free' in any form (line 69 'Three free gifts' must be 'Three gifts'), and list an insult of a bigger body as contextual (line 14 'Before the belly.'); neither was in stage1_flags.md, found only at stage 8."
+    },
+    {
+     "date": "2026-12-24",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN stage 1, 2026-12-24 (t_u9269v56, two new intros): the brief's shots touch PRED 12 (obesity as mockery), CS 11 and 18 (insult of a larger body, UK) and PRED 15 (before and after); the same list (UK:DRAMA version 24) carries PO 64: what the approved script or its brief orders (a shot, a title, a look, before and after) is never the editor's error and comes before every other rule, also in the UK. The flags named each rule with its show-instead and that the brief orders the shot."
     }
+   ],
+   "history": [
+    "At stage 1 read the reviewer's rules the task carries (td_task creativeRoles: PRED for the picture, CS for spoken and written words) next to product_and_policy.md 4, and put every rule the script or the brief touches into the flags with its show-instead option: obesity as mockery, before and after bodies, a tape measure on the body, profanity (rejected also when masked)."
    ]
   },
   {
