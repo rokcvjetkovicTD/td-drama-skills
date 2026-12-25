@@ -45,7 +45,9 @@ def model():
             os.replace(p + ".part", p)
     torch.set_num_threads(max(1, min(4, os.cpu_count() or 1)))
     pre = transformers.SeamlessM4TFeatureExtractor(feature_size=80, num_mel_bins=80, padding_side="right", padding_value=1.0, sampling_rate=16000, stride=2)
-    fe, de = (torch.jit.load(f"{HOME}/{f}", map_location="cpu") for f in ("feature_extractor_cpu.pt", "decoder_cpu.pt")); return torch, pre, fe, de
+    # torch 2.16 no longer shows torch.jit.load by that name (AttributeError in a cloud session, 2026-12-25): the loader itself is still there
+    jl = getattr(torch.jit, "load", None) or __import__("torch.jit._serialization", fromlist=["load"]).load
+    fe, de = (jl(f"{HOME}/{f}", map_location="cpu") for f in ("feature_extractor_cpu.pt", "decoder_cpu.pt")); return torch, pre, fe, de
 
 def restore(x, m, step=20.0, pad=1.0):
     """x at 16 kHz -> 48 kHz, in pieces of <step> s with <pad> s of context on both sides, faded over each other"""
@@ -103,7 +105,11 @@ def spans(on, least):
 def one(c, M, raw=None, opt={}):
     P = json.load(open("plan.json")) if os.path.exists("plan.json") else {}
     take = next((q.get("take") for q in (P.get("clips") or []) + [q for l in P.get("locations", []) for q in l.get("clips", [])] if q.get("id") == c and q.get("take")), None)   # a plan with "clips" and "locations" holds the id twice, the take only once
-    raw = raw or take or sys.exit(f"no take for {c} in plan.json: name the raw clip")
+    if not (raw or take):      # no "take" in plan.json: the take in use by the team's record (progress.py clip <id> best t<k>), raw/<id>_t<k>.mp4
+        try: k = json.load(open("progress.json")).get("clips", {}).get(c, {}).get("best")
+        except Exception: k = None
+        take = next((f for f in (f"raw/{c}_{k}_smooth.mp4", f"raw/{c}_{k}.mp4") if k and os.path.exists(f)), None)
+    raw = raw or take or sys.exit(f"no take for {c} in plan.json or progress.json: name the raw clip")
     guide = opt.get("--guide") or next((f for f in (f"tmp/dlg/{c}_audio1.wav", f"scenes/{c}.mp3", f"tmp/dlg/{c}_audio.wav") if os.path.exists(f)), None); out = opt.get("--out", f"tmp/voice_new/{c}.wav"); os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     y = restore(load(raw, 16000, "highpass=f=50"), M)
     if guide: y, d = match(y, load(guide)); print("tone to the guide, dB:", " ".join(f"{b}:{v:+.0f}" for b, v in zip(BANDS, d) if abs(v) >= 1.5) or "within 1.5 dB")

@@ -340,6 +340,10 @@ Rules live in SKILL.md, not here.
   v0.1 (MIT licence). The NISQA quality models are for non-commercial use only: not for our ads. The model writes a click as
   loud as the voice into the last 10 ms of what it is given; the script cuts it off. It also brings back what the isolation
   took away (an inhale before the first word of S32): check the head of each clip's voice against the isolated one.
+  With no "take" in plan.json it now finds the take in use from the team's record (progress.json "best": t<k>) as
+  raw/<id>_t<k>_smooth.mp4, else raw/<id>_t<k>.mp4. In a cloud session with torch 2.16 it stopped at "module 'torch.jit'
+  has no attribute 'load'": the loader is taken from torch.jit._serialization when the short name is gone (C20_OMA_DE,
+  2026-12-25).
 - `scripts/clear_voice.py <clip> [<spec.json>]` repairs a muffled clip from its own voice, free, about 40 s: an equaliser,
   a shelf per phrase, and the band over 5.6 kHz written new by an open speech super-resolution model (fetched once,
   440 MB), because above about 7 kHz a muffled voice holds only codec hiss and an equaliser alone lifts that. Then
