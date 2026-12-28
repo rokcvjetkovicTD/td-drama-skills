@@ -2,7 +2,9 @@
 """Cut a scene from coverage: clips with one speaker each, intercut shot by shot, with lines that may run on over the next
 face (L-cut) or start before their own shot (J-cut). The mouths stay in sync: a voice is always laid at its clip's own time.
 
-    python3 intercut.py <edl.json> <out.mp4>                                                   (run from the ad folder)
+    python3 intercut.py <edl.json> <out.mp4> [--sound <old finished file>]                       (run from the ad folder)
+--sound: only sounds or levels changed. The picture and the burned captions are taken over from the old file of the same shots as they are
+(it stops when a shot or a caption differs), so a new sound takes half a minute and the approved picture stays bit for bit the same.
 
 edl.json: {"bed": "sfx/room.wav", "bed_under": 27, "shots": [
     {"clip": "L05f", "in": 0.30, "out": 4.20},                          the voice of the same seconds goes with the picture
@@ -15,6 +17,9 @@ Times are seconds of the clip (24 fps, rounded to frames). Per shot also "zoom":
 moved down by 2 percent of the height; "dx": 0.07 looks 7 percent of the width further right), "cap_y": 1410 (the height of the captions that start on this
 shot, of 1920, when a punch-in brings the chin down to them), "note" (printed in the list). A voice range is [from, to], [from, to, move seconds], [from, to, move, gain dB] or
 [from, to, move, gain dB, fade-out seconds] (a laugh that runs out under the next shot).
+"breath": [[13.94, 15.0]] on a shot lays what the person does with her voice beside the words (a sob, a gasp, a sigh, the breath before a line)
+from HappyWan's own voice stem, in sync with the face: "voice": null and narrow ranges drop it, and the viewer sees a mouth open and hears nothing.
+[from, to, LU beside the words]; without the number as HappyWan made it, at most -4. WARN person names every such sound that is left out (breaths.py).
 "voices": [{"clip": "L07d", "in": 11.2, "out": 14.25, "at": 52.3, "db": 0}, ...] beside "shots" lays words at a second of the scene,
 independent of the shots (an explanation that runs on under pictures); give the shots "voice": null then. A shot that shows the same
 clip while its words are heard must run on the same clock: WARN lips names every shot whose mouth is more than a frame away.
@@ -48,6 +53,8 @@ from dehiss import dehiss
 SR, FPS, SPF = 48000, 24, 2000
 FD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "drama-ad", "assets", "fonts")
 E = json.load(open(sys.argv[1])); OUT = sys.argv[2]; NAME = os.path.basename(OUT)[:-4]
+OLD = sys.argv[sys.argv.index("--sound") + 1] if "--sound" in sys.argv else None
+if OLD and os.path.abspath(OLD) == os.path.abspath(OUT): sys.exit("--sound: give the new file another name than the old one")
 P = json.load(open("plan.json")); CL = {c["id"]: c for l in P["locations"] for c in l.get("clips", [])}
 def run(*a): return subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *a], check=True)
 def pcm(f):
@@ -86,15 +93,18 @@ for s in S:
     s["fa"], s["fb"] = round(s["in"] * FPS), round(s["out"] * FPS); s["n"] = s["fb"] - s["fa"]; s["at"] = t; t += s["n"]
 TOT = t
 # picture: every shot cut on its frames from the clean picture, joined once
+if OLD:
+    k = lambda L: [(q.get("clip") or q.get("pic"), round(q["in"] * FPS), round(q["out"] * FPS)) for q in L]; a, b = k(json.load(open(OLD[:-4] + "_list.json"))), k(S)
+    if a != b: sys.exit(f"--sound: the shots of {OLD} are not those of the list (first difference: {next(((x, y) for x, y in zip(a, b) if x != y), (len(a), len(b)))}): render the picture too")
 files = sorted({src(s) for s in S}); idx = {f: i for i, f in enumerate(files)}; fc = []
 for i, s in enumerate(S):
     z, dy, dx = s.get("zoom", 1), s.get("dy", 0), s.get("dx", 0)
     crop = f",scale=iw*{z}:ih*{z}:flags=lanczos,crop=480:854:clip((iw-480)/2+{dx}*480\\,0\\,iw-480):max(0\\,(ih-854)/2-{dy}*854)" if z != 1 or dy or dx else ""
     fc.append(f"[{idx[src(s)]}:v]trim=start_frame={s['fa']}:end_frame={s['fb']},setpts=PTS-STARTPTS,scale=480:854:flags=lanczos{crop}{grade(s)},setsar=1,format=yuv420p[p{i}]")
 fc.append("".join(f"[p{i}]" for i in range(len(S))) + f"concat=n={len(S)}:v=1:a=0[v]")
-run(*sum((["-i", f] for f in files), []), "-filter_complex", ";".join(fc), "-map", "[v]", "-r", str(FPS), "-c:v", "libx264", "-qp", "0", "-preset", "ultrafast", f"tmp/{NAME}_pic.mp4")
+if not OLD: run(*sum((["-i", f] for f in files), []), "-filter_complex", ";".join(fc), "-map", "[v]", "-r", str(FPS), "-c:v", "libx264", "-qp", "0", "-preset", "ultrafast", f"tmp/{NAME}_pic.mp4")
 # a shot that runs past a hard cut of its own clip shows the clip's next shot for a moment: 7 frames of the wife in her old look (C20_GIFTTAG_EN kitchen v3, 2026-12-24)
-w = np.frombuffer(subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", f"tmp/{NAME}_pic.mp4", "-vf", "scale=64:114:flags=area", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout, np.uint8).reshape(-1, 114 * 64 * 3).astype(np.int16)
+w = np.zeros((1, 3), np.int16) if OLD else np.frombuffer(subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", f"tmp/{NAME}_pic.mp4", "-vf", "scale=64:114:flags=area", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout, np.uint8).reshape(-1, 114 * 64 * 3).astype(np.int16)
 dd = np.array([np.abs(w[i] - w[i - 1]).mean() for i in range(1, len(w))]); joins = {s["at"] for s in S}
 for i in np.nonzero(dd > 14)[0] + 1:
     if i not in joins:
@@ -121,6 +131,11 @@ for y in E.get("voices", []):
         if not s.get("pic") and s["clip"] == y["clip"] and ov > .15 and abs(off) > 1.01 / FPS and not s.get("mouth_hidden"):
             print(f"WARN lips  {t0:.2f}-{t1:.2f} s: {s['clip']} is on screen but its words are heard {off * 1000:+.0f} ms from its mouth: set its \"in\" to {y['in'] - (y['at'] - t0):.3f}")
 def db(x): return 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9)
+import breaths                              # the sobs, sighs, laughs and breaths that HappyWan made with the face: laid where the list names them, named where it does not
+heard = list(laid)
+BREATH = breaths.lay(S, voice, heard)
+for c, a, b, at, lu in BREATH: print(f"breath {at:.2f} s: {c} {a:.2f}-{b:.2f}, {lu:+.0f} LU beside the words")
+for o in breaths.left_out(S, heard, {c for c in CL if CL[c].get("silent")} | set(E.get("takes", {})), E.get("voice_files", {})): print(breaths.warn(o))
 # the no_vocals stem keeps some of the speaker's own consonants: under the words they double them and the voice sounds thick
 from scipy.signal import butter, sosfiltfilt
 hf = lambda x: (lambda y: 10 * np.log10((y[:len(y) // 480 * 480].reshape(-1, 480) ** 2).mean(1) + 1e-12))(sosfiltfilt(butter(4, [2500, 9000], "band", fs=SR, output="sos"), x.mean(1)))
@@ -208,7 +223,7 @@ def cap_fit(rows, auto):
         worst, x = max(L)
         if worst > 1490: print(f"WARN caption  {x:.2f} s, shot {k + 1}: the caption covers the mouth even at the bottom of the 1:1 zone: lift the face (zoom and a minus dy)")
         elif not auto: print(f'WARN caption  {x:.2f} s, shot {k + 1}: the caption lies on the face: set "cap_y": {y} on that shot, or "cap_auto": true')
-if not NOCAP: cap_fit(rows, E.get("cap_auto"))
+if not NOCAP and not OLD: cap_fit(rows, E.get("cap_auto"))
 def cap_words(rows):
     """each row against the laid voice: a row that comes up before its words (whisper stretches a first word over the silence or the breath
     before it), and sound in the voice track where no row speaks (steps that the isolation kept, a laugh, a missing row)"""
@@ -225,15 +240,22 @@ def cap_words(rows):
         if q and q[0] - r[0] > .3: print(f'WARN caption  {r[0]:.2f} s: "{w}" comes up {q[0] - r[0]:.1f} s before its words: correct the row in tmp/<clip>_tv.ass (subs_tv.py <clip> --burn)')
     free = lev > -24
     for r in rows: free[max(0, int((r[0] - .1) * 100)):int((r[1] + .1) * 100) + 1] = False
+    for c, x, y, at, lu in BREATH: free[max(0, int((at - .1) * 100)):int((at + y - x + .1) * 100) + 1] = False
     for a, b in runs(free, 1.0):
         k = free[int(a * 100):int(b * 100)]; top = lev[int(a * 100):int(b * 100)][k].max()
         if k.sum() >= 12: print(f"WARN voice track  {a:.2f}-{b:.2f} s: {k.sum() / 100:.1f} s of sound where no caption speaks, up to {top:+.0f} dB to the voice: steps or a thud the isolation kept (narrow that shot's \"voice\", its own sound has them), a breath, a laugh, or a missing row")
 if not NOCAP: cap_words(rows)
 rows = [r[:3] for r in rows]
 for q, r in zip(rows, rows[1:]): q[1] = min(q[1], r[0] - .02)
-if not NOCAP: open(f"tmp/{NAME}_captions.ass", "w", encoding="utf-8").write(head + "\n".join(f"Dialogue: 0,{st(max(0, a))},{st(min(b, TOT / FPS))},{x}" for a, b, x in rows) + "\n")
+if OLD and not NOCAP:
+    o = f"tmp/{os.path.basename(OLD)[:-4]}_captions.ass"; txt = lambda x: re.sub(r"\{[^}]*\}", "", x); was = open(o, encoding="utf-8").read(); W = [(ts(m[1]), txt(m[2])) for m in re.finditer(r"^Dialogue: 0,([^,]+),[^,]+,(.*)$", was, re.M)]
+    bad = next((f"{a:.2f} s {txt(x)[-40:]!r}" for (a, b, x), (c, y) in zip(rows, W) if abs(max(0, a) - c) > .03 or txt(x) != y), None) or (f"{len(rows)} rows, {len(W)} before" if len(rows) != len(W) else None)
+    if bad: sys.exit(f"--sound: the captions are no longer those of {OLD} ({bad}): render the picture too")
+    if o != f"tmp/{NAME}_captions.ass": open(f"tmp/{NAME}_captions.ass", "w", encoding="utf-8").write(was)
+elif not NOCAP: open(f"tmp/{NAME}_captions.ass", "w", encoding="utf-8").write(head + "\n".join(f"Dialogue: 0,{st(max(0, a))},{st(min(b, TOT / FPS))},{x}" for a, b, x in rows) + "\n")
 G = (E["lufs"] - lufs(f"tmp/{NAME}_mix.wav")) if E.get("lufs") else 0
-run("-i", f"tmp/{NAME}_pic.mp4", "-i", f"tmp/{NAME}_mix.wav", "-vf", "setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709" + ("" if NOCAP else f",ass=tmp/{NAME}_captions.ass:fontsdir={FD}"), "-map", "0:v", "-map", "1:a", "-r", str(FPS), "-c:v", "libx264", "-crf", "17", "-preset", "medium",
+if OLD: run("-i", OLD, "-i", f"tmp/{NAME}_mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", f"volume={G:.2f}dB,alimiter=limit=0.8:level=false", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", OUT)
+else: run("-i", f"tmp/{NAME}_pic.mp4", "-i", f"tmp/{NAME}_mix.wav", "-vf", "setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709" + ("" if NOCAP else f",ass=tmp/{NAME}_captions.ass:fontsdir={FD}"), "-map", "0:v", "-map", "1:a", "-r", str(FPS), "-c:v", "libx264", "-crf", "17", "-preset", "medium",
     "-pix_fmt", "yuv420p", "-af", f"volume={G:.2f}dB,alimiter=limit=0.8:level=false", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", OUT)
 json.dump([{**{k: s.get(k) for k in ("clip", "pic", "in", "out") if k in s}, "t0": round(s["at"] / FPS, 3), "t1": round((s["at"] + s["n"]) / FPS, 3), "note": s.get("note", "")} for s in S], open(OUT[:-4] + "_list.json", "w"), indent=1, ensure_ascii=False)
 for s in S: print(f"{s['at'] / FPS:7.2f} {s['n'] / FPS:5.2f} s  {s.get('clip') or os.path.basename(s['pic'])} {s['fa'] / FPS:6.2f}-{s['fb'] / FPS:6.2f}  {s.get('note', '')}")
