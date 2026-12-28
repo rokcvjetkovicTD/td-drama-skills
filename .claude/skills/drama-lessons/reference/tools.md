@@ -444,6 +444,18 @@ Rules live in SKILL.md, not here.
   raises it. Before steadying look at slit_scan.py <out.jpg> <clip> '<t0>-<t1>:c85' through the room [L167]
 - Straight lines = locked camera, straight slanted lines = a smooth move, wobbly lines = shake (c<x%> shows vertical
   motion, r<y%> horizontal). Steady only the wobble: steadying costs sharpness [L167]
+- A slow float is the commoner fault with HappyWan: the prompts said "locked off" and five of nine clips still travelled
+  7 to 17 px in 5 to 7 s with a jitter of only 0.1 px (C20_DANCE_EN, 2026-12-28; a held shot stays under 2 px). The
+  editor reads that as camera moves. Measure every clip, and give a close shot a box of room that no hair or shoulder
+  enters (the hood above her: b45,0,100,12; a region two boxes: bX0,Y0,X1,Y1+X0,Y0,X1,Y1, the second without the b). Two
+  boxes that disagree (2 px against 40 px) mean the larger one holds the person: the smaller is the camera.
+  `steady_shots.py <clip> <out> "<t0>-<t1>:<region>"` locks it at 1.8 to 3.1 percent zoom, down to 0.5 to 2.7 px. Lock a
+  setup that returns in the cut as ONE range, so both pieces sit in the same frame, and make the range cover every used
+  frame: the zoom starts and ends at its edges.
+- steady_shots.py keeps every frame at its own number since 2026-12-28. Before that its "-shortest" dropped the last 2 to 4
+  frames of the file: a shot that ran to the end of its clip came up short, every later join of the intercut.py list sat
+  those frames early, and intercut's WARN cut named "a hard cut of its own" two frames before two joins. Count the frames
+  of a steadied file against its source when a cut made from it is shorter than its list.
 
 ## phoneme_fix.py: a word from the speaker's own sounds
 - Step by step: demucs stems of the raw clip; sound_profile.py on the vocal stem for the wrong word and donor words
@@ -675,6 +687,16 @@ Rules live in SKILL.md, not here.
   come tagged bt709. A filter chain that passes through RGB (lut3d, an overlay) goes back to YUV with BT.601 and drops the tag unless told:
   `scale=out_color_matrix=bt709:out_range=tv` before `format=yuv420p`, and `-colorspace bt709 -color_primaries bt709 -color_trc bt709` on the
   output; a 480x854 file without the tag is shown with BT.601 by players that go by size. Check with ffprobe stream=color_space.
+- A clip does not always open exactly on its opening frame: C20_DUBAI_DE batch 1 (five one-shot clips, each told 'the shot opens exactly on @image1'): two
+  opened on it (scale 0.99 to 1.01), two sat 1 to 2 percent tighter, one 6 percent tighter and 10 percent higher (I3W1, opening frame an upscaled crop).
+  A pixel-on-pixel fit on that clip darkened the face by 10 L. `match_look.py fit` therefore lays the reference over the first frame by its features
+  first (ORB, shift and scale), prints the scale and shift it found and fits on the overlap. Read that line: it is also the measure of how far two
+  clips of one setup differ in framing before they are cut near each other.
+- `scripts/still_match.py`: the same for a generated still before it becomes an opening frame. Seedream stills made with a frame of the footage
+  attached 'for the light and the colours' came back darker and greyer than the footage (skin 4 to 6 L lower, chroma 5 to 13 lower; C20_DUBAI_DE, three
+  stills). `aligned <still> <reference> <out>` for a still that is an edit of the reference (the frame with a man made to stand, the camera tilted up):
+  the reference is laid over it and the map is fitted on the half that still agrees. `regions <still> <reference> <out> skin=...:... wall=...:...`
+  for a new angle: like areas in pairs (boxes in 480x854), matched from dark to light, one gentle colour matrix for all.
 - `scripts/match_look.py fit <clip> <the frame it opened on> <out.cube>`, then `apply`: the model's own shift against its opening frame, undone
   with a 3D LUT fitted on the clip's first frame (free, seconds). C20_DUBAI_DE I3W3_t3: after it the wife's face, her dress, the sky and the table
   read within one unit of the body's frames on L, a, b and saturation (before: face saturation 49 against 53.5, table b 20.4 against 24.5).
@@ -701,6 +723,8 @@ Rules live in SKILL.md, not here.
   in place of 'this place'. shot_spec.py prints one LIGHT line per light with its setups, writes them to the .out.json as "lights" and "light_of", and
   preflight.py asks each clip for the line of the setups it uses. Measure each side on its own frame: one line for both sides either darkens the bright
   side or lifts the dim one.
+- "say": {"HusbandUp": "Husband"} on a setup: the set knows a standing or moved person under a second name; the SETUP line then writes the
+  character's one name, so the prompt never holds 'HusbandUp'.
 
 ## head_plan.py: what stands above each head
 - `head_plan.py blocking/<Lxx>_setups.json` draws each framed person's planned head on the still or empty background of every
@@ -741,6 +765,16 @@ Rules live in SKILL.md, not here.
 - Speech from the prompt, no Audio 1 (L610): a house job with "sound": true and the voice samples as its "audio" passes
   kit_check.py and preflight; plan.json line_times are then planned times, written from the row plan.
 
+## face_life.py: how much a face lives, against the footage beside it
+- `scripts/face_life.py <label> <video> <start> <end> [box]` prints head travel (face heights a second), head turns, mouth opening, the movement of the
+  mouth corners, brows and blinks. Run it on the pilot and on the footage it must sit beside (or an approved clip of the same shot size), while the
+  person speaks and while she listens. C20_DUBAI_DE: the live video's people 0.61 to 0.94 travel and 0.043 to 0.062 corners; the batch the editor
+  called 'too AI' 0.41 to 0.60 and 0.016 to 0.026, one face without a blink in 8 s. No colour, word or voice check sees this.
+- Beside it, by hand until it is a script: fine detail on the face at delivery size (the face minus its 1.5 px blur, standard deviation), and the same
+  measure on the foreground and the background: in a real close shot the face is the sharp layer. The live video's close shot read face 3.7 to 4.3,
+  hair in front 0.4, guests behind 2.0; ours 2.9 to 3.4, 0.7, 2.9. A close shot opened on an upscaled crop of a wide frame had half the detail of
+  the live video's close shots (Laplacian 31 to 54 against 61 to 105) and eyes without lights in them (contrast 12 to 18 against 28).
+
 ## people_check.py: a person in a shot who should not be there
 - `scripts/people_check.py <clip>` runs by itself at the end of finish_wan.sh; `--edl <edl.json>` checks every shot of a cut
   made with intercut.py: run it, with flash_check.py, before the editor sees the cut (4 s a clip, 25 s for 28 shots).
@@ -758,6 +792,9 @@ Rules live in SKILL.md, not here.
   "pics" (the raw takes), "voice_files" (tmp/local/<clip>_voice.wav from local_voice.py) and "captions": false; it looks for
   the stems in tmp/stems/htdemucs/<clip>_src, so link them once: `ln -sfn local/demucs tmp/stems`; every clip needs its
   "take" in plan.json locations[].clips, and a clip made with its sound off "silent": true (C20_DANCE_EN, 2026-12-28).
+  Such clips never pass scene_check.py clip, so run its parts by hand on every clip before the cut: people_check.py,
+  face_height.py and shake_check.py (the float above); on C20_DANCE_EN the last one was left out and the editor saw the
+  camera move in the finished intro.
 - Coverage: each clip holds ONE speaker's lines in the order of the scene, the partner silent or out of frame, plus a few
   seconds of listening; the scene is then cut from these clips. Second speakers inside a clip start 2 to 2.5 s late and
   the shot waits for them; with one speaker per clip the edit decides the rhythm. C20_GIFTTAG_EN dinner and hallway
@@ -928,6 +965,22 @@ Rules live in SKILL.md, not here.
   _TV clips), each out frame-exact from asm_starts; a first master ran 0.3 s long [L300, L377]
 - When a cut is frozen or a clip approved, copy tmp/<clip>_TV.mp4 trimmed like the clip to clips_clean/<clip>.mp4 and
   keep its .ass: the recipe needs them, and a re-finish overwrites the _TV file [L390]
+- The calls as they answer (C20_DANCE_EN, 2026-12-28, an AICC chat in the cloud): `POST /api/aicc/call` with
+  `{"tool": "td_task", "args": {...}}` answers JSON; with td_upload_link (the whole payload as a file, about 100 KB for
+  121 shots) it answers plain text that holds the PUT address in quotes; the PUT of the film answers JSON with "video",
+  "drive" and the "pictures" address; the strip PUT answers how many pictures it took. td_upload_link takes
+  `pictureCheck` there too: {"looked": [every id of td_task.preSubmit.look], "findings": []}, after a look at a frame of
+  every shot (the strip's frames at 216x384 are enough to look at). Then td_edit_file and td_edit through the connector,
+  and td_aicc_length with the film's seconds.
+- An intros-only iteration (new intros in front of a finished ad's body): the shot list still runs to the end of the
+  film. The body's shots: find its cuts (isolated spikes of the frame difference, thr 12 and 2.2 times the neighbours,
+  plus the cuts noted by eye), and give each generation of the finished ad its span by laying the quoted lines of its
+  prompt (the sidecar json: body.input.prompt) against the film's word times; a raw clip at hand confirms it by picture
+  only where the edit did not punch in (correlation 0.96 and more; a punched-in shot reads 0.6 to 0.8 against its own
+  raw). First shot of each generation: its prompt (3000 characters), model, settings with the old task and request id;
+  every body shot's "what" starts "[edit: unchanged shot of the finished ad ...]". The recipe: one clean master of the
+  intro (no captions, the join's glare in it, its mix as its sound) cut into its shots, the finished ad's own Drive
+  file from the body's first second as one shot, and the intro's .ass (C20_DANCE_EN video 17: accepted).
 
 - Before a final goes out, `scripts/repeat_check.py <video>` (30 s for 9 min) lists footage shown twice, frozen and
   black frames. On C20 v38 it named every replayed scene shot the CC reviewer had listed, at the same times; v39 came
@@ -941,6 +994,10 @@ Rules live in SKILL.md, not here.
     own cuts and every shot's own phase then have to be told apart.
   - After the cut: `scripts/skip_check.py <video>` (40 s for 9 min) lists the places left, strongest first. On C20 v43 it
     listed 155, after smoothing 18: gestures without a missing frame and places already evened.
+  - A camera move of 3 px a frame or more (a slide along a table, a push-in): the three steps skip_smooth.py makes are a
+    third faster than their neighbours and still read as a small pulse. `scripts/even_slide.py <raw> <out> --box <table and
+    products, in pixels>` on the untouched raw clip instead: each double step is spread over 25 frames, at most 10 % faster
+    (30 s for a 3 s clip; silent clips only). C20_NEIGHBOUR_EN S38a: 4.8 / 10.0 / 5.1 px became 5.1 / 5.3 / 5.4.
   - How: the two frames at the jump (n-1, n) are made anew so the double step becomes three even ones. Their place comes
     from the optical flow times the share of the way, their texture from the nearest real frame; RIFE 4.25 lite (ONNX, MIT)
     only where the flow does not hold. RIFE alone is not enough: asked for 1/6 of the way it leaves movements under 6 px at
@@ -955,6 +1012,10 @@ Rules live in SKILL.md, not here.
     frame numbers do [L583] (C20, 2026-12-24)
 
 ## report.md and costs: router.py report, td_aicc_cost
+- A moment out of a silent shot without a visible cut: `scripts/cut_moment.py <raw> <a> <b> <out>` keeps the frames up to
+  a and from b on and makes 4 between them; `--find a0-a1 b0-b1 --box <face>` names the pair with the least movement (up to
+  about 6 px on the face is not seen). For a silent face under a voice-over whose lips part for a second: it reads as if she
+  spoke. C20_NEIGHBOUR_EN S38b: 23 frames out, 5 px, no join visible (2026-12-28).
 - router.py report rewrites report.md from scratch: keep the ad's own report in ad_report.md and append it after the
   LAST router.py report; after any later run, append it again [L409]
 - td_aicc_cost takes only tool comfy or higgsfield, and we note only Higgsfield (R42): an ElevenLabs Music track (0.15

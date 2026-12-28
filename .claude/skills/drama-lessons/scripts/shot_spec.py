@@ -20,6 +20,8 @@ Optional: "arc": problem | turn | result (colour arc, craft.md section 4); light
 rembrandt | split | rim | under (replaces the angle wording; butterfly for the after reveal).
 light.mood: the level in plain words, in place of the three steps the ratio gives (bright and soft, high key | contrasty and dramatic |
 low key with deep shadows): for a place whose light is given by existing footage, measured on a frame of it.
+"say": {"MariaUp": "Maria"} on a setup: the name the SETUP line writes for a person the set knows under another name (the same woman standing,
+at another seat): the prompt names every character one way only.
 "lights": {"room": {...}} with "light": "room" on a setup: a second light for the setups that look at the other side of the place (a window
 side in the cold dusk, a room side in warm lamp light), each measured on its own frame; light.scope names what it covers ("this side of
 the room") in the line's last words. The setups without "light" keep the file's "light". preflight.py asks each clip for the line of its setups.
@@ -209,19 +211,21 @@ def main():
             if two > limit and one <= limit: notes.append("only one-line subtitles fit inside 1:1 (keep the lines short)")
             elif one > limit: W(f"SETUP {k}: the lowest mouth sits at {low:.0%}; subtitles under it fall outside 1:1. Put the camera at the lower person's eye height (make them the speaker), use a tighter size, or keep the low person out of this frame")
         # ---- wording ----
-        who = (", ".join(fr[:-1]) + " and " + fr[-1] if len(fr) > 1 else fr[0]) if fr else st.get("subject", "the object")
-        angw = {"eye": f"camera at {speaker}'s eye height", "slightly_high": f"camera slightly above {speaker}'s eye height, looking slightly down",
-                "slightly_low": f"camera slightly below {speaker}'s eye height, looking slightly up"}[ang] if speaker else "camera at table height"
+        say = st.get("say", {}); nm = lambda n_: say.get(n_, n_)          # the set's name for a person (HusbandUp) and the prompt's (Husband)
+        frn = [nm(n_) for n_ in fr]
+        who = (", ".join(frn[:-1]) + " and " + frn[-1] if len(frn) > 1 else frn[0]) if frn else st.get("subject", "the object")
+        angw = {"eye": f"camera at {nm(speaker)}'s eye height", "slightly_high": f"camera slightly above {nm(speaker)}'s eye height, looking slightly down",
+                "slightly_low": f"camera slightly below {nm(speaker)}'s eye height, looking slightly up"}[ang] if speaker else "camera at table height"
         dof = "deep focus, the room readable" if f <= 35 else "background slightly soft" if f < 65 else "background softly out of focus"
         parts = []
         if size == "INSERT": parts.append(f"insert close-up of {st.get('subject', 'the object')}")
         elif size == "WS": parts.append(f"wide shot of the whole place with {who} in frame")
         else: parts.append(f"{words} of {who}" + {"MCU": ", head and shoulders", "CU": ", the face filling the frame"}.get(size, ""))
-        if st.get("over"): parts.append(f"over {st['over']}'s shoulder in the near foreground")
-        if arr == "depth" and len(fr) >= 2: parts.append(f"{fr[0]} nearer the camera, {fr[1]} further back")
+        if st.get("over"): parts.append(f"over {nm(st['over'])}'s shoulder in the near foreground")
+        if arr == "depth" and len(fr) >= 2: parts.append(f"{frn[0]} nearer the camera, {frn[1]} further back")
         if arr == "face" and len(fr) >= 2: parts.append("facing each other in profile")
-        if sd: parts.append(", ".join(f"{n} screen-{s}" for n, s in sd.items()) + (f", looking screen-{st['look']}" if st.get("look") else ""))
-        mword = MOVES[move].format(who=speaker or who, focus_from=st.get("focus_from", ""), focus_to=st.get("focus_to", ""))
+        if sd: parts.append(", ".join(f"{nm(n)} screen-{s}" for n, s in sd.items()) + (f", looking screen-{st['look']}" if st.get("look") else ""))
+        mword = MOVES[move].format(who=nm(speaker) if speaker else who, focus_from=st.get("focus_from", ""), focus_to=st.get("focus_to", ""))
         if move == "rack_focus": dof = "background softly out of focus"
         parts += [angw, f"{f} mm lens look", dof, mword]
         line = f"SETUP {k}: " + ", ".join(parts) + (f". Identical framing every time SETUP {k} returns." if move == "static" else f". The same focus pull every time SETUP {k} returns." if move == "rack_focus" else f". The same smooth move every time SETUP {k} returns.")
