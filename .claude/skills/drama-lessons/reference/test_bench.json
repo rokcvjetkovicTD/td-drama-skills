@@ -190,6 +190,17 @@
    "measure": "Observation test, two jobs built by hand for the same clip (new clips for a finished ad whose voices must stay): A = one ElevenLabs take per line as Audio 1 plus the body's voice samples as Audio 2 and 3; B = the lines only in the prompt and the body's voice samples as Audio 1 and 2, as the body was made. Compare each speaker with the body: the pitch of every line against the same speaker's lines in the body, the words against the script, and the editor's ear on headphones.",
    "needs": "new clips for a finished ad whose body was made without guide takes. Not run on C20_DANCE_EN: the editor first agreed to the pilot made both ways (2026-12-24), then dropped ElevenLabs for that ad (2026-12-28), so only B was made there; the question stays open for another ad",
    "rule_if_b": "New clips for a body that was made without guide takes are made the body's way: the lines in the prompt and the body's own voice samples, no guide take.",
+   "status": "done",
+   "result": "settled 2026-12-28 by the editor (L640): every ad is made the B way, the lines in the prompt and the ad's own voice samples, no guide take"
+  },
+  {
+   "id": "T20",
+   "name": "offscreen_voiceover",
+   "block": "STORYBOARD",
+   "wording_b": "The narrator's line is spoken from off screen inside the scene clip: '<Name>'s voice from off screen, nobody in the picture moves their lips', with the narrator's voice sample attached.",
+   "measure": "A = the line in its own voice clip (a close shot of the narrator, picture not used), laid under the silent scene clip with vo_block.py; B = the line inside the scene clip as an off-screen voice. Compare: every word once, the voice against the narrator's sample (pitch, speaker embedding), every visible mouth closed for the whole line (face landmarks), and the editor's ear.",
+   "needs": "a voice-over line over a scene that is generated anyway",
+   "rule_if_b": "A narrator's line can be spoken from off screen inside the scene clip it plays over; the separate voice clip is kept for lines over pictures that are not generated with it.",
    "status": "open"
   }
  ]
