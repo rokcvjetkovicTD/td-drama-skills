@@ -11090,10 +11090,11 @@
    "stage": "scenes",
    "rule": "Change the shot only where the change underlines an action or an emotion: a blow and the reaction to it, a gesture with a prop, a character's turn (ashamed to cold), a move through the room; never only to keep the picture lively. A line without such a point stays in one shot with a slow push-in, also when it runs 6 to 8 s (the rhythm WARN of preflight stays, with that reason). Tighten the sizes as the tension rises, keep one setup per person until that person changes, go back to the two-shot when an action involves both, and end a location on the wide. Propose writing the template's FORMAT line as 'a new shot only at the points the shot list names, each one for a blow, an action or a change of speaker', not 'every shot a different angle': it replaces team wording, so it needs the editor's yes and an entry in overrides.md. Plan the clip seams the same way: a clip never opens on the person and size the clip before it ended on.",
    "why": "The editor's words (2026-12-17): change the shot when it underlines the action or the emotion, not just for variety; mind continuity between clips and film-like transitions between shots.",
-   "status": "candidate",
-   "seen": 2,
+   "status": "confirmed",
+   "seen": 3,
    "ads": [
-    "C20_GIFTTAG_EN"
+    "C20_GIFTTAG_EN",
+    "C20_DANCE_EN"
    ],
    "created": "2026-12-17",
    "evidence": [
@@ -11106,6 +11107,11 @@
      "date": "2026-12-17",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN S04b: 'tighten the sizes as the tension rises' went wrong as a cut between two singles of Sarah from the same side (jump cut, editor saw it); see the jump-cut lesson: tighten with the push-in or with a reverse between."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN intro 2 (2026-12-28): the first plan gave every line its own single (10 camera positions, 14 shots in 44 s) and the editor wrote 'closeupov in premikov kamere je malo prevec, zato izgubijo ucinek' (L631). Intro 3 was then planned this way before any clip: 13 lines in 7 speaking shots, all two-shots or wides (lines 11 to 16 in one two-shot of the two watchers, 17 and 18 in one two-shot, 19 in a wide, 20 to 22 in one two-shot); close only where the brief names it (the push-in on 'Look again.', the quick shot of the mentor, line 23). The first draft of the same scenes had 19 rows, 15 of them MCU singles or inserts."
     }
    ],
    "history": [
