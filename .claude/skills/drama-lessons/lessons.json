@@ -12899,10 +12899,10 @@
   {
    "id": 488,
    "stage": "qa",
-   "rule": "A clip told to open exactly on the last frame of the clip before it (a continued moment, R23) can open on that moment at another framing and push back in (C20_NEIGHBOUR_EN S03: 1.58 times wider, back in over about a second): in the cut it reads as two takes, not one shot. scene_check.py seq measures every such join (WARN frame); repair it free on the raw with join_match.py (it holds the previous framing, eases into the clip's own by about 2 s and dissolves the first three frames), then finish_wan.sh, then the sequence again. Regenerate only when the scale is over 1.8 or the view does not match.",
+   "rule": "A clip told to open exactly on the last frame of the clip before it (a continued moment, R23) can open on that moment at another framing and push back in (C20_NEIGHBOUR_EN S03: 1.58 times wider, back in over about a second), or from another camera position (S08: the people match, the background sits 39 px further right): in the cut it reads as two takes, not one shot. scene_check.py seq measures every such join (WARN frame). Another framing is repaired free on the raw with join_match.py (it holds the previous framing, eases into the clip's own by about 2 s and dissolves the first three frames), then finish_wan.sh, then the sequence again. Another camera position (the WARN says the background sits N px elsewhere) is not: no re-framing, dissolve or optical-flow in-between hides it. Put a silent first/last-frame bridge in the pause (L520), priced and asked, or cut to another setup. Regenerate only when the scale is over 1.8 or the view does not match.",
    "why": "Editor 2026-12-18 at 35 s of S01-S05 v2: 'Na 35s naredi lep prehod, naj izgleda kot en sam shot prehod med začudenjem, smehom in govorom, vse to je en trenutek in mora biti povezan'. The single-clip checks and the cut sheet passed this join, because both sides showed the same people at the same place.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -12912,7 +12912,15 @@
      "date": "2026-12-18",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S02->S03 v2: S03 frame 0 at scale 1.579 of S02's last frame, about 1.06 by 1.1 s; after join_match.py 1.002, 0.992 and 1.002 at frames 3, 8 and 16, sound identical, isolation reused; shock, laugh and 'No, you're not' read as one shot."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S07->S08: repaired with join_match.py on 2026-12-21 and passed (0.998, 1.007, 1.001 at frames 3, 8, 16), but the editor saw it in rough cut v5 (2026-12-28): 'Prehod iz S07 v S08 deluje nepovezano, ker slika na rezu preskoci. Se da oba kadra zdruziti v en neprekinjen kader'. Measured apart: 120 background points sit 39 to 42 px from where the people's fit puts them; the lantern jumps 39 px in 3 frames. Three free optical-flow versions of the camera move left torn hair and scraps of wall."
     }
+   ],
+   "history": [
+    "A clip told to open exactly on the last frame of the clip before it (a continued moment, R23) can open on that moment at another framing and push back in (C20_NEIGHBOUR_EN S03: 1.58 times wider, back in over about a second): in the cut it reads as two takes, not one shot. scene_check.py seq measures every such join (WARN frame); repair it free on the raw with join_match.py (it holds the previous framing, eases into the clip's own by about 2 s and dissolves the first three frames), then finish_wan.sh, then the sequence again. Regenerate only when the scale is over 1.8 or the view does not match."
    ]
   },
   {

@@ -546,6 +546,12 @@ Rules live in SKILL.md, not here.
 - A small jump counts too: S08 opened at 1.024 of S07's last frame and 12 px off, a visible bump at 480p. join_match.py
   used to leave anything within 3 percent alone while the sequence check warned from 1 percent; since 2026-12-21 both
   use 1 percent of scale and 0.8 percent of the width (S08 after the repair: 0.998, 1.007, 1.001 at frames 3, 8, 16)
+- That repair of S08 passed the check and still jumped (editor 2026-12-28: "slika na rezu preskoci"): the people matched, but the
+  background sat 39 px further right, because S08 was filmed from another camera position. A re-framing moves both together,
+  and the dissolve shows the lamp twice. join_match.py now measures the background apart from the people and stops with WARN
+  parallax, scene_check.py seq warns too (S02->S03, repaired and approved: no second group; S07->S08: 120 points, 39 to 42 px).
+  Three free optical-flow versions of the move (all, by layers, by cut-out people) left torn hair and scraps of wall round both
+  heads: do not spend time on them, go to the bridge (next lines)
 - preflight.py reads single-letter setup names only (SETUP W, not W6): name a new setup with a free letter of the
   location, or every row warns 'names no SETUP' (C20_NEIGHBOUR_EN, 2026-12-21)
 - preflight.py on a HappyWan clip: pass the house comfy.py's job file as the second argument
