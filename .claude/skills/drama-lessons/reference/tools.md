@@ -670,8 +670,8 @@ Rules live in SKILL.md, not here.
   next clip's porch roof would have been a hat; moving the crop sideways was free (L588).
 - It also measures the sides: WARN when a single's head (CU, MCU, MS) is planned beyond 5 or 95 percent of the width; ref_crops.py and
   scene_check.py pre say it too, before anything is paid. S37 was planned at 57 to 101 percent and came back with a third of her face
-  outside; the free ways out were a cut on the action before the worst frames, and a new take with her in the middle and the crop of the
-  background shifted sideways (the porch only at the edge).
+  outside. Free, but only half a remedy: cut on the action before the worst frames. The real one is a new take with her in the middle
+  and the crop of the background shifted sideways (the porch only at the edge) [L627].
 
 ## ref_crops.py: every setup's background out of one or two wides
 - Setups file: "masters": {"N": {"cam", "aim", "lens", "size", "hide"}}, one wide per direction the scene looks in; the best
