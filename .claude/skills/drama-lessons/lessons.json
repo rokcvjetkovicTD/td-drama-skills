@@ -1,5 +1,5 @@
 {
- "next_id": 626,
+ "next_id": 627,
  "lessons": [
   {
    "id": 1,
@@ -16086,7 +16086,7 @@
    "rule": "A new shot that must sit beside existing footage (an intros-only iteration, a patch) opens on a frame from the settled part of that footage's shot: at least a second after its cut, with no caption, and only after the shot has been followed frame by frame (saturation and colour of dress, skin, sky and table; the lead's pose), because a video model's first second after a cut can sit in another state and the new clip keeps the opening frame's state for its whole length. Write LIGHT from the level measured on that frame (shot_spec light.mood), never the default high key, bind exposure, colours and softness to the frame in LOOK, and keep the performance of a quiet line small: 'eyelids and eyebrows relaxed, small mouth movements', never 'wide eyes', 'brows lift' or 'open disbelief'.",
    "why": "The editor judges such a shot at the cut into the old footage: a brighter, cooler, more saturated picture and a bigger expression than the shots around it read as artificial at once, although every check on the clip itself passes.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_DUBAI_DE"
    ],
@@ -16096,6 +16096,30 @@
      "date": "2026-12-28",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE pilot 2 (I3W3_t2), editor 2026-12-28: 'kader z glavno osebo ne deluje dovolj realistično. Svetloba nanjo pada nenaravno, barve so preveč nasičene, poteze obraza pa preveč poudarjene.' Measured: the opening frame was frame 548 of the body, 0.1 s after its cut (dress saturation 66, Lab a -5.4, the lead upright); from 19.2 s the body holds 56 and -0.5 and she leans forward; the pilot stayed at 66 and -5.5 for 11 s with a paler face (saturation 46 against 54). The prompt said 'Rembrandt light, key-to-fill 2:1, bright and soft, high key', 'wide eyes', 'her brows lift, her lips part'."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE pilot 3 (I3W3_t3), 2026-12-28: opened on frame 648 of the body (settled, no caption), LIGHT from the measured level, the performance written small: the dress came back at saturation 59 and Lab a -1.4 (body 57 to 60, -0.5 to 0.7; pilot 2: 66, -5.4), the lead leaning forward as in the body, eyelids and brows relaxed. The editor's verdict on it is still to come."
+    }
+   ]
+  },
+  {
+   "id": 626,
+   "stage": "tools",
+   "rule": "Decode every frame taken from finished footage with BT.709 (ffmpeg -vf scale=in_color_matrix=bt709:in_range=tv,format=rgb24) before it becomes a reference or a measurement, and keep BT.709 through every filter chain and in the output's tags: plain ffmpeg reads an untagged file with BT.601, players read untagged HD with BT.709, and a clip made from the wrong decode sits cooler and duller beside the footage. After the clip, undo the model's own shift against its opening frame with match_look.py (a LUT fitted on the first frame).",
+   "why": "The difference is one or two units of Lab and two points of saturation: too small to see on one frame, enough for the editor to feel that a new shot does not belong to the old footage, and no check of words, faces or framing shows it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-28: the body is an untagged 1080x1920 libx264 master. Its frame decoded with BT.601 against BT.709: face L 24.5 / 25.2, b 6.7 / 7.9; table L 34.7 / 36.0, b 22.1 / 24.5; frame saturation 56.4 / 58.3. Pilot 3 opened on the BT.601 frame and came back at face saturation 49.3, table b 20.4; after match_look.py against the BT.709 frame: 52.4 to 53.7 and 23.9 to 24.6, the body 52.5 to 53.9 and 23.9 to 24.6."
     }
    ]
   }
