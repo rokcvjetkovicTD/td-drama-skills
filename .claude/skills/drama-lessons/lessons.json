@@ -1,5 +1,5 @@
 {
- "next_id": 628,
+ "next_id": 630,
  "lessons": [
   {
    "id": 1,
@@ -15365,10 +15365,11 @@
    "rule": "A medium shot comes back from HappyWan with the head about ten points higher than the Blender view planned: write the full HEADROOM block in every medium shot too ('the top quarter of the frame shows only the background ... the eyes sit a little above the middle of the frame height'), because 'the top fifth' and 'a third of the frame height' leave the eyes on the 1:1 line; then measure with face_height.py",
    "why": "S32e's walking reveal was planned with the eyes at 35 percent and came back at 21 to 26.5 (median 24.6, 1:1 starts at 21.9); the same person framing with the full block (S26, S27 of the same ad) gave 25 to 30 percent",
    "status": "confirmed",
-   "seen": 4,
+   "seen": 5,
    "ads": [
     "C20_NEIGHBOUR_EN",
-    "C20_GIFTTAG_EN"
+    "C20_GIFTTAG_EN",
+    "C20_OMA_DE"
    ],
    "created": "2026-12-24",
    "evidence": [
@@ -15391,6 +15392,11 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "four kitchen clips with the full HEADROOM block in every medium shot (L07k, L07l, L07m, L07v): eyes at 24.2 to 31 percent from the top in all of them, inside 1:1 without a crop"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE S33 (2026-12-28): SETUP E, a medium shot of the husband, with a short block ('the eyes sit a third of the way down the frame') came back with his eyes at 22 percent, on the top line of the 1:1 crop (21.9), for the 7.6 s of his hit line; the same clip's MCUs with the full block sat at 30 to 40 percent. preflight.py now warns (headroom): a single without a block that names its setup, or with 'a third of the way down' or 'the top fifth'"
     }
    ]
   },
@@ -16090,8 +16096,8 @@
    "stage": "prompts",
    "rule": "A new shot that must sit beside existing footage (an intros-only iteration, a patch) opens on a frame from the settled part of that footage's shot: at least a second after its cut, with no caption, and only after the shot has been followed frame by frame (saturation and colour of dress, skin, sky and table; the lead's pose), because a video model's first second after a cut can sit in another state and the new clip keeps the opening frame's state for its whole length. Write LIGHT from the level measured on that frame (shot_spec light.mood), never the default high key, bind exposure, colours and softness to the frame in LOOK, and keep the performance of a quiet line small: 'eyelids and eyebrows relaxed, small mouth movements', never 'wide eyes', 'brows lift' or 'open disbelief'.",
    "why": "The editor judges such a shot at the cut into the old footage: a brighter, cooler, more saturated picture and a bigger expression than the shots around it read as artificial at once, although every check on the clip itself passes.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
     "C20_DUBAI_DE"
    ],
@@ -16101,6 +16107,16 @@
      "date": "2026-12-28",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE pilot 2 (I3W3_t2), editor 2026-12-28: 'kader z glavno osebo ne deluje dovolj realistično. Svetloba nanjo pada nenaravno, barve so preveč nasičene, poteze obraza pa preveč poudarjene.' Measured: the opening frame was frame 548 of the body, 0.1 s after its cut (dress saturation 66, Lab a -5.4, the lead upright); from 19.2 s the body holds 56 and -0.5 and she leans forward; the pilot stayed at 66 and -5.5 for 11 s with a paler face (saturation 46 against 54). The prompt said 'Rembrandt light, key-to-fill 2:1, bright and soft, high key', 'wide eyes', 'her brows lift, her lips part'."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE pilot 3 (I3W3_t3), 2026-12-28: opened on frame 648 of the body (settled, no caption), LIGHT from the measured level, the performance written small: the dress came back at saturation 59 and Lab a -1.4 (body 57 to 60, -0.5 to 0.7; pilot 2: 66, -5.4), the lead leaning forward as in the body, eyelids and brows relaxed. The editor's verdict on it is still to come."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "editor: Editor 2026-12-28 on C20_DUBAI_DE: pilot 2 'ne deluje dovolj realistično. Svetloba nanjo pada nenaravno, barve so preveč nasičene, poteze obraza pa preveč poudarjene'; pilot 3, opened on the settled frame with the measured light and the small performance: 'Potrdi pilot 3'."
     }
    ]
   },
@@ -16129,7 +16145,7 @@
    "rule": "Plan a single's head with its middle at 35 to 65 percent of the frame width and say it in the prompt: 'stands in the middle of the frame, her whole face and all of her hair on both sides of it inside the frame from the first frame to the last, a strip of the wall visible beside her hair'. Never 'stands screen-right' in a single: the person lands at least that far out, a hand-over leans her further, and the side of the frame cuts the face. head_plan.py, ref_crops.py and scene_check.py pre warn before the order, scene_check.py clip (face_height.py) after it.",
    "why": "The eyeline already says which side the partner is on; the position at the edge adds nothing and costs a cheek, and in a 1:1 or 4:5 crop nothing can bring it back",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -16139,6 +16155,54 @@
      "date": "2026-12-28",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S37 v1, 2026-12-28: head planned at 57 to 101 percent of the width, 13 to 33 percent of her face outside for the whole 4 s; every other single of the scene 0. Free mitigation: cut on the moving gift box before the worst frames. New take prepared with her in the middle and the background crop moved sideways"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S37y, 2026-12-28 (editor: 'Naroči Emmin kader'): the same shot ordered again with 'stands in the middle of the frame, her whole face and all of her hair on both sides inside the frame': right on the first try, face 0 percent outside, middle at 43 to 54 percent of the width"
+    }
+   ]
+  },
+  {
+   "id": 628,
+   "stage": "tools",
+   "rule": "Decode every frame taken from finished footage with BT.709 (ffmpeg -vf scale=in_color_matrix=bt709:in_range=tv,format=rgb24) before it becomes a reference or a measurement, and keep BT.709 through every filter chain and in the output's tags: plain ffmpeg reads an untagged file with BT.601, players read untagged HD with BT.709, and a clip made from the wrong decode sits cooler and duller beside the footage. After the clip, undo the model's own shift against its opening frame with match_look.py (a LUT fitted on the first frame).",
+   "why": "The difference is one or two units of Lab and two points of saturation: too small to see on one frame, enough for the editor to feel that a new shot does not belong to the old footage, and no check of words, faces or framing shows it.",
+   "status": "candidate",
+   "seen": 2,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-28: the body is an untagged 1080x1920 libx264 master. Its frame decoded with BT.601 against BT.709: face L 24.5 / 25.2, b 6.7 / 7.9; table L 34.7 / 36.0, b 22.1 / 24.5; frame saturation 56.4 / 58.3. Pilot 3 opened on the BT.601 frame and came back at face saturation 49.3, table b 20.4; after match_look.py against the BT.709 frame: 52.4 to 53.7 and 23.9 to 24.6, the body 52.5 to 53.9 and 23.9 to 24.6."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE pilot 3, 2026-12-28: the editor approved the pilot that was colour-matched to the BT.709 frame with match_look.py ('Potrdi pilot 3'), after turning down pilot 2 for its colours and light."
+    }
+   ]
+  },
+  {
+   "id": 629,
+   "stage": "prompts",
+   "rule": "A door that a clip opens or holds ajar is written with its hinge side and the side its leaf lies on, as the camera sees it ('hinged at its right edge, the leaf at the right of the gap, opening towards the camera'), in every clip that shows it; and a clip that continues a door's state is generated after the clip that set it, with that clip's last frame attached. From the location still alone HappyWan put the leaf on the other side of the opening.",
+   "why": "A door is a set piece with a state (R23): when its leaf changes sides between two clips, the viewer sees another door, and the action no longer leads from one clip to the next (L619).",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE 2026-12-28: S32 and S33p show the pantry door with the leaf at the right of the gap, as the still; S35, made in the same wave from the same still with 'the pantry door opens; Maria steps out', opens with the leaf at the LEFT of the opening for its first half second. Fixed in the edit by starting S35 at frame 14; a new take would have cost 0.75 USD."
     }
    ]
   }

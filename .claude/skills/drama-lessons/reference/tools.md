@@ -273,6 +273,9 @@ Rules live in SKILL.md, not here.
   the row '(the part of the line in this clip)'. Keep one file per cue in that plan, as the house tool asks
 
 ## clean_voice.py without ElevenLabs: the voice stem as its input
+- `local_voice.py <clip> <raw.mp4> <sample.wav> [<second sample.wav>]` does these steps for one clip (2026-12-28): voice
+  stem, clean_voice.py --file, the clip's own room sound low-passed under it, -16 LUFS, and it prints the hiss before and
+  after and the lag; the mix is tmp/local/<clip>_mix.wav. A clip made with audio off has nothing to clean.
 - When ElevenLabs is dropped for an ad (L610), the chain runs locally and free: Demucs (`python3 -m demucs --two-stems=vocals
   -n htdemucs`) gives the voice stem, and `clean_voice.py --file <stem as 48 kHz mono wav> <the speaker's voice sample>
   <out.wav>` takes the hiss out and sets the tone to the sample. C20_DANCE_EN S01b (2026-12-28): the clip as made had its
@@ -657,6 +660,24 @@ Rules live in SKILL.md, not here.
   lines; `speech_look.py out.png raw/x.mp4:0.4:2.2:"raw" takes/y.wav:0:1.5:"take"` shows both as spectrograms. Eight warnings of
   C20_NEIGHBOUR_EN's 13 Christmas clips came down to one real fault this way (S32's swallowed "I'm").
 
+## match_look.py: a clip back on the colours of the frame it opened on, and BT.709
+- ffmpeg decodes an untagged file with BT.601 whatever its size; players show untagged HD with BT.709. A frame pulled from a finished master
+  with plain `ffmpeg -ss ... -frames:v 1 x.png` is therefore cooler and duller than the master is seen (C20_DUBAI_DE, an untagged 1080x1920
+  libx264 master: face L -0.7, Lab b -1.2; table L -1.3, b -2.4; saturation -2). Pull every reference frame of existing footage with
+  `-vf scale=in_color_matrix=bt709:in_range=tv,format=rgb24`, and measure the two sides of a comparison with the same decode. HappyWan clips
+  come tagged bt709. A filter chain that passes through RGB (lut3d, an overlay) goes back to YUV with BT.601 and drops the tag unless told:
+  `scale=out_color_matrix=bt709:out_range=tv` before `format=yuv420p`, and `-colorspace bt709 -color_primaries bt709 -color_trc bt709` on the
+  output; a 480x854 file without the tag is shown with BT.601 by players that go by size. Check with ffprobe stream=color_space.
+- `scripts/match_look.py fit <clip> <the frame it opened on> <out.cube>`, then `apply`: the model's own shift against its opening frame, undone
+  with a 3D LUT fitted on the clip's first frame (free, seconds). C20_DUBAI_DE I3W3_t3: after it the wife's face, her dress, the sky and the table
+  read within one unit of the body's frames on L, a, b and saturation (before: face saturation 49 against 53.5, table b 20.4 against 24.5).
+  `stats` prints the same measures for any pictures or video seconds, with --regions for a shot's own areas. It moves colour, never a shape:
+  another pose, a bigger expression or a wrong light direction is a new clip.
+- A sentence the new take of a shot slurs and its earlier take spoke well (same guide, same voice): lay the earlier take's own sound of that
+  sentence under the new mouth, in the raw sound, cut in the pause before it (0.1 s crossfade), shifted by the lag of the two speech envelopes
+  (here -15 ms, correlation 0.89), then finish the clip from that raw. Judge the words on a transcription of the whole clip: a window of one
+  short sentence flipped between 'Liegt ... Genen' and 'Legt ... Gehen' with the hint it was given, for the good take too.
+
 ## shot_spec.py: the LIGHT line of a place that already exists on film
 - `light.mood` (2026-12-28) puts the level in our own words in place of the three steps the ratio gives ('bright and soft, high key' up to 2.5:1,
   'contrasty and dramatic', 'low key with deep shadows'). Measure it on a frame of the footage the new shots must sit beside: the lead's face
@@ -720,6 +741,10 @@ Rules live in SKILL.md, not here.
   it in a clean shot in which she turns to the partner; a crop alone fails when the person stands close to her face.
 
 ## intercut.py and finish_lines.py: a scene from one-speaker clips
+- A cut from clips that did not go through finish_wan.sh (an ad without ElevenLabs, L610; a rough cut): give intercut.py
+  "pics" (the raw takes), "voice_files" (tmp/local/<clip>_voice.wav from local_voice.py) and "captions": false; it looks for
+  the stems in tmp/stems/htdemucs/<clip>_src, so link them once: `ln -sfn local/demucs tmp/stems`; every clip needs its
+  "take" in plan.json locations[].clips, and a clip made with its sound off "silent": true (C20_DANCE_EN, 2026-12-28).
 - Coverage: each clip holds ONE speaker's lines in the order of the scene, the partner silent or out of frame, plus a few
   seconds of listening; the scene is then cut from these clips. Second speakers inside a clip start 2 to 2.5 s late and
   the shot waits for them; with one speaker per clip the edit decides the rhythm. C20_GIFTTAG_EN dinner and hallway
