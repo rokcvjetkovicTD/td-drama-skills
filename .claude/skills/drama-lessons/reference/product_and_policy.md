@@ -64,6 +64,13 @@ A product is an image reference (`refs/`, `drama-ad/assets/product/`).
   RULES ("handle-free", "egg-shaped").
 - Restate the hold in every storyboard row where someone holds it ("the object in her hands is the ... held upright,
   front to camera; she holds only the ..."): a hold left out of a close row turned a product into a paper slip.
+- A close shot or a push-in on a person who holds the cup and cries names the cup's shape in that row itself ("the
+  egg-shaped, handle-free silver cup held upright in both hands round its body"), not only in KEY PROP: in C20 S29 it was a
+  straight mug with a handle from the first frame. When a clip's last frame shows a wrong prop, the next clip gets a crop
+  of it without the prop (the face), never the whole frame (L540).
+- A push-in on products that stand on a table ends with their bases below the 1:1 zone: they grow from the table up. Write
+  where they sit when it stops ("when the camera stops, the pouch and the cup lie between 30 and 72 percent of the frame
+  height, clear table below them") and move about a tenth closer, or hold the frame and let only the steam move (L551).
 - A hand on a product: "one anatomically correct hand with exactly five digits", and where the fingers and the thumb
   are. "Fingers and thumb wrapped around it" gave an extra thumb. preflight warns when a held product has no hand line.
 - Holds that work: in both hands round the body; on an open palm; standing upright on a surface, front to camera;
@@ -110,6 +117,11 @@ Lock lines (the colleague's Tasty Dose ads; files in their `refs/`, ours from Dr
 
 - Risky claims in the script (weight, fat, hormones, timelines of results, strong health words): flag them in one
   line at stage 1; never change or discuss the script (R1). Our own texts follow the team's standing rules on wording.
+- At stage 1 read the reviewer's rules the task carries (td_task creativeRoles: PRED the picture, CS the spoken and written
+  words, PO what is no error) beside the table above, and flag every rule the script or the brief touches with its
+  show-instead option: obesity as mockery, before and after bodies, a tape measure on the body, profanity (also masked),
+  "free" in the UK. What the approved script or its brief orders is not the editor's error (PO): the flag says that the
+  brief orders it, so the editor chooses knowing it (L549).
 - Where the script needs a forbidden thing (a doctor, a surgeon, a bedroom, a belly), flag it at stage 1 with its
   show-instead option and let the editor decide before any sheet or still (R5).
 - Editor exception (L89): an object may lie on a bed with nobody on it; people are never on a bed, and the bed stays

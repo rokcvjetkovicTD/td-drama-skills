@@ -47,6 +47,9 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   parameters: resolution "480P", ratio "9:16", duration 2 to 45 whole seconds, audio true or false, watermark false.
   The schema also takes a first and a last frame, but not together with reference images. The full schema:
   GET .../v2/models/<model>/openapi.json through Command Center. [L281, L277, wan_body.py, start text]
+- A spoken shot cannot start on an exact frame: extend (reference_task_type extend) refuses any reference_audio although the
+  schema lists it, and a first or last frame goes with no reference media. To go on from the last frame before a cut, lay
+  a silent 2 s first/last-frame bridge in a pause, then the new take (tools.md, Edit lists and joins). [L520]
 - Limits on top of the schema: at most 10 reference images a job (process.md 3); references as JPEG about 1920 px
   wide, since 4K PNGs failed; a clip split at a natural cut above two speakers or 45 s of audio. A speaking clip is
   about 15 s and 4 lines unless the editor's proven setup runs longer (overrides.md O8); clips of 18 to 44 s with up to
@@ -204,6 +207,10 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   "raises the cup to her mouth, tips it towards her and drinks one small sip: her lips on the rim" drank; the
   receiver's hands under a box with the giver's on its sides came out as clasped hands in 2 of 2 takes, and the box
   changed size. Write what the camera must see. [L449, L463, L422]
+- A walk takes the shortest way. A long path in one row (down the ladder, over the lawn, through the gate, along the
+  pavement) sent a man straight over the low garden wall towards the camera, also with the gate wide open, the wall named
+  as one nobody steps over and the path called his only way out. End the shot before the person reaches the wall, or in
+  the open gateway when the way to it is short; the next shot picks them up on the pavement. [L484]
 - A push-in on a person who stands in place was read as the person walking towards the other: write it as a camera
   move only, the person's feet still (process.md 6). [L468]
 - With the location master and a whole-room description attached, it rebuilt the wide from the master, even with an

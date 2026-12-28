@@ -156,6 +156,8 @@ the lens only crops. shot_spec.py does the arithmetic and writes the SETUP lines
   height. Her chin sits at the middle of the frame. Her whole head stays in the middle of the frame height from the
   first frame to the last." Eyes at 30 to 45 percent from the top; no tilt that starts on the hands in a close shot;
   never the words square, crop or safe zone. A shot that still comes out too high is regenerated (L493).
+  Write the block in full in every medium shot too: "the top fifth" or "a third of the way down" put the eyes on the
+  top line of the 1:1 crop; measure with face_height.py (L592).
   The words alone move a close shot (MCU: eyes from 7-24 to 27-35 percent on the first take), not a medium shot of a
   standing person with a product in the hands (eyes stay at 22 to 24 percent): that shot is planned as an MCU plus a
   separate product insert, or gets a first-frame reference with the wanted framing, cut from the wide shot, with the
@@ -184,6 +186,10 @@ worktop, counter or desk against a wall or window, LAYOUT names the room side an
 worktop between her and the wall; check the first frame (L194). Every person stands on visible ground, and whatever they
 stand at or lean on is whole in the wide (its own 9:16 reference, process.md 3); when the first approved clip of a
 location shows another layout, that clip becomes the layout (process.md 6).
+
+A reveal in short lines is one take of the two people staged in depth (R21): one half a step nearer the camera, both turned
+three-quarters to it, so a waist-up two-shot holds both faces in 9:16; the camera locked, then one slow push of about 1.3
+times over 5 to 7 s on the realisation, ending on a tighter two-shot, not a close-up (editor, L505).
 
 Composition: one focal point per shot; the product wins it in its shot, with the gaze, hands and head turned to the
 bag on its line. Centred for the product and the result, off-centre and tighter for the hook and the problem. One
@@ -516,7 +522,9 @@ foley on every insert and background action. Music from ElevenLabs Music is one 
 and the solution, as the script has them), about 20 dB under the voice and ducked only 1 to 3 dB, never out within the
 act, also through a dip; its cue or key changes only at the turn; the beats are carried by swells of 3 to 8 dB in the
 wordless gaps, a low layer at the reframe and a swell that resolves under the last line, never a tension drone under
-hope (L479). A short sketch under the pilot, the full music after picture lock, each priced and asked first (editor,
+hope. From the locked picture write a time-coded cue sheet (what the viewer feels at each beat, the swells and holds, the one
+change at the turn, the spot effects, the room's texture, the transitions) and show it to the editor before any music or
+effect is generated; a placeholder drone (tension_bed.py) stays under a review cut only in a tense beat (L479). A short sketch under the pilot, the full music after picture lock, each priced and asked first (editor,
 R31, L323). Freezes and a punch-in only on the one or two strongest hits (L489). Sounds from drama-ad's el_sfx.py,
 kept in `sfx/`, listed in the edit list.
 

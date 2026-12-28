@@ -854,6 +854,10 @@ Rules live in SKILL.md, not here.
 - Colour tags: intercut.py, skip_smooth.py and steady_shots.py write BT.709 tags since 2026-12-28. Before, their files were untagged: the numbers were
   right, but a player shows an untagged 480p file with the BT.601 matrix, so shots of one ad changed colour from part to part. To repair an older
   file without touching the picture: `-vf setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709` in the next encode.
+- A film joined with -c copy can come out without its colour tags (C20_NEIGHBOUR_EN v12). Read them on every final (ffprobe
+  -show_entries stream=color_range,color_space,color_transfer,color_primaries) and write them without an encode, in two steps:
+  `ffmpeg -i in.mp4 -c copy -bsf:v h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1:video_full_range_flag=0 tagged.mp4`,
+  then `ffmpeg -i tagged.mp4 -c copy -movflags +faststart+write_colr final/<name>.mp4`; the md5 of the decoded picture stays the same.
 - A cut from clips that did not go through finish_wan.sh (an ad without ElevenLabs, L610; a rough cut): give intercut.py
   "pics" (the raw takes), "voice_files" (tmp/local/<clip>_voice.wav from local_voice.py) and "captions": false; it looks for
   the stems in tmp/stems/htdemucs/<clip>_src, so link them once: `ln -sfn local/demucs tmp/stems`; every clip needs its
@@ -1123,6 +1127,9 @@ Rules live in SKILL.md, not here.
   spoke. C20_NEIGHBOUR_EN S38b: 23 frames out, 5 px, no join visible (2026-12-28).
 - router.py report rewrites report.md from scratch: keep the ad's own report in ad_report.md and append it after the
   LAST router.py report; after any later run, append it again [L409]
+- router.py report counts only what router.py and cc_comfy.py logged in costs.csv. Clips made with the task's house comfy.py
+  are missing there, so its total and its Slack line are far too low (C20_NEIGHBOUR_EN: $5.50 of $45.75): add the "credits"
+  of raw/*.comfy.json (211 credits are a dollar) and write the true total into the Slack line and ad_report.md.
 - td_aicc_cost takes only tool comfy or higgsfield, and we note only Higgsfield (R42): an ElevenLabs Music track (0.15
   USD a minute) goes into report.md with its minutes and one line to the editor [L289]
 
@@ -1209,6 +1216,11 @@ Rules live in SKILL.md, not here.
 - caps_check.py (from the ad folder, after roughcut.py): finds every burned caption in the pixels of each clip (finished
   clip against its clean picture, tmp/clean_sources.json) and lists words heard with no caption on screen, captions
   outside the 1:1 zone and captions with no word under them. Run it on every final before it is sent.
+- caps_voice.py <film> <voice layer> (10 s for 9 minutes, no clean pictures needed): every caption found in the finished film's
+  pixels against the LOUDNESS of the voice. UNCAPTIONED = voice without a caption, EARLY = a caption 0.35 s or more before
+  its voice, SILENT = a caption nobody speaks. Run it on every final: caps_check.py and caption_sync.py read the
+  recogniser's word times, which run over the pauses, and nine captions of C20_NEIGHBOUR_EN's locked film got past them
+  (one left the screen 0.7 s before "five o'clock" was said). Laughs, sobs and a "hm" are listed too: nothing to do there.
 - caps_patch.py <approved clip> <out> '<events>': adds a caption row, or lets one start earlier or stay longer, on
   frames of the approved clip that carry no caption; every other frame stays bit-identical (lossless intermediate, the
   sound copied). With --new it also swaps the clip's first frames for a new shot and burns its rows there once.
