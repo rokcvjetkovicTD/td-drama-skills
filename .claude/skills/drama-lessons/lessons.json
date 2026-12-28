@@ -1,5 +1,5 @@
 {
- "next_id": 658,
+ "next_id": 660,
  "lessons": [
   {
    "id": 1,
@@ -16919,6 +16919,44 @@
      "date": "2026-12-28",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN v11 > v12, 2026-12-28: compared without the 3 ms the layers looked like another film's (correlation about 0), with it 0.98 to 1.00 per 10 s; James's voice on the phone peaked 4.7 dB over the limiter's limit, other voices up to 2.5 dB; rebuilt with the last step the difference is 31 to 42 dB under the sound."
+    }
+   ]
+  },
+  {
+   "id": 658,
+   "stage": "edit",
+   "rule": "A laid line ends where its SOUND ends plus 40 ms, never at the end of the word in the transcript: a last s, z, t or k runs on for 50 to 120 ms behind it. intercut.py and breaths.py name every range that stops or starts inside a word (WARN word cut); a last s that stands more than 16 dB under the vowel before it is lifted on its own, split in the silence before it.",
+   "why": "The recogniser writes the whole word from half of it, so every words check passes and only the listener hears that the word is not finished; Command Center has rejected a cut for a cut-off last word before.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-28, editor: 'Pri 6:22 ne izgovori 8 weeks do konca'. Charlotte's 'Call me in 8 weeks' was laid to 15.20 of the clip, her s ran to 15.31: gone since the first rhythm preview and through five versions. A scan of all 134 ranges found one more, 'look like this' (30 ms). Range to 15.36, the ks lifted 9 dB: 14 dB under its vowel, Sarah's own 'weeks' 8."
+    }
+   ]
+  },
+  {
+   "id": 659,
+   "stage": "qa",
+   "rule": "After every voice restoration, hold the finished voice against the clip's raw sound over time, not only its words: a stretch where the finished voice is loud and the raw sound is quiet is sound the restoration invented (voice_restore.py prints INVENTED), and it is silenced with --mute before anyone hears the clip. The longer a clip's silent face after a short line, the more likely it is.",
+   "why": "The restoration model is generative: it brings a coded voice back to studio quality, and it can also turn the room of a silent stretch into hiss or whisper at the level of the words; the speech check hears no word in it and the quality meter counts it as speech, so nothing flags it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE I1WN, 2026-12-28 (voice chain restore): a 1.2 s line, then 7 s of a silent face. The restored voice held unvoiced pulses at speech level from 3.0 to 5.5 s and 7.2 to 7.9 s where the raw sound has only its room (25 dB under the words); SPEECH OK, voice_score.py 5.8 s of speech, dead air 38 percent in place of 76. Found by printing both sounds' loudness per quarter second before the comparison went to the editor; muted, finished again (dead air 76 percent, CPPS 5.5 to 7.7). The three other clips of the wave had none. voice_restore.py now names such stretches."
     }
    ]
   }
