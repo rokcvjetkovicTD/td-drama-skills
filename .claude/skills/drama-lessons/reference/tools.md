@@ -245,7 +245,11 @@ Rules live in SKILL.md, not here.
 - A long line split over several clips (C20 line 43, a 64 s explanation in five parts over L07d to L07g): the team's
   finish_clip.sh subtitles and qa_gate.py read the whole line from lines.json. For each clip's finish, set that line's
   text (and spoken) in lines.json to the clip's part, run finish_wan.sh, then put lines.json back (a backup and a
-  trap on exit). Finish such clips one after another, never two at once, since both read and change lines.json
+  trap on exit). Finish such clips one after another, never two at once, since both read and change lines.json.
+  Left undone, the clip gets the whole line's captions, the rest squeezed at its start or end with end times before their
+  starts, and the position check passes them (C20_OMA_DE S21 to S27: two review files went out like that). scene_check.py
+  clip now prints WARN caption for every caption whose words are not said in the clip or whose time is not in it, and
+  speech_natural.py takes the clip's own cue files (scenes/<clip>/dialogue_plan.json) as the take for such a line
 
 - speech_natural.py reads the ad's language from project.json "lang" (2026-12-24): with its old English model a German
   clip gave 'line not found' for every line and one false RUSHED x0.77 (C20_OMA_DE S03: the line was x1.05). Its take
