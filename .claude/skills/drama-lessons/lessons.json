@@ -1,5 +1,5 @@
 {
- "next_id": 640,
+ "next_id": 641,
  "lessons": [
   {
    "id": 1,
@@ -16467,6 +16467,23 @@
      "date": "2026-12-28",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN L08c 2026-12-28: 'And?' is spoken at 2.1 to 2.8 s, but captions and speech check had it at 4.03 to 4.59 s, on her laugh (spoken 0.45->0.18 s, 'ok'); the first build of the call showed it as 0.7 s of sound without a caption, +9 dB to the voice"
+    }
+   ]
+  },
+  {
+   "id": 640,
+   "stage": "voices",
+   "rule": "No ElevenLabs take or voice sample is used as a reference any more: HappyWan makes the speech from the lines in the prompt and gives each character the voice that fits its description; from a character's first speaking clip the editor approves by ear, a clean sample of that clip carries the voice into every later clip. An ad that already has approved clips made with takes keeps them to its end.",
+   "why": "With an ElevenLabs take as Audio 1 the clip speaks in the take's voice whatever sample is attached (L612), so casting and recording takes cost credits and listening time and still decided the voice; the editor wants the model to find the voice that fits each character.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "Editor 2026-12-28: 'Dodaj še pravilo, da ElevenLabs ne uporabljamo več za glasovne reference. Wan naj sam predvidi idealen glas za vsak lik.' Earlier the same day for C20_DANCE_EN (L610): 'torej lahko zavržemo eleven labs za reference in naj wan naredi vse po pridobljenih navodilih'."
     }
    ]
   }
