@@ -18,6 +18,8 @@ Input (JSON):
 }
 Optional: "arc": problem | turn | result (colour arc, craft.md section 4); light.pattern: butterfly | loop |
 rembrandt | split | rim | under (replaces the angle wording; butterfly for the after reveal).
+light.mood: the level in plain words, in place of the three steps the ratio gives (bright and soft, high key | contrasty and dramatic |
+low key with deep shadows): for a place whose light is given by existing footage, measured on a frame of it.
 people: "standing" or "sitting". time: morning | day | noon | evening | night. light.side: left | right (from the
 camera); light.angle: degrees between the camera axis and the key light (0 near the lens, 45 Rembrandt, 90 side).
 Per setup: size (WS | MWS | MS | MCU | CU | INSERT), frames (people in frame), optional speaker (default: the first
@@ -73,7 +75,7 @@ def kname(k):
     return next(n for lim, n in KNAMES if k < lim)
 
 
-def light_line(L, time):
+def light_line(L, time, style=""):
     if not L:
         W("light: no light given; one source per location with side, angle, kelvin and ratio (craft.md section 4)")
         return ""
@@ -91,6 +93,11 @@ def light_line(L, time):
     if arc == "problem" and r <= 2.5: W("light: a problem scene in bright soft high key; the colour arc wants it cooler and harder (3:1 or more, or a hard practical), craft.md section 4")
     if arc == "result" and (r >= 5 or k >= 6000 or pat in ("split", "under")): W("light: a result scene in hard or cold light; the colour arc wants it warmer and softer (2 to 3:1, warm practicals or soft daylight, butterfly or loop on the after look)")
     mood = "bright and soft, high key" if r <= 2.5 else "contrasty and dramatic" if r <= 6 else "low key with deep shadows"
+    # light.mood: the level in our own words where the three steps above do not fit, above all a place whose light is given by existing
+    # footage (an intros-only iteration): measured on a frame of it, e.g. "soft, even and dim, the faces no brighter than the tabletop"
+    if L.get("mood"): mood = str(L["mood"]).strip().rstrip(".;")
+    elif time == "evening" and r <= 2.5 and any(w in style.lower() for w in ("dusk", "blue hour", "night", "candle")):
+        W("light: bright high key in a room at dusk or by candle light reads as artificial (editor, C20_DUBAI_DE pilot 2); measure the level on a reference frame and give light.mood, or 3:1 or more")
     if time == "night" and r <= 2.5: W("light: high key at night reads as artificial; light the scene from visible practical lamps, 3:1 or more")
     if time == "night" and k >= 5000: W(f"light: {k} K at night; a night interior is lit by warm practical lamps (2700 to 3200 K)")
     where = "" if pat in ("butterfly", "under") else " behind them" if pat == "rim" else f" at camera {side}"
@@ -118,7 +125,7 @@ def main():
     depth, time = D.get("room_depth_m"), D.get("time", "day")
     ARC[0] = D.get("arc")
     if ARC[0] not in (None, "problem", "turn", "result"): W(f"arc '{ARC[0]}' unknown (problem, turn, result)")
-    out = {"location": loc, "setups": {}, "sizes": {}, "light": light_line(D.get("light"), time), "sides": {}}
+    out = {"location": loc, "setups": {}, "sizes": {}, "light": light_line(D.get("light"), time, str(D.get("style", ""))), "sides": {}}
     rows, sbs, sides = [], {}, {}
     for k, st in D.get("setups", {}).items():
         size = st.get("size", "MS").upper()

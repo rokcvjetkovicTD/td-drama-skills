@@ -124,6 +124,11 @@ Rules live in SKILL.md, not here.
 - HappyWan extend (reference_task_type extend, video only, L520) bills the reference video's seconds as well, at about
   the same rate. C20 B14_p2: 6 s out + 3 s in = 94.95 credits, about 0.45 USD. cc_comfy's estimate counts only the output
   ($0.30-0.32), so add the input seconds yourself in the price table. Keep the reference to the 2-3 s the motion needs.
+- A held insert on HappyWan: a body with media [{"type": "first_frame", "url": "@file:tmp/<frame>.png"}, {"type": "last_frame",
+  the same file}], parameters 480P, 9:16, duration 2, audio false, no reference_task_type (auto) and no reference_* media;
+  cc_comfy.py sends it, 21.1 credits. With both ends on one frame the state of that frame holds and the shot sways a
+  little (C20_DANCE_EN S01d_t4, 2026-12-28: a gap between two hands that three text takes had closed, L618). The frame is
+  taken from the clip without re-encoding: `ffmpeg -i raw/<clip>.mp4 -vf "select=eq(n\,0)" -frames:v 1 tmp/<frame>.png`.
 - HappyWan and HappyWan Prime take audio only as reference_audio and speak the lines again. Only wan/wan2.7-i2v with
   driving_audio plays our audio untouched: 2 to 15 s, one first frame [L315]
 - wan2.7-i2v makes only 720P or 1080P and needs the audio as a public URL: it is not 480p, so it is used only with the
@@ -287,6 +292,9 @@ Rules live in SKILL.md, not here.
 - A person shot under a voice-over keeps its lips closed: measure the lip gap / face height with face landmarks over the
   whole shot (closed about 0.01 or less, speech about 0.06). Pick a replacement from `scripts/usage_map.py <master>
   --skip A-B`, never from memory: it lists the stretches of every raw clip that are not in the cut yet [L536]
+  The map shows what is unused, not what is good: before an unused stretch goes into a plan or lowers a price, read why it was
+  left out (plan.json `review_<take>` and `status` of that clip) and look at it large. C20_GIFTTAG_EN: two "free" stretches
+  for the ending had been replaced for a brand mark on a stopwatch and printed packs; the price had to go back up.
 - finish_clip.sh's TV treatment puts a room on every voice, voice-over included. A dry narrator (R27) comes from
   vo_block.py: high-pass 70 Hz, +1.5 dB at 3 kHz, light compression, -16 LUFS [L275]
 
@@ -644,6 +652,17 @@ Rules live in SKILL.md, not here.
   lines; `speech_look.py out.png raw/x.mp4:0.4:2.2:"raw" takes/y.wav:0:1.5:"take"` shows both as spectrograms. Eight warnings of
   C20_NEIGHBOUR_EN's 13 Christmas clips came down to one real fault this way (S32's swallowed "I'm").
 
+## shot_spec.py: the LIGHT line of a place that already exists on film
+- `light.mood` (2026-12-28) puts the level in our own words in place of the three steps the ratio gives ('bright and soft, high key' up to 2.5:1,
+  'contrasty and dramatic', 'low key with deep shadows'). Measure it on a frame of the footage the new shots must sit beside: the lead's face
+  against the tabletop or wall beside her (Lab L), the two halves of the face against each other, the saturation of skin and dress. C20_DUBAI_DE:
+  face L 37 against a tabletop of 37.5, halves 1.03 to 1.06:1, written as 'soft, even and dim: the faces are no brighter than the warm tabletop
+  and keep the muted colours of the room'. The stage 2 line (2:1, 35 degrees: 'Rembrandt light ... bright and soft, high key') made the pilot look lit.
+- It now warns when an evening place whose style names dusk, blue hour, night or candles is given 2.5:1 or less without a mood.
+- Which frame of existing footage a new shot opens on: follow the shot frame by frame first (dress, face, sky and table: saturation and Lab a, b; white
+  pixels in the caption band). The live video's shot 4 spent its first second in another state (dress saturation 66 falling to 56, a -5.4 rising to -0.5,
+  the lead upright, then leaning forward); the caption-free frames of the settled part lay between two sentences (21.2 to 21.6 s) and in one gap at 23.6 s.
+
 ## head_plan.py: what stands above each head
 - `head_plan.py blocking/<Lxx>_setups.json` draws each framed person's planned head on the still or empty background of every
   setup (tmp/<Lxx>_heads.jpg); ref_crops.py and scene_check.py pre draw the same outlines on their sheets. LOOK before the
@@ -899,6 +918,11 @@ Rules live in SKILL.md, not here.
   USD a minute) goes into report.md with its minutes and one line to the editor [L289]
 
 ## ffmpeg and shell
+- A join made by hand that ends a clip at its own cut: cut by frame number, not by seconds. A cut found at 4.42 s is
+  frame 106, which starts at 4.4167 s; `trim=0:4.42` kept that frame, and the clip's next shot flashed for one frame
+  before the following clip (C20_OMA_DE, the phone sequence; the editor saw it in the review file: 'nenaden cut vmes
+  za trenutek'). Use `trim=end_frame=106` with `atrim=0:106/24`, and look for shots of 1 to 3 frames in every joined
+  file before it is sent (frame-to-frame difference at low size; scene_check.py seq flags shots under 12 frames).
 - Generation loss (L528): a picture change goes onto a lossless master (libx264 -qp 0, about 1.35 GB for 9 min at
   480x854). The review copy is encoded from the master once, with `-crf 15 -preset slow -x264-params deblock=1,1`.
 - Undoing generation loss after the fact (C20 v32): replay every picture build from the last clean version, in copies

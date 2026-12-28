@@ -1,5 +1,5 @@
 {
- "next_id": 626,
+ "next_id": 628,
  "lessons": [
   {
    "id": 1,
@@ -15941,10 +15941,10 @@
   {
    "id": 618,
    "stage": "prompts",
-   "rule": "A gap that must stay open between two hands (or a hand and an object) closes on HappyWan within half a second of the first frame, whatever the row says: with the hands allowed to move towards each other, with the movement limited to 'a finger's width', and with the hands written as still from the first frame to the last. Text alone gives the gap only in the first frame. Plan such an insert as the first fraction of a second of the clip, cut while the gap is still clear, or lock both ends: a silent clip from a first_frame and a last_frame that both show the gap (HappyWan takes them without reference images, through cc_comfy.py; untested for this use).",
+   "rule": "A gap that must stay open between two hands (or a hand and an object) closes on HappyWan within half a second of the first frame, whatever the row says: with the hands allowed to move towards each other, with the movement limited to 'a finger's width', and with the hands written as still from the first frame to the last. Text alone gives the gap only in the first frame. Lock both ends instead: take a frame that shows the gap (the first frame of a text take does) and make a silent clip of 2 s with that frame as first_frame and as last_frame (HappyWan takes them only without reference images and audio, so through cc_comfy.py with a short prompt and 'hands touching, fingertips touching, hands moving closer together' in the negative prompt): the gap stays as it is and the shot gets a slight sway.",
    "why": "The model plays 'reach towards each other and stop a hand's width apart' as hands that meet; a number for the allowed movement and the opening frame slow it down but do not stop it.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_DANCE_EN"
    ],
@@ -15959,10 +15959,16 @@
      "date": "2026-12-28",
      "ad": "C20_DANCE_EN",
      "text": "C20_DANCE_EN 2026-12-28, S01d_t3 (hands low on her back, the row: 'his hands stay exactly where they are from the first frame to the last ... the gap stays as wide as a whole hand in every frame', the last frame of the two-shot attached): the gap was a hand wide in frame 0, the fingertips touched from 0.42 to 0.58 s and then rested one finger apart to the end."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN 2026-12-28, S01d_t4: frame 0 of t3 as first_frame and last_frame, 2 s, audio off, 21.1 credits: the gap stayed a hand wide in all 49 frames, the picture moved a little and came back (mean frame difference 5.2 at 1 s, 1.7 at 2 s); used in the edit."
     }
    ],
    "history": [
-    "A gap that must stay open between two hands (or a hand and an object) closes on HappyWan as soon as the row lets the hands move towards each other: plan such an insert as under a second of a 3 s clip that opens on a frame with the gap wide (attach that frame: 'The shot opens exactly on @imageN and holds it'), let the hands move by 'no more than a finger's width', and cut away while the gap is still clear; for a longer hold write the hands still from the first frame to the last."
+    "A gap that must stay open between two hands (or a hand and an object) closes on HappyWan as soon as the row lets the hands move towards each other: plan such an insert as under a second of a 3 s clip that opens on a frame with the gap wide (attach that frame: 'The shot opens exactly on @imageN and holds it'), let the hands move by 'no more than a finger's width', and cut away while the gap is still clear; for a longer hold write the hands still from the first frame to the last.",
+    "A gap that must stay open between two hands (or a hand and an object) closes on HappyWan within half a second of the first frame, whatever the row says: with the hands allowed to move towards each other, with the movement limited to 'a finger's width', and with the hands written as still from the first frame to the last. Text alone gives the gap only in the first frame. Plan such an insert as the first fraction of a second of the clip, cut while the gap is still clear, or lock both ends: a silent clip from a first_frame and a last_frame that both show the gap (HappyWan takes them without reference images, through cc_comfy.py; untested for this use)."
    ]
   },
   {
@@ -16081,6 +16087,44 @@
   },
   {
    "id": 625,
+   "stage": "prompts",
+   "rule": "A new shot that must sit beside existing footage (an intros-only iteration, a patch) opens on a frame from the settled part of that footage's shot: at least a second after its cut, with no caption, and only after the shot has been followed frame by frame (saturation and colour of dress, skin, sky and table; the lead's pose), because a video model's first second after a cut can sit in another state and the new clip keeps the opening frame's state for its whole length. Write LIGHT from the level measured on that frame (shot_spec light.mood), never the default high key, bind exposure, colours and softness to the frame in LOOK, and keep the performance of a quiet line small: 'eyelids and eyebrows relaxed, small mouth movements', never 'wide eyes', 'brows lift' or 'open disbelief'.",
+   "why": "The editor judges such a shot at the cut into the old footage: a brighter, cooler, more saturated picture and a bigger expression than the shots around it read as artificial at once, although every check on the clip itself passes.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE pilot 2 (I3W3_t2), editor 2026-12-28: 'kader z glavno osebo ne deluje dovolj realistično. Svetloba nanjo pada nenaravno, barve so preveč nasičene, poteze obraza pa preveč poudarjene.' Measured: the opening frame was frame 548 of the body, 0.1 s after its cut (dress saturation 66, Lab a -5.4, the lead upright); from 19.2 s the body holds 56 and -0.5 and she leans forward; the pilot stayed at 66 and -5.5 for 11 s with a paler face (saturation 46 against 54). The prompt said 'Rembrandt light, key-to-fill 2:1, bright and soft, high key', 'wide eyes', 'her brows lift, her lips part'."
+    }
+   ]
+  },
+  {
+   "id": 626,
+   "stage": "voices",
+   "rule": "Without ElevenLabs (L610) the ad's voice chain is local: the voice stem of the clip (Demucs htdemucs, two stems), then clean_voice.py --file with the speaker's own voice sample as the tone reference, then the clip's own room sound laid back under it low-passed at 700 Hz and 6 dB down, voice to -16 LUFS. Send the editor the same scene as made and cleaned, at one loudness, and let the ear choose once for the whole ad.",
+   "why": "The model's own sound sits only about 27 dB under the speech, and our rule is a studio voice with no hiss between the words; the cleaned voice also takes a bed, which the scene needs beside a body that is full of music and room sound.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DANCE_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN 2026-12-28: lines 1 to 5 sent three times as A (as made) and B (cleaned): hiss in the pauses -42, -30 and -36 dB against the speech before, -66, -49 and -72 dB after, lag 0.0 ms. The editor: 'Zvok B, nadaljuj'."
+    }
+   ]
+  },
+  {
+   "id": 627,
    "stage": "prompts",
    "rule": "Plan a single's head with its middle at 35 to 65 percent of the frame width and say it in the prompt: 'stands in the middle of the frame, her whole face and all of her hair on both sides of it inside the frame from the first frame to the last, a strip of the wall visible beside her hair'. Never 'stands screen-right' in a single: the person lands at least that far out, a hand-over leans her further, and the side of the frame cuts the face. head_plan.py, ref_crops.py and scene_check.py pre warn before the order, scene_check.py clip (face_height.py) after it.",
    "why": "The eyeline already says which side the partner is on; the position at the edge adds nothing and costs a cheek, and in a 1:1 or 4:5 crop nothing can bring it back",
