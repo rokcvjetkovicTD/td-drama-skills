@@ -14404,9 +14404,9 @@
   {
    "id": 544,
    "stage": "qa",
-   "rule": "Before a final goes out, run caps_check.py (or caps_voice.py, which needs only the film and its voice layer) on it: every word heard needs a caption on screen while it is spoken, and every caption sits inside the 1:1 zone. Measure the end of a line on the loudness of the voice, not on the recogniser's word times, which run over a pause: a caption can be gone before the second half of its line is said. HappyWan sometimes says a phrase twice or adds one; subs.py captions only the script's own occurrence, starts a caption on the first word it recognises (an 'Ach,' or a name before a pause is missed and the caption comes a second late) and lets a caption leave before a product name ends. A phrase said twice gets its own caption on its first occurrence too.",
+   "rule": "Before a final goes out, run caps_check.py (or caps_voice.py, which needs only the film and its voice layer) on it: every word heard needs a caption on screen while it is spoken, and every caption sits inside the 1:1 zone. Measure the end of a line on the loudness of the voice, not on the recogniser's word times, which run over a pause: a caption can be gone before the second half of its line is said. HappyWan sometimes says a phrase twice or adds one; subs.py captions only the script's own occurrence, starts a caption on the first word it recognises (an 'Ach,' or a name before a pause is missed and the caption comes a second late) and lets a caption leave before a product name ends. A phrase said twice gets its own caption on its first occurrence; a late or early caption is retimed. On an approved clip do it with caps_patch.py (the row goes on the approved frames that carry no caption, every other frame stays bit-identical); caps_reburn.py only when words change or a caption goes away. Read the captions from the pixels, and look at the frame before telling the editor a caption is missing: logs/<clip>_subs.log is overwritten by any later re-finish.",
    "why": "The speech gate compares words with the scene audio and does not look at what is on screen; a reviewer does.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_TRAKTOR_DE",
@@ -14428,11 +14428,17 @@
      "date": "2026-12-28",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN final, 2026-12-28: nine captions of the locked film were wrong although caption_sync.py had passed every clip: 'Christmas Eve, five o'clock,' left 0.7 s before 'five o'clock' was said, three came 0.4 to 0.6 s early, one 0.35 s late, four left 0.2 to 0.4 s early; found with caps_voice.py, fixed free, picture and sound untouched"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into R50 and tools.md Captions against the words heard"
     }
    ],
    "history": [
     "Before a final goes out, run caps_check.py on it: every word heard needs a caption on screen while it is spoken, and every caption sits inside the 1:1 zone. HappyWan sometimes says a phrase twice or adds one; subs.py captions only the script's own occurrence, and it lets a caption leave before a product name or a long compound ends. A phrase said twice gets its own caption on its first occurrence; a caption that starts late or leaves early is retimed; both with caps_reburn.py (one burn on the clean picture, the other rows pixel-identical). The captions are read from the pixels: logs/<clip>_subs.log is overwritten by any later re-finish.",
-    "Before a final goes out, run caps_check.py on it: every word heard needs a caption on screen while it is spoken, and every caption sits inside the 1:1 zone. HappyWan sometimes says a phrase twice or adds one; subs.py captions only the script's own occurrence, starts a caption on the first word it recognises (an 'Ach,' or a name before a pause is missed and the caption comes a second late) and lets a caption leave before a product name ends. A phrase said twice gets its own caption on its first occurrence; a late or early caption is retimed. On an approved clip do it with caps_patch.py (the row goes on the approved frames that carry no caption, every other frame stays bit-identical); caps_reburn.py only when words change or a caption goes away. Read the captions from the pixels, and look at the frame before telling the editor a caption is missing: logs/<clip>_subs.log is overwritten by any later re-finish."
+    "Before a final goes out, run caps_check.py on it: every word heard needs a caption on screen while it is spoken, and every caption sits inside the 1:1 zone. HappyWan sometimes says a phrase twice or adds one; subs.py captions only the script's own occurrence, starts a caption on the first word it recognises (an 'Ach,' or a name before a pause is missed and the caption comes a second late) and lets a caption leave before a product name ends. A phrase said twice gets its own caption on its first occurrence; a late or early caption is retimed. On an approved clip do it with caps_patch.py (the row goes on the approved frames that carry no caption, every other frame stays bit-identical); caps_reburn.py only when words change or a caption goes away. Read the captions from the pixels, and look at the frame before telling the editor a caption is missing: logs/<clip>_subs.log is overwritten by any later re-finish.",
+    "Before a final goes out, run caps_check.py (or caps_voice.py, which needs only the film and its voice layer) on it: every word heard needs a caption on screen while it is spoken, and every caption sits inside the 1:1 zone. Measure the end of a line on the loudness of the voice, not on the recogniser's word times, which run over a pause: a caption can be gone before the second half of its line is said. HappyWan sometimes says a phrase twice or adds one; subs.py captions only the script's own occurrence, starts a caption on the first word it recognises (an 'Ach,' or a name before a pause is missed and the caption comes a second late) and lets a caption leave before a product name ends. A phrase said twice gets its own caption on its first occurrence too."
    ]
   },
   {

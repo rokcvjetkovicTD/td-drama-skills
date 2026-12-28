@@ -528,7 +528,7 @@ act, also through a dip; its cue or key changes only at the turn; the beats are 
 wordless gaps, a low layer at the reframe and a swell that resolves under the last line, never a tension drone under
 hope. From the locked picture write a time-coded cue sheet (what the viewer feels at each beat, the swells and holds, the one
 change at the turn, the spot effects, the room's texture, the transitions) and show it to the editor before any music or
-effect is generated; a placeholder drone (tension_bed.py) stays under a review cut only in a tense beat (L479). A short sketch under the pilot, the full music after picture lock, each priced and asked first (editor,
+effect is generated; a placeholder drone stays under a review cut only in a tense beat (L479). A short sketch under the pilot, the full music after picture lock, each priced and asked first (editor,
 R31, L323). Freezes and a punch-in only on the one or two strongest hits (L489). Sounds from drama-ad's el_sfx.py,
 kept in `sfx/`, listed in the edit list.
 

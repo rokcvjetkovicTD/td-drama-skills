@@ -1145,9 +1145,9 @@ Rules live in SKILL.md, not here.
   spoke. C20_NEIGHBOUR_EN S38b: 23 frames out, 5 px, no join visible (2026-12-28).
 - router.py report rewrites report.md from scratch: keep the ad's own report in ad_report.md and append it after the
   LAST router.py report; after any later run, append it again [L409]
-- router.py report counts only what router.py and cc_comfy.py logged in costs.csv. Clips made with the task's house comfy.py
-  are missing there, so its total and its Slack line are far too low (C20_NEIGHBOUR_EN: $5.50 of $45.75): add the "credits"
-  of raw/*.comfy.json (211 credits are a dollar) and write the true total into the Slack line and ad_report.md.
+- router.py report counts only what stands in costs.csv, and clips made with the task's house comfy.py are not in it: on
+  C20_NEIGHBOUR_EN it said $5.50 of $45.72. Run `scripts/house_costs.py <ad folder>` before the last report: it adds them
+  from their .comfy.json files and prints the billed total, which goes into the Slack line and ad_report.md.
 - td_aicc_cost takes only tool comfy or higgsfield, and we note only Higgsfield (R42): an ElevenLabs Music track (0.15
   USD a minute) goes into report.md with its minutes and one line to the editor [L289]
 
@@ -1239,6 +1239,11 @@ Rules live in SKILL.md, not here.
   its voice, SILENT = a caption nobody speaks. Run it on every final: caps_check.py and caption_sync.py read the
   recogniser's word times, which run over the pauses, and nine captions of C20_NEIGHBOUR_EN's locked film got past them
   (one left the screen 0.7 s before "five o'clock" was said). Laughs, sobs and a "hm" are listed too: nothing to do there.
+- What to look for [L544]: HappyWan sometimes says a phrase twice or adds one, and subs.py captions only the script's own
+  occurrence, so the first one gets its caption too; it starts a caption on the first word it recognises (an "Ach," or a
+  name before a pause is missed, the caption comes a second late) and lets one leave before a product name ends. Read the
+  captions from the pixels and look at the frame before telling the editor that one is missing: logs/<clip>_subs.log is
+  overwritten by any later re-finish.
 - caps_patch.py <approved clip> <out> '<events>': adds a caption row, or lets one start earlier or stay longer, on
   frames of the approved clip that carry no caption; every other frame stays bit-identical (lossless intermediate, the
   sound copied). With --new it also swaps the clip's first frames for a new shot and burns its rows there once.
