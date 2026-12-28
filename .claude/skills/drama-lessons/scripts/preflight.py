@@ -523,7 +523,7 @@ try:
     import subprocess
     lu = lambda f: float((re.findall(r"I:\s+(-?[0-9.]+) LUFS", subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", f, "-af", "ebur128=framelog=quiet", "-f", "null", "-"], capture_output=True, text=True).stderr) or ["nan"])[-1])
     g = next((f for f in (f"tmp/dlg/{cid}_audio1.wav", f"tmp/dlg/{cid}_audio.wav", f"scenes/{cid}.mp3") if os.path.exists(f)), None); v = lu(g) if g and not clip.get("silent") else None
-    if v is not None and -60 < v < -17.5: W("level", f"{g} is at {v:.0f} LUFS: bring Audio 1 (and the voice samples) to -16 before the clip is generated: ffmpeg -i <in> -af \"volume={-16 - v:.1f}dB,alimiter=limit=0.89:level=false\" <out>; quiet guides came back with the poorest voices")
+    if v is not None and -60 < v < -17.5: W("level", f"{g} is at {v:.0f} LUFS: bring it and the voice samples to -16 before the clip is generated (guide_level.py {g} <samples>): quiet guides came back with the poorest voices")
 except (FileNotFoundError, ValueError) as e: print(f"level check skipped: {type(e).__name__}")
 
 # ---- voice: a skip in the guide line comes back in the clip (C20_GIFTTAG_EN L07j t1, 'You will think I'm crazy.') ----
