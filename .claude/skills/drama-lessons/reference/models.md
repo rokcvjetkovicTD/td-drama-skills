@@ -285,8 +285,8 @@ Everything here was measured on Seedance and is unproven on HappyWan until a Hap
   hears a voice change inside a clip, compare each phrase with the same phrase in the take first; when the take itself
   changes register, re-record that line, let the editor hear old against new, then regenerate. [L278]
 - Voices can turn dull towards the end of a clip (the last lines 7 to 10 dB darker above 4 kHz than the speaker's first
-  line), and a retake was dull at the same lines. Compare each line's bands with the speaker's first line; when the
-  editor calls a voice muffled, propose Auphonic and wait (process.md 7, Voice chain). [L271]
+  line), and a retake was dull at the same lines. Compare each line's bands with the speaker's first line; the chain
+  "restore" matches the tone to the take by itself (process.md 7, Voice chain). [L271]
 - A colleague's prompt-writer says Seedance 2.5 ties the voice to the character sheet it sees, so the very same sheet
   file (same path, never a re-saved copy) is passed for a character in every clip; untested for us (test bench,
   same_sheet_voice). [formerly craft.md 6; test_bench.json]

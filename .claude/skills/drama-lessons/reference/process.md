@@ -316,29 +316,36 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   and new side by side and let the editor choose; a yes to a paid step is not a yes to replacing approved sound (L376).
 
 ### Voice chain (R45)
-- One chain per ad, chosen by ear on the pilot with the listening ladder (take, raw clip, isolated, finished; L453) and
-  written in plan.json "voice_chain": the clip's own generated voice (HappyWan re-performs the take; the take is the
-  guide and is never laid over the mouths), made clean by ONE of these: voice isolation and then the team's TV dialogue
-  treatment ("tv") or scripts/close_mic.py ("close", 2026-12-17) or scripts/clean_voice.py ("clean", 2026-12-24: a noise
-  model, the tone of the clip's own studio take, light levelling); or scripts/voice_restore.py from the raw clip ("restore").
-  The ear decides anew for every ad (L611): on 2026-12-28 it took "clean" on C20_OMA_DE (over tv and restore) and "restore"
-  on C20_NEIGHBOUR_EN (over clean, 'Glasovi B'), each for the whole ad.
+- One chain per ad, and every ad starts on "restore" (editor, 2026-12-28, 'Potrdi glas B', after an A/B in the cut): the
+  clip's own generated voice (HappyWan re-performs the take; the take is the guide and is never laid over the mouths),
+  brought back to studio quality from the clip's RAW sound by scripts/voice_restore.py. An open restoration model takes out
+  the coding, the room and the noise; then the tone is matched to the guide take, a voice darker than every approved one is
+  lifted to them (the highs of a dark take are never copied: Olivia in L05f), and the phrases are evened in the pauses,
+  without a compressor. Words, timing and lips stay. Free, about 1 s of work per second of sound; no ElevenLabs isolation.
+- Only the editor's ear changes the chain, for one ad, on the pilot's listening file (L611): the same lines on "restore",
+  "clean" (voice isolation, then scripts/clean_voice.py: a noise model, the tone of the clip's own studio take, light
+  levelling) and "tv" (isolation, then the team's TV dialogue treatment), written in plan.json "voice_chain". On 2026-12-28
+  it took "restore" on C20_GIFTTAG_EN and C20_NEIGHBOUR_EN ('Glasovi B', over clean) and "clean" on C20_OMA_DE (over tv and
+  restore). Older ads carry "tv" or "close" (isolation, then scripts/close_mic.py, 2026-12-17). Never two of them on a voice.
 - Hiss between the words has three doors, and all three stood open when the editor heard "static, as if badly recorded"
   (C20_NEIGHBOUR_EN L04, 2026-12-24): (1) the voice: the isolation left the video model's hiss 27 to 35 dB under the
   speech in 5 of 12 clips and the compressor of close_mic.py lifted it; (2) the clip's own sound: the no_vocals stem
   carries the same hiss, which sinks under the words and swells between them, and the own-sound layer brings it back
   (dehiss.py); (3) the bed: a street recording with energy at 1 to 4 kHz is hiss by itself (low-pass it, do not only turn
   it down). voice_iso.py warns of (1), intercut.py of all three (WARN hiss, per shot). No scene goes out with one.
-- After isolation only the sounds the model invented at speech level are muted; the breaths next to a line stay (L408).
-- "restore": scripts/voice_restore.py makes the voice from the clip's RAW sound with an open restoration model, matches its
-  tone to the guide take and evens the phrases without a compressor; words and timing stay. Free, about 1 s of work per
-  second of sound. The breaths and word ends an old compressor had lifted come back to their natural level. It keeps ONLY the
-  person: a sound of the story that lived in the voice track goes with the noise (S27: the phone's buzz before "Sorry.
-  Hello?"; S05: the steps of a man walking off). LOST names it; plan.json "voice_keep" brings it back.
-- Another chain in the middle of an ad (29 finished clips in 8 minutes, C20_NEIGHBOUR_EN 2026-12-28): voice_restore.py on all of
-  them in one run; voice_swap.py names every sound that is gone or back against the voice the editor has heard (look at each);
-  voice_score.py old against new (PQ 7.51 -> 7.90, 28 of 29 better); voice_swap.py --lay; then the other two doors, the own
-  sounds (dehiss.py) and the beds (air_bed.py), and the rough cut again with one fixed gain instead of loudnorm.
+- "restore" keeps ONLY the person. The breaths and word ends an old compressor had lifted come back to their natural level,
+  and a sound of the story that lived in the voice track goes with the noise (C20_NEIGHBOUR_EN S27: the phone's buzz before
+  "Sorry. Hello?"; S05: the steps of a man walking off). LOST names it; plan.json "voice_keep" brings it back. A laugh or a
+  sob that came back changed keeps its raw sound (finish_wan.sh ... -- --raw a-b). In every chain only the sounds the model
+  invented at speech level are muted (-- --mute a-b); the breaths next to a line stay (L408).
+- A voice still darker than its partner in the scene is made clearer with voice_restore.py <clip> --bright 3 (2 s; the
+  setting stays with the clip). Clearness is read apart on the vowels and on the s and sh sounds (voice_restore.py prints
+  what it lifted): a short line without an s reads dark in any average, and lifting its highs only brings hiss.
+- Where a voice loses its quality (25 clips, C20_GIFTTAG_EN, voice_score.py): the ElevenLabs take 7.4, HappyWan's raw voice
+  6.7, isolated 7.0, after close_mic.py 6.8, restored 7.8. So the take needs no polishing, no 3:1 compressor touches a
+  generated voice (L604), and Audio 1 goes out at -16 LUFS (L605, guide_level.py; preflight WARN level). finish_wan.sh rates
+  every clip at its end: under 7.0, or worse than its raw sound, the voice is looked at before the editor hears it (L606).
+  The listening ladder (take, raw clip, finished) stays the way to find where a fault began (L453).
 - "clean" and "restore" side by side (C20_NEIGHBOUR_EN L04, 12 clips, 2026-12-24, sent to the editor as A and B): mean PQ
   studio takes 7.86, Wan raw 6.72, close_mic.py 7.45, clean 7.72, restore 7.85; the voice's own tone over its noise (CPPS)
   7.8 / 6.9 / 7.1 / 7.3 / 7.7. Both keep words, timing, breaths and a laugh. "clean" keeps the performance to the cent and
@@ -350,10 +357,24 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   C20_OMA_DE, three ways (A tv, B clean, C restore; Maria, Thomas, Sabine, Jonas, Claudia, 2026-12-25): PQ 7.00 / 7.38 /
   7.68 (isolated 7.28, guide 7.83); the editor's ear took B, clean. Send the chains in one listening file (the same five
   lines each) at the pilot, so no clip is finished twice (L611).
+- Another chain in the middle of an ad (29 finished clips in 8 minutes, C20_NEIGHBOUR_EN; 47 clips and three approved cuts,
+  C20_GIFTTAG_EN; both 2026-12-28), only with the editor's yes: voice_restore.py on all of them in one run; voice_swap.py
+  names every sound that is gone or back against the voice the editor has heard (look at each); voice_score.py old against
+  new (PQ 7.51 -> 7.90, 28 of 29 better); voice_swap.py --lay; then the other two doors, the own sounds (dehiss.py) and the
+  beds (air_bed.py), and the cut again with one fixed gain instead of loudnorm.
+- A cut that is mixed and approved is never mixed again from its parts: only its voice layer changes, by voice_swap_mix.py.
+  With an intercut.py list always --edl <list> (exact at every L-cut; the gains that were set by ear for the old voices are
+  levelled again), without one the search by sound (look at each LOOK, GONE, MOVED and CLICK line). Mix = old mix - old
+  voice + new voice, one gain to -16 LUFS, the picture copied; then lone_sounds.py on the new layer and a recogniser on the
+  full mix, old against new. Its rooms and own sounds stay as approved until the final mix, where the hiss comes out of them
+  and the editor hears one scene both ways (L376, L609).
+- A voice-over take without a face goes through "restore" as well, with its OWN take as the guide: matched to the same
+  speaker on screen it lost 5 dB under 200 Hz (another pitch). A take that stops inside its last sound gets a 130 ms fade.
 - The scene's bed (room tone or the place's ambience, then foley) is laid after the treatment, clean and never
   amplified, at the levels below: a bed mixed in before the compressor pumps up into hiss (L351), and a clip without
   one is dead air and reads as a dub (L453). No clip is reviewed dry: finish_wan.sh takes the bed from plan.json
-  "sound". A voice heard from a distance (a wide, a shout across a street) gets distance in level and air.
+  "sound". A voice heard from a distance (a wide, a shout across a street) gets distance in level and air (the
+  restored voice is always close and dry: distance is laid on in the edit).
 - Voice samples: every speaker gets a 5 to 6 s clean sample of the cast voice (the voice-isolated ElevenLabs line of
   that character) as Audio 2 or 3 from the first clip on, also at a first appearance, unless the editor says otherwise
   at the pilot; after an approved clip the sample may come from that clip, as the start text says (editor 2026-12-18,
@@ -362,15 +383,15 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   whole (L290, overrides.md O21; editor 2026-12-18, L481).
 - `scripts/finish_wan.sh` does all of it and ends with scene_check.py clip (end beat, shot lengths, speech
   naturalness, dead air). The editor listens on headphones: a meter or a transcript cannot approve a voice. When the
-  editor says a voice is not okay, propose Auphonic on the voices layer and wait (L454); no cleaner is run on finished
-  voices unasked.
+  editor says a voice is not okay, read voice_score.py first: a clip with an older chain is finished with "restore"
+  (free); for one that has it, propose Auphonic on the voices layer and wait (L454).
 
 ### Levels (one table for every mix; R45, R31)
 Every other level in these files points here (cleanup 2026-12-18: four different numbers for the bed had grown in).
 
 | Layer | Level against the dialogue | How |
 |---|---|---|
-| Finished voice | -16 LUFS, peak under -1.5 dB | voice_restore.py, clean_voice.py, close_mic.py or the team's TV treatment, one of them (R45) |
+| Finished voice | -16 LUFS, peak under -1.5 dB | voice_restore.py; clean_voice.py, close_mic.py or the team's TV treatment where the ad carries that chain (R45) |
 | Hiss between the words, every layer | under -52 dB to the speech at 1 to 4 kHz | intercut.py WARN hiss (clean cut: voice under -56, own sounds under -66, bed -56); the last loudness step is one gain, loudnorm lifts the pauses by 3 dB |
 | The bed: room tone or the place's ambience | 22 dB under (street, cafe) to 25 dB under (quiet room) while its hiss band allows it: air_bed.py prints the number (C20_NEIGHBOUR_EN: 31 to 34 under) | after the treatment, clean, never amplified from a near-silent file; finish_wan.sh lays it on the review copy from plan.json "sound" |
 | Foreground action (footsteps, a box set down, a gate) | 14 to 18 dB under | drama-ad el_sfx.py, on the frame of the action |
@@ -408,7 +429,8 @@ Sources: the team's sound_and_edit.md (bed and effects), L326 (music), L453 (dea
   the camera by tracking the background against one frame with a mask on three sides (a top strip alone gave the wrong
   direction), and the eyes. When either turns back, end the shot before the turn, start the bridge after it with one
   optical-flow in-between frame, and re-time its camera to carry the arriving motion, settle and reframe in one move
-  (bridge_retime.py, tools.md Edit lists and joins). A look into the camera is never kept (C20 5:27, L522).
+  (bridge_retime.py, tools.md Edit lists and joins). A look into the camera is never kept (C20 5:27, L522). When the two
+  takes were filmed from two camera positions, bridge_fit.py matches the light and lets the camera leave and settle softly.
 - Every version of the cut is made on one lossless master of the picture (libx264 -qp 0): never re-encode the last
   review file into the next one. Each pass strengthens the 8x8 block edges, seen as faint horizontal lines on walls,
   sky and skin once the 480p picture is enlarged (C20: about 12 passes). The review copy is encoded from the master

@@ -303,7 +303,7 @@ Rules live in SKILL.md, not here.
   un-subtitled file); still look at the first frame after every cut on the contact sheet [L356]
 - subs_tv.py keeps a line with a pause before its hit word in one caption, so the hit word shows before it is spoken:
   split it into one caption per part in tmp/<id>_tv.ass, then subs_tv.py <id> --burn [L426]
-- subs_tv.py --burn gives the clip its approved voice chain back when plan.json "voice_chain" is "close", "clean" or "restore" (until 2026-12-24 it
+- subs_tv.py --burn gives the clip its approved voice chain back (plan.json "voice_chain": every chain but "tv"; until 2026-12-24 it
   left the TV chain in the clip: five clips changed their voice with a caption).
 - After a correction by hand in tmp/<id>_tv.ass burn with subs_tv.py <id> --burn: a plain run writes the .ass again from
   the subs.py rows and drops the correction [L198]
@@ -364,21 +364,36 @@ Rules live in SKILL.md, not here.
   finished, restored) with two public listening models at one loudness, about 4 s per stage after the start; WARN under
   7.0 and where a step of ours lowered it. `--files <name>=<file>@<from>-<to>` for a cut or a reference drama. First run
   416 MB from huggingface.co. Restarting many downloads there is refused for a minute (rate limit): it tries again.
-- `scripts/voice_restore.py <clip> [<clip> ...]` (4 to 7 s a clip when given together) writes tmp/voice_new/<clip>.wav, the restored voice (chain "restore", the editor's choice on C20_NEIGHBOUR_EN 2026-12-28; process.md 7, Voice chain), and
-  prints LOST and LAG where a laugh, a last consonant or the timing did not come through. First run 1 GB. Model: Sidon
-  v0.1 (MIT licence). The NISQA quality models are for non-commercial use only: not for our ads. The model writes a click as
-  loud as the voice into the last 10 ms of what it is given; the script cuts it off. It also brings back what the isolation
-  took away (an inhale before the first word of S32): check the head of each clip's voice against the isolated one.
-  With no "take" in plan.json it now finds the take in use from the team's record (progress.json "best": t<k>) as
+- `scripts/voice_restore.py <clip> [<clip> ...]` is the voice chain every ad starts on since 2026-12-28 (process.md 7, Voice chain;
+  finish_wan.sh runs it): tmp/voice_new/<clip>.wav, 4 to 7 s a clip when given together; three runs side by side take TD_THREADS=1
+  each on 4 cores. It prints LOST and LAG where a laugh, a last consonant or the timing did not come through (against the raw
+  sound with its room a step or a door reads as LOST too: the Demucs vocals stem in tmp/stems/htdemucs/<clip>_src/ decides).
+  First run 1 GB (setup.sh fetches it). Model: Sidon v0.1 (MIT licence). The NISQA quality models are for non-commercial use
+  only: not for our ads. The model writes a click as loud as the voice into the last 10 ms of what it is given: the script cuts it
+  off since 2026-12-28; a voice restored before that is run again before its last 20 ms are used anywhere (C20_GIFTTAG_EN: the
+  click stood at the end of a voice-over take, in the finished cut). It also brings back what the isolation took away (an
+  inhale before the first word of S32): check the head of each clip's voice against the isolated one.
+  With no "take" in plan.json it finds the take in use from the team's record (progress.json "best": t<k>) as
   raw/<id>_t<k>_smooth.mp4, else raw/<id>_t<k>.mp4. In a cloud session with torch 2.16 it stopped at "module 'torch.jit'
   has no attribute 'load'": the loader is taken from torch.jit._serialization when the short name is gone (C20_OMA_DE,
   2026-12-25).
+- `scripts/voice_swap_mix.py` changes the voices inside a cut that is already mixed and approved. `--edl <list.json> <voice
+  stem.wav> <out.wav>` for a cut of intercut.py: the new layer comes from the cut's own list, after the list has given the
+  old stem back on the old voices (C20_GIFTTAG_EN evening: 75 dB under it), and a gain that had made up for the old voice is
+  corrected (+5.6 dB stood on one line). `<voice stem.wav> <out.wav>` for a cut without a list: it finds every spoken stretch
+  in the clips' own sounds (to the sample), lays the new voice there under the old outline (mutes, cuts and loudness stay)
+  and leaves a dry take it finds nowhere alone; at an L-cut it can give up to half a second to the wrong clip. Both end with
+  the comparison old against new (--compare on any two layers): GONE, NEW, CLICK, MOVED, LEVEL.
+- `scripts/lone_sounds.py <voice.wav>` also names a CLICK: a burst of at most 25 ms with nothing behind it, the end of a
+  generated piece. Words, timing and loudness all pass on such a layer.
+- `scripts/guide_level.py <file> [<file> ...]` brings Audio 1 and the voice samples to -16 LUFS in place (L605).
 - `scripts/clear_voice.py <clip> [<spec.json>]` repairs a muffled clip from its own voice, free, about 40 s: an equaliser,
   a shelf per phrase, and the band over 5.6 kHz written new by an open speech super-resolution model (fetched once,
   440 MB), because above about 7 kHz a muffled voice holds only codec hiss and an equaliser alone lifts that. Then
   close_mic.py as always. Lower the phrases that turn sharp (a word full of s: -6) and the laughs and breaths (-4 to -6),
   measure against the partner's lines, and check pitch, timing and words after it. A second finish_wan.sh undoes it.
   C20_GIFTTAG_EN L05f (2026-12-24): vowels at 4 to 12 kHz from -40 to -29 dB (Sarah -28), pitch and timing unchanged.
+  Only for an ad with the older chain "close": "restore" matches the tone to the take by itself.
 - A voice can also sound thick because the own-sound stem carries its consonants a second time: see intercut.py's WARN.
 - `scripts/clean_voice.py <clip> ...` (chain "clean", or by hand on clips already finished; free, about 10 s a clip): the noise model
   MossFormer2_SE_48K on the isolated voice (never on the raw clip: 3.23 against 3.34 on Microsoft's speech score), one equaliser to the third
@@ -589,6 +604,21 @@ Rules live in SKILL.md, not here.
   darker than both neighbours. Lift it in the same ffmpeg chain as the cut, with
   `geq=lum='(lum(X,Y)-16)*(g0+(g1-g0)*N/(n-1))+16':cb='cb(X,Y)':cr='cr(X,Y)'`, where g0 and g1 come from the Y-plane
   means of both seams. An RGB round trip through numpy and libx264 left a -1.8 level offset, even with BT.709 tags.
+- bridge_fit.py <prev raw> <first_frame's number> <bridge> <next raw> <last_frame's number> <out> --frames 40 --bg <where only the
+  place is seen>: fits a bridge between two takes of one moment filmed from two camera positions (C20_NEIGHBOUR_EN S07br, 2 s, first
+  try, 21.10 credits, 1:51 of rough cut v6). The bridge met both pictures to 0.1 px and the camera went one way only, and still
+  needed three things, all free: its first and last 3 to 4 frames were 2 to 2.5 levels too dark in the dark and middle tones only
+  (one gain cannot match that); the model skipped part of a frame five times (steps of the lamp twice as long, or none); the
+  camera ran at full speed into the next take, which stands still. After it: light within 0.2 levels at both seams, the camera
+  leaving softly and settling over 8 frames, 49 frames read in 40. bridge_retime.py is for a bridge whose people and place move together.
+  - The pictures sent: the last frame of the first take where the head is at rest and the caption is gone (S07 f297 of 313), and
+    a frame of the next take before its lips open (S08 f2); both from the raw takes, never from a captioned or re-framed file.
+  - The prompt that worked (prompts/S07br.txt): one single continuous shot from the first frame to the last, no cut, no dissolve;
+    who holds and looks at what; "her lips close softly and stay closed, she takes one quiet breath and blinks once"; nobody
+    speaks; "only the camera moves: it glides slowly and evenly a hand's width to the right ... always in the same direction,
+    never back, and settles gently"; the lantern, the wall and the street slide evenly behind them. She blinked twice: natural.
+  - In the cut: the next take goes in again from its untouched raw (not the re-framed copy), its first caption starts with
+    the voice, so that no caption appears on the seam; the pause grew from 1.4 to 2.3 s, the ad by 0.9 s. The room's bed runs through.
 - Put the speaker's cut-off last sound back from the cleaned voice before the patch (C20: the 'Mmh' tail from
   voice_v20). Split a subtitle row that would stand over the silent bridge (L509).
 - bridge_retime.py (L522): a bridge made from a still can turn the arriving motion back in its first frames.
