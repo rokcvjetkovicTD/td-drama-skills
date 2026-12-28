@@ -1,5 +1,5 @@
 {
- "next_id": 618,
+ "next_id": 625,
  "lessons": [
   {
    "id": 1,
@@ -12899,10 +12899,10 @@
   {
    "id": 488,
    "stage": "qa",
-   "rule": "A clip told to open exactly on the last frame of the clip before it (a continued moment, R23) can open on that moment at another framing and push back in (C20_NEIGHBOUR_EN S03: 1.58 times wider, back in over about a second): in the cut it reads as two takes, not one shot. scene_check.py seq measures every such join (WARN frame); repair it free on the raw with join_match.py (it holds the previous framing, eases into the clip's own by about 2 s and dissolves the first three frames), then finish_wan.sh, then the sequence again. Regenerate only when the scale is over 1.8 or the view does not match.",
+   "rule": "A clip told to open exactly on the last frame of the clip before it (a continued moment, R23) can open on that moment at another framing and push back in (C20_NEIGHBOUR_EN S03: 1.58 times wider, back in over about a second), or from another camera position (S08: the people match, the background sits 39 px further right): in the cut it reads as two takes, not one shot. scene_check.py seq measures every such join (WARN frame). Another framing is repaired free on the raw with join_match.py (it holds the previous framing, eases into the clip's own by about 2 s and dissolves the first three frames), then finish_wan.sh, then the sequence again. Another camera position (the WARN says the background sits N px elsewhere) is not: no re-framing, dissolve or optical-flow in-between hides it. Put a silent first/last-frame bridge in the pause (L520), priced and asked, or cut to another setup. Regenerate only when the scale is over 1.8 or the view does not match.",
    "why": "Editor 2026-12-18 at 35 s of S01-S05 v2: 'Na 35s naredi lep prehod, naj izgleda kot en sam shot prehod med začudenjem, smehom in govorom, vse to je en trenutek in mora biti povezan'. The single-clip checks and the cut sheet passed this join, because both sides showed the same people at the same place.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -12912,7 +12912,15 @@
      "date": "2026-12-18",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S02->S03 v2: S03 frame 0 at scale 1.579 of S02's last frame, about 1.06 by 1.1 s; after join_match.py 1.002, 0.992 and 1.002 at frames 3, 8 and 16, sound identical, isolation reused; shock, laugh and 'No, you're not' read as one shot."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S07->S08: repaired with join_match.py on 2026-12-21 and passed (0.998, 1.007, 1.001 at frames 3, 8, 16), but the editor saw it in rough cut v5 (2026-12-28): 'Prehod iz S07 v S08 deluje nepovezano, ker slika na rezu preskoci. Se da oba kadra zdruziti v en neprekinjen kader'. Measured apart: 120 background points sit 39 to 42 px from where the people's fit puts them; the lantern jumps 39 px in 3 frames. Three free optical-flow versions of the camera move left torn hair and scraps of wall."
     }
+   ],
+   "history": [
+    "A clip told to open exactly on the last frame of the clip before it (a continued moment, R23) can open on that moment at another framing and push back in (C20_NEIGHBOUR_EN S03: 1.58 times wider, back in over about a second): in the cut it reads as two takes, not one shot. scene_check.py seq measures every such join (WARN frame); repair it free on the raw with join_match.py (it holds the previous framing, eases into the clip's own by about 2 s and dissolves the first three frames), then finish_wan.sh, then the sequence again. Regenerate only when the scale is over 1.8 or the view does not match."
    ]
   },
   {
@@ -15615,6 +15623,11 @@
      "date": "2026-12-28",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE 2026-12-25: the team's TV dialogue treatment did the same as close_mic.py: PQ isolated > finished 7.4 > 7.1 (S19), 7.5 > 7.3 (S22), 7.6 > 6.8 (S09), 7.8 > 7.7 (S04); on S17 shimmer 7.7 -> 9.5 and HNR 15.6 -> 12.9 with tv, 7.8 and 15.6 with the clean chain."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "editor: Potrdi glas B (2026-12-28, C20_GIFTTAG_EN, after an A/B in the cut: the same lines without a compressor, restored)"
     }
    ]
   },
@@ -15643,7 +15656,7 @@
    "rule": "Score the voice of every finished clip with voice_score.py (guide > Wan raw > isolated > finished) before the editor sees it: under 7.0, or lower than the step before, it is repaired first (voice_restore.py, free). Words, pitch, lips and loudness can all be right on a voice that sounds poor.",
    "why": "Our checks looked only at words, pitch, timing and level, so the editor was the first to hear a poor voice, in several dramas",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN",
     "C20_NEIGHBOUR_EN"
@@ -15659,6 +15672,11 @@
      "date": "2026-12-24",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN L04, 12 clips, 2026-12-24: studio takes 7.86, Wan raw 6.72, close_mic.py 7.45, clean_voice.py 7.72, voice_restore.py 7.85; the clips the editor heard as static were the lowest (S37c 6.3, S31o 6.7, S31j 7.1)"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-28, whole ad old > new voice layer: act 1 7.8 > 8.1, act 2 7.6 > 8.0, mirror 6.9 > 7.7, dinner and hallway 7.4 > 7.9, kitchen 5.8 > 7.7 and 6.2 > 7.7"
     }
    ]
   },
@@ -15706,10 +15724,11 @@
    "rule": "Before a scene goes to the editor, read the hiss between the words in all three layers (voice, the clips' own sounds, bed) at 1 to 4 kHz against the speech: over -52 dB it is heard as static, and the layer is cleaned at its source, not covered or gated",
    "why": "The video model lays a steady hiss under every clip that sinks under the words and swells between them; the isolation can leave it in the voice, the own-sound layer brings it back, and a street recording adds its own; a finishing chain with 3:1 compression lifts all of it",
    "status": "confirmed",
-   "seen": 3,
+   "seen": 4,
    "ads": [
     "C20_NEIGHBOUR_EN",
-    "C20_OMA_DE"
+    "C20_OMA_DE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-24",
    "evidence": [
@@ -15727,6 +15746,11 @@
      "date": "2026-12-28",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN rough cut, 2026-12-28: the approved L01-L03 had the same static, 29 dB under the speech at 1 to 4 kHz in every pause of the street and 41 in the kitchen (v4); restored voices, own sounds through dehiss.py, beds through air_bed.py and one gain at the end read 53, 56 and 57 dB under in the three places (v5)"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-28: with the voices clean, the quiet room bed (sfx/lib_bed_room_hp80.wav at 25 to 27 dB under) read 43 to 45 dB under the speech at 1 to 4 kHz and the own sounds of the evening 45 to 50; air_bed.py with a third pole (620 1000 2600) brings the bed to 53 to 55"
     }
    ]
   },
@@ -15752,13 +15776,14 @@
   {
    "id": 611,
    "stage": "voices",
-   "rule": "At the pilot let the editor's ear pick the ad's voice chain from one three-way listening file: the same five lines (one per main voice), each as A tv, B clean (clean_voice.py) and C restore (voice_restore.py), on the same bed and each voice at -16 LUFS, with the letter burned into the picture. Then finish every clip with the chain he picks, also the clips made before the choice (free: the isolation is cached by the clip's sound).",
+   "rule": "Every ad starts on the voice chain \"restore\" (voice_restore.py, the editor's default since 2026-12-28) and is finished with it from the first clip. Only the editor's ear changes it, for one ad: at the pilot the editor gets one listening file with the same five lines (one per main voice), each as A restore, B clean (clean_voice.py) and C tv, on the same bed and each voice at -16 LUFS, with the letter burned into the picture. Another choice goes into plan.json \"voice_chain\", and every clip is finished with it, also those made before (free: the isolation is cached by the clip's sound).",
    "why": "The treatment decides how every voice of the ad sounds, the meters are split between the chains, and a chain chosen late means every clip is finished twice",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_OMA_DE",
-    "C20_NEIGHBOUR_EN"
+    "C20_NEIGHBOUR_EN",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-28",
    "evidence": [
@@ -15771,7 +15796,16 @@
      "date": "2026-12-28",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN 2026-12-28: after the A/B file of L04 (clean_voice.py against voice_restore.py, the same lines, one bed) the editor wrote 'Glasovi B' = restore for the whole ad, the other way round than C20_OMA_DE: the ear decides anew for every ad. 29 finished clips changed over free in 8 minutes: PQ 7.51 -> 7.90, 28 of 29 better, lag 0 to 10 ms, speech level of the clips within sd 0.38 dB (0.76 before)"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-28: asked whether voice B (restore) holds for the whole ad and as the default for all our dramas, the editor answered 'Potrdi glas B'. On the same day the ear took clean on C20_OMA_DE and restore on C20_NEIGHBOUR_EN, so the default is only the start"
     }
+   ],
+   "history": [
+    "At the pilot let the editor's ear pick the ad's voice chain from one three-way listening file: the same five lines (one per main voice), each as A tv, B clean (clean_voice.py) and C restore (voice_restore.py), on the same bed and each voice at -16 LUFS, with the letter burned into the picture. Then finish every clip with the chain he picks, also the clips made before the choice (free: the isolation is cached by the clip's sound).",
+    "Every ad starts on the voice chain \"restore\" (voice_restore.py, the editor's default since 2026-12-28) and is finished with it from the first clip. Only the editor's ear changes it, for one ad: at the pilot he gets one listening file with the same five lines (one per main voice), each as A restore, B clean (clean_voice.py) and C tv, on the same bed and each voice at -16 LUFS, with the letter burned into the picture. Another choice goes into plan.json \"voice_chain\", and every clip is finished with it, also those made before (free: the isolation is cached by the clip's sound)."
    ]
   },
   {
@@ -15890,6 +15924,139 @@
      "date": "2026-12-28",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE 2026-12-28, 20 lines with three new voices: 33 recordings (five lines too high, one slurred first word, two cut-off ends, a skip in the pilot's line that took four recordings), 110.7 s cleaned for 86 s of first takes: about 3,180 credits against the 2,200 quoted. The first cast on 24 Dec ran 3,400 against 2,300."
+    }
+   ]
+  },
+  {
+   "id": 618,
+   "stage": "prompts",
+   "rule": "A gap that must stay open between two hands (or a hand and an object) closes on HappyWan as soon as the row lets the hands move towards each other: plan such an insert as under a second of a 3 s clip that opens on a frame with the gap wide (attach that frame: 'The shot opens exactly on @imageN and holds it'), let the hands move by 'no more than a finger's width', and cut away while the gap is still clear; for a longer hold write the hands still from the first frame to the last.",
+   "why": "The model plays 'reach towards each other and stop a hand's width apart' as hands that meet; a number for the allowed movement and the opening frame slow it down but do not stop it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DANCE_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN 2026-12-28, S01d (his hands on her back must not meet: the next line is 'They don't meet anymore'): t1 'his fingertips reach towards each other and stop a clear hand's width apart' had the gap for 0.2 s, then the fingertips touched from 0.4 to 1.5 s; t2 with frame 0 of t1 attached and 'inch towards each other by no more than a finger's width, stop, and ease back' kept a gap of a hand to two fingers for 0.9 s, nearly closed it at 1.0 to 1.3 s and opened it again. The edit uses the first 0.92 s of t2."
+    }
+   ]
+  },
+  {
+   "id": 619,
+   "stage": "scenes",
+   "rule": "When an object passes between people or is looked at (a phone, a photo, a letter, a product), plan the shots so that every cut shows who holds it, who sees it and how one action leads to the next: the giver holds it, the hand-over is seen, the receiver looks at it, the insert shows it from that person's own view (in that person's hands), and the next shot is that person's reaction. Write the holder into plan.json states of the insert too, so the cut check of scene_check.py pre sees a change of hands that no shot shows.",
+   "why": "An insert of the object in the giver's hand, followed by the object in the receiver's hands, reads as a jump: the viewer never saw it change hands and cannot tell whose eyes the insert is",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE S28, S28i, S29 (2026-12-28): Claudia showed her phone, the insert showed it in her own hand, the next clip had it in Maria's hands. Editor: 'Naj ga najprej drži Claudia in ga poda Mariji, da vidimo predajo. Ko ga Marija pogleda, reži na telefon iz njene perspektive, nato nazaj na njen začuden odziv. Tudi pri drugih takih sekvencah pazi, da je med rezi jasno, kdo kaj drži, kdo kaj vidi in kako eno dejanje pripelje do naslednjega.' The insert's states were empty in plan.json, so the cut check had nothing to compare."
+    }
+   ]
+  },
+  {
+   "id": 620,
+   "stage": "scenes",
+   "rule": "A close shot of hands on a body shows them where the shot before left them. In a dance hold or an embrace the man's hands lie low on the woman's back, at belt height, never up on her shoulder blades: write that height into the insert's SETUP subject, its KEY PROP and its row, set the setup's target at that height in the setups file, and compare the insert with the last frame of the shot before it before the editor sees it.",
+   "why": "The viewer has just seen where the arms went; hands that sit a hand higher in the next shot read as another moment.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DANCE_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN 2026-12-28, S01d (his hands that do not meet behind her back): the two-shot before it ends with his arms round her at belt height, the insert showed his hands on her upper back under her hair. Editor: 'roke so na zgornjem delu hrbta v kadru a pred tem se primeta za ples in bi morale roke biti spodaj na ledvenem delu, popravi kader'. My setup had its target at 1.18 m and the row said only 'on the back of her plaid shirt'."
+    }
+   ]
+  },
+  {
+   "id": 621,
+   "stage": "voices",
+   "rule": "Compare how clear two voices are on the vowels (2 to 6 kHz) and on the s and sh sounds apart, never on one average of the highs, and never copy the highs of a dark guide take into a finished voice (voice_restore.py does both; --bright 3 for a voice that still sits behind its partner in the scene).",
+   "why": "A short line without an s reads 9 to 10 dB dark in any average, and lifting it brings only hiss; a take that was recorded dull makes the restored voice dull again beside a clear partner",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-28: Olivia in L05f matched to her take was muffled beside Sarah (vowels -34 and -36 dB, s -19 to -21), the fault the editor had named on 2026-12-24 ('Olivijin glas ... je zamolkel'); without the take's highs and with --bright 3 -17 and -24, s -9; 'Then when?' would have been lifted by 10 dB of hiss"
+    }
+   ]
+  },
+  {
+   "id": 622,
+   "stage": "edit",
+   "rule": "When the voices of an approved cut change, only its voice layer changes: take the new layer from the cut's own edit list (voice_swap_mix.py --edl), level the gains again that were set by ear for the old voices, put it in the place of the old layer in the old mix, and copy the picture.",
+   "why": "Mixing the scene again risks every approved decision; a search by sound gives words at an L-cut to the wrong clip; and a gain that made up for a weak old voice is too much on an even new one",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN evening v6 > v7, 2026-12-28: the search misplaced three words at L-cuts and missed a quiet laugh, the list did not (20 phrases within 6 ms, 0 places to look at); +5.6 dB stood too much on 'Sarah, can we talk'; picture the same to the bit"
+    }
+   ]
+  },
+  {
+   "id": 623,
+   "stage": "qa",
+   "rule": "After every step that makes a voice anew (restoration, voice change, a new take), search the finished voice layer for clicks (lone_sounds.py CLICK; voice_swap_mix.py --compare CLICK) before the cut goes out: bursts of at most 25 ms pass every check of words, timing, pitch, lips and loudness.",
+   "why": "The restoration model ends every piece with a click as loud as the voice; where a clip or a voice-over is used to its very end, that click is in the ad",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-28: a click at -1 dB behind the last word of voice-over line 19 stood at 2:39.6 of the joined cut after all word, timing and level checks had passed; two ticks at -31 dB in a pause of S03b were found the same way"
+    }
+   ]
+  },
+  {
+   "id": 624,
+   "stage": "voices",
+   "rule": "A voice-over take without a face goes through the ad's voice chain too, with its own take as the guide for the tone, not the same speaker's voice on screen; a take that stops inside its last sound gets a 130 ms fade at its end.",
+   "why": "The narrating read has another pitch than the scene, so matching it to the scene takes its body away; and beside restored dialogue an untreated take sounds like another recording",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-28: VO19 matched to S05a lost 5 dB under 200 Hz; with its own take PQ 7.1 > 7.9 (VO20 6.7 > 7.9)"
     }
    ]
   }

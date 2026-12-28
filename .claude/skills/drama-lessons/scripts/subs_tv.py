@@ -34,10 +34,11 @@ def burn(ass, dur):
     os.replace(tmp, clip)
 if "--burn" in sys.argv:   # tmp/<id>_tv.ass was corrected by hand (a caption's words or times): burn it as it is
     d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", clip], capture_output=True, text=True).stdout)
-    burn(f"tmp/{cid}_tv.ass", d); cw = f"tmp/{cid}_close.wav"; kept = ""
-    if os.path.exists(cw) and os.path.exists("plan.json") and json.load(open("plan.json")).get("voice_chain") in ("close", "clean", "restore"):   # the burn takes the picture AND the sound of tmp/<id>_TV.mp4: give the clip its approved voice chain back (R45)
+    burn(f"tmp/{cid}_tv.ass", d); chain = json.load(open("plan.json")).get("voice_chain", "restore") if os.path.exists("plan.json") else "tv"; kept = ""
+    cw = next((f for f in (f"tmp/{cid}_close.wav", f"tmp/voice_new/{cid}.wav" if chain == "restore" else "") if chain != "tv" and os.path.exists(f)), "")
+    if cw:   # the burn takes the picture AND the sound of tmp/<id>_TV.mp4: give the clip its approved voice chain back (R45)
         subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", clip, "-i", cw, "-filter_complex", f"[1:a]atrim=0:{d},afade=t=out:st={max(d - .3, 0):.2f}:d=0.3[a]", "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-t", f"{d}", clip + ".new.mp4"], check=True)
-        os.replace(clip + ".new.mp4", clip); kept = ", with the close voice chain"
+        os.replace(clip + ".new.mp4", clip); kept = f", with the {chain} voice chain"
     print(f"{clip}: tmp/{cid}_tv.ass burned as it is, {d:.2f} s{kept}"); sys.exit(0)
 
 def sec(t): h, m, s = t.split(":"); return int(h) * 3600 + int(m) * 60 + float(s)
