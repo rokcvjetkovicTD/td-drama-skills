@@ -517,7 +517,7 @@ Rules live in SKILL.md, not here.
   one outside the changed entries (every frame, and the sound in windows): a bed that runs on under later clips shifts with
   the new length, so only its quiet windows may differ
 - assemble_sync.py ends with one fixed gain to -16 LUFS and a peak limiter when plan.json "voice_chain" is "restore" or "clean" (or
-  edl.json has "final": "gain"); "final": "loudnorm" keeps the old one-pass loudnorm, which lifts every pause by 2 to 3 dB (L612).
+  edl.json has "final": "gain"); "final": "loudnorm" keeps the old one-pass loudnorm, which lifts every pause by 2 to 3 dB (L614).
 - roughcut.py names a cut that goes through a spoken word (WARN word: the rest of the word is heard alone at the cut) and
   lone_sounds.py on the voice track names every other short sound that stands alone: look at the picture there, many are real.
 - Footsteps under a regenerated walk: read the landings off a sheet of every second frame of the feet and place the single
