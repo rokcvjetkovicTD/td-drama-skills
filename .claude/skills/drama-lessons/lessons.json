@@ -1,5 +1,5 @@
 {
- "next_id": 617,
+ "next_id": 618,
  "lessons": [
   {
    "id": 1,
@@ -15866,6 +15866,25 @@
      "date": "2026-12-28",
      "ad": "C20_DANCE_EN",
      "text": "C20_DANCE_EN 2026-12-28: S01a_t1 (9 s, two-shot plus a close shot of his hands on her back) refused with content_policy_violation within a minute, no request id; S01b of the same batch ('in James's arms', 'his hands lie a hand's width apart on her back') was made. The reworded two-shot S01a_t2 and the hands shot S01d_t1 were both accepted and made. Which of the removed phrases was the trigger is not known."
+    }
+   ]
+  },
+  {
+   "id": 617,
+   "stage": "prompts",
+   "rule": "A gap that must stay open between two hands (or a hand and an object) closes on HappyWan as soon as the row lets the hands move towards each other: plan such an insert as under a second of a 3 s clip that opens on a frame with the gap wide (attach that frame: 'The shot opens exactly on @imageN and holds it'), let the hands move by 'no more than a finger's width', and cut away while the gap is still clear; for a longer hold write the hands still from the first frame to the last.",
+   "why": "The model plays 'reach towards each other and stop a hand's width apart' as hands that meet; a number for the allowed movement and the opening frame slow it down but do not stop it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DANCE_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN 2026-12-28, S01d (his hands on her back must not meet: the next line is 'They don't meet anymore'): t1 'his fingertips reach towards each other and stop a clear hand's width apart' had the gap for 0.2 s, then the fingertips touched from 0.4 to 1.5 s; t2 with frame 0 of t1 attached and 'inch towards each other by no more than a finger's width, stop, and ease back' kept a gap of a hand to two fingers for 0.9 s, nearly closed it at 1.0 to 1.3 s and opened it again. The edit uses the first 0.92 s of t2."
     }
    ]
   }
