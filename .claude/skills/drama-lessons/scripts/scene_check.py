@@ -188,7 +188,9 @@ def pre(cid):
         elif same_place:
             W("states", f"plan.json states.{prev} is missing: the cut {prev} -> {cid} cannot be checked")
         elif prev in st:                # a change of place: whoever is at the new place must have been seen leaving the old one (C20 S05 -> S06:
-            for who, now in me.get("start", {}).items():       # Sarah stood at the van on the road, then in her doorway; editor 2026-12-22: 'prehod je preveč sunkovit')
+            if me.get("jump"):          # a new day behind a time card: states.<clip>.jump names it (C20_OMA_DE S40 -> S41, 'HOCHZEITSTAG')
+                print(f"note place {prev} -> {cid}: a jump in time on purpose ({me['jump']})")
+            for who, now in ({} if me.get("jump") else me.get("start", {})).items():       # Sarah stood at the van on the road, then in her doorway; editor 2026-12-22: 'prehod je preveč sunkovit')
                 old = st[prev].get("end", {}).get(who)
                 if who != "set" and old and not re.search(r"\b(gone|left the|leaves|out of (the )?frame|walks? (off|out))\b", old, re.I) and not covered(old.split(",")[0], now.split(",")[0], 0.34):
                     W("place", f"{prev} -> {cid}, {who}: ends '{old.split(',')[0]}' / starts '{now.split(',')[0]}': show the way there (an exit in the last shot of the old place, an entrance in the first of the new), or call it a time jump")
