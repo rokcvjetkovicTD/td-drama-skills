@@ -11,7 +11,8 @@ person looks into. When they do not, move the crop of the background sideways (r
 A tree full of lights behind the whole picture is fine, it reads as a tree. The solid outline is the head as the setup's camera
 sees it, the thin one lies ten points higher: where HappyWan puts a head without the full HEADROOM block (L592).
 ref_crops.py and scene_check.py pre draw the same outlines on their sheets. It measures nothing on purpose: brightness above the
-head called every tree a fault and missed a porch roof (C20_NEIGHBOUR_EN L04, 23 backgrounds)."""
+head called every tree a fault and missed a porch roof (C20_NEIGHBOUR_EN L04, 23 backgrounds). One thing it does measure: WARN when a
+single's head is planned against the side of the frame (S37 there: planned at 57 to 101 percent, 13 to 34 percent of her face cut off)."""
 import glob, json, math, os, sys
 EYE = {"standing": 1.58, "sitting": 1.18}      # as blender_set.py builds the people
 
@@ -29,6 +30,17 @@ def boxes(D, k, C=None):
         post = (s.get("people") or {}).get(n) or D.get("people", {}).get(n, "standing"); d = np.array([q["x"], q["y"], EYE.get(post, 1.58) + q.get("z", 0) + .02]) - cam; z = float(d @ f)
         if z < .3: continue
         g = c["lens"] / 36 / z; out.append((n, .5 + float(d @ r) * g * 16 / 9, .5 - float(d @ u) * g, .19 * g * 16 / 9, .27 * g))
+    return out
+
+
+def edges(D, C=None, ks=None):
+    """WARN lines for the singles whose planned head reaches the side of the frame: the clip puts it at least that far out, and the edge cuts the face (C20_NEIGHBOUR_EN S37)"""
+    out = []
+    for k in ks or D["setups"]:
+        b = boxes(D, k, C); s = D["setups"].get(k, {})
+        if len(b) != 1 or s.get("size", "").upper() not in ("CU", "MCU", "MS"): continue
+        n, x, _, w, _ = b[0]; l, r = 100 * (x - w / 2), 100 * (x + w / 2)
+        if (l < 5 or r > 95) and w < .8: out.append(f"WARN SETUP {k}: {n}'s head is planned at {l:.0f} to {r:.0f} percent of the width, against the side of the frame: turn the aim (or shift the camera) so that its middle lies at 35 to 65")
     return out
 
 
@@ -66,3 +78,4 @@ if __name__ == "__main__":
     n = min(7, len(T)); S = Image.new("RGB", (300 * n, 533 * math.ceil(len(T) / n)), (16, 20, 28))
     for i, im in enumerate(T): S.paste(im, (300 * (i % n), 533 * (i // n)))
     os.makedirs("tmp", exist_ok=True); S.save(f"tmp/{loc}_heads.jpg", quality=88); print(f"tmp/{loc}_heads.jpg: {len(T)} setups with their planned heads. LOOK: no light, bow, branch or roof right above or around an outline (L588)")
+    print("\n".join(edges(D, C, only)) or "sides: every single has room on both sides")

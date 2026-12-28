@@ -489,6 +489,8 @@ Rules live in SKILL.md, not here.
   finish_wan.sh runs headroom_spans.py; how many px: craft.md 3 [L253]
 - face_height.py <clip or still> [every n frames] [from] [to] prints forehead, eyes and chin of every face in percent of the frame
   height: compare it with the Blender view's number before deciding whether a shot is too high (C20_NEIGHBOUR_EN S32e, 2026-12-24)
+  Since 2026-12-28 it also says WARN side when the side of the frame cuts the largest face by 8 percent or more for three looks, and
+  scene_check.py clip runs it on every clip (C20_NEIGHBOUR_EN S37: 13 to 33 percent of her cheek outside; S33: her step into the frame, no fault)
 - Otherwise enlarge that one shot about 12 percent, anchored at the top centre, on the raw file before finishing, then
   crop_check.py 1:1 again (a push-in on a hand-on-middle MS put the eyes at 21 to 22 percent) [L343]
 
@@ -559,6 +561,9 @@ Rules live in SKILL.md, not here.
   assemble_sync.py and roughcut.py now take a time within 0.01 frame of a frame boundary as that frame, so a rounded
   time no longer adds or skips one (C20 rough cut v1: round(319/24, 6) took S02b's frame 320 and round(343/24, 6) the first
   frame of S12's replaced reaction; caught before the cut went out). Still write them with floor
+- In edl.json (roughcut.py, assemble_sync.py) an out time names the last frame that stays: out 297/24 keeps frames 0 to 297, 298 of
+  them. To keep n frames write (n - 1)/24. In intercut.py's list the out frame itself is left out, so the same number keeps one frame
+  less (C20_NEIGHBOUR_EN S07 before its bridge, 2026-12-28: one frame more than planned, harmless there because she stands still)
 - Never join clips with ffmpeg's concat demuxer when their sound differs in rate or channels: a 44.1 kHz part
   (anullsrc=r=44100) among 48 kHz clips shrinks 8 percent and every later clip speaks early [L457]
 - Join a scene with scene_check.py seq (a trimmed part as <id>=<file.mp4>), a rough cut with roughcut.py. A join of your
@@ -644,6 +649,10 @@ Rules live in SKILL.md, not here.
   setup (tmp/<Lxx>_heads.jpg); ref_crops.py and scene_check.py pre draw the same outlines on their sheets. LOOK before the
   order: a lit branch stood exactly above Emma's hair in three shots of C20_NEIGHBOUR_EN S35 and read as antlers, and the
   next clip's porch roof would have been a hat; moving the crop sideways was free (L588).
+- It also measures the sides: WARN when a single's head (CU, MCU, MS) is planned beyond 5 or 95 percent of the width; ref_crops.py and
+  scene_check.py pre say it too, before anything is paid. S37 was planned at 57 to 101 percent and came back with a third of her face
+  outside; the free ways out were a cut on the action before the worst frames, and a new take with her in the middle and the crop of the
+  background shifted sideways (the porch only at the edge).
 
 ## ref_crops.py: every setup's background out of one or two wides
 - Setups file: "masters": {"N": {"cam", "aim", "lens", "size", "hide"}}, one wide per direction the scene looks in; the best
@@ -730,6 +739,9 @@ Rules live in SKILL.md, not here.
   its own sound has the steps at their right level. Lower a laugh with the range's fourth number (-5).
 - WARN caption "comes up x s before its words": the row starts at Whisper's stretched first word. Read the real start with
   speech_look.py, correct tmp/<clip>_tv.ass, burn it with subs_tv.py <clip> --burn and cut again.
+- A sentence that goes on under an insert without the speaker's face (S37: "It came with three free gifts." over the gift box):
+  layers carry no captions, so put the take into the clip's own voice file at its time (after voice_restore.py, 130 ms fade, L624)
+  and add its row to tmp/<clip>_tv.ass by hand; intercut.py then takes both, sound and caption, with the shot.
 - A beep, a bell or a shutter in "layers" lies at least 24 dB under the bed's voice level while somebody speaks: at -10 dB a timer
   beep took the word "Ten" (same scene, 0:46).
 - A shot starts just before its voice: when the speaker's turn is written early the model holds the mouth a little open
