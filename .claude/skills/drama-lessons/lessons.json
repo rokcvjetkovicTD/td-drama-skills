@@ -1,5 +1,5 @@
 {
- "next_id": 634,
+ "next_id": 640,
  "lessons": [
   {
    "id": 1,
@@ -7664,7 +7664,7 @@
    "rule": "Do not write 'a bare ring finger' for a divorced or single character: the word ring puts a gold band on the hand in most shots. Write only 'plain bare hands', and check the hands in every clip; a band on a hand raised to the face is painted out in post from the surrounding skin (colour mask inside a hand box, inpaint).",
    "why": "The band reads as a wedding ring on a woman the story says is divorced, and it is largest exactly when she wipes her eyes.",
    "status": "retired",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_EXWIFE"
    ],
@@ -7679,6 +7679,11 @@
      "date": "2026-12-18",
      "ad": "",
      "text": "retired: merged into craft.md 2 (accessories: plain bare hands)"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "test"
     }
    ]
   },
@@ -14464,10 +14469,11 @@
    "stage": "prompts",
    "rule": "A push-in on products standing on a table ends with their bases below the 1:1 zone: they grow from the table up. For a product insert write where the products sit at the END of the move ('when the camera stops, the pouch and the cup lie between 30 and 72 percent of the frame height, clear table below them') and keep the push-in small (about a tenth closer), or hold the frame still and let only the steam move.",
    "why": "The 1:1 crop keeps 21.9 to 78.1 percent of the height; a product cut at its base reads as a framing fault in the square format.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_TRAKTOR_DE"
+    "C20_TRAKTOR_DE",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-22",
    "evidence": [
@@ -14475,6 +14481,11 @@
      "date": "2026-12-22",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE S23_p2 (2026-12-22, 7 s, pouch and silver cup, 'the camera glides slowly forward'): at the start both lie inside the zone, at the end the cup spans 59 to 86 percent of the height and its lower half is cut in 1:1 (4:5 is whole). One take."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S38e 2026-12-28: the foot of the cup went from 70.7 to 77.5 percent of the height within 55 frames, over the caption's line; caption split ('90-day money-back' / 'guarantee.') so that its short second part stays beside the cup"
     }
    ]
   },
@@ -14965,7 +14976,7 @@
    "rule": "Shoot a dialogue between two or more people as coverage: one speaker per clip (that speaker's lines in scene order, the partner silent or out of frame, plus a few seconds of pure listening), and make the rhythm in the edit with intercut.py; keep two speakers in one clip only when both must be seen talking in the same frame",
    "why": "a second speaker inside a clip starts 2 to 2.5 s after the cut to him and every shot waits for its words, so scenes from two-speaker clips run long and slow; from one-speaker clips each reaction can sit exactly on its hit and a line can run on over the listener's face",
    "status": "confirmed",
-   "seen": 3,
+   "seen": 4,
    "ads": [
     "C20_GIFTTAG_EN",
     "C20_NEIGHBOUR_EN"
@@ -14986,6 +14997,11 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "the kitchen, lines 35 to 51 with a product explanation: 7 new one-speaker or silent clips and 5 approved clips of the friend gave 65 shots in 153 s, mean 2.35 s; every reaction sits on its word"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN call 2026-12-28: two one-speaker clips (Sarah 26 s, Charlotte 22 s, 2.40 USD, both right on the first take) and the two silent-side door clips gave a scene of 46.7 s in 20 shots, mean 2.3 s; the memory of the door cuts into the sentence that tells it, her voice running on over his face"
     }
    ]
   },
@@ -15032,10 +15048,11 @@
    "stage": "qa",
    "rule": "HappyWan delivers its clips with one frame a second left out: the step into raw frames 24, 48, 72 ... is double (a few clips: every 20). Where a hand, a head or the camera moves at that moment the viewer sees a small jump although there is no cut. Take it out of every raw clip right after the generation and before the cut: skip_smooth.py <raw> (same frames, length and sound), look at its sheet, go on with <raw>_smooth.mp4; before a final goes out run skip_check.py on the film and look at what it still lists.",
    "why": "The file comes like this from the provider (our download does not re-encode), so there is no original to go back to. A measurement over the whole picture misses a jump in one person: points on the person have to be followed.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_LEITER_DE"
+    "C20_LEITER_DE",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-24",
    "evidence": [
@@ -15043,6 +15060,11 @@
      "date": "2026-12-24",
      "ad": "C20_LEITER_DE",
      "text": "C20 v42 7:11.17: Thomas's head moved 5 px instead of 2, his waving hand dropped 175 px in one step (B12_t1 raw 143 to 144); editor: 'zelo majhen ampak opazen preskok v mozu'. In the raw clips nearly all jumps found sit at frames divisible by 24 (B12_t1 and B13_t1 13 of 13); in the film 137 of 155, 48 of them 4 px or more."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S38a, S38c, S38e, S38f 2026-12-28: 100, 80, 100 and 75 percent of the steps into frames 24, 48, 72 ... double, none halfway between"
     }
    ],
    "history": [
@@ -15587,10 +15609,10 @@
   {
    "id": 601,
    "stage": "prompts",
-   "rule": "The first line of a HappyWan clip does not wait for the action written before it: it can start more than a second before its place in Audio 1. Never plan the only copy of a silent reaction in front of a clip's first line; put it after a line, in a row of its own, or into the silent clip.",
+   "rule": "No line of a HappyWan clip waits for the silent beat written before it: the first line can start more than a second before its place in Audio 1, and a line after a pause or a laugh comes 0.3 to 1.7 s early. Never plan the only copy of a silent reaction in front of a line; put it after a line, in a row of its own, or into the silent clip, and write a wait before a line about 1 s longer than the edit needs.",
    "why": "The model starts to speak with the first frames when the row's action and the line belong together, and the look that should come first is spoken over",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN",
     "C20_OMA_DE"
@@ -15606,7 +15628,15 @@
      "date": "2026-12-28",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE 2026-12-28: S38's 'Hey, Schöne.' stood at 2.0 s in Audio 1, after the two walk in and stop; 'Hey' came at 0.5 s, before the man was in the frame (he enters at 0.8 s), 'Schöne' at 1.4 s. S33's first sentence came at 0.56 s against 1.5 s. Both read well, because the line belongs to the walk-in"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "L08c and L08s (call clips, one speaker each, 2026-12-28): six lines written after a silent beat came 0.3 to 0.75 s early, and 'I told you' 1.7 s early, because the laugh written before it (5.5 s) already came at 4.05 s; the waits after the lines kept their length and gave all the reactions of the edit"
     }
+   ],
+   "history": [
+    "The first line of a HappyWan clip does not wait for the action written before it: it can start more than a second before its place in Audio 1. Never plan the only copy of a silent reaction in front of a clip's first line; put it after a line, in a row of its own, or into the silent clip."
    ]
   },
   {
@@ -16334,6 +16364,120 @@
      "date": "2026-12-28",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE 2026-12-28, three Seedream 5.5 stills with frames of the live video attached: the Husband's close-up skin L 30.5, a +14.9, b +16.1 against 34 to 38, +21, +23 to +28 in the footage; the young woman's skin L 34.5, b +18 against Sabine's 39.6, +25.7; the toast (an edit of the frame, laid over it: scale 0.958, 5 percent tilt) 0.027 mean difference on the agreeing half, 0.013 after the fit."
+    }
+   ]
+  },
+  {
+   "id": 634,
+   "stage": "prompts",
+   "rule": "HappyWan takes the light and the shot size of a person's shot from its background picture, not from the prompt: a dim background that shows the worktop gives a dark, backlit person cut at the hips. Before ordering, make the background as bright as the finished shot should be (gamma 1.3 to 1.4 on the crop when the master is moody) and crop it to what stands behind the head and shoulders only.",
+   "why": "The prompt's words on light and framing lose against the picture it is given; the repair is a grade and a crop at best, a paid repeat at worst.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN ending 2026-12-28: S38b (dim background with the worktop in it) came back with skin L 40 instead of 50 to 54 and hips up instead of head and shoulders, repaired free with gamma 1.42 and a 1.15 crop; S38c and S38f, whose backgrounds were brightened (gamma 1.35 to 1.4) and tightened after that, came back bright and in the planned size on the first take"
+    }
+   ]
+  },
+  {
+   "id": 635,
+   "stage": "edit",
+   "rule": "A silent face under another person's voice-over: look at the mouth on a strip of every third frame before the cut. If the lips part for a moment although the prompt keeps them closed, take that moment out with cut_moment.py (frames before and after it joined by 4 in-between frames) or start the shot after it; never lay the voice-over over open lips.",
+   "why": "The lips part just when the voice speaks and the viewer reads the words as hers.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S38b 2026-12-28: prompt 'her lips stay closed', yet teeth visible in frames 23 to 45, exactly under Sarah's 'and get back the face'; 23 frames out, 5 px on the face, no join visible"
+    }
+   ]
+  },
+  {
+   "id": 636,
+   "stage": "edit",
+   "rule": "A camera slide or push-in from HappyWan gets even_slide.py instead of skip_smooth.py: in a move of 3 px a frame or more the smoothed double step still reads as a small pulse once a second. Measure the steps per frame before and after.",
+   "why": "The eye follows an even camera move and feels every change of its speed; a product shot has nothing else that moves.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S38a 2026-12-28: steps 4.3 / 6.0 / 6.5 / 6.1 / 4.7 px after skip_smooth.py, 4.9 / 5.1 / 5.3 / 5.4 after even_slide.py; the small label text as sharp as in the raw clip"
+    }
+   ]
+  },
+  {
+   "id": 637,
+   "stage": "edit",
+   "rule": "Plan a match dissolve on the reference still: lay the last frame of the outgoing scene over the still of the incoming one, extend or crop the still until the object lies at the same place and in the same size in both, order the clip with it as first frame, then dissolve 12 frames. The outgoing scene's entry ends 12 frames earlier in the edit list and the incoming entry carries the dissolve, with the outgoing sound fading over the same frames.",
+   "why": "Two generated shots never match by chance, and a zoom afterwards costs sharpness on the product.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S37 to S38a 2026-12-28: gift box in the hand to gift box on the table, x 22.7 to 67.8 and y 38.5 to 60.6 percent in both, first take, no zoom needed; the editor's verdict open"
+    }
+   ]
+  },
+  {
+   "id": 638,
+   "stage": "qa",
+   "rule": "A clip that matches the footage in colour, words and voice can still look artificial: before the editor sees a pilot or a batch, hold every face against the footage beside it (or an approved clip) for life and detail (face_life.py: head travel, mouth corners, blinks; fine detail on the face against foreground and background), and read the prompt for what it asks: count the words that hold still against the words that move.",
+   "why": "The checks we run see colour, words, pitch, framing and people; none sees a face that barely moves, a mouth that opens without shaping the words, a soft face in front of a sharp background, or a hand that comes from nowhere, and these are what a viewer reads as AI.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE batch 1, editor 2026-12-28 after five clips that matched the live video in colour to one unit: 'Prizori še vedno zgledajo nerealistično, malo preveč AI. Preden greš na naslednje kadre, poglej, kaj v teh deluje umetno in kako bi jih lahko naredili bolj naravne.' Measured against the live video: head travel 0.41 to 0.60 face heights a second against 0.61 to 0.94; mouth corners 0.016 to 0.026 against 0.043 to 0.062; Sabine without a blink in 8 s; the Wife's close shot, opened on an upscaled crop of the wide frame against the start text's rule (a close single from the sheet), half the facial detail of the live video's close shots and dull eyes; in Sabine's shot the face softer and the foreground and background sharper than in the live video. The prompts held about 70 words of holding still (stays, still, exactly, soft, closed, relaxed, unhurried) against 8 to 15 of movement, written after pilot 2 had been too strong. The fix is not yet proven: a test of two clips is priced."
+    }
+   ]
+  },
+  {
+   "id": 639,
+   "stage": "qa",
+   "rule": "A line of one short word ('And?', 'Six.') in a clip that also laughs is checked by hand before the clip goes into the cut: transcribe the second around its planned place alone, look at the mouth there, and correct its row in tmp/<clip>_tv.ass (from then on never subs_tv.py --fresh). A WARN voice track of intercut.py ('sound where no caption speaks') at such a place means a missing caption, not a noise.",
+   "why": "Whisper lays a script word on the nearest voiced sound, and a laugh is voiced: the caption then stands on the laugh, the real word has none, and the speech check still says OK",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN L08c 2026-12-28: 'And?' is spoken at 2.1 to 2.8 s, but captions and speech check had it at 4.03 to 4.59 s, on her laugh (spoken 0.45->0.18 s, 'ok'); the first build of the call showed it as 0.7 s of sound without a caption, +9 dB to the voice"
     }
    ]
   }
