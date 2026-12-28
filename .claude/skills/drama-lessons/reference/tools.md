@@ -329,6 +329,10 @@ Rules live in SKILL.md, not here.
   break and burns again; subs_tv.py does the move itself [L150]
 - First subtitle stretched because the recogniser missed a short opening word ("Aber?"): fix the times in the .ass,
   re-burn on `tmp/<id>_TV.mp4` with the team font dir, trim to the same length.
+- The recogniser drops a word that starts within about half a second of the start of the FILE (C20_DANCE_EN intro 3:
+  'Who' at 0.46 s of the cut's voice track came back as 'is that woman', with or without a longer lead of the line).
+  For word times of a whole cut put one second of silence before the track for the transcript only and take the second
+  off every time (scripts/examples/intro_join_example.py does).
 - The recogniser can place a short first word after a pause late (C20_NEIGHBOUR_EN S09 'No.': heard at 1.12 s with
   probability 0.07, the voice ran 0.53 to 1.12 s, so the caption came as the word ended) or stretch a word back over the
   pause before it ('What did you do?' captioned 0.57 s early). Since 2026-12-21 subs_tv.py starts such a caption where
@@ -510,6 +514,14 @@ Rules live in SKILL.md, not here.
   steps at room level. Old sound hides in consonants ('kt', 's') and 60 ms after the fade-out [L400]
 - Then rebuild the window from the room stem, the leaked stretch replaced by quiet room sound, plus only the new words,
   up to the next cut; the speech check does not hear the residue [L400]
+- A word taken out where no mouth is on screen needs no new recording (C20_NEIGHBOUR_EN: "three free gifts" > "three
+  gifts", twice, free): cut from the middle of a vowel to the middle of the same vowel ("three | free", 6 ms crossfade on
+  the pitch period, pitch step under 5 percent), or in the silence before the next consonant when the pitch would jump
+  there. Shift the shorter sentence so its end stays near the old end, and time its captions again; the picture stays
+- A sentence replaced inside a finished mix by taking the old voice off it: first fit the gain at which the mix holds it
+  (least squares over the sentence: a stereo voice file averaged to mono sits 3 dB under ffmpeg's -ac 1 of a float mix)
+  and demand a rest under -35 dB. Then look at the spectrogram of the finished film: the recogniser wrote the right
+  words in three of four readings over an echo of the old sentence 8 dB down [L645]
 - A listening shot that replaces a two-shot where the listener laughed leaves the laugh under the speaker's words: mute
   the clip's voice over the phrase and lay the phrase from the take (speaker off screen) [L325]
 - Match it to the speaker's clip voice: EQ from the third-octave average spectrum of the same words, then the level;
@@ -576,6 +588,11 @@ Rules live in SKILL.md, not here.
   explaining, the person's own close-up in natural light, a real prop insert [L508, replaces L385]
 
 ## Edit lists and joins: assemble_sync.py, roughcut.py, scene_check.py seq, join_match.py
+- The whole ad from finished parts of intercut.py: join the pictures of the finished files, but build the sound from the parts' own tmp/<NAME>_mix.wav at
+  the gain of their finished files (fit it by projection: the finished file runs 239 samples late, the limiter's look-ahead) and limit once, with
+  `alimiter=…:latency=1`. Where one theme runs on over a join, fill the cutter's 20 ms fade with the theme itself, or the music dips there. A swell the
+  part lacks is added as the same theme at the same place, multiplied by the difference of the two gains: in phase, nothing is rendered again
+  (C20_GIFTTAG_EN rough cut v5, 2026-12-28).
 - scene_check.py pre reads plan.json in fixed shapes and stops with a traceback on another one: "states" is
   {clip: {"start": {person or "set": "..."}, "end": {...}}}, "props" is {name: {"what", "timeline": [{"clip", "start",
   "end", "action"}]}}, "sound" is {place: {"bed": "sfx/<file>", "under": 22}}, and each entry of "clips" carries "loc".
@@ -725,6 +742,10 @@ Rules live in SKILL.md, not here.
   (here -15 ms, correlation 0.89), then finish the clip from that raw. Judge the words on a transcription of the whole clip: a window of one
   short sentence flipped between 'Liegt ... Genen' and 'Legt ... Gehen' with the hint it was given, for the good take too.
 
+## shot_spec.py: the camera height of an insert
+- An insert takes "angle" too (2026-12-28): slightly_high = 'a little above it, looking down into it at about 35 degrees' (a plate, an open box, into a
+  cup), slightly_low = 'low, just above the ground' (something set down on a floor); without it 'at table height', from where nobody sees into a box.
+
 ## shot_spec.py: the LIGHT line of a place that already exists on film
 - `light.mood` (2026-12-28) puts the level in our own words in place of the three steps the ratio gives ('bright and soft, high key' up to 2.5:1,
   'contrasty and dramatic', 'low key with deep shadows'). Measure it on a frame of the footage the new shots must sit beside: the lead's face
@@ -782,6 +803,13 @@ Rules live in SKILL.md, not here.
   clip before it, and write what the other camera sees into the prompt, not into the states.
 - Speech from the prompt, no Audio 1 (L610): a house job with "sound": true and the voice samples as its "audio" passes
   kit_check.py and preflight; plan.json line_times are then planned times, written from the row plan.
+- An ad that keeps its takes to the end (R14's last sentence): the quote of a line stands only in the kit's cue line ('[1.0–4.2s] Husband says “...”'),
+  so preflight's delivery check on a hit line ('the prompt does not say how it is said') cannot see the delivery written in the row ('says his line
+  flat and cold, through his teeth'). The WARN stays with that reason; the cue lines of comfy.py --dialogue are left as the kit wrote them
+  (C20_DUBAI_DE, 2026-12-28).
+- A line after a silent action in the same clip comes early or late by up to 2.8 s (models.md 2), so a prop that both a wide and a close shot show
+  is better planned backwards from the frames the clips open on: write the close shot so that its state at each cut is the state of the wide's
+  opening frame (C20_DUBAI_DE: the Wife lowers her glass while she waits, because the wide of the answer opens on a frame with her hands low).
 
 ## face_life.py: how much a face lives, against the footage beside it
 - `scripts/face_life.py <label> <video> <start> <end> [box]` prints head travel (face heights a second), head turns, mouth opening, the movement of the
@@ -806,6 +834,11 @@ Rules live in SKILL.md, not here.
   it in a clean shot in which she turns to the partner; a crop alone fails when the person stands close to her face.
 
 ## intercut.py and finish_lines.py: a scene from one-speaker clips
+- A dry voice-over take (narrator, a faceless thought) goes into the list's "takes": {"VO19": {"file": "takes/vo/…wav", "ass": "tmp/VO19_tv.ass"}}
+  and is then laid like a clip's voice in "voices", with its captions (C20_GIFTTAG_EN opening, 2026-12-28).
+- Colour tags: intercut.py, skip_smooth.py and steady_shots.py write BT.709 tags since 2026-12-28. Before, their files were untagged: the numbers were
+  right, but a player shows an untagged 480p file with the BT.601 matrix, so shots of one ad changed colour from part to part. To repair an older
+  file without touching the picture: `-vf setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709` in the next encode.
 - A cut from clips that did not go through finish_wan.sh (an ad without ElevenLabs, L610; a rough cut): give intercut.py
   "pics" (the raw takes), "voice_files" (tmp/local/<clip>_voice.wav from local_voice.py) and "captions": false; it looks for
   the stems in tmp/stems/htdemucs/<clip>_src, so link them once: `ln -sfn local/demucs tmp/stems`; every clip needs its
@@ -873,6 +906,13 @@ Rules live in SKILL.md, not here.
 - After the build run pace_cutcheck.py <clips> (level curve and words in every cut-out part) and qa_gate on each paced
   clip; give back a cut that leaves a shot piece under 12 frames with words [L204]
 - Skip cuts under 0.5 s and never cut inside a pour or another continuous action [L204]
+- On a finished rough cut work on its edit list, not on the clips: `pace_edl.py scan <edl.json> <cut.mp4>` (every pause from
+  the clean voices, the shot changes in it and what sounds in it), decide pause by pause from its frames, write trims.json,
+  `apply`, roughcut.py, `check` (kept frames identical, word ends at the new joins, a sheet of all joins). C20_NEIGHBOUR_EN
+  v9 > v10: 41 pauses, 40.6 s, median shot 3.3 > 3.0 s, no word lost. Read every LOOK line of `apply`: a pause without words
+  still holds acting (a bitter laugh, a door, a step, a hand on the worktop); 6 of the first 41 trims ran into one [L206]
+- A recogniser that heard a word once in a file writes it again later from context: check a removed word on a short
+  piece of its own, and on the spectrogram of the finished film
 
 ## Room tone and footsteps: el_sfx.py sounds
 - Describe a room tone by what is heard at a normal level, never by how quiet it is: 'very quiet, a faint distant
@@ -957,6 +997,19 @@ Rules live in SKILL.md, not here.
   from huggingface.co) with instrument and mood texts over 10 s windows per section. AST AudioSet tags
   (MIT/ast-finetuned-audioset-10-10-0.4593) name effects (footsteps, door, knock) but say little more than 'Music' for a
   score.
+- `scripts/sound_tags.py <audio or video> [<from s> <to s>] [--win 3] [--hop 1]` prints what is in a sound second by
+  second with that AST tagger (music, speech, laughter, a crowd, near silence) and the share of each at the end: the
+  ear of a session that cannot listen. Run it before a file is called music, a laugh or a room tone, and on the cut's
+  own stems (intercut.py: tmp/<cut>_fx.wav, _music.wav) for every sound the brief names. Found with it on
+  C20_DANCE_EN (2026-12-28): a stretch noted as 'crowd laughter' from its level was the band; the team library's
+  rest_laugh.mp3 reads as a snicker of a few people at -50 dB (a hall's laugh it is not, even three times staggered)
+  and rest_room.mp3 as a murmur of speech; a clip whose note said 'the hall laughs' held no laugh at all.
+- A finished HappyWan ad's own hall music measured from its stems (C20_DANCE_EN, the model's sound, nothing laid):
+  17 dB under the voice while someone speaks, and up to the voice's level in the wordless gaps (median 3 dB under).
+- Music that the mix ducked can be evened out again for a new intro (gain per 0.6 s window, at most +24 dB), with
+  two cautions: cap the gain by the local peak (a soft clip turned a floor stomp into a square step, 14 dB of energy
+  above 6 kHz in a pause), and lay it so that the wordless gaps of the new cut play stretches the finished ad itself
+  plays loud, the lifted stretches under speech at the level they had (scripts/examples/intro_sound_example.py).
 - Key: chroma_cqt of the harmonic part per 5 s against the Krumhansl profiles; one key over a whole act means one cue.
   Harmony changes: cosine distance of the chroma 2 s before and after each moment.
 

@@ -173,6 +173,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/old_vs_new.py` | Old vs new comparison of a fixed clip, for the editor (asked for on C20_NEIGHBOUR_EN S20, 2026-12-22). |
 | `scripts/own_sound.py` | The clip's own sound back under the finished voice in its review copy (L368: the clips' own HappyWan sounds first; |
 | `scripts/pace_cutcheck.py` | For paced clips: what is in every part that was cut out? Prints the level curve of each cut and the words (with |
+| `scripts/pace_edl.py` | Engagement cut on the edit list of a finished rough cut (R30, R49; made on C20_NEIGHBOUR_EN v9 > v10, 2026-12-28: |
 | `scripts/pace_scan.py` | Pace scan of the current rough cut (read only): per edit-list entry the silences, the lead and tail, the shot |
 | `scripts/patch_match.py` | Word swaps that cannot be heard: match the ElevenLabs word to the voice Seedance gave the speaker in this clip, |
 | `scripts/people_check.py` | people_check.py: is there a person in a shot who should not be there? Counts the people in every shot and compares them with the people of its SETUP. |
@@ -183,6 +184,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/ref_crops.py` | Location references for every camera setup, cut from the wide stills of the place (standing step 4, reference/process.md |
 | `scripts/repeat_check.py` | Before a final goes out: does the cut show the same footage twice, a frozen picture or black? (CC rejection of C20 |
 | `scripts/review_seq.py` | A review sequence of finished clips in exact sync, with each clip's own sound and one continuous room bed. |
+| `scripts/ring_out.py` | Paint a small ring out of a hand in a held shot, without a new generation: in every frame the ring is found afresh near |
 | `scripts/roughcut.py` | Rough cut for the editor's review, in one step (run from the ad folder): |
 | `scripts/scene_check.py` | The scene check (standing steps 6, 7 and 8): the same three looks at every scene, before and after it is paid. |
 | `scripts/set_map.py` | A top-down map of a Blender set for the editor: the furniture in its colours, the people with their names, the walks as |
@@ -192,6 +194,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/skip_smooth.py` | skip_smooth.py <clip.mp4> [<clip.mp4> ...] [--every 24] [--jobs 4] [--sheet sheet.jpg] |
 | `scripts/slit_scan.py` | Slit-scan: see camera shake with your own eyes before steadying a shot. |
 | `scripts/sound_profile.py` | Sound profile of a stretch of speech in 20 ms steps: level, spectral centroid, voicing and pitch. |
+| `scripts/sound_tags.py` | What is in a sound, second by second: music, speech, laughter, a crowd, steps, silence. An ear for a session that cannot listen. |
 | `scripts/speech_look.py` | Look at speech by its energy when a word-time check says that a line is dragged, late or swallowed. Whisper stretches the first |
 | `scripts/speech_natural.py` | Is the speech in a finished clip natural, or robotic? Measures every line against the cast take, not pitch alone. |
 | `scripts/splice_patch.py` | Splice a regenerated patch shot over a span of a clip's _TV file, picture only, aligned to the clip's own speech. |
@@ -228,6 +231,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/examples/README.md` | Examples from earlier ads |
 | `scripts/examples/build_shots_example.py` |  |
 | `scripts/examples/intro_join_example.py` | EXAMPLE (C20_DANCE_EN, 2026-12-28; copy it into the ad folder and set the measured values): finish a new intro of an |
+| `scripts/examples/intro_sound_example.py` | EXAMPLE (C20_DANCE_EN, 2026-12-28; copy it into the ad folder and set the measured values): the sound of a new intro |
 | `scripts/examples/mix_act_stereo_example.py` | The sound pass of one act as the editor approved it (C20_GIFTTAG_EN kitchen-to-mirror v3a, 116 s, editor 2026-12-21: |
 | `scripts/examples/mk_music_act_example.py` | Music for one act with ElevenLabs Music, as the editor approved it (C20_GIFTTAG_EN kitchen-to-mirror v3a, editor |
 | `scripts/examples/mk_music_example.py` | Music for C20_TAILLE with ElevenLabs Music (editor chose this source on 2026-12-10), three instrumental tracks whose |

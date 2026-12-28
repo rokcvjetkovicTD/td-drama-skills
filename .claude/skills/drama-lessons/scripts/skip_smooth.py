@@ -115,7 +115,7 @@ def place(j):
     return n, [(n - 1, R[0][0]), (n, R[1][0])], fast
 
 def clip(path, o, model_):
-    s = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,r_frame_rate', '-of', 'json', path], capture_output=True, text=True, check=True).stdout)['streams'][0]; w, h = s['width'], s['height']
+    s = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,r_frame_rate,color_space', '-of', 'json', path], capture_output=True, text=True, check=True).stdout)['streams'][0]; w, h = s['width'], s['height']
     if w % 2 or h % 2: sys.exit(f'FAIL {path}: odd size {w}x{h}')
     out = os.path.splitext(path)[0] + '_smooth.mp4'
     with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(path))) as tmp:
@@ -129,7 +129,7 @@ def clip(path, o, model_):
             p = max(rate, key=lambda k: rate[k][0] - rate[k][1]); hit, ctl, n = rate[p]; print(f'{path}: {N} frames, {len(cuts) - 2} cut(s); every {p}: {hit:.0%} of {n} steps double, {ctl:.0%} halfway between')
             if not o.every and (hit < .3 or hit < ctl + .25): print('  no regular jumps found (or nothing moves): left alone. --every 24 forces it'); return
             R = list(ex.map(place, J(p, 0))); new = {m: f for _, fs, _ in R for m, f in fs}
-        enc = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-s', f'{w}x{h}', '-r', s['r_frame_rate'], '-i', '-', '-i', path, '-map', '0:v', '-map', '1:a?', '-c:v', 'libx264', '-crf', '8', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+        enc = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-s', f'{w}x{h}', '-r', s['r_frame_rate'], '-i', '-', '-i', path, '-map', '0:v', '-map', '1:a?', *(['-vf', 'setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709'] if s.get('color_space', 'unknown') in ('unknown', 'bt709') else []), '-c:v', 'libx264', '-crf', '8', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
         for i in range(N): enc.stdin.write((new[i] if i in new else F[i]).tobytes())
         enc.stdin.close()
         if enc.wait(): sys.exit(f'FAIL {out}')

@@ -18,6 +18,8 @@ shot, of 1920, when a punch-in brings the chin down to them), "note" (printed in
 "voices": [{"clip": "L07d", "in": 11.2, "out": 14.25, "at": 52.3, "db": 0}, ...] beside "shots" lays words at a second of the scene,
 independent of the shots (an explanation that runs on under pictures); give the shots "voice": null then. A shot that shows the same
 clip while its words are heard must run on the same clock: WARN lips names every shot whose mouth is more than a frame away.
+"takes": {"VO19": {"file": "tmp/voice_new/VO19.wav", "ass": "tmp/VO19_tv.ass"}} beside "shots" gives a dry take (a narrator's line, a voice-over) a name that
+"voices" uses like a clip; its captions are the rows of its own .ass, on the take's clock.
 A shot may name a file instead of a clip: {"pic": "tmp/still_01.mp4", "in": 0, "out": 2.4}: a picture without its own sound (a
 placeholder in a rhythm preview; never in a cut for delivery).
 "grades": {"L07j": "eq=gamma=1.11:saturation=.96"} beside "shots" (or "grade" on one shot) is an ffmpeg filter over the whole picture of a clip: the light of a new clip
@@ -73,6 +75,7 @@ cache = {}
 def sound(c):
     """(finished voice or None, own sound at its level) of a clip, both on the clip's clock"""
     if c in cache: return cache[c]
+    if c in E.get("takes", {}): cache[c] = (pcm(E["takes"][c]["file"]), np.zeros((60 * SR, 2))); return cache[c]
     if CL[c].get("silent"):
         x = pcm(CL[c]["take"])              # a clip made with its sound off has none: silence (60 s covers any clip)
         cache[c] = (None, expand(dehiss(hp60(x) * 10 ** (2 / 20))) if len(x) > SR // 10 else np.zeros((60 * SR, 2))); return cache[c]
@@ -163,7 +166,7 @@ ts = lambda x: sum(float(p) * m for p, m in zip(x.split(":"), (3600, 60, 1))); s
 NOCAP = E.get("captions") is False      # a cut whose captions are made elsewhere (new intros for a body with its own caption style), or a rough cut of unfinished clips
 rows, head = [], None
 for c, a, b, at in ([] if NOCAP else laid):
-    s = open(f"tmp/{c}_tv.ass", encoding="utf-8").read(); head = head or s[:s.index("Dialogue:")]
+    s = open(E.get("takes", {}).get(c, {}).get("ass") or f"tmp/{c}_tv.ass", encoding="utf-8").read(); head = head or s[:s.index("Dialogue:")]
     for m in re.finditer(r"^Dialogue: 0,([^,]+),([^,]+),(.*)$", s, re.M):
         u, w = ts(m[1]), ts(m[2])
         if min(w, b) - max(u, a) > .5 * (w - u): rows.append([at + max(u, a - .05) - a, at + min(w, b + .3) - a, m[3], at + min(w - .25, b) - a])
@@ -230,7 +233,7 @@ rows = [r[:3] for r in rows]
 for q, r in zip(rows, rows[1:]): q[1] = min(q[1], r[0] - .02)
 if not NOCAP: open(f"tmp/{NAME}_captions.ass", "w", encoding="utf-8").write(head + "\n".join(f"Dialogue: 0,{st(max(0, a))},{st(min(b, TOT / FPS))},{x}" for a, b, x in rows) + "\n")
 G = (E["lufs"] - lufs(f"tmp/{NAME}_mix.wav")) if E.get("lufs") else 0
-run("-i", f"tmp/{NAME}_pic.mp4", "-i", f"tmp/{NAME}_mix.wav", *([] if NOCAP else ["-vf", f"ass=tmp/{NAME}_captions.ass:fontsdir={FD}"]), "-map", "0:v", "-map", "1:a", "-r", str(FPS), "-c:v", "libx264", "-crf", "17", "-preset", "medium",
+run("-i", f"tmp/{NAME}_pic.mp4", "-i", f"tmp/{NAME}_mix.wav", "-vf", "setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709" + ("" if NOCAP else f",ass=tmp/{NAME}_captions.ass:fontsdir={FD}"), "-map", "0:v", "-map", "1:a", "-r", str(FPS), "-c:v", "libx264", "-crf", "17", "-preset", "medium",
     "-pix_fmt", "yuv420p", "-af", f"volume={G:.2f}dB,alimiter=limit=0.8:level=false", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", OUT)
 json.dump([{**{k: s.get(k) for k in ("clip", "pic", "in", "out") if k in s}, "t0": round(s["at"] / FPS, 3), "t1": round((s["at"] + s["n"]) / FPS, 3), "note": s.get("note", "")} for s in S], open(OUT[:-4] + "_list.json", "w"), indent=1, ensure_ascii=False)
 for s in S: print(f"{s['at'] / FPS:7.2f} {s['n'] / FPS:5.2f} s  {s.get('clip') or os.path.basename(s['pic'])} {s['fa'] / FPS:6.2f}-{s['fb'] / FPS:6.2f}  {s.get('note', '')}")
