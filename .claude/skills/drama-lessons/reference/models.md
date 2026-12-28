@@ -98,6 +98,12 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   did not help (S10 line 39 still started 1.1 s late). Untested: put a short hit line first in its clip.
   The editor heard both rushed lines (x0.59, x0.66) on the finished chain and kept them (2026-12-21).
 - Spoken lines stayed within 4 to 9 percent of the take's pitch. [L284, L365, L303]
+- The voice of a clip is the voice of its take, also when Audio 2 is a clean sample of another voice and the house dialogue block says
+  'Audio 1 sets only words, timing, rhythm and emotion, not voice identity' and 'Audio 2 is <Name>'s voice only. Match timbre, pitch, age
+  and texture'. Measured on C20_DUBAI_DE I3W3 (2026-12-28, one speaker, 12 s): the take in one library voice at 140 Hz, the sample 6.6 s of the
+  live body's voice at 177 Hz; the clip spoke at 148 Hz, and its speaker embedding read 0.96 against the take and 0.71 against the sample
+  (the same voice reads 0.9 and more, two different women about 0.7). A sample does not move a clip to another voice: record the take in
+  the voice the clip must have.
 
 ### Timing
 - Cuts land on the storyboard's row times, within about 0.1 s. Speech does not: lines start 0 to about 3 s later than

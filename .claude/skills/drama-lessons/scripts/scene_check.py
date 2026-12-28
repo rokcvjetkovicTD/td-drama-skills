@@ -30,8 +30,8 @@ pre   reads plan.json "states" and "props" (written at stage 5 with the clip tim
       - the out point: a last row without a line is an end beat; finish with tail "full" so it stays;
       - the sound plan: plan.json "sound" {"<loc>": {"bed": "sfx/<file>", "under": 22, "foley": [...]}} has a bed.
 clip  the final against the raw: length (the end beat kept), first and last shot at least 1 s, speech naturalness
-      (speech_natural.py), the people in every shot against its SETUP (people_check.py), and dead air in the review copy
-      with the bed (out/<id>_review.mp4).
+      (speech_natural.py), the people in every shot against its SETUP (people_check.py), dead air in the review copy
+      with the bed (out/<id>_review.mp4), and every caption against the words the clip says and against its length.
 seq   joins the review copies (or the clips, flagged dry; or the part named after '=', such as a trimmed edit part
       S05c=tmp/S05c_edit.mp4) into out/seq_<first>-<last>.mp4, frame-exact and with one sound format (48 kHz: the
       concat demuxer shifts every clip after a part of another sample rate, L457), and writes a sheet with the
@@ -277,6 +277,28 @@ def pre(cid):
             print(f"distance: {r[0]:.2f} SETUP {r[2]} has a voice from a distance: give it level and air in the mix, not the close sound")
 
 
+def captions_vs_words(cid, final):
+    """The clip's captions against the words it really says and against its length. A clip that holds only some sentences
+    of a long line got the whole line's captions from the team's subtitle tool, the rest squeezed at its start or end,
+    with end times before their starts (C20_OMA_DE S21 to S27, 2026-12-24: two review files went out like that; the
+    position check passed them)."""
+    ass, wj = f"tmp/{cid}_tv.ass", f"tmp/words/{cid}.json"
+    if not (os.path.exists(ass) and os.path.exists(wj)): return
+    try: heard = {str(w[2]).lower() for w in json.load(open(wj))}
+    except Exception: return
+    D = dur(final); bad = []
+    for l in open(ass, encoding="utf-8", errors="ignore"):
+        m = re.match(r"Dialogue: \d+,(\d+):(\d+):([\d.]+),(\d+):(\d+):([\d.]+),(?:[^,]*,){6}(.*)", l)
+        if not m: continue
+        a = int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3]); b = int(m[4]) * 3600 + int(m[5]) * 60 + float(m[6])
+        text = re.sub(r"\{[^}]*\}", "", m[7]).replace("\\N", " ").strip()
+        ws = [w.strip(".,!?;:\"'„“”…").lower() for w in text.replace("-", " ").split()]; ws = [w for w in ws if w]
+        said = sum(1 for w in ws if w in heard) / max(len(ws), 1)
+        if b < a + 0.25 or a > D - 0.1 or (len(ws) >= 3 and said < 0.5): bad.append(f"{a:.2f}-{b:.2f} '{text[:36]}'")
+    if bad:
+        W("caption", f"{cid}: {len(bad)} caption(s) without their words or their time in the clip ({'; '.join(bad[:3])}): a line spread over "
+                     f"several clips? set lines.json to this clip's sentences for the finish, then put it back (tools.md, finish_wan.sh notes)")
+
 def clip(cid, raw, final=None):
     final = final or f"clips/{cid}.mp4"
     if not os.path.exists(final):
@@ -292,6 +314,7 @@ def clip(cid, raw, final=None):
         cont = bool(rows) and bool(re.search(r"opens exactly on", rows[0][3], re.I))
         if first < 1.0 and not cont: W("shot", f"{final}: the first shot runs {first:.2f} s (at least 1 s, or cut it off whole)")
         if last < 1.0: W("shot", f"{final}: the last shot runs {last:.2f} s from {cuts[-1] / fps:.2f} s (at least 1 s, or cut it off whole)")
+    captions_vs_words(cid, final)
     # a prompt may keep the quoted lines in its DIALOGUE block and out of the rows (the house dialogue block): such a clip
     # is spoken when plan.json gives it lines (C20_OMA_DE S07 was called silent, 2026-12-24)
     spoken = any(c.get("id") == cid and (c.get("line_times") or c.get("first")) for l in plan().get("locations", []) for c in l.get("clips", []))

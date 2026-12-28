@@ -321,7 +321,8 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   guide and is never laid over the mouths), cleaned with voice isolation, then either the team's TV dialogue treatment
   ("tv") or scripts/close_mic.py ("close", the editor's close studio sound, 2026-12-17) or scripts/clean_voice.py
   ("clean", 2026-12-24: a noise model after the isolation, the tone of the clip's own studio take, light levelling;
-  sent to the editor on C20_NEIGHBOUR_EN L04, a candidate until the editor's ear says yes), only one of them.
+  sent to the editor on C20_NEIGHBOUR_EN L04; on C20_OMA_DE the editor picked it over tv and restore, 2026-12-28, L611), only one
+  of them.
 - Hiss between the words has three doors, and all three stood open when the editor heard "static, as if badly recorded"
   (C20_NEIGHBOUR_EN L04, 2026-12-24): (1) the voice: the isolation left the video model's hiss 27 to 35 dB under the
   speech in 5 of 12 clips and the compressor of close_mic.py lifted it; (2) the clip's own sound: the no_vocals stem
@@ -343,6 +344,9 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   The meters are split, so none of them chooses: against the takes the shimmer of "clean" is 0.5 points higher and of
   "restore" 1.9 (22 lines, speech_natural.py), HNR 0.4 and 0.7 dB lower, and one restored line was flagged ROUGH. Send both
   in one listening file (the same five lines, A then B) and let the editor's ear pick one chain for the whole ad.
+  C20_OMA_DE, three ways (A tv, B clean, C restore; Maria, Thomas, Sabine, Jonas, Claudia, 2026-12-25): PQ 7.00 / 7.38 /
+  7.68 (isolated 7.28, guide 7.83); the editor's ear took B, clean. Offer the file at the pilot, so no clip is finished
+  twice (L611).
 - The scene's bed (room tone or the place's ambience, then foley) is laid after the treatment, clean and never
   amplified, at the levels below: a bed mixed in before the compressor pumps up into hiss (L351), and a clip without
   one is dead air and reads as a dub (L453). No clip is reviewed dry: finish_wan.sh takes the bed from plan.json
