@@ -160,6 +160,11 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   voice stems, 2026-12-28): sample 108 Hz; 'warm and playful' 94 Hz, 'tender and low' 90 Hz, 'soft and sure' in his own
   clip 78 Hz and 7 LU quieter than his other lines. The woman stayed within 5 percent of her sample (205 Hz) on all her
   lines. Until a clip shows otherwise, leave 'low' and 'soft' out of a man's delivery and name the feeling only.
+- Five more clips made that way, one speaker each (C20_DANCE_EN batch 2, 2026-12-28): every word came once; the lines
+  began 0.4 s before to 0.7 s after the row's 'At <t> ... says' and ended 0.3 to 0.6 s later than planned, because each
+  'pauses briefly' came out at 0.5 to 0.9 s. With 1.2 to 2.8 s planned after the line no word reached the end of its
+  clip. 'Firm and warm' gave the man 97 Hz (sample 108); the younger woman ran 182 and 187 Hz on her spoken lines and
+  283 Hz on the line she laughs through (sample 204). None of the five was refused, the two insult lines included.
 - A row with no face in frame (an insert) absorbs the drift. A reaction row squeezed into a 0.7 s gap is overrun by the
   next line; 1.5 to 2.2 s of silence after the hit lines in Audio 1 gave every hit its row (R21). [L284, L328]
 - Room after a line: rows with 0.6 s and with 1 s after each line lost no word to a cut. After a clip's last line plan

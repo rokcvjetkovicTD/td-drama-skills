@@ -15365,10 +15365,11 @@
    "rule": "A medium shot comes back from HappyWan with the head about ten points higher than the Blender view planned: write the full HEADROOM block in every medium shot too ('the top quarter of the frame shows only the background ... the eyes sit a little above the middle of the frame height'), because 'the top fifth' and 'a third of the frame height' leave the eyes on the 1:1 line; then measure with face_height.py",
    "why": "S32e's walking reveal was planned with the eyes at 35 percent and came back at 21 to 26.5 (median 24.6, 1:1 starts at 21.9); the same person framing with the full block (S26, S27 of the same ad) gave 25 to 30 percent",
    "status": "confirmed",
-   "seen": 4,
+   "seen": 5,
    "ads": [
     "C20_NEIGHBOUR_EN",
-    "C20_GIFTTAG_EN"
+    "C20_GIFTTAG_EN",
+    "C20_OMA_DE"
    ],
    "created": "2026-12-24",
    "evidence": [
@@ -15391,6 +15392,11 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "four kitchen clips with the full HEADROOM block in every medium shot (L07k, L07l, L07m, L07v): eyes at 24.2 to 31 percent from the top in all of them, inside 1:1 without a crop"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE S33 (2026-12-28): SETUP E, a medium shot of the husband, with a short block ('the eyes sit a third of the way down the frame') came back with his eyes at 22 percent, on the top line of the 1:1 crop (21.9), for the 7.6 s of his hit line; the same clip's MCUs with the full block sat at 30 to 40 percent. preflight.py now warns (headroom): a single without a block that names its setup, or with 'a third of the way down' or 'the top fifth'"
     }
    ]
   },
