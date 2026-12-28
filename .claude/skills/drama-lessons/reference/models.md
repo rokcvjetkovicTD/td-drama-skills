@@ -156,6 +156,10 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   each as Audio 1 and Audio 2, the rows' 'At 00.50 James says' as the only timing): the three lines began at 0.25, 3.70
   and 5.14 s against 0.5, 3.4 and 4.9 s planned, every word once, each in the right mouth and the right voice (about
   100 Hz and 214 Hz), the last word 1.3 s before the end.
+- The man's voice came out under his sample when the row asked for a low or soft delivery (C20_DANCE_EN, Praat on the
+  voice stems, 2026-12-28): sample 108 Hz; 'warm and playful' 94 Hz, 'tender and low' 90 Hz, 'soft and sure' in his own
+  clip 78 Hz and 7 LU quieter than his other lines. The woman stayed within 5 percent of her sample (205 Hz) on all her
+  lines. Until a clip shows otherwise, leave 'low' and 'soft' out of a man's delivery and name the feeling only.
 - A row with no face in frame (an insert) absorbs the drift. A reaction row squeezed into a 0.7 s gap is overrun by the
   next line; 1.5 to 2.2 s of silence after the hit lines in Audio 1 gave every hit its row (R21). [L284, L328]
 - Room after a line: rows with 0.6 s and with 1 s after each line lost no word to a cut. After a clip's last line plan
