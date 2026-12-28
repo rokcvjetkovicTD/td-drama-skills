@@ -275,7 +275,13 @@ if os.path.exists(spath):
         line = so["setups"].get(s)
         if not line: W("setup", f"SETUP {s} is used but not defined in {spath}")
         elif line not in P: W("setup", f"SETUP {s}: the FRAMING line differs from shot_spec's; copy it word for word")
-    if so.get("light") and so["light"] not in P: W("setup", "the LIGHT line from shot_spec is missing in LOOK; copy it word for word")
+    # the LIGHT line of each setup the clip uses: the file's own, or the named light of a setup on the place's other side (shot_spec "lights")
+    _lof, _named = so.get("light_of", {}), so.get("lights", {})
+    for _n in sorted({_lof.get(s_) or "" for s_ in _used} or {""}):
+        _line = _named.get(_n) if _n else so.get("light")
+        if _line and _line not in P:
+            W("setup", (f"the LIGHT line '{_n}' from shot_spec (SETUP {', '.join(sorted(s_ for s_ in _used if _lof.get(s_) == _n))}) is missing in LOOK; copy it word for word"
+                        if _n else "the LIGHT line from shot_spec is missing in LOOK; copy it word for word"))
 elif os.path.isdir("blocking"):
     W("setup", f"no {spath}: write blocking/{loc['id']}_setups.json and run shot_spec.py (standing step 4)")
 

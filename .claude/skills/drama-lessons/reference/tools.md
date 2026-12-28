@@ -683,6 +683,12 @@ Rules live in SKILL.md, not here.
 - Which frame of existing footage a new shot opens on: follow the shot frame by frame first (dress, face, sky and table: saturation and Lab a, b; white
   pixels in the caption band). The live video's shot 4 spent its first second in another state (dress saturation 66 falling to 56, a -5.4 rising to -0.5,
   the lead upright, then leaning forward); the caption-free frames of the settled part lay between two sentences (21.2 to 21.6 s) and in one gap at 23.6 s.
+- A place whose two sides are lit differently (C20_DUBAI_DE: the window side in the cold dusk, the faces dim; the room side against a lit gold wall, the
+  face 4 to 6 L brighter than on the window side and lit from the other side): give the setups file a second light, "lights": {"room": {source, side,
+  angle, kelvin, ratio, mood, scope}}, and "light": "room" on every setup that looks at that side; "scope" ("the room side of this place") ends the line
+  in place of 'this place'. shot_spec.py prints one LIGHT line per light with its setups, writes them to the .out.json as "lights" and "light_of", and
+  preflight.py asks each clip for the line of the setups it uses. Measure each side on its own frame: one line for both sides either darkens the bright
+  side or lifts the dim one.
 
 ## head_plan.py: what stands above each head
 - `head_plan.py blocking/<Lxx>_setups.json` draws each framed person's planned head on the still or empty background of every
