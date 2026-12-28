@@ -388,6 +388,11 @@ Rules live in SKILL.md, not here.
   raw/<id>_t<k>_smooth.mp4, else raw/<id>_t<k>.mp4. In a cloud session with torch 2.16 it stopped at "module 'torch.jit'
   has no attribute 'load'": the loader is taken from torch.jit._serialization when the short name is gone (C20_OMA_DE,
   2026-12-25).
+  It cleans ElevenLabs takes too, free, before they become Audio 1 or a voice-over (R16): all lines of one speaker in one
+  file with 0.6 s of silence between them, the untouched takes as the guide, then cut apart again. C20_GIFTTAG_EN, 18 lines
+  on voice_score.py's scale: the two actresses rose from a middle value of 6.7 to 7.35 (eight of nine lines better, a
+  1 s line lost 0.4), the narrator (clean from the start) by about 0.1; every word came through. Whether a guide cleaned
+  this way also makes a better HappyWan voice than one from voice_iso.py is open until the first clip is made with it (L10s).
 - `scripts/voice_swap_mix.py` changes the voices inside a cut that is already mixed and approved. `--edl <list.json> <voice
   stem.wav> <out.wav>` for a cut of intercut.py: the new layer comes from the cut's own list, after the list has given the
   old stem back on the old voices (C20_GIFTTAG_EN evening: 75 dB under it), and a gain that had made up for the old voice is
@@ -655,6 +660,24 @@ Rules live in SKILL.md, not here.
   lines; `speech_look.py out.png raw/x.mp4:0.4:2.2:"raw" takes/y.wav:0:1.5:"take"` shows both as spectrograms. Eight warnings of
   C20_NEIGHBOUR_EN's 13 Christmas clips came down to one real fault this way (S32's swallowed "I'm").
 
+## match_look.py: a clip back on the colours of the frame it opened on, and BT.709
+- ffmpeg decodes an untagged file with BT.601 whatever its size; players show untagged HD with BT.709. A frame pulled from a finished master
+  with plain `ffmpeg -ss ... -frames:v 1 x.png` is therefore cooler and duller than the master is seen (C20_DUBAI_DE, an untagged 1080x1920
+  libx264 master: face L -0.7, Lab b -1.2; table L -1.3, b -2.4; saturation -2). Pull every reference frame of existing footage with
+  `-vf scale=in_color_matrix=bt709:in_range=tv,format=rgb24`, and measure the two sides of a comparison with the same decode. HappyWan clips
+  come tagged bt709. A filter chain that passes through RGB (lut3d, an overlay) goes back to YUV with BT.601 and drops the tag unless told:
+  `scale=out_color_matrix=bt709:out_range=tv` before `format=yuv420p`, and `-colorspace bt709 -color_primaries bt709 -color_trc bt709` on the
+  output; a 480x854 file without the tag is shown with BT.601 by players that go by size. Check with ffprobe stream=color_space.
+- `scripts/match_look.py fit <clip> <the frame it opened on> <out.cube>`, then `apply`: the model's own shift against its opening frame, undone
+  with a 3D LUT fitted on the clip's first frame (free, seconds). C20_DUBAI_DE I3W3_t3: after it the wife's face, her dress, the sky and the table
+  read within one unit of the body's frames on L, a, b and saturation (before: face saturation 49 against 53.5, table b 20.4 against 24.5).
+  `stats` prints the same measures for any pictures or video seconds, with --regions for a shot's own areas. It moves colour, never a shape:
+  another pose, a bigger expression or a wrong light direction is a new clip.
+- A sentence the new take of a shot slurs and its earlier take spoke well (same guide, same voice): lay the earlier take's own sound of that
+  sentence under the new mouth, in the raw sound, cut in the pause before it (0.1 s crossfade), shifted by the lag of the two speech envelopes
+  (here -15 ms, correlation 0.89), then finish the clip from that raw. Judge the words on a transcription of the whole clip: a window of one
+  short sentence flipped between 'Liegt ... Genen' and 'Legt ... Gehen' with the hint it was given, for the good take too.
+
 ## shot_spec.py: the LIGHT line of a place that already exists on film
 - `light.mood` (2026-12-28) puts the level in our own words in place of the three steps the ratio gives ('bright and soft, high key' up to 2.5:1,
   'contrasty and dramatic', 'low key with deep shadows'). Measure it on a frame of the footage the new shots must sit beside: the lead's face
@@ -665,6 +688,12 @@ Rules live in SKILL.md, not here.
 - Which frame of existing footage a new shot opens on: follow the shot frame by frame first (dress, face, sky and table: saturation and Lab a, b; white
   pixels in the caption band). The live video's shot 4 spent its first second in another state (dress saturation 66 falling to 56, a -5.4 rising to -0.5,
   the lead upright, then leaning forward); the caption-free frames of the settled part lay between two sentences (21.2 to 21.6 s) and in one gap at 23.6 s.
+- A place whose two sides are lit differently (C20_DUBAI_DE: the window side in the cold dusk, the faces dim; the room side against a lit gold wall, the
+  face 4 to 6 L brighter than on the window side and lit from the other side): give the setups file a second light, "lights": {"room": {source, side,
+  angle, kelvin, ratio, mood, scope}}, and "light": "room" on every setup that looks at that side; "scope" ("the room side of this place") ends the line
+  in place of 'this place'. shot_spec.py prints one LIGHT line per light with its setups, writes them to the .out.json as "lights" and "light_of", and
+  preflight.py asks each clip for the line of the setups it uses. Measure each side on its own frame: one line for both sides either darkens the bright
+  side or lifts the dim one.
 
 ## head_plan.py: what stands above each head
 - `head_plan.py blocking/<Lxx>_setups.json` draws each framed person's planned head on the still or empty background of every

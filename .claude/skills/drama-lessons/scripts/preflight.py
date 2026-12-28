@@ -264,7 +264,9 @@ for i, (a, b, t) in enumerate(rows):
 # evening) has blocking/<Lxx>a_setups.out.json and blocking/<Lxx>b_setups.out.json; use the one that defines every SETUP
 # of this clip (the clip's own id first), else blocking/<Lxx>_setups.out.json (C20_GIFTTAG_EN L04a and L04b)
 _used = set(re.findall(r"\bSETUP ([A-Z])\b", sb))
-_cands = [f"blocking/{loc['id']}_setups.out.json", f"blocking/{cid}_setups.out.json"] + sorted(glob.glob(f"blocking/{loc['id']}*_setups.out.json"))
+# the clip's own file, then the file of the staging its plan entry names (plan.json locations[].clips[].staging: C20_OMA_DE S40, the hall
+# 'L07m' listed under L07, took L07's SETUP A, a two-shot on the street, and its LIGHT line), then the location's
+_cands = [f"blocking/{cid}_setups.out.json"] + ([f"blocking/{clip['staging']}_setups.out.json"] if clip.get("staging") else []) + [f"blocking/{loc['id']}_setups.out.json"] + sorted(glob.glob(f"blocking/{loc['id']}*_setups.out.json"))
 _have = [c for c in dict.fromkeys(_cands) if os.path.exists(c)]
 spath = next((c for c in _have if _used <= set(json.load(open(c, encoding="utf-8")).get("setups", {}))), _have[0] if _have else _cands[0])
 if os.path.exists(spath):
@@ -275,7 +277,13 @@ if os.path.exists(spath):
         line = so["setups"].get(s)
         if not line: W("setup", f"SETUP {s} is used but not defined in {spath}")
         elif line not in P: W("setup", f"SETUP {s}: the FRAMING line differs from shot_spec's; copy it word for word")
-    if so.get("light") and so["light"] not in P: W("setup", "the LIGHT line from shot_spec is missing in LOOK; copy it word for word")
+    # the LIGHT line of each setup the clip uses: the file's own, or the named light of a setup on the place's other side (shot_spec "lights")
+    _lof, _named = so.get("light_of", {}), so.get("lights", {})
+    for _n in sorted({_lof.get(s_) or "" for s_ in _used} or {""}):
+        _line = _named.get(_n) if _n else so.get("light")
+        if _line and _line not in P:
+            W("setup", (f"the LIGHT line '{_n}' from shot_spec (SETUP {', '.join(sorted(s_ for s_ in _used if _lof.get(s_) == _n))}) is missing in LOOK; copy it word for word"
+                        if _n else "the LIGHT line from shot_spec is missing in LOOK; copy it word for word"))
 elif os.path.isdir("blocking"):
     W("setup", f"no {spath}: write blocking/{loc['id']}_setups.json and run shot_spec.py (standing step 4)")
 

@@ -204,6 +204,17 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   one): the new intro follows the sheet. Its pace and camera numbers are the measure when the brief's seconds and our
   look disagree: ask the editor which of the two the intros follow before any prompt.
 
+- Joining a new intro to the unchanged body (C20_DANCE_EN, 2026-12-28; scripts/examples/intro_join_example.py): measure
+  on the finished ad, never guess: (1) the body's first frame and the join's device frame by frame (there a white glare:
+  mean brightness 72, 86, 124, 160, 193, 227 on the intro's last frames, the body's first six frames carry the fading
+  half); (2) the caption style, by rendering one of the body's own captions in candidate fonts and sizes until the
+  white pixels' boxes agree to the pixel (there Liberation Sans Bold, the Arial look, size 24, outline 2, bottom line
+  at MarginV 250 of 854); (3) the loudness of the body's first minute (-16.6 LUFS), which the intro takes. The body's
+  picture and sound are taken from its first frame and sample to the end and never treated; one encode of the whole
+  film. Prove it before the editor sees it: the body's sound against the finished ad (correlation 1.0000, level within
+  0.05 dB) and three frames (PSNR about 47 dB at CRF 17); the join's glare frames show up in flash_check.py as three
+  one-frame shots, as they do in the finished ad.
+
 ## 6. Coverage and continuity
 - About 40 s of dialogue or more in a location: at least four setups besides inserts (the master, one close setup per
   speaker, and a CU for the peak line or an over-the-shoulder reverse). Tighten as tension rises; go back to the

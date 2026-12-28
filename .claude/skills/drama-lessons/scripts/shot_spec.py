@@ -20,6 +20,9 @@ Optional: "arc": problem | turn | result (colour arc, craft.md section 4); light
 rembrandt | split | rim | under (replaces the angle wording; butterfly for the after reveal).
 light.mood: the level in plain words, in place of the three steps the ratio gives (bright and soft, high key | contrasty and dramatic |
 low key with deep shadows): for a place whose light is given by existing footage, measured on a frame of it.
+"lights": {"room": {...}} with "light": "room" on a setup: a second light for the setups that look at the other side of the place (a window
+side in the cold dusk, a room side in warm lamp light), each measured on its own frame; light.scope names what it covers ("this side of
+the room") in the line's last words. The setups without "light" keep the file's "light". preflight.py asks each clip for the line of its setups.
 people: "standing" or "sitting". time: morning | day | noon | evening | night. light.side: left | right (from the
 camera); light.angle: degrees between the camera axis and the key light (0 near the lens, 45 Rembrandt, 90 side).
 Per setup: size (WS | MWS | MS | MCU | CU | INSERT), frames (people in frame), optional speaker (default: the first
@@ -102,7 +105,7 @@ def light_line(L, time, style=""):
     if time == "night" and k >= 5000: W(f"light: {k} K at night; a night interior is lit by warm practical lamps (2700 to 3200 K)")
     where = "" if pat in ("butterfly", "under") else " behind them" if pat == "rim" else f" at camera {side}"
     return (f"LIGHT: one light source, {src}{where}, {angw}, {k}K {kname(k)}, key-to-fill about {r:g}:1, {mood}; "
-            f"the same light in every shot of this place.")
+            f"the same light in every shot of {str(L.get('scope') or 'this place').strip()}.")
 
 
 def faces(st, P, speaker, size_h):
@@ -126,6 +129,14 @@ def main():
     ARC[0] = D.get("arc")
     if ARC[0] not in (None, "problem", "turn", "result"): W(f"arc '{ARC[0]}' unknown (problem, turn, result)")
     out = {"location": loc, "setups": {}, "sizes": {}, "light": light_line(D.get("light"), time, str(D.get("style", ""))), "sides": {}}
+    # a place lit differently on its two sides: named lights, and which setup takes which (C20_DUBAI_DE: window side and room side)
+    named = {n: light_line(L2, time, str(D.get("style", ""))) for n, L2 in (D.get("lights") or {}).items()}
+    light_of = {}
+    for k_, st_ in D.get("setups", {}).items():
+        if st_.get("light"):
+            if st_["light"] in named: light_of[k_] = st_["light"]
+            else: W(f"SETUP {k_}: light '{st_['light']}' is not in \"lights\" ({', '.join(named) or 'none given'}); the setup keeps the file's light")
+    if named: out["lights"], out["light_of"] = named, light_of
     rows, sbs, sides = [], {}, {}
     for k, st in D.get("setups", {}).items():
         size = st.get("size", "MS").upper()
@@ -253,7 +264,9 @@ def main():
     print("\n".join(rows))
     print("\nCopy into FRAMING (after the template sentence), word for word, in every clip of this location:")
     print("\n".join(out["setups"].values()))
-    if out["light"]: print("\nCopy into LOOK:\n" + out["light"])
+    if out["light"]: print("\nCopy into LOOK" + (" (every setup without its own light)" if out.get("lights") else "") + ":\n" + out["light"])
+    for n_, line_ in out.get("lights", {}).items():
+        print(f"\nCopy into LOOK of the clips in SETUP {', '.join(k_ for k_, v_ in out['light_of'].items() if v_ == n_) or '(no setup names it)'} (light '{n_}'):\n" + line_)
     if sb:
         print("\nPicture in assets/shot_builder.html (picture only, never its prompt):")
         for k, o in sbs.items(): print(f"SETUP {k}: window.__sb.set({json.dumps(o)})")
