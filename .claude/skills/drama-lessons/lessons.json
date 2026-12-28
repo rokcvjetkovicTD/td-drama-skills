@@ -1,5 +1,5 @@
 {
- "next_id": 627,
+ "next_id": 629,
  "lessons": [
   {
    "id": 1,
@@ -15241,7 +15241,7 @@
    "rule": "Before a still with people is approved, and before a clip is ordered on an empty background, look enlarged at what sits exactly behind and above each head: a thing of the background that touches the hair is read as worn (a tree's red bow became a hair bow, lights a tiara, a lit branch antlers, a porch roof a hat). An empty background shows it only with the planned head drawn on it: head_plan.py, also on the sheets of ref_crops.py and scene_check.py pre. Move the crop, the person or the thing in the set first; on a finished still take it out with a local fix that copies the same background next to it, and check the hair line enlarged.",
    "why": "The viewer reads the outline of the head as one shape; the fault is invisible in the thumbnail and would go into every clip that takes the still as its reference.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -15256,6 +15256,11 @@
      "date": "2026-12-24",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "S35 (Christmas Eve): the background had been made as an empty crop with a lit young tree in its middle; the clip came back with two lit branches right above Emma's hair in three shots, like antlers; S37's empty background had a porch roof at the same place and was moved sideways before the order, free"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S35 v2, 2026-12-28: same shot ordered again with the background crop moved until only a dark house stood behind her hair: no antlers, right on the first try, face, light and clothes as in v1"
     }
    ],
    "history": [
@@ -15360,10 +15365,11 @@
    "rule": "A medium shot comes back from HappyWan with the head about ten points higher than the Blender view planned: write the full HEADROOM block in every medium shot too ('the top quarter of the frame shows only the background ... the eyes sit a little above the middle of the frame height'), because 'the top fifth' and 'a third of the frame height' leave the eyes on the 1:1 line; then measure with face_height.py",
    "why": "S32e's walking reveal was planned with the eyes at 35 percent and came back at 21 to 26.5 (median 24.6, 1:1 starts at 21.9); the same person framing with the full block (S26, S27 of the same ad) gave 25 to 30 percent",
    "status": "confirmed",
-   "seen": 4,
+   "seen": 5,
    "ads": [
     "C20_NEIGHBOUR_EN",
-    "C20_GIFTTAG_EN"
+    "C20_GIFTTAG_EN",
+    "C20_OMA_DE"
    ],
    "created": "2026-12-24",
    "evidence": [
@@ -15386,6 +15392,11 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "four kitchen clips with the full HEADROOM block in every medium shot (L07k, L07l, L07m, L07v): eyes at 24.2 to 31 percent from the top in all of them, inside 1:1 without a crop"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE S33 (2026-12-28): SETUP E, a medium shot of the husband, with a short block ('the eyes sit a third of the way down the frame') came back with his eyes at 22 percent, on the top line of the 1:1 crop (21.9), for the 7.6 s of his hit line; the same clip's MCUs with the full block sat at 30 to 40 percent. preflight.py now warns (headroom): a single without a block that names its setup, or with 'a third of the way down' or 'the top fifth'"
     }
    ]
   },
@@ -16106,6 +16117,49 @@
   },
   {
    "id": 626,
+   "stage": "voices",
+   "rule": "Without ElevenLabs (L610) the ad's voice chain is local: the voice stem of the clip (Demucs htdemucs, two stems), then clean_voice.py --file with the speaker's own voice sample as the tone reference, then the clip's own room sound laid back under it low-passed at 700 Hz and 6 dB down, voice to -16 LUFS. Send the editor the same scene as made and cleaned, at one loudness, and let the ear choose once for the whole ad.",
+   "why": "The model's own sound sits only about 27 dB under the speech, and our rule is a studio voice with no hiss between the words; the cleaned voice also takes a bed, which the scene needs beside a body that is full of music and room sound.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DANCE_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN 2026-12-28: lines 1 to 5 sent three times as A (as made) and B (cleaned): hiss in the pauses -42, -30 and -36 dB against the speech before, -66, -49 and -72 dB after, lag 0.0 ms. The editor: 'Zvok B, nadaljuj'."
+    }
+   ]
+  },
+  {
+   "id": 627,
+   "stage": "prompts",
+   "rule": "Plan a single's head with its middle at 35 to 65 percent of the frame width and say it in the prompt: 'stands in the middle of the frame, her whole face and all of her hair on both sides of it inside the frame from the first frame to the last, a strip of the wall visible beside her hair'. Never 'stands screen-right' in a single: the person lands at least that far out, a hand-over leans her further, and the side of the frame cuts the face. head_plan.py, ref_crops.py and scene_check.py pre warn before the order, scene_check.py clip (face_height.py) after it.",
+   "why": "The eyeline already says which side the partner is on; the position at the edge adds nothing and costs a cheek, and in a 1:1 or 4:5 crop nothing can bring it back",
+   "status": "candidate",
+   "seen": 2,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S37 v1, 2026-12-28: head planned at 57 to 101 percent of the width, 13 to 33 percent of her face outside for the whole 4 s; every other single of the scene 0. Free mitigation: cut on the moving gift box before the worst frames. New take prepared with her in the middle and the background crop moved sideways"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S37y, 2026-12-28 (editor: 'Naroči Emmin kader'): the same shot ordered again with 'stands in the middle of the frame, her whole face and all of her hair on both sides inside the frame': right on the first try, face 0 percent outside, middle at 43 to 54 percent of the width"
+    }
+   ]
+  },
+  {
+   "id": 628,
    "stage": "tools",
    "rule": "Decode every frame taken from finished footage with BT.709 (ffmpeg -vf scale=in_color_matrix=bt709:in_range=tv,format=rgb24) before it becomes a reference or a measurement, and keep BT.709 through every filter chain and in the output's tags: plain ffmpeg reads an untagged file with BT.601, players read untagged HD with BT.709, and a clip made from the wrong decode sits cooler and duller beside the footage. After the clip, undo the model's own shift against its opening frame with match_look.py (a LUT fitted on the first frame).",
    "why": "The difference is one or two units of Lab and two points of saturation: too small to see on one frame, enough for the editor to feel that a new shot does not belong to the old footage, and no check of words, faces or framing shows it.",

@@ -40,6 +40,8 @@ Checks, each from a failure we already paid for:
   look     the first clip of the ad (the pilot): plan.json "look" with a thesis, three to five rules and one break (R46)
   tone     the speaker's guide takes against the other voices' (voice_tone.py): a dark take gives a muffled clip
   level    Audio 1 quieter than -17.5 LUFS: the quieter the guide, the poorer the voice HappyWan gives back
+  headroom a single of a person (medium shot, medium close-up, close-up) without a HEADROOM block that names its setup, or
+           with 'a third of the way down' / 'the top fifth': the eyes come back on the top line of the 1:1 crop (L592)
   voice    a guide line whose voice breaks twice within 0.35 s (take_breaks.py): the model copies the skip; single places
            are printed as LISTEN, for the message in which the editor gets the guide audio
 Prints WARN lines with the fix; 'PREFLIGHT OK' when nothing is found. Fix every WARN or say why it stays."""
@@ -306,6 +308,27 @@ for (a1, b1, t1), (a2, b2, t2) in zip(rows, rows[1:]):
 used_setups = [m.group(1) for m in (re.search(r"\bSETUP ([A-Z])\b", t) for a, b, t in rows) if m]
 if clip.get("duration", 0) >= 20 and used_setups and len(set(used_setups)) <= 2:
     W("rhythm", f"a {clip.get('duration')} s clip with only {len(set(used_setups))} setup(s) ({', '.join(sorted(set(used_setups)))}) is ping-pong; add the master, a CU for the peak line or a reverse two-shot")
+
+# ---- headroom: every single of a person carries the full HEADROOM block (L592) ---------------------------------------
+# HappyWan frames a single about ten points higher than planned. C20_OMA_DE S33: a medium shot whose block said 'the eyes sit a
+# third of the way down the frame' came back with the eyes at 22 percent, on the top line of the 1:1 crop (21.9), for the 7.6 s
+# of a hit line. The words that work: 'the top quarter of the frame shows only the background', 'the eyes sit a little above
+# the middle of the frame height' or 'two fifths of the way down the frame'. Measure the clip with face_height.py.
+_hr = " ".join(m.group(0) for m in re.finditer(r"^HEADROOM:.*$", P, re.M))
+def _single_of(x):   # the SETUP line may stand on its own line or inside the FRAMING paragraph
+    m = re.search(rf"\bSETUP {x}: ((?:medium shot|medium close-up|close-up) of ([A-Z][a-z]+))\b(?! and )", P)
+    return m.group(2) if m else None
+_singles = [x for x in sorted(set(used_setups)) if _single_of(x)]
+if _singles and not _hr:
+    W("headroom", f"SETUP {', '.join(_singles)}: a single of a person and no HEADROOM block; write the full block for each (L592), or the head comes back about ten points high and the eyes sit on the 1:1 line")
+elif _singles:
+    _named = set(re.findall(r"\bSETUP ([A-Z])\b", _hr))
+    for x in _singles:
+        if _named and x not in _named:
+            W("headroom", f"SETUP {x} is a single of {_single_of(x)} and the HEADROOM block does not name it; name every single there (L592)")
+    for bad in re.findall(r"a third of the (?:way down|frame height)|the top fifth|upper third of the frame", _hr):
+        W("headroom", f"HEADROOM says '{bad}': HappyWan then puts the eyes on the top line of the 1:1 crop (L592, C20_OMA_DE S33); "
+                      "write 'the eyes sit a little above the middle of the frame height' or 'two fifths of the way down the frame'")
 
 # ---- performance: heightened, real emotion at the hits (reference/craft.md section 5) -------------------
 perf = (P.split("PERFORMANCE:")[1].split("STORYBOARD")[0] if "PERFORMANCE:" in P else "") + sb

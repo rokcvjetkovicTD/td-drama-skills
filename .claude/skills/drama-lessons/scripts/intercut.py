@@ -26,6 +26,8 @@ Captions and faces: every caption is compared with the faces of the uncaptioned 
 captions by itself (its own height, else the first of 1350, 1420, 1490 that lies under the chin; "cap_y" on a shot wins); without it a WARN caption names the shot and
 the height it needs. A mouth that stays covered even at 1490 (the bottom of the 1:1 zone) is a framing fault: lift the face with "zoom" and a minus "dy".
 "lufs": -16 brings the whole mix to that loudness (limiter at -2 dB).
+"captions": false beside "shots": no caption file is read and none is burned (a cut whose captions are made elsewhere, such as new
+intros for a body with its own caption style, or a rough cut of clips that are not finished yet).
 "layers": [{"file", "at": scene second, "in", "out", "db" or "env": [[scene second, dB], ...], "fade_in", "fade_out", "lp", "hp",
 "loop": seconds, "room": seconds of a dark tail (the next room), "music": true}] lays sounds and music (stems: <out>_fx.wav, _music.wav).
 
@@ -158,8 +160,9 @@ k = int(.02 * SR); mix[:k] *= np.linspace(0, 1, k)[:, None]; mix[-k:] *= np.lins
 sf.write(f"tmp/{NAME}_mix.wav", mix.astype(np.float32), SR); sf.write(f"tmp/{NAME}_voice.wav", voice.astype(np.float32), SR)
 # captions: the rows of the clips whose words are laid, on the scene's clock
 ts = lambda x: sum(float(p) * m for p, m in zip(x.split(":"), (3600, 60, 1))); st = lambda x: f"{int(x // 3600)}:{int(x % 3600 // 60):02d}:{x % 60:05.2f}"
+NOCAP = E.get("captions") is False      # a cut whose captions are made elsewhere (new intros for a body with its own caption style), or a rough cut of unfinished clips
 rows, head = [], None
-for c, a, b, at in laid:
+for c, a, b, at in ([] if NOCAP else laid):
     s = open(f"tmp/{c}_tv.ass", encoding="utf-8").read(); head = head or s[:s.index("Dialogue:")]
     for m in re.finditer(r"^Dialogue: 0,([^,]+),([^,]+),(.*)$", s, re.M):
         u, w = ts(m[1]), ts(m[2])
@@ -202,7 +205,7 @@ def cap_fit(rows, auto):
         worst, x = max(L)
         if worst > 1490: print(f"WARN caption  {x:.2f} s, shot {k + 1}: the caption covers the mouth even at the bottom of the 1:1 zone: lift the face (zoom and a minus dy)")
         elif not auto: print(f'WARN caption  {x:.2f} s, shot {k + 1}: the caption lies on the face: set "cap_y": {y} on that shot, or "cap_auto": true')
-cap_fit(rows, E.get("cap_auto"))
+if not NOCAP: cap_fit(rows, E.get("cap_auto"))
 def cap_words(rows):
     """each row against the laid voice: a row that comes up before its words (whisper stretches a first word over the silence or the breath
     before it), and sound in the voice track where no row speaks (steps that the isolation kept, a laugh, a missing row)"""
@@ -222,12 +225,12 @@ def cap_words(rows):
     for a, b in runs(free, 1.0):
         k = free[int(a * 100):int(b * 100)]; top = lev[int(a * 100):int(b * 100)][k].max()
         if k.sum() >= 12: print(f"WARN voice track  {a:.2f}-{b:.2f} s: {k.sum() / 100:.1f} s of sound where no caption speaks, up to {top:+.0f} dB to the voice: steps or a thud the isolation kept (narrow that shot's \"voice\", its own sound has them), a breath, a laugh, or a missing row")
-cap_words(rows)
+if not NOCAP: cap_words(rows)
 rows = [r[:3] for r in rows]
 for q, r in zip(rows, rows[1:]): q[1] = min(q[1], r[0] - .02)
-open(f"tmp/{NAME}_captions.ass", "w", encoding="utf-8").write(head + "\n".join(f"Dialogue: 0,{st(max(0, a))},{st(min(b, TOT / FPS))},{x}" for a, b, x in rows) + "\n")
+if not NOCAP: open(f"tmp/{NAME}_captions.ass", "w", encoding="utf-8").write(head + "\n".join(f"Dialogue: 0,{st(max(0, a))},{st(min(b, TOT / FPS))},{x}" for a, b, x in rows) + "\n")
 G = (E["lufs"] - lufs(f"tmp/{NAME}_mix.wav")) if E.get("lufs") else 0
-run("-i", f"tmp/{NAME}_pic.mp4", "-i", f"tmp/{NAME}_mix.wav", "-vf", f"ass=tmp/{NAME}_captions.ass:fontsdir={FD}", "-map", "0:v", "-map", "1:a", "-r", str(FPS), "-c:v", "libx264", "-crf", "17", "-preset", "medium",
+run("-i", f"tmp/{NAME}_pic.mp4", "-i", f"tmp/{NAME}_mix.wav", *([] if NOCAP else ["-vf", f"ass=tmp/{NAME}_captions.ass:fontsdir={FD}"]), "-map", "0:v", "-map", "1:a", "-r", str(FPS), "-c:v", "libx264", "-crf", "17", "-preset", "medium",
     "-pix_fmt", "yuv420p", "-af", f"volume={G:.2f}dB,alimiter=limit=0.8:level=false", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", OUT)
 json.dump([{**{k: s.get(k) for k in ("clip", "pic", "in", "out") if k in s}, "t0": round(s["at"] / FPS, 3), "t1": round((s["at"] + s["n"]) / FPS, 3), "note": s.get("note", "")} for s in S], open(OUT[:-4] + "_list.json", "w"), indent=1, ensure_ascii=False)
 for s in S: print(f"{s['at'] / FPS:7.2f} {s['n'] / FPS:5.2f} s  {s.get('clip') or os.path.basename(s['pic'])} {s['fa'] / FPS:6.2f}-{s['fb'] / FPS:6.2f}  {s.get('note', '')}")

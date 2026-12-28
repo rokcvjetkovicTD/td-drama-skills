@@ -238,6 +238,7 @@ def pre(cid):
         from PIL import Image, ImageDraw
         import head_plan
         D, C = head_plan.load(loc); tiles = []
+        for x in (head_plan.edges(D, C, [q[0] for q in pairs]) if D else []): W("setup", re.sub(r"^WARN SETUP", "SETUP", x))
         for s, v, st_ in pairs:
             for f, lab in ((v, f"{s} view"), (st_, f"{s} still, the planned head on it")):
                 im = Image.open(f).convert("RGB").resize((270, 480)) if f else Image.new("RGB", (270, 480))
@@ -329,6 +330,9 @@ def clip(cid, raw, final=None):
         W("speech", f"{cid}: speech_natural.py says LISTEN: play the flagged lines to the editor beside their takes")
     # a person in a shot who should not be there (L485; C20_GIFTTAG_EN L06d: the husband behind the wife while she looks at him beside the lens)
     r = subprocess.run([sys.executable, os.path.join(HERE, "people_check.py"), cid, raw], capture_output=True, text=True)
+    fh = subprocess.run([sys.executable, os.path.join(HERE, "face_height.py"), raw], capture_output=True, text=True)
+    for x in fh.stdout.splitlines():
+        if x.startswith("WARN side"): W("side", re.sub(r"^WARN side\s+", "", x))
     pp = [x for x in r.stdout.splitlines() if x.startswith("WARN people")]
     for x in pp: W("people", re.sub(r"^WARN people\s+", "", x))
     if not pp: print((r.stdout.strip().splitlines() or [""])[-1] if r.returncode == 0 and r.stdout.strip() else f"{cid}: people_check.py did not run through ({(r.stderr.strip().splitlines() or ['no output'])[-1][:120]}): count the people in every shot by eye")
