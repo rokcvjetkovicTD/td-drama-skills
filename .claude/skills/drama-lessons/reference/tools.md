@@ -953,6 +953,22 @@ Rules live in SKILL.md, not here.
   _TV clips), each out frame-exact from asm_starts; a first master ran 0.3 s long [L300, L377]
 - When a cut is frozen or a clip approved, copy tmp/<clip>_TV.mp4 trimmed like the clip to clips_clean/<clip>.mp4 and
   keep its .ass: the recipe needs them, and a re-finish overwrites the _TV file [L390]
+- The calls as they answer (C20_DANCE_EN, 2026-12-28, an AICC chat in the cloud): `POST /api/aicc/call` with
+  `{"tool": "td_task", "args": {...}}` answers JSON; with td_upload_link (the whole payload as a file, about 100 KB for
+  121 shots) it answers plain text that holds the PUT address in quotes; the PUT of the film answers JSON with "video",
+  "drive" and the "pictures" address; the strip PUT answers how many pictures it took. td_upload_link takes
+  `pictureCheck` there too: {"looked": [every id of td_task.preSubmit.look], "findings": []}, after a look at a frame of
+  every shot (the strip's frames at 216x384 are enough to look at). Then td_edit_file and td_edit through the connector,
+  and td_aicc_length with the film's seconds.
+- An intros-only iteration (new intros in front of a finished ad's body): the shot list still runs to the end of the
+  film. The body's shots: find its cuts (isolated spikes of the frame difference, thr 12 and 2.2 times the neighbours,
+  plus the cuts noted by eye), and give each generation of the finished ad its span by laying the quoted lines of its
+  prompt (the sidecar json: body.input.prompt) against the film's word times; a raw clip at hand confirms it by picture
+  only where the edit did not punch in (correlation 0.96 and more; a punched-in shot reads 0.6 to 0.8 against its own
+  raw). First shot of each generation: its prompt (3000 characters), model, settings with the old task and request id;
+  every body shot's "what" starts "[edit: unchanged shot of the finished ad ...]". The recipe: one clean master of the
+  intro (no captions, the join's glare in it, its mix as its sound) cut into its shots, the finished ad's own Drive
+  file from the body's first second as one shot, and the intro's .ass (C20_DANCE_EN video 17: accepted).
 
 - Before a final goes out, `scripts/repeat_check.py <video>` (30 s for 9 min) lists footage shown twice, frozen and
   black frames. On C20 v38 it named every replayed scene shot the CC reviewer had listed, at the same times; v39 came
