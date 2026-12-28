@@ -77,8 +77,8 @@ what depends on the model: its call, its limits, how it behaves and what it cost
 - Without a sample the model invents the speaker's voice, age and accent; the cast voice in Audio 1 then drives only
   words, timing and emotion, and a sample cut from such a clip carries the invented voice into every later clip. With
   the cast voice's sample from the first shot, the accent came out as cast. [L428, L407]
-- A voice-over line in Audio 1 is lip-synced onto the person in frame, whatever the prompt says: voice-over goes in a
-  silent clip or a row with the mouth hidden, and the take is laid in the edit (process.md 8, overrides.md O21). [L369]
+- A voice-over line in Audio 1 was lip-synced onto the person in frame, whatever the prompt said. Voice-over is made
+  as its own voice clip and laid under silent pictures (process.md 7, Voice chain; L641). [L369]
 - A numeral in the quoted line is read in the sentence's language ("Coffee 2.0" became "Coffee zwei Punkt null" though
   the take said "two point oh"): the quote is written as spoken (craft.md 6), and the name is checked by its sound,
   because the speech check reads both as "2.0" (product_and_policy.md 3). [L405, L398]
