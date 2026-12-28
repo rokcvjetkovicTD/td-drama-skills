@@ -175,6 +175,15 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   'pauses briefly' came out at 0.5 to 0.9 s. With 1.2 to 2.8 s planned after the line no word reached the end of its
   clip. 'Firm and warm' gave the man 97 Hz (sample 108); the younger woman ran 182 and 187 Hz on her spoken lines and
   283 Hz on the line she laughs through (sample 204). None of the five was refused, the two insult lines included.
+- Four clips made without Audio 1 in one wave (C20_DUBAI_DE R1, 2026-12-28; each line quoted once in its row at 'At mm.ss' with the delivery
+  right before the quote, 'about two and a half words a second' in DIALOGUE, the speaker's sample from the finished ad as the only audio): every
+  first line began from 0.06 s before to 0.8 s after its written time; a second line after a written listening pause began 2.1 s late (written
+  4.6, spoken 6.7 s; the tail shrank to 0.9 s), so give a clip with a second line a second more and write that line earlier; the pace was 2.8 to
+  4.1 words a second, the shortest line the fastest, never the 2.5 asked for; one word ending was swallowed ('weinen' heard as 'Wein' by three
+  recognisers, its nasal 0.10 s against 0.16 s in a clean reading); 'says through his teeth, cold and cutting' gave a hissed voice a fifth under
+  the man's sample (about 89 Hz against 106, HNR 3.9 dB). Against the pooled lines of the same speaker in the finished ad the voices read 0.79 to
+  0.85 (clips of the same speakers made with takes 0.75 to 0.83; that speaker's own lines 0.90, the other woman 0.82). Two clips of one speaker
+  from the same sample read 0.85 to each other but 0.70 to 0.75 to her clip made with a take: one route per character in an ad.
 - The same clip made both ways (test T19, C20_DUBAI_DE I3W2, 9 s, one speaker, two short lines, 2026-12-28): with the take as Audio 1 and the
   body's voice sample as Audio 2 the lines began 0.3 and 1.6 s late and ran x0.95 and x0.85 of the take; with the lines only in the prompt (cue lines
   with times, the rows without the words) and the sample as the only audio they began 2.1 and 2.4 s late and ran x0.75 and x0.46 (four words in 0.6 s),
