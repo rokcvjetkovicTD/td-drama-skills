@@ -2,7 +2,8 @@
 """The sounds a person makes beside the words: a gasp, a sob, a sigh, a laugh, the breath before a line. HappyWan makes them together
 with the face, so they are the clip's own and in sync to the frame; a cut that takes only the words from the voice track loses them.
 
-    python3 breaths.py <edl.json> [<edl.json> ...]                               every such sound inside a shot that nothing lays (about 10 s a list)
+    python3 breaths.py <edl.json> [<edl.json> ...]                               every such sound inside a shot that nothing lays, and every line that
+                                                                                 the list cuts inside a word (about 10 s a list)
     python3 breaths.py <edl.json> --into <mix.wav> <voice.wav> <new mix.wav>      lays the list's "breath" ranges into a finished mix (and
                                                                                  <new mix>_voice.wav): nothing else in the mix changes
 
@@ -17,6 +18,9 @@ them), at its clip's own time. LU = its loudest 200 ms beside the words of the s
 A range may run on past the end of its shot (a sigh that dies over the next picture). Usual: a sob or gasp that carries the shot -3 to -6, an
 audible breath -7 to -12, the breath before a line as HappyWan made it (about -14). Stays out: a breath under another person's words, the
 end of a word whose start was cut away, a far figure in a wide shot, a planned silence.
+WARN word cut (editor 2026-12-28, 'pri 6:22 ne izgovori "8 weeks" do konca'): a laid range that ends inside a consonant. The end had been set at the
+end of the word as the transcript gave it, 15.20; the s of 'weeks' ran to 15.31, and the words check had passed the line five times, because the
+recogniser writes 'weeks' from 'week-'. The end of a range is where the SOUND ends plus 40 ms, never the end of the word in a transcript.
 A sound is taken for the person's when both the stem and the finished voice hold it (paper, steps and cups stay in the stem but not in the voice)."""
 import json, os, subprocess, sys
 import numpy as np
@@ -66,6 +70,27 @@ def left_out(S, laid, skip=(), files={}):
             while j < len(on) and on[j] and not cov((j + .5) * h): j += 1                                  # where it really ends, also past the cut
             out.append((t0 + x - a, t0 + j * h - a, c, x, j * h, l))
     return out
+def cut_off(laid, files={}, soft=()):
+    """[(scene second, clip, edge of the range, where the sound really ends or began, dB beside the words, "end" or "start")] of the laid ranges with an edge inside a word"""
+    from scipy.signal import butter, sosfiltfilt
+    out, h = [], SR // 100; hp = butter(4, 3000, "high", fs=SR, output="sos")
+    for k, (c, a, b, t) in enumerate(laid):
+        f = files.get(c) or f"clips/{c}.mp4"; cap = f"tmp/{c}_tv.ass"
+        if not os.path.exists(f) or (os.path.exists(cap) and "Dialogue:" not in open(cap, encoding="utf-8").read()) or (c not in files and not os.path.exists(cap)): continue      # a clip without words: steps, a room
+        if ("edge", f) not in C:
+            x = pcm(f).mean(1); n = len(x) // h; lv = lambda y: 20 * np.log10(np.sqrt((y[:n * h].reshape(n, h) ** 2).mean(1)) + 1e-9); e = lv(x); C["edge", f] = (e, lv(sosfiltfilt(hp, x)), np.percentile(e[e > -40], 80) if (e > -40).any() else -15)
+        e, g, ref = C["edge", f]; on = (e > ref - 36) | (g > ref - 40)
+        same = lambda x: any(i != k and q[0] == c and q[1] - .02 <= x <= q[2] + .02 and abs((q[3] - q[1]) - (t - a)) < .02 for i, q in enumerate(laid))      # the list goes on with the same words
+        for edge, step in ((b, 1), (a, -1)):
+            i = int(round(edge * 100)); near, far = (on[max(0, i - 2):i], on[i:i + 2]) if step > 0 else (on[i:i + 2], on[max(0, i - 2):i])
+            if not near.any() or not far.any() or same(edge + .03 * step) or (step > 0 and (c, round(b, 3)) in soft): continue
+            j = i
+            while (j < len(on) and on[j:j + 3].any()) if step > 0 else (j > 0 and on[max(0, j - 3):j].any()): j += step
+            u, w = sorted((i, j)); top, high = (e[u:w].max(), g[u:w].max()) if w > u else (-180, -180)
+            if w - u >= 3 and (high > top - 4 or top > ref - 18): out.append((t + edge - a, c, edge, j / 100, top - ref, "end" if step > 0 else "start"))      # a consonant (its sound is in the highs) or something loud; a breath's tail is neither
+    return out
+def warn_cut(o): return f"WARN word cut  {o[0]:.2f} s: {o[1]}'s range {'stops' if o[5] == 'end' else 'starts'} at {o[2]:.2f} inside a sound that {'runs on to' if o[5] == 'end' else 'began at'} {o[3]:.2f} ({o[4]:+.0f} dB beside the words): a word loses its {'last' if o[5] == 'end' else 'first'} sound; {'end it at' if o[5] == 'end' else 'start it at'} {o[3] + (.04 if o[5] == 'end' else -.02):.2f}"
+def soft_ends(E): return {(s["clip"], round(q[1], 3)) for s in E["shots"] if s.get("clip") and s.get("voice") for q in (s["voice"] if isinstance(s["voice"][0], list) else [s["voice"]]) if len(q) > 4 and q[4] >= .1} | {(y["clip"], round(y["out"], 3)) for y in E.get("voices", []) if y.get("fade_out", 0) >= .1}
 def prep(E):
     """the shots of a list with their frames, and what the list lays: [(clip, from, to, scene second)]"""
     S, laid, t = E["shots"], [], 0
@@ -88,3 +113,4 @@ if __name__ == "__main__":
         for f in sys.argv[1:]:
             E = json.load(open(f)); S, laid = prep(E); L = left_out(S, laid, silent | set(E.get("takes", {})), E.get("voice_files", {})); print(f"{f}: {len(L)} sounds of people that the cut leaves out")
             for o in L: print("  " + warn(o))
+            for o in cut_off(laid, {**{k: v["file"] for k, v in E.get("takes", {}).items()}, **E.get("voice_files", {})}, soft_ends(E)): print("  " + warn_cut(o))

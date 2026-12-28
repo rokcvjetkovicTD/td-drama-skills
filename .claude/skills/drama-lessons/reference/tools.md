@@ -839,6 +839,9 @@ Rules live in SKILL.md, not here.
   the breath before a line as HappyWan made it, about -14). `WARN person` names each one that nothing lays. For an older list, or a mix that must stay as it is:
   `scripts/breaths.py <edl.json>` lists them in seconds, `scripts/breaths.py <edl.json> --into <mix.wav> <voice.wav> <new mix.wav>` adds only them.
   Look at the face first: what is under another person's words, on closed lips or far away in a wide shot stays out.
+- The end of a voice range is set by its sound, not by the transcript: `WARN word cut` (intercut.py; `scripts/breaths.py <edl.json>` on any list) names a range
+  that stops or starts inside a word and the second to put there. A weak last consonant gets its own range in "voices", split in the silence before it, with "db"
+  (C20_GIFTTAG_EN 'Call me in 8 weeks': the ks +9 dB; about 8 to 14 dB under the vowel reads as finished).
 - `--sound <old finished file>` (2026-12-28): when only sounds or levels changed, the picture and burned captions of the old file are taken over bit for bit
   and only the sound is built again (C20_GIFTTAG_EN opening, 178 s: 1 minute in place of 4). It stops when a shot or a caption differs.
 - A dry voice-over take (narrator, a faceless thought) goes into the list's "takes": {"VO19": {"file": "takes/vo/…wav", "ass": "tmp/VO19_tv.ass"}}

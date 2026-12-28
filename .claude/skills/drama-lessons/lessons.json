@@ -1,5 +1,5 @@
 {
- "next_id": 655,
+ "next_id": 656,
  "lessons": [
   {
    "id": 1,
@@ -16842,6 +16842,25 @@
      "date": "2026-12-28",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-28, 0:24: the theme rose 10 dB from 23.5 s, the second half of her sob stood only 3 LU over it; now it rises from 24.95 to the chord at 25.2 s as she gets up, and the sob stands 14 to 18 dB over what is around it."
+    }
+   ]
+  },
+  {
+   "id": 655,
+   "stage": "edit",
+   "rule": "A laid line ends where its SOUND ends plus 40 ms, never at the end of the word in the transcript: a last s, z, t or k runs on for 50 to 120 ms behind it. intercut.py and breaths.py name every range that stops or starts inside a word (WARN word cut); a last s that stands more than 16 dB under the vowel before it is lifted on its own, split in the silence before it.",
+   "why": "The recogniser writes the whole word from half of it, so every words check passes and only the listener hears that the word is not finished; Command Center has rejected a cut for a cut-off last word before.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-28, editor: 'Pri 6:22 ne izgovori 8 weeks do konca'. Charlotte's 'Call me in 8 weeks' was laid to 15.20 of the clip, her s ran to 15.31: gone since the first rhythm preview and through five versions. A scan of all 134 ranges found one more, 'look like this' (30 ms). Range to 15.36, the ks lifted 9 dB: 14 dB under its vowel, Sarah's own 'weeks' 8."
     }
    ]
   }
