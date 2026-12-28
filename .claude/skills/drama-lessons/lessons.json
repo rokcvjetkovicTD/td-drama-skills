@@ -1,5 +1,5 @@
 {
- "next_id": 610,
+ "next_id": 611,
  "lessons": [
   {
    "id": 1,
@@ -15593,10 +15593,11 @@
    "rule": "Never put a compressor on a HappyWan voice. close_mic.py's 3:1 compressor (threshold -22 dB, 8 ms attack) lifts the coding noise between the harmonics: the finished voice sounds poorer than the isolated one. Even the level per phrase instead, with the gain changing only in the pauses (voice_restore.py), and hold only the peaks.",
    "why": "The model's voice is a coded voice with noise just under it; anything that raises quiet parts inside a word raises that noise, and no check of words, pitch or lips sees it",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN",
-    "C20_NEIGHBOUR_EN"
+    "C20_NEIGHBOUR_EN",
+    "C20_OMA_DE"
    ],
    "created": "2026-12-24",
    "evidence": [
@@ -15609,6 +15610,11 @@
      "date": "2026-12-24",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN L04: the 3:1 of close_mic.py left 7.45 where the same voices without hiss read 7.72; a light 1.8:1 after the noise model made no difference (7.72 with, 7.73 without), so the ratio is what harms"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE 2026-12-25: the team's TV dialogue treatment did the same as close_mic.py: PQ isolated > finished 7.4 > 7.1 (S19), 7.5 > 7.3 (S22), 7.6 > 6.8 (S09), 7.8 > 7.7 (S04); on S17 shimmer 7.7 -> 9.5 and HNR 15.6 -> 12.9 with tv, 7.8 and 15.6 with the clean chain."
     }
    ]
   },
@@ -15699,10 +15705,11 @@
    "stage": "voices",
    "rule": "Before a scene goes to the editor, read the hiss between the words in all three layers (voice, the clips' own sounds, bed) at 1 to 4 kHz against the speech: over -52 dB it is heard as static, and the layer is cleaned at its source, not covered or gated",
    "why": "The video model lays a steady hiss under every clip that sinks under the words and swells between them; the isolation can leave it in the voice, the own-sound layer brings it back, and a street recording adds its own; a finishing chain with 3:1 compression lifts all of it",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_NEIGHBOUR_EN"
+    "C20_NEIGHBOUR_EN",
+    "C20_OMA_DE"
    ],
    "created": "2026-12-24",
    "evidence": [
@@ -15710,6 +15717,30 @@
      "date": "2026-12-24",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN L04 scene v6 (12 clips): editor 2026-12-24 'glasovi morajo biti bolj realistični, brez statike oz šumenja kot da je posneto slabo'. Voice -27 to -35 dB in S31o, S31j, S32j, S35j, S37c; own sounds -35 to -49 dB in most shots; bed -43 dB. Repaired free with clean_voice.py, dehiss.py and a low-passed bed: -56, -66 and -56 dB; 15 of 31 older clips carry the same hiss"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE 2026-12-25: the isolated voices of 5 of 6 clips carried the model's hiss between the words (S10 -34 dB, S14 -39, S09 -43, S17 -45, S22 -49; S06 -73 was clean); clean_voice.py brought them to -52 to -89 dB. voice_iso.py's WARN names it at every finish."
+    }
+   ]
+  },
+  {
+   "id": 610,
+   "stage": "voices",
+   "rule": "At the pilot let the editor's ear pick the ad's voice chain from one three-way listening file: the same five lines (one per main voice), each as A tv, B clean (clean_voice.py) and C restore (voice_restore.py), on the same bed and each voice at -16 LUFS, with the letter burned into the picture. Then finish every clip with the chain he picks, also the clips made before the choice (free: the isolation is cached by the clip's sound).",
+   "why": "The treatment decides how every voice of the ad sounds, the meters are split between the chains, and a chain chosen late means every clip is finished twice",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE 2026-12-28: the editor picked 'B – clean' for the whole ad after the file of 2026-12-25 (Maria, Thomas, Sabine, Jonas, Claudia; 86 s). PQ of voice_score.py on those lines: tv 7.00, clean 7.38, restore 7.68, isolated 7.28, guide 7.83. He had chosen tv at the pilot against close only; 23 clips were finished again."
     }
    ]
   }
