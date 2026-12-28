@@ -13660,10 +13660,11 @@
    "stage": "tools",
    "rule": "HappyWan cannot start a spoken shot on an exact frame. Extend (reference_task_type extend) refuses any reference_audio, although the schema lists it ('extend only supports reference_video'; the request is refused before generating and has no usage). A first_frame or last_frame cannot be combined with reference_* media (HappyWan and wan3.0-video). wan2.7-i2v takes first_frame + driving_audio, but only at 720P or more, which the 480p rule forbids. Extend without audio would speak in the model's own voice, and the cloud ElevenLabs key has no speech-to-speech permission to turn it into the cast voice. So, to continue a spoken shot from the last frame before a cut: a silent first/last-frame bridge (first_frame = the frame after the cut's last frame, last_frame = the first frame of the lip-synced take, 2 s, audio off) in a pause, then the take. Price a bridge at the output seconds only (2 s = 0.10 USD).",
    "why": "C20 B07_p2: the editor approved an extend with the cleaned voice as Audio 1. HappyWan refused it, so the 5:27 join needed a new plan and a new price.",
-   "status": "candidate",
-   "seen": 2,
+   "status": "confirmed",
+   "seen": 3,
    "ads": [
-    "C20_LEITER_DE"
+    "C20_LEITER_DE",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-21",
    "evidence": [
@@ -13676,6 +13677,11 @@
      "date": "2026-12-21",
      "ad": "C20_LEITER_DE",
      "text": "C20 v29: the silent bridge B07_br (2 s, 49 frames, 0.10 USD) opened on B07 frame 899 and closed on B07_p1 frame 12. Both seams are within the natural frame step, and the speech after it is one shot. A luma lift of 2.0-2.6 percent matched its brightness (tools.md, Edit lists and joins)."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S07->S08 (2026-12-28, 'Naroci vezni kader'): two spoken takes of one two-shot, filmed from two camera positions, joined by a 2 s silent bridge (S07br, 21.10 credits, first try, 109 s): S07 frame 297 to S08 frame 2, both met to 0.1 px, one way only; fitted with bridge_fit.py to 40 frames. In the finished cut the seams step 0.8 and 1.2 where the shot itself steps 2 to 4; S07 and S08 run as one shot of 18 s."
     }
    ]
   },

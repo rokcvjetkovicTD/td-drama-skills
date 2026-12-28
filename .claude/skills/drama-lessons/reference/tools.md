@@ -609,6 +609,21 @@ Rules live in SKILL.md, not here.
   darker than both neighbours. Lift it in the same ffmpeg chain as the cut, with
   `geq=lum='(lum(X,Y)-16)*(g0+(g1-g0)*N/(n-1))+16':cb='cb(X,Y)':cr='cr(X,Y)'`, where g0 and g1 come from the Y-plane
   means of both seams. An RGB round trip through numpy and libx264 left a -1.8 level offset, even with BT.709 tags.
+- bridge_fit.py <prev raw> <first_frame's number> <bridge> <next raw> <last_frame's number> <out> --frames 40 --bg <where only the
+  place is seen>: fits a bridge between two takes of one moment filmed from two camera positions (C20_NEIGHBOUR_EN S07br, 2 s, first
+  try, 21.10 credits, 1:51 of rough cut v6). The bridge met both pictures to 0.1 px and the camera went one way only, and still
+  needed three things, all free: its first and last 3 to 4 frames were 2 to 2.5 levels too dark in the dark and middle tones only
+  (one gain cannot match that); the model skipped part of a frame five times (steps of the lamp twice as long, or none); the
+  camera ran at full speed into the next take, which stands still. After it: light within 0.2 levels at both seams, the camera
+  leaving softly and settling over 8 frames, 49 frames read in 40. bridge_retime.py is for a bridge whose people and place move together.
+  - The pictures sent: the last frame of the first take where the head is at rest and the caption is gone (S07 f297 of 313), and
+    a frame of the next take before its lips open (S08 f2); both from the raw takes, never from a captioned or re-framed file.
+  - The prompt that worked (prompts/S07br.txt): one single continuous shot from the first frame to the last, no cut, no dissolve;
+    who holds and looks at what; "her lips close softly and stay closed, she takes one quiet breath and blinks once"; nobody
+    speaks; "only the camera moves: it glides slowly and evenly a hand's width to the right ... always in the same direction,
+    never back, and settles gently"; the lantern, the wall and the street slide evenly behind them. She blinked twice: natural.
+  - In the cut: the next take goes in again from its untouched raw (not the re-framed copy), its first caption starts with
+    the voice, so that no caption appears on the seam; the pause grew from 1.4 to 2.3 s, the ad by 0.9 s. The room's bed runs through.
 - Put the speaker's cut-off last sound back from the cleaned voice before the patch (C20: the 'Mmh' tail from
   voice_v20). Split a subtitle row that would stand over the silent bridge (L509).
 - bridge_retime.py (L522): a bridge made from a still can turn the arriving motion back in its first frames.
@@ -877,6 +892,11 @@ Rules live in SKILL.md, not here.
   USD a minute) goes into report.md with its minutes and one line to the editor [L289]
 
 ## ffmpeg and shell
+- A join made by hand that ends a clip at its own cut: cut by frame number, not by seconds. A cut found at 4.42 s is
+  frame 106, which starts at 4.4167 s; `trim=0:4.42` kept that frame, and the clip's next shot flashed for one frame
+  before the following clip (C20_OMA_DE, the phone sequence; the editor saw it in the review file: 'nenaden cut vmes
+  za trenutek'). Use `trim=end_frame=106` with `atrim=0:106/24`, and look for shots of 1 to 3 frames in every joined
+  file before it is sent (frame-to-frame difference at low size; scene_check.py seq flags shots under 12 frames).
 - Generation loss (L528): a picture change goes onto a lossless master (libx264 -qp 0, about 1.35 GB for 9 min at
   480x854). The review copy is encoded from the master once, with `-crf 15 -preset slow -x264-params deblock=1,1`.
 - Undoing generation loss after the fact (C20 v32): replay every picture build from the last clean version, in copies
