@@ -1,5 +1,5 @@
 {
- "next_id": 630,
+ "next_id": 631,
  "lessons": [
   {
    "id": 1,
@@ -2626,10 +2626,11 @@
    "stage": "locations",
    "rule": "When a place returns at another time (party night, then barbecue, then morning), make the later masters as Seedream edits of the first approved master (same blender master viewpoint): keep the house, door, windows and garden, change only time, light and the props. A new generation with the first master as a second reference still changed the door, roof and windows.",
    "why": "The story says it is the same place ('Genau hier, an meinem Geburtstag'); a different door or roof breaks it.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_FUENFZIG_DE"
+    "C20_FUENFZIG_DE",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-07",
    "evidence": [
@@ -2637,6 +2638,11 @@
      "date": "2026-12-07",
      "ad": "C20_FUENFZIG_DE",
      "text": "C20_FUENFZIG_DE 2026-12-07: L07 and L08 masters made from their own blockouts with L01 as reference got a double French door and a tiled roof instead of L01's single glass door and flat roof; L08 also invented a garden bench."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN ending 2026-12-28: the evening kitchen of L03 as a golden Christmas morning in one Seedream edit from the master alone (one reference, 9.07 credits), right on the first try: every cupboard, drawing and present stayed, only light, window view and the cleared island changed; five backgrounds were then cut from it for free"
     }
    ]
   },
@@ -15370,7 +15376,7 @@
    "rule": "A medium shot comes back from HappyWan with the head about ten points higher than the Blender view planned: write the full HEADROOM block in every medium shot too ('the top quarter of the frame shows only the background ... the eyes sit a little above the middle of the frame height'), because 'the top fifth' and 'a third of the frame height' leave the eyes on the 1:1 line; then measure with face_height.py",
    "why": "S32e's walking reveal was planned with the eyes at 35 percent and came back at 21 to 26.5 (median 24.6, 1:1 starts at 21.9); the same person framing with the full block (S26, S27 of the same ad) gave 25 to 30 percent",
    "status": "confirmed",
-   "seen": 6,
+   "seen": 7,
    "ads": [
     "C20_NEIGHBOUR_EN",
     "C20_GIFTTAG_EN",
@@ -15402,6 +15408,11 @@
      "date": "2026-12-28",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE S33 (2026-12-28): SETUP E, a medium shot of the husband, with a short block ('the eyes sit a third of the way down the frame') came back with his eyes at 22 percent, on the top line of the 1:1 crop (21.9), for the 7.6 s of his hit line; the same clip's MCUs with the full block sat at 30 to 40 percent. preflight.py now warns (headroom): a single without a block that names its setup, or with 'a third of the way down' or 'the top fifth'"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN L10s and L10j (2026-12-28): the full block named every setup and asked for the eyes at two fifths (40 percent); measured 26 to 32 (medians 28.5 and 27.7), every face inside 1:1. The block keeps the face in the crop, about ten points above the written height."
     },
     {
      "date": "2026-12-28",
@@ -16213,10 +16224,11 @@
    "stage": "prompts",
    "rule": "A door that a clip opens or holds ajar is written with its hinge side and the side its leaf lies on, as the camera sees it ('hinged at its right edge, the leaf at the right of the gap, opening towards the camera'), in every clip that shows it; and a clip that continues a door's state is generated after the clip that set it, with that clip's last frame attached. From the location still alone HappyWan put the leaf on the other side of the opening.",
    "why": "A door is a set piece with a state (R23): when its leaf changes sides between two clips, the viewer sees another door, and the action no longer leads from one clip to the next (L619).",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_OMA_DE"
+    "C20_OMA_DE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-28",
    "evidence": [
@@ -16224,6 +16236,30 @@
      "date": "2026-12-28",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE 2026-12-28: S32 and S33p show the pantry door with the leaf at the right of the gap, as the still; S35, made in the same wave from the same still with 'the pantry door opens; Maria steps out', opens with the leaf at the LEFT of the opening for its first half second. Fixed in the edit by starting S35 at frame 14; a new take would have cost 0.75 USD."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN L10s and L10j (2026-12-28, 11 s each): the front door written in both prompts with its hinge side and where its leaf lies as each camera sees it (hinge left with the brass handle right from outside, leaf at the right from inside): both sides of the same door match across the cuts and the closing door swings the right way, both on the first take."
+    }
+   ]
+  },
+  {
+   "id": 630,
+   "stage": "scenes",
+   "rule": "Before the first still of a gift or product shot write the real size of every object beside the thing it comes out of, and the state of both before and after it is opened: a 22 cm frother does not come out of a 10 cm box that lies on a palm, and a gift does not stand on the table while its box is still closed. When the box of the story is too small, the offer shot gets its own bigger box in the same card and ribbon.",
+   "why": "The faults are invisible in a list of shots and plain in the picture: viewers and the editor check props for logic.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN ending 2026-12-28: storyboard v1 had the silver cup beside the closed gift box and all three gifts in front of a palm-size box; both found in the free storyboard and the size list, before any still was ordered"
     }
    ]
   }
