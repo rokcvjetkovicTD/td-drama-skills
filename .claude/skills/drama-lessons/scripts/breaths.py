@@ -6,6 +6,8 @@ with the face, so they are the clip's own and in sync to the frame; a cut that t
                                                                                  the list cuts inside a word (about 10 s a list)
     python3 breaths.py <edl.json> --into <mix.wav> <voice.wav> <new mix.wav>      lays the list's "breath" ranges into a finished mix (and
                                                                                  <new mix>_voice.wav): nothing else in the mix changes
+    python3 breaths.py --film <edl.json> <starts.json> <voice layer.wav>          a whole film's list (roughcut.py: "clips" with "file"): what isolation or
+                                                                                 restoration took out of the people's sounds (about 20 s for 7 min)
 
 Why (editor 2026-12-28, C20_GIFTTAG_EN, the wife hears of the affair: 'njen uzdih se ne slisi, moral bi biti originalen od wana ze
 generiran s posnetkom?'): her double sob, as loud as her words in the clip, was in no version of the scene. Her shot had no words, so it
@@ -102,8 +104,30 @@ def prep(E):
         for q in s.get("breath", []): laid.append((s["clip"], q[0], q[1], s["at"] / FPS + q[0] - s["fa"] / FPS))
     laid += [(y["clip"], y["in"], y["out"], y["at"]) for y in E.get("voices", [])]; return S, laid
 def warn(o): return f"WARN person  {o[0]:.2f}-{o[1]:.2f} s: {o[2]} makes a sound here ({o[3]:.2f}-{o[4]:.2f} of the clip, {o[5]:+.0f} dB beside the words: a gasp, a sob, a sigh, a laugh, a breath) and nothing lays it: \"breath\": [[{max(0, o[3] - .03):.2f}, {o[4] + .05:.2f}]] on that shot, or say why it stays out"
+def film(edl, starts, voice):
+    """A film's list: every sound of the raw clips' voice stems that the film's own voice layer (assemble_sync.py, ASM_STEMS: <name>_dia.wav) does not hold. Compared in
+    1.2 to 8 kHz, where breaths, sobs, sniffs and laughs lie: a box set down or a hum in the stem is no person. On C20_NEIGHBOUR_EN (2026-12-28) the comparison over
+    all frequencies called a laugh cut in half; in this band both its bursts were whole and only the bump of the box between them was gone."""
+    from scipy.signal import butter, sosfiltfilt
+    E, S, h = json.load(open(edl))["clips"], json.load(open(starts)), int(.05 * SR); hp = butter(6, [1200, 8000], "band", fs=SR, output="sos"); out, none, lay = [], [], pcm(voice)
+    lv = lambda y: 20 * np.log10(np.sqrt((y[:len(y) // h * h].reshape(-1, h * 2) ** 2).mean(1)) + 1e-9)
+    band = lambda f: C.setdefault(("band", f), sosfiltfilt(hp, pcm(f), axis=0)); V = sosfiltfilt(hp, lay, axis=0); ref = lambda q: float(np.percentile(q[q > q.max() - 30], 65))
+    for e, s in zip(E, S):
+        c = os.path.splitext(os.path.basename(e["file"]))[0]; f = next((x for x in (stem(c), f"tmp/stems/htdemucs/{c}/vocals.wav") if os.path.exists(x)), None)
+        if not f: none.append(c); continue
+        w = band(f); x = w[int(e["in"] * SR):int(e["out"] * SR)]; y = V[int(s[1] * SR):][:len(x)]; x = x[:len(y)]
+        if len(x) < h: continue
+        X, Y, rx, W = lv(x), lv(y), ref(lv(w)), lv(V[max(0, int((s[1] - 20) * SR)):int((s[2] + 20) * SR)]); ry = ref(W); cur, ev = None, []
+        for i in np.where((X > rx - 22) & (X > -52) & (X - rx - (Y - ry) > 9))[0]:
+            if cur and i - cur[1] <= 2: cur[1] = i
+            else: cur = [i, i]; ev.append(cur)
+        out += [(s[1] + a * .05, c, e["in"] + a * .05, (b - a + 1) * .05, X[a:b + 1].max() - rx, Y[a:b + 1].max() - ry) for a, b in ev if b - a >= 2]
+    return out, sorted(set(none))
 if __name__ == "__main__":
-    if "--into" in sys.argv:
+    if "--film" in sys.argv:
+        o, none = film(*sys.argv[sys.argv.index("--film") + 1:][:3]); print(f"{len(o)} sounds of people that the film's voice layer does not hold; no voice stem (a silent clip, or run demucs on its raw file): {', '.join(none) or 'none'}")
+        for t, c, x, d, l, r in o: print(f"  WARN person  {int(t // 60)}:{t % 60:05.2f} {c} {x:.2f} for {d:.2f} s: {l:+.0f} dB beside the words in the clip, {r:+.0f} in the film; look at the face there and at both spectrograms")
+    elif "--into" in sys.argv:
         import soundfile as sf
         i = sys.argv.index("--into"); mix, voice, new = sys.argv[i + 1:i + 4]; S, _ = prep(json.load(open(sys.argv[1]))); v = sf.read(voice, always_2d=True)[0]; m = sf.read(mix, always_2d=True)[0]; u = v.copy()
         for o in lay(S, u): print(f"laid  {o[3]:7.2f} s  {o[0]} {o[1]:.2f}-{o[2]:.2f}, {o[4]:+.0f} LU beside the words")
