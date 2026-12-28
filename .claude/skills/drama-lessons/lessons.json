@@ -7153,11 +7153,12 @@
    "rule": "The after sheet is an exaggerated beauty, a 10 out of 10 baddie for her age, in face and body, and still clearly the same person. Recipe that gave it on the first take: the layout image plus only a tight face crop of the before sheet, a fresh prompt that says 'an exaggerated, head-turning beauty, a ten out of ten glamorous bombshell for a woman in her forties, model-like, looking about 36, clearly the same person as in the second image'; face: sharply defined snatched jawline, high full cheekbones, luminous skin, long lashes and a soft smoky eye, full lips in a deep colour, full evening glam; hair: thick glossy salon blow-dry with big Hollywood waves over one shoulder, the same colour as before; body: 'a strikingly feminine, sculpted hourglass figure: a full bust, a small tightly defined waist, round shapely hips', standing tall, one hip slightly out; a figure-hugging dress in a rich warm colour with a flattering wrap V neckline, heels, a confident knowing smile in the large portrait; 'a healthy luminous glow' replaces the template's matte complexion. The example prompt and picture are reference/after_sheet_example.txt and assets/after_benchmark.jpg. Name the Meta body-focus risk in report.md; in clips the change still shows in MS and MCU only.",
    "why": "A slim but plain after figure reads as weight loss only; the editor wants a striking transformation in face and body.",
    "status": "retired",
-   "seen": 3,
+   "seen": 4,
    "ads": [
     "C20_TRAKTOR_DE",
     "C20_NAN_EN",
-    "C20_GIFTTAG_EN"
+    "C20_GIFTTAG_EN",
+    "C20_DANCE_EN"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -7185,6 +7186,11 @@
      "date": "2026-12-18",
      "ad": "",
      "text": "retired: merged: already said in craft.md 2 'After recipe' (cites L276), R6 and R7"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN (2026-12-28): the editor refused the finished ad's own after sheet ('V afterju mora imeti veliko lepsi obraz, 10/10 baddie, ampak mora ostati prepoznavna kot ista Sarah'). Two sheets made by this recipe on the first take, 0.051 USD each (the team's 16:9 layout + a tight face crop of the before sheet, the example's wording with her eye and hair colour and the body's red dress in words): A with the example's soft smoky eye came out clean; B with a bolder make-up and gaze ('a sharp winged black eyeliner', 'a sculpted bronzed contour', 'bold and fierce') put the heavy before face into three of the fifteen small portraits and a soft stomach into one side view. At rest both faces keep her proportions: 2.3 and 2.5 percent from the before over seven eye, nose and mouth distances (mediapipe landmarks, outer eye corners as the unit), the old after 1.2, the ad's other women 7 to 9. Look at all fifteen portraits and all four standing views before a sheet is shown."
     }
    ],
    "history": [
