@@ -27,7 +27,7 @@ def change(path, fn):
 def entry(p, cid):
     for c in p.get("clips") or [c for l in p.get("locations", []) for c in l.get("clips", [])]:
         if c.get("id") == cid: return c
-    sys.exit(f"{cid} is not in plan.json")
+    sys.exit(f"{cid} is not in plan.json's " + ("list \"clips\": a new clip goes into both lists, its place's (locations) and that one" if p.get("clips") else "locations"))
 
 def main():
     if len(sys.argv) < 3: sys.exit(__doc__)
