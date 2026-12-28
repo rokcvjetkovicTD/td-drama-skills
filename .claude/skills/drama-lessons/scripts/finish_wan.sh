@@ -9,7 +9,8 @@
 #      ambience laid clean under the finished sound, <under> dB below the voice.
 # One voice chain (R45, cleanup 2026-12-18): plan.json "voice_chain" is "tv" (the team's TV dialogue treatment) or
 # "close" (close_mic.py on the isolated voice INSTEAD of it, never on top) or "clean" (clean_voice.py instead of both: the
-# model's hiss out, the tone of the studio take); with "close" and "clean" clips/<clip_id>.mp4 carries that voice (tmp/<clip_id>_close.wav)
+# model's hiss out, the tone of the studio take) or "restore" (voice_restore.py from the clip's raw sound: the editor's choice by ear,
+# C20_NEIGHBOUR_EN 2026-12-28); with these three clips/<clip_id>.mp4 carries that voice (tmp/<clip_id>_close.wav)
 # and the TV version stays as tmp/<clip_id>_tvchain.mp4. The checks below run on the voice that goes out.
 # <tail_s> "full" keeps the whole generated clip, so an end beat after the last word (a hit reaction, a walk away)
 # stays (R41); a number cuts that many seconds after the last word. Without an ambience argument the scene's bed comes
@@ -67,9 +68,12 @@ python3 "$S/voice_iso.py" "$c" "$raw" "${iso_args[@]}" < /dev/null
 bash "$T/finish_clip.sh" "$c" "raw/${c}_clean.mp4" "scenes/$c.mp3" "$a" "$b" "$tail" < /dev/null 2>&1 | grep -E "clips/$c.mp4|SPEECH" || true
 if [ -f "tmp/${c}_headroom.json" ]; then python3 "$S/headroom_spans.py" "$c" < /dev/null; fi
 python3 "$S/subs_tv.py" "$c" --fresh < /dev/null 2>&1 | grep -v "$F"
-if [ "$chain" = "close" ] || [ "$chain" = "clean" ]; then
+if [ "$chain" = "close" ] || [ "$chain" = "clean" ] || [ "$chain" = "restore" ]; then
   cp "clips/$c.mp4" "tmp/${c}_tvchain.mp4"
   if [ "$chain" = "clean" ]; then python3 "$S/clean_voice.py" --wav "$c" < /dev/null 2>&1 | grep -v "$F" | tail -4
+  elif [ "$chain" = "restore" ]; then
+    rm -f "tmp/${c}_close.wav"; python3 "$S/voice_restore.py" "$c" "$raw" --out "tmp/${c}_close.wav" < /dev/null 2>&1 | grep -v "$F" | tail -6
+    [ -s "tmp/${c}_close.wav" ] || { echo "FAIL voice_restore.py wrote no voice for $c: run it alone and read its message"; exit 1; }
   else python3 "$S/close_mic.py" "tmp/iso/${c}_voice.wav" "tmp/${c}_close.wav" < /dev/null 2>&1 | tail -1; fi
   Lc=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "tmp/${c}_tvchain.mp4")
   ffmpeg -nostdin -v error -y -i "tmp/${c}_tvchain.mp4" -i "tmp/${c}_close.wav" -filter_complex "[1:a]atrim=0:$Lc,afade=t=out:st=$(python3 -c "print(round($Lc-0.3,2))"):d=0.3[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 256k -t "$Lc" "clips/$c.mp4" \

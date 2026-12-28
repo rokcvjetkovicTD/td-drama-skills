@@ -297,7 +297,7 @@ Rules live in SKILL.md, not here.
   un-subtitled file); still look at the first frame after every cut on the contact sheet [L356]
 - subs_tv.py keeps a line with a pause before its hit word in one caption, so the hit word shows before it is spoken:
   split it into one caption per part in tmp/<id>_tv.ass, then subs_tv.py <id> --burn [L426]
-- subs_tv.py --burn gives the clip its approved voice chain back when plan.json "voice_chain" is "close" or "clean" (until 2026-12-24 it
+- subs_tv.py --burn gives the clip its approved voice chain back when plan.json "voice_chain" is "close", "clean" or "restore" (until 2026-12-24 it
   left the TV chain in the clip: five clips changed their voice with a caption).
 - After a correction by hand in tmp/<id>_tv.ass burn with subs_tv.py <id> --burn: a plain run writes the .ass again from
   the subs.py rows and drops the correction [L198]
@@ -358,7 +358,7 @@ Rules live in SKILL.md, not here.
   finished, restored) with two public listening models at one loudness, about 4 s per stage after the start; WARN under
   7.0 and where a step of ours lowered it. `--files <name>=<file>@<from>-<to>` for a cut or a reference drama. First run
   416 MB from huggingface.co. Restarting many downloads there is refused for a minute (rate limit): it tries again.
-- `scripts/voice_restore.py <clip> [<clip> ...]` (4 to 7 s a clip when given together) writes tmp/voice_new/<clip>.wav, the restored voice (process.md 7, Voice chain), and
+- `scripts/voice_restore.py <clip> [<clip> ...]` (4 to 7 s a clip when given together) writes tmp/voice_new/<clip>.wav, the restored voice (chain "restore", the editor's choice on C20_NEIGHBOUR_EN 2026-12-28; process.md 7, Voice chain), and
   prints LOST and LAG where a laugh, a last consonant or the timing did not come through. First run 1 GB. Model: Sidon
   v0.1 (MIT licence). The NISQA quality models are for non-commercial use only: not for our ads. The model writes a click as
   loud as the voice into the last 10 ms of what it is given; the script cuts it off. It also brings back what the isolation
@@ -379,6 +379,9 @@ Rules live in SKILL.md, not here.
   octaves of the clip's own studio take, phrases brought together by 55 percent, inhales eased, compression 1.8:1, one gain.
   C20_NEIGHBOUR_EN L04: hiss between the words -27 to -35 dB -> -58 to -80, lag 0 ms, pitch within 1 to 3 cents, breaths and a laugh kept.
   It prints the hiss before and after, WARN when some stays or the voice moved. The clip before it stays in clips/voice_v1.
+- `scripts/voice_swap.py [--lay] <clip> ...`: the new voice (tmp/voice_new) against the voice of the finished clip, GONE and BACK with
+  their times; --lay puts it into clips/<clip>.mp4 with the picture copied and keeps the clip before in clips/voice_v1.
+- `scripts/air_bed.py <in> <out.wav> [<pole Hz> ...]`: a street or room bed without its hiss band, looped, and how loud it may lie.
 - Not Resemble Enhance for on-screen voices: it scored as high, but wiped a laugh and the breaths and moved the pitch 5 to 23 cents.
 - `scripts/dehiss.py <in> <out.wav>`: a clip's own sound without the video model's hiss, events kept; intercut.py and own_sound.py do it themselves.
   Read a noise like this at its plateau (70th percentile over time per frequency): it is missing under the words, so its lowest level says nothing.
@@ -521,6 +524,10 @@ Rules live in SKILL.md, not here.
   changes the stream header at a join; unequal parts fall back to the old single pass. Compare a new version with the last
   one outside the changed entries (every frame, and the sound in windows): a bed that runs on under later clips shifts with
   the new length, so only its quiet windows may differ
+- assemble_sync.py ends with one fixed gain to -16 LUFS and a peak limiter when plan.json "voice_chain" is "restore" or "clean" (or
+  edl.json has "final": "gain"); "final": "loudnorm" keeps the old one-pass loudnorm, which lifts every pause by 2 to 3 dB (L614).
+- roughcut.py names a cut that goes through a spoken word (WARN word: the rest of the word is heard alone at the cut) and
+  lone_sounds.py on the voice track names every other short sound that stands alone: look at the picture there, many are real.
 - Footsteps under a regenerated walk: read the landings off a sheet of every second frame of the feet and place the single
   steps cut from the existing file on them, about 0.9 dB down per step when the person walks away (C20 S05x); the old file's
   own rhythm started a second before her first step
