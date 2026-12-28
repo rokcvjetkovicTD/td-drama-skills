@@ -30,8 +30,9 @@ pre   reads plan.json "states" and "props" (written at stage 5 with the clip tim
       - the out point: a last row without a line is an end beat; finish with tail "full" so it stays;
       - the sound plan: plan.json "sound" {"<loc>": {"bed": "sfx/<file>", "under": 22, "foley": [...]}} has a bed.
 clip  the final against the raw: length (the end beat kept), first and last shot at least 1 s, speech naturalness
-      (speech_natural.py), the people in every shot against its SETUP (people_check.py), dead air in the review copy
-      with the bed (out/<id>_review.mp4), and every caption against the words the clip says and against its length.
+      (speech_natural.py), the people in every shot against its SETUP (people_check.py), the camera floating in a shot
+      written as held (float_check.py), dead air in the review copy with the bed (out/<id>_review.mp4), and every caption
+      against the words the clip says and against its length.
 seq   joins the review copies (or the clips, flagged dry; or the part named after '=', such as a trimmed edit part
       S05c=tmp/S05c_edit.mp4) into out/seq_<first>-<last>.mp4, frame-exact and with one sound format (48 kHz: the
       concat demuxer shifts every clip after a part of another sample rate, L457), and writes a sheet with the
@@ -338,6 +339,15 @@ def clip(cid, raw, final=None):
     pp = [x for x in r.stdout.splitlines() if x.startswith("WARN people")]
     for x in pp: W("people", re.sub(r"^WARN people\s+", "", x))
     if not pp: print((r.stdout.strip().splitlines() or [""])[-1] if r.returncode == 0 and r.stdout.strip() else f"{cid}: people_check.py did not run through ({(r.stderr.strip().splitlines() or ['no output'])[-1][:120]}): count the people in every shot by eye")
+    # the camera floating in a shot written as held: HappyWan lets the frame travel 7 to 17 px in 5 to 7 s although the prompt says
+    # locked off, and the editor reads it as camera moves (L631; C20_DANCE_EN 2026-12-28: five of nine clips, nobody had measured them)
+    fl = subprocess.run([sys.executable, os.path.join(HERE, "float_check.py"), raw, cid], capture_output=True, text=True)
+    for x in fl.stdout.splitlines():
+        m = re.match(r"^WARN (float|shake)\s+(.*)$", x)
+        if m: W(m.group(1), m.group(2))
+        elif x.startswith("note") or "close shot" in x: print(x.strip())
+    if fl.returncode != 0 or "FLOAT CHECK" not in fl.stdout:
+        print(f"{cid}: float_check.py did not run through ({(fl.stderr.strip().splitlines() or ['no output'])[-1][:120]}): measure the camera of every shot by hand (shake_check.py)")
     rev = f"out/{cid}_review.mp4"
     if os.path.exists(rev):
         d = dead_air(rev)

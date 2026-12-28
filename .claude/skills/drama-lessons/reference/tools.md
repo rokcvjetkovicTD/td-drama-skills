@@ -444,6 +444,16 @@ Rules live in SKILL.md, not here.
   raises it. Before steadying look at slit_scan.py <out.jpg> <clip> '<t0>-<t1>:c85' through the room [L167]
 - Straight lines = locked camera, straight slanted lines = a smooth move, wobbly lines = shake (c<x%> shows vertical
   motion, r<y%> horizontal). Steady only the wobble: steadying costs sharpness [L167]
+- `scripts/float_check.py <clip> [<clip id>]` measures every shot without a region drawn by hand, and
+  `float_check.py --edl <edl.json>` every shot of a cut on the pictures it uses; scene_check.py clip runs it on every
+  clip. It masks the large people (the detector of people_check.py), follows the band above the heads and the strips
+  beside them, and prints drift and jitter at 480 px width: WARN float with the ready steady_shots.py line when a held
+  shot travels over 4 px, WARN shake over 0.3 px of jitter, a note for a row whose prompt asks for a move and for a
+  close shot it cannot read (people fill the frame: draw a box for shake_check.py or judge by eye). Against the hand
+  measurements of C20_DANCE_EN it read 15.2, 9.2, 25.7 and 13.9 px where the hand regions gave 13.9, 9.0, 28.6 and
+  12.6, and it found the unasked 133 px arc of S05. Steps added up frame by frame are biased in a band under about
+  50 px high (0.5 px a frame, 68 px over a locked shot): the check lays every frame against the shot's first one while
+  the frame has not travelled far; with shake_check.py use a band of 7 percent or more.
 - A slow float is the commoner fault with HappyWan: the prompts said "locked off" and five of nine clips still travelled
   7 to 17 px in 5 to 7 s with a jitter of only 0.1 px (C20_DANCE_EN, 2026-12-28; a held shot stays under 2 px). The
   editor reads that as camera moves. Measure every clip, and give a close shot a box of room that no hair or shoulder
@@ -793,8 +803,8 @@ Rules live in SKILL.md, not here.
   the stems in tmp/stems/htdemucs/<clip>_src, so link them once: `ln -sfn local/demucs tmp/stems`; every clip needs its
   "take" in plan.json locations[].clips, and a clip made with its sound off "silent": true (C20_DANCE_EN, 2026-12-28).
   Such clips never pass scene_check.py clip, so run its parts by hand on every clip before the cut: people_check.py,
-  face_height.py and shake_check.py (the float above); on C20_DANCE_EN the last one was left out and the editor saw the
-  camera move in the finished intro.
+  face_height.py and float_check.py, and `float_check.py --edl <edl.json>` on the cut itself; on C20_DANCE_EN the
+  camera was not measured and the editor saw it move in the finished intro.
 - Coverage: each clip holds ONE speaker's lines in the order of the scene, the partner silent or out of frame, plus a few
   seconds of listening; the scene is then cut from these clips. Second speakers inside a clip start 2 to 2.5 s late and
   the shot waits for them; with one speaker per clip the edit decides the rhythm. C20_GIFTTAG_EN dinner and hallway
