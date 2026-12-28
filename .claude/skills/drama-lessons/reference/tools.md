@@ -857,6 +857,11 @@ Rules live in SKILL.md, not here.
   USD a minute) goes into report.md with its minutes and one line to the editor [L289]
 
 ## ffmpeg and shell
+- A join made by hand that ends a clip at its own cut: cut by frame number, not by seconds. A cut found at 4.42 s is
+  frame 106, which starts at 4.4167 s; `trim=0:4.42` kept that frame, and the clip's next shot flashed for one frame
+  before the following clip (C20_OMA_DE, the phone sequence; the editor saw it in the review file: 'nenaden cut vmes
+  za trenutek'). Use `trim=end_frame=106` with `atrim=0:106/24`, and look for shots of 1 to 3 frames in every joined
+  file before it is sent (frame-to-frame difference at low size; scene_check.py seq flags shots under 12 frames).
 - Generation loss (L528): a picture change goes onto a lossless master (libx264 -qp 0, about 1.35 GB for 9 min at
   480x854). The review copy is encoded from the master once, with `-crf 15 -preset slow -x264-params deblock=1,1`.
 - Undoing generation loss after the fact (C20 v32): replay every picture build from the last clean version, in copies
