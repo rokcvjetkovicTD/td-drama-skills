@@ -292,6 +292,9 @@ Rules live in SKILL.md, not here.
 - A person shot under a voice-over keeps its lips closed: measure the lip gap / face height with face landmarks over the
   whole shot (closed about 0.01 or less, speech about 0.06). Pick a replacement from `scripts/usage_map.py <master>
   --skip A-B`, never from memory: it lists the stretches of every raw clip that are not in the cut yet [L536]
+  The map shows what is unused, not what is good: before an unused stretch goes into a plan or lowers a price, read why it was
+  left out (plan.json `review_<take>` and `status` of that clip) and look at it large. C20_GIFTTAG_EN: two "free" stretches
+  for the ending had been replaced for a brand mark on a stopwatch and printed packs; the price had to go back up.
 - finish_clip.sh's TV treatment puts a room on every voice, voice-over included. A dry narrator (R27) comes from
   vo_block.py: high-pass 70 Hz, +1.5 dB at 3 kHz, light compression, -16 LUFS [L275]
 
