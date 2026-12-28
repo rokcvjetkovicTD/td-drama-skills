@@ -588,6 +588,20 @@ Rules live in SKILL.md, not here.
 - A still with people (a group photo) is its own order: the wide's crop as the place, each person's sheet, "exactly five
   people" and each one's place. The place then matches the shots around it (20.89 credits with 8 references).
 
+## preflight.py and scene_check.py pre: how they read a prompt and the plan
+- Names: the CHARACTERS bullets carry the name in capitals ('- SARAH (@image1)'), every other line writes it as
+  plan.json and shot_spec's SETUP lines do ('Sarah'): the hook and continuity checks compare that form, so rows written
+  with SARAH gave 'the main character is not in the first two shots' (C20_DANCE_EN, 2026-12-28).
+- Everything after the first word STORYBOARD counts as the storyboard: keep that word out of DIALOGUE and the blocks
+  before it ('the lines quoted in the storyboard below' in lower case is fine), or PERFORMANCE is read as rows.
+- plan.json "continuity" ranges ('from', 'until') must name clips that stand in locations[].clips: an id that is not
+  there makes the state hold for every clip of the ad. Enter the clips not planned yet with id, first and last; the
+  same list tells the ending check which clip is the last of its place.
+- scene_check pre compares the states at a cut as whole strings: give the next clip's start the very strings of the
+  clip before it, and write what the other camera sees into the prompt, not into the states.
+- Speech from the prompt, no Audio 1 (L610): a house job with "sound": true and the voice samples as its "audio" passes
+  kit_check.py and preflight; plan.json line_times are then planned times, written from the row plan.
+
 ## people_check.py: a person in a shot who should not be there
 - `scripts/people_check.py <clip>` runs by itself at the end of finish_wan.sh; `--edl <edl.json>` checks every shot of a cut
   made with intercut.py: run it, with flash_check.py, before the editor sees the cut (4 s a clip, 25 s for 28 shots).
