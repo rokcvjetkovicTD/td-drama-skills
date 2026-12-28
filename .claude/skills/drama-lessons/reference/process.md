@@ -386,10 +386,12 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   one is dead air and reads as a dub (L453). No clip is reviewed dry: finish_wan.sh takes the bed from plan.json
   "sound". A voice heard from a distance (a wide, a shout across a street) gets distance in level and air (the
   restored voice is always close and dry: distance is laid on in the edit).
-- Voice samples: every speaker gets a 5 to 6 s clean sample of the cast voice (the voice-isolated ElevenLabs line of
-  that character) as Audio 2 or 3 from the first clip on, also at a first appearance, unless the editor says otherwise
-  at the pilot; after an approved clip the sample may come from that clip, as the start text says (editor 2026-12-18,
-  L435, L428).
+- Voice samples (editor 2026-12-28, L640, start text): a character's first appearance has none, HappyWan gives the
+  voice from the description in CHARACTERS. When the editor has approved that character's first speaking clip by ear,
+  2 to 8 s of clean, uninterrupted solo speech from it, cleaned like the clip's voice, is the character's sample in
+  every later clip, named in the prompt; never padded from a short line, never an ElevenLabs line or preview. A
+  character without enough clean speech is flagged and gets a sample from the next approved clip. An ad already made
+  with takes keeps its samples to its end.
 - Voice-over gets the ad's voice chain like every other voice, unless the narrator is the dry ElevenLabs take laid
   whole (L290, overrides.md O21; editor 2026-12-18, L481).
 - `scripts/finish_wan.sh` does all of it and ends with scene_check.py clip (end beat, shot lengths, speech
