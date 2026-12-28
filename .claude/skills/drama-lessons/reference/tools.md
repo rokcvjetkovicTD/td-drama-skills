@@ -124,6 +124,11 @@ Rules live in SKILL.md, not here.
 - HappyWan extend (reference_task_type extend, video only, L520) bills the reference video's seconds as well, at about
   the same rate. C20 B14_p2: 6 s out + 3 s in = 94.95 credits, about 0.45 USD. cc_comfy's estimate counts only the output
   ($0.30-0.32), so add the input seconds yourself in the price table. Keep the reference to the 2-3 s the motion needs.
+- A held insert on HappyWan: a body with media [{"type": "first_frame", "url": "@file:tmp/<frame>.png"}, {"type": "last_frame",
+  the same file}], parameters 480P, 9:16, duration 2, audio false, no reference_task_type (auto) and no reference_* media;
+  cc_comfy.py sends it, 21.1 credits. With both ends on one frame the state of that frame holds and the shot sways a
+  little (C20_DANCE_EN S01d_t4, 2026-12-28: a gap between two hands that three text takes had closed, L618). The frame is
+  taken from the clip without re-encoding: `ffmpeg -i raw/<clip>.mp4 -vf "select=eq(n\,0)" -frames:v 1 tmp/<frame>.png`.
 - HappyWan and HappyWan Prime take audio only as reference_audio and speak the lines again. Only wan/wan2.7-i2v with
   driving_audio plays our audio untouched: 2 to 15 s, one first frame [L315]
 - wan2.7-i2v makes only 720P or 1080P and needs the audio as a public URL: it is not 480p, so it is used only with the
@@ -268,6 +273,9 @@ Rules live in SKILL.md, not here.
   the row '(the part of the line in this clip)'. Keep one file per cue in that plan, as the house tool asks
 
 ## clean_voice.py without ElevenLabs: the voice stem as its input
+- `local_voice.py <clip> <raw.mp4> <sample.wav> [<second sample.wav>]` does these steps for one clip (2026-12-28): voice
+  stem, clean_voice.py --file, the clip's own room sound low-passed under it, -16 LUFS, and it prints the hiss before and
+  after and the lag; the mix is tmp/local/<clip>_mix.wav. A clip made with audio off has nothing to clean.
 - When ElevenLabs is dropped for an ad (L610), the chain runs locally and free: Demucs (`python3 -m demucs --two-stems=vocals
   -n htdemucs`) gives the voice stem, and `clean_voice.py --file <stem as 48 kHz mono wav> <the speaker's voice sample>
   <out.wav>` takes the hiss out and sets the tone to the sample. C20_DANCE_EN S01b (2026-12-28): the clip as made had its
@@ -287,6 +295,9 @@ Rules live in SKILL.md, not here.
 - A person shot under a voice-over keeps its lips closed: measure the lip gap / face height with face landmarks over the
   whole shot (closed about 0.01 or less, speech about 0.06). Pick a replacement from `scripts/usage_map.py <master>
   --skip A-B`, never from memory: it lists the stretches of every raw clip that are not in the cut yet [L536]
+  The map shows what is unused, not what is good: before an unused stretch goes into a plan or lowers a price, read why it was
+  left out (plan.json `review_<take>` and `status` of that clip) and look at it large. C20_GIFTTAG_EN: two "free" stretches
+  for the ending had been replaced for a brand mark on a stopwatch and printed packs; the price had to go back up.
 - finish_clip.sh's TV treatment puts a room on every voice, voice-over included. A dry narrator (R27) comes from
   vo_block.py: high-pass 70 Hz, +1.5 dB at 3 kHz, light compression, -16 LUFS [L275]
 
@@ -489,6 +500,8 @@ Rules live in SKILL.md, not here.
   finish_wan.sh runs headroom_spans.py; how many px: craft.md 3 [L253]
 - face_height.py <clip or still> [every n frames] [from] [to] prints forehead, eyes and chin of every face in percent of the frame
   height: compare it with the Blender view's number before deciding whether a shot is too high (C20_NEIGHBOUR_EN S32e, 2026-12-24)
+  Since 2026-12-28 it also says WARN side when the side of the frame cuts the largest face by 8 percent or more for three looks, and
+  scene_check.py clip runs it on every clip (C20_NEIGHBOUR_EN S37: 13 to 33 percent of her cheek outside; S33: her step into the frame, no fault)
 - Otherwise enlarge that one shot about 12 percent, anchored at the top centre, on the raw file before finishing, then
   crop_check.py 1:1 again (a push-in on a hand-on-middle MS put the eyes at 21 to 22 percent) [L343]
 
@@ -559,6 +572,9 @@ Rules live in SKILL.md, not here.
   assemble_sync.py and roughcut.py now take a time within 0.01 frame of a frame boundary as that frame, so a rounded
   time no longer adds or skips one (C20 rough cut v1: round(319/24, 6) took S02b's frame 320 and round(343/24, 6) the first
   frame of S12's replaced reaction; caught before the cut went out). Still write them with floor
+- In edl.json (roughcut.py, assemble_sync.py) an out time names the last frame that stays: out 297/24 keeps frames 0 to 297, 298 of
+  them. To keep n frames write (n - 1)/24. In intercut.py's list the out frame itself is left out, so the same number keeps one frame
+  less (C20_NEIGHBOUR_EN S07 before its bridge, 2026-12-28: one frame more than planned, harmless there because she stands still)
 - Never join clips with ffmpeg's concat demuxer when their sound differs in rate or channels: a 44.1 kHz part
   (anullsrc=r=44100) among 48 kHz clips shrinks 8 percent and every later clip speaks early [L457]
 - Join a scene with scene_check.py seq (a trimmed part as <id>=<file.mp4>), a rough cut with roughcut.py. A join of your
@@ -639,11 +655,26 @@ Rules live in SKILL.md, not here.
   lines; `speech_look.py out.png raw/x.mp4:0.4:2.2:"raw" takes/y.wav:0:1.5:"take"` shows both as spectrograms. Eight warnings of
   C20_NEIGHBOUR_EN's 13 Christmas clips came down to one real fault this way (S32's swallowed "I'm").
 
+## shot_spec.py: the LIGHT line of a place that already exists on film
+- `light.mood` (2026-12-28) puts the level in our own words in place of the three steps the ratio gives ('bright and soft, high key' up to 2.5:1,
+  'contrasty and dramatic', 'low key with deep shadows'). Measure it on a frame of the footage the new shots must sit beside: the lead's face
+  against the tabletop or wall beside her (Lab L), the two halves of the face against each other, the saturation of skin and dress. C20_DUBAI_DE:
+  face L 37 against a tabletop of 37.5, halves 1.03 to 1.06:1, written as 'soft, even and dim: the faces are no brighter than the warm tabletop
+  and keep the muted colours of the room'. The stage 2 line (2:1, 35 degrees: 'Rembrandt light ... bright and soft, high key') made the pilot look lit.
+- It now warns when an evening place whose style names dusk, blue hour, night or candles is given 2.5:1 or less without a mood.
+- Which frame of existing footage a new shot opens on: follow the shot frame by frame first (dress, face, sky and table: saturation and Lab a, b; white
+  pixels in the caption band). The live video's shot 4 spent its first second in another state (dress saturation 66 falling to 56, a -5.4 rising to -0.5,
+  the lead upright, then leaning forward); the caption-free frames of the settled part lay between two sentences (21.2 to 21.6 s) and in one gap at 23.6 s.
+
 ## head_plan.py: what stands above each head
 - `head_plan.py blocking/<Lxx>_setups.json` draws each framed person's planned head on the still or empty background of every
   setup (tmp/<Lxx>_heads.jpg); ref_crops.py and scene_check.py pre draw the same outlines on their sheets. LOOK before the
   order: a lit branch stood exactly above Emma's hair in three shots of C20_NEIGHBOUR_EN S35 and read as antlers, and the
   next clip's porch roof would have been a hat; moving the crop sideways was free (L588).
+- It also measures the sides: WARN when a single's head (CU, MCU, MS) is planned beyond 5 or 95 percent of the width; ref_crops.py and
+  scene_check.py pre say it too, before anything is paid. S37 was planned at 57 to 101 percent and came back with a third of her face
+  outside. Free, but only half a remedy: cut on the action before the worst frames. The real one is a new take with her in the middle
+  and the crop of the background shifted sideways (the porch only at the edge) [L627].
 
 ## ref_crops.py: every setup's background out of one or two wides
 - Setups file: "masters": {"N": {"cam", "aim", "lens", "size", "hide"}}, one wide per direction the scene looks in; the best
@@ -687,6 +718,10 @@ Rules live in SKILL.md, not here.
   it in a clean shot in which she turns to the partner; a crop alone fails when the person stands close to her face.
 
 ## intercut.py and finish_lines.py: a scene from one-speaker clips
+- A cut from clips that did not go through finish_wan.sh (an ad without ElevenLabs, L610; a rough cut): give intercut.py
+  "pics" (the raw takes), "voice_files" (tmp/local/<clip>_voice.wav from local_voice.py) and "captions": false; it looks for
+  the stems in tmp/stems/htdemucs/<clip>_src, so link them once: `ln -sfn local/demucs tmp/stems`; every clip needs its
+  "take" in plan.json locations[].clips, and a clip made with its sound off "silent": true (C20_DANCE_EN, 2026-12-28).
 - Coverage: each clip holds ONE speaker's lines in the order of the scene, the partner silent or out of frame, plus a few
   seconds of listening; the scene is then cut from these clips. Second speakers inside a clip start 2 to 2.5 s late and
   the shot waits for them; with one speaker per clip the edit decides the rhythm. C20_GIFTTAG_EN dinner and hallway
@@ -730,6 +765,9 @@ Rules live in SKILL.md, not here.
   its own sound has the steps at their right level. Lower a laugh with the range's fourth number (-5).
 - WARN caption "comes up x s before its words": the row starts at Whisper's stretched first word. Read the real start with
   speech_look.py, correct tmp/<clip>_tv.ass, burn it with subs_tv.py <clip> --burn and cut again.
+- A sentence that goes on under an insert without the speaker's face (S37: "It came with three free gifts." over the gift box):
+  layers carry no captions, so put the take into the clip's own voice file at its time (after voice_restore.py, 130 ms fade, L624)
+  and add its row to tmp/<clip>_tv.ass by hand; intercut.py then takes both, sound and caption, with the shot.
 - A beep, a bell or a shutter in "layers" lies at least 24 dB under the bed's voice level while somebody speaks: at -10 dB a timer
   beep took the word "Ten" (same scene, 0:46).
 - A shot starts just before its voice: when the speaker's turn is written early the model holds the mouth a little open

@@ -130,6 +130,7 @@ def fitted(D, src, only, force):
         im.save(out, compress_level=3); im.save(f"tmp/refs_jpg/{loc}_set_{k}.jpg", quality=93)
     with ThreadPoolExecutor(4) as ex: list(ex.map(cut, jobs))
     json.dump(done, open(pj, "w"), indent=1)
+    warn += head_plan.edges(D, C, sheet)
     if sheet:
         w, h, cols = 225, 400, 6; W = Image.new("RGB", (min(cols, len(sheet)) * (2 * w + 12), math.ceil(len(sheet) / cols) * (h + 22)), (16, 20, 28)); d = ImageDraw.Draw(W)
         for i, k in enumerate(sheet):
