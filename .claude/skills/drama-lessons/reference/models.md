@@ -242,10 +242,19 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   HappyWan job; the Meta rules on what the picture may show stay as they are (product_and_policy.md 4).
 
 ### Sound
-- With sound on, it adds sound of its own around the voice: room sound, a tonal bed, swells, stings and music-like
-  notes, also under silent reaction rows and when the prompt and the negative prompt say no music. Its commercial
-  licence is unconfirmed: ask whoever holds the Comfy contract before keeping any of it. The clip's own voice is kept
-  and isolated; the bed, the effects and the music come from our own sources (R45, R31). [L297, L323, L284]
+- With sound on, it makes the sound of what is in the picture, on the frame: the room, steps, a chair pushed back,
+  someone sitting down, paper torn, a pour, a scoop and a stir. That sound comes first: voice isolation keeps only the
+  words, and own_sound.py (run at the end of finish_wan.sh) lays the clip's own sound back under the finished voice,
+  the model's steady hiss taken out first (dehiss.py). In a quiet room the bed is built from the clips' own background,
+  not from a new ElevenLabs room tone (editor 2026-12-22; tools.md, Room tone and footsteps). [L368, L526]
+- It also adds what nobody asked for: a tonal bed, swells, stings and music-like notes, also under silent reaction rows
+  and when the prompt and the negative prompt say no music, and a steady hiss (over -52 dB against the speech it is
+  heard as static). The music-like parts are not kept: music comes from ElevenLabs Music (R31). [L297, L323, L609]
+- What it cannot make on purpose comes from ElevenLabs sound effects (el_sfx.py) or drama-ad's sfx library: the
+  designed effects of the edit (a sting on a hit, a whoosh on a transition, a boom), placed on the cut frames, and the
+  sound of anything that is not in the picture (a door in another room, a phone off screen) (R31). [L498]
+- Its commercial licence is unconfirmed, and its own sound already goes into finished clips: ask whoever holds the
+  Comfy contract. The clip's own voice is kept and finished by the ad's voice chain (R45). [L297, L284]
 
 ### Price and time
 - Billed 10.55 Comfy credits a second at 480P, every clip exactly its seconds times 10.55: 6 s 0.30 USD, 20 s 211
