@@ -514,6 +514,14 @@ Rules live in SKILL.md, not here.
   steps at room level. Old sound hides in consonants ('kt', 's') and 60 ms after the fade-out [L400]
 - Then rebuild the window from the room stem, the leaked stretch replaced by quiet room sound, plus only the new words,
   up to the next cut; the speech check does not hear the residue [L400]
+- A word taken out where no mouth is on screen needs no new recording (C20_NEIGHBOUR_EN: "three free gifts" > "three
+  gifts", twice, free): cut from the middle of a vowel to the middle of the same vowel ("three | free", 6 ms crossfade on
+  the pitch period, pitch step under 5 percent), or in the silence before the next consonant when the pitch would jump
+  there. Shift the shorter sentence so its end stays near the old end, and time its captions again; the picture stays
+- A sentence replaced inside a finished mix by taking the old voice off it: first fit the gain at which the mix holds it
+  (least squares over the sentence: a stereo voice file averaged to mono sits 3 dB under ffmpeg's -ac 1 of a float mix)
+  and demand a rest under -35 dB. Then look at the spectrogram of the finished film: the recogniser wrote the right
+  words in three of four readings over an echo of the old sentence 8 dB down [L645]
 - A listening shot that replaces a two-shot where the listener laughed leaves the laugh under the speaker's words: mute
   the clip's voice over the phrase and lay the phrase from the take (speaker off screen) [L325]
 - Match it to the speaker's clip voice: EQ from the third-octave average spectrum of the same words, then the level;
@@ -786,6 +794,13 @@ Rules live in SKILL.md, not here.
   clip before it, and write what the other camera sees into the prompt, not into the states.
 - Speech from the prompt, no Audio 1 (L610): a house job with "sound": true and the voice samples as its "audio" passes
   kit_check.py and preflight; plan.json line_times are then planned times, written from the row plan.
+- An ad that keeps its takes to the end (R14's last sentence): the quote of a line stands only in the kit's cue line ('[1.0–4.2s] Husband says “...”'),
+  so preflight's delivery check on a hit line ('the prompt does not say how it is said') cannot see the delivery written in the row ('says his line
+  flat and cold, through his teeth'). The WARN stays with that reason; the cue lines of comfy.py --dialogue are left as the kit wrote them
+  (C20_DUBAI_DE, 2026-12-28).
+- A line after a silent action in the same clip comes early or late by up to 2.8 s (models.md 2), so a prop that both a wide and a close shot show
+  is better planned backwards from the frames the clips open on: write the close shot so that its state at each cut is the state of the wide's
+  opening frame (C20_DUBAI_DE: the Wife lowers her glass while she waits, because the wide of the answer opens on a frame with her hands low).
 
 ## face_life.py: how much a face lives, against the footage beside it
 - `scripts/face_life.py <label> <video> <start> <end> [box]` prints head travel (face heights a second), head turns, mouth opening, the movement of the
@@ -877,6 +892,13 @@ Rules live in SKILL.md, not here.
 - After the build run pace_cutcheck.py <clips> (level curve and words in every cut-out part) and qa_gate on each paced
   clip; give back a cut that leaves a shot piece under 12 frames with words [L204]
 - Skip cuts under 0.5 s and never cut inside a pour or another continuous action [L204]
+- On a finished rough cut work on its edit list, not on the clips: `pace_edl.py scan <edl.json> <cut.mp4>` (every pause from
+  the clean voices, the shot changes in it and what sounds in it), decide pause by pause from its frames, write trims.json,
+  `apply`, roughcut.py, `check` (kept frames identical, word ends at the new joins, a sheet of all joins). C20_NEIGHBOUR_EN
+  v9 > v10: 41 pauses, 40.6 s, median shot 3.3 > 3.0 s, no word lost. Read every LOOK line of `apply`: a pause without words
+  still holds acting (a bitter laugh, a door, a step, a hand on the worktop); 6 of the first 41 trims ran into one [L206]
+- A recogniser that heard a word once in a file writes it again later from context: check a removed word on a short
+  piece of its own, and on the spectrogram of the finished film
 
 ## Room tone and footsteps: el_sfx.py sounds
 - Describe a room tone by what is heard at a normal level, never by how quiet it is: 'very quiet, a faint distant
@@ -1057,6 +1079,9 @@ Rules live in SKILL.md, not here.
   USD a minute) goes into report.md with its minutes and one line to the editor [L289]
 
 ## ffmpeg and shell
+- `scripts/ring_out.py <src> <out> <first frame> <last frame> <x> <y>`: a small ring painted out of a hand in a held shot
+  (found afresh in every frame, filled from the skin beside it); free, where a new take would bring the ring back from
+  its reference frames (C20_OMA_DE S41: 157 frames, checked enlarged at the start, the middle and the last frames).
 - A join made by hand that ends a clip at its own cut: cut by frame number, not by seconds. A cut found at 4.42 s is
   frame 106, which starts at 4.4167 s; `trim=0:4.42` kept that frame, and the clip's next shot flashed for one frame
   before the following clip (C20_OMA_DE, the phone sequence; the editor saw it in the review file: 'nenaden cut vmes
