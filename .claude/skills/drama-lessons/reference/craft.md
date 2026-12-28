@@ -79,7 +79,8 @@ with few buyers means check the hold; record the change and the new number as a 
   side before any clip.
 - Accessories in positive words ("plain earlobes without jewellery", "plain bare hands"): a negated item gets drawn. Never "bare ring finger":
   the word ring puts a band on the hand (L292; again in C20_GIFTTAG_EN L10s, where "her ring finger is bare" gave her a
-  thin ring in both shots that showed the hand). Read a sheet's text for it too before it is copied into CHARACTERS;
+  thin ring in both shots that showed the hand; the next clip, L08s, said "plain bare hands" and both hands stayed bare
+  round a cup for 26 s). Read a sheet's text for it too before it is copied into CHARACTERS;
   preflight.py warns.
 - **The after sheet is the money shot** (editor, L62): a 10 out of 10 for her age, model-like, about 8 to 10 years
   younger, sculpted face, snatched jawline, very slim toned figure, polished glam hair and makeup, a figure-flattering

@@ -397,7 +397,9 @@ Rules live in SKILL.md, not here.
   1 s line lost 0.4), the narrator (clean from the start) by about 0.1; every word came through. A guide cleaned
   this way did not make a better raw HappyWan voice in the first clip with it (L10s, one line of 1.8 s: guide 7.1, raw 6.0,
   finished 7.2; three kitchen clips with voice_iso.py guides: 7.0 to 7.6, raw 6.5 to 6.6, finished 7.6 to 7.9): the gain comes
-  from the chain after Wan. The call clips L08s and L08c (nine lines) will show it on more speech.
+  from the chain after Wan. On more speech it did: the call clips L08s and L08c (nine
+  lines, 2026-12-28, guides cleaned the same way, 7.8 both) gave the best raw HappyWan voices of the ad, 7.0 for Sarah and
+  7.7 for Charlotte against 6.0 to 6.6 in the clips before, and 7.6 and 7.9 finished: clean every guide and sample.
 - `scripts/voice_swap_mix.py` changes the voices inside a cut that is already mixed and approved. `--edl <list.json> <voice
   stem.wav> <out.wav>` for a cut of intercut.py: the new layer comes from the cut's own list, after the list has given the
   old stem back on the old voices (C20_GIFTTAG_EN evening: 75 dB under it), and a gain that had made up for the old voice is
@@ -773,6 +775,16 @@ Rules live in SKILL.md, not here.
 - Speech from the prompt, no Audio 1 (L610): a house job with "sound": true and the voice samples as its "audio" passes
   kit_check.py and preflight; plan.json line_times are then planned times, written from the row plan.
 
+## face_life.py: how much a face lives, against the footage beside it
+- `scripts/face_life.py <label> <video> <start> <end> [box]` prints head travel (face heights a second), head turns, mouth opening, the movement of the
+  mouth corners, brows and blinks. Run it on the pilot and on the footage it must sit beside (or an approved clip of the same shot size), while the
+  person speaks and while she listens. C20_DUBAI_DE: the live video's people 0.61 to 0.94 travel and 0.043 to 0.062 corners; the batch the editor
+  called 'too AI' 0.41 to 0.60 and 0.016 to 0.026, one face without a blink in 8 s. No colour, word or voice check sees this.
+- Beside it, by hand until it is a script: fine detail on the face at delivery size (the face minus its 1.5 px blur, standard deviation), and the same
+  measure on the foreground and the background: in a real close shot the face is the sharp layer. The live video's close shot read face 3.7 to 4.3,
+  hair in front 0.4, guests behind 2.0; ours 2.9 to 3.4, 0.7, 2.9. A close shot opened on an upscaled crop of a wide frame had half the detail of
+  the live video's close shots (Laplacian 31 to 54 against 61 to 105) and eyes without lights in them (contrast 12 to 18 against 28).
+
 ## people_check.py: a person in a shot who should not be there
 - `scripts/people_check.py <clip>` runs by itself at the end of finish_wan.sh; `--edl <edl.json>` checks every shot of a cut
   made with intercut.py: run it, with flash_check.py, before the editor sees the cut (4 s a clip, 25 s for 28 shots).
@@ -992,6 +1004,10 @@ Rules live in SKILL.md, not here.
     own cuts and every shot's own phase then have to be told apart.
   - After the cut: `scripts/skip_check.py <video>` (40 s for 9 min) lists the places left, strongest first. On C20 v43 it
     listed 155, after smoothing 18: gestures without a missing frame and places already evened.
+  - A camera move of 3 px a frame or more (a slide along a table, a push-in): the three steps skip_smooth.py makes are a
+    third faster than their neighbours and still read as a small pulse. `scripts/even_slide.py <raw> <out> --box <table and
+    products, in pixels>` on the untouched raw clip instead: each double step is spread over 25 frames, at most 10 % faster
+    (30 s for a 3 s clip; silent clips only). C20_NEIGHBOUR_EN S38a: 4.8 / 10.0 / 5.1 px became 5.1 / 5.3 / 5.4.
   - How: the two frames at the jump (n-1, n) are made anew so the double step becomes three even ones. Their place comes
     from the optical flow times the share of the way, their texture from the nearest real frame; RIFE 4.25 lite (ONNX, MIT)
     only where the flow does not hold. RIFE alone is not enough: asked for 1/6 of the way it leaves movements under 6 px at
@@ -1006,6 +1022,10 @@ Rules live in SKILL.md, not here.
     frame numbers do [L583] (C20, 2026-12-24)
 
 ## report.md and costs: router.py report, td_aicc_cost
+- A moment out of a silent shot without a visible cut: `scripts/cut_moment.py <raw> <a> <b> <out>` keeps the frames up to
+  a and from b on and makes 4 between them; `--find a0-a1 b0-b1 --box <face>` names the pair with the least movement (up to
+  about 6 px on the face is not seen). For a silent face under a voice-over whose lips part for a second: it reads as if she
+  spoke. C20_NEIGHBOUR_EN S38b: 23 frames out, 5 px, no join visible (2026-12-28).
 - router.py report rewrites report.md from scratch: keep the ad's own report in ad_report.md and append it after the
   LAST router.py report; after any later run, append it again [L409]
 - td_aicc_cost takes only tool comfy or higgsfield, and we note only Higgsfield (R42): an ElevenLabs Music track (0.15
