@@ -218,7 +218,9 @@ for pat, word in FILTER.items():
     if re.search(pat, q):
         W("policy", f"filter word: {word}")
 for m in re.findall(r"\bno (earrings?|jewell?ery|necklaces?|rings?|bracelets?|watch|glasses|tattoos?|piercings?|makeup)\b", q):
-    W("policy", f"negated accessory 'no {m}' tends to be generated; describe it positively ('plain earlobes without jewellery', 'bare ring finger')")
+    W("policy", f"negated accessory 'no {m}' tends to be generated; describe it positively ('plain earlobes without jewellery', 'plain bare hands')")
+if re.search(r"\bbare (?:left |right )?ring fingers?\b|\bring fingers? (?:is|are|stays?) (?:bare|empty|naked)\b|\b(?:without|not wearing) (?:(?:a|her|his|any|the) )?(?:wedding |engagement )?(?:rings?|bands?)\b|\b(?:ring|band) is gone\b|\bringless\b", q):
+    W("policy", "the word 'ring' puts a ring on the hand, also when it is denied (L292): write 'plain bare hands' (craft.md 2)")
 if re.search(r"\bno @\w+", Q):
     W("policy", "'no @ELEMENT' attaches the element; write 'no coffee products of any kind'")
 if "tumbler" in q:

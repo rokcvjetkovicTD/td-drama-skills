@@ -88,6 +88,9 @@ Rules live in SKILL.md, not here.
   34 line takes only this one is marked SKIP. The second recording of the line, already paid for, was clean. With no
   clean recording: ask for three new ones of that line alone in one go (about 0.5 credit a character each) and run --compare on them:
   of five recordings of 'I thought you had surgery.' one was clean at 'thought you', of four of line 49 three.
+  A single LISTEN where a word ends in t and the next begins with a vowel is a British glottal t, not a fault: 'what I'm' (130 ms
+  rough) in a take, and 'accident in', 'different about', 'that is' (60 to 100 ms) in three clips the editor had approved
+  (C20_GIFTTAG_EN, 2026-12-28). No new recording for it: name the second in the guide mp3 and let the editor hear it.
 - A word that stands alone after half a second of silence ('... Christmas, | and | he gave it') was swallowed by the model; in
   the recording where it follows at once Whisper is sure of it (0.85 against 0.55). Compare that number between recordings.
 - Before the price: join the clip's guide lines as the model gets them (pauses shortened to 0.6 s) into one mp3 and send it.
@@ -391,8 +394,10 @@ Rules live in SKILL.md, not here.
   It cleans ElevenLabs takes too, free, before they become Audio 1 or a voice-over (R16): all lines of one speaker in one
   file with 0.6 s of silence between them, the untouched takes as the guide, then cut apart again. C20_GIFTTAG_EN, 18 lines
   on voice_score.py's scale: the two actresses rose from a middle value of 6.7 to 7.35 (eight of nine lines better, a
-  1 s line lost 0.4), the narrator (clean from the start) by about 0.1; every word came through. Whether a guide cleaned
-  this way also makes a better HappyWan voice than one from voice_iso.py is open until the first clip is made with it (L10s).
+  1 s line lost 0.4), the narrator (clean from the start) by about 0.1; every word came through. A guide cleaned
+  this way did not make a better raw HappyWan voice in the first clip with it (L10s, one line of 1.8 s: guide 7.1, raw 6.0,
+  finished 7.2; three kitchen clips with voice_iso.py guides: 7.0 to 7.6, raw 6.5 to 6.6, finished 7.6 to 7.9): the gain comes
+  from the chain after Wan. The call clips L08s and L08c (nine lines) will show it on more speech.
 - `scripts/voice_swap_mix.py` changes the voices inside a cut that is already mixed and approved. `--edl <list.json> <voice
   stem.wav> <out.wav>` for a cut of intercut.py: the new layer comes from the cut's own list, after the list has given the
   old stem back on the old voices (C20_GIFTTAG_EN evening: 75 dB under it), and a gain that had made up for the old voice is
