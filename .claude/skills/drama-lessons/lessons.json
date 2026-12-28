@@ -1,5 +1,5 @@
 {
- "next_id": 641,
+ "next_id": 642,
  "lessons": [
   {
    "id": 1,
@@ -16513,6 +16513,23 @@
      "date": "2026-12-28",
      "ad": "",
      "text": "retired: merged into R14, R16, What wins (ours over the start text), craft.md 5, process.md 7 (Voice chain), models.md 1 and 2, overrides.md O6 and O7, preflight.py (delivery) and emotion_check.py (2026-12-28)"
+    }
+   ]
+  },
+  {
+   "id": 641,
+   "stage": "edit",
+   "rule": "Voice-over is HappyWan's voice too, never an ElevenLabs take: the narrator's lines are spoken in a voice clip (a short HappyWan clip of the narrator saying them in a close shot, the character's voice sample attached), its sound goes through the ad's voice chain and is laid under silent pictures with vo_block.py, and its picture is not used. A narrator who also appears on screen keeps one voice in both; a narrator who never appears gets a voice from CHARACTERS, approved by ear on the first voice clip.",
+   "why": "A dry ElevenLabs take as the narrator gave a character one voice in the voice-over and another in her own clips, and kept ElevenLabs in the ad after the editor dropped it for every other voice (L640).",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "Editor 2026-12-28, asked whether the narrator's voice-over should come from HappyWan too: 'VO tudi iz HappyWan'."
     }
    ]
   }
