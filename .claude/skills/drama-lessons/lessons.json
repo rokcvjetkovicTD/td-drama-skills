@@ -1,5 +1,5 @@
 {
- "next_id": 619,
+ "next_id": 620,
  "lessons": [
   {
    "id": 1,
@@ -15912,6 +15912,25 @@
      "date": "2026-12-28",
      "ad": "C20_DANCE_EN",
      "text": "C20_DANCE_EN 2026-12-28, S01d (his hands on her back must not meet: the next line is 'They don't meet anymore'): t1 'his fingertips reach towards each other and stop a clear hand's width apart' had the gap for 0.2 s, then the fingertips touched from 0.4 to 1.5 s; t2 with frame 0 of t1 attached and 'inch towards each other by no more than a finger's width, stop, and ease back' kept a gap of a hand to two fingers for 0.9 s, nearly closed it at 1.0 to 1.3 s and opened it again. The edit uses the first 0.92 s of t2."
+    }
+   ]
+  },
+  {
+   "id": 619,
+   "stage": "scenes",
+   "rule": "A close shot of hands on a body shows them where the shot before left them. In a dance hold or an embrace the man's hands lie low on the woman's back, at belt height, never up on her shoulder blades: write that height into the insert's SETUP subject, its KEY PROP and its row, set the setup's target at that height in the setups file, and compare the insert with the last frame of the shot before it before the editor sees it.",
+   "why": "The viewer has just seen where the arms went; hands that sit a hand higher in the next shot read as another moment.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DANCE_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN 2026-12-28, S01d (his hands that do not meet behind her back): the two-shot before it ends with his arms round her at belt height, the insert showed his hands on her upper back under her hair. Editor: 'roke so na zgornjem delu hrbta v kadru a pred tem se primeta za ples in bi morale roke biti spodaj na ledvenem delu, popravi kader'. My setup had its target at 1.18 m and the row said only 'on the back of her plaid shirt'."
     }
    ]
   }
