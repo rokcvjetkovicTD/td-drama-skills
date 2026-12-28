@@ -403,6 +403,13 @@ Rules live in SKILL.md, not here.
   raw/<id>_t<k>_smooth.mp4, else raw/<id>_t<k>.mp4. In a cloud session with torch 2.16 it stopped at "module 'torch.jit'
   has no attribute 'load'": the loader is taken from torch.jit._serialization when the short name is gone (C20_OMA_DE,
   2026-12-25).
+  INVENTED (2026-12-28): the restoration can also make sound where the clip has none. C20_DUBAI_DE I1WN (a 1.2 s line, then 7 s of a silent face):
+  the restored voice held pulses of unvoiced hiss at the level of the words from 3.0 to 5.5 s and at 7.2 to 7.9 s, where the raw sound has only its
+  room 25 dB under the words; the speech check passed (no word), voice_score.py read it as 5.8 s of speech in a clip with 1.2 s, and the review copy
+  carried it. The script now prints INVENTED with the stretch (restored voice within 18 dB of its loudest words, raw sound 14 dB or more under it,
+  0.15 s or longer); silence it with `--mute a-b a-b` (every stretch after ONE --mute: a second --mute replaces the first), then finish the clip
+  again. The pulses differ from run to run, so mute the whole silent stretch, clear of the words beside it. A quick hand check on any finished clip:
+  the share of 'dead air' in finish_wan.sh's report against the silent seconds the clip should have (I1WN: 38 percent in place of 76).
   It cleans ElevenLabs takes too, free, before they become Audio 1 or a voice-over (R16): all lines of one speaker in one
   file with 0.6 s of silence between them, the untouched takes as the guide, then cut apart again. C20_GIFTTAG_EN, 18 lines
   on voice_score.py's scale: the two actresses rose from a middle value of 6.7 to 7.35 (eight of nine lines better, a
@@ -840,6 +847,21 @@ Rules live in SKILL.md, not here.
   it in a clean shot in which she turns to the partner; a crop alone fails when the person stands close to her face.
 
 ## intercut.py and finish_lines.py: a scene from one-speaker clips
+- People's own sounds (L653): `"breath": [[13.92, 15.0]]` on a shot lays the sob, gasp, sigh or the breath before a line from HappyWan's own voice stem, at its
+  clip's own time; a third number is its loudest 200 ms beside the words of the scene in LU (a sob that carries the shot -3 to -6, an audible breath -7 to -12,
+  the breath before a line as HappyWan made it, about -14). `WARN person` names each one that nothing lays. For an older list, or a mix that must stay as it is:
+  `scripts/breaths.py <edl.json>` lists them in seconds, `scripts/breaths.py <edl.json> --into <mix.wav> <voice.wav> <new mix.wav>` adds only them.
+- The same check on a whole film (roughcut.py's list), after isolation or voice_restore.py: `scripts/breaths.py --film <edl.json> <starts.json>
+  <name>_dia.wav` (14 s for 7 min; the raw clips' voice stems first, demucs --two-stems vocals). C20_NEIGHBOUR_EN v11, 2026-12-28: 4 places named,
+  none a loss (a box set down, a car, an engine, the breath before a shout). Look at the face and at both spectrograms before you call a sound missing.
+- Whether music covers a sniff, sigh or gasp (L654) is read above 2.5 kHz, not on the whole level: Emma's sniff in the street's swell is 3.5 dB
+  under the music as a whole and 22 to 36 dB over it up there, because soft piano and strings hold almost nothing in that range.
+  Look at the face first: what is under another person's words, on closed lips or far away in a wide shot stays out.
+- The end of a voice range is set by its sound, not by the transcript: `WARN word cut` (intercut.py; `scripts/breaths.py <edl.json>` on any list) names a range
+  that stops or starts inside a word and the second to put there. A weak last consonant gets its own range in "voices", split in the silence before it, with "db"
+  (C20_GIFTTAG_EN 'Call me in 8 weeks': the ks +9 dB; about 8 to 14 dB under the vowel reads as finished).
+- `--sound <old finished file>` (2026-12-28): when only sounds or levels changed, the picture and burned captions of the old file are taken over bit for bit
+  and only the sound is built again (C20_GIFTTAG_EN opening, 178 s: 1 minute in place of 4). It stops when a shot or a caption differs.
 - A dry voice-over take (narrator, a faceless thought) goes into the list's "takes": {"VO19": {"file": "takes/vo/…wav", "ass": "tmp/VO19_tv.ass"}}
   and is then laid like a clip's voice in "voices", with its captions (C20_GIFTTAG_EN opening, 2026-12-28).
 - Colour tags: intercut.py, skip_smooth.py and steady_shots.py write BT.709 tags since 2026-12-28. Before, their files were untagged: the numbers were
@@ -938,6 +960,11 @@ Rules live in SKILL.md, not here.
   neighbours, level each to the same rms, loop them in random order with 60 ms crossfades to about 30 s at -54 dBFS rms,
   then set it as plan.json "sound" bed (C20 L03: sfx/L03_room_from_clips.wav from S20, a review sequence of seven clips
   at 0 percent dead air) [L526]
+- voice_restore.py after a line, in a shot where the person walks off: the restoration read her steps as a phrase, lifted them
+  14 dB and gave them a voice-like sound (C20_OMA_DE S47: voice_swap.py printed BACK 6.16-6.85 (-67>-3); in the raw those
+  seconds were unvoiced, 29 dB under the line; a recogniser read a whole sentence into the restored version). Every BACK
+  outside the lines is read against the raw: unvoiced and quiet there means steps or cloth, so --mute the span and let
+  own_sound.py bring the steps. A LOST sound of the person (a sigh at the end) comes back with --keep a-b@0 (L653).
 - own_sound.py and a voice that 'echoes' (editor, C20_OMA_DE S41, 2026-12-28: 'ne zveni naravno in odmeva'): the model had put the
   speaker into the room (a far speaker in a wide and a two-shot); Demucs kept the dry words as vocals and left the room in
   no_vocals, and that stem went back under the clean voice 29 dB under the words, rising 39 dB with them (the ad's 39 other
@@ -955,6 +982,19 @@ Rules live in SKILL.md, not here.
   fps); a step lands where a downward burst stops [L417]
 - Cut single hits from one ElevenLabs sound of separate steps (peaks of 10 ms levels), each peak on its landing, a slip
   and landing as its own sound, at the foreground level of process.md 7 (Levels) [L417]
+
+## Music fitted to the picture: music_fit.py (free, after the order)
+- `music_fit.py beats <track> --at <start>` prints every beat with its chord and level; read off the phrase (the chords
+  that come back) and the beats of the bloom, the strongest chord and the closing chord. `music_fit.py cut <fit.json>
+  <out.wav>` keeps whole phrases, joins them 12 ms before the next chord's attack and stretches by at most 2 percent.
+  C20_NEIGHBOUR_EN act 2 (2026-12-28): the order had the last chord 5.7 s too early and its repeat inside the model's own
+  fade; three joins and 1.8 percent put four chords on the title, the reveal, the kiss and the end within 0.02 s [L655].
+- Cut only where the chord before the join is the same on both sides, or on a plain cadence under a line. Then compare
+  each join with the same chord change that was not cut: level in 0.1 s steps and a spectrogram.
+- The times for the sheet come from the voice, not from the recogniser's words: energy inside the caption rows
+  (mix_film_music_example.py prep). After a pause a word starts 0.1 to 0.7 s too early there, once 3.2 s ("What?").
+- The layers of a cut (ASM_STEMS) are written before the assembler's last step (one gain, limiter, 3 ms late): rebuild the
+  cut's own sound with that step and compare it with the film before anything is mixed on it (the same prep) [L657].
 
 ## Music and stings: mix_bed.py and mix_cut.py
 - mix_bed.py <clip> <music> <out> sting=<file>@<start>:<gain>[:<fade out at>] holds the music under the voice frame by
