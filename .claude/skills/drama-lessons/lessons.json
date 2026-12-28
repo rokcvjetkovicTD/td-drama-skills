@@ -15382,7 +15382,7 @@
    "rule": "A medium shot comes back from HappyWan with the head about ten points higher than the Blender view planned: write the full HEADROOM block in every medium shot too ('the top quarter of the frame shows only the background ... the eyes sit a little above the middle of the frame height'), because 'the top fifth' and 'a third of the frame height' leave the eyes on the 1:1 line; then measure with face_height.py",
    "why": "S32e's walking reveal was planned with the eyes at 35 percent and came back at 21 to 26.5 (median 24.6, 1:1 starts at 21.9); the same person framing with the full block (S26, S27 of the same ad) gave 25 to 30 percent",
    "status": "confirmed",
-   "seen": 7,
+   "seen": 8,
    "ads": [
     "C20_NEIGHBOUR_EN",
     "C20_GIFTTAG_EN",
@@ -15424,6 +15424,11 @@
      "date": "2026-12-28",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE 2026-12-28, S33e: the same close-up made again as a medium close-up with the full block and a crop of the first take as 'the size of his head in the frame and the height of his eyes are exactly like this': eyes at 29.5 to 31.6 percent (first take 22), PASS in 1:1"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE 2026-12-28, S41: a hand-written two-shot (a standing woman, a kneeling one) with 'her eyes two fifths of the way down the frame' came back with the standing head at 18 percent; the same clip's singles with the full block sat at 26 to 34 percent"
     }
    ]
   },
@@ -16275,9 +16280,10 @@
    "rule": "Close shots and camera moves are rationed in every scene: a close single, a tighter size or a move only on the moments that carry the emphasis (the insert of the key prop, the line of the turn, the face the hit lands on), usually two or three in a scene; every other line is planned in a wider frame (a two-shot or a wide with the listener in it, lips closed), so the cut has something wide to return to. Coverage by one speaker per clip (L574) does not mean one single per line: before the price, count the scene's shots by size (face_height.py: face height in percent of the frame; in 9:16 a single starts at about 20) and give the lines that only carry the story a wider speaking shot; no wordless extra close shot the brief does not name. After every clip measure the float (shake_check.py) and lock it (steady_shots.py) before the cut.",
    "why": "Too many close shots and moves take the effect from the ones that matter, and once every line exists only as a single the edit can trim but never widen.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_DANCE_EN"
+    "C20_DANCE_EN",
+    "C20_OMA_DE"
    ],
    "created": "2026-12-28",
    "evidence": [
@@ -16285,6 +16291,11 @@
      "date": "2026-12-28",
      "ad": "C20_DANCE_EN",
      "text": "C20_DANCE_EN intro 2, editor on the finished cut, 2026-12-28: 'pretiravanje na closeupih. ali je tako izrecno navedeno v skripti?' and then 'Drugace so emocije in kadri odlicni. Samo closeupov in premikov kamere je malo prevec, zato izgubijo ucinek. Prihrani jih za trenutke, ko res kaj poudarijo.' The brief named one close-up (the hands). Cut 3: 14 shots from 10 camera positions, 7 close singles (faces 20 to 46 percent of the frame height), 1.7 s of two-shot between 6.5 and 36 s, and five clips floating 7 to 17 px although the prompts said locked off. Free fix, cut 5: 12 shots, 5 close singles, the tightest one (46 percent, a wordless look the brief does not have) out, the hands insert followed by ONE held shot of the lead for the key line, the floats locked to 0.5 to 2.7 px. Lines 4 to 9 existed only as singles, so nothing wider could be cut in without a new clip."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE 2026-12-28, the bridal suite (five lines): planned with six close singles, one per line and one wordless; re-planned before the first paid clip to three (the line of the turn, the mother seeing the bride, the tear peak). The dressmaker's line went into a two-shot with the listener (kneeling speaker, standing listener), the bridesmaid's question into a medium shot over the listener's shoulder; both came right on the first take and the cut has wide frames to return to. Cost of the rule: the two-shot of a standing and a kneeling woman put the standing listener's eyes at 18 percent of the frame, above the 1:1 crop: a two-shot needs its own HEADROOM line for BOTH heads (between the upper and the lower quarter of the frame) and a framing reference"
     }
    ]
   },
