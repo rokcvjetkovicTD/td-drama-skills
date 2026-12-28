@@ -582,6 +582,12 @@ Rules live in SKILL.md, not here.
 - An overlay or insert laid with ffmpeg sits on the 24 fps grid: start at a whole frame (k/24), end exactly on the
   clip's own shot change (hold the last frame with tpad clone), then flash_check.py on the clip [L386]
 - Every gap between an insert and a cut leaves a 1 to 11 frame flash, found otherwise only after a full rebuild [L386]
+- A free insert from a still that is paid already: `scripts/still_move.py <still.png> <out.mp4> --from x,y,width --to x,y,width --frames n` makes a
+  real camera move with depth (near things pass faster than the wall, so it is no zoomed photo) at 480x854, 24 fps, with the clips' grain, about
+  20 s a shot. For objects, rooms, streets and the product; never for a face or hands. Look at the still at full size first, and at the last frame;
+  `WARN fold` names edges that bent. C20_GIFTTAG_EN (2026-12-28): 8 of the ending's 31 shots (18 of 69 s) and two memory inserts of the kitchen
+  that had shown act 2's footage again, instead of about 1.10 USD of silent clips; the editor's verdict is still open.
+- A clock's ticking on the beat of the music, made free: scripts/examples/mk_tick_example.py (C20_GIFTTAG_EN ending, 2026-12-28).
 - Never paint an effect on a person: no glow, highlight, tint or drawn overlay on a face or body to show water under
   the skin or any other mechanism. The editor rejected the light-blue glow cut-ins this file once described (C20,
   2026-12-21: 'to ni realistično serija still, tega se nesme počet'). Show a mechanism with real footage: the speaker
@@ -847,6 +853,10 @@ Rules live in SKILL.md, not here.
 - The end of a voice range is set by its sound, not by the transcript: `WARN word cut` (intercut.py; `scripts/breaths.py <edl.json>` on any list) names a range
   that stops or starts inside a word and the second to put there. A weak last consonant gets its own range in "voices", split in the silence before it, with "db"
   (C20_GIFTTAG_EN 'Call me in 8 weeks': the ks +9 dB; about 8 to 14 dB under the vowel reads as finished).
+- `own tail` (2026-12-28): HappyWan cuts its sound up to 0.1 s after its picture, so a shot that starts on the clip's own cut still sounds of the row
+  before for some frames (the clock's rattle 80 ms into the plate shot, +8 dB). intercut.py finds that tail, leaves it out and prints it; nothing to set.
+- `WARN voice track` with about 0.1 to 0.2 s right before a word that begins with s, f or h: Whisper starts the word at its vowel, so the caption comes
+  late. Start the row at the sound's own onset (C20_GIFTTAG_EN 'Starving yourself': 0.21 s earlier).
 - `--sound <old finished file>` (2026-12-28): when only sounds or levels changed, the picture and burned captions of the old file are taken over bit for bit
   and only the sound is built again (C20_GIFTTAG_EN opening, 178 s: 1 minute in place of 4). It stops when a shot or a caption differs.
 - A dry voice-over take (narrator, a faceless thought) goes into the list's "takes": {"VO19": {"file": "takes/vo/…wav", "ass": "tmp/VO19_tv.ass"}}
@@ -895,7 +905,7 @@ Rules live in SKILL.md, not here.
 - Before a kept clip is given up for a wrong object or an old look at its edge, try a crop of 1.5 and look at it frame by frame:
   two kitchen clips with a look-alike pouch kept five shots so (12 s, C20_GIFTTAG_EN L07c and L07h). The crop only cuts away;
   nothing is painted (R27).
-- Before it goes out: repeat_check.py and flash_check.py on the file, lone_sounds.py on tmp/<name>_voice.wav (it reads only a
+- Before it goes out: repeat_check.py (with `--lists`, below) and flash_check.py on the file, lone_sounds.py on tmp/<name>_voice.wav (it reads only a
   wav), Whisper on the whole scene, and the captions on a sheet with the 1:1 lines drawn in.
 - WARN voice track (since 2026-12-24) names sound in the voice track where no caption speaks. The voice isolation keeps steps,
   thuds and breaths where nobody speaks, and the voice chain's compressor lifts them to the level of speech: the steps of
@@ -1088,7 +1098,9 @@ Rules live in SKILL.md, not here.
   file from the body's first second as one shot, and the intro's .ass (C20_DANCE_EN video 17: accepted).
 
 - Before a final goes out, `scripts/repeat_check.py <video>` (30 s for 9 min) lists footage shown twice, frozen and
-  black frames. On C20 v38 it named every replayed scene shot the CC reviewer had listed, at the same times; v39 came
+  black frames. Run it on every ROUGH cut, with the shot lists of its parts: `--lists edl_opening.json edl_kitchen.json@270.125 ...`
+  (@ = the part's second in the film). Each repeat then says THE SAME FOOTAGE (replace it) or two moments of someone who keeps still
+  (no fault): C20_GIFTTAG_EN v8 had 2 real ones among 6 (2026-12-28). On C20 v38 it named every replayed scene shot the CC reviewer had listed, at the same times; v39 came
   back with none. A still with a push-in over it is not caught: look at the last shot (C20, 2026-12-23) [L561, L562]
 - Small jumps inside a shot. HappyWan leaves one frame a second out of every clip it delivers (raw frames 24, 48, 72 ...:
   a double step; one clip of the ad every 20; our download does not touch the file). Seen where a hand, a head or the

@@ -116,10 +116,21 @@ def add(dst, x, at, f_in, f_out):
     if a: x[:a] *= np.sin(np.linspace(0, np.pi / 2, a))[:, None] ** 2
     if b: x[-b:] *= np.cos(np.linspace(0, np.pi / 2, b))[:, None] ** 2
     i0 = max(0, -at); x = x[i0:]; at = max(0, at); x = x[:len(dst) - at]; dst[at:at + len(x)] += x
+def row_tail(o, s):
+    """samples at the head of the shot in which its own sound is still that of the row before: the model cuts its sound up to 0.1 s after its picture"""
+    h = SR // 100; a = s["fa"] * SPF; x = o[max(0, a - 6 * h):a + 40 * h].mean(1); m = len(x) // h
+    if a < 6 * h or m < 40: return 0
+    e = 10 * np.log10((x[:m * h].reshape(m, h) ** 2).mean(1) + 1e-10); pre, head, rest = np.median(e[:6]), e[6:18], max(np.percentile(e[20:], 60), -62)
+    if min(pre, head[0]) < rest + 10 or abs(pre - head[0]) > 9: return 0
+    n = next((i for i in range(1, 12) if head[i] <= rest + 5), 0)
+    if not n: return 0
+    w = np.frombuffer(subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", src(s), "-vf", f"select='between(n,{max(0, s['fa'] - 4)},{s['fa']})',scale=64:114:flags=area", "-vsync", "0", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout, np.uint8).reshape(-1, 114 * 64 * 3).astype(np.int16)
+    return (n + 1) * h if len(w) > 1 and np.abs(w[1:] - w[:-1]).mean(1).max() > 14 else 0
 for i, s in enumerate(S):
     if s.get("pic"): continue
-    v, o = sound(s["clip"]); a, b = s["fa"] * SPF, s["fb"] * SPF; k = int(.02 * SR); a0, b0 = max(0, a - k), min(len(o), b + k)
-    add(own, o[a0:b0] * 10 ** (s.get("own_db", 0) / 20), s["at"] * SPF - (a - a0), .04, .04)
+    v, o = sound(s["clip"]); a, b = s["fa"] * SPF, s["fb"] * SPF; k = int(.02 * SR); a0, b0 = max(0, a - k), min(len(o), b + k); n = row_tail(o, s)
+    if n: a0 = a + n; print(f"own tail {s['at'] / FPS:.2f} s: {s['clip']} still sounds of its row before for {n * 1000 // SR} ms after its own cut at {s['fa'] / FPS:.2f} s: left out")
+    add(own, o[a0:b0] * 10 ** (s.get("own_db", 0) / 20), s["at"] * SPF - (a - a0), .02 if n else .04, .04)
     r = s["voice"] if "voice" in s else [s["fa"] / FPS, s["fb"] / FPS]
     if v is not None and r:
         for q in (r if isinstance(r[0], list) else [r]):
