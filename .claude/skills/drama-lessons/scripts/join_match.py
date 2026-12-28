@@ -20,6 +20,11 @@ Run on the raw take of the next clip, then finish_wan.sh on <out.mp4>, then scen
 Prints the scale at frame 0 and, after the run, the scale at frames 3, 8 and 16 (about 1.00 when it worked). A clip
 that already opens on the last frame (within 1 percent of scale and 0.8 percent of the width, scene_check's limits) is left alone. Every enlargement costs sharpness at 480p: when
 the scale at frame 0 is over 1.8, frame the next clip again instead.
+
+It repairs another FRAMING only: the people and the place behind them move together. When the clip was filmed from another
+camera position (the people match, the background sits elsewhere) it stops with WARN parallax: a re-framing cannot join it
+and the dissolve shows the lamp twice (C20_NEIGHBOUR_EN S07->S08, seen by the editor a week later). Put a silent
+first/last-frame bridge in the pause (L520; tools.md, Edit lists and joins). --anyway writes the file all the same.
 """
 import subprocess, sys
 
@@ -56,6 +61,29 @@ def fit(ref, img, ref_feat=None):
     return float(np.hypot(M[0, 0], M[1, 0])), float(M[0, 2]), float(M[1, 2])
 
 
+def parallax(ref, img, ref_feat=None):
+    """Was img filmed from another camera position than ref? (px, matches) when a large group of points moves together, but
+    2 percent of the width or more apart from the rest (the background against the people); None when all of it moves as one."""
+    kr, dr = ref_feat or features(ref); k, d = features(img)
+    if d is None or dr is None:
+        return None
+    good = [m[0] for m in cv2.BFMatcher(cv2.NORM_HAMMING).knnMatch(d, dr, k=2) if len(m) == 2 and m[0].distance < 0.75 * m[1].distance]
+    if len(good) < 40:
+        return None
+    A, B = np.float32([k[m.queryIdx].pt for m in good]), np.float32([kr[m.trainIdx].pt for m in good]); cv2.setRNGSeed(1)
+    M, _ = cv2.estimateAffinePartial2D(A, B, method=cv2.RANSAC, ransacReprojThreshold=4)
+    if M is None:
+        return None
+    off = B - (A @ M[:, :2].T + M[:, 2]); rest = np.where(np.linalg.norm(off, axis=1) > 8)[0]
+    if len(rest) < 20:
+        return None
+    M2, inl = cv2.estimateAffinePartial2D(A[rest], B[rest], method=cv2.RANSAC, ransacReprojThreshold=4)
+    if M2 is None or inl.sum() < max(20, 0.4 * len(rest)):
+        return None
+    px = float(np.linalg.norm(np.median(off[rest][inl.ravel() == 1], axis=0)))
+    return (px, int(inl.sum())) if px >= 0.02 * ref.shape[1] else None
+
+
 def last_frame(path):
     cap = cv2.VideoCapture(path); last = None
     while True:
@@ -85,6 +113,13 @@ def main(prev, nxt, out, H, E):
         sys.exit("too few matching frames: the next clip does not open on the previous clip's last view (generate it again)")
     I, S, TX, TY = (np.array(c) for c in zip(*rows))
     w0 = head[0].shape[1]
+    far = parallax(last, head[0], feat)
+    if far:
+        print(f"WARN parallax: the background of {nxt} sits {far[0]:.0f} px elsewhere than in {prev}'s last frame while the people match "
+              f"({far[1]} points): another camera position, not another framing. A re-framing leaves a visible jump: put a silent "
+              "first/last-frame bridge in the pause (L520) or cut to another setup")
+        if "--anyway" not in sys.argv:
+            sys.exit("nothing written (--anyway writes it all the same)")
     # the same limits as scene_check.py's frame check (1 percent scale, 0.8 percent of the width): C20 S07->S08 opened at
     # 1.024 and 12 px off, which the old 3 percent limit left alone while the sequence check warned (2026-12-21)
     if I[0] == 0 and abs(S[0] - 1) <= 0.01 and abs(TX[0]) <= 0.008 * w0 and abs(TY[0]) <= 0.008 * w0:
