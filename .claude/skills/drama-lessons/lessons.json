@@ -1,5 +1,5 @@
 {
- "next_id": 616,
+ "next_id": 617,
  "lessons": [
   {
    "id": 1,
@@ -15847,6 +15847,25 @@
      "date": "2026-12-28",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN rough cut v5 at 0:38.4, 2026-12-28: S03 begins inside 'door', which S02b has just said; its last 100 ms stood alone 9 dB under the speech through four rough cuts and was found by lone_sounds.py after the voices were restored"
+    }
+   ]
+  },
+  {
+   "id": 616,
+   "stage": "prompts",
+   "rule": "On HappyWan write an embrace or a slow dance as hands and arms that rest, and never as one person pulling the other or hands moving over a body: 'takes her hand and they begin a slow dance', 'his other hand rests on her back', 'both his arms are round her', 'his two hands rest on the back of her shirt'. A job whose prompt had 'draws her to him', 'she lets herself be pulled in', 'his open hands slide towards each other across her back', 'the back of her shirt fills the frame' and 'he stretches his fingers once to close the gap' was refused by the content policy at submission; put the embrace and a close shot of the hands into two jobs, so a refusal names its part.",
+   "why": "A refused job is not made, so the trigger cannot be read off a result; the same scene with the same sheets, voice samples and place went through as soon as these phrases were gone.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DANCE_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN 2026-12-28: S01a_t1 (9 s, two-shot plus a close shot of his hands on her back) refused with content_policy_violation within a minute, no request id; S01b of the same batch ('in James's arms', 'his hands lie a hand's width apart on her back') was made. The reworded two-shot S01a_t2 and the hands shot S01d_t1 were both accepted and made. Which of the removed phrases was the trigger is not known."
     }
    ]
   }
