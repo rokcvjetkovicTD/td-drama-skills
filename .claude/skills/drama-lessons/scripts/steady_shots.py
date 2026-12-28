@@ -60,6 +60,6 @@ for spec in sys.argv[3:]:
         frames[a + i] = cv2.warpAffine(frames[a + i], M, (w, h), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT)
     print(f"  {t0:.2f}-{t1:.2f} {region}: moved up to {np.abs(corr).max():.1f} px, zoom {100 * (z - 1):.1f} percent")
 enc = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{w}x{h}', '-r', str(fps), '-i', '-', '-i', src,
-                        '-map', '0:v', '-map', '1:a?', '-c:v', 'libx264', '-crf', '13', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-c:a', 'copy', out], stdin=subprocess.PIPE)
+                        '-map', '0:v', '-map', '1:a?', '-vf', 'format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709', '-c:v', 'libx264', '-crf', '13', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-c:a', 'copy', out], stdin=subprocess.PIPE)
 for f in frames: enc.stdin.write(f.tobytes())
 enc.stdin.close(); enc.wait(); print('written', out)

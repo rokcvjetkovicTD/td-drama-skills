@@ -558,6 +558,11 @@ Rules live in SKILL.md, not here.
   explaining, the person's own close-up in natural light, a real prop insert [L508, replaces L385]
 
 ## Edit lists and joins: assemble_sync.py, roughcut.py, scene_check.py seq, join_match.py
+- The whole ad from finished parts of intercut.py: join the pictures of the finished files, but build the sound from the parts' own tmp/<NAME>_mix.wav at
+  the gain of their finished files (fit it by projection: the finished file runs 239 samples late, the limiter's look-ahead) and limit once, with
+  `alimiter=…:latency=1`. Where one theme runs on over a join, fill the cutter's 20 ms fade with the theme itself, or the music dips there. A swell the
+  part lacks is added as the same theme at the same place, multiplied by the difference of the two gains: in phase, nothing is rendered again
+  (C20_GIFTTAG_EN rough cut v5, 2026-12-28).
 - scene_check.py pre reads plan.json in fixed shapes and stops with a traceback on another one: "states" is
   {clip: {"start": {person or "set": "..."}, "end": {...}}}, "props" is {name: {"what", "timeline": [{"clip", "start",
   "end", "action"}]}}, "sound" is {place: {"bed": "sfx/<file>", "under": 22}}, and each entry of "clips" carries "loc".
@@ -707,6 +712,10 @@ Rules live in SKILL.md, not here.
   (here -15 ms, correlation 0.89), then finish the clip from that raw. Judge the words on a transcription of the whole clip: a window of one
   short sentence flipped between 'Liegt ... Genen' and 'Legt ... Gehen' with the hint it was given, for the good take too.
 
+## shot_spec.py: the camera height of an insert
+- An insert takes "angle" too (2026-12-28): slightly_high = 'a little above it, looking down into it at about 35 degrees' (a plate, an open box, into a
+  cup), slightly_low = 'low, just above the ground' (something set down on a floor); without it 'at table height', from where nobody sees into a box.
+
 ## shot_spec.py: the LIGHT line of a place that already exists on film
 - `light.mood` (2026-12-28) puts the level in our own words in place of the three steps the ratio gives ('bright and soft, high key' up to 2.5:1,
   'contrasty and dramatic', 'low key with deep shadows'). Measure it on a frame of the footage the new shots must sit beside: the lead's face
@@ -788,6 +797,11 @@ Rules live in SKILL.md, not here.
   it in a clean shot in which she turns to the partner; a crop alone fails when the person stands close to her face.
 
 ## intercut.py and finish_lines.py: a scene from one-speaker clips
+- A dry voice-over take (narrator, a faceless thought) goes into the list's "takes": {"VO19": {"file": "takes/vo/…wav", "ass": "tmp/VO19_tv.ass"}}
+  and is then laid like a clip's voice in "voices", with its captions (C20_GIFTTAG_EN opening, 2026-12-28).
+- Colour tags: intercut.py, skip_smooth.py and steady_shots.py write BT.709 tags since 2026-12-28. Before, their files were untagged: the numbers were
+  right, but a player shows an untagged 480p file with the BT.601 matrix, so shots of one ad changed colour from part to part. To repair an older
+  file without touching the picture: `-vf setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709` in the next encode.
 - A cut from clips that did not go through finish_wan.sh (an ad without ElevenLabs, L610; a rough cut): give intercut.py
   "pics" (the raw takes), "voice_files" (tmp/local/<clip>_voice.wav from local_voice.py) and "captions": false; it looks for
   the stems in tmp/stems/htdemucs/<clip>_src, so link them once: `ln -sfn local/demucs tmp/stems`; every clip needs its
