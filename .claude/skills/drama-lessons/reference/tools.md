@@ -950,6 +950,17 @@ Rules live in SKILL.md, not here.
 - Cut single hits from one ElevenLabs sound of separate steps (peaks of 10 ms levels), each peak on its landing, a slip
   and landing as its own sound, at the foreground level of process.md 7 (Levels) [L417]
 
+## Music fitted to the picture: music_fit.py (free, after the order)
+- `music_fit.py beats <track> --at <start>` prints every beat with its chord and level; read off the phrase (the chords
+  that come back) and the beats of the bloom, the strongest chord and the closing chord. `music_fit.py cut <fit.json>
+  <out.wav>` keeps whole phrases, joins them 12 ms before the next chord's attack and stretches by at most 2 percent.
+  C20_NEIGHBOUR_EN act 2 (2026-12-28): the order had the last chord 5.7 s too early and its repeat inside the model's own
+  fade; three joins and 1.8 percent put four chords on the title, the reveal, the kiss and the end within 0.02 s.
+- Cut only where the chord before the join is the same on both sides, or on a plain cadence under a line. Then compare
+  each join with the same chord change that was not cut: level in 0.1 s steps and a spectrogram.
+- The times for the sheet come from the voice, not from the recogniser's words: energy inside the caption rows
+  (mix_film_music_example.py prep). After a pause a word starts 0.1 to 0.7 s too early there, once 3.2 s ("What?").
+
 ## Music and stings: mix_bed.py and mix_cut.py
 - mix_bed.py <clip> <music> <out> sting=<file>@<start>:<gain>[:<fade out at>] holds the music under the voice frame by
   frame and prints it per second; its defaults (--under 21 --gap -4) kept a quiet line's worst second 15 dB clear [L326]

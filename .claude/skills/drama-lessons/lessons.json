@@ -1,5 +1,5 @@
 {
- "next_id": 653,
+ "next_id": 656,
  "lessons": [
   {
    "id": 1,
@@ -12692,9 +12692,10 @@
    "rule": "Sound is designed beat by beat, on purpose, inside one continuous music bed per act (R31): never one unchanging mood drone under a whole scene, and never a new cue on every beat. From the locked picture write a time-coded cue sheet (what the viewer should feel at each beat; the music's swells in the wordless gaps, its holds and its one key change at the turn; the spot effects on the actions; the room's own texture; the transitions) and show it to the editor before any music or effect is generated. A placeholder tension drone (tension_bed.py) never stays under a review cut outside a tense beat.",
    "why": "The editor heard the same ominous drone under every beat of the kitchen-to-mirror sequence, also under the first light of the latte, the hopeful montage and the joy at the mirror, although sound_design.md had planned a piano low point, a curious lift, a hopeful theme and a warm swell, with spot effects on the actions.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
-    "C20_GIFTTAG_EN"
+    "C20_GIFTTAG_EN",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-18",
    "evidence": [
@@ -12707,6 +12708,11 @@
      "date": "2026-12-21",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN kitchen-to-mirror v2 followed the old wording literally: 8 music sections in 116 s (sparse low notes, long silences), ducked to a median 28 dB under the voice, mono, a 27 s hole of 17 LU in the montage; the editor rejected it after listening. Measured against benchmark V1 (2026-12-21): one cue in one key for 117 s, 18 dB under the voice, rising 3 to 10 dB in the gaps, wide."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN 2026-12-28: a cue sheet of 39 cues with the price was shown before the order; the editor ordered both tracks in one message ('Brez free, naroči')"
     }
    ],
    "history": [
@@ -13491,12 +13497,13 @@
   {
    "id": 511,
    "stage": "tools",
-   "rule": "Measure the key of every ElevenLabs Music track before the mix (chroma of the harmonic part per 5 s; the third tells minor from major, e.g. G over G# is E minor, G# over G is E major) and tell the editor the key you got in one line: music_v2_5 followed a named major key, but ignored a named minor key.",
+   "rule": "Measure the key of every ElevenLabs Music track before the mix (chroma of the harmonic part per 5 s; the third tells minor from major, e.g. G over G# is E minor, G# over G is E major) and tell the editor the key you got in one line. music_v2_5 does not always keep the key you name: it ignored a named minor key, and gave D major for a track ordered in G major. So never promise a key change between two acts before both tracks are measured.",
    "why": "A variant promised as 'sad, then warm' came back warm all through, so the editor's choice between the two variants was not the one he was offered.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_GIFTTAG_EN"
+    "C20_GIFTTAG_EN",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-21",
    "evidence": [
@@ -13504,7 +13511,15 @@
      "date": "2026-12-21",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-21, music/K2M_v3B.mp3: two chunks asked 'E minor', the third 'moves from E minor to the relative major, G major'; the track came back in E major (G# 0.10 to 0.45 against G 0.04 to 0.07 in the chroma) and then moved to A major. Variant A's 'G major' held in every 5 s window."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN 2026-12-28: act 1 ordered in G major (music_v2_5, composition plan) came back in D major (C# present, F# minor chords, D as the resting chord), act 2 ordered in D major came back in D major; the planned key change at the title was not there, only a new theme"
     }
+   ],
+   "history": [
+    "Measure the key of every ElevenLabs Music track before the mix (chroma of the harmonic part per 5 s; the third tells minor from major, e.g. G over G# is E minor, G# over G is E major) and tell the editor the key you got in one line: music_v2_5 followed a named major key, but ignored a named minor key."
    ]
   },
   {
@@ -16642,7 +16657,7 @@
    "rule": "An editor's question whether a word, a claim or a picture is allowed is answered from the task's live rules first (td_task creativeRoles, read again that day: the version changes), only then from policy pages; say which rule it is. In the UK the word 'free' is forbidden in any form ('three free gifts' is 'three gifts'), although approved scripts still carry it.",
    "why": "The reviewer decides by the task's list. An answer from outside sources let the editor decide without the rule that applies to the ad.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -16652,6 +16667,11 @@
      "date": "2026-12-28",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN 2026-12-28: 'A je v tem oglasu OK, da Sarah reče three free gifts?' was answered from ASA guidance ('ostane'); CS 19 / PO 8 of the same task forbid it. C20_GIFTTAG_EN 2026-12-23: the same word found only at stage 8."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN 2026-12-28: after the answer from the task's live rules (UK: no 'free') the editor chose at once: 'Brez free, naroči'"
     }
    ]
   },
@@ -16804,6 +16824,63 @@
      "date": "2026-12-28",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE 2026-12-28: the guide tracks of batch R1 went out with the price, unlabelled as a template. Editor: 'zvog v zgornjem clipu je zelo slab, ali je to namenjeno za v produkcijo?'. After a comparison (guide, the finished clip made from it, the same clip made without a take, the live video) and the figures (voice_score PQ: guide tracks 7.4 to 8.1, finished clips with takes 7.6 to 7.9, the finished clip without a take 8.1, the live video's own lines in its mix 5.8 to 7.4) the editor chose 'Prepiši brez predlog'. R14's sentence 'an ad already made with takes keeps them to its end' was written the same day by another session; here the editor moved the ad off its takes as soon as he was asked (the reading of his first remark as a dislike of the takes' sound is mine; he did not say which part sounded bad)."
+    }
+   ]
+  },
+  {
+   "id": 653,
+   "stage": "edit",
+   "rule": "Fit a finished music track to the picture by cutting it before you think of a new order: find its phrases (beats and chords, scripts/music_fit.py), leave out or repeat whole phrases, and stretch by at most 2 percent, so that named chords fall on the title, on the cut to the new face, on the kiss and right after the last word. Join only where the chord before the join is the same on both sides, or on a plain cadence under a line.",
+   "why": "A generated track does not land on the picture by itself: its last chord comes too early and the repeat of it sinks into the model's own fade, and a new order costs money and lands somewhere else.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN act 2, 2026-12-28 (107 s, music_v2_5): as ordered, the closing chord came 5.6 s before the last word ended; three joins and 1.8 percent more length put the first chord at 416.79 s (title full at 416.71), the theme's bloom at 441.22 (cut to Emma at 441.21), the strongest chord at 479.62 (the kiss at about 479.6) and the last chord at 518.00 (the last word ends at 517.9). Next to the same chord change without a cut the joins look alike in level and spectrogram. The editor's verdict on the music is pending."
+    }
+   ]
+  },
+  {
+   "id": 654,
+   "stage": "edit",
+   "rule": "Under a film's music read the 15 dB floor only on the frames in which a voice sounds, over at least 0.4 s of real voice in the second; never on whole seconds that also hold the gap after a word, and never on the soft end of a word alone.",
+   "why": "Read on whole seconds the floor also pulls down the swell in the gap; read on the soft end of a word it digs a hole at the end of the line. Both are heard as pumping.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN rough cut v12, 2026-12-28, three versions of one mix: on whole seconds short swells came out up to 10 dB under the cue sheet and the last chord 11 dB under it; on voiced frames with soft word ends counting alone the music dipped more than 3 dB in 45 places, 18 dB at most; with 0.4 s over -34 dB in 10 places, 6.8 dB at most, and all 325 seconds with a voice keep the music at least 15.5 dB under it. The editor's verdict on the music is pending."
+    }
+   ]
+  },
+  {
+   "id": 655,
+   "stage": "tools",
+   "rule": "Before you mix from a cut's separate layers (ASM_STEMS), rebuild the cut's own sound from them with the assembler's last step (one gain, limiter) and compare it with the film: take off the limiter's 3 ms first; the difference must lie at least 25 dB under the sound.",
+   "why": "The layers are written before that last step: summed as they are, their peaks stay unlimited and the approved voice sounds different.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN v11 > v12, 2026-12-28: compared without the 3 ms the layers looked like another film's (correlation about 0), with it 0.98 to 1.00 per 10 s; James's voice on the phone peaked 4.7 dB over the limiter's limit, other voices up to 2.5 dB; rebuilt with the last step the difference is 31 to 42 dB under the sound."
     }
    ]
   }
