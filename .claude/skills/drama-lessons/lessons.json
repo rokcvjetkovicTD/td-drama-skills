@@ -1,5 +1,5 @@
 {
- "next_id": 612,
+ "next_id": 613,
  "lessons": [
   {
    "id": 1,
@@ -15760,6 +15760,25 @@
      "date": "2026-12-28",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE 2026-12-28: the editor picked 'B – clean' for the whole ad after the file of 2026-12-25 (Maria, Thomas, Sabine, Jonas, Claudia; 86 s). PQ of voice_score.py on those lines: tv 7.00, clean 7.38, restore 7.68, isolated 7.28, guide 7.83. He had chosen tv at the pilot against close only; 23 clips were finished again."
+    }
+   ]
+  },
+  {
+   "id": 612,
+   "stage": "scenes",
+   "rule": "When an object passes between people or is looked at (a phone, a photo, a letter, a product), plan the shots so that every cut shows who holds it, who sees it and how one action leads to the next: the giver holds it, the hand-over is seen, the receiver looks at it, the insert shows it from that person's own view (in that person's hands), and the next shot is that person's reaction. Write the holder into plan.json states of the insert too, so the cut check of scene_check.py pre sees a change of hands that no shot shows.",
+   "why": "An insert of the object in the giver's hand, followed by the object in the receiver's hands, reads as a jump: the viewer never saw it change hands and cannot tell whose eyes the insert is",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE S28, S28i, S29 (2026-12-28): Claudia showed her phone, the insert showed it in her own hand, the next clip had it in Maria's hands. Editor: 'Naj ga najprej drži Claudia in ga poda Mariji, da vidimo predajo. Ko ga Marija pogleda, reži na telefon iz njene perspektive, nato nazaj na njen začuden odziv. Tudi pri drugih takih sekvencah pazi, da je med rezi jasno, kdo kaj drži, kdo kaj vidi in kako eno dejanje pripelje do naslednjega.' The insert's states were empty in plan.json, so the cut check had nothing to compare."
     }
    ]
   }
