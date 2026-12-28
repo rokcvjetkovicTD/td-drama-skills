@@ -13,13 +13,15 @@ How: the people of each shot are found with the detector of people_check.py (the
 background count as room). What is left is tried as up to three boxes of room: the band above the heads and the strips to
 the left and right of the people. Each box is followed on its own (phase correlation, as shake_check.py does) and read in
 pixels at 480 px width: drift = how far the frame travels over the shot, jitter = the shake around the smooth path. A box
-without detail cannot be followed and is left out. While the frame has not travelled far, every frame is laid against the
-shot's first frame: steps added up frame by frame carry a bias in a thin band (68 px read in a locked shot). Boxes that disagree (2 px against 40 px): the larger one holds something
+without detail cannot be followed and is left out. The steps are measured as camera_motion.py measures them, so the numbers
+are the ones shake_check.py and steady_shots.py give for the same region. Boxes that disagree (2 px against 40 px): the larger one holds something
 that moves (hair, a shoulder, a door), the smallest is the camera.
   held shot, drift over 4 px      WARN float with the ready steady_shots.py line (a held shot stays under 2 px); a file that
                                   is already *_steady and keeps up to 8 px gets a note: a slow zoom or parallax stays
   held shot, drift over 40 px     WARN float: a move nobody asked for, too far to lock (cut around it or make it again)
-  jitter over 0.3 px              WARN shake (handheld look); in a row that was asked to move give steady_shots a smoothing
+  jitter over 0.3 px              WARN shake (handheld look) in a held shot; a row that was asked to move warns over 0.5 px
+                                  and gets a smoothing (C20_DANCE_EN S04d, a push-in: 1.10 px raw, 0.39 after smoothing
+                                  0.8, 0.30 after 1.5 at twice the zoom: about 0.3 px is the floor in a push-in)
   a row asked to move             a note with its numbers, no fault (push-in, pull-back, pan, tilt, slide, follow, lead)
   people fill the frame           a note: a close shot cannot be read this way; draw a box of room for shake_check.py
                                   (the hood above her: b45,0,100,12) or judge it by eye
@@ -27,7 +29,7 @@ Shots under 1 s are skipped. About 3 s a shot."""
 import json, os, re, sys
 import numpy as np, cv2
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from camera_motion import jitter_drift
+from camera_motion import jitter_drift, zero
 W480 = 480
 MOVE = re.compile(r"glides|push[- ]?in|pull[- ]?back|pulls back|pans?\b|tilts?\b|slides?\b|follows|leads\b|tracks\b|dolly|alongside", re.I)
 
@@ -79,20 +81,13 @@ def follow(gray, box):
     """the path of one box through the shot (px) and how sure each step was"""
     h, w = gray[0].shape; x0, y0, x1, y1 = int(w * box[0] / 100), int(h * box[1] / 100), int(w * box[2] / 100), int(h * box[3] / 100)
     win = cv2.createHanningWindow((x1 - x0, y1 - y0), cv2.CV_32F); d = [(0.0, 0.0)]; r = []
+    zx, zy = zero(x1 - x0, y1 - y0)                                # OpenCV's half pixel on a side padded to an odd length (camera_motion.py)
     for i in range(1, len(gray)):
         a = gray[i - 1][y0:y1, x0:x1]; b = gray[i][y0:y1, x0:x1]
-        (dx, dy), resp = cv2.phaseCorrelate(a - a.mean(), b - b.mean(), win)
+        (dx, dy), resp = cv2.phaseCorrelate(a - a.mean(), b - b.mean(), win); dx -= zx; dy -= zy
         ok = abs(dx) < 12 and abs(dy) < 12; d.append((dx, dy) if ok else (0.0, 0.0)); r.append(resp if ok else 0.0)
     detail = float(np.median([gray[k][y0:y1, x0:x1].std() for k in (0, len(gray) // 2, len(gray) - 1)]))
-    P = np.cumsum(np.array(d), axis=0)
-    # steps added up carry a bias in a thin band (a band 42 px high read 0.5 px a frame, 68 px over a locked shot: C20_DANCE_EN
-    # S04c): every frame is also laid against the shot's first frame, and that reading is taken while the frame has not travelled far
-    a0 = gray[0][y0:y1, x0:x1]; a0 = a0 - a0.mean(); A = [(0.0, 0.0)]; ra = []
-    for i in range(1, len(gray)):
-        b = gray[i][y0:y1, x0:x1]; (dx, dy), resp = cv2.phaseCorrelate(a0, b - b.mean(), win); A.append((dx, dy)); ra.append(resp)
-    A = np.array(A)
-    if ra and np.median(ra) > .25 and np.abs(A).max() < min(x1 - x0, y1 - y0) / 4: P = A
-    return P, float(np.median(r)) if r else 0.0, detail
+    return np.cumsum(np.array(d), axis=0), float(np.median(r)) if r else 0.0, detail
 
 def measure(col, fps):
     """one shot: (kind, drift px, jitter px, region word, share of the frame that is room, note)"""
@@ -126,13 +121,17 @@ def judge(kind, d, j, word, share, note, moves, label, t0, t1, src, out):
         print(f"   {label}  close shot: {note}; draw a box of room for shake_check.py or judge it by eye"); return 0
     tail = f"on {word} ({share:.0f} percent of the frame)" + (f"; {note}" if note else "")
     print(f"   {label}  {'moves' if moves else 'held '}  drift {d:5.1f} px  jitter {j:.2f} px  {tail}")
-    n = 0; st = os.path.join(HERE, "steady_shots.py")
+    n = 0; st = os.path.join(HERE, "steady_shots.py"); done = src == out
+    if done:                                                       # an already steadied file is never written over itself: the line starts from its raw
+        raw = src.replace("_steady", ""); src = raw if os.path.exists(raw) else "<the raw clip>"
     if moves:
-        if j > .3: print(f"WARN shake  {label}: the asked move shakes {j:.2f} px around its path: python3 \"{st}\" {src} {out} \"{t0:.2f}-{t1:.2f}:{word}:0.8:move\""); n += 1
-        else: print(f"note  {label}: the row asks for a camera move ({d:.0f} px): no fault")
+        # a push-in reads 0.3 to 0.4 px even when it is smooth (the band scales while it is followed): the floor of this measure
+        if j > .5 and done: print(f"WARN shake  {label}: the asked move still shakes {j:.2f} px after smoothing: smooth the raw again with a longer window (the zoom grows with it): python3 \"{st}\" {src} {out} \"{t0:.2f}-{t1:.2f}:{word}:1.5:move\""); n += 1
+        elif j > .5: print(f"WARN shake  {label}: the asked move shakes {j:.2f} px around its path: python3 \"{st}\" {src} {out} \"{t0:.2f}-{t1:.2f}:{word}:0.8:move\""); n += 1
+        else: print(f"note  {label}: the row asks for a camera move ({d:.0f} px, jitter {j:.2f} px): no fault")
     else:
         if d > 40: print(f"WARN float  {label}: the camera travels {d:.0f} px in a shot written as held (jitter {j:.2f} px): a move the prompt did not ask for; too far to lock (the zoom would be {100 * d / 480:.0f} percent): cut around it, smooth it with \"{t0:.2f}-{t1:.2f}:{word}:0.8:move\", or make the shot again"); n += 1
-        elif d > 4 and src == out and d <= 8: print(f"note  {label}: already locked; the {d:.1f} px left are a slow zoom or parallax, which a lock cannot take out")
+        elif d > 4 and done and d <= 8: print(f"note  {label}: already locked; the {d:.1f} px left are a slow zoom or parallax, which a lock cannot take out")
         elif d > 4: print(f"WARN float  {label}: the camera floats {d:.1f} px in a held shot (a held shot stays under 2 px; jitter {j:.2f} px): python3 \"{st}\" {src} {out} \"{t0:.2f}-{t1:.2f}:{word}\""); n += 1
         elif j > .3: print(f"WARN shake  {label}: jitter {j:.2f} px in a held shot: python3 \"{st}\" {src} {out} \"{t0:.2f}-{t1:.2f}:{word}\""); n += 1
     return n
