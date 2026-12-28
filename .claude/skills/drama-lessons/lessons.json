@@ -1,5 +1,5 @@
 {
- "next_id": 625,
+ "next_id": 626,
  "lessons": [
   {
    "id": 1,
@@ -16077,6 +16077,25 @@
      "date": "2026-12-28",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-28: VO19 matched to S05a lost 5 dB under 200 Hz; with its own take PQ 7.1 > 7.9 (VO20 6.7 > 7.9)"
+    }
+   ]
+  },
+  {
+   "id": 625,
+   "stage": "voices",
+   "rule": "Without ElevenLabs (L610) the ad's voice chain is local: the voice stem of the clip (Demucs htdemucs, two stems), then clean_voice.py --file with the speaker's own voice sample as the tone reference, then the clip's own room sound laid back under it low-passed at 700 Hz and 6 dB down, voice to -16 LUFS. Send the editor the same scene as made and cleaned, at one loudness, and let the ear choose once for the whole ad.",
+   "why": "The model's own sound sits only about 27 dB under the speech, and our rule is a studio voice with no hiss between the words; the cleaned voice also takes a bed, which the scene needs beside a body that is full of music and room sound.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DANCE_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN 2026-12-28: lines 1 to 5 sent three times as A (as made) and B (cleaned): hiss in the pauses -42, -30 and -36 dB against the speech before, -66, -49 and -72 dB after, lag 0.0 ms. The editor: 'Zvok B, nadaljuj'."
     }
    ]
   }
