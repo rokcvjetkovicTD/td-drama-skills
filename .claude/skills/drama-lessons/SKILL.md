@@ -182,7 +182,8 @@ subtitles show the script words, and a remix never takes the reference's people,
    runs the subtitles and the voice, 1:1 subtitle, 1:1 face and speech checks (R25), rates how good the voice sounds (a
    WARN voice is repaired before the editor hears it) and ends with `scene_check.py clip`: the length, the first
    and the last shot at least 1 s (R41), speech naturalness against the takes, the people in every shot against its SETUP
-   (people_check.py, L485) and dead air (L453). Every LISTEN line is
+   (people_check.py, L485), the camera floating in a held shot (float_check.py, L631: lock it with the steady_shots.py line
+   it prints before the cut) and dead air (L453). Every LISTEN line is
    played to the editor beside its take. Review craft by craft with every hit frozen (R26, craft.md 8); run
    focus_check.py on every focus pull and tick the QA list in product_and_policy.md. Repair the cheapest way, never with
    ElevenLabs audio over a generated mouth (R27, process.md 8).

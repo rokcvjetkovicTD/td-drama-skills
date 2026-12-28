@@ -238,8 +238,9 @@ Never (editor): shake, handheld, "natural drift", zoom, dolly zoom, crane, arc a
 exceptions are open on the test bench (editor's yes for the test, 2026-12-14): a quarter arc around two people at a
 confrontation (T15) and a small rise to just above eye height for the after reveal (T16). Use them in an ad only
 after their test is won and recorded.
-After each clip shake_check.py on wide and medium shots, with a region that shows only the room: the jitter must stay near
-0.1 px in held and in moving shots (a large drift is fine when the move is intended). Fix shake without generating:
+After each clip float_check.py (scene_check.py clip runs it; for a clip that skips finish_wan.sh run it by hand): a held
+shot stays under 2 px of drift and warns over 4, and the jitter must stay near 0.1 px in held and in moving shots (a large
+drift is fine when the move is intended). A close shot it cannot read gets shake_check.py with a region that shows only the room. Fix shake without generating:
 steady_shots.py locks a held shot, or with a smoothing of 0.6 to 1.0 s keeps an intended move and removes only the
 shake; then finish the clip again. Close-ups cannot be measured this way: judge them by eye. Freezes and the digital
 punch-in are made in the edit: a punch-in from 100 to 110 percent over 3 frames that holds, only on the one or two
