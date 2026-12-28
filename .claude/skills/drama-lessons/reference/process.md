@@ -386,12 +386,18 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   one is dead air and reads as a dub (L453). No clip is reviewed dry: finish_wan.sh takes the bed from plan.json
   "sound". A voice heard from a distance (a wide, a shout across a street) gets distance in level and air (the
   restored voice is always close and dry: distance is laid on in the edit).
-- Voice samples: every speaker gets a 5 to 6 s clean sample of the cast voice (the voice-isolated ElevenLabs line of
-  that character) as Audio 2 or 3 from the first clip on, also at a first appearance, unless the editor says otherwise
-  at the pilot; after an approved clip the sample may come from that clip, as the start text says (editor 2026-12-18,
-  L435, L428).
-- Voice-over gets the ad's voice chain like every other voice, unless the narrator is the dry ElevenLabs take laid
-  whole (L290, overrides.md O21; editor 2026-12-18, L481).
+- Voice samples (editor 2026-12-28, L640, start text): a character's first appearance has none, HappyWan gives the
+  voice from the description in CHARACTERS. When the editor has approved that character's first speaking clip by ear,
+  2 to 8 s of clean, uninterrupted solo speech from it, cleaned like the clip's voice, is the character's sample in
+  every later clip, named in the prompt; never padded from a short line, never an ElevenLabs line or preview. A
+  character without enough clean speech is flagged and gets a sample from the next approved clip. An ad already made
+  with takes keeps its samples to its end.
+- Voice-over is HappyWan's voice too, never an ElevenLabs take (editor 2026-12-28, L641). The narrator's lines are
+  spoken in a voice clip: a short HappyWan clip of the narrator saying them in a close shot, the character's voice
+  sample attached (a narrator who never appears gets a voice from CHARACTERS, approved by ear on the first voice
+  clip, whose sample then carries it). Its sound goes through the ad's voice chain like every other voice (L481), is
+  laid under silent pictures with vo_block.py, and its picture is not used. A narrator who also appears on screen keeps
+  one voice in both. A narrator's line spoken from off screen inside a scene clip is untested (test bench T20).
 - `scripts/finish_wan.sh` does all of it and ends with scene_check.py clip (end beat, shot lengths, speech
   naturalness, dead air). The editor listens on headphones: a meter or a transcript cannot approve a voice. When the
   editor says a voice is not okay, read voice_score.py first: a clip with an older chain is finished with "restore"
@@ -452,8 +458,8 @@ Sources: the team's sound_and_edit.md (bed and effects), L326 (music), L453 (dea
 ## 8. Repairs (R27; tool notes: tools.md)
 - Word repair ladder (R27; editor, 2026-12-16: the start text's order, never ElevenLabs audio over a generated
   mouth), each repair inaudible. Accept small deviations that do not hurt the story; a self-review list holds the
-  candidates, and the editor sees the place before any paid fix. Voice-over with every mouth closed (the narrator) may
-  be the dry ElevenLabs take laid whole (L290, overrides.md O21).
+  candidates, and the editor sees the place before any paid fix. A wrong word in a voice-over is fixed in its voice
+  clip (a new voice clip of that line, priced and asked), never with an ElevenLabs take (L641).
   - On-screen speech: (1) a cut; (2) a word wrong by one sound (verladen for verlassen) or with a missing or wrong
     ending (Face-li for Facelift): rebuild it from the same speaker's own sounds in the same clip with
     `scripts/phoneme_fix.py` (demucs stems of the raw clip, donor = the same sound between the same vowels, 10 ms

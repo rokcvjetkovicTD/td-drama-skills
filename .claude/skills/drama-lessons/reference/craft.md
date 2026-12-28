@@ -353,12 +353,14 @@ jaw, the eyes and the voice. preflight.py and emotion_check.py know a man by his
 - "Restraint by default, a whisper out-acts a shout" (the colleague's prompt-writer, public prompt skills) is our
   default too; the strongest version (tears, a breaking voice) is kept for the peaks (R21).
 
-Tags (stage 4; the take drives the face):
-- Attacker: [cold, cutting], [mocking], [dismissive little laugh]. Hurt answer: [hurt], [stunned], [shaky breath],
-  [bitter], [quiet, hurt]; at a tear peak [voice breaking], [holding back tears], [choked]. Triumph: [proud, glowing].
-- Never only flat tags on a hurt line ([quiet], [controlled], [flat], [calm]): give the flat tag the feeling under it
-  ([quiet, hurt], [controlled, bitter]). A man's hurt line keeps its crack in the breath and the voice, not in tears. Non-verbal tags ([gasps], [quiet sob])
-  are not script words and never in subtitles. Re-record a flat take once before any video.
+How each line is said (stage 6, in its row before the quote: 'At 03.00 Tom says, hurt and quiet: "..."'; the delivery
+drives the voice and the face, R15):
+- Attacker: cold, cutting; mocking; with a dismissive little laugh. Hurt answer: hurt; stunned; shaky; bitter; quiet
+  and hurt; at a tear peak only: voice breaking, holding back tears, choked. Triumph: proud, glowing.
+- Never flat words alone on a hurt line (quiet, controlled, flat, calm): give them the feeling under them (quiet and
+  hurt, controlled and bitter). A man's hurt line keeps its crack in the breath and the voice, not in tears; for a man
+  name the feeling, never "low" or "soft", which pulled his voice under his sample (models.md 2). A gasp or a small
+  laugh is written as an action in the row, never inside the quote, and never in subtitles (start text).
 - Service roles sound like a person in the moment ("a little awkward, lowering her voice"), never "businesslike".
   Over about 10 semitones (p10 to p90) on a short neutral line hints at an announcer read.
 
@@ -390,7 +392,13 @@ Realism words: "natural skin, living eyes"; at a tear peak "real tears, wet eyes
 moment does not earn it or a man in tears outside a peak: try the edit (hold, another take's moment), then regenerate
 with plainer or stronger physical wording (cap 2).
 
-Voices (R14): shortlist only professional (PVC) library voices in the market language, two or more per character, and
+Voices (R14, editor 2026-12-28, L640): HappyWan gives each character its voice. CHARACTERS describes it by how it
+sounds (age, warmth, pace, the accent by its sound, never a nationality or a negation) and as a natural person in a
+studio-clean recording; nothing is cast or recorded in ElevenLabs. The editor approves each character's first speaking
+clip by ear; from then on that clip's clean sample carries the voice (process.md 7, Voice chain). An older man sounds
+mature, masculine and decisive; a transforming lead's voice is bright and appealing.
+
+ElevenLabs casting, only for an ad still made with takes (L640): shortlist only professional (PVC) library voices in the market language, two or more per character, and
 measure every existing preview first: voice_studio.py's defects (music, other voices, a steady tone, heavy noise,
 clipping, a voice so high that it squeaks) exclude a voice, while its band and length limits only mark a preview to
 hear first (as gates they removed all 33 suitable voices of one pool, L455). Never cast a voice sold as husky, raspy,
@@ -401,7 +409,7 @@ voices. Keep pitch apart for characters who share scenes. For the transforming l
 appealing voice; the editor picks it over a lower, warmer one. An older man sounds mature, masculine and decisive, with
 clear, clean diction, never generic or young (editor 2026-12-18).
 
-Takes (R16): ElevenLabs v3 drops half sentences in long lines and swallows an interjection right after a tag like
+Takes, only for an ad still made with takes (R16 before 2026-12-28): ElevenLabs v3 drops half sentences in long lines and swallows an interjection right after a tag like
 [scoffs]: put [pause] inside long lines and write an interjection after a plain emotion tag. Transcribe every line with
 cov under 0.9 on its own (medium model). Coffee 2.0 is always spoken "Coffee two point oh": check the last word of
 every spoken name (product_and_policy.md 3). Hiss baked into a voice is not removed by ffmpeg afftdn; audio isolation
@@ -436,7 +444,7 @@ the set and the named people". The model still cut 0.55 s early (0.9 s without t
 | Melted hands, plastic skin | simple grips or a cut; "natural skin texture" |
 | Hands reach for an object they should keep off | give the hands their own part of the frame in positive words ("the left hand works only in the left fifth of the frame; the middle three fifths show only ..."), and stop naming the object they must avoid; a place outside the frame cannot hold them (L211) |
 | A hand-over of an object | the hands never touch (editor 2026-12-16): the giver carries it from below, the receiver grips its upright sides high up and lifts it off her palms, and she slides her hands out only after he holds it; the times of each phase in KEY PROP, and "holding hands, hands touching, interlocked fingers, the object changing size" in the negative prompt. After two failures the object is put down and picked up (editor 2026-12-18, L372, L422) |
-| Slow-motion drift | "real-time speed, natural pace" |
+| Slow-motion drift | "real-time speed, natural pace" (used in the recipe of the row below on close shots, L642) |
 | A hard word comes out wrong (the video model re-voices the take) | in DIALOGUE, a pronunciation note without quotes (a word in quotes outside the quoted line gets spoken, start text): a tiny pause of 0.2 seconds just before the word cortisol, spoken as KOR-ti-sol, stress on KOR, calm pace. Phonetics only in that note, the quoted line keeps the spelling; no brisk pace in that note. Then check the word alone and for a doubled word (tested by a colleague on cortisol, belly, drainage, Rhodiola, Reishi; the phonetic note without the pause failed at a brisk pace). Numbers and the product name are written in the quote as spoken ("Coffee Two Point Oh"); the pouch print keeps its spelling in KEY PROP (L405, start text) |
 | A clip must open exactly on a frame (continuity from the last clip, a fixed product hold) | pass the still as a reference image and write "The shot opens exactly on @imageN" (tested by a colleague; untested for us) |
 | A product drifts, grows a handle or turns into paper | the lock line, the hold restated in every row, the five-digit hand line, no look-alike objects (product_and_policy.md 3, Product locks) |
@@ -446,7 +454,8 @@ the set and the named people". The model still cut 0.55 s early (0.9 s without t
 | A discovery or being-watched beat (she sees them through a doorway) | the observation pattern: an out-of-focus foreground edge over 20 to 30 percent of the frame (a door frame, a wall corner, a banister), a long lens (about 100 to 135 mm), the camera far back; the door itself stays fully open or closed (R12) (untested) |
 | Colours drift or read flat | colour as material, light and role, never a list: "a cobalt silk dress catching the warm lamp light", not "she wears blue" (untested) |
 | Faces look flat in drama beats | camera on the shadow side of the face (the key light on the far side of the face from the camera, short lighting); broad or butterfly light only for the after glow (untested) |
-| Faces look waxy or dead | "living eyes with catch-lights, visible breath, natural skin texture with pores" in PERFORMANCE; never "capillary flush" or "rosy flush" (filter words) (untested) |
+| A close shot reads as AI: a face that barely moves, a mouth that opens without shaping the words, a soft face before a sharp background | write the performance as a person talking ("her head moves a little with her words, her eyes go to the side and come back, she blinks, her lips form every word fully and the corners of her mouth move; real-time speed, natural pace", what she wants, one or two cues in time) and count the holding words out of the prompt (stays, still, relaxed, unhurried, closed, exactly); open a close single on a still from the person's clear portrait with the focus on the eyes and the background far out of focus, never on a crop of a wide; a hand that touches another person belongs in the shot that shows whose hand it is; measure with face_life.py against the footage or an approved clip (tested, C20_DUBAI_DE, editor 2026-12-28, L642, L638) |
+| Faces look waxy or dead | "living eyes with catch-lights, visible breath, natural skin texture with pores" in PERFORMANCE; never "capillary flush" or "rosy flush" (filter words) (untested); the fine detail itself is capped by the 480p output (models.md 2, Picture) |
 
 Positive phrasing (editor, 8 Dec 2026): our own lines name the state we want, not the action we do not want ("the full glasses stay untouched on the table", not "nobody drinks"; "the only products in frame are the bag and the silver cup", not "no other coffee"); the team template keeps its own wording, and tested exceptions stay (L30 "never walks down"). preflight warns; test T11 measures it.
 

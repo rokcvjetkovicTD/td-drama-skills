@@ -25,7 +25,7 @@ Checks, each from a failure we already paid for:
            and reaction carry neither a named hold nor a move; two moves in one row
   emotion  face-muting words (stoic, blank face, no reaction); every hit line in plan.json "hits" is followed by a
            reaction row with at least two visible actions, long enough to land; tears written outside plan.json
-           "tear_peaks", or on a man (R21, L490); PERFORMANCE asks for real emotion readable on the faces
+           "tear_peaks", or on a man (R21, L490); PERFORMANCE asks for real emotion readable on the faces; every hit line and its answer say in the prompt how they are said (R15)
   camera+  'cinematic' in a prompt (the target is a TV series scene, craft.md 9, overrides.md O23)
   hook     the opening clip: no wide first shot, the main character in the first two shots, an opening sentence of
            15 words or fewer (plan.json "hook": {"clip", "line", "sentence"}; default the first clip)
@@ -385,6 +385,24 @@ if "strong, fully felt" in P.lower():
     W("emotion", "PERFORMANCE uses the old 'strong, fully felt' wording, which pushes big reactions; use craft.md section 5's real-life wording")
 elif hits_here and not re.search(r"readable|real life|as people react", P, re.I):
     W("emotion", "this clip has a hit but PERFORMANCE does not ask for real emotion readable on the faces (craft.md section 5)")
+# ---- delivery: how each hit line and its answer are said (R15; since L640 no take carries it) ---------------------
+EMO = (r"hurt|stun|shak|bitter|break|trembl|crack|chok|gasp|shock|desperat|plead|furious|angr|anger|cold|cutting|cruel|mock|"
+       r"sneer|dismissive|contempt|smug|sharp|icy|harsh|proud|glow|beam|triumph|teas|playful|warm|tender|nervous|awkward|"
+       r"defensive|guarded|tired|sad|resigned|hopeful|excited|disbelie|hesitant|asham|embarrass|venom|tears|crying|sob|relieved|joy")
+def _delivery(n):
+    q = L[str(n)].get("text", "").strip()[:24]
+    k = P.find(q) if q else -1
+    if k <= 0: return None                       # not quoted in this prompt (a coverage clip, a voice-over)
+    parts = P[max(0, k - 90):k].split('"')
+    return parts[-2] if len(parts) >= 2 else parts[0]
+for h in hits_here:
+    who = L[str(h)].get("name", L[str(h)].get("label", ""))
+    ans = next((n for n in LINES if n > int(h) and L[str(n)].get("name", L[str(n)].get("label", "")) != who), None)
+    for n_, what in ((int(h), "the hit"), (ans, f"the answer to hit {h}")):
+        if n_ is None: continue
+        d_ = _delivery(n_)
+        if d_ is not None and not re.search(EMO, d_, re.I):
+            W("emotion", f"line {n_} ({what}): the prompt does not say how it is said; write the delivery before the quote ('says, cold and cutting:' / 'says, hurt and quiet:'), R15")
 
 # ---- camera intention: moves, focus pulls and named holds (R44, craft.md section 3) ---------------------------
 MOVE_KINDS = {"push": r"push(?:es)?[- ]in\b|pushes in|glides (?:slowly )?forward", "pull": r"pull(?:s)?[- ]back|pulls back|glides (?:slowly )?backward(?! ahead)",

@@ -221,8 +221,9 @@ Rules live in SKILL.md, not here.
   speech_natural.py did not run (C20_OMA_DE S07). A clip is spoken when plan.json gives it lines
 - Re-finishing a whole ad the R45 way, one case per script. A dialogue clip: finish_wan.sh <clip> <raw> <first> <last>
   full, with tmp/<clip>_headroom.json for shots whose eyes sit above 22.5 percent [L366]
-- A voice-over clip: the picture with the dry take only (picture_fit.py --vo, or the VO wav padded to the picture's
-  length; never -shortest on a shorter wav), then finish_clip.sh and subs_tv.py --fresh [L366]
+- A voice-over clip: the picture with the narrator's cleaned voice only (since 2026-12-28 the sound of the narrator's
+  voice clip, L641; the VO wav padded to the picture's length, never -shortest on a shorter wav), then finish_clip.sh
+  and subs_tv.py --fresh [L366]
 - A voice-over line over a dialogue clip: voice_iso.py first, mix the line into raw/<clip>_clean.mp4, then
   finish_clip.sh with the wider line range and subs_tv.py [L366]
 - A patch shot in a HappyWan clip: generate it with the clip's own voice of the line as Audio 1, lay its picture into
@@ -293,16 +294,17 @@ Rules live in SKILL.md, not here.
   from the same take: a line cut the same wrong way passes as SPEECH OK [L378]
 - A narration line ends at least 0.4 s before the picture does: finish_clip.sh fades the last 0.15 s. When --vo warns
   that the voice fills the picture, lay it again with --lead=0.1 --gap=0.12 (defaults 0.3, 0.25) [L388]
-- vo_block.py tmp/vo_edl.json builds a narrator block: silent shots cut frame-exact to the dry take's length, the take
-  alone as sound, TV subtitles from the take's character times (takes/VO.json) [L375]
+- vo_block.py tmp/vo_edl.json builds a narrator block: silent shots cut frame-exact to the narrator's voice length, that
+  voice alone as sound (its "take": the cleaned sound of the voice clip since 2026-12-28, L641), TV subtitles from its
+  word times [L375]
 - A person shot under a voice-over keeps its lips closed: measure the lip gap / face height with face landmarks over the
   whole shot (closed about 0.01 or less, speech about 0.06). Pick a replacement from `scripts/usage_map.py <master>
   --skip A-B`, never from memory: it lists the stretches of every raw clip that are not in the cut yet [L536]
   The map shows what is unused, not what is good: before an unused stretch goes into a plan or lowers a price, read why it was
   left out (plan.json `review_<take>` and `status` of that clip) and look at it large. C20_GIFTTAG_EN: two "free" stretches
   for the ending had been replaced for a brand mark on a stopwatch and printed packs; the price had to go back up.
-- finish_clip.sh's TV treatment puts a room on every voice, voice-over included. A dry narrator (R27) comes from
-  vo_block.py: high-pass 70 Hz, +1.5 dB at 3 kHz, light compression, -16 LUFS [L275]
+- finish_clip.sh's TV treatment puts a room on every voice, voice-over included. vo_block.py gives the narrator's voice
+  a high-pass at 70 Hz, +1.5 dB at 3 kHz, light compression and -16 LUFS [L275]
 
 ## Subtitles: subs_tv.py, subs_fix.py, caption_sync.py
 - drama-ad's subs.py rows can sit seconds off the speech (a row at 0.10 to 7.10 s for speech at 5.9 to 10.9 s): never

@@ -4,6 +4,8 @@ The model of an ad is in plan.json "video_model" (section 1). General craft live
 what depends on the model: its call, its limits, how it behaves and what it costs.
 
 ## 1. Which model
+- The speech too is HappyWan's: the lines stand in the prompt and the model gives each character its voice, with no
+  ElevenLabs take or voice sample (editor 2026-12-28, R14, R16, L640).
 - Every new ad since 2026-12-14 is made with HappyWan (`wan/happywan`) at 480p; Seedance 2.5 makes no new clips. Images
   stay on Seedream 5.5 for every ad (process.md 1 and 3). The team's Seedance defaults are replaced in overrides.md O1.
   [L281]
@@ -28,8 +30,9 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   is the one Wan model on the route that plays our audio untouched and makes the lips for it (driving_audio, 2 to 15 s,
   one first frame, 720P or 1080P only, the audio at a public URL); it is not HappyWan and not 480p, so it needs the
   team's yes. [L281, L315, start text]
-- The house route: the task's comfy.py, with a job that has "sound": true and "audio": Audio 1 first, then up to two
-  voice samples (at most 3 MP3 or WAV files of 2 to 45 s each, 45 s in total; it needs ffprobe). Plan the dialogue
+- The house route: the task's comfy.py, with a job that has "sound": true and as its "audio" the voice samples of the
+  returning speakers, no Audio 1 since 2026-12-28 (L640; an ad still made with takes: Audio 1 first, then up to two
+  samples; at most 3 MP3 or WAV files of 2 to 45 s each, 45 s in total; it needs ffprobe). Plan the dialogue
   with `python3 comfy.py --dialogue plan.json` before the job, and read the usage text of `python3 comfy.py` first:
   what it takes changes with Command Center (R42, process.md 10). [L338, start text]
 - Its dialogue block (seen 2026-12-17) gives one cue per line, keeps the quoted words out of the storyboard rows and,
@@ -48,8 +51,8 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   wide, since 4K PNGs failed; a clip split at a natural cut above two speakers or 45 s of audio. A speaking clip is
   about 15 s and 4 lines unless the editor's proven setup runs longer (overrides.md O8); clips of 18 to 44 s with up to
   12 lines spoke every line. [start text, L284]
-- Before the first paid call, check that the job really sends sound on, Audio 1 and an approved voice sample where
-  there is one: whole silent runs were paid for and thrown away. [start text]
+- Before the first paid call, check that the job really sends sound on and an approved voice sample where there is
+  one (Audio 1 too in an ad still made with takes): whole silent runs were paid for and thrown away. [start text]
 - negative_prompt was used for look-alike products and for touching hands; it did not keep generated music out (Sound
   below). [L354, L422, L297]
 
@@ -58,9 +61,10 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   Our prompt files keep the template's @imageN and @audioN; wan_body.py rewrites them and stops on a tag left over or
   on an image number the body does not have. With the house comfy.py, name them as its usage text says.
   [L281, wan_body.py]
-- Audio 1 is the timed dialogue, each line placed at its shot's speech onset. Audio 2 and Audio 3 are voice samples,
-  one per speaker who has one, each named in the prompt with that speaker (the start text gives one to each returning
-  speaker; which speakers get one in an ad: R45). [start text]
+- Since 2026-12-28 there is no Audio 1: every line stands in its row with its time and how it is said, and the voice
+  samples are the only audio, one per returning speaker, each named in the prompt with that speaker; a first
+  appearance has none and gets its voice from CHARACTERS (R14, R16; Timing below). In an ad still made with takes,
+  Audio 1 is the timed dialogue and the samples follow it. [start text, L610, L640]
 - A patch given the original shot's first frame as a reference opened on that frame and replaced the shot between the
   original cuts; the wording that binds a clip to a frame is in process.md 6 ("the shot opens exactly on ...").
   [L405, L463, L296]
@@ -73,8 +77,8 @@ what depends on the model: its call, its limits, how it behaves and what it cost
 - Without a sample the model invents the speaker's voice, age and accent; the cast voice in Audio 1 then drives only
   words, timing and emotion, and a sample cut from such a clip carries the invented voice into every later clip. With
   the cast voice's sample from the first shot, the accent came out as cast. [L428, L407]
-- A voice-over line in Audio 1 is lip-synced onto the person in frame, whatever the prompt says: voice-over goes in a
-  silent clip or a row with the mouth hidden, and the take is laid in the edit (process.md 8, overrides.md O21). [L369]
+- A voice-over line in Audio 1 was lip-synced onto the person in frame, whatever the prompt said. Voice-over is made
+  as its own voice clip and laid under silent pictures (process.md 7, Voice chain; L641). [L369]
 - A numeral in the quoted line is read in the sentence's language ("Coffee 2.0" became "Coffee zwei Punkt null" though
   the take said "two point oh"): the quote is written as spoken (craft.md 6), and the name is checked by its sound,
   because the speech check reads both as "2.0" (product_and_policy.md 3). [L405, L398]
@@ -213,6 +217,18 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   it alone, and look-alikes (a second pouch, a coffee tin, a jar, a box, a different bag) in the negative prompt (R37).
   A product placed only in KEY PROP was missing from the first wide: name it and its place in every row that shows it.
   [L346, L354]
+- What makes a close shot look alive, tested on two clips made twice with the same take (C20_DUBAI_DE, 2026-12-28; face_life.py, the live video as the
+  measure). Performance written as a person talking ('her head moves a little with her words, her eyes go to the side and come back, she blinks, her
+  lips form every word fully and the corners of her mouth move; real-time speed, natural pace', what she wants, one or two cues) in place of 'eyelids
+  and eyebrows relaxed, small unhurried mouth movements, stays still': blinks 1.3 to 3.8 in 10 s (live video 5.5), brow movement 0.015 to 0.032 (0.033),
+  head roll 2.2 to 4.8 degrees; the mouth corners rose in one clip (0.026 to 0.041, live video 0.035 to 0.054) and not in the other (0.028 to 0.026).
+- Depth of field comes from the opening frame, not from words: a close shot opened on a still with the background far out of focus kept it (fine
+  detail of the background 1.29 in the still, 1.16 in the clip; 1.96 in the clip opened on a crop of a wide frame), while 'the guests behind her are
+  far out of focus' written for a clip opened on a frame of the live video changed nothing (2.95 before and after; the frame itself 2.1).
+- Fine detail on a face is capped by the 480p output, whatever the opening frame holds: an opening still with Laplacian 284 on the inner face gave a
+  clip with 39 to 55, a soft crop (29) gave 44, a frame of the live video (94) gave 48 to 50; the live video's own close shots, made larger and scaled
+  down, read 66. A mild unsharp mask (5:5:0.35) on the finished clip brings the face to the live video's figure where the background is soft; on a
+  shot with a busy background it sharpens that too (measure the three layers before and after).
 - A job refused by the content policy is refused at submission, within a minute: the house script prints
   content_policy_violation, its state file has no request id and no credits line (C20_DANCE_EN S01a_t1, 2026-12-28; the
   second job of the same batch, with the same sheets and one of the same voice samples, was made).
@@ -226,10 +242,19 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   HappyWan job; the Meta rules on what the picture may show stay as they are (product_and_policy.md 4).
 
 ### Sound
-- With sound on, it adds sound of its own around the voice: room sound, a tonal bed, swells, stings and music-like
-  notes, also under silent reaction rows and when the prompt and the negative prompt say no music. Its commercial
-  licence is unconfirmed: ask whoever holds the Comfy contract before keeping any of it. The clip's own voice is kept
-  and isolated; the bed, the effects and the music come from our own sources (R45, R31). [L297, L323, L284]
+- With sound on, it makes the sound of what is in the picture, on the frame: the room, steps, a chair pushed back,
+  someone sitting down, paper torn, a pour, a scoop and a stir. That sound comes first: voice isolation keeps only the
+  words, and own_sound.py (run at the end of finish_wan.sh) lays the clip's own sound back under the finished voice,
+  the model's steady hiss taken out first (dehiss.py). In a quiet room the bed is built from the clips' own background,
+  not from a new ElevenLabs room tone (editor 2026-12-22; tools.md, Room tone and footsteps). [L368, L526]
+- It also adds what nobody asked for: a tonal bed, swells, stings and music-like notes, also under silent reaction rows
+  and when the prompt and the negative prompt say no music, and a steady hiss (over -52 dB against the speech it is
+  heard as static). The music-like parts are not kept: music comes from ElevenLabs Music (R31). [L297, L323, L609]
+- What it cannot make on purpose comes from ElevenLabs sound effects (el_sfx.py) or drama-ad's sfx library: the
+  designed effects of the edit (a sting on a hit, a whoosh on a transition, a boom), placed on the cut frames, and the
+  sound of anything that is not in the picture (a door in another room, a phone off screen) (R31). [L498]
+- Its commercial licence is unconfirmed, and its own sound already goes into finished clips: ask whoever holds the
+  Comfy contract. The clip's own voice is kept and finished by the ad's voice chain (R45). [L297, L284]
 
 ### Price and time
 - Billed 10.55 Comfy credits a second at 480P, every clip exactly its seconds times 10.55: 6 s 0.30 USD, 20 s 211

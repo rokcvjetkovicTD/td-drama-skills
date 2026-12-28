@@ -135,7 +135,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/continuity_pair.py` | Continuity between clips (standing step 8, reference/process.md section 6): for every pair of consecutive |
 | `scripts/cut_moment.py` | cut_moment.py <raw.mp4> <a> <b> <out.mp4> [--n 4] [--box x0,y0,x1,y1] [--sheet sheet.jpg] |
 | `scripts/dehiss.py` | A clip's own sound (Demucs no_vocals stem, or a silent clip's raw sound) without the hiss of the video model; steps, cloth, a door |
-| `scripts/emotion_check.py` | Emotion check of the dialogue tags before the takes are recorded (reference/craft.md section 5). |
+| `scripts/emotion_check.py` | Emotion check of the dialogue before the clips are made (reference/craft.md section 5). Since 2026-12-28 an ad has no |
 | `scripts/even_slide.py` | even_slide.py <raw.mp4> <out.mp4> [--box x0,y0,x1,y1] [--half 12] [--jobs 3] |
 | `scripts/f0_low.py` | Median pitch of a span by autocorrelation inside a given range (for low male voices the usual estimate jumps an octave). |
 | `scripts/face_compare.py` | Is she the same woman as an hour before? One person's face from several clips at the same face size, neck and shoulders in the crop, |
@@ -177,7 +177,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/patch_match.py` | Word swaps that cannot be heard: match the ElevenLabs word to the voice Seedance gave the speaker in this clip, |
 | `scripts/people_check.py` | people_check.py: is there a person in a shot who should not be there? Counts the people in every shot and compares them with the people of its SETUP. |
 | `scripts/phoneme_fix.py` | Repair ONE sound inside a word with the speaker's own sound from the same clip (pitch, tone and loudness of the |
-| `scripts/picture_fit.py` | Lay our ElevenLabs take UNTOUCHED on a HappyWan clip and move the PICTURE to it (editor, C20: the voice is never |
+| `scripts/picture_fit.py` | Only for an ad still made with ElevenLabs takes (R16, L640, L641). Lay our ElevenLabs take UNTOUCHED on a HappyWan clip and move the PICTURE to it (editor, C20: the voice is never |
 | `scripts/preflight.py` | Preflight: find the problems that caused regenerations BEFORE a clip is generated (standing step 6, rule R17). |
 | `scripts/previs.py` | A moving storyboard (previs) of a scene from its Blender set, free, before any paid still or clip: every shot at its |
 | `scripts/ref_crops.py` | Location references for every camera setup, cut from the wide stills of the place (standing step 4, reference/process.md |
