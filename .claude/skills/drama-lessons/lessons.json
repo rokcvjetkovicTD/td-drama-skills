@@ -1,5 +1,5 @@
 {
- "next_id": 611,
+ "next_id": 612,
  "lessons": [
   {
    "id": 1,
@@ -15727,6 +15727,25 @@
   },
   {
    "id": 610,
+   "stage": "voices",
+   "rule": "When the editor drops ElevenLabs for an ad (here: new intros for a body that was made without guide takes), HappyWan makes the speech itself: the lines stand in the prompt, each returning speaker's voice comes from a clean sample of the same speaker in the ad, and no take is recorded or cast. Everything our rules ask of the voice itself stays: it sounds like a studio recording of a natural person (R14), every sample is heard by the editor before it is used, every clip's words are checked against the script, and the finished voice goes through the ad's one voice chain (R45).",
+   "why": "The takes were a means, not the aim: recording and casting them costs credits and the editor's listening time, and a guide take in another voice can pull a clip away from the voices the body already has.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DANCE_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN 2026-12-28 (t_u9269v56, two new intros for the finished UK2.5 S2, whose 21 clips were made with the lines in the prompt and voice samples only). After a shortlist of library voices and a quote of about 560 credits the editor wrote: 'torej lahko zavržemo eleven labs za reference in naj wan naredi vse po pridobljenih navodilih', then 'navodila za studio naraven glas obdržimo, odstranimo pa potrebo po uporabi elevenLabs'. My reading, not yet confirmed by the editor: it covers the guide takes and the cast voices of this ad; whether it becomes the rule for every ad, and whether ElevenLabs voice isolation in finishing is meant too, is still to ask."
+    }
+   ]
+  },
+  {
+   "id": 611,
    "stage": "voices",
    "rule": "At the pilot let the editor's ear pick the ad's voice chain from one three-way listening file: the same five lines (one per main voice), each as A tv, B clean (clean_voice.py) and C restore (voice_restore.py), on the same bed and each voice at -16 LUFS, with the letter burned into the picture. Then finish every clip with the chain he picks, also the clips made before the choice (free: the isolation is cached by the clip's sound).",
    "why": "The treatment decides how every voice of the ad sounds, the meters are split between the chains, and a chain chosen late means every clip is finished twice",
