@@ -838,6 +838,11 @@ Rules live in SKILL.md, not here.
   clip's own time; a third number is its loudest 200 ms beside the words of the scene in LU (a sob that carries the shot -3 to -6, an audible breath -7 to -12,
   the breath before a line as HappyWan made it, about -14). `WARN person` names each one that nothing lays. For an older list, or a mix that must stay as it is:
   `scripts/breaths.py <edl.json>` lists them in seconds, `scripts/breaths.py <edl.json> --into <mix.wav> <voice.wav> <new mix.wav>` adds only them.
+- The same check on a whole film (roughcut.py's list), after isolation or voice_restore.py: `scripts/breaths.py --film <edl.json> <starts.json>
+  <name>_dia.wav` (14 s for 7 min; the raw clips' voice stems first, demucs --two-stems vocals). C20_NEIGHBOUR_EN v11, 2026-12-28: 4 places named,
+  none a loss (a box set down, a car, an engine, the breath before a shout). Look at the face and at both spectrograms before you call a sound missing.
+- Whether music covers a sniff, sigh or gasp (L654) is read above 2.5 kHz, not on the whole level: Emma's sniff in the street's swell is 3.5 dB
+  under the music as a whole and 22 to 36 dB over it up there, because soft piano and strings hold almost nothing in that range.
   Look at the face first: what is under another person's words, on closed lips or far away in a wide shot stays out.
 - `--sound <old finished file>` (2026-12-28): when only sounds or levels changed, the picture and burned captions of the old file are taken over bit for bit
   and only the sound is built again (C20_GIFTTAG_EN opening, 178 s: 1 minute in place of 4). It stops when a shot or a caption differs.
