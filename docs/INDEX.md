@@ -192,6 +192,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/skip_smooth.py` | skip_smooth.py <clip.mp4> [<clip.mp4> ...] [--every 24] [--jobs 4] [--sheet sheet.jpg] |
 | `scripts/slit_scan.py` | Slit-scan: see camera shake with your own eyes before steadying a shot. |
 | `scripts/sound_profile.py` | Sound profile of a stretch of speech in 20 ms steps: level, spectral centroid, voicing and pitch. |
+| `scripts/sound_tags.py` | What is in a sound, second by second: music, speech, laughter, a crowd, steps, silence. An ear for a session that cannot listen. |
 | `scripts/speech_look.py` | Look at speech by its energy when a word-time check says that a line is dragged, late or swallowed. Whisper stretches the first |
 | `scripts/speech_natural.py` | Is the speech in a finished clip natural, or robotic? Measures every line against the cast take, not pitch alone. |
 | `scripts/splice_patch.py` | Splice a regenerated patch shot over a span of a clip's _TV file, picture only, aligned to the clip's own speech. |
