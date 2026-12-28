@@ -10,10 +10,19 @@ or cut stays muted or cut, and each stretch keeps its old loudness. A stretch fo
 
     python3 voice_swap_mix.py <voice stem.wav> <out.wav> [--clips S01,S02,...] [--new tmp/voice_new] [--map <out.json>] [--keep a-b ...]
         run from the ad folder; sources tmp/iso/<clip>_voice.wav (else _src.wav), new voices <new>/<clip>.wav
+    python3 voice_swap_mix.py --edl <list.json> <voice stem.wav> <out.wav> [--new tmp/voice_new] [--list <new list.json>]
+        a cut made with intercut.py: the new layer comes from its own edit list, exact at every cut
     python3 voice_swap_mix.py --compare <old voice layer.wav> <new voice layer.wav>        any two voice layers of the same cut
+Use --edl whenever there is a list: where a voice runs over a cut into the next clip (an L-cut) the search by sound can hand up to half a
+second to the wrong clip and miss a quiet laugh (three words in the evening of C20_GIFTTAG_EN, 2026-12-28). The list is tried on the old
+voices first (clips/voice_v1/<clip>.mp4 as voice_swap.py keeps them, else tmp/old_voice/<clip>.m4a) and must give the old stem back. Its
+gains were set by ear for the old voices (+5.6 dB stood on one line the restoration had evened already): a phrase that moved more than
+1.5 dB against the others gets its gain corrected, and the corrected list is written, for the captions and every later cut.
+Then: mix = old mix - old voice stem + new voice layer, one gain to -16 LUFS, the picture copied (-c:v copy).
 --keep a-b   seconds of the stem that stay as they are. The map lists every stretch: from, to, clip, its place in the clip, the match.
 Prints the stretches that were found, the ones that stayed (look at each), and how far the new words lie from the old ones; then the
-comparison: GONE for a sound of the old voice that the new one does not have, NEW for one it adds, MOVED for a phrase more than 20 ms
+comparison: GONE for a sound of the old voice that the new one does not have, NEW for one it adds, CLICK for a burst of at most 25 ms
+that only the new one has, MOVED for a phrase more than 20 ms
 away, LEVEL for a phrase more than 4 dB louder or quieter beside its neighbours."""
 import argparse, glob, json, os, subprocess, sys
 import numpy as np, soundfile as sf
@@ -58,6 +67,10 @@ def compare(o, n):
     near = lambda x: np.max(np.stack([np.roll(x, k) for k in range(-4, 5)]), 0)                     # a sound 40 ms away is the same sound
     for i, j in runs((a > -26) & (near(b) < a - 14), 3, 8): bad += 1; print(f"GONE  {i / 100:7.2f}-{j / 100:.2f} s: the old voice has a sound at {a[i:j].max():.0f} dB, the new one {b[i:j].max():.0f} dB")
     for i, j in runs((b > -26) & (near(a) < b - 14), 3, 8): bad += 1; print(f"NEW   {i / 100:7.2f}-{j / 100:.2f} s: the new voice has a sound at {b[i:j].max():.0f} dB, the old one {a[i:j].max():.0f} dB")
+    p, q = (20 * np.log10(np.abs(x[:m // 240 * 240]).reshape(-1, 240).max(1) + 1e-7) for x in (n, o))         # 5 ms peaks: a burst of at most 25 ms that only the new voice has
+    for i, j in runs(p > -34, 0, 1):
+        u, t = p[max(0, i - 8):max(1, i - 1)], p[j + 1:j + 9]
+        if j - i <= 5 and len(t) and len(u) and p[i:j].max() - max(u.max(), t.max()) > 16 and p[i:j].max() - q[max(0, i - 4):j + 4].max() > 12: bad += 1; print(f"CLICK {i * .005:8.3f} s: {p[i:j].max():.0f} dB for {(j - i) * 5} ms, the old voice has {q[max(0, i - 4):j + 4].max():.0f} dB there")
     lag, lev = [], []
     for i, j in runs(a > -30, 20, 30):
         x, y = np.clip(db(o[i * 480:j * 480], 48) - ta, -35, 0) + 35, np.clip(db(np.pad(n, (4800, 4800))[i * 480:j * 480 + 9600], 48) - tb, -35, 0) + 35; x = x - x.mean(); e = np.sqrt(np.maximum(np.convolve(y ** 2, np.ones(len(x)), "valid") - np.convolve(y, np.ones(len(x)), "valid") ** 2 / len(x), 1e-6)); c = np.correlate(y, x, "valid") / e; k = int(np.argmax(c)) - 100
@@ -69,7 +82,50 @@ def compare(o, n):
         if l == l and abs(l - mid) > 4: bad += 1; print(f"LEVEL {i:7.2f}-{j:.2f} s: {l - mid:+.1f} dB against the other phrases")
     print(f"compared: {len(lag)} phrases, timing median {np.median([q[2] for q in lag]):+.0f} ms (from {min(q[2] for q in lag):+d} to {max(q[2] for q in lag):+d}), phrase levels within {np.nanpercentile(np.abs(v - mid), 90):.1f} dB for nine in ten; {bad} place(s) to look at"); return bad
 
+def stereo(f): return np.frombuffer(subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", f, "-vn", "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout, np.float32).reshape(-1, 2).astype(np.float64)
+def ranges(E, fps=24):
+    """every voice range of an intercut.py edit list: (its entry, [from, to, shift, dB, fade out], where it starts in the cut in seconds); the entries know their frames"""
+    t, R = 0, []
+    for s in E["shots"]:
+        a, b = round(s["in"] * fps), round(s["out"] * fps); r = s["voice"] if "voice" in s else [a / fps, b / fps]
+        if not s.get("pic") and r: R += [(s, q, t / fps + q[0] - a / fps + (q[2] if len(q) > 2 else 0)) for q in (r if isinstance(r[0], list) else [r])]
+        t += b - a
+    return R + [(y, [y["in"], y["out"], 0, y.get("db", 0), y.get("fade_out", .02)], y["at"]) for y in E.get("voices", [])], t * SR // fps
+def from_list(E, V):
+    """the voice layer as intercut.py lays it"""
+    R, n = ranges(E); L = np.zeros((n, 2)); up, dn = int(.008 * SR), None
+    for s, q, at in R:
+        if V(s["clip"]) is None: continue
+        x = V(s["clip"])[int(q[0] * SR):int(q[1] * SR)] * 10 ** ((q[3] if len(q) > 3 else 0) / 20); dn = int((q[4] if len(q) > 4 else .02) * SR); i = int(round(at * SR))
+        x[:up] *= np.sin(np.linspace(0, np.pi / 2, up))[:, None] ** 2; x[-dn:] *= np.cos(np.linspace(0, np.pi / 2, dn))[:, None] ** 2; x = x[max(0, -i):]; i = max(0, i); x = x[:n - i]; L[i:i + len(x)] += x
+    return L
+def by_list(edl, stem, out, new, lst):
+    E = json.load(open(edl)); C = {}, {}; silent = {c["id"] for l in json.load(open("plan.json")).get("locations", []) for c in l.get("clips", []) if c.get("silent")}
+    def V(k):
+        def f(c):
+            if c not in C[k]:
+                p = f"{new}/{c}.wav" if k else next((p for p in (f"clips/voice_v1/{c}.mp4", f"tmp/old_voice/{c}.m4a") if os.path.exists(p)), f"clips/{c}.mp4"); C[k][c] = None if c in silent else stereo(p)
+            return C[k][c]
+        return f
+    old, _ = sf.read(stem, always_2d=True); r = from_list(E, V(0)); n = min(len(old), len(r)); d = 10 * np.log10(((old[960:n - 960] - r[960:n - 960]) ** 2).mean() / (old[960:n - 960] ** 2).mean() + 1e-12)
+    print(f"{edl} on the old voices against {stem}: {d:.0f} dB")
+    if d > -30: sys.exit("the list does not give this voice layer back (another version of the cut, other old voices, or a WARN lips the cut left as it is): find the list it was made from, or go without --edl")
+    lv = lambda x: (lambda e: 10 * np.log10((10 ** (e[e > e.max() - 20] / 10)).mean()))(db(x.mean(1))); R = [q for q in ranges(E)[0] if q[0]["clip"] not in silent]; D = np.array([lv(V(1)(s["clip"])[int(q[0] * SR):int(q[1] * SR)]) - lv(V(0)(s["clip"])[int(q[0] * SR):int(q[1] * SR)]) for s, q, _ in R]); k = 0
+    for (s, q, _), e in zip(R, D - np.median(D)):
+        fix = -(e - float(np.clip(e, -1.5, 1.5))); g = q[3] if len(q) > 3 else 0
+        if abs(fix) < .3: continue
+        k += 1; g1 = round(float(g + fix), 1); print(f"{s['clip']} {q[0]:.2f}-{q[1]:.2f}: the new voice is {e:+.1f} dB off beside the others, gain {g:+.1f} -> {g1:+.1f}")
+        if "at" in s and "voice" not in s and "out" in s and s in E.get("voices", []): s["db"] = g1
+        else:
+            z = list(q) + [0] * max(0, 4 - len(q)); z[3] = g1
+            if isinstance((s.get("voice") or [0])[0], list): s["voice"][s["voice"].index(q)] = z
+            else: s["voice"] = [z]
+    json.dump(E, open(lst, "w"), indent=1, ensure_ascii=False); y = from_list(E, V(1)); y = np.pad(y, ((0, max(0, len(old) - len(y))), (0, 0)))[:len(old)]; sf.write(out, y.astype(np.float32), SR, subtype="FLOAT")
+    print(f"{out}: {len(R)} voice ranges from the list, {k} gains corrected ({lst}); peak {20 * np.log10(np.abs(y).max() + 1e-9):.1f} dB"); return old.mean(1), y.mean(1)
+
 if __name__ == "__main__":
+    if "--edl" in sys.argv:
+        p = argparse.ArgumentParser(); p.add_argument("--edl"); p.add_argument("stem"); p.add_argument("out"); p.add_argument("--new", default="tmp/voice_new"); p.add_argument("--list"); a = p.parse_args(); compare(*by_list(a.edl, a.stem, a.out, a.new, a.list or a.edl[:-5] + "_newvoice.json")); sys.exit()
     if "--compare" in sys.argv: f = [q for q in sys.argv[1:] if q != "--compare"]; compare(load(f[0]), load(f[1])); sys.exit()
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("stem"); p.add_argument("out"); p.add_argument("--clips"); p.add_argument("--new", default="tmp/voice_new"); p.add_argument("--map"); p.add_argument("--keep", nargs="*", default=[])
     a = p.parse_args(); stem, _ = sf.read(a.stem, always_2d=True); old = stem.mean(1); keep = [tuple(map(float, k.split("-"))) for k in a.keep]

@@ -7,7 +7,8 @@ usage (from the ad folder):
 
 The video model speaks the line again in its own voice; a cleaned or treated copy of that voice can sound robotic even when
 pitch and words are right (C20_NEIGHBOUR_EN S01-S05: pitch and speech checks passed, the editor heard robots). Per line it
-compares the take (takes/lines/<nnn>_<Name>.wav) with the same words in the raw clip and in the final copy:
+compares the take (takes/lines/<nnn>_<Name>.wav; for a line cut into cues over several clips, the parts this clip got,
+from scenes/<clip>/dialogue_plan.json) with the same words in the raw clip and in the final copy:
   tempo   spoken seconds clip / take, pauses left out on both sides (Whisper spans read by energy, no
           initial_prompt): < 0.85 RUSHED, > 1.20 DRAGGED; a line under 1.5 s: < 0.75 and > 1.35
   melody  pitch range p5-p95 in semitones, clip / take: < 0.75 FLAT (monotone, read-out)
@@ -18,7 +19,7 @@ Line spans come from plan.json (locations[].clips[] first/last) and lines.json. 
 NATURAL OK, or LISTEN with the flagged lines, which the editor hears side by side with the take before anything is paid.
 Needs praat-parselmouth (scripts/setup.sh) and faster-whisper.
 """
-import difflib, json, os, re, subprocess, sys
+import difflib, json, os, re, subprocess, sys, wave
 import numpy as np
 
 if len(sys.argv) < 3:
@@ -115,16 +116,47 @@ def voice(y, male):
     shim = call([s, pp], "Get shimmer (local)", 0, 0, 0.0001, 0.02, 1.3, 1.6) * 100
     return dict(range=np.percentile(st, 95) - np.percentile(st, 5), hnr=float(np.mean(h)) if len(h) else np.nan, shim=shim)
 
+def clip_parts():
+    """A long line cut into cues and spread over several clips: this clip holds only some of its sentences, so the whole
+    line of lines.json is "not found", and takes/lines/<nnn> may hold another clip's part (C20_OMA_DE S21, S23). The
+    clip's dialogue plan (scenes/<clip>/dialogue_plan.json, the house tool's input) names the parts it got, each with
+    its own file: {line number: [entries]}, in order."""
+    try:
+        out, n = {}, clip["first"]
+        for e in json.load(open(f"scenes/{cid}/dialogue_plan.json")).get("lines", []):
+            t = norm(e.get("text", ""))
+            for k in range(n, clip["last"] + 1):
+                if t and lines[str(k)]["name"] == e.get("speaker") and t in norm(lines[str(k)]["text"]) and os.path.exists(e.get("file", "")):
+                    out.setdefault(k, []).append(e); n = k; break
+        return out
+    except Exception:
+        return {}
+
+PARTS = clip_parts()
 raw_words = words(raw)
 flags, rows = [], []
 for n in range(clip["first"], clip["last"] + 1):
     ln = lines[str(n)]; name = ln["name"]; male = ln.get("label", "").upper().startswith("MAN")
-    take = f"takes/lines/{n:03d}_{name}.wav"
+    take = f"takes/lines/{n:03d}_{name}.wav"; text = ln["text"]; part = ""
+    if n in PARTS:
+        # the clip's own cue files, joined 0.3 s apart, are the take: takes/lines/<nnn> holds the cues of whichever clip was built
+        # last, so for a line spread over several clips it is another clip's part, also when lines.json was set to this clip's
+        # sentences for the finish (tools.md, finish_wan.sh notes)
+        if norm(" ".join(e["text"] for e in PARTS[n])) != norm(text):
+            text = " ".join(e["text"] for e in PARTS[n]); part = "  (the part of the line in this clip)"
+        take = f"tmp/natural_{cid}_{n:03d}.wav"
+        seq = []
+        for k, e in enumerate(PARTS[n]):
+            seq += ([np.zeros(int(0.3 * SR))] if k else []) + [pcm(e["file"])]
+        os.makedirs("tmp", exist_ok=True)
+        with wave.open(take, "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+            w.writeframes((np.clip(np.concatenate(seq), -1, 1) * 32767).astype("<i2").tobytes())
     try:
         tw = words(take)
     except Exception:
         rows.append(f"{n:>3} {name:7s} no take file {take}"); continue
-    r, span, pe, ns = find(raw_words, ln["text"])
+    r, span, pe, ns = find(raw_words, text)
     if not span or r < 0.6 or not tw:
         rows.append(f"{n:>3} {name:7s} line not found in the clip (match {r:.2f})"); flags.append(f"line {n} not found"); continue
     t0, t1, clen = tight(final or raw, span[0], span[1], pe, ns); k0, k1, tlen = tight(take, tw[0][0], tw[-1][1])
@@ -142,7 +174,7 @@ for n in range(clip["first"], clip["last"] + 1):
         m = f"melody {vt['range']:4.1f}->{vc['range']:4.1f} st  shimmer {vt['shim']:4.1f}->{vc['shim']:4.1f}  HNR {vt['hnr']:4.1f}->{vc['hnr']:4.1f}"
     else:
         m = "voice too short to measure"
-    rows.append(f"{n:>3} {name:7s} {t0:5.2f}-{t1:5.2f}s  spoken {tlen:4.2f}->{clen:4.2f}s (x{tempo:.2f})  {m}  {' '.join(f) or 'ok'}")
+    rows.append(f"{n:>3} {name:7s} {t0:5.2f}-{t1:5.2f}s  spoken {tlen:4.2f}->{clen:4.2f}s (x{tempo:.2f})  {m}  {' '.join(f) or 'ok'}{part}")
     flags += [f"line {n} ({name}, {t0:.1f}s): {x}" for x in f]
 
 print(f"{cid}: take vs {'final ' + final if final else 'raw ' + raw}")

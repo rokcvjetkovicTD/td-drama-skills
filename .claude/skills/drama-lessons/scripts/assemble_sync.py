@@ -121,7 +121,18 @@ if os.environ.get('ASM_STEMS'):   # stems for the editor's recipe (td_edit): the
     for _n, _x in (('dia', dia), ('fx', fx)):
         _w.write(f"{os.environ['ASM_STEMS']}_{_n}.wav", SR, _x[:int(total * SR)].astype(np.float32))
 mix = dia + fx; mix = mix[:int(total * SR)]; mix = mix / np.max(np.abs(mix)) * 0.8
+# the last loudness step. loudnorm in one pass rides the level: it lifts every pause by 2 to 3 dB, and with it the air of the place (C20_NEIGHBOUR_EN
+# rough cut v5, 2026-12-28: a bed laid 53 dB under at 1 to 4 kHz came out 50 under). With a clean voice chain ("restore", "clean") or
+# edl["final"] = "gain" it is one fixed gain to -16 LUFS and a limiter for the peaks; edl["final"] = "loudnorm" keeps the old step.
+try: chain = json.load(open('plan.json')).get('voice_chain')
+except Exception: chain = None
+last = 'loudnorm=I=-16:TP=-1.5:LRA=9'
+if (edl.get('final') or ('gain' if chain in ('restore', 'clean') else 'loudnorm')) == 'gain':
+    import re
+    m = subprocess.run(['ffmpeg','-nostdin','-hide_banner','-f','f64le','-ar',str(SR),'-ac','1','-i','-','-af','aformat=channel_layouts=stereo,ebur128=framelog=quiet','-f','null','-'],input=mix.tobytes(),capture_output=True).stderr.decode()
+    gdb = -16 - float(re.findall(r'I:\s+(-?[0-9.]+) LUFS', m)[-1]); last = f'volume={gdb:.2f}dB,alimiter=limit=0.82:attack=3:release=60:level=false'
+    print(f"last step: one gain of {gdb:+.1f} dB to -16 LUFS, loudest peak {20 * math.log10(0.8) + gdb:+.1f} dB before the limiter (-1.7)")
 subprocess.run(['ffmpeg','-v','error','-y','-f','f64le','-ar',str(SR),'-ac','1','-i','-','-i',os.path.join(TMP, 'asm_v.mp4'),
-  '-filter_complex','[0:a]loudnorm=I=-16:TP=-1.5:LRA=9,aformat=channel_layouts=stereo[a]','-map','1:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-shortest',out],input=mix.tobytes(),check=True)
+  '-filter_complex',f'[0:a]{last},aformat=channel_layouts=stereo[a]','-map','1:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-shortest',out],input=mix.tobytes(),check=True)
 json.dump([[c["file"], round(s_, 4), round(s_ + c["dur"], 4)] for c, s_ in zip(clips, starts)], open(os.path.join(TMP, "asm_starts.json"), "w"))
 print("assembled", out, round(total, 2), "s;", " | ".join(f"{l} {a:.1f}-{b:.1f}" for l, a, b in locs))

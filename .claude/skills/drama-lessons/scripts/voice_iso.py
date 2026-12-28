@@ -14,7 +14,7 @@ with nothing between the words; ambience is added only after the treatment, in t
              quiet second half of the word came back as 'binden nehmen'). It is the same voice at the same time (R27).
 The isolated track comes back a few milliseconds late: the lag against the raw sound is measured and taken out.
 The key goes in the header from ELEVENLABS_API_KEY; in a cloud session the proxy replaces a dummy value.
-Prints the level of the voice, the floor between loud parts and the lag. Costs ElevenLabs credits by the minute of sound."""
+Prints the level of the voice, the floor between loud parts and the lag, and WARN when hiss is left between the words. Costs ElevenLabs credits by the minute of sound."""
 import hashlib, os, subprocess, sys
 import numpy as np
 from scipy.io import wavfile
@@ -70,3 +70,8 @@ subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", raw, "-i", wav,
 db = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)
 fr = np.array([db(v[i:i + H]) for i in range(0, len(v) - H, H)])
 print(f"{out}: voice {np.percentile(fr, 90):.0f} dB at its loud parts, {np.percentile(fr, 10):.0f} dB between them, lag taken out {lag / SR * 1000:.0f} ms" + (f", muted {mutes}" if mutes else "") + (f", raw sound kept at {raws}" if raws else ""))
+# the isolation sometimes leaves the model's hiss in the pauses, and the finishing lifts it: 5 of 12 clips of C20_NEIGHBOUR_EN L04 went out like that,
+# because this line printed the floor without a verdict (editor 2026-12-24: "not clean, static, as if badly recorded"; clean clips -70 and lower)
+e = 10 * np.log10((v[:len(v) // 480 * 480].reshape(-1, 480) ** 2).mean(1) + 1e-12); sp = np.percentile(e[e > np.percentile(e, 97) - 20], 60); on = np.convolve(e > sp - 24, np.ones(41), "same") > 0
+if (~on).sum() >= 15 and np.median(e[~on]) - sp > -50:
+    print(f"WARN {cid}: the isolation left {np.median(e[~on]) - sp:.0f} dB of the model's hiss between the words (clean is under -50): the voice needs voice_restore.py (plan.json \"voice_chain\": \"restore\") or clean_voice.py (\"clean\")")

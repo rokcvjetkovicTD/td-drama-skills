@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""The generated voice of a clip brought back to studio quality, free: the voice chain "restore", the default since 2026-12-28.
+"""The generated voice of a clip brought back to studio quality, free: the voice chain "restore", the default since 2026-12-28
+(editor: 'Potrdi glas B' for C20_GIFTTAG_EN and as the start of every ad; 'Glasovi B' over clean_voice.py on C20_NEIGHBOUR_EN).
 
 Why (editor 2026-12-24, C20_GIFTTAG_EN: 'glasovi so slabe kvalitete ... s tem imam tezave v veliko dramah'; 2026-12-28 after an A/B
 in the cut: 'Potrdi glas B'): measured on 25 clips with voice_score.py, HappyWan re-performs a clean guide (7.4) with a coded, dull
@@ -13,16 +14,21 @@ between the harmonics. This chain (7.8) has no compressor and needs no ElevenLab
     on the s and sh sounds (a line with few of them reads dark in any average and must not be lifted into hiss);
   3 the gaps between the words at most 10 dB quieter; 4 every phrase three quarters of the way to the same level, at most
     3.5 dB, the gain changes only in the pauses, a laugh or a sob keeps its own level; 5 -16 LUFS, peaks held at -1.7 dB.
+The model keeps only the person. A sound that the story needs and that lived in the voice track (a phone's buzz before "Hello?", the
+steps of someone walking off) goes with the noise: LOST and voice_swap.py name it, and it comes back from the raw sound without its hiss
+(dehiss.py) with plan.json "voice_keep": {"<clip>": ["<from>-<to>@<dB>", ...]} or --keep (dB against its level in the raw clip).
 
     python3 voice_restore.py <clip_id> [<raw.mp4>] [--guide <audio 1>] [--out <out.wav>] [--mute a-b ...] [--raw a-b ...] [--finish]
-    python3 voice_restore.py --clips S01,S02,... [--finish]        many clips, the model loaded once        (both from the ad folder)
-        without a raw clip: tmp/iso/<clip>_src.wav, the raw sound that was finished last, else the take of plan.json
-        -> tmp/voice_new/<clip_id>.wav; another cut hears it with intercut.py "voice_files" or voice_swap_mix.py
+    python3 voice_restore.py <clip_id> <clip_id> ... [--finish]    many clips, the model loaded once: 4 to 7 s a clip (from the ad folder)
+        without a raw clip: tmp/iso/<clip>_src.wav, the raw sound that was finished last, else the take of plan.json or progress.json
+        -> tmp/voice_new/<clip_id>.wav; a finished clip gets it with voice_swap.py --lay, a cut with intercut.py "voice_files", a
+        finished mix with voice_swap_mix.py
 --finish     what finish_wan.sh needs: also tmp/iso/<clip>_src.wav (the raw sound), tmp/iso/<clip>_voice.wav (this voice, for the
              lip and speech checks) and raw/<clip>_clean.mp4 (the picture with this voice)
 --mute a-b   seconds to silence: a doubled word, a syllable or a sound the model invented (20 ms fades); kept in
              tmp/iso/<clip>_mutes.json for the next run on the same raw sound. What voice_iso.py muted stays muted too
 --bright 3   this voice at least 3 dB clearer than that limit (its partner in the scene is clearer); kept for the next run
+--keep a-b@dB  a sound of the story that is no voice, laid back in without its hiss (as plan.json "voice_keep")
 --raw a-b    seconds where the clip's own raw sound stays (30 ms crossfades, at this voice's level): a laugh, a sob or a word
              that the restoration changed
 --fetch      only fetch the model
@@ -53,17 +59,22 @@ def fetch():
             os.replace(p + ".part", p)
 
 def model():
-    fetch(); import torch, transformers
+    fetch(); import torch; pkg = os.path.expanduser("~/.cache/td_voice/pkg"); sys.path.append(pkg)
+    try: import transformers
+    except ImportError:                       # a machine without setup.sh's packages: into the tool's own folder, nothing of the system changes
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-deps", "--target", pkg, "transformers==5.27.1", "tokenizers>=0.23.1,<0.24.0", "regex"], check=True, capture_output=True); import importlib; importlib.invalidate_caches(); import transformers
     torch.set_num_threads(int(os.environ.get("TD_THREADS", 0)) or max(1, min(4, os.cpu_count() or 1)))
     pre = transformers.SeamlessM4TFeatureExtractor(feature_size=80, num_mel_bins=80, padding_side="right", padding_value=1.0, sampling_rate=16000, stride=2)
-    fe, de = (torch.jit.load(f"{HOME}/{f}", map_location="cpu") for f in ("feature_extractor_cpu.pt", "decoder_cpu.pt")); return torch, pre, fe, de
+    # torch 2.16 no longer shows torch.jit.load by that name (AttributeError in a cloud session, 2026-12-25): the loader itself is still there
+    jl = getattr(torch.jit, "load", None) or __import__("torch.jit._serialization", fromlist=["load"]).load
+    fe, de = (jl(f"{HOME}/{f}", map_location="cpu") for f in ("feature_extractor_cpu.pt", "decoder_cpu.pt")); return torch, pre, fe, de
 
 def restore(x, m, step=20.0, pad=1.0):
     """x at 16 kHz -> 48 kHz, in pieces of <step> s with <pad> s of context on both sides, faded over each other"""
     torch, pre, fe, de = m; n = len(x); peak = np.abs(x).max() + 1e-9; x = (x / peak * .9).astype(np.float32); out = np.zeros(n * 3 + SR); w = np.zeros_like(out); S, P = int(step * 16000), int(pad * 16000)
     for a in range(0, n, S):
-        i, j = max(0, a - P), min(n, a + S + P); c = np.pad(x[i:j], (160, 160))
-        with torch.inference_mode(): y = de(fe(pre(c, sampling_rate=16000, return_tensors="pt")["input_features"])["last_hidden_state"].transpose(1, 2)).reshape(-1).numpy()
+        i, j = max(0, a - P), min(n, a + S + P); c = np.pad(x[i:j], (160, 4800 if j == n else 160))
+        with torch.inference_mode(): y = de(fe(pre(c, sampling_rate=16000, return_tensors="pt")["input_features"])["last_hidden_state"].transpose(1, 2)).reshape(-1).numpy()[:-960]   # its last 10 ms are a click as loud as the voice: silence behind the clip, and the end cut off
         o = i * 3 - 480; k = np.arange(len(y)); r = np.minimum(1, np.minimum((k + 1) / 24000, (len(y) - k) / 24000)) if n > S else np.ones(len(y)); lo = max(0, -o); e = min(len(y), len(out) - o)
         out[o + lo:o + e] += (y * r)[lo:e]; w[o + lo:o + e] += r[lo:e]
     return (out / np.maximum(w, 1e-6))[:n * 3] / .9 * peak
@@ -137,12 +148,34 @@ def sure(y, a, b, k):
     """1 inside a-b seconds, faded over k samples outside it"""
     w = np.zeros(len(y)); i, j = max(0, int(a * SR)), min(len(y), int(b * SR)); w[i:j] = 1; n = min(k, i); w[i - n:i] = np.linspace(0, 1, n); n = min(k, len(y) - j); w[j:j + n] = np.linspace(1, 0, n); return w
 
-def one(c, M, raw=None, guide=None, out=None, mute=(), rawat=(), finish=False, bright=None):
+def keep(y, raw, spec):
+    """sounds of the clip that are no voice, back from the raw sound without its hiss, at the level they had against the speech there"""
+    from dehiss import dehiss
+    x = dehiss(load(raw)[:, None], voiced=True)[:, 0]; p95 = lambda z: np.percentile(10 * np.log10(np.convolve(z ** 2, np.ones(2400) / 2400, "same")[::480] + 1e-12), 95); g = p95(y) - p95(load(raw)); y = y.copy()
+    for q in spec:
+        t, _, d = q.partition("@"); a, b = (int(float(v) * SR) for v in t.split("-")); b = min(b, len(x), len(y)); f = min(int(.04 * SR), (b - a) // 3); w = np.ones(b - a); w[:f] = np.linspace(0, 1, f); w[-f:] = np.linspace(1, 0, f)
+        y[a:b] += x[a:b] * w * 10 ** ((g + float(d or 0)) / 20); print(f"kept from the raw sound: {t} s, {float(d or 0):+.0f} dB")
+    return y
+
+def job_guide(c):
+    """Audio 1 of the clip's own job file"""
+    for f in sorted(glob.glob(f"comfy-*/jobs_{c}.json")) + sorted(glob.glob(f"jobs_{c}.json")):
+        for q in [q for j in json.load(open(f)) for q in j.get("audio", [])][:1]:
+            p = next((p for p in (q, os.path.join(os.path.dirname(f), q)) if os.path.exists(p)), None)
+            if p: return p
+
+def the_take(c, P):
+    """the take in use: plan.json (a plan with "clips" and "locations" holds the id twice, the take only once), else the team's record (progress.py clip <id> best t<k>)"""
+    take = next((q["take"] for q in (P.get("clips") or []) + [q for l in P.get("locations", []) for q in l.get("clips", [])] if q.get("id") == c and q.get("take")), None)
+    try: k = None if take else json.load(open("progress.json")).get("clips", {}).get(c, {}).get("best")
+    except Exception: k = None
+    return take or next((f for f in (f"raw/{c}_{k}_smooth.mp4", f"raw/{c}_{k}.mp4") if k and os.path.exists(f)), None)
+
+def one(c, M, raw=None, guide=None, out=None, mute=(), rawat=(), finish=False, bright=None, kept=()):
     P = json.load(open("plan.json")) if os.path.exists("plan.json") else {}
-    take = next((q.get("take") for q in (P.get("clips") or []) + [q for l in P.get("locations", []) for q in l.get("clips", [])] if q.get("id") == c), None)
-    raw = raw or next((f for f in (f"tmp/iso/{c}_src.wav", take) if f and os.path.exists(f)), None) or sys.exit(f"no raw sound for {c}: name the raw clip")      # the sound that was finished last, else the take
+    raw = raw or next((f for f in (f"tmp/iso/{c}_src.wav", the_take(c, P)) if f and os.path.exists(f)), None) or sys.exit(f"no raw sound for {c}: name the raw clip")      # the sound that was finished last, else the take
     if not os.path.exists(raw): sys.exit(f"{raw} is not there")
-    guide = guide or next((f for f in (f"tmp/dlg/{c}_audio1.wav", f"scenes/{c}.mp3", f"tmp/dlg/{c}_audio.wav") if os.path.exists(f)), None); out = out or f"tmp/voice_new/{c}.wav"; os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    guide = guide or next((f for f in (f"tmp/dlg/{c}_audio1.wav", f"scenes/{c}.mp3", f"tmp/dlg/{c}_audio.wav") if os.path.exists(f)), None) or job_guide(c); out = out or f"tmp/voice_new/{c}.wav"; os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     os.makedirs("tmp/iso", exist_ok=True); src, tmp = f"tmp/iso/{c}_src.wav", f"tmp/iso/{c}_src.new.wav"
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", raw, "-vn", "-ac", "2", "-ar", "48000", "-c:a", "pcm_s16le", tmp], check=True); sig = hashlib.sha1(open(tmp, "rb").read()).hexdigest()
     mf = f"tmp/iso/{c}_mutes.json"; had = json.load(open(mf)) if os.path.exists(mf) else {}; same = had.get("sig") == sig; rf = f"tmp/iso/{c}_restored.wav"; x = load(raw); d = np.zeros(len(BANDS))
@@ -155,13 +188,13 @@ def one(c, M, raw=None, guide=None, out=None, mute=(), rawat=(), finish=False, b
     # what was muted on this very sound stays muted: by an earlier run (its list) and by the isolation step (its two files)
     mute = [list(q) for q in mute] or (had.get("mute", []) if same else [])
     iso, vo, st = next(iter(glob.glob(f"tmp/iso/{c}_iso.*")), None), f"tmp/iso/{c}_voice.wav", f"tmp/iso/{c}_src.txt"
-    if iso and os.path.exists(vo) and os.path.exists(st) and open(st).read() == sig and not same:
-        ei, ev = env(load(iso, 16000)), env(load(vo, 16000)); n = min(len(ei), len(ev)); mute += [[i / 100, j / 100] for i, j in spans((ev[:n] < -90) & (ei[:n] > -45), 6)]
+    if iso and os.path.exists(vo) and os.path.exists(st) and open(st).read() == sig and not same:      # dBFS: voice_iso.py leaves -90 dBFS of noise where it mutes
+        ei, q = env(load(iso, 16000)), load(vo, 16000); ev = 10 * np.log10(np.convolve(q ** 2, np.ones(160) / 160, "same")[80::160] + 1e-12); n = min(len(ei), len(ev)); mute += [[i / 100, j / 100] for i, j in spans((ev[:n] < -84) & (ei[:n] > -45), 6)]
     for a, b in mute: y = y * (1 - sure(y, a, b, 960)); print(f"muted: {a:.2f}-{b:.2f} s")
     wf = f"tmp/words/{c}.json"; w = json.load(open(wf)) if os.path.exists(wf) and not finish else said(y); y, rd = ride(gaps(y), w)
     for a, b in rawat:
         k = sure(y, a, b, 1440); z = np.pad(x, (0, max(0, len(y) - len(x))))[:len(y)]; i, j = int(max(0, a - .6) * SR), int((b + .6) * SR); r = lambda q: np.sqrt((q[i:j] ** 2).mean()) + 1e-9; y = y * (1 - k) + z * (r(y) / r(z)) * k; print(f"the raw sound kept: {a:.2f}-{b:.2f} s")
-    pk = level(y, out)
+    sp = list(P.get("voice_keep", {}).get(c, [])) + list(kept); y = keep(y, raw, sp) if sp else y; pk = level(y, out)
     A, B = env(load(raw, 16000)), env(load(out, 16000)); n = min(len(A), len(B)); sv = f"tmp/stems/htdemucs/{c}_src/vocals.wav"; V = env(load(sv, 16000))[:n] if os.path.exists(sv) else np.where(voiced(load(raw, 16000, "highpass=f=90"))[:n], A[:n], -99); gone = np.zeros(n + 1, bool)
     for a, b in mute: gone[int(a * 100):int(b * 100) + 1] = True
     for i, j in spans((V > -24) & (B[:len(V)] < V - 12) & ~gone[:len(V)], 8): print(f"LOST {c} {i / 100:.2f}-{j / 100:.2f} s: a sound of the person at {V[i:j].max():.0f} dB is {B[i:j].max():.0f} dB in the restored voice: listen there" + ("" if os.path.exists(sv) else " (against the raw sound with its room: a squeak or a ringing object is no loss)"))
@@ -184,10 +217,10 @@ if __name__ == "__main__":
     a, opt, k = [], {}, None
     for q in sys.argv[1:]:
         if q.startswith("--"): k = q; opt[k] = []
-        elif k in ("--guide", "--out", "--clips", "--bright") and not opt[k] or k in ("--mute", "--raw") and re.fullmatch(r"[0-9.]+-[0-9.]+", q): opt[k].append(q)
+        elif k in ("--guide", "--out", "--clips", "--bright") and not opt[k] or k in ("--mute", "--raw") and re.fullmatch(r"[0-9.]+-[0-9.]+", q) or k == "--keep" and re.match(r"[0-9.]+-[0-9.]+(@|,|$)", q): opt[k].append(q)
         else: a.append(q); k = None
     if "--fetch" in opt: fetch(); print(f"model in {HOME}"); sys.exit()
-    sec = lambda n: [tuple(map(float, q.split("-"))) for q in opt.get(n, [])]; ids = opt["--clips"][0].split(",") if opt.get("--clips") else a[:1]
+    sec = lambda n: [tuple(map(float, q.split("-"))) for q in opt.get(n, [])]; file = a[1] if len(a) == 2 and os.path.splitext(a[1])[1] else None; ids = opt["--clips"][0].split(",") if opt.get("--clips") else a[:1] if file else a
     if not ids: sys.exit(__doc__)
     got = []; M = lambda: got[0] if got else got.append(model()) or got[0]                          # loaded only when a clip needs it
-    for c in ids: one(c, M, a[1] if len(a) > 1 else None, (opt.get("--guide") or [None])[0], (opt.get("--out") or [None])[0], sec("--mute"), sec("--raw"), "--finish" in opt, float(opt["--bright"][0]) if opt.get("--bright") else None)
+    for c in ids: one(c, M, file, (opt.get("--guide") or [None])[0], (opt.get("--out") or [None])[0], sec("--mute"), sec("--raw"), "--finish" in opt, float(opt["--bright"][0]) if opt.get("--bright") else None, [v for q in opt.get("--keep", []) for v in q.split(",") if v])
