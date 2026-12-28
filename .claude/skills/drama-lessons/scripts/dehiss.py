@@ -16,16 +16,20 @@ from scipy.ndimage import maximum_filter1d, uniform_filter, uniform_filter1d
 from scipy.signal import istft, stft
 SR = 48000
 
-def dehiss(x, over=3.0, floor=-30, pct=70):
-    """x: samples x channels at 48 kHz"""
+def dehiss(x, over=3.0, floor=-30, pct=70, voiced=False):
+    """x: samples x channels at 48 kHz; voiced: the sound still holds the voice (a raw clip): the hiss is read in the pauses only, and a deep hum
+    counts as an event too (a phone's buzz at 175 Hz, C20_NEIGHBOUR_EN S27: over the whole clip its band is full of the speaker's own pitch)"""
     L, k = len(x), min(SR // 2, len(x) - 1)
     if L < SR // 4: return x
     n = 2048; f, _, Z = stft(np.vstack([x[k:0:-1], x, x[-2:-k - 2:-1]]), SR, nperseg=n, noverlap=n * 3 // 4, axis=0)     # f x ch x t, the ends mirrored
     P = (np.abs(Z) ** 2).mean(1); e = P.sum(0); ok = e > np.percentile(e, 99) * 1e-9
     if ok.sum() < 20: return x
+    if voiced:
+        q = 10 * np.log10(e + 1e-20); quiet = ok & (q < np.percentile(q, 95) - 24); ok = quiet if quiet.sum() >= 40 else ok & (q < np.percentile(q[ok], 25))
     N = np.percentile(uniform_filter(P, (7, 3))[:, ok], pct, axis=1); N = np.convolve(np.pad(N, 8, mode="edge"), np.ones(17) / 17, "valid")
     lo = 10 ** (floor / 20); G = np.clip(1 - over / np.maximum(uniform_filter(P, (5, 1)) / (N[:, None] + 1e-20), 1e-6), lo, 1)
     m = (f > 200) & (f < 6000); B = 10 * np.log10(P[m].sum(0) / (N[m].sum() + 1e-20) + 1e-9)
+    if voiced: m = (f > 80) & (f < 6000); B = np.maximum(B, 10 * np.log10(P[m].sum(0) / (N[m].sum() + 1e-20) + 1e-9))
     ev = uniform_filter1d(maximum_filter1d(np.clip((B - 4) / 5, 0, 1), 7), 3); G = uniform_filter1d(lo + (G - lo) * ev[None], 3, axis=1)
     y = istft(Z * G[:, None, :], SR, nperseg=n, noverlap=n * 3 // 4, time_axis=2, freq_axis=0)[1]; y = (y if y.shape[0] > y.shape[-1] else y.T)[k:k + L]
     return y if len(y) == L else np.pad(y, ((0, L - len(y)), (0, 0)))

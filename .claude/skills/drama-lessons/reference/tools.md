@@ -20,6 +20,17 @@ Rules live in SKILL.md, not here.
 - After the editor's yes: POST /v1/voices/add/<public_owner_id>/<voice_id> with a new_name (free, same voice id). It
   changes the company's shared workspace: ask once, with the first take's credits [L392]
 
+## Whose voice is it: speaker embeddings
+- Pitch alone does not say whether two recordings are one voice. A speaker embedding does, well enough to rank: `pip install --target <scratch>/pyx
+  --no-deps resemblyzer webrtcvad-wheels` (its checkpoint needs torch.load(..., weights_only=False)), sound at 16 kHz mono through preprocess_wav,
+  embed_utterance on 5 s or more, the dot product of two embeddings. Read on C20_DUBAI_DE (2026-12-28): one voice against itself 0.91 to 0.98
+  (two halves of its lines; a clip against its guide take 0.96), a library preview against the same voice's own takes 0.80 to 0.87, two
+  different women or men 0.61 to 0.77. Lines under 3 s rank unsteadily: pool every line of a speaker.
+- Finding the voices of a finished video in the workspace: `GET /v2/voices?page_size=100` with next_page_token (1,792 voices, 18 pages), every
+  preview_url fetched (api.us.elevenlabs.io rewritten to api.elevenlabs.io; 257 MB in 45 s), one embedding per preview (about 4 minutes for
+  1,742), ranked against each character's pooled lines. A top match at 0.86 to 0.87 with several entries of one actress beside it is a
+  likely source; a flat top at 0.80 to 0.81 says only 'nearest'. The surest source stays the first maker's voices.json.
+
 ## Takes: take_align.py, take_squeak.py, take_pitch.py
 - One take per line (O7) with the team script unchanged: `el_dialogue.py N<nnn> <n> <n>` (take id N001 for line 1),
   four at a time with xargs -P 4 and no retry; 79 takes took 67 s. Then one take_squeak.py run per speaker with that
@@ -84,6 +95,12 @@ Rules live in SKILL.md, not here.
   12 of 40 takes on C20_DUBAI_DE, 2026-12-24), so line_edges.py flags the cleaned line although every word is there. A raised-cosine fade over
   the last 130 ms plus 50 ms of silence gives the word a natural release and passes the check (70 ms did not); keep the unfaded file aside and
   transcribe the last word again. Tags did not change a voice's speed: three recordings of a 16-word line ran 6.2 to 6.6 s of speech.
+- A trailing ' [pause]' in the spoken text can let a single-line take run out instead of stopping inside its last word: line 20 fell from -5 to
+  -28 dB in its last 50 ms, but a second line still stopped at -8 dB, and one recording with it came back 12 s long and 20 percent higher. Worth one
+  try on a line whose last syllable the fade would eat ('deiner' read as 'dein...' after the 130 ms fade); check the end and the pitch again
+  (C20_DUBAI_DE, 2026-12-28).
+- preflight's WARN level wants Audio 1 at -16 LUFS: level the guide lines per speaker (one gain for all lines of a speaker, from the loudness of the
+  lines in a row), keep the unlevelled files aside, then run comfy.py --dialogue again. A new voice came at -21.3 LUFS, the two others at -16 and -17.
 - Voice isolation bills a sound under 4.6 s as the 5.3 s it is padded to: clean the short takes of one speaker in one file (the takes in a
   row with 0.6 s of silence between them, cut apart again by their known offsets) and pay for the real seconds (C20_DUBAI_DE: 16 takes, 64.6 s).
   A measurement cannot hear; the editor can, before anything is paid.
@@ -250,6 +267,14 @@ Rules live in SKILL.md, not here.
   dialogue tool's input: each cue with its own file and text), compares the words and files this clip got, and marks
   the row '(the part of the line in this clip)'. Keep one file per cue in that plan, as the house tool asks
 
+## clean_voice.py without ElevenLabs: the voice stem as its input
+- When ElevenLabs is dropped for an ad (L610), the chain runs locally and free: Demucs (`python3 -m demucs --two-stems=vocals
+  -n htdemucs`) gives the voice stem, and `clean_voice.py --file <stem as 48 kHz mono wav> <the speaker's voice sample>
+  <out.wav>` takes the hiss out and sets the tone to the sample. C20_DANCE_EN S01b (2026-12-28): the clip as made had its
+  room sound 27 dB under the speech (the prompt had asked for 'the soft rustle of cloth'); the stem's pauses were at -60
+  and -53 dB, after clean_voice.py -66 dB under the speech, lag 0.0 ms. A candidate until the editor's ear says yes: both
+  versions went to the editor at one loudness, the cleaned one with the clip's own room sound low-passed at 700 Hz.
+
 ## Voice-over: picture_fit.py --vo and vo_block.py
 - picture_fit.py --vo lays the take on a clip with no mouth on screen (R27) and takes each line from its spoken words
   out to the silence, not from ElevenLabs segment marks; NOTE or WARN shows where they disagree [L378]
@@ -278,7 +303,7 @@ Rules live in SKILL.md, not here.
   un-subtitled file); still look at the first frame after every cut on the contact sheet [L356]
 - subs_tv.py keeps a line with a pause before its hit word in one caption, so the hit word shows before it is spoken:
   split it into one caption per part in tmp/<id>_tv.ass, then subs_tv.py <id> --burn [L426]
-- subs_tv.py --burn gives the clip its approved voice chain back when plan.json "voice_chain" is "close" or "clean" (until 2026-12-24 it
+- subs_tv.py --burn gives the clip its approved voice chain back when plan.json "voice_chain" is "close", "clean" or "restore" (until 2026-12-24 it
   left the TV chain in the clip: five clips changed their voice with a caption).
 - After a correction by hand in tmp/<id>_tv.ass burn with subs_tv.py <id> --burn: a plain run writes the .ass again from
   the subs.py rows and drops the correction [L198]
@@ -339,7 +364,7 @@ Rules live in SKILL.md, not here.
   finished, restored) with two public listening models at one loudness, about 4 s per stage after the start; WARN under
   7.0 and where a step of ours lowered it. `--files <name>=<file>@<from>-<to>` for a cut or a reference drama. First run
   416 MB from huggingface.co. Restarting many downloads there is refused for a minute (rate limit): it tries again.
-- `scripts/voice_restore.py <clip> [<clip> ...]` (4 to 7 s a clip when given together) writes tmp/voice_new/<clip>.wav, the restored voice (process.md 7, Voice chain), and
+- `scripts/voice_restore.py <clip> [<clip> ...]` (4 to 7 s a clip when given together) writes tmp/voice_new/<clip>.wav, the restored voice (chain "restore", the editor's choice on C20_NEIGHBOUR_EN 2026-12-28; process.md 7, Voice chain), and
   prints LOST and LAG where a laugh, a last consonant or the timing did not come through. First run 1 GB. Model: Sidon
   v0.1 (MIT licence). The NISQA quality models are for non-commercial use only: not for our ads. The model writes a click as
   loud as the voice into the last 10 ms of what it is given; the script cuts it off. It also brings back what the isolation
@@ -360,6 +385,9 @@ Rules live in SKILL.md, not here.
   octaves of the clip's own studio take, phrases brought together by 55 percent, inhales eased, compression 1.8:1, one gain.
   C20_NEIGHBOUR_EN L04: hiss between the words -27 to -35 dB -> -58 to -80, lag 0 ms, pitch within 1 to 3 cents, breaths and a laugh kept.
   It prints the hiss before and after, WARN when some stays or the voice moved. The clip before it stays in clips/voice_v1.
+- `scripts/voice_swap.py [--lay] <clip> ...`: the new voice (tmp/voice_new) against the voice of the finished clip, GONE and BACK with
+  their times; --lay puts it into clips/<clip>.mp4 with the picture copied and keeps the clip before in clips/voice_v1.
+- `scripts/air_bed.py <in> <out.wav> [<pole Hz> ...]`: a street or room bed without its hiss band, looped, and how loud it may lie.
 - Not Resemble Enhance for on-screen voices: it scored as high, but wiped a laugh and the breaths and moved the pitch 5 to 23 cents.
 - `scripts/dehiss.py <in> <out.wav>`: a clip's own sound without the video model's hiss, events kept; intercut.py and own_sound.py do it themselves.
   Read a noise like this at its plateau (70th percentile over time per frequency): it is missing under the words, so its lowest level says nothing.
@@ -502,6 +530,10 @@ Rules live in SKILL.md, not here.
   changes the stream header at a join; unequal parts fall back to the old single pass. Compare a new version with the last
   one outside the changed entries (every frame, and the sound in windows): a bed that runs on under later clips shifts with
   the new length, so only its quiet windows may differ
+- assemble_sync.py ends with one fixed gain to -16 LUFS and a peak limiter when plan.json "voice_chain" is "restore" or "clean" (or
+  edl.json has "final": "gain"); "final": "loudnorm" keeps the old one-pass loudnorm, which lifts every pause by 2 to 3 dB (L614).
+- roughcut.py names a cut that goes through a spoken word (WARN word: the rest of the word is heard alone at the cut) and
+  lone_sounds.py on the voice track names every other short sound that stands alone: look at the picture there, many are real.
 - Footsteps under a regenerated walk: read the landings off a sheet of every second frame of the feet and place the single
   steps cut from the existing file on them, about 0.9 dB down per step when the person walks away (C20 S05x); the old file's
   own rhythm started a second before her first step
@@ -528,6 +560,12 @@ Rules live in SKILL.md, not here.
 - A small jump counts too: S08 opened at 1.024 of S07's last frame and 12 px off, a visible bump at 480p. join_match.py
   used to leave anything within 3 percent alone while the sequence check warned from 1 percent; since 2026-12-21 both
   use 1 percent of scale and 0.8 percent of the width (S08 after the repair: 0.998, 1.007, 1.001 at frames 3, 8, 16)
+- That repair of S08 passed the check and still jumped (editor 2026-12-28: "slika na rezu preskoci"): the people matched, but the
+  background sat 39 px further right, because S08 was filmed from another camera position. A re-framing moves both together,
+  and the dissolve shows the lamp twice. join_match.py now measures the background apart from the people and stops with WARN
+  parallax, scene_check.py seq warns too (S02->S03, repaired and approved: no second group; S07->S08: 120 points, 39 to 42 px).
+  Three free optical-flow versions of the move (all, by layers, by cut-out people) left torn hair and scraps of wall round both
+  heads: do not spend time on them, go to the bridge (next lines)
 - preflight.py reads single-letter setup names only (SETUP W, not W6): name a new setup with a free letter of the
   location, or every row warns 'names no SETUP' (C20_NEIGHBOUR_EN, 2026-12-21)
 - preflight.py on a HappyWan clip: pass the house comfy.py's job file as the second argument
@@ -591,6 +629,20 @@ Rules live in SKILL.md, not here.
   gets an invented one, with side rails, treads and rear legs in the blockout it stood right on the first try.
 - A still with people (a group photo) is its own order: the wide's crop as the place, each person's sheet, "exactly five
   people" and each one's place. The place then matches the shots around it (20.89 credits with 8 references).
+
+## preflight.py and scene_check.py pre: how they read a prompt and the plan
+- Names: the CHARACTERS bullets carry the name in capitals ('- SARAH (@image1)'), every other line writes it as
+  plan.json and shot_spec's SETUP lines do ('Sarah'): the hook and continuity checks compare that form, so rows written
+  with SARAH gave 'the main character is not in the first two shots' (C20_DANCE_EN, 2026-12-28).
+- Everything after the first word STORYBOARD counts as the storyboard: keep that word out of DIALOGUE and the blocks
+  before it ('the lines quoted in the storyboard below' in lower case is fine), or PERFORMANCE is read as rows.
+- plan.json "continuity" ranges ('from', 'until') must name clips that stand in locations[].clips: an id that is not
+  there makes the state hold for every clip of the ad. Enter the clips not planned yet with id, first and last; the
+  same list tells the ending check which clip is the last of its place.
+- scene_check pre compares the states at a cut as whole strings: give the next clip's start the very strings of the
+  clip before it, and write what the other camera sees into the prompt, not into the states.
+- Speech from the prompt, no Audio 1 (L610): a house job with "sound": true and the voice samples as its "audio" passes
+  kit_check.py and preflight; plan.json line_times are then planned times, written from the row plan.
 
 ## people_check.py: a person in a shot who should not be there
 - `scripts/people_check.py <clip>` runs by itself at the end of finish_wan.sh; `--edl <edl.json>` checks every shot of a cut

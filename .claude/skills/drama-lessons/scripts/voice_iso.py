@@ -74,4 +74,4 @@ print(f"{out}: voice {np.percentile(fr, 90):.0f} dB at its loud parts, {np.perce
 # because this line printed the floor without a verdict (editor 2026-12-24: "not clean, static, as if badly recorded"; clean clips -70 and lower)
 e = 10 * np.log10((v[:len(v) // 480 * 480].reshape(-1, 480) ** 2).mean(1) + 1e-12); sp = np.percentile(e[e > np.percentile(e, 97) - 20], 60); on = np.convolve(e > sp - 24, np.ones(41), "same") > 0
 if (~on).sum() >= 15 and np.median(e[~on]) - sp > -50:
-    print(f"WARN {cid}: the isolation left {np.median(e[~on]) - sp:.0f} dB of the model's hiss between the words (clean is under -50): the voice needs clean_voice.py (plan.json \"voice_chain\": \"clean\")")
+    print(f"WARN {cid}: the isolation left {np.median(e[~on]) - sp:.0f} dB of the model's hiss between the words (clean is under -50): the voice needs voice_restore.py (plan.json \"voice_chain\": \"restore\") or clean_voice.py (\"clean\")")

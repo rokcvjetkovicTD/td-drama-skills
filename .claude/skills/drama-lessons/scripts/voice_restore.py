@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""The generated voice of a clip brought back to studio quality, free and without a take laid over it (candidate chain "restore").
+"""The generated voice of a clip brought back to studio quality, free and without a take laid over it (chain "restore", chosen by
+the editor's ear over clean_voice.py for the whole of C20_NEIGHBOUR_EN, 2026-12-28: 'Glasovi B').
 
 Why (editor 2026-12-24, C20_GIFTTAG_EN: 'glasovi so slabe kvalitete ... s tem imam tezave v veliko dramah'): measured on 25
 clips with voice_score.py, HappyWan re-performs a clean guide (7.4) with a coded, dull voice (6.4 to 6.9), voice isolation
@@ -11,6 +12,9 @@ between the harmonics. This chain has no compressor and needs no ElevenLabs isol
   3 the gaps between the words at most 10 dB quieter; 4 every phrase three quarters of the way to the same level, at most
     3.5 dB, the gain changes only in the pauses; 5 -16 LUFS, peaks held at -1.7 dB.
 Sounds the isolation step muted (words the model invented) stay muted when tmp/iso/<clip>_voice.wav is there.
+The model keeps only the person. A sound that the story needs and that lived in the voice track (a phone's buzz before "Hello?", the
+steps of someone walking off) goes with the noise: LOST names it, and it comes back from the raw sound without its hiss (dehiss.py) with
+plan.json "voice_keep": {"<clip>": ["<from>-<to>@<dB>", ...]} or --keep <from>-<to>@<dB>[,...] (dB against its level in the raw clip).
 
     python3 voice_restore.py <clip_id> [<raw.mp4>] [--guide <audio 1>] [--out <out.wav>]     from the ad folder
     python3 voice_restore.py <clip_id> <clip_id> ...                                         the model is loaded once: 4 to 7 s a clip
@@ -102,6 +106,21 @@ def spans(on, least):
             i = j
         i += 1
 
+def keep(y, raw, spec):
+    """sounds of the clip that are no voice, back from the raw sound without its hiss, at the level they had against the speech there"""
+    from dehiss import dehiss
+    x = dehiss(load(raw)[:, None], voiced=True)[:, 0]; p95 = lambda z: np.percentile(10 * np.log10(np.convolve(z ** 2, np.ones(2400) / 2400, "same")[::480] + 1e-12), 95); g = p95(y) - p95(load(raw)); y = y.copy()
+    for q in spec:
+        t, _, d = q.partition("@"); a, b = (int(float(v) * SR) for v in t.split("-")); b = min(b, len(x), len(y)); f = min(int(.04 * SR), (b - a) // 3); w = np.ones(b - a); w[:f] = np.linspace(0, 1, f); w[-f:] = np.linspace(1, 0, f)
+        y[a:b] += x[a:b] * w * 10 ** ((g + float(d or 0)) / 20); print(f"kept from the raw sound: {t} s, {float(d or 0):+.0f} dB")
+    return y
+
+def job_guide(c):
+    """Audio 1 of the clip's own job file"""
+    for f in sorted(glob.glob(f"comfy-*/jobs_{c}.json")) + sorted(glob.glob(f"jobs_{c}.json")):
+        a = [q for j in json.load(open(f)) for q in j.get("audio", [])]
+        if a and os.path.exists(a[0]): return a[0]
+
 def one(c, M, raw=None, opt={}):
     P = json.load(open("plan.json")) if os.path.exists("plan.json") else {}
     take = next((q.get("take") for q in (P.get("clips") or []) + [q for l in P.get("locations", []) for q in l.get("clips", [])] if q.get("id") == c and q.get("take")), None)   # a plan with "clips" and "locations" holds the id twice, the take only once
@@ -110,16 +129,17 @@ def one(c, M, raw=None, opt={}):
         except Exception: k = None
         take = next((f for f in (f"raw/{c}_{k}_smooth.mp4", f"raw/{c}_{k}.mp4") if k and os.path.exists(f)), None)
     raw = raw or take or sys.exit(f"no take for {c} in plan.json or progress.json: name the raw clip")
-    guide = opt.get("--guide") or next((f for f in (f"tmp/dlg/{c}_audio1.wav", f"scenes/{c}.mp3", f"tmp/dlg/{c}_audio.wav") if os.path.exists(f)), None); out = opt.get("--out", f"tmp/voice_new/{c}.wav"); os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    guide = opt.get("--guide") or next((f for f in (f"tmp/dlg/{c}_audio1.wav", f"scenes/{c}.mp3", f"tmp/dlg/{c}_audio.wav") if os.path.exists(f)), None) or job_guide(c); out = opt.get("--out", f"tmp/voice_new/{c}.wav"); os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     y = restore(load(raw, 16000, "highpass=f=50"), M)
     if guide: y, d = match(y, load(guide)); print("tone to the guide, dB:", " ".join(f"{b}:{v:+.0f}" for b, v in zip(BANDS, d) if abs(v) >= 1.5) or "within 1.5 dB")
     else: print("WARN no guide found: the tone is not matched to the cast voice")
     iso, vo = next(iter(glob.glob(f"tmp/iso/{c}_iso.*")), None), f"tmp/iso/{c}_voice.wav"
-    if iso and os.path.exists(vo):                                                 # what the isolation step muted stays muted
-        ei, ev = env(load(iso, 16000)), env(load(vo, 16000)); n = min(len(ei), len(ev)); m = np.ones(len(y))
-        for i, j in spans((ev[:n] < -90) & (ei[:n] > -45), 6): m[i * 480:j * 480] = 0; print(f"muted as before: {i / 100:.2f}-{j / 100:.2f} s")
+    if iso and os.path.exists(vo):   # what the isolation step muted stays muted (dBFS: voice_iso.py leaves -90 dBFS of noise there)
+        ei, q = env(load(iso, 16000)), load(vo, 16000); ev = 10 * np.log10(np.convolve(q ** 2, np.ones(160) / 160, "same")[80::160] + 1e-12); n = min(len(ei), len(ev)); m = np.ones(len(y))
+        for i, j in spans((ev[:n] < -84) & (ei[:n] > -45), 6): m[i * 480:j * 480] = 0; print(f"muted as before: {i / 100:.2f}-{j / 100:.2f} s")
         y = y * np.convolve(m, np.ones(960) / 960, "same")
-    wf = f"tmp/words/{c}.json"; y, rd = ride(gaps(y), json.load(open(wf)) if os.path.exists(wf) else None); pk = level(y, out)
+    wf = f"tmp/words/{c}.json"; y, rd = ride(gaps(y), json.load(open(wf)) if os.path.exists(wf) else None)
+    sp = list(P.get("voice_keep", {}).get(c, [])) + [q for q in opt.get("--keep", "").split(",") if q]; y = keep(y, raw, sp) if sp else y; pk = level(y, out)
     A, B = env(load(raw, 16000)), env(load(out, 16000)); n = min(len(A), len(B)); st = f"tmp/stems/htdemucs/{c}_src/vocals.wav"; V = env(load(st, 16000))[:n] if os.path.exists(st) else A[:n]
     for i, j in spans((V > -24) & (B[:len(V)] < V - 12), 8): print(f"LOST {i / 100:.2f}-{j / 100:.2f} s: a sound of the person at {V[i:j].max():.0f} dB is {B[i:j].max():.0f} dB in the restored voice: listen there")
     k = [float(np.dot(np.clip(A[20:n - 20], -40, 0) + 40, np.clip(np.roll(B[:n], -s)[20:n - 20], -40, 0) + 40)) for s in range(-8, 9)]; s = int(np.argmax(k)) - 8
