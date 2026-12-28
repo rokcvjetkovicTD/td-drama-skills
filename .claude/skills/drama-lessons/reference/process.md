@@ -312,13 +312,20 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   warm theme, felt piano over a string pad, one major key, no drums, pulses or drones) and
   scripts/examples/mix_act_stereo_example.py (stereo, the base 18 dB under the voice, ducked at most 2.5 dB, swells of 3
   to 8 dB in the gaps, a wordless montage lifted 12 dB, the 15 dB floor per second, one fixed gain). The older
-  scripts/examples/music_sections_example.py ducks 8 dB, against the benchmark. Check each track for words and its key
+  scripts/examples/music_sections_example.py ducks 8 dB, against the benchmark. For a whole film whose voices, own
+  sounds and rooms are already approved, copy scripts/examples/mix_film_music_example.py (the approved sound stays as
+  it is, from its lossless layers; only the music comes in). Check each track for words and its key
   (L511). One track is the bed of one act (R31, reference/benchmark.md): it runs without a gap, also through
   the act's dips, and the next act's cue or key starts at the turn, in the black of its dip (R48).
 - ElevenLabs Music ends every track with its own fade over the last 6 to 8 s and can start the next one quietly:
   measure each track's loudness in 5 s steps before the mix; where a fade or a quiet start falls on a moment that
   needs music, start the next track earlier (crossfade) or give the last chunk 8 s more with "no ending, no fade-out"
   in its styles; then measure the music against the dialogue per cue (Levels below) and adjust music_cues.json (L288).
+- A finished track is fitted to the picture by cutting it, before any new order: it is a chain of phrases of equal
+  length (16 beats, 13.8 s on C20_NEIGHBOUR_EN), so whole phrases go out or come twice, and up to 2 percent of stretch
+  puts two named chords exactly where the film needs them. scripts/music_fit.py prints the beats with their chords and
+  makes the cut (tools.md, Music fitted to the picture). Aim the first chord at the title, the bloom of the theme at the
+  cut to the new face, the strongest chord at the touch of the kiss, the last chord 0.1 s after the last word (L655).
 - Every time jump (R48) gets a small caption in the edit ("WOCHE 3": a dark pill, white letter-spaced Inter SemiBold,
   about 1.9 s with 0.25 s fades, at about 23 percent height inside 1:1, or below the face at about 50 percent when the
   face sits high); without it the after face reads as a new actor (L282). It appears on the first frame after the
@@ -416,7 +423,7 @@ Every other level in these files points here (cleanup 2026-12-18: four different
 | Foreground action (footsteps, a box set down, a gate) | 14 to 18 dB under | drama-ad el_sfx.py, on the frame of the action |
 | Small background detail | 19 to 24 dB under | |
 | Distant life (a car far off, a dog, a laugh across the room) | 26 to 28 dB under | |
-| Music under dialogue | at least 15 dB under in the worst second | mix_bed.py --under 21 --gap -4 (its defaults); 15 to 17 under a voice-over montage, 12 to 14 on a reveal or the last shot |
+| Music under dialogue | at least 15 dB under in the worst second | mix_bed.py --under 21 --gap -4 (its defaults); 15 to 17 under a voice-over montage, 12 to 14 on a reveal or the last shot; read only while a voice sounds, not on the gap after a word or its soft end (L656) |
 | Dead air | under 5 percent of a scene below -60 dBFS | scene_check.py seq; a clip alone: speech_natural.py |
 | Holes (R50) | no 10 s window of the cut more than 6 LU under its integrated loudness, except a planned silence | arc_sheet.py LEVEL lines; the benchmark's own miss: a montage at -36 LUFS for 19 s |
 | Stereo | the voice mono in the centre; music and ambience wide | the benchmark's dialogue sits about 20 dB more in the middle than at the sides, its gaps open to full width |

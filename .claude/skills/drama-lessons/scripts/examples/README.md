@@ -8,3 +8,6 @@ tools. The reference files name them where they help (process.md 7).
   they are; the measured values of C20_DANCE_EN stand in it (process.md 5).
 
 - `intro_sound_example.py`: the sound of such an intro without ElevenLabs: the finished ad's own music as a beat loop and as an evened stem laid in pieces (loud stretches in the wordless gaps), a laid laugh, the levels measured in the finished ad; checked with sound_tags.py.
+- `mix_film_music_example.py`: music under a whole film whose voices, own sounds and rooms are approved (C20_NEIGHBOUR_EN
+  v12): the lock's own sound rebuilt without the AAC step and proved, the voice's times from its energy, the cue sheet as a
+  level curve, the 15 dB floor read only while a voice sounds, a low hit made in the key, one gain (process.md 7).

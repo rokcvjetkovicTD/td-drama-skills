@@ -45,7 +45,7 @@ its raw's own sound + 2 dB (none when it was made with its sound off). The stem 
 the seconds; "own_db" -10 to -14 on that shot takes them out. Bed: one continuous loop under the whole scene, <bed_under> dB under the voice.
 Captions: the rows of tmp/<clip>_tv.ass whose words are in a laid voice, moved to the scene's time and burned once at the end; a
 row keeps its height; a row never starts before its voice or runs into the next row, nor stands on the last frame of the shot before; WARN caption names a row that comes up before its
-words, WARN voice track names sound in the voice track where no caption speaks. Writes <out.mp4>, <out>_list.json
+words, WARN word cut a range that ends or starts inside a word (set it by the sound, not by the transcript), WARN voice track names sound in the voice track where no caption speaks. Writes <out.mp4>, <out>_list.json
 (the shots with their scene times) and tmp/<out>_captions.ass, and prints every shot, the mean length and the loudness."""
 import json, os, re, subprocess, sys
 import numpy as np, soundfile as sf
@@ -133,6 +133,7 @@ for y in E.get("voices", []):
 def db(x): return 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9)
 import breaths                              # the sobs, sighs, laughs and breaths that HappyWan made with the face: laid where the list names them, named where it does not
 heard = list(laid)
+for o in breaths.cut_off(laid, {**{k: v["file"] for k, v in E.get("takes", {}).items()}, **E.get("voice_files", {})}, breaths.soft_ends(E)): print(breaths.warn_cut(o))
 BREATH = breaths.lay(S, voice, heard)
 for c, a, b, at, lu in BREATH: print(f"breath {at:.2f} s: {c} {a:.2f}-{b:.2f}, {lu:+.0f} LU beside the words")
 for o in breaths.left_out(S, heard, {c for c in CL if CL[c].get("silent")} | set(E.get("takes", {})), E.get("voice_files", {})): print(breaths.warn(o))
