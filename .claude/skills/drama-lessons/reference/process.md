@@ -56,6 +56,18 @@ Built on 7 Dec 2026 from the AI CC meeting of 4 Dec 2026 and the cost, source an
   its own lens, only where the script warns that the wides show the place from another side or too small, or where the
   shot needs what they do not hold (a group photo, an open door). scene_check.py pre shows each view beside its
   background.
+- Never buy the still of a close setup from its blockout (85 to 135 mm, mostly one flat wall, a doorway or the side of a
+  van): there is nothing in it for Seedream to keep, so it returns the look image as a wide view. The plate is a crop of a
+  wide around what stands behind the person, scaled up two times and softened (gblur about 2.5) for the 85 mm look, or
+  the last frame of the clip before at that place (L474, L533).
+- The same place at another hour or season (a party night, the barbecue, the morning after) is the approved master with
+  one Seedream edit ("Keep everything exactly the same. Change ONE thing only: the light ...", then the props the same
+  way): a new generation from the blockout changes doors, windows and fixtures, also with the master as its second image.
+  Another direction of the same room is a crop of the 4K master first; buy a new view only for a wall the master does not
+  show, name every fixture of that wall by its place, and compare it with the master object by object before a clip uses
+  it (L100, L567).
+- A still without people describes only the space and the camera height: "where neighbours could stand for a photo" or
+  "as seen by a man at the top of a ladder" put the people and the ladder in, although the prompt said it is empty (L419).
 - A close single's start frame comes from that person's sheet and at most the plate behind them, never from the wide
   master (start text). Passing the master plus words for close setups (L105) is retired.
 - An empty grey view means the model invents the background: every setup's still has the set built behind the person
@@ -219,6 +231,9 @@ drives the editor's open Blender and is only for adjusting a built set live and 
 - About 40 s of dialogue or more in a location: at least four setups besides inserts (the master, one close setup per
   speaker, and a CU for the peak line or an over-the-shoulder reverse). Tighten as tension rises; go back to the
   master after a turn. A clip of 20 s or more uses three setups or more. shot_spec and preflight warn.
+- A dialogue is shot as coverage: one speaker per clip (their lines in scene order, the partner silent or out of frame, a
+  few seconds of pure listening), and the edit makes the rhythm with intercut.py (tools.md); two speakers in one clip only
+  when both must be seen talking in the same frame (L574).
 - State changes are written once in plan.json `"continuity"`: `[{"who": "Maria", "from": "S03", "until": "S05",
   "text": "her glasses are off"}]` (until is optional). preflight warns when a clip in that range does not say it:
   video models forget a dropped pair of glasses or a handed-over bag between clips unless every prompt states it.
@@ -226,6 +241,11 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   to gloves and glasses, the set pieces) are written in plan.json "states" and checked by scene_check.py pre (R23).
 - A clip that continues a conversation opens exactly on the last frame of the clip before it: nobody walks in again,
   and a push-in moves only the camera (editor 2026-12-18, L468).
+- A change of place that runs on in time shows everybody leaving: in the last shot of the old place each person who will
+  already stand at the new one goes there with a reason of their own (Sarah carries a box from the van into her house
+  while Emma crosses the road), and the first shot of the new place lets them come out to meet the one who arrives;
+  without it the cut reads as a jump. plan.json "states" holds each person's place on both sides of the change;
+  scene_check.py pre warns (WARN place) (L553).
 - Movable props are planned in plan.json "props" before any generation: where each one is, who holds it, and the one
   action on screen that moves it; between cuts nothing appears, disappears or moves without that action (editor
   2026-12-18, L467).
@@ -314,7 +334,9 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   to 8 dB in the gaps, a wordless montage lifted 12 dB, the 15 dB floor per second, one fixed gain). The older
   scripts/examples/music_sections_example.py ducks 8 dB, against the benchmark. For a whole film whose voices, own
   sounds and rooms are already approved, copy scripts/examples/mix_film_music_example.py (the approved sound stays as
-  it is, from its lossless layers; only the music comes in). Check each track for words and its key
+  it is, from its lossless layers; only the music comes in). Check each track for words and its key:
+  chroma of the harmonic part per 5 s, the third tells minor from major. music_v2_5 ignored a named minor key once and gave D
+  major for an ordered G major, so tell the editor the key you got and promise no key change before both tracks are measured
   (L511). One track is the bed of one act (R31, reference/benchmark.md): it runs without a gap, also through
   the act's dips, and the next act's cue or key starts at the turn, in the black of its dip (R48).
 - ElevenLabs Music ends every track with its own fade over the last 6 to 8 s and can start the next one quietly:
@@ -505,6 +527,11 @@ Sources: the team's sound_and_edit.md (bed and effects), L326 (music), L453 (dea
   faster or later: interpolate to 96 fps (minterpolate, mci) and map it with anchors at phrase starts and ends (L203).
 - Before a patch shot goes in, look at the shots before and after: next to the same person in a similar size, replace
   that end with the patch's head or tail so they become one shot (L205).
+- The isolated voice of a patch still carries the model's own noises (steps in the snow, a crowd, cloth) where nobody
+  speaks, above all over a silent start. They stand alone, the music ducks for them, and they are heard as random effects:
+  compare the patch's voice with its words and with the cleaned voice that stood there before, silence whatever is neither
+  a word nor a scripted breath, gasp or laugh, and let the word before the patch keep its own end. Check every patch of
+  the ad at once, not only the one the editor names (L571).
 - Never lay footage of a talking person over other words, even a wide with small faces; reuse a wide only where the
   person is silent, otherwise regenerate it lip-synced to the clip's sound (L259).
 - A sound the editor wants out of the finished film: when they ask to be shown the spot first, change nothing yet and
