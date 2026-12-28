@@ -149,7 +149,7 @@ if (ev > -45).sum() > 50:
         if s.get("pic") or w.sum() < 12: continue
         for n, x in (("voice", bv), ("own sound", bo)):
             if np.median(x[i:j][w]) - sp > -52: bad[n].append(f"{s['at'] / FPS:.1f} s {s['clip']} {np.median(x[i:j][w]) - sp:.0f}")
-    for n, fix in (("voice", 'clean_voice.py, plan.json "voice_chain": "clean"'), ("own sound", "a real sound of the place, or dehiss.py missed it: look at the stem")):
+    for n, fix in (("voice", 'voice_restore.py, plan.json "voice_chain": "restore" (or clean_voice.py, "clean")'), ("own sound", "a real sound of the place, or dehiss.py missed it: look at the stem")):
         if bad[n]: print(f"WARN hiss  {n} between the words (dB to the speech at 1 to 4 kHz, clean is under -52): " + ", ".join(bad[n][:14]) + f": {fix}")
     if E.get("bed") and quiet.any() and np.median(band(bed)[:len(quiet)][quiet]) - sp > -52:
         print(f"WARN hiss  the bed is {np.median(band(bed)[:len(quiet)][quiet]) - sp:.0f} dB to the speech at 1 to 4 kHz (clean is under -52): between the lines it reads as static; low-pass it (6 dB per octave from about 600 Hz and again from 2.6 kHz), do not only turn it down")

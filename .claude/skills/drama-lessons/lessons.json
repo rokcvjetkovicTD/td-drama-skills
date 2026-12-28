@@ -1,5 +1,5 @@
 {
- "next_id": 614,
+ "next_id": 618,
  "lessons": [
   {
    "id": 1,
@@ -15706,7 +15706,7 @@
    "rule": "Before a scene goes to the editor, read the hiss between the words in all three layers (voice, the clips' own sounds, bed) at 1 to 4 kHz against the speech: over -52 dB it is heard as static, and the layer is cleaned at its source, not covered or gated",
    "why": "The video model lays a steady hiss under every clip that sinks under the words and swells between them; the isolation can leave it in the voice, the own-sound layer brings it back, and a street recording adds its own; a finishing chain with 3:1 compression lifts all of it",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_NEIGHBOUR_EN",
     "C20_OMA_DE"
@@ -15722,6 +15722,11 @@
      "date": "2026-12-28",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE 2026-12-25: the isolated voices of 5 of 6 clips carried the model's hiss between the words (S10 -34 dB, S14 -39, S09 -43, S17 -45, S22 -49; S06 -73 was clean); clean_voice.py brought them to -52 to -89 dB. voice_iso.py's WARN names it at every finish."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN rough cut, 2026-12-28: the approved L01-L03 had the same static, 29 dB under the speech at 1 to 4 kHz in every pause of the street and 41 in the kitchen (v4); restored voices, own sounds through dehiss.py, beds through air_bed.py and one gain at the end read 53, 56 and 57 dB under in the three places (v5)"
     }
    ]
   },
@@ -15749,10 +15754,11 @@
    "stage": "voices",
    "rule": "At the pilot let the editor's ear pick the ad's voice chain from one three-way listening file: the same five lines (one per main voice), each as A tv, B clean (clean_voice.py) and C restore (voice_restore.py), on the same bed and each voice at -16 LUFS, with the letter burned into the picture. Then finish every clip with the chain he picks, also the clips made before the choice (free: the isolation is cached by the clip's sound).",
    "why": "The treatment decides how every voice of the ad sounds, the meters are split between the chains, and a chain chosen late means every clip is finished twice",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_OMA_DE"
+    "C20_OMA_DE",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-28",
    "evidence": [
@@ -15760,6 +15766,11 @@
      "date": "2026-12-28",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE 2026-12-28: the editor picked 'B – clean' for the whole ad after the file of 2026-12-25 (Maria, Thomas, Sabine, Jonas, Claudia; 86 s). PQ of voice_score.py on those lines: tv 7.00, clean 7.38, restore 7.68, isolated 7.28, guide 7.83. He had chosen tv at the pilot against close only; 23 clips were finished again."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN 2026-12-28: after the A/B file of L04 (clean_voice.py against voice_restore.py, the same lines, one bed) the editor wrote 'Glasovi B' = restore for the whole ad, the other way round than C20_OMA_DE: the ear decides anew for every ad. 29 finished clips changed over free in 8 minutes: PQ 7.51 -> 7.90, 28 of 29 better, lag 0 to 10 ms, speech level of the clips within sd 0.38 dB (0.76 before)"
     }
    ]
   },
@@ -15784,6 +15795,82 @@
   },
   {
    "id": 613,
+   "stage": "voices",
+   "rule": "A voice cleaner keeps only the person: before a new voice goes into a finished clip, name every sound that is gone or back against the voice the editor has heard (voice_swap.py), look at each, and give a sound of the story back (plan.json voice_keep)",
+   "why": "A phone's buzz, steps or a cup can live in the voice track, and no check of words, pitch or lips misses them",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN 2026-12-28: voice_restore.py took the phone's buzz that S27's 'Sorry. Hello?' answers and the steps of James walking off at the end of S05, together with 3 s of street noise at the level of speech"
+    }
+   ]
+  },
+  {
+   "id": 614,
+   "stage": "edit",
+   "rule": "The last loudness step of a cut with clean voices is one fixed gain and a peak limiter, never one-pass loudnorm: that rides the level and lifts every pause by 2 to 3 dB, and the air of the place with it",
+   "why": "The noise between the words is what the ear calls static, and a step after all checks brought it back",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN rough cut v5, 2026-12-28: a street bed laid 53 dB under at 1 to 4 kHz came out 50 under with loudnorm, 53 with one gain of 5.2 dB; the three scenes still within 0.2 LU of each other"
+    }
+   ]
+  },
+  {
+   "id": 615,
+   "stage": "edit",
+   "rule": "Never let a cut go through a spoken word: the rest of the word stands alone after the cut and is heard as a stray sound; put the cut in the pause or silence the rest (roughcut.py names it, WARN word)",
+   "why": "Noise hides such a leftover, a clean voice shows it",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN rough cut v5 at 0:38.4, 2026-12-28: S03 begins inside 'door', which S02b has just said; its last 100 ms stood alone 9 dB under the speech through four rough cuts and was found by lone_sounds.py after the voices were restored"
+    }
+   ]
+  },
+  {
+   "id": 616,
+   "stage": "prompts",
+   "rule": "On HappyWan write an embrace or a slow dance as hands and arms that rest, and never as one person pulling the other or hands moving over a body: 'takes her hand and they begin a slow dance', 'his other hand rests on her back', 'both his arms are round her', 'his two hands rest on the back of her shirt'. A job whose prompt had 'draws her to him', 'she lets herself be pulled in', 'his open hands slide towards each other across her back', 'the back of her shirt fills the frame' and 'he stretches his fingers once to close the gap' was refused by the content policy at submission; put the embrace and a close shot of the hands into two jobs, so a refusal names its part.",
+   "why": "A refused job is not made, so the trigger cannot be read off a result; the same scene with the same sheets, voice samples and place went through as soon as these phrases were gone.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DANCE_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN 2026-12-28: S01a_t1 (9 s, two-shot plus a close shot of his hands on her back) refused with content_policy_violation within a minute, no request id; S01b of the same batch ('in James's arms', 'his hands lie a hand's width apart on her back') was made. The reworded two-shot S01a_t2 and the hands shot S01d_t1 were both accepted and made. Which of the removed phrases was the trigger is not known."
+    }
+   ]
+  },
+  {
+   "id": 617,
    "stage": "costs",
    "rule": "Quote the ElevenLabs credits of a cast's takes with the lines that will be recorded again: about one line in two gets a second recording (a pitch far from the character for its tag, a take that stops inside its last word, a skip in the voice), and every kept recording is cleaned again. Count the takes as the script's characters times 1.75 and the cleaning as the takes' seconds times 1.3, and say that the figure holds only if no line needs a third recording.",
    "why": "A quote counted on one recording per line and one cleaning pass runs over by a third to a half, and the editor approved the lower figure.",

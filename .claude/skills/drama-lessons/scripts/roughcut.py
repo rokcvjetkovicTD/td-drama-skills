@@ -22,7 +22,7 @@ name = os.path.basename(out)[:-4]
 if '--label-only' not in flags:
     r = subprocess.run(['python3', f'{HERE}/assemble_sync.py', edl_path, out], capture_output=True, text=True)
     if r.returncode: sys.exit(r.stderr[-800:])
-    print(r.stdout.strip().splitlines()[-1][:300])
+    print('\n'.join(l[:300] for l in r.stdout.strip().splitlines()[-2:]))
     flash = subprocess.Popen(['python3', f'{HERE}/flash_check.py', out], stdout=subprocess.PIPE, text=True)   # one core, beside the sync check and the labels
 
 starts = json.load(open('tmp/asm_starts.json'))            # [file, start, end] per entry, written by assemble_sync.py
@@ -36,6 +36,22 @@ def join_off(s):
     return abs((int(np.argmax(d)) + 1) / 24 - 0.5) if d.max() > 12 else 0.0   # a join inside one continuous shot has no picture change
 with ThreadPoolExecutor(os.cpu_count() or 2) as ex: worst = max([0.0, *ex.map(join_off, starts[1:])])
 print(f"sync: picture cut to sound join, worst of {len(starts) - 1} joins: {worst:.2f} s" + ('' if worst < 0.03 else '   <- PICTURE AND SOUND APART'))
+
+# a cut that goes through a word leaves the rest of it standing alone at the cut (C20_NEIGHBOUR_EN 0:38: the end of "door", said
+# twice; a clean voice shows it). The word times are the clip's (tmp/words/<clip>.json); a word silenced there is no fault.
+def cut_word(e):
+    (f, a, b), c = e; bn = os.path.basename(f)[:-4]; wf = f'tmp/words/{bn}.json'; bad = []
+    if not os.path.exists(wf): return bad
+    for q in json.load(open(wf)):
+        for k, at in (('in', a), ('out', b)):
+            if not q[0] + 0.03 < c[k] < q[1] - 0.03: continue
+            x = np.frombuffer(subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', f, '-vn', '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
+            lev = 20 * np.log10(np.sqrt((x[:len(x) // 320 * 320].reshape(-1, 320).astype(float) ** 2).mean(1)) + 1e-9); i = int(c[k] * 50)
+            near = lev[i:i + 4] if k == 'in' else lev[max(0, i - 4):i]
+            if len(near) and near.max() > np.percentile(lev, 95) - 30:
+                bad.append(f"WARN word  {int(at // 60)}:{at % 60:05.2f}  the {k} point of {bn} ({c[k]:.2f} s) goes through \"{q[2]}\" ({q[0]:.2f}-{q[1]:.2f} s): its {'end' if k == 'in' else 'start'} stands alone at the cut; move the cut into the pause or silence it in the clip's sound")
+    return bad
+with ThreadPoolExecutor(os.cpu_count() or 2) as ex: print('\n'.join(sum(ex.map(cut_word, zip(starts, clips)), [])) or 'words: no cut goes through a spoken word')
 
 # chapters (entries of the same clip merged) and the label filter (one per entry, with the clip's own time)
 ch = []; dt = []
