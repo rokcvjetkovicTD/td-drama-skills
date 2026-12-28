@@ -168,6 +168,9 @@ the team's euro-sign rule outside the euro zone):
 Never convert an amount; take it from the market script or brief. A foreign currency in a market script keeps its
 words and is flagged at stage 1 (R1). Markets come from Command Center; the final goes there under the right script.
 
+- UK: the word "free" is forbidden in any form, in speech, captions and graphics (also "sugar-free"): "three free gifts"
+  is "three gifts"; no prices, no discounts, no "£" or "% off" (the task's creativeRoles CS 19, PRED 5, PO 8, UK:DRAMA
+  version 26, 2026-12-28). Approved UK scripts still carry it: name it at stage 1, before the voices are recorded.
 - Germany: a married man's wedding band is on his RIGHT ring finger ("plain gold wedding band on his right ring
   finger" in every prompt it shows in; a ring scene gets its own close-up reference) (L225).
 

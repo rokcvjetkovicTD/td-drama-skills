@@ -279,7 +279,8 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   under the result, up under the last shot). Mix with `scripts/music_mix.py out/<cut>.mp4 <music>
   out/<cut>_music.mp4 music_cues.json` or scripts/examples/music_sections_example.py (below); source and licence in report.md.
 
-- Pace pass when the drama drags (L201): pace_scan.py lists pauses, leads, tails and long stills; sort each pause by its
+- Pace pass when the drama drags (L201): on a finished rough cut pace_edl.py (its edit list; tools.md, Pace pass), on
+  single clips pace_scan.py, which lists pauses, leads, tails and long stills; sort each pause by its
   frames: dead air (cut to 0.3 to 0.8 s), tension (keep the face after a hit, the breath before a decision, and the
   2 to 5 s wordless beat of a turn with its music lift, R49), scene end (1.2 to 1.8 s). Build from the un-subtitled tmp/<clip>_TV.mp4 as kept frame ranges (scripts/examples/pace_example.py), then burn the
   subtitles again inside 1:1. Cuts sit on shot changes; a pause inside a shot is cut with a punch-in 12 to 15 percent
@@ -305,7 +306,8 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   key, coffee_shade.py); never a flat colour in a masked shape (L199).
 - Music, when the editor chooses ElevenLabs Music (L208): lock the picture first; POST /v1/music, model music_v2_5,
   a composition_plan with one track per act and each chunk as long as its scenes (negative styles: vocals, drums);
-  /v1/music/plan is free and tests access; 0.15 USD per minute, asked before. The approved model for one act
+  /v1/music/plan is free and tests access; one track up to 600 s, up to 30 chunks of 3 to 120 s each (the API's own
+  openapi.json, 2026-12-28); 0.15 USD per minute, asked before. The approved model for one act
   (C20_GIFTTAG_EN kitchen-to-mirror v3a, editor 2026-12-21: 'Verzija A'): scripts/examples/mk_music_act_example.py (one
   warm theme, felt piano over a string pad, one major key, no drums, pulses or drones) and
   scripts/examples/mix_act_stereo_example.py (stereo, the base 18 dB under the voice, ducked at most 2.5 dB, swells of 3

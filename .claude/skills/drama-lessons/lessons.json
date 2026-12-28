@@ -1,5 +1,5 @@
 {
- "next_id": 640,
+ "next_id": 643,
  "lessons": [
   {
    "id": 1,
@@ -5410,10 +5410,11 @@
    "stage": "edit",
    "rule": "Before trimming a silent tail or head in the engagement cut, read the edit list's spots, beds and notes for sounds placed there (steps, a door, a sting): a tail without words can carry an off-screen action.",
    "why": "The trimmed sound falls onto the next scene or is lost.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_FUENFZIG"
+    "C20_FUENFZIG",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-10",
    "evidence": [
@@ -5421,6 +5422,11 @@
      "date": "2026-12-10",
      "ad": "C20_FUENFZIG",
      "text": "C20_FUENFZIG v15: S05b's 3.8 s tail carried Maria's steps and the glass door (spots at 6.1 and 8.3 s); trimmed by 2.4 s, restored in v16."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN v10, 2026-12-28: 6 of the first 41 trims ran into a sound: a footstep, Emma's bitter laugh, the kitchen door, the hits on the worktop, and twice the quiet start of the next sound; the hits stayed in the first build (the trim had to grow from 10 to 21 frames). pace_edl.py apply now prints a LOOK line for each."
     }
    ]
   },
@@ -14417,11 +14423,12 @@
    "rule": "At stage 1 read the reviewer's rules the task carries (td_task creativeRoles: PRED for the picture, CS for spoken and written words) next to product_and_policy.md 4, and put every rule the script or the brief touches into the flags with its show-instead option: obesity as mockery, before and after bodies, a tape measure on the body, profanity (rejected also when masked). Read the delivery rules (PO) as well for a rule that what the approved script or its brief orders is not the editor's error (UK:DRAMA version 24: 'Naročeno v navodilih ni napaka', before every other rule): say in the flag that the brief orders the shot, so the editor picks between the briefed shot and the show-instead knowing it.",
    "why": "The reviewer rejects by these rules, and they are stricter in places than our Meta table; a staging planned against them is paid for and then sent back.",
    "status": "confirmed",
-   "seen": 3,
+   "seen": 4,
    "ads": [
     "C20_OMA_DE",
     "C20_GIFTTAG_EN",
-    "C20_DANCE_EN"
+    "C20_DANCE_EN",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-22",
    "evidence": [
@@ -14439,6 +14446,11 @@
      "date": "2026-12-24",
      "ad": "C20_DANCE_EN",
      "text": "C20_DANCE_EN stage 1, 2026-12-24 (t_u9269v56, two new intros): the brief's shots touch PRED 12 (obesity as mockery), CS 11 and 18 (insult of a larger body, UK) and PRED 15 (before and after); the same list (UK:DRAMA version 24) carries PO 64: what the approved script or its brief orders (a shot, a title, a look, before and after) is never the editor's error and comes before every other rule, also in the UK. The flags named each rule with its show-instead and that the brief orders the shot."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN, 2026-12-28: the editor asked whether Sarah may say 'three free gifts'; answered from the ASA guidance and the script, not from the task. The rule 'UK: brez besede free' (CS 19, PRED 5, PO 8; UK:DRAMA version 26, version 24 four days before) was found only at the picture lock, after the editor had decided 'Ostane' on that answer. The task.json saved at stage 0 had no creativeRoles."
     }
    ],
    "history": [
@@ -16478,6 +16490,63 @@
      "date": "2026-12-28",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN L08c 2026-12-28: 'And?' is spoken at 2.1 to 2.8 s, but captions and speech check had it at 4.03 to 4.59 s, on her laugh (spoken 0.45->0.18 s, 'ok'); the first build of the call showed it as 0.7 s of sound without a caption, +9 dB to the voice"
+    }
+   ]
+  },
+  {
+   "id": 640,
+   "stage": "script",
+   "rule": "An editor's question whether a word, a claim or a picture is allowed is answered from the task's live rules first (td_task creativeRoles, read again that day: the version changes), only then from policy pages; say which rule it is. In the UK the word 'free' is forbidden in any form ('three free gifts' is 'three gifts'), although approved scripts still carry it.",
+   "why": "The reviewer decides by the task's list. An answer from outside sources let the editor decide without the rule that applies to the ad.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN 2026-12-28: 'A je v tem oglasu OK, da Sarah reče three free gifts?' was answered from ASA guidance ('ostane'); CS 19 / PO 8 of the same task forbid it. C20_GIFTTAG_EN 2026-12-23: the same word found only at stage 8."
+    }
+   ]
+  },
+  {
+   "id": 641,
+   "stage": "edit",
+   "rule": "When a sentence is replaced inside a finished mix, prove on the finished film that the old one is gone: correlate the old words with the new film at their old place (near 0) and look at the spectrogram. The recogniser is no proof: it can write the right words over an echo of the old ones.",
+   "why": "Taking the old voice off the mix with a wrong gain leaves it as an echo under the new sentence: the listener hears a doubled voice, the recogniser mostly does not.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN v11, 2026-12-28: 'It came with three gifts' lay over an echo of 'three free gifts' 8 dB down (the mono read of the stereo voice file was 3 dB under the mix); three of four recogniser readings wrote the right words, the spectrogram showed the doubled lines. Rebuilt with the fitted gain x1.414: correlation at the old place 0.01, rest -36 dB."
+    }
+   ]
+  },
+  {
+   "id": 642,
+   "stage": "workflow",
+   "rule": "Before a report says that a part is missing or still has to be made, open the newest cut at that place and look.",
+   "why": "The editor plans the next step from the report; a part reported as missing that is already there makes the whole report doubtful.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN 2026-12-28: the report said the title 'Christmas Eve' was still missing; it had been in the cut since v7, in an emergency font."
     }
    ]
   }
