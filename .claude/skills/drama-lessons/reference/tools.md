@@ -989,7 +989,7 @@ Rules live in SKILL.md, not here.
 - Music that the mix ducked can be evened out again for a new intro (gain per 0.6 s window, at most +24 dB), with
   two cautions: cap the gain by the local peak (a soft clip turned a floor stomp into a square step, 14 dB of energy
   above 6 kHz in a pause), and lay it so that the wordless gaps of the new cut play stretches the finished ad itself
-  plays loud, the lifted stretches under speech at the level they had (C20_DANCE_EN edit/build_intro3_sound.py).
+  plays loud, the lifted stretches under speech at the level they had (scripts/examples/intro_sound_example.py).
 - Key: chroma_cqt of the harmonic part per 5 s against the Krumhansl profiles; one key over a whole act means one cue.
   Harmony changes: cosine distance of the chroma 2 s before and after each moment.
 
