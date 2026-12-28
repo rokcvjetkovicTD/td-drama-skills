@@ -1,5 +1,5 @@
 {
- "next_id": 642,
+ "next_id": 643,
  "lessons": [
   {
    "id": 1,
@@ -16523,6 +16523,23 @@
   },
   {
    "id": 641,
+   "stage": "edit",
+   "rule": "Voice-over is HappyWan's voice too, never an ElevenLabs take: the narrator's lines are spoken in a voice clip (a short HappyWan clip of the narrator saying them in a close shot, the character's voice sample attached), its sound goes through the ad's voice chain and is laid under silent pictures with vo_block.py, and its picture is not used. A narrator who also appears on screen keeps one voice in both; a narrator who never appears gets a voice from CHARACTERS, approved by ear on the first voice clip.",
+   "why": "A dry ElevenLabs take as the narrator gave a character one voice in the voice-over and another in her own clips, and kept ElevenLabs in the ad after the editor dropped it for every other voice (L640).",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "Editor 2026-12-28, asked whether the narrator's voice-over should come from HappyWan too: 'VO tudi iz HappyWan'."
+    }
+   ]
+  },
+  {
+   "id": 642,
    "stage": "prompts",
    "rule": "Write the performance of a speaking close shot as a person talking, and open the shot on a real close-up: her head moves a little with her words, her eyes go to the side and come back, she blinks, her lips form every word fully and the corners of her mouth move, real-time speed, natural pace, with what she wants and one or two cues placed in time; never a list of what stays still ('eyelids and eyebrows relaxed, small unhurried mouth movements, stays still'). A close single opens on a still made from the person's clear portrait with the focus on the eyes and the background far out of focus, colour-matched to the footage (still_match.py), never on a crop of a wide frame, and the clear portrait is attached beside the sheet.",
    "why": "The model does what the words weigh: a prompt with seventy words of holding still gives a talking portrait, and a clip keeps the optics of its opening frame, so a soft enlargement stays a soft enlargement with a sharp backdrop; both read as AI at once, whatever the colours.",
