@@ -2626,7 +2626,7 @@
    "stage": "locations",
    "rule": "When a place returns at another time (party night, then barbecue, then morning), make the later masters as Seedream edits of the first approved master (same blender master viewpoint): keep the house, door, windows and garden, change only time, light and the props. A new generation with the first master as a second reference still changed the door, roof and windows.",
    "why": "The story says it is the same place ('Genau hier, an meinem Geburtstag'); a different door or roof breaks it.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_FUENFZIG_DE",
@@ -2643,6 +2643,11 @@
      "date": "2026-12-28",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN ending 2026-12-28: the evening kitchen of L03 as a golden Christmas morning in one Seedream edit from the master alone (one reference, 9.07 credits), right on the first try: every cupboard, drawing and present stayed, only light, window view and the cleared island changed; five backgrounds were then cut from it for free"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into process.md section 3"
     }
    ]
   },
@@ -5410,7 +5415,7 @@
    "stage": "edit",
    "rule": "Before trimming a silent tail or head in the engagement cut, read the edit list's spots, beds and notes for sounds placed there (steps, a door, a sting): a tail without words can carry an off-screen action.",
    "why": "The trimmed sound falls onto the next scene or is lost.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_FUENFZIG",
@@ -5427,6 +5432,11 @@
      "date": "2026-12-28",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN v10, 2026-12-28: 6 of the first 41 trims ran into a sound: a footstep, Emma's bitter laugh, the kitchen door, the hits on the worktop, and twice the quiet start of the next sound; the hits stayed in the first build (the trim had to grow from 10 to 21 frames). pace_edl.py apply now prints a LOOK line for each."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into tools.md Pace pass (pace_edl.py)"
     }
    ]
   },
@@ -11075,7 +11085,7 @@
    "stage": "locations",
    "rule": "In a people-free location still, describe only the space and the camera height, never who would stand there or who is looking ('where a group of neighbours could stand for a photo', 'as seen by a man at the top of a ladder'): Seedream draws those people, and the ladder, although the same prompt says the scene is completely empty of people.",
    "why": "Two of fourteen stills came back with strangers in them and need a paid edit; a local inpaint of a group or a man on a ladder leaves a visible smear.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 4,
    "ads": [
     "C20_NEIGHBOUR_EN",
@@ -11102,6 +11112,11 @@
      "date": "2026-12-22",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE L01, 2026-12-22: the master prompt called the next room 'a brighter room with warm light' and came back without people; the three setup stills called it 'the brighter party room' and came back with small guests at its tables (clear in still A, faint in B and C), although each prompt said the hallway is completely empty of people. A word that implies people (party) draws them, like a described onlooker."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into process.md section 3"
     }
    ]
   },
@@ -12572,7 +12587,7 @@
    "stage": "locations",
    "rule": "Never ask Seedream to turn a long-lens close setup's blockout into a still: a blockout that is mostly one flat surface (the wall or the van side behind a person at 85 to 135 mm) gives it nothing to keep, and it returns the look image (image 2) almost unchanged as a wide view. Use blockout-to-photoreal only for setups whose blockout shows several distinct shapes (wides, medium wides). For a close setup take the background from what exists: crop the matching part of an approved wide still that looks the same way, or use the last frame of the previous clip at that place (R23).",
    "why": "Six close-setup stills of one batch came back as the same wide view of the house and the van, useless as backgrounds for over-the-shoulder and close shots, and the money was spent.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_NEIGHBOUR_EN",
@@ -12594,6 +12609,11 @@
      "date": "2026-12-24",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE 2026-12-24: two medium-wide blockouts with few shapes (two window panes with a mullion, the table top, one orchid dome and a flute; setups D and P of the dinner room) with a people-free window crop and a table crop of the live video as look images: both stills came back as wide views of the whole table from another corner, not from the blockout's camera, though the look (herringbone wood, orchids, mullions, skyline) matched at once. One of them serves as the room's wide view; the exact angles come from the live video's own frames."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into process.md section 3"
     }
    ]
   },
@@ -12691,7 +12711,7 @@
    "stage": "edit",
    "rule": "Sound is designed beat by beat, on purpose, inside one continuous music bed per act (R31): never one unchanging mood drone under a whole scene, and never a new cue on every beat. From the locked picture write a time-coded cue sheet (what the viewer should feel at each beat; the music's swells in the wordless gaps, its holds and its one key change at the turn; the spot effects on the actions; the room's own texture; the transitions) and show it to the editor before any music or effect is generated. A placeholder tension drone (tension_bed.py) never stays under a review cut outside a tense beat.",
    "why": "The editor heard the same ominous drone under every beat of the kitchen-to-mirror sequence, also under the first light of the latte, the hopeful montage and the joy at the mirror, although sound_design.md had planned a piano low point, a curious lift, a hopeful theme and a warm swell, with spot effects on the actions.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN",
@@ -12713,6 +12733,11 @@
      "date": "2026-12-28",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN 2026-12-28: a cue sheet of 39 cues with the price was shown before the order; the editor ordered both tracks in one message ('Brez free, naroči')"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into R31 and craft.md section 7"
     }
    ],
    "history": [
@@ -12821,7 +12846,7 @@
    "stage": "prompts",
    "rule": "On HappyWan a walk out of a garden must be short and leave the model no shortcut: write the way out as the one walkable path, with the low wall named as a wall nobody steps over, and end the shot when the person reaches the open gateway (the next shot picks them up on the pavement). A long path in one row (down the ladder, across the lawn, along the path, through the gate, along the pavement) lets the model step straight over the low wall towards the camera. When the person starts right by the wall and the goal is behind the camera, the walk from there to the gateway is already too long: an edited start frame with the gate wide open and 'his only way out is the stone path through the open gateway' did not stop it. End that shot before the person reaches the wall (he climbs down and turns towards the path, cut) and let the walk to the gate happen off screen under the next shot.",
    "why": "The editor rejected a pilot where James walked over the garden wall; with the same long row the recast clip did it again, while the approved take ended the shot at the gateway.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -12847,6 +12872,11 @@
      "date": "2026-12-21",
      "ad": "",
      "text": "editor: Editor 2026-12-17 on the pilot ('Pri sestopu gre kar čez zid ... ne da bi šel čez zid'), and 2026-12-21 after the R shot that ends before the wall: 'Prizor OK'."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into models.md section 2 Picture"
     }
    ],
    "history": [
@@ -13180,7 +13210,7 @@
    "stage": "qa",
    "rule": "A fault in the picture of a generated shot (a wrong, floating or missing object, a prop in the wrong state) is fixed in the reference image and that part regenerated, at its price and with the editor's yes; never painted, composited or inpainted into the shot, even when that would be free. When the editor says a thing in a shot is not right, that is a request to regenerate the part.",
    "why": "Editor 2026-12-21 after a gatepost copied from the same frame was laid over the R shot to hold a floating gate: 'katastrofa, nestoj prerisovat itd, če ti povem da vratca niso okej postavljena in da regeneriraj ta del to naredi, ker to kar si naredil je proti vsem pravilom'.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -13201,6 +13231,11 @@
      "date": "2026-12-21",
      "ad": "",
      "text": "editor: Editor 2026-12-21: 'če ti povem da vratca niso okej postavljena in da regeneriraj ta del to naredi'; after the regenerated gate shot: 'Prizor OK'."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into R27"
     }
    ]
   },
@@ -13365,7 +13400,7 @@
    "stage": "scenes",
    "rule": "A reveal played out in short lines (a question, 'What?', the answer, the reaction, the come-back) is staged as one take of the two people, never as a ping-pong of close-ups: in a 9:16 frame stage them in depth (one half a step nearer the camera, both turned three-quarters to it) so a waist-up two-shot holds both faces, lock the camera and make one slow push-in on the realisation (about 1.3 times over 5 to 7 s), ending on a tighter two-shot, not a close-up. Two people side by side in profile only fit a full shot in 9:16.",
    "why": "Editor 2026-12-21 on S02-S03 (0:25 to 0:41, 'Your daughter's 64?' to 'Is that your wife at the door?'): '0:39 je čudna kontinuiteta in pretiravanje close upov, tako da spremeni prizor naj ne bo close up v realizaciji da je 64. naj je shot one take'. The benchmark does a realisation the same way (V1: a 9.2 s two-shot with a slow push; V2: a 37 percent push in 5.4 s on the realisation).",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -13386,6 +13421,11 @@
      "date": "2026-12-21",
      "ad": "",
      "text": "editor: Editor 2026-12-21: chose option 1 ('Možnost 1') and, after watching the one-take reveal in the sequence: 'Prizor OK'."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into R21 and craft.md section 3"
     }
    ]
   },
@@ -13499,7 +13539,7 @@
    "stage": "tools",
    "rule": "Measure the key of every ElevenLabs Music track before the mix (chroma of the harmonic part per 5 s; the third tells minor from major, e.g. G over G# is E minor, G# over G is E major) and tell the editor the key you got in one line. music_v2_5 does not always keep the key you name: it ignored a named minor key, and gave D major for a track ordered in G major. So never promise a key change between two acts before both tracks are measured.",
    "why": "A variant promised as 'sad, then warm' came back warm all through, so the editor's choice between the two variants was not the one he was offered.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN",
@@ -13516,6 +13556,11 @@
      "date": "2026-12-28",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN 2026-12-28: act 1 ordered in G major (music_v2_5, composition plan) came back in D major (C# present, F# minor chords, D as the resting chord), act 2 ordered in D major came back in D major; the planned key change at the title was not there, only a new theme"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into process.md section 7"
     }
    ],
    "history": [
@@ -13575,7 +13620,7 @@
    "stage": "prompts",
    "rule": "A listener's silent reaction to another person's pain shows no smile: her face goes serious and still and her gaze softens, so the viewer sees the pain has moved her (editor). Write it as states: 'her mouth relaxed and level, lips gently closed, the corners slightly down; her brows lift a little at the inner ends; her gaze softens with sadness; she swallows'. Never 'her eyes shine' (craft.md 5 lists it for triumph), 'warm', 'kind' or 'soft with compassion' for this beat: on a character whose sheet and earlier shots smile they drew a smile.",
    "why": "Sarah's warm closed-lip smile after Emma's confession read as cold, almost smug, at the ad's tear peak; the editor ordered the reaction regenerated.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -13591,6 +13636,11 @@
      "date": "2026-12-21",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S12r (3 s, 31.65 credits): written as states (face serious and still, mouth relaxed and level, lips gently closed, corners slightly down, brows lift at the inner ends, gaze softens with sadness, she swallows) with a neutral Sarah B frame from S06 as the framing reference and no 'kind/warm/eyes shine': no smile on the first try. The hall behind her came out mirrored (wreath on the left, a patch of blue street at the right edge)."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into craft.md section 5"
     }
    ]
   },
@@ -13717,7 +13767,7 @@
    "stage": "tools",
    "rule": "HappyWan cannot start a spoken shot on an exact frame. Extend (reference_task_type extend) refuses any reference_audio, although the schema lists it ('extend only supports reference_video'; the request is refused before generating and has no usage). A first_frame or last_frame cannot be combined with reference_* media (HappyWan and wan3.0-video). wan2.7-i2v takes first_frame + driving_audio, but only at 720P or more, which the 480p rule forbids. Extend without audio would speak in the model's own voice, and the cloud ElevenLabs key has no speech-to-speech permission to turn it into the cast voice. So, to continue a spoken shot from the last frame before a cut: a silent first/last-frame bridge (first_frame = the frame after the cut's last frame, last_frame = the first frame of the lip-synced take, 2 s, audio off) in a pause, then the take. Price a bridge at the output seconds only (2 s = 0.10 USD).",
    "why": "C20 B07_p2: the editor approved an extend with the cleaned voice as Audio 1. HappyWan refused it, so the 5:27 join needed a new plan and a new price.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_LEITER_DE",
@@ -13739,6 +13789,11 @@
      "date": "2026-12-28",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S07->S08 (2026-12-28, 'Naroci vezni kader'): two spoken takes of one two-shot, filmed from two camera positions, joined by a 2 s silent bridge (S07br, 21.10 credits, first try, 109 s): S07 frame 297 to S08 frame 2, both met to 0.1 px, one way only; fitted with bridge_fit.py to 40 frames. In the finished cut the seams step 0.8 and 1.2 where the shot itself steps 2 to 4; S07 and S08 run as one shot of 18 s."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into models.md section 2 The call"
     }
    ]
   },
@@ -14068,7 +14123,7 @@
    "stage": "locations",
    "rule": "For the plate behind a close single, generate only the wide setups' stills and cut each close plate from one of them: a 9:16 crop around what stands behind the person in the setup's Blender view, scaled up two times and softened (gblur about 2.5) for the 85 mm look. Seedream turned the tight 85 mm blockouts, which show mostly a flat wall or a doorway, into medium-wide views of the room anyway, so a separate paid still per close setup buys nothing a crop does not give.",
    "why": "Each close still costs 10.76 credits and came back as a wide; the crop is free, matches the Blender view and is already soft (L524 allows a crop only behind a close single, never for a wide setup with people at different depths).",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN",
@@ -14090,6 +14145,11 @@
      "date": "2026-12-24",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN L04 (2026-12-24): two wide stills (20.05 credits each) and one group photo gave all 21 backgrounds of the Christmas Eve scene as free crops, wides included, in place of eight planned stills; the crops are now fitted on the Blender set by ref_crops.py"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into process.md section 3"
     }
    ]
   },
@@ -14238,7 +14298,7 @@
    "stage": "prompts",
    "rule": "When a character holds the silver cup through an emotional push-in or close shot (tears, a breakdown), name the cup's shape in that storyboard row itself ('the egg-shaped, handle-free silver cup held upright in both hands round its body'), not only in KEY PROPS; and when a clip's last frame shows a wrong prop, pass the next clip only a crop of that frame without the prop (a face crop), never the whole frame.",
    "why": "In C20 S29 the G push on a crying Emma turned the egg-shaped tumbler into a straight mug with a handle from the shot's first frame, although KEY PROPS said 'handle-free' twice and the cup reference was passed; S30 then got the shape in its E and A rows and only a face crop of S29's last frame, and its cup stayed right in every shot.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_NEIGHBOUR_EN",
@@ -14260,6 +14320,11 @@
      "date": "2026-12-28",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE 2026-12-28, S41 take 2: take 1 showed a wedding band the wardrobe plan had taken off. The second take said 'her hands are bare of jewellery' in her line and in the row and had 'a ring, a wedding band' in the negative, but two whole frames of take 1 were attached as 'exactly like this': the band came back on the same finger. A frame that shows a wrong detail is cleaned or cropped before it becomes a reference; words and the negative do not beat it. Painted out with ring_out.py"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into product_and_policy.md section 3"
     }
    ]
   },
@@ -14339,12 +14404,13 @@
   {
    "id": 544,
    "stage": "qa",
-   "rule": "Before a final goes out, run caps_check.py on it: every word heard needs a caption on screen while it is spoken, and every caption sits inside the 1:1 zone. HappyWan sometimes says a phrase twice or adds one; subs.py captions only the script's own occurrence, starts a caption on the first word it recognises (an 'Ach,' or a name before a pause is missed and the caption comes a second late) and lets a caption leave before a product name ends. A phrase said twice gets its own caption on its first occurrence; a late or early caption is retimed. On an approved clip do it with caps_patch.py (the row goes on the approved frames that carry no caption, every other frame stays bit-identical); caps_reburn.py only when words change or a caption goes away. Read the captions from the pixels, and look at the frame before telling the editor a caption is missing: logs/<clip>_subs.log is overwritten by any later re-finish.",
+   "rule": "Before a final goes out, run caps_check.py (or caps_voice.py, which needs only the film and its voice layer) on it: every word heard needs a caption on screen while it is spoken, and every caption sits inside the 1:1 zone. Measure the end of a line on the loudness of the voice, not on the recogniser's word times, which run over a pause: a caption can be gone before the second half of its line is said. HappyWan sometimes says a phrase twice or adds one; subs.py captions only the script's own occurrence, starts a caption on the first word it recognises (an 'Ach,' or a name before a pause is missed and the caption comes a second late) and lets a caption leave before a product name ends. A phrase said twice gets its own caption on its first occurrence; a late or early caption is retimed. On an approved clip do it with caps_patch.py (the row goes on the approved frames that carry no caption, every other frame stays bit-identical); caps_reburn.py only when words change or a caption goes away. Read the captions from the pixels, and look at the frame before telling the editor a caption is missing: logs/<clip>_subs.log is overwritten by any later re-finish.",
    "why": "The speech gate compares words with the scene audio and does not look at what is on screen; a reviewer does.",
-   "status": "candidate",
-   "seen": 2,
+   "status": "retired",
+   "seen": 3,
    "ads": [
-    "C20_TRAKTOR_DE"
+    "C20_TRAKTOR_DE",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-22",
    "evidence": [
@@ -14357,10 +14423,22 @@
      "date": "2026-12-22",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE 2026-12-22, same check: 'Ach,' heard at 0:03.5 while the caption 'Ach, mir geht's gut.' started at 0:05.1; I had told the editor the caption was missing by his own decision, which was wrong (his 'odstrani' of 2026-12-14 was about an inserted sound). After five retimings the check lists no word without a caption."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN final, 2026-12-28: nine captions of the locked film were wrong although caption_sync.py had passed every clip: 'Christmas Eve, five o'clock,' left 0.7 s before 'five o'clock' was said, three came 0.4 to 0.6 s early, one 0.35 s late, four left 0.2 to 0.4 s early; found with caps_voice.py, fixed free, picture and sound untouched"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into R50 and tools.md Captions against the words heard"
     }
    ],
    "history": [
-    "Before a final goes out, run caps_check.py on it: every word heard needs a caption on screen while it is spoken, and every caption sits inside the 1:1 zone. HappyWan sometimes says a phrase twice or adds one; subs.py captions only the script's own occurrence, and it lets a caption leave before a product name or a long compound ends. A phrase said twice gets its own caption on its first occurrence; a caption that starts late or leaves early is retimed; both with caps_reburn.py (one burn on the clean picture, the other rows pixel-identical). The captions are read from the pixels: logs/<clip>_subs.log is overwritten by any later re-finish."
+    "Before a final goes out, run caps_check.py on it: every word heard needs a caption on screen while it is spoken, and every caption sits inside the 1:1 zone. HappyWan sometimes says a phrase twice or adds one; subs.py captions only the script's own occurrence, and it lets a caption leave before a product name or a long compound ends. A phrase said twice gets its own caption on its first occurrence; a caption that starts late or leaves early is retimed; both with caps_reburn.py (one burn on the clean picture, the other rows pixel-identical). The captions are read from the pixels: logs/<clip>_subs.log is overwritten by any later re-finish.",
+    "Before a final goes out, run caps_check.py on it: every word heard needs a caption on screen while it is spoken, and every caption sits inside the 1:1 zone. HappyWan sometimes says a phrase twice or adds one; subs.py captions only the script's own occurrence, starts a caption on the first word it recognises (an 'Ach,' or a name before a pause is missed and the caption comes a second late) and lets a caption leave before a product name ends. A phrase said twice gets its own caption on its first occurrence; a late or early caption is retimed. On an approved clip do it with caps_patch.py (the row goes on the approved frames that carry no caption, every other frame stays bit-identical); caps_reburn.py only when words change or a caption goes away. Read the captions from the pixels, and look at the frame before telling the editor a caption is missing: logs/<clip>_subs.log is overwritten by any later re-finish.",
+    "Before a final goes out, run caps_check.py (or caps_voice.py, which needs only the film and its voice layer) on it: every word heard needs a caption on screen while it is spoken, and every caption sits inside the 1:1 zone. Measure the end of a line on the loudness of the voice, not on the recogniser's word times, which run over a pause: a caption can be gone before the second half of its line is said. HappyWan sometimes says a phrase twice or adds one; subs.py captions only the script's own occurrence, starts a caption on the first word it recognises (an 'Ach,' or a name before a pause is missed and the caption comes a second late) and lets a caption leave before a product name ends. A phrase said twice gets its own caption on its first occurrence too."
    ]
   },
   {
@@ -14462,7 +14540,7 @@
    "stage": "script",
    "rule": "At stage 1 read the reviewer's rules the task carries (td_task creativeRoles: PRED for the picture, CS for spoken and written words) next to product_and_policy.md 4, and put every rule the script or the brief touches into the flags with its show-instead option: obesity as mockery, before and after bodies, a tape measure on the body, profanity (rejected also when masked). Read the delivery rules (PO) as well for a rule that what the approved script or its brief orders is not the editor's error (UK:DRAMA version 24: 'Naročeno v navodilih ni napaka', before every other rule): say in the flag that the brief orders the shot, so the editor picks between the briefed shot and the show-instead knowing it.",
    "why": "The reviewer rejects by these rules, and they are stricter in places than our Meta table; a staging planned against them is paid for and then sent back.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 4,
    "ads": [
     "C20_OMA_DE",
@@ -14491,6 +14569,11 @@
      "date": "2026-12-28",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN, 2026-12-28: the editor asked whether Sarah may say 'three free gifts'; answered from the ASA guidance and the script, not from the task. The rule 'UK: brez besede free' (CS 19, PRED 5, PO 8; UK:DRAMA version 26, version 24 four days before) was found only at the picture lock, after the editor had decided 'Ostane' on that answer. The task.json saved at stage 0 had no creativeRoles."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into product_and_policy.md section 4"
     }
    ],
    "history": [
@@ -14521,7 +14604,7 @@
    "stage": "prompts",
    "rule": "A push-in on products standing on a table ends with their bases below the 1:1 zone: they grow from the table up. For a product insert write where the products sit at the END of the move ('when the camera stops, the pouch and the cup lie between 30 and 72 percent of the frame height, clear table below them') and keep the push-in small (about a tenth closer), or hold the frame still and let only the steam move.",
    "why": "The 1:1 crop keeps 21.9 to 78.1 percent of the height; a product cut at its base reads as a framing fault in the square format.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_TRAKTOR_DE",
@@ -14538,6 +14621,11 @@
      "date": "2026-12-28",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S38e 2026-12-28: the foot of the cup went from 70.7 to 77.5 percent of the height within 55 frames, over the caption's line; caption split ('90-day money-back' / 'guarantee.') so that its short second part stays beside the cup"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into product_and_policy.md section 3"
     }
    ]
   },
@@ -14565,7 +14653,7 @@
    "stage": "scenes",
    "rule": "At a change of place that runs on in time, the last shot of the old place shows every person who will already be at the new place leaving for it, with a reason of their own (Sarah carries a box from the van into her house while Emma crosses the road), and the first shot of the new place lets them come out to meet the arriving person. Write each person's place in plan.json states on both sides of the change; scene_check.py pre now warns (WARN place).",
    "why": "In C20 Sarah stood at the van on the road to the end of L01 and was in her doorway at the start of L02: the first shot of L02 already had her come out of the hall, but without her exit the cut read as a jump. scene_check compared states only inside one place.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -14581,6 +14669,11 @@
      "date": "2026-12-24",
      "ad": "",
      "text": "editor: editor 2026-12-22 asked for exactly this at 1:20; on the cut that has it, 2026-12-24: 'odlično bravo!'"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into process.md section 6"
     }
    ]
   },
@@ -14858,7 +14951,7 @@
    "stage": "locations",
    "rule": "A second view of an approved room is not made from its blockout again: Seedream re-invents the fixtures although the master is passed as the look image. For another hour in the same room, relight the approved view with an edit ('Keep everything exactly the same. Change ONE thing only: the light ...'). For another direction, take a crop of the 4K master first; buy a new view only for a wall the master does not show, name every fixture of that wall by its place, and compare it with the master object by object before any clip uses it.",
    "why": "Every clip of a place passes these stills, so a sink or a door that moves between two stills moves between two scenes; a relight edit and a crop cannot move anything.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_OMA_DE",
@@ -14881,6 +14974,11 @@
      "date": "2026-12-24",
      "ad": "C20_DANCE_EN",
      "text": "C20_DANCE_EN L01, 2026-12-24: the body's approved kitchen still shows the window, the wall cabinets and the hob. The wall with the glazed back door was bought as one new 9:16 view from the blockout of a wide setup (image 1) with the approved still as image 2 and every fixture named by its place: the first take matched cabinets, knobs, worktop, tiles, window and plant, the door hangs on its frame and stands open as written (10.76 credits). Only the sink's overflow slots, which read like small glyphs, were painted out locally."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into process.md section 3"
     }
    ]
   },
@@ -14961,7 +15059,7 @@
    "stage": "voices",
    "rule": "The isolated voice of a HappyWan patch still carries the model's own noises (steps in the snow, a crowd, cloth) in its wordless places, above all over a silent insert at its start. Before the patch is laid in, or in the finished cut, compare its voice with the words and with the cleaned voice that stood there before: whatever is neither a word nor a scripted breath, gasp or laugh becomes the silence of the cleaned voice, and the word before the patch keeps its own natural end. Check every patch of the ad at once, not only the place the editor names.",
    "why": "Such noises stand alone, and the music ducks for them, so they sound like random effects in the background.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_LEITER_DE",
@@ -14978,6 +15076,11 @@
      "date": "2026-12-24",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "S32j: James's steps off the ladder stayed in the isolated voice of a silent stretch and the voice chain lifted them from 20 dB to 3 dB under his line; the shot got \"voice\": null in intercut.py, which now names such places itself (WARN voice track)"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into process.md section 8"
     }
    ]
   },
@@ -15027,7 +15130,7 @@
    "stage": "scenes",
    "rule": "Shoot a dialogue between two or more people as coverage: one speaker per clip (that speaker's lines in scene order, the partner silent or out of frame, plus a few seconds of pure listening), and make the rhythm in the edit with intercut.py; keep two speakers in one clip only when both must be seen talking in the same frame",
    "why": "a second speaker inside a clip starts 2 to 2.5 s after the cut to him and every shot waits for its words, so scenes from two-speaker clips run long and slow; from one-speaker clips each reaction can sit exactly on its hit and a line can run on over the listener's face",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 4,
    "ads": [
     "C20_GIFTTAG_EN",
@@ -15054,6 +15157,11 @@
      "date": "2026-12-28",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN call 2026-12-28: two one-speaker clips (Sarah 26 s, Charlotte 22 s, 2.40 USD, both right on the first take) and the two silent-side door clips gave a scene of 46.7 s in 20 shots, mean 2.3 s; the memory of the door cuts into the sentence that tells it, her voice running on over his face"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into process.md section 6"
     }
    ]
   },
@@ -15100,7 +15208,7 @@
    "stage": "qa",
    "rule": "HappyWan delivers its clips with one frame a second left out: the step into raw frames 24, 48, 72 ... is double (a few clips: every 20). Where a hand, a head or the camera moves at that moment the viewer sees a small jump although there is no cut. Take it out of every raw clip right after the generation and before the cut: skip_smooth.py <raw> (same frames, length and sound), look at its sheet, go on with <raw>_smooth.mp4; before a final goes out run skip_check.py on the film and look at what it still lists.",
    "why": "The file comes like this from the provider (our download does not re-encode), so there is no original to go back to. A measurement over the whole picture misses a jump in one person: points on the person have to be followed.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_LEITER_DE",
@@ -15117,6 +15225,11 @@
      "date": "2026-12-28",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S38a, S38c, S38e, S38f 2026-12-28: 100, 80, 100 and 75 percent of the steps into frames 24, 48, 72 ... double, none halfway between"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into standing step 7 and tools.md Small jumps inside a shot"
     }
    ],
    "history": [
@@ -15455,7 +15568,7 @@
    "stage": "prompts",
    "rule": "A medium shot comes back from HappyWan with the head about ten points higher than the Blender view planned: write the full HEADROOM block in every medium shot too ('the top quarter of the frame shows only the background ... the eyes sit a little above the middle of the frame height'), because 'the top fifth' and 'a third of the frame height' leave the eyes on the 1:1 line; then measure with face_height.py",
    "why": "S32e's walking reveal was planned with the eyes at 35 percent and came back at 21 to 26.5 (median 24.6, 1:1 starts at 21.9); the same person framing with the full block (S26, S27 of the same ad) gave 25 to 30 percent",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 8,
    "ads": [
     "C20_NEIGHBOUR_EN",
@@ -15503,6 +15616,11 @@
      "date": "2026-12-28",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE 2026-12-28, S41: a hand-written two-shot (a standing woman, a kneeling one) with 'her eyes two fifths of the way down the frame' came back with the standing head at 18 percent; the same clip's singles with the full block sat at 26 to 34 percent"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into craft.md section 3"
     }
    ]
   },
@@ -15737,7 +15855,7 @@
    "stage": "voices",
    "rule": "Never put a compressor on a HappyWan voice. close_mic.py's 3:1 compressor (threshold -22 dB, 8 ms attack) lifts the coding noise between the harmonics: the finished voice sounds poorer than the isolated one. Even the level per phrase instead, with the gain changing only in the pauses (voice_restore.py), and hold only the peaks.",
    "why": "The model's voice is a coded voice with noise just under it; anything that raises quiet parts inside a word raises that noise, and no check of words, pitch or lips sees it",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN",
@@ -15765,6 +15883,11 @@
      "date": "2026-12-28",
      "ad": "",
      "text": "editor: Potrdi glas B (2026-12-28, C20_GIFTTAG_EN, after an A/B in the cut: the same lines without a compressor, restored)"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into R45 and process.md section 7"
     }
    ]
   },
@@ -15792,7 +15915,7 @@
    "stage": "qa",
    "rule": "Score the voice of every finished clip with voice_score.py (guide > Wan raw > isolated > finished) before the editor sees it: under 7.0, or lower than the step before, it is repaired first (voice_restore.py, free). Words, pitch, lips and loudness can all be right on a voice that sounds poor.",
    "why": "Our checks looked only at words, pitch, timing and level, so the editor was the first to hear a poor voice, in several dramas",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN",
@@ -15814,6 +15937,11 @@
      "date": "2026-12-28",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-28, whole ad old > new voice layer: act 1 7.8 > 8.1, act 2 7.6 > 8.0, mirror 6.9 > 7.7, dinner and hallway 7.4 > 7.9, kitchen 5.8 > 7.7 and 6.2 > 7.7"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into R45 and process.md section 7"
     }
    ]
   },
@@ -15860,7 +15988,7 @@
    "stage": "voices",
    "rule": "Before a scene goes to the editor, read the hiss between the words in all three layers (voice, the clips' own sounds, bed) at 1 to 4 kHz against the speech: over -52 dB it is heard as static, and the layer is cleaned at its source, not covered or gated",
    "why": "The video model lays a steady hiss under every clip that sinks under the words and swells between them; the isolation can leave it in the voice, the own-sound layer brings it back, and a street recording adds its own; a finishing chain with 3:1 compression lifts all of it",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 4,
    "ads": [
     "C20_NEIGHBOUR_EN",
@@ -15888,6 +16016,11 @@
      "date": "2026-12-28",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-28: with the voices clean, the quiet room bed (sfx/lib_bed_room_hp80.wav at 25 to 27 dB under) read 43 to 45 dB under the speech at 1 to 4 kHz and the own sounds of the evening 45 to 50; air_bed.py with a third pole (620 1000 2600) brings the bed to 53 to 55"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into R45 and process.md section 7"
     }
    ]
   },
@@ -15920,7 +16053,7 @@
    "stage": "voices",
    "rule": "Every ad starts on the voice chain \"restore\" (voice_restore.py, the editor's default since 2026-12-28) and is finished with it from the first clip. Only the editor's ear changes it, for one ad: at the pilot the editor gets one listening file with the same five lines (one per main voice), each as A restore, B clean (clean_voice.py) and C tv, on the same bed and each voice at -16 LUFS, with the letter burned into the picture. Another choice goes into plan.json \"voice_chain\", and every clip is finished with it, also those made before (free: the isolation is cached by the clip's sound).",
    "why": "The treatment decides how every voice of the ad sounds, the meters are split between the chains, and a chain chosen late means every clip is finished twice",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 4,
    "ads": [
     "C20_OMA_DE",
@@ -15948,6 +16081,11 @@
      "date": "2026-12-28",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE 2026-12-28: the ad runs on clean (the editor's pick at the pilot). When he called the dressmaker's voice in S41 unnatural and echoing, the echo was the own-sound layer (tools.md, own_sound.py); offered the same clip as B clean and C restored, both without that layer, he took C. Her voice is in one clip only, so the ad keeps clean and plan.json voice_chain_exceptions names the clip"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into R45 and process.md section 7"
     }
    ],
    "history": [
@@ -16382,10 +16520,10 @@
   {
    "id": 631,
    "stage": "scenes",
-   "rule": "Close shots and camera moves are rationed in every scene: a close single, a tighter size or a move only on the moments that carry the emphasis (the insert of the key prop, the line of the turn, the face the hit lands on), usually two or three in a scene; every other line is planned in a wider frame (a two-shot or a wide with the listener in it, lips closed), so the cut has something wide to return to. Coverage by one speaker per clip (L574) does not mean one single per line: before the price, count the scene's shots by size (face_height.py: face height in percent of the frame; in 9:16 a single starts at about 20) and give the lines that only carry the story a wider speaking shot; no wordless extra close shot the brief does not name. After every clip measure the float (float_check.py, which scene_check.py clip runs; float_check.py --edl on a cut whose clips skipped finish_wan.sh) and lock it with the steady_shots.py line it prints before the cut.",
+   "rule": "Close shots and camera moves are rationed in every scene: a close single, a tighter size or a move only on the moments that carry the emphasis (the insert of the key prop, the line of the turn, the face the hit lands on), usually two or three in a scene, and the lead's after look is always one of them (her reveal plays in a medium shot or closer with her face to the camera, craft.md 2: a wide makes the money shot small); every other line is planned in a wider frame (a two-shot or a wide with the listener in it, lips closed), so the cut has something wide to return to. Coverage by one speaker per clip (L574) does not mean one single per line: before the price, count the scene's shots by size (face_height.py: face height in percent of the frame; in 9:16 a single starts at about 20) and give the lines that only carry the story a wider speaking shot; no wordless extra close shot the brief does not name. After every clip measure the float (float_check.py, which scene_check.py clip runs; float_check.py --edl on a cut whose clips skipped finish_wan.sh) and lock it with the steady_shots.py line it prints before the cut.",
    "why": "Too many close shots and moves take the effect from the ones that matter, and once every line exists only as a single the edit can trim but never widen.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_DANCE_EN",
     "C20_OMA_DE"
@@ -16401,10 +16539,16 @@
      "date": "2026-12-28",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE 2026-12-28, the bridal suite (five lines): planned with six close singles, one per line and one wordless; re-planned before the first paid clip to three (the line of the turn, the mother seeing the bride, the tear peak). The dressmaker's line went into a two-shot with the listener (kneeling speaker, standing listener), the bridesmaid's question into a medium shot over the listener's shoulder; both came right on the first take and the cut has wide frames to return to. Cost of the rule: the two-shot of a standing and a kneeling woman put the standing listener's eyes at 18 percent of the frame, above the 1:1 crop: a two-shot needs its own HEADROOM line for BOTH heads (between the upper and the lower quarter of the frame) and a framing reference"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN intro 3 (2026-12-28): planned by this lesson, the after reveal went into a medium wide (Sarah small, head to toe) and the brief's push-in; the editor: 'rezultat ni dovolj stunning', then refused the after sheet too. Made again as a medium two-shot with her face to the camera from 0.75 s (S04a take 2) on a new after sheet."
     }
    ],
    "history": [
-    "Close shots and camera moves are rationed in every scene: a close single, a tighter size or a move only on the moments that carry the emphasis (the insert of the key prop, the line of the turn, the face the hit lands on), usually two or three in a scene; every other line is planned in a wider frame (a two-shot or a wide with the listener in it, lips closed), so the cut has something wide to return to. Coverage by one speaker per clip (L574) does not mean one single per line: before the price, count the scene's shots by size (face_height.py: face height in percent of the frame; in 9:16 a single starts at about 20) and give the lines that only carry the story a wider speaking shot; no wordless extra close shot the brief does not name. After every clip measure the float (shake_check.py) and lock it (steady_shots.py) before the cut."
+    "Close shots and camera moves are rationed in every scene: a close single, a tighter size or a move only on the moments that carry the emphasis (the insert of the key prop, the line of the turn, the face the hit lands on), usually two or three in a scene; every other line is planned in a wider frame (a two-shot or a wide with the listener in it, lips closed), so the cut has something wide to return to. Coverage by one speaker per clip (L574) does not mean one single per line: before the price, count the scene's shots by size (face_height.py: face height in percent of the frame; in 9:16 a single starts at about 20) and give the lines that only carry the story a wider speaking shot; no wordless extra close shot the brief does not name. After every clip measure the float (shake_check.py) and lock it (steady_shots.py) before the cut.",
+    "Close shots and camera moves are rationed in every scene: a close single, a tighter size or a move only on the moments that carry the emphasis (the insert of the key prop, the line of the turn, the face the hit lands on), usually two or three in a scene; every other line is planned in a wider frame (a two-shot or a wide with the listener in it, lips closed), so the cut has something wide to return to. Coverage by one speaker per clip (L574) does not mean one single per line: before the price, count the scene's shots by size (face_height.py: face height in percent of the frame; in 9:16 a single starts at about 20) and give the lines that only carry the story a wider speaking shot; no wordless extra close shot the brief does not name. After every clip measure the float (float_check.py, which scene_check.py clip runs; float_check.py --edl on a cut whose clips skipped finish_wan.sh) and lock it with the steady_shots.py line it prints before the cut."
    ]
   },
   {
@@ -16451,7 +16595,7 @@
    "rule": "HappyWan takes the light and the shot size of a person's shot from its background picture, not from the prompt: a dim background that shows the worktop gives a dark, backlit person cut at the hips. Before ordering, make the background as bright as the finished shot should be (gamma 1.3 to 1.4 on the crop when the master is moody) and crop it to what stands behind the head and shoulders only.",
    "why": "The prompt's words on light and framing lose against the picture it is given; the repair is a grade and a crop at best, a paid repeat at worst.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -16461,6 +16605,11 @@
      "date": "2026-12-28",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN ending 2026-12-28: S38b (dim background with the worktop in it) came back with skin L 40 instead of 50 to 54 and hips up instead of head and shoulders, repaired free with gamma 1.42 and a 1.15 crop; S38c and S38f, whose backgrounds were brightened (gamma 1.35 to 1.4) and tightened after that, came back bright and in the planned size on the first take"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN: the ending made this way stands in the editor's picture lock ('Brez free, naroči') and in the film approved with its music ('Glasba OK', 2026-12-28)"
     }
    ]
   },
@@ -16470,7 +16619,7 @@
    "rule": "A silent face under another person's voice-over: look at the mouth on a strip of every third frame before the cut. If the lips part for a moment although the prompt keeps them closed, take that moment out with cut_moment.py (frames before and after it joined by 4 in-between frames) or start the shot after it; never lay the voice-over over open lips.",
    "why": "The lips part just when the voice speaks and the viewer reads the words as hers.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -16480,6 +16629,11 @@
      "date": "2026-12-28",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S38b 2026-12-28: prompt 'her lips stay closed', yet teeth visible in frames 23 to 45, exactly under Sarah's 'and get back the face'; 23 frames out, 5 px on the face, no join visible"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN: the ending made this way stands in the editor's picture lock ('Brez free, naroči') and in the film approved with its music ('Glasba OK', 2026-12-28)"
     }
    ]
   },
@@ -16489,7 +16643,7 @@
    "rule": "A camera slide or push-in from HappyWan gets even_slide.py instead of skip_smooth.py: in a move of 3 px a frame or more the smoothed double step still reads as a small pulse once a second. Measure the steps per frame before and after.",
    "why": "The eye follows an even camera move and feels every change of its speed; a product shot has nothing else that moves.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -16499,6 +16653,11 @@
      "date": "2026-12-28",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S38a 2026-12-28: steps 4.3 / 6.0 / 6.5 / 6.1 / 4.7 px after skip_smooth.py, 4.9 / 5.1 / 5.3 / 5.4 after even_slide.py; the small label text as sharp as in the raw clip"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN: the ending made this way stands in the editor's picture lock ('Brez free, naroči') and in the film approved with its music ('Glasba OK', 2026-12-28)"
     }
    ]
   },
@@ -16508,7 +16667,7 @@
    "rule": "Plan a match dissolve on the reference still: lay the last frame of the outgoing scene over the still of the incoming one, extend or crop the still until the object lies at the same place and in the same size in both, order the clip with it as first frame, then dissolve 12 frames. The outgoing scene's entry ends 12 frames earlier in the edit list and the incoming entry carries the dissolve, with the outgoing sound fading over the same frames.",
    "why": "Two generated shots never match by chance, and a zoom afterwards costs sharpness on the product.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -16518,6 +16677,11 @@
      "date": "2026-12-28",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S37 to S38a 2026-12-28: gift box in the hand to gift box on the table, x 22.7 to 67.8 and y 38.5 to 60.6 percent in both, first take, no zoom needed; the editor's verdict open"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN: the ending made this way stands in the editor's picture lock ('Brez free, naroči') and in the film approved with its music ('Glasba OK', 2026-12-28)"
     }
    ]
   },
@@ -16870,7 +17034,7 @@
    "stage": "edit",
    "rule": "Fit a finished music track to the picture by cutting it before you think of a new order: find its phrases (beats and chords, scripts/music_fit.py), leave out or repeat whole phrases, and stretch by at most 2 percent, so that named chords fall on the title, on the cut to the new face, on the kiss and right after the last word. Join only where the chord before the join is the same on both sides, or on a plain cadence under a line.",
    "why": "A generated track does not land on the picture by itself: its last chord comes too early and the repeat of it sinks into the model's own fade, and a new order costs money and lands somewhere else.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -16881,6 +17045,16 @@
      "date": "2026-12-28",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN act 2, 2026-12-28 (107 s, music_v2_5): as ordered, the closing chord came 5.6 s before the last word ended; three joins and 1.8 percent more length put the first chord at 416.79 s (title full at 416.71), the theme's bloom at 441.22 (cut to Emma at 441.21), the strongest chord at 479.62 (the kiss at about 479.6) and the last chord at 518.00 (the last word ends at 517.9). Next to the same chord change without a cut the joins look alike in level and spectrogram. The editor's verdict on the music is pending."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "editor: C20_NEIGHBOUR_EN 2026-12-28, editor on rough cut v12: 'Glasba OK'"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into process.md section 7"
     }
    ]
   },
@@ -16889,7 +17063,7 @@
    "stage": "edit",
    "rule": "Under a film's music read the 15 dB floor only on the frames in which a voice sounds, over at least 0.4 s of real voice in the second; never on whole seconds that also hold the gap after a word, and never on the soft end of a word alone.",
    "why": "Read on whole seconds the floor also pulls down the swell in the gap; read on the soft end of a word it digs a hole at the end of the line. Both are heard as pumping.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -16900,6 +17074,16 @@
      "date": "2026-12-28",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN rough cut v12, 2026-12-28, three versions of one mix: on whole seconds short swells came out up to 10 dB under the cue sheet and the last chord 11 dB under it; on voiced frames with soft word ends counting alone the music dipped more than 3 dB in 45 places, 18 dB at most; with 0.4 s over -34 dB in 10 places, 6.8 dB at most, and all 325 seconds with a voice keep the music at least 15.5 dB under it. The editor's verdict on the music is pending."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "editor: C20_NEIGHBOUR_EN 2026-12-28, editor on rough cut v12: 'Glasba OK'"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into process.md section 7 Levels"
     }
    ]
   },

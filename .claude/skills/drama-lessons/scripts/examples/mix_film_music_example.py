@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Music under a whole film on its picture lock (C20_NEIGHBOUR_EN rough cut v12, 8:39, 2026-12-28; the sound pass of one act the editor approved is mix_act_stereo_example.py, this is the same recipe for a film
-whose voices, own sounds and rooms are already approved). The approved sound is not touched: it stays in the centre, only the music comes in, wide; the picture is copied.
+whose voices, own sounds and rooms are already approved). Approved by the editor on the first listen ('Glasba OK', 2026-12-28). The approved sound is not touched: it stays in the centre, only the music comes in, wide; the picture is copied.
 What it adds to the one-act recipe: (1) the lock's own sound without the AAC step, rebuilt from its layers and proved against the film; (2) the voice's times from the voice's energy inside the caption rows and
 the recognised words (a recogniser starts a word 0.1 to 0.7 s early after a pause, and wrote one 3 s early), so a swell lasts right up to the next word; (3) the 15 dB floor read only on the frames in which the
 voice sounds. Read on whole seconds it left short swells up to 10 dB under the cue sheet and the last chord 11 dB; read on voiced frames, but with the soft end of a word counting alone, it still dipped more than 3 dB in 45
