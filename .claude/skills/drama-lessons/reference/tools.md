@@ -367,6 +367,12 @@ Rules live in SKILL.md, not here.
 - face_compare.py <out.jpg> "label|clip|second" ... lays one person's face from several clips side by side at the same
   face size, neck and shoulders included, and prints skin tone and light. Run it on every pilot against the approved
   scene of the same evening, and send the picture with the pilot [L589] [L590]
+- `scripts/same_face.py <before portrait> <picture>...` (a crop as `file@x0,y0,x1,y1`): is the after still her? Seven
+  distances between eyes, nose and mouth over the distance of the outer eye corners, each picture against the first,
+  in percent. Only for faces that look at the camera with a closed, unsmiling mouth; a smiling or turned face is marked
+  not comparable (the same sheet: 3.2 on its neutral portrait, 5.3 on its smiling one; her own clips at a
+  three-quarter turn: 10 to 20). C20_DANCE_EN: the new after 2.5 to 3.2, the plain old after 1.2, the ad's other women
+  7.1 to 9.7. Show the number to the editor beside the pictures (R6: 'clearly the same person').
 
 ## Voice tone across clips: voice_balance.py and EQ
 - Measure a HappyWan voice's tone on vowel frames with voice_balance.py against the clips the editor approved: on all

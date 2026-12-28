@@ -241,6 +241,19 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   the outfit and AVOID lines ("a big round belly at the waist", "a bare belly"). So these words did not refuse a
   HappyWan job; the Meta rules on what the picture may show stay as they are (product_and_policy.md 4).
 
+- A turn under a partner's arm takes the camera with it: the frame arcs round the pair although the setup line says
+  locked off (C20_DANCE_EN: 133 px in 3 s in a wide, 312 px in 6 s in a medium two-shot; float_check.py), and after the
+  turn it keeps swaying with the dancers (2.5 px of jitter). The finished ad's own dance shots, made by a colleague on
+  the same model, do the same (105 to 260 px, 1.7 to 4.2 px). Plan a dance turn as a moving shot and smooth only the
+  held part after it (steady_shots.py, the move kept), or keep the turn out of a shot that must hold.
+- A frame of the clip before, passed as an @image for the look, carries that clip's inventions on: a ring the model
+  put on her hand in the dance clip came back in the push-in made with its frame (C20_DANCE_EN S04a and S04d take 2).
+  Look at the frame for such details before it is passed, and name the state in CHARACTERS ('plain bare hands').
+- A glowing after in a close shot: 'a slow, radiant, knowing smile that opens into a soft laugh, her head stays level
+  and her lips part only a little' gave a closed-lip smile, then a natural laugh with the head level; 'she laughs out of
+  pure joy' had given a wide-open mouth with the head thrown back, which no face survives (C20_DANCE_EN S04d).
+- The team's 16:9 sheet (2560x1440, sent 1920 wide) works as @image1 beside 9:16 sheets of the other characters: the
+  face of its large portrait, make-up and hair included, came back in both clips on the first take.
 ### Sound
 - With sound on, it makes the sound of what is in the picture, on the frame: the room, steps, a chair pushed back,
   someone sitting down, paper torn, a pour, a scoop and a stir. That sound comes first: voice isolation keeps only the
