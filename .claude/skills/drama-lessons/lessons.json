@@ -1,5 +1,5 @@
 {
- "next_id": 648,
+ "next_id": 649,
  "lessons": [
   {
    "id": 1,
@@ -16688,6 +16688,25 @@
      "date": "2026-12-28",
      "ad": "C20_DANCE_EN",
      "text": "C20_DANCE_EN intro 3 (2026-12-28): the brief says 'Everybody laughs' and 'The Christmas music stops, the band from the first dance starts'. The first finished candidate had the laugh at -45 dB (the clip's own sound held a snicker 28 dB under the voice; the shot's note said 'the hall laughs'), and a version without any music had been built as an alternative. Found only on reading the brief's own paragraph again before sending."
+    }
+   ]
+  },
+  {
+   "id": 648,
+   "stage": "characters",
+   "rule": "On an iteration of a finished ad (new intros for a body that stays), hold every inherited sheet against our own rules before a clip uses it, the after sheet first: lay it beside assets/after_benchmark.jpg and beside the before, and ask whether it is a 10 out of 10 for her age (R6). A sheet that is 'the finished ad's own, copied unchanged' has passed nobody's check here. Show the editor before, mid and after side by side at stage 2, say where the inherited after falls short, what a new one costs and what a new face does to the match with the body's ending.",
+   "why": "The inherited sheets looked settled because a finished ad was made from them, so stage 2 only copied them; the after look is the money shot of a transformation ad and the first thing the editor judges.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DANCE_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN (2026-12-28): the finished ad's after sheet of Sarah (pleasant, plain) went into two clips of intro 3 and into a finished candidate before the editor looked at it: 'Sarahin after ni sprejemljiv, before in mid sta okej. V afterju mora imeti veliko lepsi obraz, 10/10 baddie, ampak mora ostati prepoznavna kot ista Sarah.' The two after clips (0.55 USD) and the candidate are made again."
     }
    ]
   }
