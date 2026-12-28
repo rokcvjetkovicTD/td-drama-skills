@@ -279,7 +279,13 @@ if os.path.exists(spath):
         line = so["setups"].get(s)
         if not line: W("setup", f"SETUP {s} is used but not defined in {spath}")
         elif line not in P: W("setup", f"SETUP {s}: the FRAMING line differs from shot_spec's; copy it word for word")
-    if so.get("light") and so["light"] not in P: W("setup", "the LIGHT line from shot_spec is missing in LOOK; copy it word for word")
+    # the LIGHT line of each setup the clip uses: the file's own, or the named light of a setup on the place's other side (shot_spec "lights")
+    _lof, _named = so.get("light_of", {}), so.get("lights", {})
+    for _n in sorted({_lof.get(s_) or "" for s_ in _used} or {""}):
+        _line = _named.get(_n) if _n else so.get("light")
+        if _line and _line not in P:
+            W("setup", (f"the LIGHT line '{_n}' from shot_spec (SETUP {', '.join(sorted(s_ for s_ in _used if _lof.get(s_) == _n))}) is missing in LOOK; copy it word for word"
+                        if _n else "the LIGHT line from shot_spec is missing in LOOK; copy it word for word"))
 elif os.path.isdir("blocking"):
     W("setup", f"no {spath}: write blocking/{loc['id']}_setups.json and run shot_spec.py (standing step 4)")
 
@@ -466,7 +472,7 @@ if "frother" in q and _urls is not None and not any("frother" in u.lower() for u
 # the pouch named in words with no image of it (C20_GIFTTAG_EN L07c, L07f, L07h: close shots whose KEY PROP placed it
 # 'behind them' got an orange bag, a beige bag and a two-line 'Coffee 2.0' label; the wides with its image were right)
 _refs_line = next((l for l in P.splitlines() if l.startswith("REFERENCES")), "")
-if re.search(r"\bpouch\b", q) and not re.search(r"@image\d+ is (?:the|our) (?:[^.@]|\.\d)*?\bpouch\b", _refs_line, re.I) \
+if re.search(r"\bpouch\b", q) and not re.search(r"@image\d+ is (?:exactly )?(?:the|our) (?:[^.@]|\.\d)*?\bpouch\b", _refs_line, re.I) \
         and not (_urls and any(re.search(r"coffee|pouch", u, re.I) for u in _urls)):
     W("product", "the pouch is named but no image of it is passed: in words only HappyWan paints a look-alike, even in a close shot that should not show it; attach its reference, or leave it out of this clip's KEY PROP and rows")
 held = re.findall(r"\b(?:holds?|holding|hands? (?:round|around)|in (?:her|his) hands?|on (?:her|his) (?:open )?palm)\b[^.;|]{0,80}\b(tumbler|cup|pouch|bag|frother|scoop|spoon)\b", q)
