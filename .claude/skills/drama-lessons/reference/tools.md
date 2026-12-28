@@ -95,6 +95,12 @@ Rules live in SKILL.md, not here.
   12 of 40 takes on C20_DUBAI_DE, 2026-12-24), so line_edges.py flags the cleaned line although every word is there. A raised-cosine fade over
   the last 130 ms plus 50 ms of silence gives the word a natural release and passes the check (70 ms did not); keep the unfaded file aside and
   transcribe the last word again. Tags did not change a voice's speed: three recordings of a 16-word line ran 6.2 to 6.6 s of speech.
+- A trailing ' [pause]' in the spoken text can let a single-line take run out instead of stopping inside its last word: line 20 fell from -5 to
+  -28 dB in its last 50 ms, but a second line still stopped at -8 dB, and one recording with it came back 12 s long and 20 percent higher. Worth one
+  try on a line whose last syllable the fade would eat ('deiner' read as 'dein...' after the 130 ms fade); check the end and the pitch again
+  (C20_DUBAI_DE, 2026-12-28).
+- preflight's WARN level wants Audio 1 at -16 LUFS: level the guide lines per speaker (one gain for all lines of a speaker, from the loudness of the
+  lines in a row), keep the unlevelled files aside, then run comfy.py --dialogue again. A new voice came at -21.3 LUFS, the two others at -16 and -17.
 - Voice isolation bills a sound under 4.6 s as the 5.3 s it is padded to: clean the short takes of one speaker in one file (the takes in a
   row with 0.6 s of silence between them, cut apart again by their known offsets) and pay for the real seconds (C20_DUBAI_DE: 16 takes, 64.6 s).
   A measurement cannot hear; the editor can, before anything is paid.

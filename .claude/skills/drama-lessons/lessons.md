@@ -450,6 +450,11 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
   Why: The clip's performance is kept, it costs nothing, and the listener's face at the start of a line that hurts him is the better picture anyway.  
   Seen 1x (C20_NEIGHBOUR_EN); last: S32 'Actually, I'm not the one who belongs in the front row tonight.': the model breathed for 0.9 s and squeezed 'Actually, I'm not' into 0.5 s; joined inside the n of 'I'm not', heard whole by both recognisers; James's smile dies under the words. 0 credits instead of 84.40
 
+## Costs and budget
+- [L613] *Candidate*: Quote the ElevenLabs credits of a cast's takes with the lines that will be recorded again: about one line in two gets a second recording (a pitch far from the character for its tag, a take that stops inside its last word, a skip in the voice), and every kept recording is cleaned again. Count the takes as the script's characters times 1.75 and the cleaning as the takes' seconds times 1.3, and say that the figure holds only if no line needs a third recording.  
+  Why: A quote counted on one recording per line and one cleaning pass runs over by a third to a half, and the editor approved the lower figure.  
+  Seen 1x (C20_DUBAI_DE); last: C20_DUBAI_DE 2026-12-28, 20 lines with three new voices: 33 recordings (five lines too high, one slurred first word, two cut-off ends, a skip in the pilot's line that took four recordings), 110.7 s cleaned for 86 s of first takes: about 3,180 credits against the 2,200 quoted. The first cast on 24 Dec ran 3,400 against 2,300.
+
 ## Tools and downloads
 - [L464] *Candidate*: scene_check.py seq judges the end beats and the same-setup joins from the storyboard rows, not from the picture: after an edit drops a clip's last shot on purpose (C20 v13: Sabine's silent nod at the end of B03 taken out so B03 ends on Maria's B and cuts to Sabine's C), its 'end beat is cut' and 'SETUP C on both sides' WARN lines stay. Check such a join on the picture itself (the cut list from the frame differences and the frames on both sides) and say in the report which WARN lines are answered that way.  
   Why: A WARN that no longer matches the cut sends the next check to the wrong place.  
