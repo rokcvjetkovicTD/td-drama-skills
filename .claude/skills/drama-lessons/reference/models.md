@@ -207,6 +207,18 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   it alone, and look-alikes (a second pouch, a coffee tin, a jar, a box, a different bag) in the negative prompt (R37).
   A product placed only in KEY PROP was missing from the first wide: name it and its place in every row that shows it.
   [L346, L354]
+- What makes a close shot look alive, tested on two clips made twice with the same take (C20_DUBAI_DE, 2026-12-28; face_life.py, the live video as the
+  measure). Performance written as a person talking ('her head moves a little with her words, her eyes go to the side and come back, she blinks, her
+  lips form every word fully and the corners of her mouth move; real-time speed, natural pace', what she wants, one or two cues) in place of 'eyelids
+  and eyebrows relaxed, small unhurried mouth movements, stays still': blinks 1.3 to 3.8 in 10 s (live video 5.5), brow movement 0.015 to 0.032 (0.033),
+  head roll 2.2 to 4.8 degrees; the mouth corners rose in one clip (0.026 to 0.041, live video 0.035 to 0.054) and not in the other (0.028 to 0.026).
+- Depth of field comes from the opening frame, not from words: a close shot opened on a still with the background far out of focus kept it (fine
+  detail of the background 1.29 in the still, 1.16 in the clip; 1.96 in the clip opened on a crop of a wide frame), while 'the guests behind her are
+  far out of focus' written for a clip opened on a frame of the live video changed nothing (2.95 before and after; the frame itself 2.1).
+- Fine detail on a face is capped by the 480p output, whatever the opening frame holds: an opening still with Laplacian 284 on the inner face gave a
+  clip with 39 to 55, a soft crop (29) gave 44, a frame of the live video (94) gave 48 to 50; the live video's own close shots, made larger and scaled
+  down, read 66. A mild unsharp mask (5:5:0.35) on the finished clip brings the face to the live video's figure where the background is soft; on a
+  shot with a busy background it sharpens that too (measure the three layers before and after).
 - A job refused by the content policy is refused at submission, within a minute: the house script prints
   content_policy_violation, its state file has no request id and no credits line (C20_DANCE_EN S01a_t1, 2026-12-28; the
   second job of the same batch, with the same sheets and one of the same voice samples, was made).
