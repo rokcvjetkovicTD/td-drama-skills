@@ -763,6 +763,16 @@ Rules live in SKILL.md, not here.
 - Speech from the prompt, no Audio 1 (L610): a house job with "sound": true and the voice samples as its "audio" passes
   kit_check.py and preflight; plan.json line_times are then planned times, written from the row plan.
 
+## face_life.py: how much a face lives, against the footage beside it
+- `scripts/face_life.py <label> <video> <start> <end> [box]` prints head travel (face heights a second), head turns, mouth opening, the movement of the
+  mouth corners, brows and blinks. Run it on the pilot and on the footage it must sit beside (or an approved clip of the same shot size), while the
+  person speaks and while she listens. C20_DUBAI_DE: the live video's people 0.61 to 0.94 travel and 0.043 to 0.062 corners; the batch the editor
+  called 'too AI' 0.41 to 0.60 and 0.016 to 0.026, one face without a blink in 8 s. No colour, word or voice check sees this.
+- Beside it, by hand until it is a script: fine detail on the face at delivery size (the face minus its 1.5 px blur, standard deviation), and the same
+  measure on the foreground and the background: in a real close shot the face is the sharp layer. The live video's close shot read face 3.7 to 4.3,
+  hair in front 0.4, guests behind 2.0; ours 2.9 to 3.4, 0.7, 2.9. A close shot opened on an upscaled crop of a wide frame had half the detail of
+  the live video's close shots (Laplacian 31 to 54 against 61 to 105) and eyes without lights in them (contrast 12 to 18 against 28).
+
 ## people_check.py: a person in a shot who should not be there
 - `scripts/people_check.py <clip>` runs by itself at the end of finish_wan.sh; `--edl <edl.json>` checks every shot of a cut
   made with intercut.py: run it, with flash_check.py, before the editor sees the cut (4 s a clip, 25 s for 28 shots).
