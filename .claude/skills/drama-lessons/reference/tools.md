@@ -385,6 +385,11 @@ Rules live in SKILL.md, not here.
   raw/<id>_t<k>_smooth.mp4, else raw/<id>_t<k>.mp4. In a cloud session with torch 2.16 it stopped at "module 'torch.jit'
   has no attribute 'load'": the loader is taken from torch.jit._serialization when the short name is gone (C20_OMA_DE,
   2026-12-25).
+  It cleans ElevenLabs takes too, free, before they become Audio 1 or a voice-over (R16): all lines of one speaker in one
+  file with 0.6 s of silence between them, the untouched takes as the guide, then cut apart again. C20_GIFTTAG_EN, 18 lines
+  on voice_score.py's scale: the two actresses rose from a middle value of 6.7 to 7.35 (eight of nine lines better, a
+  1 s line lost 0.4), the narrator (clean from the start) by about 0.1; every word came through. Whether a guide cleaned
+  this way also makes a better HappyWan voice than one from voice_iso.py is open until the first clip is made with it (L10s).
 - `scripts/voice_swap_mix.py` changes the voices inside a cut that is already mixed and approved. `--edl <list.json> <voice
   stem.wav> <out.wav>` for a cut of intercut.py: the new layer comes from the cut's own list, after the list has given the
   old stem back on the old voices (C20_GIFTTAG_EN evening: 75 dB under it), and a gain that had made up for the old voice is
