@@ -20,6 +20,17 @@ Rules live in SKILL.md, not here.
 - After the editor's yes: POST /v1/voices/add/<public_owner_id>/<voice_id> with a new_name (free, same voice id). It
   changes the company's shared workspace: ask once, with the first take's credits [L392]
 
+## Whose voice is it: speaker embeddings
+- Pitch alone does not say whether two recordings are one voice. A speaker embedding does, well enough to rank: `pip install --target <scratch>/pyx
+  --no-deps resemblyzer webrtcvad-wheels` (its checkpoint needs torch.load(..., weights_only=False)), sound at 16 kHz mono through preprocess_wav,
+  embed_utterance on 5 s or more, the dot product of two embeddings. Read on C20_DUBAI_DE (2026-12-28): one voice against itself 0.91 to 0.98
+  (two halves of its lines; a clip against its guide take 0.96), a library preview against the same voice's own takes 0.80 to 0.87, two
+  different women or men 0.61 to 0.77. Lines under 3 s rank unsteadily: pool every line of a speaker.
+- Finding the voices of a finished video in the workspace: `GET /v2/voices?page_size=100` with next_page_token (1,792 voices, 18 pages), every
+  preview_url fetched (api.us.elevenlabs.io rewritten to api.elevenlabs.io; 257 MB in 45 s), one embedding per preview (about 4 minutes for
+  1,742), ranked against each character's pooled lines. A top match at 0.86 to 0.87 with several entries of one actress beside it is a
+  likely source; a flat top at 0.80 to 0.81 says only 'nearest'. The surest source stays the first maker's voices.json.
+
 ## Takes: take_align.py, take_squeak.py, take_pitch.py
 - One take per line (O7) with the team script unchanged: `el_dialogue.py N<nnn> <n> <n>` (take id N001 for line 1),
   four at a time with xargs -P 4 and no retry; 79 takes took 67 s. Then one take_squeak.py run per speaker with that

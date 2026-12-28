@@ -1,5 +1,5 @@
 {
- "next_id": 610,
+ "next_id": 611,
  "lessons": [
   {
    "id": 1,
@@ -15710,6 +15710,25 @@
      "date": "2026-12-24",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN L04 scene v6 (12 clips): editor 2026-12-24 'glasovi morajo biti bolj realistični, brez statike oz šumenja kot da je posneto slabo'. Voice -27 to -35 dB in S31o, S31j, S32j, S35j, S37c; own sounds -35 to -49 dB in most shots; bed -43 dB. Repaired free with clean_voice.py, dehiss.py and a low-passed bed: -56, -66 and -56 dB; 15 of 31 older clips carry the same hiss"
+    }
+   ]
+  },
+  {
+   "id": 610,
+   "stage": "voices",
+   "rule": "On HappyWan a clip speaks in the voice of its take, whatever voice sample is attached: for an intros-only iteration, a returning cast or a second market, first find the voice each character already has (the first maker's voices.json; else rank the workspace's previews against the character's pooled lines by speaker embedding, tools.md) and let the editor cast from those, before any take is recorded. A body's voice sample as Audio 2 does not carry the body's voice into the new clip.",
+   "why": "The start text and the house dialogue block say the sample sets timbre and pitch, so a cast picked only by ear from the library is recorded, cleaned and filmed before anyone hears that the intro and the body are two different women.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE pilot I3W3, 2026-12-28: take in Louisa (140 Hz), Audio 2 the body's Wife (177 Hz, 6.6 s, clean): clip at 148 Hz, embedding 0.96 to the take, 0.71 to the sample, 0.70 to the body's Wife; the same sentence in the body reads 0.95 to her. Ranking 1,742 workspace previews gave Sabine four entries of one actress at 0.83 to 0.86 and the Husband one voice at 0.87; a preview reads 0.80 to 0.87 against its own takes."
     }
    ]
   }
