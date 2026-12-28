@@ -397,7 +397,9 @@ Rules live in SKILL.md, not here.
   1 s line lost 0.4), the narrator (clean from the start) by about 0.1; every word came through. A guide cleaned
   this way did not make a better raw HappyWan voice in the first clip with it (L10s, one line of 1.8 s: guide 7.1, raw 6.0,
   finished 7.2; three kitchen clips with voice_iso.py guides: 7.0 to 7.6, raw 6.5 to 6.6, finished 7.6 to 7.9): the gain comes
-  from the chain after Wan. The call clips L08s and L08c (nine lines) will show it on more speech.
+  from the chain after Wan. On more speech it did: the call clips L08s and L08c (nine
+  lines, 2026-12-28, guides cleaned the same way, 7.8 both) gave the best raw HappyWan voices of the ad, 7.0 for Sarah and
+  7.7 for Charlotte against 6.0 to 6.6 in the clips before, and 7.6 and 7.9 finished: clean every guide and sample.
 - `scripts/voice_swap_mix.py` changes the voices inside a cut that is already mixed and approved. `--edl <list.json> <voice
   stem.wav> <out.wav>` for a cut of intercut.py: the new layer comes from the cut's own list, after the list has given the
   old stem back on the old voices (C20_GIFTTAG_EN evening: 75 dB under it), and a gain that had made up for the old voice is

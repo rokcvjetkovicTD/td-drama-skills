@@ -127,6 +127,12 @@ what depends on the model: its call, its limits, how it behaves and what it cost
 - Measured on C20_GIFTTAG_EN L04c (2026-12-23): a 22.4 s take with its pauses cut to 0.2 to 0.45 s (17.7 s, no word touched)
   kept that rhythm on screen: each phrase 0.3 to 0.7 s later than placed, the last word 0.9 s early, five cuts within
   0.05 s of the storyboard, six shots in 24 s. Tighten the take, not the clip, to get a faster scene.
+- Measured on C20_GIFTTAG_EN L08 (two call clips of 26 and 22 s, one speaker each, who listens and reacts in silence between
+  her lines, 2026-12-28): the seven cuts landed within 0.07 s; a clip's first line came on its place (52) or 0.9 s late (53),
+  but every line written after a silent beat came early, by 0.3 to 0.75 s (54, 56, 57, 59, 60) and by 1.7 s where a laugh
+  stood before it (55: laugh written at 5.5 s, seen at 4.05 s; line written at 7.0 s, heard at 5.3 s). The silent beat in
+  front of the line is what gets shorter. Every beat written after a line kept its length: take the reactions of the edit
+  from there, and write a wait before a line about 1 s longer than it is needed. [L601]
 - Measured on C20_OMA_DE S01 (2026-12-24): one continuous two-shot of 18 s with no cut, two speakers who alternate, both
   with a cast-voice sample from the first clip: the four lines came 0.3, 0.3, 0.3 and 0.9 s after their place in Audio
   1 (gaps of 0.6 s in Audio 1), each within 9 percent of its take's length and within 6 percent of its pitch; the last

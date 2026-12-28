@@ -1,5 +1,5 @@
 {
- "next_id": 631,
+ "next_id": 632,
  "lessons": [
   {
    "id": 1,
@@ -7664,7 +7664,7 @@
    "rule": "Do not write 'a bare ring finger' for a divorced or single character: the word ring puts a gold band on the hand in most shots. Write only 'plain bare hands', and check the hands in every clip; a band on a hand raised to the face is painted out in post from the surrounding skin (colour mask inside a hand box, inpaint).",
    "why": "The band reads as a wedding ring on a woman the story says is divorced, and it is largest exactly when she wipes her eyes.",
    "status": "retired",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_EXWIFE"
    ],
@@ -7679,6 +7679,11 @@
      "date": "2026-12-18",
      "ad": "",
      "text": "retired: merged into craft.md 2 (accessories: plain bare hands)"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "test"
     }
    ]
   },
@@ -14959,7 +14964,7 @@
    "rule": "Shoot a dialogue between two or more people as coverage: one speaker per clip (that speaker's lines in scene order, the partner silent or out of frame, plus a few seconds of pure listening), and make the rhythm in the edit with intercut.py; keep two speakers in one clip only when both must be seen talking in the same frame",
    "why": "a second speaker inside a clip starts 2 to 2.5 s after the cut to him and every shot waits for its words, so scenes from two-speaker clips run long and slow; from one-speaker clips each reaction can sit exactly on its hit and a line can run on over the listener's face",
    "status": "confirmed",
-   "seen": 3,
+   "seen": 4,
    "ads": [
     "C20_GIFTTAG_EN",
     "C20_NEIGHBOUR_EN"
@@ -14980,6 +14985,11 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "the kitchen, lines 35 to 51 with a product explanation: 7 new one-speaker or silent clips and 5 approved clips of the friend gave 65 shots in 153 s, mean 2.35 s; every reaction sits on its word"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN call 2026-12-28: two one-speaker clips (Sarah 26 s, Charlotte 22 s, 2.40 USD, both right on the first take) and the two silent-side door clips gave a scene of 46.7 s in 20 shots, mean 2.3 s; the memory of the door cuts into the sentence that tells it, her voice running on over his face"
     }
    ]
   },
@@ -15566,10 +15576,10 @@
   {
    "id": 601,
    "stage": "prompts",
-   "rule": "The first line of a HappyWan clip does not wait for the action written before it: it can start more than a second before its place in Audio 1. Never plan the only copy of a silent reaction in front of a clip's first line; put it after a line, in a row of its own, or into the silent clip.",
+   "rule": "No line of a HappyWan clip waits for the silent beat written before it: the first line can start more than a second before its place in Audio 1, and a line after a pause or a laugh comes 0.3 to 1.7 s early. Never plan the only copy of a silent reaction in front of a line; put it after a line, in a row of its own, or into the silent clip, and write a wait before a line about 1 s longer than the edit needs.",
    "why": "The model starts to speak with the first frames when the row's action and the line belong together, and the look that should come first is spoken over",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -15579,7 +15589,15 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "L07k: line planned at 1.5 s (she looks up from the pouch first) was heard at 0.24 s; in the same batch the first line of L07l came 0.86 s and of L07v 1.4 s late. The puzzled look was taken from the 2.7 s after the line"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "L08c and L08s (call clips, one speaker each, 2026-12-28): six lines written after a silent beat came 0.3 to 0.75 s early, and 'I told you' 1.7 s early, because the laugh written before it (5.5 s) already came at 4.05 s; the waits after the lines kept their length and gave all the reactions of the edit"
     }
+   ],
+   "history": [
+    "The first line of a HappyWan clip does not wait for the action written before it: it can start more than a second before its place in Audio 1. Never plan the only copy of a silent reaction in front of a clip's first line; put it after a line, in a row of its own, or into the silent clip."
    ]
   },
   {
@@ -16239,6 +16257,25 @@
      "date": "2026-12-28",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN ending 2026-12-28: storyboard v1 had the silver cup beside the closed gift box and all three gifts in front of a palm-size box; both found in the free storyboard and the size list, before any still was ordered"
+    }
+   ]
+  },
+  {
+   "id": 631,
+   "stage": "qa",
+   "rule": "A line of one short word ('And?', 'Six.') in a clip that also laughs is checked by hand before the clip goes into the cut: transcribe the second around its planned place alone, look at the mouth there, and correct its row in tmp/<clip>_tv.ass (from then on never subs_tv.py --fresh). A WARN voice track of intercut.py ('sound where no caption speaks') at such a place means a missing caption, not a noise.",
+   "why": "Whisper lays a script word on the nearest voiced sound, and a laugh is voiced: the caption then stands on the laugh, the real word has none, and the speech check still says OK",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN L08c 2026-12-28: 'And?' is spoken at 2.1 to 2.8 s, but captions and speech check had it at 4.03 to 4.59 s, on her laugh (spoken 0.45->0.18 s, 'ok'); the first build of the call showed it as 0.7 s of sound without a caption, +9 dB to the voice"
     }
    ]
   }
