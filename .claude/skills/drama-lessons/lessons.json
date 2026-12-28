@@ -15780,7 +15780,7 @@
    "rule": "On HappyWan a clip speaks in the voice of its take, whatever voice sample is attached: for an intros-only iteration, a returning cast or a second market, first find the voice each character already has (the first maker's voices.json; else rank the workspace's previews against the character's pooled lines by speaker embedding, tools.md) and let the editor cast from those, before any take is recorded. A body's voice sample as Audio 2 does not carry the body's voice into the new clip.",
    "why": "The start text and the house dialogue block say the sample sets timbre and pitch, so a cast picked only by ear from the library is recorded, cleaned and filmed before anyone hears that the intro and the body are two different women.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_DUBAI_DE"
    ],
@@ -15790,6 +15790,11 @@
      "date": "2026-12-28",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE pilot I3W3, 2026-12-28: take in Louisa (140 Hz), Audio 2 the body's Wife (177 Hz, 6.6 s, clean): clip at 148 Hz, embedding 0.96 to the take, 0.71 to the sample, 0.70 to the body's Wife; the same sentence in the body reads 0.95 to her. Ranking 1,742 workspace previews gave Sabine four entries of one actress at 0.83 to 0.86 and the Husband one voice at 0.87; a preview reads 0.80 to 0.87 against its own takes."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE second pilot I3W3_t2, 2026-12-28: the same shot with the take in the workspace voice nearest to the body's Wife (Clara, 165 Hz) and the body's sample again as Audio 2: clip at 170 Hz, embedding 0.95 to the take, 0.82 to the body's Wife (first pilot with another voice: 0.70); the same sentence in the body is 166 Hz. Recasting to the nearest voice moved the clip towards the body, the sample did not."
     }
    ]
   },
