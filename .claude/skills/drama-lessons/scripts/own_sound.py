@@ -13,7 +13,8 @@ usage (from the ad folder; finish_wan.sh runs it at its end):
 A spoken clip: the Demucs no_vocals stem of tmp/iso/<clip>_src.wav (the clip's own sound that voice_iso.py kept; stems in
 tmp/stems, made once), high-passed at 60 Hz and levelled so it keeps the raw clip's balance to the voice (the finished
 voice's loudness minus the raw vocals stem's) + 2 dB (tools.md, Room tone and footsteps, L526); a silent clip +2 dB. The
-video model's steady hiss is taken out of it first (dehiss.py), its events stay.
+video model's steady hiss is taken out of it first (dehiss.py), its events stay. A stem that still carries the voice with its
+room (less than 40 dB under the words and rising 15 dB or more with them) is laid only between the words, with a WARN own.
 It is mixed under out/<clip>_review.mp4, or under clips/<clip>.mp4 when there is no review copy yet. The copy without
 it stays as out/<clip>_review_bedonly.mp4 and a run without --fresh starts from it. clips/<clip>.mp4 stays voice only for the edit.
 The integrated loudness can fall by about 2 LU once steps and chairs are in (the gate lets the louder non-speech blocks
@@ -62,7 +63,26 @@ def main():
     # the model's hiss stays out: the isolation takes it off the voice, this layer brought it back between the lines (dehiss.py)
     import soundfile as sf
     from dehiss import dehiss, read
-    os.makedirs("tmp", exist_ok=True); sf.write(f"tmp/{c}_own.wav", dehiss(read(bg)).astype("float32"), 48000); bg = f"tmp/{c}_own.wav"
+    os.makedirs("tmp", exist_ok=True); own = dehiss(read(bg)).astype("float32")
+    # A voice that the model put into a room (a far speaker in a wide or a two-shot) is split by Demucs into the dry words and
+    # the room; the room stays in this stem, follows every word and comes back as an echo under the clean voice. C20_OMA_DE S41
+    # (2026-12-28, editor: 'glas ... ne zveni naravno in odmeva'): the stem lay 29 dB under the words and rose 39 dB with them,
+    # in the ad's 39 other clips 47 to 72 dB under. Such a stem is laid only between the words: steps and rustling stay.
+    vf = f"tmp/{c}_close.wav" if os.path.exists(f"tmp/{c}_close.wav") else f"clips/{c}.mp4"
+    if not raw and os.path.exists(vf):
+        import numpy as np
+        v = read(vf).mean(1); o1 = own.mean(1) if own.ndim == 2 else own; n = min(len(v), len(o1)); h = 960      # 20 ms at 48 kHz
+        lev = lambda x: 10 * np.log10((x[:(n // h) * h].astype(float).reshape(-1, h) ** 2).mean(1) + 1e-12)
+        ev, eo = lev(v[:n]), lev(o1[:n]); loud = np.percentile(ev, 92); sp, pa = ev > loud - 18, ev < loud - 40
+        if sp.sum() >= 10 and pa.sum() >= 5:
+            inw, rise = float(eo[sp].mean() - ev[sp].mean() + gain), float(eo[sp].mean() - eo[pa].mean())
+            if inw > -40 and rise >= 15:
+                talk = np.convolve((ev > loud - 30).astype(float), np.ones(7), "same") > 0      # the words, 60 ms wider on each side
+                g = np.repeat(1.0 - talk.astype(float), h); g = np.convolve(g, np.ones(1920) / 1920, "same")   # 40 ms fades
+                own[:len(g)] *= (g[:, None] if own.ndim == 2 else g).astype("float32")
+                print(f"WARN own     {c}: the clip's own sound carried the voice with its room, {inw:.0f} dB under the words and rising {rise:.0f} dB "
+                      f"with them: an echo under the clean voice. It is laid only between the words now (own_sound.py)")
+    sf.write(f"tmp/{c}_own.wav", own, 48000); bg = f"tmp/{c}_own.wav"
     rev, keep = f"out/{c}_review.mp4", f"out/{c}_review_bedonly.mp4"
     os.makedirs("out", exist_ok=True)
     if "--fresh" in a or not os.path.exists(keep):     # --fresh: finish_wan.sh has just made a new copy without it

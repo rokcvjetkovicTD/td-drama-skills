@@ -1,5 +1,5 @@
 {
- "next_id": 653,
+ "next_id": 655,
  "lessons": [
   {
    "id": 1,
@@ -7153,11 +7153,12 @@
    "rule": "The after sheet is an exaggerated beauty, a 10 out of 10 baddie for her age, in face and body, and still clearly the same person. Recipe that gave it on the first take: the layout image plus only a tight face crop of the before sheet, a fresh prompt that says 'an exaggerated, head-turning beauty, a ten out of ten glamorous bombshell for a woman in her forties, model-like, looking about 36, clearly the same person as in the second image'; face: sharply defined snatched jawline, high full cheekbones, luminous skin, long lashes and a soft smoky eye, full lips in a deep colour, full evening glam; hair: thick glossy salon blow-dry with big Hollywood waves over one shoulder, the same colour as before; body: 'a strikingly feminine, sculpted hourglass figure: a full bust, a small tightly defined waist, round shapely hips', standing tall, one hip slightly out; a figure-hugging dress in a rich warm colour with a flattering wrap V neckline, heels, a confident knowing smile in the large portrait; 'a healthy luminous glow' replaces the template's matte complexion. The example prompt and picture are reference/after_sheet_example.txt and assets/after_benchmark.jpg. Name the Meta body-focus risk in report.md; in clips the change still shows in MS and MCU only.",
    "why": "A slim but plain after figure reads as weight loss only; the editor wants a striking transformation in face and body.",
    "status": "retired",
-   "seen": 3,
+   "seen": 4,
    "ads": [
     "C20_TRAKTOR_DE",
     "C20_NAN_EN",
-    "C20_GIFTTAG_EN"
+    "C20_GIFTTAG_EN",
+    "C20_DANCE_EN"
    ],
    "created": "2026-12-14",
    "evidence": [
@@ -7185,6 +7186,11 @@
      "date": "2026-12-18",
      "ad": "",
      "text": "retired: merged: already said in craft.md 2 'After recipe' (cites L276), R6 and R7"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN (2026-12-28): the editor refused the finished ad's own after sheet ('V afterju mora imeti veliko lepsi obraz, 10/10 baddie, ampak mora ostati prepoznavna kot ista Sarah'). Two sheets made by this recipe on the first take, 0.051 USD each (the team's 16:9 layout + a tight face crop of the before sheet, the example's wording with her eye and hair colour and the body's red dress in words): A with the example's soft smoky eye came out clean; B with a bolder make-up and gaze ('a sharp winged black eyeliner', 'a sculpted bronzed contour', 'bold and fierce') put the heavy before face into three of the fifteen small portraits and a soft stomach into one side view. At rest both faces keep her proportions: 2.3 and 2.5 percent from the before over seven eye, nose and mouth distances (mediapipe landmarks, outer eye corners as the unit), the old after 1.2, the ad's other women 7 to 9. Look at all fifteen portraits and all four standing views before a sheet is shown."
     }
    ],
    "history": [
@@ -15900,7 +15906,7 @@
    "rule": "Every ad starts on the voice chain \"restore\" (voice_restore.py, the editor's default since 2026-12-28) and is finished with it from the first clip. Only the editor's ear changes it, for one ad: at the pilot the editor gets one listening file with the same five lines (one per main voice), each as A restore, B clean (clean_voice.py) and C tv, on the same bed and each voice at -16 LUFS, with the letter burned into the picture. Another choice goes into plan.json \"voice_chain\", and every clip is finished with it, also those made before (free: the isolation is cached by the clip's sound).",
    "why": "The treatment decides how every voice of the ad sounds, the meters are split between the chains, and a chain chosen late means every clip is finished twice",
    "status": "confirmed",
-   "seen": 3,
+   "seen": 4,
    "ads": [
     "C20_OMA_DE",
     "C20_NEIGHBOUR_EN",
@@ -15922,6 +15928,11 @@
      "date": "2026-12-28",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-28: asked whether voice B (restore) holds for the whole ad and as the default for all our dramas, the editor answered 'Potrdi glas B'. On the same day the ear took clean on C20_OMA_DE and restore on C20_NEIGHBOUR_EN, so the default is only the start"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE 2026-12-28: the ad runs on clean (the editor's pick at the pilot). When he called the dressmaker's voice in S41 unnatural and echoing, the echo was the own-sound layer (tools.md, own_sound.py); offered the same clip as B clean and C restored, both without that layer, he took C. Her voice is in one clip only, so the ad keeps clean and plan.json voice_chain_exceptions names the clip"
     }
    ],
    "history": [
@@ -16760,6 +16771,44 @@
   },
   {
    "id": 651,
+   "stage": "characters",
+   "rule": "On an iteration of a finished ad (new intros for a body that stays), hold every inherited sheet against our own rules before a clip uses it, the after sheet first: lay it beside assets/after_benchmark.jpg and beside the before, and ask whether it is a 10 out of 10 for her age (R6). A sheet that is 'the finished ad's own, copied unchanged' has passed nobody's check here. Show the editor before, mid and after side by side at stage 2, say where the inherited after falls short, what a new one costs and what a new face does to the match with the body's ending.",
+   "why": "The inherited sheets looked settled because a finished ad was made from them, so stage 2 only copied them; the after look is the money shot of a transformation ad and the first thing the editor judges.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DANCE_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN (2026-12-28): the finished ad's after sheet of Sarah (pleasant, plain) went into two clips of intro 3 and into a finished candidate before the editor looked at it: 'Sarahin after ni sprejemljiv, before in mid sta okej. V afterju mora imeti veliko lepsi obraz, 10/10 baddie, ampak mora ostati prepoznavna kot ista Sarah.' The two after clips (0.55 USD) and the candidate are made again."
+    }
+   ]
+  },
+  {
+   "id": 652,
+   "stage": "voices",
+   "rule": "An ad started with takes is not kept on them by default: before its next paid batch, let the editor hear a guide track beside the finished sound of a clip made from it and of the same clip made without a take, and offer the switch to speech from the prompt (the lines in the rows, the ad's own voice samples as the only audio). A guide track that goes to the editor says on its face that it is the model's template and that the audience never hears it.",
+   "why": "The editor judges the sound he is sent: dry takes on digital silence read as the ad's sound, and the model does copy a take's voice and delivery (L612), so an editor who dislikes the takes gets clips that sound like them.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-28: the guide tracks of batch R1 went out with the price, unlabelled as a template. Editor: 'zvog v zgornjem clipu je zelo slab, ali je to namenjeno za v produkcijo?'. After a comparison (guide, the finished clip made from it, the same clip made without a take, the live video) and the figures (voice_score PQ: guide tracks 7.4 to 8.1, finished clips with takes 7.6 to 7.9, the finished clip without a take 8.1, the live video's own lines in its mix 5.8 to 7.4) the editor chose 'Prepiši brez predlog'. R14's sentence 'an ad already made with takes keeps them to its end' was written the same day by another session; here the editor moved the ad off its takes as soon as he was asked (the reading of his first remark as a dislike of the takes' sound is mine; he did not say which part sounded bad)."
+    }
+   ]
+  },
+  {
+   "id": 653,
    "stage": "edit",
    "rule": "What a person does with her voice beside the words (a sob, a gasp, a sigh, a laugh, the breath before a line) was made by HappyWan together with the face and goes into the cut with the picture: a shot without words gets \"breath\": [[from, to]] in intercut.py's list, never only \"voice\": null. intercut.py names every one that is left out (WARN person); run breaths.py on older lists.",
    "why": "The own-sound layer is the stem without the voice and the voice layer holds only the words, so a sob falls between the two: the viewer sees a mouth open wide and hears nothing.",
@@ -16778,7 +16827,7 @@
    ]
   },
   {
-   "id": 652,
+   "id": 654,
    "stage": "edit",
    "rule": "The theme waits for the person: when a wordless moment holds a sob, a gasp or a sigh, the music stays at its level under words until that sound is over and rises on the next cut or chord, so it answers her instead of covering her.",
    "why": "A swell set for every gap between the words starts on the sob it should answer and masks its second half.",
