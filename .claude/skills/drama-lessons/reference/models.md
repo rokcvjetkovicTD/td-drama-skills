@@ -178,6 +178,15 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   'pauses briefly' came out at 0.5 to 0.9 s. With 1.2 to 2.8 s planned after the line no word reached the end of its
   clip. 'Firm and warm' gave the man 97 Hz (sample 108); the younger woman ran 182 and 187 Hz on her spoken lines and
   283 Hz on the line she laughs through (sample 204). None of the five was refused, the two insult lines included.
+- Four clips made without Audio 1 in one wave (C20_DUBAI_DE R1, 2026-12-28; each line quoted once in its row at 'At mm.ss' with the delivery
+  right before the quote, 'about two and a half words a second' in DIALOGUE, the speaker's sample from the finished ad as the only audio): every
+  first line began from 0.06 s before to 0.8 s after its written time; a second line after a written listening pause began 2.1 s late (written
+  4.6, spoken 6.7 s; the tail shrank to 0.9 s), so give a clip with a second line a second more and write that line earlier; the pace was 2.8 to
+  4.1 words a second, the shortest line the fastest, never the 2.5 asked for; one word ending was swallowed ('weinen' heard as 'Wein' by three
+  recognisers, its nasal 0.10 s against 0.16 s in a clean reading); 'says through his teeth, cold and cutting' gave a hissed voice a fifth under
+  the man's sample (about 89 Hz against 106, HNR 3.9 dB). Against the pooled lines of the same speaker in the finished ad the voices read 0.79 to
+  0.85 (clips of the same speakers made with takes 0.75 to 0.83; that speaker's own lines 0.90, the other woman 0.82). Two clips of one speaker
+  from the same sample read 0.85 to each other but 0.70 to 0.75 to her clip made with a take: one route per character in an ad.
 - The same clip made both ways (test T19, C20_DUBAI_DE I3W2, 9 s, one speaker, two short lines, 2026-12-28): with the take as Audio 1 and the
   body's voice sample as Audio 2 the lines began 0.3 and 1.6 s late and ran x0.95 and x0.85 of the take; with the lines only in the prompt (cue lines
   with times, the rows without the words) and the sample as the only audio they began 2.1 and 2.4 s late and ran x0.75 and x0.46 (four words in 0.6 s),
@@ -248,6 +257,19 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   the outfit and AVOID lines ("a big round belly at the waist", "a bare belly"). So these words did not refuse a
   HappyWan job; the Meta rules on what the picture may show stay as they are (product_and_policy.md 4).
 
+- A turn under a partner's arm takes the camera with it: the frame arcs round the pair although the setup line says
+  locked off (C20_DANCE_EN: 133 px in 3 s in a wide, 312 px in 6 s in a medium two-shot; float_check.py), and after the
+  turn it keeps swaying with the dancers (2.5 px of jitter). The finished ad's own dance shots, made by a colleague on
+  the same model, do the same (105 to 260 px, 1.7 to 4.2 px). Plan a dance turn as a moving shot and smooth only the
+  held part after it (steady_shots.py, the move kept), or keep the turn out of a shot that must hold.
+- A frame of the clip before, passed as an @image for the look, carries that clip's inventions on: a ring the model
+  put on her hand in the dance clip came back in the push-in made with its frame (C20_DANCE_EN S04a and S04d take 2).
+  Look at the frame for such details before it is passed, and name the state in CHARACTERS ('plain bare hands').
+- A glowing after in a close shot: 'a slow, radiant, knowing smile that opens into a soft laugh, her head stays level
+  and her lips part only a little' gave a closed-lip smile, then a natural laugh with the head level; 'she laughs out of
+  pure joy' had given a wide-open mouth with the head thrown back, which no face survives (C20_DANCE_EN S04d).
+- The team's 16:9 sheet (2560x1440, sent 1920 wide) works as @image1 beside 9:16 sheets of the other characters: the
+  face of its large portrait, make-up and hair included, came back in both clips on the first take.
 ### Sound
 - With sound on, it makes the sound of what is in the picture, on the frame: the room, steps, a chair pushed back,
   someone sitting down, paper torn, a pour, a scoop and a stir. That sound comes first: voice isolation keeps only the

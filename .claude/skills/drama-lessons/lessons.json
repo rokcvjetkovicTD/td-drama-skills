@@ -1,5 +1,5 @@
 {
- "next_id": 659,
+ "next_id": 660,
  "lessons": [
   {
    "id": 1,
@@ -16514,10 +16514,10 @@
   {
    "id": 631,
    "stage": "scenes",
-   "rule": "Close shots and camera moves are rationed in every scene: a close single, a tighter size or a move only on the moments that carry the emphasis (the insert of the key prop, the line of the turn, the face the hit lands on), usually two or three in a scene; every other line is planned in a wider frame (a two-shot or a wide with the listener in it, lips closed), so the cut has something wide to return to. Coverage by one speaker per clip (L574) does not mean one single per line: before the price, count the scene's shots by size (face_height.py: face height in percent of the frame; in 9:16 a single starts at about 20) and give the lines that only carry the story a wider speaking shot; no wordless extra close shot the brief does not name. After every clip measure the float (float_check.py, which scene_check.py clip runs; float_check.py --edl on a cut whose clips skipped finish_wan.sh) and lock it with the steady_shots.py line it prints before the cut.",
+   "rule": "Close shots and camera moves are rationed in every scene: a close single, a tighter size or a move only on the moments that carry the emphasis (the insert of the key prop, the line of the turn, the face the hit lands on), usually two or three in a scene, and the lead's after look is always one of them (her reveal plays in a medium shot or closer with her face to the camera, craft.md 2: a wide makes the money shot small); every other line is planned in a wider frame (a two-shot or a wide with the listener in it, lips closed), so the cut has something wide to return to. Coverage by one speaker per clip (L574) does not mean one single per line: before the price, count the scene's shots by size (face_height.py: face height in percent of the frame; in 9:16 a single starts at about 20) and give the lines that only carry the story a wider speaking shot; no wordless extra close shot the brief does not name. After every clip measure the float (float_check.py, which scene_check.py clip runs; float_check.py --edl on a cut whose clips skipped finish_wan.sh) and lock it with the steady_shots.py line it prints before the cut.",
    "why": "Too many close shots and moves take the effect from the ones that matter, and once every line exists only as a single the edit can trim but never widen.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_DANCE_EN",
     "C20_OMA_DE"
@@ -16533,10 +16533,16 @@
      "date": "2026-12-28",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE 2026-12-28, the bridal suite (five lines): planned with six close singles, one per line and one wordless; re-planned before the first paid clip to three (the line of the turn, the mother seeing the bride, the tear peak). The dressmaker's line went into a two-shot with the listener (kneeling speaker, standing listener), the bridesmaid's question into a medium shot over the listener's shoulder; both came right on the first take and the cut has wide frames to return to. Cost of the rule: the two-shot of a standing and a kneeling woman put the standing listener's eyes at 18 percent of the frame, above the 1:1 crop: a two-shot needs its own HEADROOM line for BOTH heads (between the upper and the lower quarter of the frame) and a framing reference"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN intro 3 (2026-12-28): planned by this lesson, the after reveal went into a medium wide (Sarah small, head to toe) and the brief's push-in; the editor: 'rezultat ni dovolj stunning', then refused the after sheet too. Made again as a medium two-shot with her face to the camera from 0.75 s (S04a take 2) on a new after sheet."
     }
    ],
    "history": [
-    "Close shots and camera moves are rationed in every scene: a close single, a tighter size or a move only on the moments that carry the emphasis (the insert of the key prop, the line of the turn, the face the hit lands on), usually two or three in a scene; every other line is planned in a wider frame (a two-shot or a wide with the listener in it, lips closed), so the cut has something wide to return to. Coverage by one speaker per clip (L574) does not mean one single per line: before the price, count the scene's shots by size (face_height.py: face height in percent of the frame; in 9:16 a single starts at about 20) and give the lines that only carry the story a wider speaking shot; no wordless extra close shot the brief does not name. After every clip measure the float (shake_check.py) and lock it (steady_shots.py) before the cut."
+    "Close shots and camera moves are rationed in every scene: a close single, a tighter size or a move only on the moments that carry the emphasis (the insert of the key prop, the line of the turn, the face the hit lands on), usually two or three in a scene; every other line is planned in a wider frame (a two-shot or a wide with the listener in it, lips closed), so the cut has something wide to return to. Coverage by one speaker per clip (L574) does not mean one single per line: before the price, count the scene's shots by size (face_height.py: face height in percent of the frame; in 9:16 a single starts at about 20) and give the lines that only carry the story a wider speaking shot; no wordless extra close shot the brief does not name. After every clip measure the float (shake_check.py) and lock it (steady_shots.py) before the cut.",
+    "Close shots and camera moves are rationed in every scene: a close single, a tighter size or a move only on the moments that carry the emphasis (the insert of the key prop, the line of the turn, the face the hit lands on), usually two or three in a scene; every other line is planned in a wider frame (a two-shot or a wide with the listener in it, lips closed), so the cut has something wide to return to. Coverage by one speaker per clip (L574) does not mean one single per line: before the price, count the scene's shots by size (face_height.py: face height in percent of the frame; in 9:16 a single starts at about 20) and give the lines that only carry the story a wider speaking shot; no wordless extra close shot the brief does not name. After every clip measure the float (float_check.py, which scene_check.py clip runs; float_check.py --edl on a cut whose clips skipped finish_wan.sh) and lock it with the steady_shots.py line it prints before the cut."
    ]
   },
   {
@@ -17110,6 +17116,25 @@
      "date": "2026-12-28",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-28, editor: 'Pri 6:22 ne izgovori 8 weeks do konca'. Charlotte's 'Call me in 8 weeks' was laid to 15.20 of the clip, her s ran to 15.31: gone since the first rhythm preview and through five versions. A scan of all 134 ranges found one more, 'look like this' (30 ms). Range to 15.36, the ks lifted 9 dB: 14 dB under its vowel, Sarah's own 'weeks' 8."
+    }
+   ]
+  },
+  {
+   "id": 659,
+   "stage": "qa",
+   "rule": "After every voice restoration, hold the finished voice against the clip's raw sound over time, not only its words: a stretch where the finished voice is loud and the raw sound is quiet is sound the restoration invented (voice_restore.py prints INVENTED), and it is silenced with --mute before anyone hears the clip. The longer a clip's silent face after a short line, the more likely it is.",
+   "why": "The restoration model is generative: it brings a coded voice back to studio quality, and it can also turn the room of a silent stretch into hiss or whisper at the level of the words; the speech check hears no word in it and the quality meter counts it as speech, so nothing flags it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE I1WN, 2026-12-28 (voice chain restore): a 1.2 s line, then 7 s of a silent face. The restored voice held unvoiced pulses at speech level from 3.0 to 5.5 s and 7.2 to 7.9 s where the raw sound has only its room (25 dB under the words); SPEECH OK, voice_score.py 5.8 s of speech, dead air 38 percent in place of 76. Found by printing both sounds' loudness per quarter second before the comparison went to the editor; muted, finished again (dead air 76 percent, CPPS 5.5 to 7.7). The three other clips of the wave had none. voice_restore.py now names such stretches."
     }
    ]
   }

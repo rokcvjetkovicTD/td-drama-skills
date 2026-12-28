@@ -186,6 +186,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/review_seq.py` | A review sequence of finished clips in exact sync, with each clip's own sound and one continuous room bed. |
 | `scripts/ring_out.py` | Paint a small ring out of a hand in a held shot, without a new generation: in every frame the ring is found afresh near |
 | `scripts/roughcut.py` | Rough cut for the editor's review, in one step (run from the ad folder): |
+| `scripts/same_face.py` | Is the after still her? The proportions of a face that weight, make-up and hair do not move, each picture against the first. |
 | `scripts/scene_check.py` | The scene check (standing steps 6, 7 and 8): the same three looks at every scene, before and after it is paid. |
 | `scripts/set_map.py` | A top-down map of a Blender set for the editor: the furniture in its colours, the people with their names, the walks as |
 | `scripts/shake_check.py` | Camera steadiness per shot: is a clip shot like the others of the drama (locked-off) or does the frame shake? |

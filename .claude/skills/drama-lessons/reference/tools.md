@@ -367,6 +367,12 @@ Rules live in SKILL.md, not here.
 - face_compare.py <out.jpg> "label|clip|second" ... lays one person's face from several clips side by side at the same
   face size, neck and shoulders included, and prints skin tone and light. Run it on every pilot against the approved
   scene of the same evening, and send the picture with the pilot [L589] [L590]
+- `scripts/same_face.py <before portrait> <picture>...` (a crop as `file@x0,y0,x1,y1`): is the after still her? Seven
+  distances between eyes, nose and mouth over the distance of the outer eye corners, each picture against the first,
+  in percent. Only for faces that look at the camera with a closed, unsmiling mouth; a smiling or turned face is marked
+  not comparable (the same sheet: 3.2 on its neutral portrait, 5.3 on its smiling one; her own clips at a
+  three-quarter turn: 10 to 20). C20_DANCE_EN: the new after 2.5 to 3.2, the plain old after 1.2, the ad's other women
+  7.1 to 9.7. Show the number to the editor beside the pictures (R6: 'clearly the same person').
 
 ## Voice tone across clips: voice_balance.py and EQ
 - Measure a HappyWan voice's tone on vowel frames with voice_balance.py against the clips the editor approved: on all
@@ -397,6 +403,13 @@ Rules live in SKILL.md, not here.
   raw/<id>_t<k>_smooth.mp4, else raw/<id>_t<k>.mp4. In a cloud session with torch 2.16 it stopped at "module 'torch.jit'
   has no attribute 'load'": the loader is taken from torch.jit._serialization when the short name is gone (C20_OMA_DE,
   2026-12-25).
+  INVENTED (2026-12-28): the restoration can also make sound where the clip has none. C20_DUBAI_DE I1WN (a 1.2 s line, then 7 s of a silent face):
+  the restored voice held pulses of unvoiced hiss at the level of the words from 3.0 to 5.5 s and at 7.2 to 7.9 s, where the raw sound has only its
+  room 25 dB under the words; the speech check passed (no word), voice_score.py read it as 5.8 s of speech in a clip with 1.2 s, and the review copy
+  carried it. The script now prints INVENTED with the stretch (restored voice within 18 dB of its loudest words, raw sound 14 dB or more under it,
+  0.15 s or longer); silence it with `--mute a-b a-b` (every stretch after ONE --mute: a second --mute replaces the first), then finish the clip
+  again. The pulses differ from run to run, so mute the whole silent stretch, clear of the words beside it. A quick hand check on any finished clip:
+  the share of 'dead air' in finish_wan.sh's report against the silent seconds the clip should have (I1WN: 38 percent in place of 76).
   It cleans ElevenLabs takes too, free, before they become Audio 1 or a voice-over (R16): all lines of one speaker in one
   file with 0.6 s of silence between them, the untouched takes as the guide, then cut apart again. C20_GIFTTAG_EN, 18 lines
   on voice_score.py's scale: the two actresses rose from a middle value of 6.7 to 7.35 (eight of nine lines better, a
@@ -951,6 +964,11 @@ Rules live in SKILL.md, not here.
   neighbours, level each to the same rms, loop them in random order with 60 ms crossfades to about 30 s at -54 dBFS rms,
   then set it as plan.json "sound" bed (C20 L03: sfx/L03_room_from_clips.wav from S20, a review sequence of seven clips
   at 0 percent dead air) [L526]
+- voice_restore.py after a line, in a shot where the person walks off: the restoration read her steps as a phrase, lifted them
+  14 dB and gave them a voice-like sound (C20_OMA_DE S47: voice_swap.py printed BACK 6.16-6.85 (-67>-3); in the raw those
+  seconds were unvoiced, 29 dB under the line; a recogniser read a whole sentence into the restored version). Every BACK
+  outside the lines is read against the raw: unvoiced and quiet there means steps or cloth, so --mute the span and let
+  own_sound.py bring the steps. A LOST sound of the person (a sigh at the end) comes back with --keep a-b@0 (L653).
 - own_sound.py and a voice that 'echoes' (editor, C20_OMA_DE S41, 2026-12-28: 'ne zveni naravno in odmeva'): the model had put the
   speaker into the room (a far speaker in a wide and a two-shot); Demucs kept the dry words as vocals and left the room in
   no_vocals, and that stem went back under the clean voice 29 dB under the words, rising 39 dB with them (the ad's 39 other

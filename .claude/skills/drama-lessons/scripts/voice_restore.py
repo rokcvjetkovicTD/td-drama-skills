@@ -25,7 +25,8 @@ steps of someone walking off) goes with the noise: LOST and voice_swap.py name i
         finished mix with voice_swap_mix.py
 --finish     what finish_wan.sh needs: also tmp/iso/<clip>_src.wav (the raw sound), tmp/iso/<clip>_voice.wav (this voice, for the
              lip and speech checks) and raw/<clip>_clean.mp4 (the picture with this voice)
---mute a-b   seconds to silence: a doubled word, a syllable or a sound the model invented (20 ms fades); kept in
+--mute a-b [a-b ...]  seconds to silence: a doubled word, a syllable or a sound the model invented (20 ms fades; the line INVENTED names the
+             stretches where the restored voice is loud and the raw sound is not; all stretches after ONE --mute); kept in
              tmp/iso/<clip>_mutes.json for the next run on the same raw sound. What voice_iso.py muted stays muted too
 --bright 3   this voice at least 3 dB clearer than that limit (its partner in the scene is clearer); kept for the next run
 --keep a-b@dB  a sound of the story that is no voice, laid back in without its hiss (as plan.json "voice_keep")
@@ -198,6 +199,12 @@ def one(c, M, raw=None, guide=None, out=None, mute=(), rawat=(), finish=False, b
     A, B = env(load(raw, 16000)), env(load(out, 16000)); n = min(len(A), len(B)); sv = f"tmp/stems/htdemucs/{c}_src/vocals.wav"; V = env(load(sv, 16000))[:n] if os.path.exists(sv) else np.where(voiced(load(raw, 16000, "highpass=f=90"))[:n], A[:n], -99); gone = np.zeros(n + 1, bool)
     for a, b in mute: gone[int(a * 100):int(b * 100) + 1] = True
     for i, j in spans((V > -24) & (B[:len(V)] < V - 12) & ~gone[:len(V)], 8): print(f"LOST {c} {i / 100:.2f}-{j / 100:.2f} s: a sound of the person at {V[i:j].max():.0f} dB is {B[i:j].max():.0f} dB in the restored voice: listen there" + ("" if os.path.exists(sv) else " (against the raw sound with its room: a squeak or a ringing object is no loss)"))
+    # the other way round: the model can turn the room of a silent stretch into a loud hiss or whisper (C20_DUBAI_DE I1WN, 2026-12-28: 2.4 s at speech level after a 1.2 s line)
+    inv = []
+    for i, j in spans((B[:n] > -18) & (A[:n] < B[:n] - 14) & ~gone[:n], 15):          # pulses of one stretch are named together (gaps under 0.8 s)
+        if inv and i - inv[-1][1] < 80: inv[-1][1] = j
+        else: inv.append([i, j])
+    for i, j in inv: print(f"INVENTED {c} {i / 100:.2f}-{j / 100:.2f} s: the restored voice is at {B[i:j].max():.0f} dB (0 = its loudest words) where the raw sound is at {A[i:j].max():.0f} dB: a hiss or a whisper that is not in the clip; listen there, then --mute {max(0, i / 100 - .1):.2f}-{j / 100 + .1:.2f} (clear of the words beside it)")
     k = [float(np.dot(np.clip(A[20:n - 20], -40, 0) + 40, np.clip(np.roll(B[:n], -q)[20:n - 20], -40, 0) + 40)) for q in range(-8, 9)]; q = int(np.argmax(k)) - 8
     if abs(q) > 1: print(f"LAG {c} {q * 10:+d} ms against the raw sound: check the lips")
     json.dump({"sig": sig, "mute": mute, "bright": bright, "restored": True}, open(mf, "w"))

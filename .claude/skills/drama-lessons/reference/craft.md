@@ -94,6 +94,10 @@ with few buyers means check the hold; record the change and the new number as a 
   ("an exaggerated, head-turning beauty, a ten out of ten glamorous bombshell for a woman in her forties", full evening
   glam, big Hollywood waves, "a strikingly feminine, sculpted hourglass figure", a figure-hugging wrap dress in a rich
   warm colour, a confident knowing smile) and change only the person, the hair colour and the outfit of the story.
+  Before the sheet is shown: look at all fifteen small portraits and all four standing views enlarged (a bolder make-up
+  wording put the heavy before face into three portraits and a soft stomach into one side view, C20_DANCE_EN; both
+  repaired free with copies and a mirrored view of the same sheet, R13), lay it beside the rivals' sheets, and measure
+  it against the before with same_face.py on a neutral front portrait. An inherited after sheet gets the same look.
 - **Overweight, never pregnant** (editor, L92): weight over the whole body (fuller face, soft double chin, thick neck,
   full upper arms, broad soft back, wide hips, love handles). The stomach is soft and wide, fullest low below the
   navel, sagging over the waistband, wider from the front than it sticks out from the side. Never "round", "firm",
