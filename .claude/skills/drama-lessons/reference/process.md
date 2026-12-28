@@ -318,10 +318,11 @@ drives the editor's open Blender and is only for adjusting a built set live and 
 ### Voice chain (R45)
 - One chain per ad, chosen by ear on the pilot with the listening ladder (take, raw clip, isolated, finished; L453) and
   written in plan.json "voice_chain": the clip's own generated voice (HappyWan re-performs the take; the take is the
-  guide and is never laid over the mouths), made clean by ONE of these: scripts/voice_restore.py ("restore": the editor's
-  choice by ear for the whole of C20_NEIGHBOUR_EN, 2026-12-28, 'Glasovi B'; put it first in the ladder of a new ad); or
-  voice isolation and then the team's TV dialogue treatment ("tv"), scripts/close_mic.py ("close", 2026-12-17) or
-  scripts/clean_voice.py ("clean", 2026-12-24: a noise model, the tone of the clip's own studio take, light levelling).
+  guide and is never laid over the mouths), made clean by ONE of these: voice isolation and then the team's TV dialogue
+  treatment ("tv") or scripts/close_mic.py ("close", 2026-12-17) or scripts/clean_voice.py ("clean", 2026-12-24: a noise
+  model, the tone of the clip's own studio take, light levelling); or scripts/voice_restore.py from the raw clip ("restore").
+  The ear decides anew for every ad (L611): on 2026-12-28 it took "clean" on C20_OMA_DE (over tv and restore) and "restore"
+  on C20_NEIGHBOUR_EN (over clean, 'Glasovi B'), each for the whole ad.
 - Hiss between the words has three doors, and all three stood open when the editor heard "static, as if badly recorded"
   (C20_NEIGHBOUR_EN L04, 2026-12-24): (1) the voice: the isolation left the video model's hiss 27 to 35 dB under the
   speech in 5 of 12 clips and the compressor of close_mic.py lifted it; (2) the clip's own sound: the no_vocals stem
@@ -345,8 +346,10 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   pitch differs by 13 to 23 cents (48 on a clip with 1 s of speech). A 1.8:1 compressor in "clean" made no difference (7.72
   against 7.73); the harm L604 describes is close_mic.py's 3:1. The editor heard both and took "restore".
   The meters are split, so none of them chooses: against the takes the shimmer of "clean" is 0.5 points higher and of
-  "restore" 1.9 (22 lines, speech_natural.py), HNR 0.4 and 0.7 dB lower, and one restored line was flagged ROUGH. Two
-  chains go to the editor in one listening file (the same five lines, A then B); the ear picks one for the whole ad.
+  "restore" 1.9 (22 lines, speech_natural.py), HNR 0.4 and 0.7 dB lower, and one restored line was flagged ROUGH.
+  C20_OMA_DE, three ways (A tv, B clean, C restore; Maria, Thomas, Sabine, Jonas, Claudia, 2026-12-25): PQ 7.00 / 7.38 /
+  7.68 (isolated 7.28, guide 7.83); the editor's ear took B, clean. Send the chains in one listening file (the same five
+  lines each) at the pilot, so no clip is finished twice (L611).
 - The scene's bed (room tone or the place's ambience, then foley) is laid after the treatment, clean and never
   amplified, at the levels below: a bed mixed in before the compressor pumps up into hiss (L351), and a clip without
   one is dead air and reads as a dub (L453). No clip is reviewed dry: finish_wan.sh takes the bed from plan.json

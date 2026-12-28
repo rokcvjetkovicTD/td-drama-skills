@@ -98,6 +98,12 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   did not help (S10 line 39 still started 1.1 s late). Untested: put a short hit line first in its clip.
   The editor heard both rushed lines (x0.59, x0.66) on the finished chain and kept them (2026-12-21).
 - Spoken lines stayed within 4 to 9 percent of the take's pitch. [L284, L365, L303]
+- The voice of a clip is the voice of its take, also when Audio 2 is a clean sample of another voice and the house dialogue block says
+  'Audio 1 sets only words, timing, rhythm and emotion, not voice identity' and 'Audio 2 is <Name>'s voice only. Match timbre, pitch, age
+  and texture'. Measured on C20_DUBAI_DE I3W3 (2026-12-28, one speaker, 12 s): the take in one library voice at 140 Hz, the sample 6.6 s of the
+  live body's voice at 177 Hz; the clip spoke at 148 Hz, and its speaker embedding read 0.96 against the take and 0.71 against the sample
+  (the same voice reads 0.9 and more, two different women about 0.7). A sample does not move a clip to another voice: record the take in
+  the voice the clip must have.
 
 ### Timing
 - Cuts land on the storyboard's row times, within about 0.1 s. Speech does not: lines start 0 to about 3 s later than
@@ -135,6 +141,12 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   late, pauses came out at about 0.8 s and tempo stayed within x0.96 to x1.11 of the takes.
 - A pause inside a line grows by about 1.2 s (0.7 s in Audio 1 came out as 1.5 to 2.5 s): cut it to about 0.7 s in
   Audio 1 when about 2 s is wanted on screen. [L424]
+- Without Audio 1, the lines only in the prompt and voice samples as the only audio (L610): measured on another
+  editor's finished ad (UK2.5 S2, three clips of 13 to 19 s, Whisper word times; C20_DANCE_EN 2026-12-28), a line began
+  0.6 to 1.1 s after the start of its row (1.9 s where the row lists actions before the line), ran at 3.5 to 4.7 words a
+  second in prompts that asked for a fast cut, and ended from 0.3 s before to 0.3 s after the end of its row: rows of
+  2 to 3.4 s for 4 to 10 words were overrun. The woman with a voice sample ran 180 to 239 Hz across her lines; the man,
+  described in words only, 108 to 161 Hz. Plan a row as 1 s, the line at about 3 words a second, then 1 s.
 - A row with no face in frame (an insert) absorbs the drift. A reaction row squeezed into a 0.7 s gap is overrun by the
   next line; 1.5 to 2.2 s of silence after the hit lines in Audio 1 gave every hit its row (R21). [L284, L328]
 - Room after a line: rows with 0.6 s and with 1 s after each line lost no word to a cut. After a clip's last line plan

@@ -138,9 +138,13 @@ flags, rows = [], []
 for n in range(clip["first"], clip["last"] + 1):
     ln = lines[str(n)]; name = ln["name"]; male = ln.get("label", "").upper().startswith("MAN")
     take = f"takes/lines/{n:03d}_{name}.wav"; text = ln["text"]; part = ""
-    if n in PARTS and norm(" ".join(e["text"] for e in PARTS[n])) != norm(text):
-        # only some sentences of the line are in this clip: their words, and their own files joined 0.3 s apart
-        text = " ".join(e["text"] for e in PARTS[n]); take = f"tmp/natural_{cid}_{n:03d}.wav"; part = "  (the part of the line in this clip)"
+    if n in PARTS:
+        # the clip's own cue files, joined 0.3 s apart, are the take: takes/lines/<nnn> holds the cues of whichever clip was built
+        # last, so for a line spread over several clips it is another clip's part, also when lines.json was set to this clip's
+        # sentences for the finish (tools.md, finish_wan.sh notes)
+        if norm(" ".join(e["text"] for e in PARTS[n])) != norm(text):
+            text = " ".join(e["text"] for e in PARTS[n]); part = "  (the part of the line in this clip)"
+        take = f"tmp/natural_{cid}_{n:03d}.wav"
         seq = []
         for k, e in enumerate(PARTS[n]):
             seq += ([np.zeros(int(0.3 * SR))] if k else []) + [pcm(e["file"])]

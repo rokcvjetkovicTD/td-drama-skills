@@ -20,6 +20,17 @@ Rules live in SKILL.md, not here.
 - After the editor's yes: POST /v1/voices/add/<public_owner_id>/<voice_id> with a new_name (free, same voice id). It
   changes the company's shared workspace: ask once, with the first take's credits [L392]
 
+## Whose voice is it: speaker embeddings
+- Pitch alone does not say whether two recordings are one voice. A speaker embedding does, well enough to rank: `pip install --target <scratch>/pyx
+  --no-deps resemblyzer webrtcvad-wheels` (its checkpoint needs torch.load(..., weights_only=False)), sound at 16 kHz mono through preprocess_wav,
+  embed_utterance on 5 s or more, the dot product of two embeddings. Read on C20_DUBAI_DE (2026-12-28): one voice against itself 0.91 to 0.98
+  (two halves of its lines; a clip against its guide take 0.96), a library preview against the same voice's own takes 0.80 to 0.87, two
+  different women or men 0.61 to 0.77. Lines under 3 s rank unsteadily: pool every line of a speaker.
+- Finding the voices of a finished video in the workspace: `GET /v2/voices?page_size=100` with next_page_token (1,792 voices, 18 pages), every
+  preview_url fetched (api.us.elevenlabs.io rewritten to api.elevenlabs.io; 257 MB in 45 s), one embedding per preview (about 4 minutes for
+  1,742), ranked against each character's pooled lines. A top match at 0.86 to 0.87 with several entries of one actress beside it is a
+  likely source; a flat top at 0.80 to 0.81 says only 'nearest'. The surest source stays the first maker's voices.json.
+
 ## Takes: take_align.py, take_squeak.py, take_pitch.py
 - One take per line (O7) with the team script unchanged: `el_dialogue.py N<nnn> <n> <n>` (take id N001 for line 1),
   four at a time with xargs -P 4 and no retry; 79 takes took 67 s. Then one take_squeak.py run per speaker with that
@@ -234,7 +245,11 @@ Rules live in SKILL.md, not here.
 - A long line split over several clips (C20 line 43, a 64 s explanation in five parts over L07d to L07g): the team's
   finish_clip.sh subtitles and qa_gate.py read the whole line from lines.json. For each clip's finish, set that line's
   text (and spoken) in lines.json to the clip's part, run finish_wan.sh, then put lines.json back (a backup and a
-  trap on exit). Finish such clips one after another, never two at once, since both read and change lines.json
+  trap on exit). Finish such clips one after another, never two at once, since both read and change lines.json.
+  Left undone, the clip gets the whole line's captions, the rest squeezed at its start or end with end times before their
+  starts, and the position check passes them (C20_OMA_DE S21 to S27: two review files went out like that). scene_check.py
+  clip now prints WARN caption for every caption whose words are not said in the clip or whose time is not in it, and
+  speech_natural.py takes the clip's own cue files (scenes/<clip>/dialogue_plan.json) as the take for such a line
 
 - speech_natural.py reads the ad's language from project.json "lang" (2026-12-24): with its old English model a German
   clip gave 'line not found' for every line and one false RUSHED x0.77 (C20_OMA_DE S03: the line was x1.05). Its take
@@ -335,7 +350,7 @@ Rules live in SKILL.md, not here.
   finished, restored) with two public listening models at one loudness, about 4 s per stage after the start; WARN under
   7.0 and where a step of ours lowered it. `--files <name>=<file>@<from>-<to>` for a cut or a reference drama. First run
   416 MB from huggingface.co. Restarting many downloads there is refused for a minute (rate limit): it tries again.
-- `scripts/voice_restore.py <clip> [<clip> ...]` (4 to 7 s a clip when given together) writes tmp/voice_new/<clip>.wav, the restored voice (chain "restore", the editor's choice 2026-12-28; process.md 7, Voice chain), and
+- `scripts/voice_restore.py <clip> [<clip> ...]` (4 to 7 s a clip when given together) writes tmp/voice_new/<clip>.wav, the restored voice (chain "restore", the editor's choice on C20_NEIGHBOUR_EN 2026-12-28; process.md 7, Voice chain), and
   prints LOST and LAG where a laugh, a last consonant or the timing did not come through. First run 1 GB. Model: Sidon
   v0.1 (MIT licence). The NISQA quality models are for non-commercial use only: not for our ads. The model writes a click as
   loud as the voice into the last 10 ms of what it is given; the script cuts it off. It also brings back what the isolation
@@ -594,6 +609,20 @@ Rules live in SKILL.md, not here.
   gets an invented one, with side rails, treads and rear legs in the blockout it stood right on the first try.
 - A still with people (a group photo) is its own order: the wide's crop as the place, each person's sheet, "exactly five
   people" and each one's place. The place then matches the shots around it (20.89 credits with 8 references).
+
+## preflight.py and scene_check.py pre: how they read a prompt and the plan
+- Names: the CHARACTERS bullets carry the name in capitals ('- SARAH (@image1)'), every other line writes it as
+  plan.json and shot_spec's SETUP lines do ('Sarah'): the hook and continuity checks compare that form, so rows written
+  with SARAH gave 'the main character is not in the first two shots' (C20_DANCE_EN, 2026-12-28).
+- Everything after the first word STORYBOARD counts as the storyboard: keep that word out of DIALOGUE and the blocks
+  before it ('the lines quoted in the storyboard below' in lower case is fine), or PERFORMANCE is read as rows.
+- plan.json "continuity" ranges ('from', 'until') must name clips that stand in locations[].clips: an id that is not
+  there makes the state hold for every clip of the ad. Enter the clips not planned yet with id, first and last; the
+  same list tells the ending check which clip is the last of its place.
+- scene_check pre compares the states at a cut as whole strings: give the next clip's start the very strings of the
+  clip before it, and write what the other camera sees into the prompt, not into the states.
+- Speech from the prompt, no Audio 1 (L610): a house job with "sound": true and the voice samples as its "audio" passes
+  kit_check.py and preflight; plan.json line_times are then planned times, written from the row plan.
 
 ## people_check.py: a person in a shot who should not be there
 - `scripts/people_check.py <clip>` runs by itself at the end of finish_wan.sh; `--edl <edl.json>` checks every shot of a cut

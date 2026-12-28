@@ -113,7 +113,7 @@ when. `Luka:` says whether the team lead has seen it.
 - We: one voice chain per ad, chosen by ear on the pilot: the clip's own voice through voice_restore.py, or voice isolation and
   then the team's TV treatment, close_mic.py or clean_voice.py, only one of them; the scene's bed is laid clean afterwards;
   finish_wan.sh does it (R45).
-- Who: editor (2026-12-16 and 2026-12-17; L351, L453; "restore" chosen by ear 2026-12-28). Luka: not recorded.
+- Who: editor (2026-12-16 and 2026-12-17; L351, L453; 2026-12-28: "clean" chosen by ear on C20_OMA_DE, "restore" on C20_NEIGHBOUR_EN, L611). Luka: not recorded.
 
 ## O13. The product faces the camera (stage 6)
 - Team: `drama-ad/reference/seedance_prompt_template.md` "label facing away or out of focus"
