@@ -1,5 +1,5 @@
 {
- "next_id": 630,
+ "next_id": 631,
  "lessons": [
   {
    "id": 1,
@@ -16203,6 +16203,25 @@
      "date": "2026-12-28",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE 2026-12-28: S32 and S33p show the pantry door with the leaf at the right of the gap, as the still; S35, made in the same wave from the same still with 'the pantry door opens; Maria steps out', opens with the leaf at the LEFT of the opening for its first half second. Fixed in the edit by starting S35 at frame 14; a new take would have cost 0.75 USD."
+    }
+   ]
+  },
+  {
+   "id": 630,
+   "stage": "scenes",
+   "rule": "Close shots and camera moves are rationed in every scene: a close single, a tighter size or a move only on the moments that carry the emphasis (the insert of the key prop, the line of the turn, the face the hit lands on), usually two or three in a scene; every other line is planned in a wider frame (a two-shot or a wide with the listener in it, lips closed), so the cut has something wide to return to. Coverage by one speaker per clip (L574) does not mean one single per line: before the price, count the scene's shots by size (face_height.py: face height in percent of the frame; in 9:16 a single starts at about 20) and give the lines that only carry the story a wider speaking shot; no wordless extra close shot the brief does not name. After every clip measure the float (shake_check.py) and lock it (steady_shots.py) before the cut.",
+   "why": "Too many close shots and moves take the effect from the ones that matter, and once every line exists only as a single the edit can trim but never widen.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DANCE_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN intro 2, editor on the finished cut, 2026-12-28: 'pretiravanje na closeupih. ali je tako izrecno navedeno v skripti?' and then 'Drugace so emocije in kadri odlicni. Samo closeupov in premikov kamere je malo prevec, zato izgubijo ucinek. Prihrani jih za trenutke, ko res kaj poudarijo.' The brief named one close-up (the hands). Cut 3: 14 shots from 10 camera positions, 7 close singles (faces 20 to 46 percent of the frame height), 1.7 s of two-shot between 6.5 and 36 s, and five clips floating 7 to 17 px although the prompts said locked off. Free fix, cut 5: 12 shots, 5 close singles, the tightest one (46 percent, a wordless look the brief does not have) out, the hands insert followed by ONE held shot of the lead for the key line, the floats locked to 0.5 to 2.7 px. Lines 4 to 9 existed only as singles, so nothing wider could be cut in without a new clip."
     }
    ]
   }
