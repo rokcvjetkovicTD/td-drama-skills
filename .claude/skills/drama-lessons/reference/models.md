@@ -152,6 +152,10 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   asked for as brief came out at 1.1 and 0.7 s, so the last word ended 0.5 s before the clip did and the written end
   beat had no room. Her three phrases ran about 206, 211 and 179 Hz against the sample's 202 Hz and the body's 180 to
   239 Hz. Give a line with pauses 1.5 s more than its words need, or write the pauses' lengths.
+- Two speakers in one continuous two-shot, made the same way (C20_DANCE_EN S01a_t2, 7 s, a man and a woman, a sample
+  each as Audio 1 and Audio 2, the rows' 'At 00.50 James says' as the only timing): the three lines began at 0.25, 3.70
+  and 5.14 s against 0.5, 3.4 and 4.9 s planned, every word once, each in the right mouth and the right voice (about
+  100 Hz and 214 Hz), the last word 1.3 s before the end.
 - A row with no face in frame (an insert) absorbs the drift. A reaction row squeezed into a 0.7 s gap is overrun by the
   next line; 1.5 to 2.2 s of silence after the hit lines in Audio 1 gave every hit its row (R21). [L284, L328]
 - Room after a line: rows with 0.6 s and with 1 s after each line lost no word to a cut. After a clip's last line plan

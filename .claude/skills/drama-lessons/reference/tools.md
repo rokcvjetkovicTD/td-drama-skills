@@ -95,6 +95,12 @@ Rules live in SKILL.md, not here.
   12 of 40 takes on C20_DUBAI_DE, 2026-12-24), so line_edges.py flags the cleaned line although every word is there. A raised-cosine fade over
   the last 130 ms plus 50 ms of silence gives the word a natural release and passes the check (70 ms did not); keep the unfaded file aside and
   transcribe the last word again. Tags did not change a voice's speed: three recordings of a 16-word line ran 6.2 to 6.6 s of speech.
+- A trailing ' [pause]' in the spoken text can let a single-line take run out instead of stopping inside its last word: line 20 fell from -5 to
+  -28 dB in its last 50 ms, but a second line still stopped at -8 dB, and one recording with it came back 12 s long and 20 percent higher. Worth one
+  try on a line whose last syllable the fade would eat ('deiner' read as 'dein...' after the 130 ms fade); check the end and the pitch again
+  (C20_DUBAI_DE, 2026-12-28).
+- preflight's WARN level wants Audio 1 at -16 LUFS: level the guide lines per speaker (one gain for all lines of a speaker, from the loudness of the
+  lines in a row), keep the unlevelled files aside, then run comfy.py --dialogue again. A new voice came at -21.3 LUFS, the two others at -16 and -17.
 - Voice isolation bills a sound under 4.6 s as the 5.3 s it is padded to: clean the short takes of one speaker in one file (the takes in a
   row with 0.6 s of silence between them, cut apart again by their known offsets) and pay for the real seconds (C20_DUBAI_DE: 16 takes, 64.6 s).
   A measurement cannot hear; the editor can, before anything is paid.
@@ -569,6 +575,12 @@ Rules live in SKILL.md, not here.
 - A small jump counts too: S08 opened at 1.024 of S07's last frame and 12 px off, a visible bump at 480p. join_match.py
   used to leave anything within 3 percent alone while the sequence check warned from 1 percent; since 2026-12-21 both
   use 1 percent of scale and 0.8 percent of the width (S08 after the repair: 0.998, 1.007, 1.001 at frames 3, 8, 16)
+- That repair of S08 passed the check and still jumped (editor 2026-12-28: "slika na rezu preskoci"): the people matched, but the
+  background sat 39 px further right, because S08 was filmed from another camera position. A re-framing moves both together,
+  and the dissolve shows the lamp twice. join_match.py now measures the background apart from the people and stops with WARN
+  parallax, scene_check.py seq warns too (S02->S03, repaired and approved: no second group; S07->S08: 120 points, 39 to 42 px).
+  Three free optical-flow versions of the move (all, by layers, by cut-out people) left torn hair and scraps of wall round both
+  heads: do not spend time on them, go to the bridge (next lines)
 - preflight.py reads single-letter setup names only (SETUP W, not W6): name a new setup with a free letter of the
   location, or every row warns 'names no SETUP' (C20_NEIGHBOUR_EN, 2026-12-21)
 - preflight.py on a HappyWan clip: pass the house comfy.py's job file as the second argument

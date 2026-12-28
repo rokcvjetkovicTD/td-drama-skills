@@ -415,8 +415,8 @@ def sync(ids, files, out, bounds, fps=24, sr=16000):
 
 def frame_join(a, b, fa, fb, t):
     """A clip told to open exactly on the last frame of the clip before it: does it, at the same framing? The 4th
-    frame (after a 3-frame dissolve) against the last frame before the cut: scale within 5 percent, the picture centre
-    within 4 percent of the width (L488)."""
+    frame (after a 3-frame dissolve) against the last frame before the cut: scale within 1 percent, the picture centre
+    within 0.8 percent of the width, and the background where it was, measured apart from the people (L488)."""
     sys.path.insert(0, HERE)
     import join_match as jm
     last = jm.last_frame(fa); head, _ = jm.first_frames(fb, 4)
@@ -428,6 +428,11 @@ def frame_join(a, b, fa, fb, t):
         return
     s, tx, ty = r; dx, dy = (s - 1) * w / 2 + tx, (s - 1) * h / 2 + ty
     print(f"frame {a} -> {b}: {b} opens at scale {s:.3f} of {a}'s last frame, centre moved {dx:+.0f}, {dy:+.0f} px")
+    far = jm.parallax(last, head[3])
+    if far:                    # the people match, the place behind them does not: join_match.py cannot repair it
+        W("frame", f"{t:.1f} s {a} -> {b}: the background of {b} sits {far[0]:.0f} px elsewhere than in {a}'s last frame while the people match:"
+                   f" filmed from another camera position, the picture jumps. No re-framing repairs it: a silent first/last-frame bridge in the"
+                   f" pause (L520), or a cut to another setup (L488)"); return
     # a near-match seam shows small shifts: 5 to 10 px at 480 wide read as the frame jumping (C20_LEITER_DE v18 2:55.4, editor)
     if abs(s - 1) > 0.01 or max(abs(dx), abs(dy)) > 0.008 * w:
         W("frame", f"{t:.1f} s {a} -> {b}: {b} opens at {s:.2f} times the framing of {a}'s last frame: two takes, not one shot."
