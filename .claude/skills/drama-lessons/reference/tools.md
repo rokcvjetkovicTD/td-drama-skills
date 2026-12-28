@@ -367,6 +367,12 @@ Rules live in SKILL.md, not here.
 - face_compare.py <out.jpg> "label|clip|second" ... lays one person's face from several clips side by side at the same
   face size, neck and shoulders included, and prints skin tone and light. Run it on every pilot against the approved
   scene of the same evening, and send the picture with the pilot [L589] [L590]
+- `scripts/same_face.py <before portrait> <picture>...` (a crop as `file@x0,y0,x1,y1`): is the after still her? Seven
+  distances between eyes, nose and mouth over the distance of the outer eye corners, each picture against the first,
+  in percent. Only for faces that look at the camera with a closed, unsmiling mouth; a smiling or turned face is marked
+  not comparable (the same sheet: 3.2 on its neutral portrait, 5.3 on its smiling one; her own clips at a
+  three-quarter turn: 10 to 20). C20_DANCE_EN: the new after 2.5 to 3.2, the plain old after 1.2, the ad's other women
+  7.1 to 9.7. Show the number to the editor beside the pictures (R6: 'clearly the same person').
 
 ## Voice tone across clips: voice_balance.py and EQ
 - Measure a HappyWan voice's tone on vowel frames with voice_balance.py against the clips the editor approved: on all
@@ -861,6 +867,10 @@ Rules live in SKILL.md, not here.
 - Colour tags: intercut.py, skip_smooth.py and steady_shots.py write BT.709 tags since 2026-12-28. Before, their files were untagged: the numbers were
   right, but a player shows an untagged 480p file with the BT.601 matrix, so shots of one ad changed colour from part to part. To repair an older
   file without touching the picture: `-vf setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709` in the next encode.
+- A film joined with -c copy can come out without its colour tags (C20_NEIGHBOUR_EN v12). Read them on every final (ffprobe
+  -show_entries stream=color_range,color_space,color_transfer,color_primaries) and write them without an encode, in two steps:
+  `ffmpeg -i in.mp4 -c copy -bsf:v h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1:video_full_range_flag=0 tagged.mp4`,
+  then `ffmpeg -i tagged.mp4 -c copy -movflags +faststart+write_colr final/<name>.mp4`; the md5 of the decoded picture stays the same.
 - A cut from clips that did not go through finish_wan.sh (an ad without ElevenLabs, L610; a rough cut): give intercut.py
   "pics" (the raw takes), "voice_files" (tmp/local/<clip>_voice.wav from local_voice.py) and "captions": false; it looks for
   the stems in tmp/stems/htdemucs/<clip>_src, so link them once: `ln -sfn local/demucs tmp/stems`; every clip needs its
@@ -1135,6 +1145,9 @@ Rules live in SKILL.md, not here.
   spoke. C20_NEIGHBOUR_EN S38b: 23 frames out, 5 px, no join visible (2026-12-28).
 - router.py report rewrites report.md from scratch: keep the ad's own report in ad_report.md and append it after the
   LAST router.py report; after any later run, append it again [L409]
+- router.py report counts only what stands in costs.csv, and clips made with the task's house comfy.py are not in it: on
+  C20_NEIGHBOUR_EN it said $5.50 of $45.72. Run `scripts/house_costs.py <ad folder>` before the last report: it adds them
+  from their .comfy.json files and prints the billed total, which goes into the Slack line and ad_report.md.
 - td_aicc_cost takes only tool comfy or higgsfield, and we note only Higgsfield (R42): an ElevenLabs Music track (0.15
   USD a minute) goes into report.md with its minutes and one line to the editor [L289]
 
@@ -1221,6 +1234,16 @@ Rules live in SKILL.md, not here.
 - caps_check.py (from the ad folder, after roughcut.py): finds every burned caption in the pixels of each clip (finished
   clip against its clean picture, tmp/clean_sources.json) and lists words heard with no caption on screen, captions
   outside the 1:1 zone and captions with no word under them. Run it on every final before it is sent.
+- caps_voice.py <film> <voice layer> (10 s for 9 minutes, no clean pictures needed): every caption found in the finished film's
+  pixels against the LOUDNESS of the voice. UNCAPTIONED = voice without a caption, EARLY = a caption 0.35 s or more before
+  its voice, SILENT = a caption nobody speaks. Run it on every final: caps_check.py and caption_sync.py read the
+  recogniser's word times, which run over the pauses, and nine captions of C20_NEIGHBOUR_EN's locked film got past them
+  (one left the screen 0.7 s before "five o'clock" was said). Laughs, sobs and a "hm" are listed too: nothing to do there.
+- What to look for [L544]: HappyWan sometimes says a phrase twice or adds one, and subs.py captions only the script's own
+  occurrence, so the first one gets its caption too; it starts a caption on the first word it recognises (an "Ach," or a
+  name before a pause is missed, the caption comes a second late) and lets one leave before a product name ends. Read the
+  captions from the pixels and look at the frame before telling the editor that one is missing: logs/<clip>_subs.log is
+  overwritten by any later re-finish.
 - caps_patch.py <approved clip> <out> '<events>': adds a caption row, or lets one start earlier or stay longer, on
   frames of the approved clip that carry no caption; every other frame stays bit-identical (lossless intermediate, the
   sound copied). With --new it also swaps the clip's first frames for a new shot and burns its rows there once.
