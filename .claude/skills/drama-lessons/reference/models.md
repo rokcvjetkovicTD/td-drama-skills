@@ -4,6 +4,8 @@ The model of an ad is in plan.json "video_model" (section 1). General craft live
 what depends on the model: its call, its limits, how it behaves and what it costs.
 
 ## 1. Which model
+- The speech too is HappyWan's: the lines stand in the prompt and the model gives each character its voice, with no
+  ElevenLabs take or voice sample (editor 2026-12-28, R14, R16, L640).
 - Every new ad since 2026-12-14 is made with HappyWan (`wan/happywan`) at 480p; Seedance 2.5 makes no new clips. Images
   stay on Seedream 5.5 for every ad (process.md 1 and 3). The team's Seedance defaults are replaced in overrides.md O1.
   [L281]
@@ -28,8 +30,9 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   is the one Wan model on the route that plays our audio untouched and makes the lips for it (driving_audio, 2 to 15 s,
   one first frame, 720P or 1080P only, the audio at a public URL); it is not HappyWan and not 480p, so it needs the
   team's yes. [L281, L315, start text]
-- The house route: the task's comfy.py, with a job that has "sound": true and "audio": Audio 1 first, then up to two
-  voice samples (at most 3 MP3 or WAV files of 2 to 45 s each, 45 s in total; it needs ffprobe). Plan the dialogue
+- The house route: the task's comfy.py, with a job that has "sound": true and as its "audio" the voice samples of the
+  returning speakers, no Audio 1 since 2026-12-28 (L640; an ad still made with takes: Audio 1 first, then up to two
+  samples; at most 3 MP3 or WAV files of 2 to 45 s each, 45 s in total; it needs ffprobe). Plan the dialogue
   with `python3 comfy.py --dialogue plan.json` before the job, and read the usage text of `python3 comfy.py` first:
   what it takes changes with Command Center (R42, process.md 10). [L338, start text]
 - Its dialogue block (seen 2026-12-17) gives one cue per line, keeps the quoted words out of the storyboard rows and,
@@ -48,8 +51,8 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   wide, since 4K PNGs failed; a clip split at a natural cut above two speakers or 45 s of audio. A speaking clip is
   about 15 s and 4 lines unless the editor's proven setup runs longer (overrides.md O8); clips of 18 to 44 s with up to
   12 lines spoke every line. [start text, L284]
-- Before the first paid call, check that the job really sends sound on, Audio 1 and an approved voice sample where
-  there is one: whole silent runs were paid for and thrown away. [start text]
+- Before the first paid call, check that the job really sends sound on and an approved voice sample where there is
+  one (Audio 1 too in an ad still made with takes): whole silent runs were paid for and thrown away. [start text]
 - negative_prompt was used for look-alike products and for touching hands; it did not keep generated music out (Sound
   below). [L354, L422, L297]
 
@@ -58,9 +61,10 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   Our prompt files keep the template's @imageN and @audioN; wan_body.py rewrites them and stops on a tag left over or
   on an image number the body does not have. With the house comfy.py, name them as its usage text says.
   [L281, wan_body.py]
-- Audio 1 is the timed dialogue, each line placed at its shot's speech onset. Audio 2 and Audio 3 are voice samples,
-  one per speaker who has one, each named in the prompt with that speaker (the start text gives one to each returning
-  speaker; which speakers get one in an ad: R45). [start text]
+- Since 2026-12-28 there is no Audio 1: every line stands in its row with its time and how it is said, and the voice
+  samples are the only audio, one per returning speaker, each named in the prompt with that speaker; a first
+  appearance has none and gets its voice from CHARACTERS (R14, R16; Timing below). In an ad still made with takes,
+  Audio 1 is the timed dialogue and the samples follow it. [start text, L610, L640]
 - A patch given the original shot's first frame as a reference opened on that frame and replaced the shot between the
   original cuts; the wording that binds a clip to a frame is in process.md 6 ("the shot opens exactly on ...").
   [L405, L463, L296]

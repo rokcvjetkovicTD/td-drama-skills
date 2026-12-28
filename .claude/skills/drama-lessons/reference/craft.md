@@ -353,12 +353,14 @@ jaw, the eyes and the voice. preflight.py and emotion_check.py know a man by his
 - "Restraint by default, a whisper out-acts a shout" (the colleague's prompt-writer, public prompt skills) is our
   default too; the strongest version (tears, a breaking voice) is kept for the peaks (R21).
 
-Tags (stage 4; the take drives the face):
-- Attacker: [cold, cutting], [mocking], [dismissive little laugh]. Hurt answer: [hurt], [stunned], [shaky breath],
-  [bitter], [quiet, hurt]; at a tear peak [voice breaking], [holding back tears], [choked]. Triumph: [proud, glowing].
-- Never only flat tags on a hurt line ([quiet], [controlled], [flat], [calm]): give the flat tag the feeling under it
-  ([quiet, hurt], [controlled, bitter]). A man's hurt line keeps its crack in the breath and the voice, not in tears. Non-verbal tags ([gasps], [quiet sob])
-  are not script words and never in subtitles. Re-record a flat take once before any video.
+How each line is said (stage 6, in its row before the quote: 'At 03.00 Tom says, hurt and quiet: "..."'; the delivery
+drives the voice and the face, R15):
+- Attacker: cold, cutting; mocking; with a dismissive little laugh. Hurt answer: hurt; stunned; shaky; bitter; quiet
+  and hurt; at a tear peak only: voice breaking, holding back tears, choked. Triumph: proud, glowing.
+- Never flat words alone on a hurt line (quiet, controlled, flat, calm): give them the feeling under them (quiet and
+  hurt, controlled and bitter). A man's hurt line keeps its crack in the breath and the voice, not in tears; for a man
+  name the feeling, never "low" or "soft", which pulled his voice under his sample (models.md 2). A gasp or a small
+  laugh is written as an action in the row, never inside the quote, and never in subtitles (start text).
 - Service roles sound like a person in the moment ("a little awkward, lowering her voice"), never "businesslike".
   Over about 10 semitones (p10 to p90) on a short neutral line hints at an announcer read.
 
@@ -390,7 +392,13 @@ Realism words: "natural skin, living eyes"; at a tear peak "real tears, wet eyes
 moment does not earn it or a man in tears outside a peak: try the edit (hold, another take's moment), then regenerate
 with plainer or stronger physical wording (cap 2).
 
-Voices (R14): shortlist only professional (PVC) library voices in the market language, two or more per character, and
+Voices (R14, editor 2026-12-28, L640): HappyWan gives each character its voice. CHARACTERS describes it by how it
+sounds (age, warmth, pace, the accent by its sound, never a nationality or a negation) and as a natural person in a
+studio-clean recording; nothing is cast or recorded in ElevenLabs. The editor approves each character's first speaking
+clip by ear; from then on that clip's clean sample carries the voice (process.md 7, Voice chain). An older man sounds
+mature, masculine and decisive; a transforming lead's voice is bright and appealing.
+
+ElevenLabs casting, only for an ad still made with takes (L640): shortlist only professional (PVC) library voices in the market language, two or more per character, and
 measure every existing preview first: voice_studio.py's defects (music, other voices, a steady tone, heavy noise,
 clipping, a voice so high that it squeaks) exclude a voice, while its band and length limits only mark a preview to
 hear first (as gates they removed all 33 suitable voices of one pool, L455). Never cast a voice sold as husky, raspy,
@@ -401,7 +409,7 @@ voices. Keep pitch apart for characters who share scenes. For the transforming l
 appealing voice; the editor picks it over a lower, warmer one. An older man sounds mature, masculine and decisive, with
 clear, clean diction, never generic or young (editor 2026-12-18).
 
-Takes (R16): ElevenLabs v3 drops half sentences in long lines and swallows an interjection right after a tag like
+Takes, only for an ad still made with takes (R16 before 2026-12-28): ElevenLabs v3 drops half sentences in long lines and swallows an interjection right after a tag like
 [scoffs]: put [pause] inside long lines and write an interjection after a plain emotion tag. Transcribe every line with
 cov under 0.9 on its own (medium model). Coffee 2.0 is always spoken "Coffee two point oh": check the last word of
 every spoken name (product_and_policy.md 3). Hiss baked into a voice is not removed by ffmpeg afftdn; audio isolation

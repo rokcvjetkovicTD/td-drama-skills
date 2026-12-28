@@ -21,7 +21,8 @@ every generation. Next comes Command Center's start text of the day (repo CLAUDE
 lessons "win over a skill's habit", ours included, except on the points the editor decided for our rule
 (2026-12-16): the after look (R7, L359), story props with their own reference (R23, L360), the cold open with its
 freeze and replay (R29, L361) and the cup (product_and_policy.md 3, L362), and (2026-12-18) the mid look made fresh
-(R7, L341) and a voice sample from the first clip, also at a first appearance (R45, L435). On repairing a wrong word
+(R7, L341), and (2026-12-28) speech made from the prompt with no ElevenLabs take or voice sample, the rows' times
+being the timing guide the start text asks for without ElevenLabs (R14, R16, L610, L640). On repairing a wrong word
 the editor chose the start text's rule (R27, L363).
 
 **Then by area (editor, 2026-12-18):**
@@ -87,9 +88,9 @@ s = a step of the old SKILL.md, a file name = an old reference file (both in `re
 - **R13.** Fix a still or a sheet by editing it ("Edit the reference image. Keep everything exactly the same ... Change ONE thing only: ..."); regenerate only when the composition is wrong. A small fix (an eye colour, a stray mark) is a local edit of the pixels, not a paid edit (start text). [L53]
 
 ### Voices and takes (stages 3 and 4)
-- **R14.** Voices sound like a professional film: mature, clean, clear and realistic, fitted to the character's age and look, the room and the situation, never customer-care, voice-agent, UGC or announcer voices; the editor listens on headphones and picks from a shortlist of measured professional library voices, since no audition is generated (craft.md 5, overrides.md O6). [L16, L57, L220, L350, L389, L402, L466]
-- **R15.** Hits must be heard: cruel tags on the attack and audible hurt in the answer, never flat-only tags; crying or breaking tags only at the ad's tear peaks, almost never on a man (R21). emotion_check.py checks it before recording. [s19, L87, L490]
-- **R16.** Every take is transcribed and cleaned before it becomes Audio 1: each line with cov under 0.9 alone with the medium model, every spoken product name checked, no break in the voice (take_breaks.py; of several recordings of a line the clean one is used), the take through audio isolation (voice_iso.py; craft.md 5). The editor gets the clip's exact guide audio to hear together with its price. [L17, L202, L430]
+- **R14.** HappyWan gives every character its voice; no voice is cast, auditioned or recorded in ElevenLabs (editor 2026-12-28). CHARACTERS describes each voice by how it sounds (age, warmth, pace, the accent by its sound) as a natural person in a studio-clean recording, never customer-care, voice-agent, UGC or announcer; the editor approves each character's first speaking clip by ear, and from then on a clean sample of that clip carries the voice (craft.md 5, process.md 7; overrides.md O6). An ad already made with takes keeps them to its end. [L16, L57, L220, L350, L389, L402, L466, L610, L640]
+- **R15.** Hits must be heard: the row of every hit line says how it is said (cold, cutting) and the answer's row says its hurt, never flat words alone; a breaking voice or crying only at the ad's tear peaks, almost never on a man (R21; craft.md 5; preflight checks the delivery). [s19, L87, L490]
+- **R16.** Every line stands in its row word for word, numbers and the product name written as spoken, with its place and length planned from its words (about 1 s, the line at about 3 words a second, then 1 s: models.md 2); no take is recorded and no scene audio is cut. After the clip its words are transcribed against the script and the product name is checked by ear (R25). [L17, L202, L430, L610, L640]
 
 ### Prompts and clips (stages 5 and 6)
 - **R17.** Before every generation find what in the prompt or references limits the result and fix it; run preflight and fix every WARN or say why it stays, before the price; every paid failure becomes a new check (risky_words.json, preflight.py), and each prompt is sealed: nothing points at another clip unless it is an attached @image (craft.md 6). [s11, L22, L58, L165]
@@ -161,10 +162,10 @@ subtitles show the script words, and a remix never takes the reference's people,
    plugin and are copied back into the setups file (process.md 4, Live Blender). Then the photoreal wide (outdoors one per
    direction) and every setup's background as a free crop of it with ref_crops.py; a paid still of its own only where the
    script warns or the shot needs more (R10, R23, process.md 3 and 4), and every story element's own reference image (R23). Check every still for object sense and logic before approving (R11 to R13).
-5. **Takes carry the emotion** (stages 3 and 4). Shortlist and measure professional voices, the editor listens and picks (R14). Before
-   el_dialogue.py run emotion_check.py and fix every hit without audible pain (R15, craft.md 5). After recording,
-   transcribe every weak line on its own, clean every take (R16) and re-record a flat or broken line once, before any
-   video is made: a take costs cents, a flat clip costs a regeneration.
+5. **Voices and lines** (stages 3 and 4). No casting and no takes (R14, R16): write each character's voice in
+   CHARACTERS by how it sounds, and each line in its row with how it is said (craft.md 5). Run emotion_check.py for the
+   stretches without a swing (R36); preflight.py checks the delivery of every hit (R15). When a character's first
+   speaking clip is approved by ear, cut that character's voice sample (process.md 7, Voice chain).
 6. **Before every generation: scene check, preflight, price** (stage 6). Before the pilot and every regeneration open
    craft.md section 6 for the problem at hand. Write the prompt with SETUP and LIGHT lines, LAYOUT, timing, reaction
    rows and products as R18 to R24 say, plan.json "states" for the clip (R23) and "sound" for its place (R45). From the

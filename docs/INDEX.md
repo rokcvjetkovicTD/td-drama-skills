@@ -133,11 +133,14 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/coffee_shade.py` | Give the visible coffee a darker shade and keep everything else of the generated picture (editor 2026-12-10: |
 | `scripts/consonant_patch.py` | Fix a word Seedance said almost right by replacing only its unvoiced consonants, keeping the speaker's own vowels. |
 | `scripts/continuity_pair.py` | Continuity between clips (standing step 8, reference/process.md section 6): for every pair of consecutive |
+| `scripts/cut_moment.py` | cut_moment.py <raw.mp4> <a> <b> <out.mp4> [--n 4] [--box x0,y0,x1,y1] [--sheet sheet.jpg] |
 | `scripts/dehiss.py` | A clip's own sound (Demucs no_vocals stem, or a silent clip's raw sound) without the hiss of the video model; steps, cloth, a door |
-| `scripts/emotion_check.py` | Emotion check of the dialogue tags before the takes are recorded (reference/craft.md section 5). |
+| `scripts/emotion_check.py` | Emotion check of the dialogue before the clips are made (reference/craft.md section 5). Since 2026-12-28 an ad has no |
+| `scripts/even_slide.py` | even_slide.py <raw.mp4> <out.mp4> [--box x0,y0,x1,y1] [--half 12] [--jobs 3] |
 | `scripts/f0_low.py` | Median pitch of a span by autocorrelation inside a given range (for low male voices the usual estimate jumps an octave). |
 | `scripts/face_compare.py` | Is she the same woman as an hour before? One person's face from several clips at the same face size, neck and shoulders in the crop, |
 | `scripts/face_height.py` | How high the faces sit in a clip or a still, in percent of the frame height from the top: forehead, eyes, chin of every face, every few frames. It gives the number crop_check.py's |
+| `scripts/face_life.py` | How much a face lives in a shot, in numbers, so a new clip can be held against the footage it must sit beside (or against a clip the |
 | `scripts/finish_lines.py` | Finish a HappyWan clip that holds only some lines of its range, or parts of a long line (a one-speaker "coverage" clip). |
 | `scripts/finish_wan.sh` | Finish one HappyWan clip the way the editor decided (rule R45; lessons on the HappyWan voice, TV subtitles and sound order): |
 | `scripts/flash_check.py` | Flash frames in a cut: finds shots shorter than <min frames> (default 12 = 0.5 s) in an assembled video. |

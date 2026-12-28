@@ -15844,7 +15844,7 @@
    "stage": "voices",
    "rule": "When the editor drops ElevenLabs for an ad (here: new intros for a body that was made without guide takes), HappyWan makes the speech itself: the lines stand in the prompt, each returning speaker's voice comes from a clean sample of the same speaker in the ad, and no take is recorded or cast. Everything our rules ask of the voice itself stays: it sounds like a studio recording of a natural person (R14), every sample is heard by the editor before it is used, every clip's words are checked against the script, and the finished voice goes through the ad's one voice chain (R45).",
    "why": "The takes were a means, not the aim: recording and casting them costs credits and the editor's listening time, and a guide take in another voice can pull a clip away from the voices the body already has.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_DANCE_EN"
@@ -15855,6 +15855,11 @@
      "date": "2026-12-28",
      "ad": "C20_DANCE_EN",
      "text": "C20_DANCE_EN 2026-12-28 (t_u9269v56, two new intros for the finished UK2.5 S2, whose 21 clips were made with the lines in the prompt and voice samples only). After a shortlist of library voices and a quote of about 560 credits the editor wrote: 'torej lahko zavržemo eleven labs za reference in naj wan naredi vse po pridobljenih navodilih', then 'navodila za studio naraven glas obdržimo, odstranimo pa potrebo po uporabi elevenLabs'. My reading, not yet confirmed by the editor: it covers the guide takes and the cast voices of this ad; whether it becomes the rule for every ad, and whether ElevenLabs voice isolation in finishing is meant too, is still to ask."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into the rule for every ad (L640): R14, R16, process.md 7, models.md 2, overrides.md O6 and O7 (2026-12-28)"
     }
    ]
   },
@@ -16489,7 +16494,7 @@
    "stage": "voices",
    "rule": "No ElevenLabs take or voice sample is used as a reference any more: HappyWan makes the speech from the lines in the prompt and gives each character the voice that fits its description; from a character's first speaking clip the editor approves by ear, a clean sample of that clip carries the voice into every later clip. An ad that already has approved clips made with takes keeps them to its end.",
    "why": "With an ElevenLabs take as Audio 1 the clip speaks in the take's voice whatever sample is attached (L612), so casting and recording takes cost credits and listening time and still decided the voice; the editor wants the model to find the voice that fits each character.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [],
    "created": "2026-12-28",
@@ -16498,6 +16503,11 @@
      "date": "2026-12-28",
      "ad": "",
      "text": "Editor 2026-12-28: 'Dodaj še pravilo, da ElevenLabs ne uporabljamo več za glasovne reference. Wan naj sam predvidi idealen glas za vsak lik.' Earlier the same day for C20_DANCE_EN (L610): 'torej lahko zavržemo eleven labs za reference in naj wan naredi vse po pridobljenih navodilih'."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "",
+     "text": "retired: merged into R14, R16, What wins (ours over the start text), craft.md 5, process.md 7 (Voice chain), models.md 1 and 2, overrides.md O6 and O7, preflight.py (delivery) and emotion_check.py (2026-12-28)"
     }
    ]
   }
