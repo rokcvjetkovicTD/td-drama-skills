@@ -1,5 +1,5 @@
 {
- "next_id": 641,
+ "next_id": 642,
  "lessons": [
   {
    "id": 1,
@@ -14198,10 +14198,11 @@
    "stage": "prompts",
    "rule": "When a character holds the silver cup through an emotional push-in or close shot (tears, a breakdown), name the cup's shape in that storyboard row itself ('the egg-shaped, handle-free silver cup held upright in both hands round its body'), not only in KEY PROPS; and when a clip's last frame shows a wrong prop, pass the next clip only a crop of that frame without the prop (a face crop), never the whole frame.",
    "why": "In C20 S29 the G push on a crying Emma turned the egg-shaped tumbler into a straight mug with a handle from the shot's first frame, although KEY PROPS said 'handle-free' twice and the cup reference was passed; S30 then got the shape in its E and A rows and only a face crop of S29's last frame, and its cup stayed right in every shot.",
-   "status": "candidate",
-   "seen": 2,
+   "status": "confirmed",
+   "seen": 3,
    "ads": [
-    "C20_NEIGHBOUR_EN"
+    "C20_NEIGHBOUR_EN",
+    "C20_OMA_DE"
    ],
    "created": "2026-12-22",
    "evidence": [
@@ -14214,6 +14215,11 @@
      "date": "2026-12-23",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "S29 fixed (2026-12-23, editor 'Popravi S29'): the shape in the row plus a right opening still (an unused frame of an earlier push, graded to the neighbours) gave the egg-shaped cup without a handle in all 193 frames of an 8 s tear push"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE 2026-12-28, S41 take 2: take 1 showed a wedding band the wardrobe plan had taken off. The second take said 'her hands are bare of jewellery' in her line and in the row and had 'a ring, a wedding band' in the negative, but two whole frames of take 1 were attached as 'exactly like this': the band came back on the same finger. A frame that shows a wrong detail is cleaned or cropped before it becomes a reference; words and the negative do not beat it. Painted out with ring_out.py"
     }
    ]
   },
@@ -16513,6 +16519,25 @@
      "date": "2026-12-28",
      "ad": "",
      "text": "retired: merged into R14, R16, What wins (ours over the start text), craft.md 5, process.md 7 (Voice chain), models.md 1 and 2, overrides.md O6 and O7, preflight.py (delivery) and emotion_check.py (2026-12-28)"
+    }
+   ]
+  },
+  {
+   "id": 641,
+   "stage": "scenes",
+   "rule": "A two-shot of a standing and a kneeling or seated person does not fit the square crop: HappyWan puts the standing head at 18 to 21 percent of the frame height, whatever the HEADROOM line says and although a lowered framing frame is attached, so 1:1 cuts the standing person at the eyes. Stage such a line with both heads near one height (both seated, or the lower person on a stool), or plan it knowing that the square keeps only the speaker, who must be the lower one.",
+   "why": "The band of the 1:1 crop is 56 percent of the frame height; a standing head and a kneeling head are about 40 percent apart, and the model fills the frame from the top.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE S41 (2026-12-28), a kneeling dressmaker speaking up to a standing customer: take 1 the listener's eyes at 18 percent ('her eyes two fifths of the way down the frame'); take 2 with the full line for both heads and take 1's frame moved 120 px down as the framing reference: 20 percent. The speaker, lower in the frame, was inside both times."
     }
    ]
   }

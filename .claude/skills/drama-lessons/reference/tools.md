@@ -1032,6 +1032,9 @@ Rules live in SKILL.md, not here.
   USD a minute) goes into report.md with its minutes and one line to the editor [L289]
 
 ## ffmpeg and shell
+- `scripts/ring_out.py <src> <out> <first frame> <last frame> <x> <y>`: a small ring painted out of a hand in a held shot
+  (found afresh in every frame, filled from the skin beside it); free, where a new take would bring the ring back from
+  its reference frames (C20_OMA_DE S41: 157 frames, checked enlarged at the start, the middle and the last frames).
 - A join made by hand that ends a clip at its own cut: cut by frame number, not by seconds. A cut found at 4.42 s is
   frame 106, which starts at 4.4167 s; `trim=0:4.42` kept that frame, and the clip's next shot flashed for one frame
   before the following clip (C20_OMA_DE, the phone sequence; the editor saw it in the review file: 'nenaden cut vmes
