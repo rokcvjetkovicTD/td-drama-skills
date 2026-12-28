@@ -1,5 +1,5 @@
 {
- "next_id": 627,
+ "next_id": 628,
  "lessons": [
   {
    "id": 1,
@@ -15241,7 +15241,7 @@
    "rule": "Before a still with people is approved, and before a clip is ordered on an empty background, look enlarged at what sits exactly behind and above each head: a thing of the background that touches the hair is read as worn (a tree's red bow became a hair bow, lights a tiara, a lit branch antlers, a porch roof a hat). An empty background shows it only with the planned head drawn on it: head_plan.py, also on the sheets of ref_crops.py and scene_check.py pre. Move the crop, the person or the thing in the set first; on a finished still take it out with a local fix that copies the same background next to it, and check the hair line enlarged.",
    "why": "The viewer reads the outline of the head as one shape; the fault is invisible in the thumbnail and would go into every clip that takes the still as its reference.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -15256,6 +15256,11 @@
      "date": "2026-12-24",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "S35 (Christmas Eve): the background had been made as an empty crop with a lit young tree in its middle; the clip came back with two lit branches right above Emma's hair in three shots, like antlers; S37's empty background had a porch roof at the same place and was moved sideways before the order, free"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S35 v2, 2026-12-28: same shot ordered again with the background crop moved until only a dark house stood behind her hair: no antlers, right on the first try, face, light and clothes as in v1"
     }
    ],
    "history": [
@@ -16115,6 +16120,25 @@
      "date": "2026-12-28",
      "ad": "C20_DANCE_EN",
      "text": "C20_DANCE_EN 2026-12-28: lines 1 to 5 sent three times as A (as made) and B (cleaned): hiss in the pauses -42, -30 and -36 dB against the speech before, -66, -49 and -72 dB after, lag 0.0 ms. The editor: 'Zvok B, nadaljuj'."
+    }
+   ]
+  },
+  {
+   "id": 627,
+   "stage": "prompts",
+   "rule": "Plan a single's head with its middle at 35 to 65 percent of the frame width and say it in the prompt: 'stands in the middle of the frame, her whole face and all of her hair on both sides of it inside the frame from the first frame to the last, a strip of the wall visible beside her hair'. Never 'stands screen-right' in a single: the person lands at least that far out, a hand-over leans her further, and the side of the frame cuts the face. head_plan.py, ref_crops.py and scene_check.py pre warn before the order, scene_check.py clip (face_height.py) after it.",
+   "why": "The eyeline already says which side the partner is on; the position at the edge adds nothing and costs a cheek, and in a 1:1 or 4:5 crop nothing can bring it back",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S37 v1, 2026-12-28: head planned at 57 to 101 percent of the width, 13 to 33 percent of her face outside for the whole 4 s; every other single of the scene 0. Free mitigation: cut on the moving gift box before the worst frames. New take prepared with her in the middle and the background crop moved sideways"
     }
    ]
   }
