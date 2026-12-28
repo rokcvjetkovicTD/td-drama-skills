@@ -261,6 +261,14 @@ Rules live in SKILL.md, not here.
   dialogue tool's input: each cue with its own file and text), compares the words and files this clip got, and marks
   the row '(the part of the line in this clip)'. Keep one file per cue in that plan, as the house tool asks
 
+## clean_voice.py without ElevenLabs: the voice stem as its input
+- When ElevenLabs is dropped for an ad (L610), the chain runs locally and free: Demucs (`python3 -m demucs --two-stems=vocals
+  -n htdemucs`) gives the voice stem, and `clean_voice.py --file <stem as 48 kHz mono wav> <the speaker's voice sample>
+  <out.wav>` takes the hiss out and sets the tone to the sample. C20_DANCE_EN S01b (2026-12-28): the clip as made had its
+  room sound 27 dB under the speech (the prompt had asked for 'the soft rustle of cloth'); the stem's pauses were at -60
+  and -53 dB, after clean_voice.py -66 dB under the speech, lag 0.0 ms. A candidate until the editor's ear says yes: both
+  versions went to the editor at one loudness, the cleaned one with the clip's own room sound low-passed at 700 Hz.
+
 ## Voice-over: picture_fit.py --vo and vo_block.py
 - picture_fit.py --vo lays the take on a clip with no mouth on screen (R27) and takes each line from its spoken words
   out to the silence, not from ElevenLabs segment marks; NOTE or WARN shows where they disagree [L378]

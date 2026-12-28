@@ -147,6 +147,11 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   second in prompts that asked for a fast cut, and ended from 0.3 s before to 0.3 s after the end of its row: rows of
   2 to 3.4 s for 4 to 10 words were overrun. The woman with a voice sample ran 180 to 239 Hz across her lines; the man,
   described in words only, 108 to 161 Hz. Plan a row as 1 s, the line at about 3 words a second, then 1 s.
+- Our first clip made that way (C20_DANCE_EN S01b, 2026-12-28: one shot of 6 s, one speaker, her sample as the only audio):
+  every word came once; the line planned at 1.2 to 4.5 s was spoken from 1.32 to 5.54 s, because the two pauses the row
+  asked for as brief came out at 1.1 and 0.7 s, so the last word ended 0.5 s before the clip did and the written end
+  beat had no room. Her three phrases ran about 206, 211 and 179 Hz against the sample's 202 Hz and the body's 180 to
+  239 Hz. Give a line with pauses 1.5 s more than its words need, or write the pauses' lengths.
 - A row with no face in frame (an insert) absorbs the drift. A reaction row squeezed into a 0.7 s gap is overrun by the
   next line; 1.5 to 2.2 s of silence after the hit lines in Audio 1 gave every hit its row (R21). [L284, L328]
 - Room after a line: rows with 0.6 s and with 1 s after each line lost no word to a cut. After a clip's last line plan
@@ -178,6 +183,9 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   it alone, and look-alikes (a second pouch, a coffee tin, a jar, a box, a different bag) in the negative prompt (R37).
   A product placed only in KEY PROP was missing from the first wide: name it and its place in every row that shows it.
   [L346, L354]
+- A job refused by the content policy is refused at submission, within a minute: the house script prints
+  content_policy_violation, its state file has no request id and no credits line (C20_DANCE_EN S01a_t1, 2026-12-28; the
+  second job of the same batch, with the same sheets and one of the same voice samples, was made).
 - Refusals: HappyWan's content filter is not measured. Keep the words of product_and_policy.md 5 out of every clip
   prompt. The start text names refused jobs for an accent named by a nationality or a negation, and for a face made
   outside our Comfy account. [start text]
