@@ -221,8 +221,9 @@ Rules live in SKILL.md, not here.
   speech_natural.py did not run (C20_OMA_DE S07). A clip is spoken when plan.json gives it lines
 - Re-finishing a whole ad the R45 way, one case per script. A dialogue clip: finish_wan.sh <clip> <raw> <first> <last>
   full, with tmp/<clip>_headroom.json for shots whose eyes sit above 22.5 percent [L366]
-- A voice-over clip: the picture with the dry take only (picture_fit.py --vo, or the VO wav padded to the picture's
-  length; never -shortest on a shorter wav), then finish_clip.sh and subs_tv.py --fresh [L366]
+- A voice-over clip: the picture with the narrator's cleaned voice only (since 2026-12-28 the sound of the narrator's
+  voice clip, L641; the VO wav padded to the picture's length, never -shortest on a shorter wav), then finish_clip.sh
+  and subs_tv.py --fresh [L366]
 - A voice-over line over a dialogue clip: voice_iso.py first, mix the line into raw/<clip>_clean.mp4, then
   finish_clip.sh with the wider line range and subs_tv.py [L366]
 - A patch shot in a HappyWan clip: generate it with the clip's own voice of the line as Audio 1, lay its picture into
@@ -293,16 +294,17 @@ Rules live in SKILL.md, not here.
   from the same take: a line cut the same wrong way passes as SPEECH OK [L378]
 - A narration line ends at least 0.4 s before the picture does: finish_clip.sh fades the last 0.15 s. When --vo warns
   that the voice fills the picture, lay it again with --lead=0.1 --gap=0.12 (defaults 0.3, 0.25) [L388]
-- vo_block.py tmp/vo_edl.json builds a narrator block: silent shots cut frame-exact to the dry take's length, the take
-  alone as sound, TV subtitles from the take's character times (takes/VO.json) [L375]
+- vo_block.py tmp/vo_edl.json builds a narrator block: silent shots cut frame-exact to the narrator's voice length, that
+  voice alone as sound (its "take": the cleaned sound of the voice clip since 2026-12-28, L641), TV subtitles from its
+  word times [L375]
 - A person shot under a voice-over keeps its lips closed: measure the lip gap / face height with face landmarks over the
   whole shot (closed about 0.01 or less, speech about 0.06). Pick a replacement from `scripts/usage_map.py <master>
   --skip A-B`, never from memory: it lists the stretches of every raw clip that are not in the cut yet [L536]
   The map shows what is unused, not what is good: before an unused stretch goes into a plan or lowers a price, read why it was
   left out (plan.json `review_<take>` and `status` of that clip) and look at it large. C20_GIFTTAG_EN: two "free" stretches
   for the ending had been replaced for a brand mark on a stopwatch and printed packs; the price had to go back up.
-- finish_clip.sh's TV treatment puts a room on every voice, voice-over included. A dry narrator (R27) comes from
-  vo_block.py: high-pass 70 Hz, +1.5 dB at 3 kHz, light compression, -16 LUFS [L275]
+- finish_clip.sh's TV treatment puts a room on every voice, voice-over included. vo_block.py gives the narrator's voice
+  a high-pass at 70 Hz, +1.5 dB at 3 kHz, light compression and -16 LUFS [L275]
 
 ## Subtitles: subs_tv.py, subs_fix.py, caption_sync.py
 - drama-ad's subs.py rows can sit seconds off the speech (a row at 0.10 to 7.10 s for speech at 5.9 to 10.9 s): never
@@ -448,12 +450,18 @@ Rules live in SKILL.md, not here.
   `float_check.py --edl <edl.json>` every shot of a cut on the pictures it uses; scene_check.py clip runs it on every
   clip. It masks the large people (the detector of people_check.py), follows the band above the heads and the strips
   beside them, and prints drift and jitter at 480 px width: WARN float with the ready steady_shots.py line when a held
-  shot travels over 4 px, WARN shake over 0.3 px of jitter, a note for a row whose prompt asks for a move and for a
-  close shot it cannot read (people fill the frame: draw a box for shake_check.py or judge by eye). Against the hand
-  measurements of C20_DANCE_EN it read 15.2, 9.2, 25.7 and 13.9 px where the hand regions gave 13.9, 9.0, 28.6 and
-  12.6, and it found the unasked 133 px arc of S05. Steps added up frame by frame are biased in a band under about
-  50 px high (0.5 px a frame, 68 px over a locked shot): the check lays every frame against the shot's first one while
-  the frame has not travelled far; with shake_check.py use a band of 7 percent or more.
+  shot travels over 4 px (over 40 px: a move nobody asked for, too far to lock), WARN shake over 0.3 px of jitter
+  (0.5 px in a row whose prompt asks for a move: a smooth push-in reads 0.3 to 0.4 px because the band scales while it
+  is followed), a note for an asked move, for a file that is already locked and keeps up to 8 px (a slow zoom or
+  parallax, which a lock cannot take out) and for a close shot it cannot read (people fill the frame: draw a box for
+  shake_check.py or judge by eye). On C20_DANCE_EN it read 15.2, 9.1 and 29.7 px on S04a, S04b and S06c where the
+  regions drawn by hand gave 13.9, 9.0 and 28.6, and it found the unasked 133 px arc at the start of S05.
+- OpenCV's shift measure (cv2.phaseCorrelate) reads half a pixel for two EQUAL pictures on a side it pads to an odd
+  length (25, 27, 45, 75, 81, 125, 135, 225, 243, 375, 405, 625 px). Added up frame by frame that is a camera that
+  travels: top5 at 480x854 (42 px high, padded to 45) read 68 px over a locked shot, and so did every strip 72 percent
+  high (614 px, padded to 625). `camera_motion.py` now takes that reading off every box (`zero()`), so shake_check.py,
+  steady_shots.py and float_check.py give the same numbers on every region. A steady_shots.py run from before
+  2026-12-28 that printed a move of tens of pixels on a shot that looked still was this error: make that lock again.
 - A slow float is the commoner fault with HappyWan: the prompts said "locked off" and five of nine clips still travelled
   7 to 17 px in 5 to 7 s with a jitter of only 0.1 px (C20_DANCE_EN, 2026-12-28; a held shot stays under 2 px). The
   editor reads that as camera moves. Measure every clip, and give a close shot a box of room that no hair or shoulder

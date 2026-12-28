@@ -181,13 +181,6 @@ when. `Luka:` says whether the team lead has seen it.
 - We: prices in the market's own currency, as the script has them (R1).
 - Who: editor (L78). Luka: not recorded.
 
-## O21. A dry take for voice-over (stages 7 and 8)
-- Team: `drama-ad/SKILL.md` "Never lay the ElevenLabs track over Seedance's voice."
-- Team: `drama-ad/reference/decision_log.md` "Seedance's own voice; never the ElevenLabs track over it"
-- We: voice-over with every mouth closed (the narrator) may be the dry ElevenLabs take laid whole over the picture;
-  on-screen speech keeps the clip's own voice and nothing is laid over a mouth (R27, R45).
-- Who: editor (L290, L275). Luka: not recorded.
-
 ## O22. How closely a remix follows the reference (stages 0 and 1)
 - Team: `drama-ad/reference/decision_log.md` "Our own version of a reference ad from the editor's script, not a copy"
 - Team: `drama-ad/reference/decision_log.md` "Our editing rules only; the reference's shot rhythm is not copied"

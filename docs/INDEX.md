@@ -177,7 +177,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/patch_match.py` | Word swaps that cannot be heard: match the ElevenLabs word to the voice Seedance gave the speaker in this clip, |
 | `scripts/people_check.py` | people_check.py: is there a person in a shot who should not be there? Counts the people in every shot and compares them with the people of its SETUP. |
 | `scripts/phoneme_fix.py` | Repair ONE sound inside a word with the speaker's own sound from the same clip (pitch, tone and loudness of the |
-| `scripts/picture_fit.py` | Lay our ElevenLabs take UNTOUCHED on a HappyWan clip and move the PICTURE to it (editor, C20: the voice is never |
+| `scripts/picture_fit.py` | Only for an ad still made with ElevenLabs takes (R16, L640, L641). Lay our ElevenLabs take UNTOUCHED on a HappyWan clip and move the PICTURE to it (editor, C20: the voice is never |
 | `scripts/preflight.py` | Preflight: find the problems that caused regenerations BEFORE a clip is generated (standing step 6, rule R17). |
 | `scripts/previs.py` | A moving storyboard (previs) of a scene from its Blender set, free, before any paid still or clip: every shot at its |
 | `scripts/ref_crops.py` | Location references for every camera setup, cut from the wide stills of the place (standing step 4, reference/process.md |
