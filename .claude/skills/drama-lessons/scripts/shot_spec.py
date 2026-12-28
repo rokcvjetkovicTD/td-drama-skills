@@ -215,7 +215,7 @@ def main():
         frn = [nm(n_) for n_ in fr]
         who = (", ".join(frn[:-1]) + " and " + frn[-1] if len(frn) > 1 else frn[0]) if frn else st.get("subject", "the object")
         angw = {"eye": f"camera at {nm(speaker)}'s eye height", "slightly_high": f"camera slightly above {nm(speaker)}'s eye height, looking slightly down",
-                "slightly_low": f"camera slightly below {nm(speaker)}'s eye height, looking slightly up"}[ang] if speaker else "camera at table height"
+                "slightly_low": f"camera slightly below {nm(speaker)}'s eye height, looking slightly up"}[ang] if speaker else {"eye": "camera at table height", "slightly_high": "camera a little above it, looking down into it at about 35 degrees", "slightly_low": "camera low, just above the ground"}[ang]
         dof = "deep focus, the room readable" if f <= 35 else "background slightly soft" if f < 65 else "background softly out of focus"
         parts = []
         if size == "INSERT": parts.append(f"insert close-up of {st.get('subject', 'the object')}")
