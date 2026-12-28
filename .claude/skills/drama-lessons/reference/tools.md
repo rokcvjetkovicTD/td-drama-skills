@@ -329,6 +329,10 @@ Rules live in SKILL.md, not here.
   break and burns again; subs_tv.py does the move itself [L150]
 - First subtitle stretched because the recogniser missed a short opening word ("Aber?"): fix the times in the .ass,
   re-burn on `tmp/<id>_TV.mp4` with the team font dir, trim to the same length.
+- The recogniser drops a word that starts within about half a second of the start of the FILE (C20_DANCE_EN intro 3:
+  'Who' at 0.46 s of the cut's voice track came back as 'is that woman', with or without a longer lead of the line).
+  For word times of a whole cut put one second of silence before the track for the transcript only and take the second
+  off every time (scripts/examples/intro_join_example.py does).
 - The recogniser can place a short first word after a pause late (C20_NEIGHBOUR_EN S09 'No.': heard at 1.12 s with
   probability 0.07, the voice ran 0.53 to 1.12 s, so the caption came as the word ended) or stretch a word back over the
   pause before it ('What did you do?' captioned 0.57 s early). Since 2026-12-21 subs_tv.py starts such a caption where
@@ -951,6 +955,19 @@ Rules live in SKILL.md, not here.
   from huggingface.co) with instrument and mood texts over 10 s windows per section. AST AudioSet tags
   (MIT/ast-finetuned-audioset-10-10-0.4593) name effects (footsteps, door, knock) but say little more than 'Music' for a
   score.
+- `scripts/sound_tags.py <audio or video> [<from s> <to s>] [--win 3] [--hop 1]` prints what is in a sound second by
+  second with that AST tagger (music, speech, laughter, a crowd, near silence) and the share of each at the end: the
+  ear of a session that cannot listen. Run it before a file is called music, a laugh or a room tone, and on the cut's
+  own stems (intercut.py: tmp/<cut>_fx.wav, _music.wav) for every sound the brief names. Found with it on
+  C20_DANCE_EN (2026-12-28): a stretch noted as 'crowd laughter' from its level was the band; the team library's
+  rest_laugh.mp3 reads as a snicker of a few people at -50 dB (a hall's laugh it is not, even three times staggered)
+  and rest_room.mp3 as a murmur of speech; a clip whose note said 'the hall laughs' held no laugh at all.
+- A finished HappyWan ad's own hall music measured from its stems (C20_DANCE_EN, the model's sound, nothing laid):
+  17 dB under the voice while someone speaks, and up to the voice's level in the wordless gaps (median 3 dB under).
+- Music that the mix ducked can be evened out again for a new intro (gain per 0.6 s window, at most +24 dB), with
+  two cautions: cap the gain by the local peak (a soft clip turned a floor stomp into a square step, 14 dB of energy
+  above 6 kHz in a pause), and lay it so that the wordless gaps of the new cut play stretches the finished ad itself
+  plays loud, the lifted stretches under speech at the level they had (C20_DANCE_EN edit/build_intro3_sound.py).
 - Key: chroma_cqt of the harmonic part per 5 s against the Krumhansl profiles; one key over a whole act means one cue.
   Harmony changes: cosine distance of the chroma 2 s before and after each moment.
 

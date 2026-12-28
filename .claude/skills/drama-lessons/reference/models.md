@@ -250,6 +250,11 @@ what depends on the model: its call, its limits, how it behaves and what it cost
 - It also adds what nobody asked for: a tonal bed, swells, stings and music-like notes, also under silent reaction rows
   and when the prompt and the negative prompt say no music, and a steady hiss (over -52 dB against the speech it is
   heard as static). The music-like parts are not kept: music comes from ElevenLabs Music (R31). [L297, L323, L609]
+- A sound the prompt asks for comes back quietly in a clip made silent with a silence file as its only audio
+  (C20_DANCE_EN, 2026-12-28): the four wordless clips sat at -34 to -45 dB against -26 dB for the speaking ones, and
+  'Background: the laughter of the villagers around her' gave a snicker of a few people at -41 dB (sound_tags.py), not
+  a hall laughing. A crowd sound the story needs (the brief's 'Everybody laughs') is planned for the edit from stage 1,
+  with its source named in plan.json "sound".
 - What it cannot make on purpose comes from ElevenLabs sound effects (el_sfx.py) or drama-ad's sfx library: the
   designed effects of the edit (a sting on a hit, a whoosh on a transition, a boom), placed on the cut frames, and the
   sound of anything that is not in the picture (a door in another room, a phone off screen) (R31). [L498]

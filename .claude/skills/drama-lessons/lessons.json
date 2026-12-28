@@ -1,5 +1,5 @@
 {
- "next_id": 643,
+ "next_id": 644,
  "lessons": [
   {
    "id": 1,
@@ -16575,6 +16575,25 @@
      "date": "2026-12-28",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE 2026-12-28. Batch 1 (five clips, written small after pilot 2 had overshot): editor 'Prizori še vedno zgledajo nerealistično, malo preveč AI'. The same two clips made again with the same takes: the Wife's close shot on a new still from her portrait and with the new wording: mouth corners 0.026 to 0.041 while she speaks (live video 0.035 to 0.054), head roll 1.3 to 4.8 degrees, background detail 1.96 to 1.16; Sabine with the wording alone: blinks 1.3 to 3.8 in 10 s (live video 5.5), brows 0.015 to 0.032 (0.033). Editor after the old / new comparison: 'Pripravi po receptu'. Still open: facial detail is capped by 480p at about three quarters of the live video's close shots (an unsharp mask of 0.35 closes it where the background is soft), and Sabine's mouth shaping did not rise."
+    }
+   ]
+  },
+  {
+   "id": 643,
+   "stage": "edit",
+   "rule": "Read the brief's sound beats as a list before the edit list is written (the music it names, a laugh, a crash, a door, a silence) and prove each one in the cut's own stems before the editor sees the cut: what it is (sound_tags.py on tmp/<cut>_fx.wav and _music.wav) and how far under the voice it sits. A sound that stands only in a shot's note is not in the cut, and a level or a tempo does not say what sounds. Where the clip's own sound does not carry it, lay it from the library or ask for a generated one, and tell the editor which it is.",
+   "why": "The picture is checked frame by frame, the sound only by its level, and a session cannot listen: a story beat that lives in the sound goes missing unnoticed.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DANCE_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN intro 3 (2026-12-28): the brief says 'Everybody laughs' and 'The Christmas music stops, the band from the first dance starts'. The first finished candidate had the laugh at -45 dB (the clip's own sound held a snicker 28 dB under the voice; the shot's note said 'the hall laughs'), and a version without any music had been built as an alternative. Found only on reading the brief's own paragraph again before sending."
     }
    ]
   }
