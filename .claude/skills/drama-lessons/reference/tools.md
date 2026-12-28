@@ -932,6 +932,12 @@ Rules live in SKILL.md, not here.
   neighbours, level each to the same rms, loop them in random order with 60 ms crossfades to about 30 s at -54 dBFS rms,
   then set it as plan.json "sound" bed (C20 L03: sfx/L03_room_from_clips.wav from S20, a review sequence of seven clips
   at 0 percent dead air) [L526]
+- own_sound.py and a voice that 'echoes' (editor, C20_OMA_DE S41, 2026-12-28: 'ne zveni naravno in odmeva'): the model had put the
+  speaker into the room (a far speaker in a wide and a two-shot); Demucs kept the dry words as vocals and left the room in
+  no_vocals, and that stem went back under the clean voice 29 dB under the words, rising 39 dB with them (the ad's 39 other
+  clips: 47 to 72 dB under). No check of words, pitch or lips sees it, and voice_score.py reads the voice file, not the mix.
+  own_sound.py now measures it and lays such a stem only between the words (WARN own). When the editor names an echo, read
+  that figure first, then the voice chain: tmp/<clip>_own.wav against tmp/<clip>_close.wav in the words.
 - finish_wan.sh now ends with own_sound.py: the review copy gets the clip's own sound back under the voice and the bed
   (the Demucs no_vocals stem of tmp/iso/<clip>_src.wav, levelled to the raw clip's balance to the voice + 2 dB; a silent
   clip its raw sound +2 dB), because the isolation keeps only the words (editor 2026-12-22, C20_GIFTTAG_EN dinner and

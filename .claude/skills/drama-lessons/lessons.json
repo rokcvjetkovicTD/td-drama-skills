@@ -1,5 +1,5 @@
 {
- "next_id": 652,
+ "next_id": 653,
  "lessons": [
   {
    "id": 1,
@@ -15906,7 +15906,7 @@
    "rule": "Every ad starts on the voice chain \"restore\" (voice_restore.py, the editor's default since 2026-12-28) and is finished with it from the first clip. Only the editor's ear changes it, for one ad: at the pilot the editor gets one listening file with the same five lines (one per main voice), each as A restore, B clean (clean_voice.py) and C tv, on the same bed and each voice at -16 LUFS, with the letter burned into the picture. Another choice goes into plan.json \"voice_chain\", and every clip is finished with it, also those made before (free: the isolation is cached by the clip's sound).",
    "why": "The treatment decides how every voice of the ad sounds, the meters are split between the chains, and a chain chosen late means every clip is finished twice",
    "status": "confirmed",
-   "seen": 3,
+   "seen": 4,
    "ads": [
     "C20_OMA_DE",
     "C20_NEIGHBOUR_EN",
@@ -15928,6 +15928,11 @@
      "date": "2026-12-28",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-28: asked whether voice B (restore) holds for the whole ad and as the default for all our dramas, the editor answered 'Potrdi glas B'. On the same day the ear took clean on C20_OMA_DE and restore on C20_NEIGHBOUR_EN, so the default is only the start"
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE 2026-12-28: the ad runs on clean (the editor's pick at the pilot). When he called the dressmaker's voice in S41 unnatural and echoing, the echo was the own-sound layer (tools.md, own_sound.py); offered the same clip as B clean and C restored, both without that layer, he took C. Her voice is in one clip only, so the ad keeps clean and plan.json voice_chain_exceptions names the clip"
     }
    ],
    "history": [
@@ -16780,6 +16785,25 @@
      "date": "2026-12-28",
      "ad": "C20_DANCE_EN",
      "text": "C20_DANCE_EN (2026-12-28): the finished ad's after sheet of Sarah (pleasant, plain) went into two clips of intro 3 and into a finished candidate before the editor looked at it: 'Sarahin after ni sprejemljiv, before in mid sta okej. V afterju mora imeti veliko lepsi obraz, 10/10 baddie, ampak mora ostati prepoznavna kot ista Sarah.' The two after clips (0.55 USD) and the candidate are made again."
+    }
+   ]
+  },
+  {
+   "id": 652,
+   "stage": "voices",
+   "rule": "An ad started with takes is not kept on them by default: before its next paid batch, let the editor hear a guide track beside the finished sound of a clip made from it and of the same clip made without a take, and offer the switch to speech from the prompt (the lines in the rows, the ad's own voice samples as the only audio). A guide track that goes to the editor says on its face that it is the model's template and that the audience never hears it.",
+   "why": "The editor judges the sound he is sent: dry takes on digital silence read as the ad's sound, and the model does copy a take's voice and delivery (L612), so an editor who dislikes the takes gets clips that sound like them.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-28: the guide tracks of batch R1 went out with the price, unlabelled as a template. Editor: 'zvog v zgornjem clipu je zelo slab, ali je to namenjeno za v produkcijo?'. After a comparison (guide, the finished clip made from it, the same clip made without a take, the live video) and the figures (voice_score PQ: guide tracks 7.4 to 8.1, finished clips with takes 7.6 to 7.9, the finished clip without a take 8.1, the live video's own lines in its mix 5.8 to 7.4) the editor chose 'Prepiši brez predlog'. R14's sentence 'an ad already made with takes keeps them to its end' was written the same day by another session; here the editor moved the ad off its takes as soon as he was asked (the reading of his first remark as a dislike of the takes' sound is mine; he did not say which part sounded bad)."
     }
    ]
   }
