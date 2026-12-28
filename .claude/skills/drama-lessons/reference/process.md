@@ -316,20 +316,30 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   and new side by side and let the editor choose; a yes to a paid step is not a yes to replacing approved sound (L376).
 
 ### Voice chain (R45)
-- One chain per ad, chosen by ear on the pilot with the listening ladder (take, raw clip, isolated, finished; L453) and
-  written in plan.json "voice_chain": the clip's own generated voice (HappyWan re-performs the take; the take is the
-  guide and is never laid over the mouths), cleaned with voice isolation, then either the team's TV dialogue treatment
-  ("tv") or scripts/close_mic.py ("close", the editor's close studio sound, 2026-12-17), never both.
-- After isolation only the sounds the model invented at speech level are muted; the breaths next to a line stay (L408).
-- Candidate chain "restore" (2026-12-24, waits for the editor's ear; the default stays as it is until then):
-  scripts/voice_restore.py makes the voice from the clip's RAW sound with an open restoration model, matches its tone to
-  the guide take and evens the phrases without a compressor; words and timing stay. Free, about 1 s of work per second of
-  sound. voice_score.py shows for each clip which stage lowers the voice; hear both in one cut with intercut.py
-  "voice_files".
+- The default for every ad is the chain "restore" (editor, 2026-12-28, 'Potrdi glas B', after an A/B in the cut): the clip's
+  own generated voice (HappyWan re-performs the take; the take is the guide and is never laid over the mouths), brought
+  back to studio quality from the clip's RAW sound by scripts/voice_restore.py. An open restoration model takes out the
+  coding, the room and the noise; then the tone is matched to the guide take, a voice darker than every approved one is
+  lifted to them (the highs of a dark take are never copied: Olivia in L05f), and the phrases are evened in the pauses,
+  without a compressor. Words, timing and lips stay. Free, about 1 s of work per second of sound; no ElevenLabs isolation.
+- A voice still darker than its partner in the scene is made clearer with voice_restore.py <clip> --bright 3 (2 s; the
+  setting stays with the clip). Clearness is read apart on the vowels and on the s and sh sounds (voice_restore.py prints
+  what it lifted): a short line without an s reads dark in any average, and lifting its highs only brings hiss.
+- Where a voice loses its quality (25 clips, C20_GIFTTAG_EN, voice_score.py): the ElevenLabs take 7.4, HappyWan's raw voice
+  6.7, isolated 7.0, after close_mic.py 6.8, restored 7.8. So the take needs no polishing, no compressor touches a
+  generated voice (L604), and Audio 1 goes out at -16 LUFS (L605, guide_level.py; preflight WARN level).
+- finish_wan.sh rates every clip at its end: under 7.0, or worse than its raw sound, the voice is looked at before the
+  editor hears it (L606). The listening ladder (take, raw clip, finished) stays the way to find where a fault began (L453).
+- Only the sounds the model invented at speech level are muted (finish_wan.sh ... -- --mute a-b); the breaths next to a
+  line stay (L408). A laugh or a sob that came back changed keeps its raw sound (-- --raw a-b; LOST names the place).
+- Ads finished before 2026-12-28 carry "close" (isolation, then close_mic.py) or "tv" (isolation, then the team's TV
+  dialogue treatment) in plan.json "voice_chain". An approved cut changes its voices only with the editor's yes; then
+  voice_swap_mix.py lays the restored voices into the finished mix, and music, rooms, effects and picture stay as approved.
 - The scene's bed (room tone or the place's ambience, then foley) is laid after the treatment, clean and never
   amplified, at the levels below: a bed mixed in before the compressor pumps up into hiss (L351), and a clip without
   one is dead air and reads as a dub (L453). No clip is reviewed dry: finish_wan.sh takes the bed from plan.json
-  "sound". A voice heard from a distance (a wide, a shout across a street) gets distance in level and air.
+  "sound". A voice heard from a distance (a wide, a shout across a street) gets distance in level and air (the
+  restored voice is always close and dry: distance is laid on in the edit).
 - Voice samples: every speaker gets a 5 to 6 s clean sample of the cast voice (the voice-isolated ElevenLabs line of
   that character) as Audio 2 or 3 from the first clip on, also at a first appearance, unless the editor says otherwise
   at the pilot; after an approved clip the sample may come from that clip, as the start text says (editor 2026-12-18,
@@ -338,15 +348,15 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   whole (L290, overrides.md O21; editor 2026-12-18, L481).
 - `scripts/finish_wan.sh` does all of it and ends with scene_check.py clip (end beat, shot lengths, speech
   naturalness, dead air). The editor listens on headphones: a meter or a transcript cannot approve a voice. When the
-  editor says a voice is not okay, propose Auphonic on the voices layer and wait (L454); no cleaner is run on finished
-  voices unasked.
+  editor says a voice is not okay, read voice_score.py first: a clip with an older chain is finished with "restore"
+  (free); for one that has it, propose Auphonic on the voices layer and wait (L454).
 
 ### Levels (one table for every mix; R45, R31)
 Every other level in these files points here (cleanup 2026-12-18: four different numbers for the bed had grown in).
 
 | Layer | Level against the dialogue | How |
 |---|---|---|
-| Finished voice | -16 LUFS, peak under -1.5 dB | close_mic.py or the team's TV treatment, one of them (R45) |
+| Finished voice | -16 LUFS, peak under -1.5 dB | voice_restore.py (R45) |
 | The bed: room tone or the place's ambience | 22 dB under (street, cafe) to 25 dB under (quiet room) | after the treatment, clean, never amplified from a near-silent file; finish_wan.sh lays it on the review copy from plan.json "sound" |
 | Foreground action (footsteps, a box set down, a gate) | 14 to 18 dB under | drama-ad el_sfx.py, on the frame of the action |
 | Small background detail | 19 to 24 dB under | |

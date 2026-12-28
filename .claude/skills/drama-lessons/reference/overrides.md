@@ -110,9 +110,12 @@ when. `Luka:` says whether the team lead has seen it.
 - Team: `drama-ad/reference/decision_log.md` "Exact values in sound_and_edit.md, room tail 5 percent"
 - Team: `drama-ad/reference/sound_and_edit.md` "TV dialogue treatment on Seedance's own audio"
 - Team: `drama-ad/SKILL.md` "(TV treatment, subtitles under the mouth, trim, 4:5 check, final speech check, contact sheet)"
-- We: one voice chain per ad, chosen by ear on the pilot: the clip's own voice, voice isolation, then the team's TV
-  treatment or close_mic.py, never both; the scene's bed is laid clean afterwards; finish_wan.sh does it (R45).
-- Who: editor (2026-12-16 and 2026-12-17; L351, L453). Luka: not recorded.
+- We: the chain "restore" for every ad: the clip's own voice brought back from its raw sound (voice_restore.py), without a
+  compressor and without the TV treatment; the scene's bed is laid clean afterwards; finish_wan.sh does it (R45).
+- Why: the TV treatment and close_mic.py both carry a compressor, and that lowered the voice of 12 of 12 kitchen clips
+  (L604); on 25 clips the restored voice reads 7.8, the treated one 6.8, the ElevenLabs take 7.4.
+- Who: editor (2026-12-28, 'Potrdi glas B', after an A/B in the cut; before that 2026-12-16 and 2026-12-17: isolation, then
+  one treatment). Luka: not recorded.
 
 ## O13. The product faces the camera (stage 6)
 - Team: `drama-ad/reference/seedance_prompt_template.md` "label facing away or out of focus"

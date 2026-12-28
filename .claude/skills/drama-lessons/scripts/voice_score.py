@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """How good the voice of a clip sounds, stage by stage, so a bad voice is found before the editor hears it.
 
-    python3 voice_score.py <clip_id> [<clip_id> ...]        guide > Wan raw > isolated > finished > restored (what exists), from the ad folder
-    python3 voice_score.py --files <name>=<file>[@<from>-<to>] ...      any files (a cut's voice track, a reference drama)
+    python3 voice_score.py <clip_id> [<clip_id> ...] [--stages guide,raw,finished]        guide > Wan raw > isolated > finished > restored
+        (what exists), from the ad folder; finish_wan.sh runs it on every clip
+    python3 voice_score.py --files [<name>=]<file>[@<from>-<to>] ...      any files (a cut's voice track, a reference drama)
 
 PQ    production quality 1 to 10, facebook/audiobox-aesthetics (CC-BY 4.0): recording quality as listeners rate it
 P808  overall speech quality 1 to 5, DNSMOS (Microsoft, MIT)
 CPPS  how clear the voice's own tone stands over its noise, dB: a rough, coded or squeezed voice is lower
 All of them hear up to 8 kHz, on the spoken stretches only and at one loudness (PQ moves by 0.5 for 14 dB of level: never compare
 files of different loudness without this step). Reference points, C20_GIFTTAG_EN 2026-12-24: ElevenLabs takes 7.4, HappyWan raw 6.4
-(quiet kitchen talk) to 6.9, the voices the editor called bad 5.8 to 6.4. WARN under 7.0, and when a step of ours lowered the voice.
+(quiet kitchen talk) to 6.9, the voices the editor called bad 5.8 to 6.4, the restored voices the editor approved 7.3 to 8.1. WARN under 7.0, and when a step of ours lowered the voice.
 A meter cannot approve a voice (R45): it finds the clip to listen to. First run: 416 MB from huggingface.co into ~/.cache/td_voice."""
 import glob, json, os, subprocess, sys, types, warnings
 import numpy as np
@@ -66,14 +67,17 @@ def score(f, M, a=None, b=None):
 
 if __name__ == "__main__":
     if len(sys.argv) < 2: sys.exit(__doc__)
+    if "--fetch" in sys.argv: models(); print(f"models in {HOME}"); sys.exit()
+    only = None
+    if "--stages" in sys.argv: i = sys.argv.index("--stages"); only = {{"raw": "Wan raw"}.get(q, q) for q in sys.argv[i + 1].split(",")}; del sys.argv[i:i + 2]
     M = models(); first = lambda *f: next((q for p in f for q in sorted(glob.glob(p))), None)
     if sys.argv[1] == "--files":
         for q in sys.argv[2:]:
-            n, f = q.split("=", 1); f, _, w = f.partition("@"); r = score(f, M, *(map(float, w.split("-")) if w else ())); print(n.ljust(28), "PQ %.2f  P808 %.2f  CPPS %.1f  (%.1f s of speech)" % r if r else "no speech")
+            n, f = q.split("=", 1) if "=" in q else (os.path.basename(q), q); f, _, w = f.partition("@"); r = score(f, M, *(map(float, w.split("-")) if w else ())); print(n.ljust(28), "PQ %.2f  P808 %.2f  CPPS %.1f  (%.1f s of speech)" % r if r else "no speech")
         sys.exit()
     for c in sys.argv[1:]:
         S = {"guide": first(f"tmp/dlg/{c}_audio1.wav", f"scenes/{c}.mp3"), "Wan raw": first(f"tmp/iso/{c}_src.wav"), "isolated": first(f"tmp/iso/{c}_iso.*"), "finished": first(f"clips/{c}.mp4"), "restored": first(f"tmp/voice_new/{c}.wav")}
-        R = {k: r for k, f in S.items() if f and (r := score(f, M))}; print(c.ljust(6), " > ".join(f"{k} {r[0]:.1f}" for k, r in R.items()), "| P808", " > ".join(f"{r[1]:.1f}" for r in R.values()), "| CPPS", " > ".join(f"{r[2]:.1f}" for r in R.values()))
+        R = {k: r for k, f in S.items() if f and (not only or k in only) and (r := score(f, M))}; print(c.ljust(6), " > ".join(f"{k} {r[0]:.1f}" for k, r in R.items()), "| P808", " > ".join(f"{r[1]:.1f}" for r in R.values()), "| CPPS", " > ".join(f"{r[2]:.1f}" for r in R.values()))
         f = R.get("finished"); b = max((R[k] for k in ("Wan raw", "isolated") if k in R), default=None)
-        if f and f[0] < LOW: print(f"WARN voice {c}: PQ {f[0]:.1f} is under {LOW}: listen before the editor does" + (f"; the restored voice (voice_restore.py) reads {R['restored'][0]:.1f}" if "restored" in R else "; try voice_restore.py (free)"))
+        if f and f[0] < LOW: print(f"WARN voice {c}: PQ {f[0]:.1f} is under {LOW}: listen before the editor does" + (f"; the restored voice (voice_restore.py) reads {R['restored'][0]:.1f}" if "restored" in R else "; the restored voice reads 7.3 to 8.1 (plan.json \"voice_chain\": \"restore\", voice_restore.py, free)" if json.load(open("plan.json")).get("voice_chain", "restore") != "restore" else "; compare it with its guide and its raw sound (a quiet guide, a shout, an effect over the voice)"))
         if f and b and f[0] < b[0] - .15: print(f"WARN voice {c}: our own treatment lowered it from {b[0]:.1f} to {f[0]:.1f}")

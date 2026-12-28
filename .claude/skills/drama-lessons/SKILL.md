@@ -108,7 +108,7 @@ s = a step of the old SKILL.md, a file name = an old reference file (both in `re
 - **R25.** After every clip: voice_check.py and subs_11_check.py, every subtitle and every speaker's face inside 1:1 and 4:5 (crop_check.py; a speaker's eyes or chin outside is a visual fail), and each speaker's loudness measured (craft.md 8; overrides.md O18). A face too high for 1:1 is prevented in the prompt (HEADROOM block, craft.md 3) and repaired by regenerating the shot, never by moving the picture down and filling the top. [s6, s7, L36, L38, L238, L241, L493]
 - **R26.** Review every clip craft by craft and freeze every hit: the pain reads in one second with the sound off. A stoic face at a hit is a visual fail, and so are tears where the moment does not earn them (craft.md 8). [s15, s19, L80, L87, L490]
 - **R27.** Repair the cheapest way, in the start text's order: a cut, the word rebuilt from the speaker's own sounds in the same clip, a silent insert, a patch clip, a rewritten line once the editor approves it, a whole take last; never ElevenLabs or take audio over a generated mouth, and the editor sees the place before any paid fix. A fault in the picture (a wrong, floating or missing object) is fixed in the reference and that part regenerated, never painted, composited or inpainted into the shot (process.md 8; overrides.md O11, O21). [s12, L59, product_and_policy 6, L130, L132, L134, L168, L186, L187, L189, L203, L205, L209, L248, L259, L363, L290, L497]
-- **R45.** The voice in a finished clip meets R14: one voice chain per ad, chosen by ear on the pilot and written in plan.json "voice_chain" (the clip's own voice, voice isolation, then the TV treatment or close_mic.py), the scene's bed laid clean after it, no clip reviewed dry; finish_wan.sh does it, and the editor listens on headphones (process.md 7, Voice chain; overrides.md O12). [L322, L339, L351, L366, L396, L407, L408, L435, L453, L454]
+- **R45.** The voice in a finished clip meets R14: the clip's own voice, brought back to studio quality from its raw sound by the chain "restore" (voice_restore.py, free; the default for every ad: editor, 2026-12-28), no compressor on it, the scene's bed laid clean after it, no clip reviewed dry, and its score read before the editor hears it (voice_score.py, 7.0 or more); finish_wan.sh does it all, and the editor listens on headphones (process.md 7, Voice chain; overrides.md O12). [L604, L606, L322, L339, L351, L366, L396, L407, L408, L435, L453, L454]
 - **R28.** After every batch run continuity_pair.py and fill the continuity sheet (blocking_template.md 7). [s17]
 - **R38.** State changes and movable props are planned in plan.json ("continuity", "props") and restated in every clip of their range; objects, leans and emotional beats continue across every cut, and every change is shown on screen by an action (process.md 6; preflight checks). [colleague's skill, L163, L200, L210, L256, L257, L264, L267, L467]
 
@@ -178,8 +178,9 @@ subtitles show the script words, and a remix never takes the reference's people,
 7. **After every clip** (stage 7). First take the one-frame-a-second jumps out of a HappyWan raw clip (free, under a
    minute): `scripts/skip_smooth.py <raw> --sheet tmp/<clip_id>_skips.jpg`, look at the sheet and use `<raw>_smooth.mp4`
    from there on (L577, tools.md "Small jumps inside a shot"). A HappyWan clip is finished with `scripts/finish_wan.sh <clip_id> <raw> <first>
-   <last> full` (R45: one voice chain, the end beat kept, the scene's bed on the review copy). It runs the subtitles and
-   the voice, 1:1 subtitle, 1:1 face and speech checks (R25) and ends with `scene_check.py clip`: the length, the first
+   <last> full` (R45: the voice brought back to studio quality, the end beat kept, the scene's bed on the review copy). It
+   runs the subtitles and the voice, 1:1 subtitle, 1:1 face and speech checks (R25), rates how good the voice sounds (a
+   WARN voice is repaired before the editor hears it) and ends with `scene_check.py clip`: the length, the first
    and the last shot at least 1 s (R41), speech naturalness against the takes, the people in every shot against its SETUP
    (people_check.py, L485) and dead air (L453). Every LISTEN line is
    played to the editor beside its take. Review craft by craft with every hit frozen (R26, craft.md 8); run
@@ -207,8 +208,9 @@ subtitles show the script words, and a remix never takes the reference's people,
    to the benchmark's rhythm (R30, R49, process.md 7). Lay the ad's few accents with drama-ad's el_sfx.py by R31's
    budget (one or two booms, the transition sounds of R48, a sound-effect bed), then the finishing pass (R50). Coffee 2.0
    ends on its last clip, without a CTA video (R32). Music from ElevenLabs Music after picture lock, priced and asked first (R31). Say in one line what hook you built.
-   When the editor says a voice is not okay at any of these stages, propose a cleaner pass in Auphonic on the voices
-   layer and wait for the answer (R45); never run a cleaner unasked.
+   When the editor says a voice is not okay at any of these stages, read voice_score.py for the clip first: a clip with an
+   older voice chain is finished with "restore" (free); one that has it already goes to the editor with a proposal, a
+   cleaner pass in Auphonic on the voices layer, and waits for the answer (R45).
 10. **End of the ad** (stage 10). In drama-ad stage 10, before the report, go through every regeneration, word swap and editor
     answer of this ad and make sure each one that taught something is a lesson. List the added or confirmed ids in
     report.md under "Lessons", tell the editor how many in one line, and end with the highlighted summary (R34).

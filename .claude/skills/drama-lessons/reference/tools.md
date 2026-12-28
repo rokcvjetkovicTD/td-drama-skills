@@ -250,7 +250,7 @@ Rules live in SKILL.md, not here.
   un-subtitled file); still look at the first frame after every cut on the contact sheet [L356]
 - subs_tv.py keeps a line with a pause before its hit word in one caption, so the hit word shows before it is spoken:
   split it into one caption per part in tmp/<id>_tv.ass, then subs_tv.py <id> --burn [L426]
-- subs_tv.py --burn gives the clip its approved voice chain back when plan.json "voice_chain" is "close" (until 2026-12-24 it
+- subs_tv.py --burn gives the clip its voice chain back ("restore" or "close", plan.json "voice_chain"; until 2026-12-24 it
   left the TV chain in the clip: five clips changed their voice with a caption).
 - After a correction by hand in tmp/<id>_tv.ass burn with subs_tv.py <id> --burn: a plain run writes the .ass again from
   the subs.py rows and drops the correction [L198]
@@ -311,15 +311,25 @@ Rules live in SKILL.md, not here.
   finished, restored) with two public listening models at one loudness, about 4 s per stage after the start; WARN under
   7.0 and where a step of ours lowered it. `--files <name>=<file>@<from>-<to>` for a cut or a reference drama. First run
   416 MB from huggingface.co. Restarting many downloads there is refused for a minute (rate limit): it tries again.
-- `scripts/voice_restore.py <clip>` writes tmp/voice_new/<clip>.wav, the restored voice (process.md 7, Voice chain), and
-  prints LOST and LAG where a laugh, a last consonant or the timing did not come through. First run 1 GB. Model: Sidon
-  v0.1 (MIT licence). The NISQA quality models are for non-commercial use only: not for our ads.
+- `scripts/voice_restore.py <clip>` is the voice chain of every ad since 2026-12-28 (process.md 7, Voice chain; finish_wan.sh
+  runs it): tmp/voice_new/<clip>.wav. It prints LOST and LAG where a laugh, a last consonant or the timing did not come
+  through (against the raw sound with its room a step or a door reads as LOST too: the Demucs vocals stem in
+  tmp/stems/htdemucs/<clip>_src/ decides). Many clips: `--clips S01,S02,...` loads the model once; three runs side by side
+  take TD_THREADS=1 each on 4 cores. First run 1 GB (setup.sh fetches it). Model: Sidon v0.1 (MIT licence). The NISQA
+  quality models are for non-commercial use only: not for our ads.
+- `scripts/voice_swap_mix.py <voice stem.wav> <out.wav>` changes the voices inside a cut that is already mixed and approved:
+  it finds every spoken stretch of the voice layer in the clips' own sounds (to the sample), lays the new voice there under
+  the old outline (mutes, cuts and loudness stay) and leaves a dry voice-over take alone. Then the new voice layer goes
+  back with the old music, bed and effects layers, one gain to -16 LUFS, the picture copied. Cuts built with intercut.py
+  take "voice_files" in their edit list instead.
+- `scripts/guide_level.py <file> [<file> ...]` brings Audio 1 and the voice samples to -16 LUFS in place (L605).
 - `scripts/clear_voice.py <clip> [<spec.json>]` repairs a muffled clip from its own voice, free, about 40 s: an equaliser,
   a shelf per phrase, and the band over 5.6 kHz written new by an open speech super-resolution model (fetched once,
   440 MB), because above about 7 kHz a muffled voice holds only codec hiss and an equaliser alone lifts that. Then
   close_mic.py as always. Lower the phrases that turn sharp (a word full of s: -6) and the laughs and breaths (-4 to -6),
   measure against the partner's lines, and check pitch, timing and words after it. A second finish_wan.sh undoes it.
   C20_GIFTTAG_EN L05f (2026-12-24): vowels at 4 to 12 kHz from -40 to -29 dB (Sarah -28), pitch and timing unchanged.
+  Only for an ad with the older chain "close": "restore" matches the tone to the take by itself.
 - A voice can also sound thick because the own-sound stem carries its consonants a second time: see intercut.py's WARN.
 
 ## continuity_pair.py and the scene by numbers
