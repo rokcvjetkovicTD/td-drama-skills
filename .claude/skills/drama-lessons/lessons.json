@@ -1,5 +1,5 @@
 {
- "next_id": 630,
+ "next_id": 632,
  "lessons": [
   {
    "id": 1,
@@ -16203,6 +16203,44 @@
      "date": "2026-12-28",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE 2026-12-28: S32 and S33p show the pantry door with the leaf at the right of the gap, as the still; S35, made in the same wave from the same still with 'the pantry door opens; Maria steps out', opens with the leaf at the LEFT of the opening for its first half second. Fixed in the edit by starting S35 at frame 14; a new take would have cost 0.75 USD."
+    }
+   ]
+  },
+  {
+   "id": 630,
+   "stage": "qa",
+   "rule": "Measure the first frame of every clip that was told to open on a frame against that frame before it is colour-matched or cut beside another clip of the same setup (match_look.py fit prints scale and shift): HappyWan can open tighter and higher than the frame, and a pixel-on-pixel colour fit on such a clip is wrong.",
+   "why": "The prompt line 'the shot opens exactly on @image1' holds in most takes, not in all; the difference is too small to see in a strip of frames and large enough to spoil a colour fit and to make two shots of one setup jump in size.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE batch 1, 2026-12-28, five one-shot clips: I3W2 scale 0.99, I3S1 1.01, I3G 1.01, I1W 1.02, I3W1 1.06 with the picture 10 percent of the height higher (its opening frame was an upscaled crop of the live video). The pixel-on-pixel LUT on I3W1 took the face from L 33 to 29 against 42 in the reference; fitted on the laid-over reference the agreeing pixels went from 0.029 to 0.016 mean difference."
+    }
+   ]
+  },
+  {
+   "id": 631,
+   "stage": "locations",
+   "rule": "Match every generated still to the footage it must sit beside before it becomes an opening frame (still_match.py: aligned for an edit of a frame, regions for a new angle): an image model given a frame 'for the light and the colours' returns a darker and greyer picture.",
+   "why": "The clip keeps the state of its opening frame for its whole length, so a still that is half a stop darker and less saturated than the footage gives a clip that does not belong to it, and no later grade is as exact as the one fitted on the still.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-28, three Seedream 5.5 stills with frames of the live video attached: the Husband's close-up skin L 30.5, a +14.9, b +16.1 against 34 to 38, +21, +23 to +28 in the footage; the young woman's skin L 34.5, b +18 against Sabine's 39.6, +25.7; the toast (an edit of the frame, laid over it: scale 0.958, 5 percent tilt) 0.027 mean difference on the agreeing half, 0.013 after the fit."
     }
    ]
   }

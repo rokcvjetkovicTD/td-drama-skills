@@ -668,6 +668,16 @@ Rules live in SKILL.md, not here.
   come tagged bt709. A filter chain that passes through RGB (lut3d, an overlay) goes back to YUV with BT.601 and drops the tag unless told:
   `scale=out_color_matrix=bt709:out_range=tv` before `format=yuv420p`, and `-colorspace bt709 -color_primaries bt709 -color_trc bt709` on the
   output; a 480x854 file without the tag is shown with BT.601 by players that go by size. Check with ffprobe stream=color_space.
+- A clip does not always open exactly on its opening frame: C20_DUBAI_DE batch 1 (five one-shot clips, each told 'the shot opens exactly on @image1'): two
+  opened on it (scale 0.99 to 1.01), two sat 1 to 2 percent tighter, one 6 percent tighter and 10 percent higher (I3W1, opening frame an upscaled crop).
+  A pixel-on-pixel fit on that clip darkened the face by 10 L. `match_look.py fit` therefore lays the reference over the first frame by its features
+  first (ORB, shift and scale), prints the scale and shift it found and fits on the overlap. Read that line: it is also the measure of how far two
+  clips of one setup differ in framing before they are cut near each other.
+- `scripts/still_match.py`: the same for a generated still before it becomes an opening frame. Seedream stills made with a frame of the footage
+  attached 'for the light and the colours' came back darker and greyer than the footage (skin 4 to 6 L lower, chroma 5 to 13 lower; C20_DUBAI_DE, three
+  stills). `aligned <still> <reference> <out>` for a still that is an edit of the reference (the frame with a man made to stand, the camera tilted up):
+  the reference is laid over it and the map is fitted on the half that still agrees. `regions <still> <reference> <out> skin=...:... wall=...:...`
+  for a new angle: like areas in pairs (boxes in 480x854), matched from dark to light, one gentle colour matrix for all.
 - `scripts/match_look.py fit <clip> <the frame it opened on> <out.cube>`, then `apply`: the model's own shift against its opening frame, undone
   with a 3D LUT fitted on the clip's first frame (free, seconds). C20_DUBAI_DE I3W3_t3: after it the wife's face, her dress, the sky and the table
   read within one unit of the body's frames on L, a, b and saturation (before: face saturation 49 against 53.5, table b 20.4 against 24.5).
@@ -694,6 +704,8 @@ Rules live in SKILL.md, not here.
   in place of 'this place'. shot_spec.py prints one LIGHT line per light with its setups, writes them to the .out.json as "lights" and "light_of", and
   preflight.py asks each clip for the line of the setups it uses. Measure each side on its own frame: one line for both sides either darkens the bright
   side or lifts the dim one.
+- "say": {"HusbandUp": "Husband"} on a setup: the set knows a standing or moved person under a second name; the SETUP line then writes the
+  character's one name, so the prompt never holds 'HusbandUp'.
 
 ## head_plan.py: what stands above each head
 - `head_plan.py blocking/<Lxx>_setups.json` draws each framed person's planned head on the still or empty background of every
