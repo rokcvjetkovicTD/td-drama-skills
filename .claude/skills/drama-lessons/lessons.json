@@ -1,5 +1,5 @@
 {
- "next_id": 626,
+ "next_id": 627,
  "lessons": [
   {
    "id": 1,
@@ -16082,6 +16082,25 @@
   },
   {
    "id": 625,
+   "stage": "prompts",
+   "rule": "A new shot that must sit beside existing footage (an intros-only iteration, a patch) opens on a frame from the settled part of that footage's shot: at least a second after its cut, with no caption, and only after the shot has been followed frame by frame (saturation and colour of dress, skin, sky and table; the lead's pose), because a video model's first second after a cut can sit in another state and the new clip keeps the opening frame's state for its whole length. Write LIGHT from the level measured on that frame (shot_spec light.mood), never the default high key, bind exposure, colours and softness to the frame in LOOK, and keep the performance of a quiet line small: 'eyelids and eyebrows relaxed, small mouth movements', never 'wide eyes', 'brows lift' or 'open disbelief'.",
+   "why": "The editor judges such a shot at the cut into the old footage: a brighter, cooler, more saturated picture and a bigger expression than the shots around it read as artificial at once, although every check on the clip itself passes.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE pilot 2 (I3W3_t2), editor 2026-12-28: 'kader z glavno osebo ne deluje dovolj realistično. Svetloba nanjo pada nenaravno, barve so preveč nasičene, poteze obraza pa preveč poudarjene.' Measured: the opening frame was frame 548 of the body, 0.1 s after its cut (dress saturation 66, Lab a -5.4, the lead upright); from 19.2 s the body holds 56 and -0.5 and she leans forward; the pilot stayed at 66 and -5.5 for 11 s with a paler face (saturation 46 against 54). The prompt said 'Rembrandt light, key-to-fill 2:1, bright and soft, high key', 'wide eyes', 'her brows lift, her lips part'."
+    }
+   ]
+  },
+  {
+   "id": 626,
    "stage": "voices",
    "rule": "Without ElevenLabs (L610) the ad's voice chain is local: the voice stem of the clip (Demucs htdemucs, two stems), then clean_voice.py --file with the speaker's own voice sample as the tone reference, then the clip's own room sound laid back under it low-passed at 700 Hz and 6 dB down, voice to -16 LUFS. Send the editor the same scene as made and cleaned, at one loudness, and let the ear choose once for the whole ad.",
    "why": "The model's own sound sits only about 27 dB under the speech, and our rule is a studio voice with no hiss between the words; the cleaned voice also takes a bed, which the scene needs beside a body that is full of music and room sound.",

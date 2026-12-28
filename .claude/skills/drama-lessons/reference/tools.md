@@ -292,6 +292,9 @@ Rules live in SKILL.md, not here.
 - A person shot under a voice-over keeps its lips closed: measure the lip gap / face height with face landmarks over the
   whole shot (closed about 0.01 or less, speech about 0.06). Pick a replacement from `scripts/usage_map.py <master>
   --skip A-B`, never from memory: it lists the stretches of every raw clip that are not in the cut yet [L536]
+  The map shows what is unused, not what is good: before an unused stretch goes into a plan or lowers a price, read why it was
+  left out (plan.json `review_<take>` and `status` of that clip) and look at it large. C20_GIFTTAG_EN: two "free" stretches
+  for the ending had been replaced for a brand mark on a stopwatch and printed packs; the price had to go back up.
 - finish_clip.sh's TV treatment puts a room on every voice, voice-over included. A dry narrator (R27) comes from
   vo_block.py: high-pass 70 Hz, +1.5 dB at 3 kHz, light compression, -16 LUFS [L275]
 
@@ -643,6 +646,17 @@ Rules live in SKILL.md, not here.
   swallowed word as if it had been said. `speech_look.py <clip>` prints the voiced stretches of the clip beside its guide
   lines; `speech_look.py out.png raw/x.mp4:0.4:2.2:"raw" takes/y.wav:0:1.5:"take"` shows both as spectrograms. Eight warnings of
   C20_NEIGHBOUR_EN's 13 Christmas clips came down to one real fault this way (S32's swallowed "I'm").
+
+## shot_spec.py: the LIGHT line of a place that already exists on film
+- `light.mood` (2026-12-28) puts the level in our own words in place of the three steps the ratio gives ('bright and soft, high key' up to 2.5:1,
+  'contrasty and dramatic', 'low key with deep shadows'). Measure it on a frame of the footage the new shots must sit beside: the lead's face
+  against the tabletop or wall beside her (Lab L), the two halves of the face against each other, the saturation of skin and dress. C20_DUBAI_DE:
+  face L 37 against a tabletop of 37.5, halves 1.03 to 1.06:1, written as 'soft, even and dim: the faces are no brighter than the warm tabletop
+  and keep the muted colours of the room'. The stage 2 line (2:1, 35 degrees: 'Rembrandt light ... bright and soft, high key') made the pilot look lit.
+- It now warns when an evening place whose style names dusk, blue hour, night or candles is given 2.5:1 or less without a mood.
+- Which frame of existing footage a new shot opens on: follow the shot frame by frame first (dress, face, sky and table: saturation and Lab a, b; white
+  pixels in the caption band). The live video's shot 4 spent its first second in another state (dress saturation 66 falling to 56, a -5.4 rising to -0.5,
+  the lead upright, then leaning forward); the caption-free frames of the settled part lay between two sentences (21.2 to 21.6 s) and in one gap at 23.6 s.
 
 ## head_plan.py: what stands above each head
 - `head_plan.py blocking/<Lxx>_setups.json` draws each framed person's planned head on the still or empty background of every
