@@ -8,12 +8,14 @@ and greyer than the live video, although its frame was attached as the look).
     python3 still_match.py regions <still.png> <reference.png> <out.png> name=sx0,sy0,sx1,sy1:rx0,ry0,rx1,ry1 [...]
         no pixel of the two pictures is the same: pairs of like areas (skin to skin, wall to wall, wood to wood), boxes in a 480x854
         frame; inside each pair the colours are matched from dark to light (five steps), and one gentle colour matrix is fitted to all pairs
+        (--hold 0.1 keeps the matrix nearer to 'no change': use it when the default turns whites or the sky to another hue)
 
 Colour and level only; shapes, faces and sharpness stay as the still has them. Prints the pairs before and after."""
 import subprocess, sys
 import cv2, numpy as np
 
 W, H = 480, 854
+LAM = 0.02          # how firmly the colour matrix is held near 'no change': --hold 0.1 for a gentler map when few areas are paired
 
 
 def feats(x):
@@ -71,7 +73,7 @@ def regions(still, ref, out, pairs):
             ms = ps[(ls >= np.quantile(ls, q0)) & (ls <= np.quantile(ls, q1))].mean(0); mr = pr[(lr >= np.quantile(lr, q0)) & (lr <= np.quantile(lr, q1))].mean(0)
             X.append(ms); Y.append(mr)
         names.append((name, sb, rb))
-    X, Y = np.array(X), np.array(Y); F = np.c_[np.ones(len(X)), X]; I = np.r_[np.zeros((1, 3)), np.eye(3)]; lam = 0.02
+    X, Y = np.array(X), np.array(Y); F = np.c_[np.ones(len(X)), X]; I = np.r_[np.zeros((1, 3)), np.eye(3)]; lam = LAM
     C = np.linalg.solve(F.T @ F + lam * np.eye(4), F.T @ Y + lam * I)                             # a colour matrix, held near "no change"
     print("colour matrix (offset, then R, G, B in rows):"); print(np.round(C, 3))
     write_lut(lambda g: np.c_[np.ones(len(g)), g] @ C, out + ".cube"); apply_lut(still, out + ".cube", out)
@@ -85,6 +87,7 @@ def regions(still, ref, out, pairs):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if "--hold" in a: i = a.index("--hold"); LAM = float(a[i + 1]); del a[i:i + 2]
     if len(a) < 4: sys.exit(__doc__)
     if a[0] == "aligned": aligned(a[1], a[2], a[3])
     elif a[0] == "regions": regions(a[1], a[2], a[3], a[4:])
