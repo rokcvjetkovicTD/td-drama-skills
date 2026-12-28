@@ -954,6 +954,11 @@ Rules live in SKILL.md, not here.
   neighbours, level each to the same rms, loop them in random order with 60 ms crossfades to about 30 s at -54 dBFS rms,
   then set it as plan.json "sound" bed (C20 L03: sfx/L03_room_from_clips.wav from S20, a review sequence of seven clips
   at 0 percent dead air) [L526]
+- voice_restore.py after a line, in a shot where the person walks off: the restoration read her steps as a phrase, lifted them
+  14 dB and gave them a voice-like sound (C20_OMA_DE S47: voice_swap.py printed BACK 6.16-6.85 (-67>-3); in the raw those
+  seconds were unvoiced, 29 dB under the line; a recogniser read a whole sentence into the restored version). Every BACK
+  outside the lines is read against the raw: unvoiced and quiet there means steps or cloth, so --mute the span and let
+  own_sound.py bring the steps. A LOST sound of the person (a sigh at the end) comes back with --keep a-b@0 (L653).
 - own_sound.py and a voice that 'echoes' (editor, C20_OMA_DE S41, 2026-12-28: 'ne zveni naravno in odmeva'): the model had put the
   speaker into the room (a far speaker in a wide and a two-shot); Demucs kept the dry words as vocals and left the room in
   no_vocals, and that stem went back under the clean voice 29 dB under the words, rising 39 dB with them (the ad's 39 other
