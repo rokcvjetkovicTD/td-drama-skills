@@ -16172,7 +16172,7 @@
   {
    "id": 625,
    "stage": "prompts",
-   "rule": "A new shot that must sit beside existing footage (an intros-only iteration, a patch) opens on a frame from the settled part of that footage's shot: at least a second after its cut, with no caption, and only after the shot has been followed frame by frame (saturation and colour of dress, skin, sky and table; the lead's pose), because a video model's first second after a cut can sit in another state and the new clip keeps the opening frame's state for its whole length. Write LIGHT from the level measured on that frame (shot_spec light.mood), never the default high key, bind exposure, colours and softness to the frame in LOOK, and keep the performance of a quiet line small: 'eyelids and eyebrows relaxed, small mouth movements', never 'wide eyes', 'brows lift' or 'open disbelief'.",
+   "rule": "A new shot that must sit beside existing footage (an intros-only iteration, a patch) opens on a frame from the settled part of that footage's shot: at least a second after its cut, with no caption, and only after the shot has been followed frame by frame (saturation and colour of dress, skin, sky and table; the lead's pose), because a video model's first second after a cut can sit in another state and the new clip keeps the opening frame's state for its whole length. Write LIGHT from the level measured on that frame (shot_spec light.mood), never the default high key, and bind exposure and colours to the frame in LOOK (its softness too only in a wide shot: a close shot has the focus on the eyes, L642). Leave out the cues that overshoot ('wide eyes', 'brows lift', 'open disbelief'), but never write the face still in their place: 'eyelids and eyebrows relaxed, small mouth movements' gave talking portraits the editor called too AI; the performance is written as a person talking (L642).",
    "why": "The editor judges such a shot at the cut into the old footage: a brighter, cooler, more saturated picture and a bigger expression than the shots around it read as artificial at once, although every check on the clip itself passes.",
    "status": "confirmed",
    "seen": 2,
@@ -16196,6 +16196,9 @@
      "ad": "",
      "text": "editor: Editor 2026-12-28 on C20_DUBAI_DE: pilot 2 'ne deluje dovolj realistično. Svetloba nanjo pada nenaravno, barve so preveč nasičene, poteze obraza pa preveč poudarjene'; pilot 3, opened on the settled frame with the measured light and the small performance: 'Potrdi pilot 3'."
     }
+   ],
+   "history": [
+    "A new shot that must sit beside existing footage (an intros-only iteration, a patch) opens on a frame from the settled part of that footage's shot: at least a second after its cut, with no caption, and only after the shot has been followed frame by frame (saturation and colour of dress, skin, sky and table; the lead's pose), because a video model's first second after a cut can sit in another state and the new clip keeps the opening frame's state for its whole length. Write LIGHT from the level measured on that frame (shot_spec light.mood), never the default high key, bind exposure, colours and softness to the frame in LOOK, and keep the performance of a quiet line small: 'eyelids and eyebrows relaxed, small mouth movements', never 'wide eyes', 'brows lift' or 'open disbelief'."
    ]
   },
   {
