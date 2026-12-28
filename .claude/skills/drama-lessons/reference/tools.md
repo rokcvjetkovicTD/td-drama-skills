@@ -517,7 +517,7 @@ Rules live in SKILL.md, not here.
 - A sentence replaced inside a finished mix by taking the old voice off it: first fit the gain at which the mix holds it
   (least squares over the sentence: a stereo voice file averaged to mono sits 3 dB under ffmpeg's -ac 1 of a float mix)
   and demand a rest under -35 dB. Then look at the spectrogram of the finished film: the recogniser wrote the right
-  words in three of four readings over an echo of the old sentence 8 dB down [L641]
+  words in three of four readings over an echo of the old sentence 8 dB down [L645]
 - A listening shot that replaces a two-shot where the listener laughed leaves the laugh under the speaker's words: mute
   the clip's voice over the phrase and lay the phrase from the take (speaker off screen) [L325]
 - Match it to the speaker's clip voice: EQ from the third-octave average spectrum of the same words, then the level;
