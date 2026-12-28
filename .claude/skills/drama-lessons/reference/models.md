@@ -165,6 +165,17 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   'pauses briefly' came out at 0.5 to 0.9 s. With 1.2 to 2.8 s planned after the line no word reached the end of its
   clip. 'Firm and warm' gave the man 97 Hz (sample 108); the younger woman ran 182 and 187 Hz on her spoken lines and
   283 Hz on the line she laughs through (sample 204). None of the five was refused, the two insult lines included.
+- The same clip made both ways (test T19, C20_DUBAI_DE I3W2, 9 s, one speaker, two short lines, 2026-12-28): with the take as Audio 1 and the
+  body's voice sample as Audio 2 the lines began 0.3 and 1.6 s late and ran x0.95 and x0.85 of the take; with the lines only in the prompt (cue lines
+  with times, the rows without the words) and the sample as the only audio they began 2.1 and 2.4 s late and ran x0.75 and x0.46 (four words in 0.6 s),
+  at 181 Hz against 165 Hz. Against the pooled lines of the same speaker in the body both read 0.85 on the raw sound (the body's own lines read 0.80 to
+  0.91 against each other, the other woman 0.78); against the other woman of the body the take clip read 0.82, the sample clip 0.73. So the sample-only
+  clip is the more distinct voice and the worse speech; a pace written into the block is the next thing to try. Measure a finished (restored) voice
+  only against a body voice cleaned the same way: the restoration alone moved these figures by 0.04 to 0.07.
+- One-shot clips with silent action before or between the lines (C20_DUBAI_DE batch 1, 2026-12-28): a line placed after 4 s of listening came 2.4 s
+  early, right after the action that opened the shot (I1W: placed 4.6 s, spoken from 2.2 s); lines placed after an action in the middle (a drink)
+  came 2.6 and 2.8 s late (I3W1: placed 9.0 and 11.6 s, spoken from 11.6 and 14.4 s); a line after 1.4 s of listening came 1.6 s late (I3W2). Every
+  word came. Give such a clip 3 s more than the plan needs and take the listening pieces for the edit from wherever the mouth is closed.
 - A row with no face in frame (an insert) absorbs the drift. A reaction row squeezed into a 0.7 s gap is overrun by the
   next line; 1.5 to 2.2 s of silence after the hit lines in Audio 1 gave every hit its row (R21). [L284, L328]
 - Room after a line: rows with 0.6 s and with 1 s after each line lost no word to a cut. After a clip's last line plan

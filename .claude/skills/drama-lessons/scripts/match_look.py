@@ -8,7 +8,9 @@ A clip that opens "exactly on" a reference frame comes back a little off it (C20
     python3 match_look.py apply <clip.mp4> <lut.cube> <out.mp4>
     python3 match_look.py stats <a.png|a.mp4@t> <b.png|b.mp4@t> [...] [--regions face=80,215,215,395 dress=30,400,230,560 ...]
 
-fit    a smooth RGB to RGB map (second-order polynomial, robust: the worst tenth of the pixels is left out, so a mouth that already moved
+fit    first lays the reference over the clip's frame by its features, because a clip can open a little tighter or higher than its opening
+       frame (then the worse two fifths of the overlap are left out); then
+       a smooth RGB to RGB map (second-order polynomial, robust: the worst tenth of the pixels is left out, so a mouth that already moved
        does not count), written as a 3D LUT of 33 points a side. Colours the frame does not hold are left alone (the map fades to identity
        away from the colours it was fitted on). Prints the mean error before and after. Fit only on a clip that opens on the reference.
 apply  the LUT on the whole clip, BT.709 in and out and written into the file; sound copied. Colour and level only, never a shape.
@@ -56,14 +58,33 @@ def stats(specs, regions=REG):
         im = grab(s); print(f"{s[-34:]:34s} " + " | ".join("%5.1f %5.1f %+5.1f %+5.1f " % region_stats(im, r) for r in regions.values()))
 
 
+def lay_over(fa, fb):
+    """The reference fb laid over the clip's frame fa by its features (shift and scale): a clip does not always open exactly on its opening
+    frame (C20_DUBAI_DE I3W1: 6 percent tighter and 10 percent higher). Returns the warped reference and the mask of the overlap."""
+    orb = cv2.ORB_create(4000); ka, da = orb.detectAndCompute(cv2.cvtColor(fa, cv2.COLOR_BGR2GRAY), None); kb, db = orb.detectAndCompute(cv2.cvtColor(fb, cv2.COLOR_BGR2GRAY), None)
+    if da is None or db is None: return fb, np.ones(fa.shape[:2], bool), None
+    good = [x for x, y in (p for p in cv2.BFMatcher(cv2.NORM_HAMMING).knnMatch(db, da, k=2) if len(p) == 2) if x.distance < 0.75 * y.distance]
+    if len(good) < 12: return fb, np.ones(fa.shape[:2], bool), None
+    A, inl = cv2.estimateAffinePartial2D(np.float32([kb[x.queryIdx].pt for x in good]), np.float32([ka[x.trainIdx].pt for x in good]), method=cv2.RANSAC, ransacReprojThreshold=3.0)
+    if A is None or inl.sum() < 10: return fb, np.ones(fa.shape[:2], bool), None
+    h, w = fa.shape[:2]; sc = float(np.hypot(A[0, 0], A[0, 1]))
+    if abs(sc - 1) < 0.004 and abs(A[0, 2]) < 1.5 and abs(A[1, 2]) < 1.5: return fb, np.ones((h, w), bool), (sc, 0.0, 0.0)      # it opened on the frame
+    return cv2.warpAffine(fb, A, (w, h), flags=cv2.INTER_LINEAR), cv2.warpAffine(np.full((h, w), 255, np.uint8), A, (w, h)) > 250, (sc, A[0, 2] / w * 100, A[1, 2] / h * 100)
+
+
 def fit(clip, ref, out, t=0.0):
-    a = cv2.GaussianBlur(grab(f"{clip}@{t}"), (5, 5), 0).reshape(-1, 3)[:, ::-1].astype(np.float64) / 255      # RGB
-    b = cv2.GaussianBlur(grab(ref), (5, 5), 0).reshape(-1, 3)[:, ::-1].astype(np.float64) / 255
+    fa, fb = grab(f"{clip}@{t}"), grab(ref); fb, valid, moved = lay_over(fa, fb); trim = 0.90
+    if moved is None: print("WARN the reference could not be laid over the frame by its features: fitted pixel on pixel; look at the result")
+    elif moved[1:] != (0.0, 0.0):
+        trim = 0.60          # what moved inside the frame (a hand, a head) stays out of the fit
+        print("the clip did not open exactly on the reference: scale %.3f, shift %+.1f percent of the width, %+.1f percent of the height; fitted on the overlap" % moved)
+    a = cv2.GaussianBlur(fa, (5, 5), 0)[valid][:, ::-1].astype(np.float64) / 255      # RGB
+    b = cv2.GaussianBlur(fb, (5, 5), 0)[valid][:, ::-1].astype(np.float64) / 255
     keep = np.ones(len(a), bool); print("mean colour error before: %.4f" % np.abs(a - b).mean())
     for it in range(4):
         C, *_ = np.linalg.lstsq(feats(a[keep]), b[keep], rcond=None)
         err = np.abs(feats(a) @ C - b).sum(1)
-        if it < 3: keep = err <= np.quantile(err, 0.90)
+        if it < 3: keep = err <= np.quantile(err, trim)
     print("mean colour error after:  %.4f (on the %d percent of pixels kept: %.4f)" % (np.abs(feats(a) @ C - b).mean(), round(keep.mean() * 100), np.abs(feats(a[keep]) @ C - b[keep]).mean()))
     n = 33; g = np.linspace(0, 1, n); B, G, R = np.meshgrid(g, g, g, indexing="ij"); grid = np.stack([R.ravel(), G.ravel(), B.ravel()], 1)   # R fastest
     mapped = feats(grid) @ C
