@@ -22,8 +22,10 @@ norm = lambda s: re.sub(r"[^a-z' ]", "", s.lower().replace("’", "'").replace("
 
 # ---- 1 captions --------------------------------------------------------------------------------
 from faster_whisper import WhisperModel
-segs, _ = WhisperModel("medium", device="cpu", compute_type="int8").transcribe(VOICE, word_timestamps=True, beam_size=5, language="en", condition_on_previous_text=False)
-words = [(norm(w.word), w.start, w.end) for s in segs for w in s.words]
+# a word right at the start of the track is easily missed ('Who' at 0.46 s): one second of silence is put before it for the transcript only
+_v, _sr = sf.read(VOICE); PADW = f"tmp/{NAME}_voice_padded.wav"; sf.write(PADW, np.concatenate([np.zeros((_sr,) + _v.shape[1:], _v.dtype), _v]), _sr)
+segs, _ = WhisperModel("medium", device="cpu", compute_type="int8").transcribe(PADW, word_timestamps=True, beam_size=5, language="en", condition_on_previous_text=False)
+words = [(norm(w.word), max(0.0, w.start - 1.0), max(0.0, w.end - 1.0)) for s in segs for w in s.words]
 words = [(t[0], a, b) for t, a, b in words if t and b > a]
 v, sr = sf.read(VOICE); v = v.mean(axis=1) if v.ndim > 1 else v
 env = np.sqrt(np.convolve(v ** 2, np.ones(480) / 480, "same")); lev = 20 * np.log10(env + 1e-9); top = np.percentile(lev, 95)

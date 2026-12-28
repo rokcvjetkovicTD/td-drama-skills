@@ -1,5 +1,6 @@
-"""Emotion check of the dialogue tags before the takes are recorded (reference/craft.md section 5).
-Run from the ad folder after parse_script.py spoken and before el_dialogue.py:
+"""Emotion check of the dialogue before the clips are made (reference/craft.md section 5). Since 2026-12-28 an ad has no
+takes (R14, R16, L640): the stretches without a hit are checked here and the delivery of each hit by preflight.py; the
+tag checks below run only for an ad still made with takes. Run from the ad folder after parse_script.py:
     python3 emotion_check.py
 Needs plan.json "hits": [line numbers] (every insult, betrayal, humiliation, rejection, shocking reveal, and the after
 triumph). For each hit it shows the hit line's tags and the tags of the next line spoken by someone else (the answer of
@@ -17,12 +18,15 @@ tags = lambda n: re.findall(r"\[([^\]]+)\]", L[str(n)].get("spoken", "") or "")
 warn = []
 print("| Hit | Speaker | Hit tags | Answer | Answer tags |\n|---|---|---|---|---|")
 keys = sorted(int(k) for k in L)
+takes = any((v.get("spoken") or "").strip() for v in L.values())
+if not takes: print("no takes in this ad (R16, L640): the tags are not checked; preflight.py checks how each hit is said")
 for h in hits:
     if str(h) not in L: warn.append(f"WARN hit line {h} does not exist in lines.json"); continue
     who = L[str(h)].get("name", L[str(h)]["label"])
     ans = next((n for n in keys if n > h and L[str(n)].get("name", L[str(n)]["label"]) != who), None)
     at = tags(ans) if ans else []
     print(f"| {h} | {who} | {', '.join(tags(h)) or '-'} | {ans or '-'} {L[str(ans)].get('name', '') if ans else ''} | {', '.join(at) or '-'} |")
+    if not takes: continue
     if not L[str(h)].get("spoken"): warn.append(f"WARN line {h}: no spoken text yet (write the tags first)")
     if ans:
         if not any(re.search(PAIN, t, re.I) for t in at):

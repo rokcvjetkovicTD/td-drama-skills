@@ -1,4 +1,4 @@
-"""Lay our ElevenLabs take UNTOUCHED on a HappyWan clip and move the PICTURE to it (editor, C20: the voice is never
+"""Only for an ad still made with ElevenLabs takes (R16, L640, L641). Lay our ElevenLabs take UNTOUCHED on a HappyWan clip and move the PICTURE to it (editor, C20: the voice is never
 stretched and none of the clip's own sound is kept; L306).
 
     python3 picture_fit.py <clip_id> <raw.mp4> <take_id> <take_first_line> <first> <last> [--vo]

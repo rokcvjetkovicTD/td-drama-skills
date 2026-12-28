@@ -2,7 +2,8 @@
 tmp/vo_edl.json: {"take": "takes/VO.mp3", "first": 57, "last": 73, "length": 78.0,
                   "shots": [[file, in_s, out_s], ...]}   picture only, played in this order, cut to whole frames at 24 fps
 Picture: each shot is cut frame-exact from its un-subtitled file (480x854, 24 fps); the last shot is cut or its last
-frame held so the block lasts exactly "length". Sound: the dry narrator take (L275, L290): high-pass 70 Hz, +1.5 dB at
+frame held so the block lasts exactly "length". Sound: the narrator's voice, since 2026-12-28 the cleaned sound of its HappyWan voice clip (L641; before, the dry
+ElevenLabs take, L275, L290): high-pass 70 Hz, +1.5 dB at
 3 kHz, light compression, -16 LUFS like the dialogue clips; nothing else (music and effects come in the edit).
 Subtitles: TV style like the dialogue clips, one or two lines of at most 840 px, timed on the take's own character
 times (takes/VO.json), ending two frames before the next caption. Writes tmp/VO_pic.mp4, tmp/VO_tv.ass, clips/VO.mp4

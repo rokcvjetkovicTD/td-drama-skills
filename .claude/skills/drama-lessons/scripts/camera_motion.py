@@ -19,6 +19,20 @@ def read_gray(f):
         col.append(fr)
     cap.release(); return col, fps
 
+_zero = {}
+def zero(w, h):
+    """What cv2.phaseCorrelate reads for two EQUAL pictures of a box w x h: take it off every reading of that box.
+    OpenCV pads each side to cv2.getOptimalDFTSize and measures from the middle of the padded length, so a side that
+    pads to an odd length (25, 27, 45, 75, 81, 125, 135, 225, 243, 375, 405, 625 px) reads half a pixel for no movement
+    at all. Added up frame by frame that is a camera that travels: top5 at 480x854 (42 px, padded to 45) read 68 px
+    over a locked shot, and every side strip 72 percent high (614 px, padded to 625) read the same (C20_DANCE_EN,
+    2026-12-28). Measured on a fixed pattern, not from the OpenCV version."""
+    if (w, h) not in _zero:
+        t = np.random.default_rng(0).random((h, w)).astype(np.float32); t -= t.mean()
+        (zx, zy), _ = cv2.phaseCorrelate(t, t, cv2.createHanningWindow((w, h), cv2.CV_32F))
+        _zero[(w, h)] = (float(zx) if abs(zx) < .6 else 0.0, float(zy) if abs(zy) < .6 else 0.0)
+    return _zero[(w, h)]
+
 def path(gray, region):
     """cumulative background position (x, y) per frame, frame 0 = (0, 0)"""
     h, w = gray[0].shape; bs = boxes(region, h, w); wins = [cv2.createHanningWindow((x1 - x0, y1 - y0), cv2.CV_32F) for x0, y0, x1, y1 in bs]
@@ -26,8 +40,8 @@ def path(gray, region):
     for i in range(1, len(gray)):
         acc = np.zeros(2); wsum = 0.0
         for (x0, y0, x1, y1), win in zip(bs, wins):
-            a = gray[i - 1][y0:y1, x0:x1]; b = gray[i][y0:y1, x0:x1]
-            (dx, dy), r = cv2.phaseCorrelate(a - a.mean(), b - b.mean(), win)
+            a = gray[i - 1][y0:y1, x0:x1]; b = gray[i][y0:y1, x0:x1]; zx, zy = zero(x1 - x0, y1 - y0)
+            (dx, dy), r = cv2.phaseCorrelate(a - a.mean(), b - b.mean(), win); dx -= zx; dy -= zy
             if abs(dx) < 12 and abs(dy) < 12: acc += r * np.array([dx, dy]); wsum += r
         d.append(tuple(acc / wsum) if wsum > 0 else (0.0, 0.0))
     return np.cumsum(np.array(d), axis=0)

@@ -59,20 +59,32 @@ when. `Luka:` says whether the team lead has seen it.
 - Who: editor (L62; L276 2026-12-15); kept against the start text's "an edit of the approved sheet" (L359,
   2026-12-16). Luka: not recorded.
 
-## O6. Voices: no generated auditions (stage 3)
+## O6. Voices: HappyWan gives them, nothing is cast (stage 3)
 - Team: `drama-ad/reference/voices_and_dialogue.md` "Audition each candidate with one of the character's most emotional lines"
 - Team: `drama-ad/reference/checklists.md` "Audition line is clear (the speech recogniser reads it back correctly)."
 - Team: `drama-ad/reference/checkpoints.md` "Show: one audition mp3 per character, with the voice name."
-- We: no audition is generated; professional library voices are shortlisted from their existing previews, measured for
-  defects only, and the editor listens on headphones and picks (R14).
-- Who: the start text (VOICE SELECTION: "Never generate an audition"); editor 2026-12-16 (R14). Luka: not recorded.
+- Team: `drama-ad/SKILL.md` "search, audition, write `voices.json`"
+- Team: `drama-ad/reference/decision_log.md` "ElevenLabs library, native speakers, matched to age, gender, nationality"
+- We: no voice is cast, auditioned or recorded: HappyWan gives each character its voice from the description in
+  CHARACTERS, the editor approves it by ear on the character's first speaking clip, and a clean sample of that clip
+  carries it on (R14, process.md 7). An ad already made with takes keeps them to its end.
+- Who: the start text (VOICE SELECTION: "Never generate an audition"); editor 2026-12-16 (R14) and 2026-12-28 (L610,
+  L640). Luka: not recorded.
 
-## O7. Dialogue takes: one per line (stages 3 and 4)
+## O7. Dialogue: no takes, the lines in the prompt (stages 3 to 6)
 - Team: `drama-ad/reference/decision_log.md` "One dialogue-mode take per location, eleven_v3"
 - Team: `drama-ad/reference/voices_and_dialogue.md` "One take per location (all its lines in one emotional performance)"
-- We: the start text holds: one eleven_v3 take per line with the script's language_code, matching takes reused, the
-  ElevenLabs credits quoted before the first paid take.
-- Who: the start text (HAPPYWAN DIALOGUE; AICC lesson 1). Luka: not recorded.
+- Team: `drama-ad/SKILL.md` "Write the spoken text with audio tags and small human reactions for every line"
+- Team: `drama-ad/SKILL.md` "One take per location, take id = location id"
+- Team: `drama-ad/SKILL.md` "`python3 "$SKILL/scripts/scene_cut.py" takes/<take>.mp3 <first> <last> <lead 0.3-0.6> <tail> scenes/<clip_id>.mp3`"
+- Team: `drama-ad/reference/seedance_prompt_template.md` "@audio1 is the finished dialogue track."
+- Team: `drama-ad/reference/seedance_prompt_template.md` "@audio1 is the exact and only dialogue."
+- We: no take is recorded and no scene audio is cut: every line stands in its storyboard row with its time and how it is
+  said (R15, R16), the clip's times are planned from the words (models.md 2), and the DIALOGUE block names each speaker
+  and that speaker's sample instead of @audio1. The start text's ElevenLabs workflow is replaced by the editor's
+  decision; its own words allow it ("Without ElevenLabs, ... agree on a local timing guide": the rows' times).
+- Who: editor 2026-12-28 (L610, L640); before that the start text (one take per line, AICC lesson 1). Luka: not
+  recorded.
 
 ## O8. Clip length (stage 5)
 - Team: `drama-ad/SKILL.md` "aim for 18 to 28 s"
@@ -168,13 +180,6 @@ when. `Luka:` says whether the team lead has seen it.
 - Team: `drama-ad/reference/standing_rules.md` "Prices with the € sign"
 - We: prices in the market's own currency, as the script has them (R1).
 - Who: editor (L78). Luka: not recorded.
-
-## O21. A dry take for voice-over (stages 7 and 8)
-- Team: `drama-ad/SKILL.md` "Never lay the ElevenLabs track over Seedance's voice."
-- Team: `drama-ad/reference/decision_log.md` "Seedance's own voice; never the ElevenLabs track over it"
-- We: voice-over with every mouth closed (the narrator) may be the dry ElevenLabs take laid whole over the picture;
-  on-screen speech keeps the clip's own voice and nothing is laid over a mouth (R27, R45).
-- Who: editor (L290, L275). Luka: not recorded.
 
 ## O22. How closely a remix follows the reference (stages 0 and 1)
 - Team: `drama-ad/reference/decision_log.md` "Our own version of a reference ad from the editor's script, not a copy"
