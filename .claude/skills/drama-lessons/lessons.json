@@ -1,5 +1,5 @@
 {
- "next_id": 628,
+ "next_id": 629,
  "lessons": [
   {
    "id": 1,
@@ -16145,6 +16145,25 @@
      "date": "2026-12-28",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S37 v1, 2026-12-28: head planned at 57 to 101 percent of the width, 13 to 33 percent of her face outside for the whole 4 s; every other single of the scene 0. Free mitigation: cut on the moving gift box before the worst frames. New take prepared with her in the middle and the background crop moved sideways"
+    }
+   ]
+  },
+  {
+   "id": 628,
+   "stage": "prompts",
+   "rule": "A door that a clip opens or holds ajar is written with its hinge side and the side its leaf lies on, as the camera sees it ('hinged at its right edge, the leaf at the right of the gap, opening towards the camera'), in every clip that shows it; and a clip that continues a door's state is generated after the clip that set it, with that clip's last frame attached. From the location still alone HappyWan put the leaf on the other side of the opening.",
+   "why": "A door is a set piece with a state (R23): when its leaf changes sides between two clips, the viewer sees another door, and the action no longer leads from one clip to the next (L619).",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE 2026-12-28: S32 and S33p show the pantry door with the leaf at the right of the gap, as the still; S35, made in the same wave from the same still with 'the pantry door opens; Maria steps out', opens with the leaf at the LEFT of the opening for its first half second. Fixed in the edit by starting S35 at frame 14; a new take would have cost 0.75 USD."
     }
    ]
   }

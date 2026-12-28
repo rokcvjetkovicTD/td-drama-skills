@@ -264,7 +264,9 @@ for i, (a, b, t) in enumerate(rows):
 # evening) has blocking/<Lxx>a_setups.out.json and blocking/<Lxx>b_setups.out.json; use the one that defines every SETUP
 # of this clip (the clip's own id first), else blocking/<Lxx>_setups.out.json (C20_GIFTTAG_EN L04a and L04b)
 _used = set(re.findall(r"\bSETUP ([A-Z])\b", sb))
-_cands = [f"blocking/{loc['id']}_setups.out.json", f"blocking/{cid}_setups.out.json"] + sorted(glob.glob(f"blocking/{loc['id']}*_setups.out.json"))
+# the clip's own file, then the file of the staging its plan entry names (plan.json locations[].clips[].staging: C20_OMA_DE S40, the hall
+# 'L07m' listed under L07, took L07's SETUP A, a two-shot on the street, and its LIGHT line), then the location's
+_cands = [f"blocking/{cid}_setups.out.json"] + ([f"blocking/{clip['staging']}_setups.out.json"] if clip.get("staging") else []) + [f"blocking/{loc['id']}_setups.out.json"] + sorted(glob.glob(f"blocking/{loc['id']}*_setups.out.json"))
 _have = [c for c in dict.fromkeys(_cands) if os.path.exists(c)]
 spath = next((c for c in _have if _used <= set(json.load(open(c, encoding="utf-8")).get("setups", {}))), _have[0] if _have else _cands[0])
 if os.path.exists(spath):
