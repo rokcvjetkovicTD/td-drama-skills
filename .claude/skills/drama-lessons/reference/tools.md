@@ -88,6 +88,9 @@ Rules live in SKILL.md, not here.
   34 line takes only this one is marked SKIP. The second recording of the line, already paid for, was clean. With no
   clean recording: ask for three new ones of that line alone in one go (about 0.5 credit a character each) and run --compare on them:
   of five recordings of 'I thought you had surgery.' one was clean at 'thought you', of four of line 49 three.
+  A single LISTEN where a word ends in t and the next begins with a vowel is a British glottal t, not a fault: 'what I'm' (130 ms
+  rough) in a take, and 'accident in', 'different about', 'that is' (60 to 100 ms) in three clips the editor had approved
+  (C20_GIFTTAG_EN, 2026-12-28). No new recording for it: name the second in the guide mp3 and let the editor hear it.
 - A word that stands alone after half a second of silence ('... Christmas, | and | he gave it') was swallowed by the model; in
   the recording where it follows at once Whisper is sure of it (0.85 against 0.55). Compare that number between recordings.
 - Before the price: join the clip's guide lines as the model gets them (pauses shortened to 0.6 s) into one mp3 and send it.
@@ -391,8 +394,10 @@ Rules live in SKILL.md, not here.
   It cleans ElevenLabs takes too, free, before they become Audio 1 or a voice-over (R16): all lines of one speaker in one
   file with 0.6 s of silence between them, the untouched takes as the guide, then cut apart again. C20_GIFTTAG_EN, 18 lines
   on voice_score.py's scale: the two actresses rose from a middle value of 6.7 to 7.35 (eight of nine lines better, a
-  1 s line lost 0.4), the narrator (clean from the start) by about 0.1; every word came through. Whether a guide cleaned
-  this way also makes a better HappyWan voice than one from voice_iso.py is open until the first clip is made with it (L10s).
+  1 s line lost 0.4), the narrator (clean from the start) by about 0.1; every word came through. A guide cleaned
+  this way did not make a better raw HappyWan voice in the first clip with it (L10s, one line of 1.8 s: guide 7.1, raw 6.0,
+  finished 7.2; three kitchen clips with voice_iso.py guides: 7.0 to 7.6, raw 6.5 to 6.6, finished 7.6 to 7.9): the gain comes
+  from the chain after Wan. The call clips L08s and L08c (nine lines) will show it on more speech.
 - `scripts/voice_swap_mix.py` changes the voices inside a cut that is already mixed and approved. `--edl <list.json> <voice
   stem.wav> <out.wav>` for a cut of intercut.py: the new layer comes from the cut's own list, after the list has given the
   old stem back on the old voices (C20_GIFTTAG_EN evening: 75 dB under it), and a gain that had made up for the old voice is
@@ -437,6 +442,18 @@ Rules live in SKILL.md, not here.
   raises it. Before steadying look at slit_scan.py <out.jpg> <clip> '<t0>-<t1>:c85' through the room [L167]
 - Straight lines = locked camera, straight slanted lines = a smooth move, wobbly lines = shake (c<x%> shows vertical
   motion, r<y%> horizontal). Steady only the wobble: steadying costs sharpness [L167]
+- A slow float is the commoner fault with HappyWan: the prompts said "locked off" and five of nine clips still travelled
+  7 to 17 px in 5 to 7 s with a jitter of only 0.1 px (C20_DANCE_EN, 2026-12-28; a held shot stays under 2 px). The
+  editor reads that as camera moves. Measure every clip, and give a close shot a box of room that no hair or shoulder
+  enters (the hood above her: b45,0,100,12; a region two boxes: bX0,Y0,X1,Y1+X0,Y0,X1,Y1, the second without the b). Two
+  boxes that disagree (2 px against 40 px) mean the larger one holds the person: the smaller is the camera.
+  `steady_shots.py <clip> <out> "<t0>-<t1>:<region>"` locks it at 1.8 to 3.1 percent zoom, down to 0.5 to 2.7 px. Lock a
+  setup that returns in the cut as ONE range, so both pieces sit in the same frame, and make the range cover every used
+  frame: the zoom starts and ends at its edges.
+- steady_shots.py keeps every frame at its own number since 2026-12-28. Before that its "-shortest" dropped the last 2 to 4
+  frames of the file: a shot that ran to the end of its clip came up short, every later join of the intercut.py list sat
+  those frames early, and intercut's WARN cut named "a hard cut of its own" two frames before two joins. Count the frames
+  of a steadied file against its source when a cut made from it is shorter than its list.
 
 ## phoneme_fix.py: a word from the speaker's own sounds
 - Step by step: demucs stems of the raw clip; sound_profile.py on the vocal stem for the wrong word and donor words
@@ -763,6 +780,9 @@ Rules live in SKILL.md, not here.
   "pics" (the raw takes), "voice_files" (tmp/local/<clip>_voice.wav from local_voice.py) and "captions": false; it looks for
   the stems in tmp/stems/htdemucs/<clip>_src, so link them once: `ln -sfn local/demucs tmp/stems`; every clip needs its
   "take" in plan.json locations[].clips, and a clip made with its sound off "silent": true (C20_DANCE_EN, 2026-12-28).
+  Such clips never pass scene_check.py clip, so run its parts by hand on every clip before the cut: people_check.py,
+  face_height.py and shake_check.py (the float above); on C20_DANCE_EN the last one was left out and the editor saw the
+  camera move in the finished intro.
 - Coverage: each clip holds ONE speaker's lines in the order of the scene, the partner silent or out of frame, plus a few
   seconds of listening; the scene is then cut from these clips. Second speakers inside a clip start 2 to 2.5 s late and
   the shot waits for them; with one speaker per clip the edit decides the rhythm. C20_GIFTTAG_EN dinner and hallway

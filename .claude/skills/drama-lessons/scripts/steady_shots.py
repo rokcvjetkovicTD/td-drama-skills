@@ -10,7 +10,9 @@ usage: steady_shots.py <src.mp4> <out.mp4> "<t0>-<t1>:<region>[:<seconds of smoo
              the smooth move stays and only the shake is removed
 A fourth field 'move' ("t0-t1:region:0.7:move") is for a shot with an intended camera move (push-in, pull-back, slide):
 the move stays, only the shake around it is removed; it also prints the shake it found (px around the smooth path).
-Shots that are not listed pass through untouched. Sound is copied. Check the result with shake_check.py."""
+Shots that are not listed pass through untouched. Sound is copied. Check the result with shake_check.py.
+The output keeps every frame of the source at its own number (until 2026-12-28 "-shortest" dropped the last 2 to 4 frames: a cut that
+ran to the end of the clip came up short and every later join of an intercut.py list moved by those frames)."""
 import os, subprocess, sys
 import numpy as np, cv2
 from scipy.ndimage import gaussian_filter1d
@@ -58,6 +60,6 @@ for spec in sys.argv[3:]:
         frames[a + i] = cv2.warpAffine(frames[a + i], M, (w, h), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT)
     print(f"  {t0:.2f}-{t1:.2f} {region}: moved up to {np.abs(corr).max():.1f} px, zoom {100 * (z - 1):.1f} percent")
 enc = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{w}x{h}', '-r', str(fps), '-i', '-', '-i', src,
-                        '-map', '0:v', '-map', '1:a?', '-c:v', 'libx264', '-crf', '13', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-shortest', out], stdin=subprocess.PIPE)
+                        '-map', '0:v', '-map', '1:a?', '-c:v', 'libx264', '-crf', '13', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-c:a', 'copy', out], stdin=subprocess.PIPE)
 for f in frames: enc.stdin.write(f.tobytes())
 enc.stdin.close(); enc.wait(); print('written', out)

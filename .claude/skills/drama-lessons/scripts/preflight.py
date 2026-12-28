@@ -218,7 +218,9 @@ for pat, word in FILTER.items():
     if re.search(pat, q):
         W("policy", f"filter word: {word}")
 for m in re.findall(r"\bno (earrings?|jewell?ery|necklaces?|rings?|bracelets?|watch|glasses|tattoos?|piercings?|makeup)\b", q):
-    W("policy", f"negated accessory 'no {m}' tends to be generated; describe it positively ('plain earlobes without jewellery', 'bare ring finger')")
+    W("policy", f"negated accessory 'no {m}' tends to be generated; describe it positively ('plain earlobes without jewellery', 'plain bare hands')")
+if re.search(r"\bbare (?:left |right )?ring fingers?\b|\bring fingers? (?:is|are|stays?) (?:bare|empty|naked)\b|\b(?:without|not wearing) (?:(?:a|her|his|any|the) )?(?:wedding |engagement )?(?:rings?|bands?)\b|\b(?:ring|band) is gone\b|\bringless\b", q):
+    W("policy", "the word 'ring' puts a ring on the hand, also when it is denied (L292): write 'plain bare hands' (craft.md 2)")
 if re.search(r"\bno @\w+", Q):
     W("policy", "'no @ELEMENT' attaches the element; write 'no coffee products of any kind'")
 if "tumbler" in q:
@@ -470,7 +472,7 @@ if "frother" in q and _urls is not None and not any("frother" in u.lower() for u
 # the pouch named in words with no image of it (C20_GIFTTAG_EN L07c, L07f, L07h: close shots whose KEY PROP placed it
 # 'behind them' got an orange bag, a beige bag and a two-line 'Coffee 2.0' label; the wides with its image were right)
 _refs_line = next((l for l in P.splitlines() if l.startswith("REFERENCES")), "")
-if re.search(r"\bpouch\b", q) and not re.search(r"@image\d+ is (?:the|our) (?:[^.@]|\.\d)*?\bpouch\b", _refs_line, re.I) \
+if re.search(r"\bpouch\b", q) and not re.search(r"@image\d+ is (?:exactly )?(?:the|our) (?:[^.@]|\.\d)*?\bpouch\b", _refs_line, re.I) \
         and not (_urls and any(re.search(r"coffee|pouch", u, re.I) for u in _urls)):
     W("product", "the pouch is named but no image of it is passed: in words only HappyWan paints a look-alike, even in a close shot that should not show it; attach its reference, or leave it out of this clip's KEY PROP and rows")
 held = re.findall(r"\b(?:holds?|holding|hands? (?:round|around)|in (?:her|his) hands?|on (?:her|his) (?:open )?palm)\b[^.;|]{0,80}\b(tumbler|cup|pouch|bag|frother|scoop|spoon)\b", q)
