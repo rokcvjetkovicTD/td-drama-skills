@@ -834,7 +834,7 @@ Rules live in SKILL.md, not here.
   it in a clean shot in which she turns to the partner; a crop alone fails when the person stands close to her face.
 
 ## intercut.py and finish_lines.py: a scene from one-speaker clips
-- People's own sounds (L651): `"breath": [[13.92, 15.0]]` on a shot lays the sob, gasp, sigh or the breath before a line from HappyWan's own voice stem, at its
+- People's own sounds (L653): `"breath": [[13.92, 15.0]]` on a shot lays the sob, gasp, sigh or the breath before a line from HappyWan's own voice stem, at its
   clip's own time; a third number is its loudest 200 ms beside the words of the scene in LU (a sob that carries the shot -3 to -6, an audible breath -7 to -12,
   the breath before a line as HappyWan made it, about -14). `WARN person` names each one that nothing lays. For an older list, or a mix that must stay as it is:
   `scripts/breaths.py <edl.json>` lists them in seconds, `scripts/breaths.py <edl.json> --into <mix.wav> <voice.wav> <new mix.wav>` adds only them.
