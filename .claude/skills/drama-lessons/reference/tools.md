@@ -834,6 +834,13 @@ Rules live in SKILL.md, not here.
   it in a clean shot in which she turns to the partner; a crop alone fails when the person stands close to her face.
 
 ## intercut.py and finish_lines.py: a scene from one-speaker clips
+- People's own sounds (L651): `"breath": [[13.92, 15.0]]` on a shot lays the sob, gasp, sigh or the breath before a line from HappyWan's own voice stem, at its
+  clip's own time; a third number is its loudest 200 ms beside the words of the scene in LU (a sob that carries the shot -3 to -6, an audible breath -7 to -12,
+  the breath before a line as HappyWan made it, about -14). `WARN person` names each one that nothing lays. For an older list, or a mix that must stay as it is:
+  `scripts/breaths.py <edl.json>` lists them in seconds, `scripts/breaths.py <edl.json> --into <mix.wav> <voice.wav> <new mix.wav>` adds only them.
+  Look at the face first: what is under another person's words, on closed lips or far away in a wide shot stays out.
+- `--sound <old finished file>` (2026-12-28): when only sounds or levels changed, the picture and burned captions of the old file are taken over bit for bit
+  and only the sound is built again (C20_GIFTTAG_EN opening, 178 s: 1 minute in place of 4). It stops when a shot or a caption differs.
 - A dry voice-over take (narrator, a faceless thought) goes into the list's "takes": {"VO19": {"file": "takes/vo/…wav", "ass": "tmp/VO19_tv.ass"}}
   and is then laid like a clip's voice in "voices", with its captions (C20_GIFTTAG_EN opening, 2026-12-28).
 - Colour tags: intercut.py, skip_smooth.py and steady_shots.py write BT.709 tags since 2026-12-28. Before, their files were untagged: the numbers were

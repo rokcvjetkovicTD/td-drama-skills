@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""The sounds a person makes beside the words: a gasp, a sob, a sigh, a laugh, the breath before a line. HappyWan makes them together
+with the face, so they are the clip's own and in sync to the frame; a cut that takes only the words from the voice track loses them.
+
+    python3 breaths.py <edl.json> [<edl.json> ...]                               every such sound inside a shot that nothing lays (about 10 s a list)
+    python3 breaths.py <edl.json> --into <mix.wav> <voice.wav> <new mix.wav>      lays the list's "breath" ranges into a finished mix (and
+                                                                                 <new mix>_voice.wav): nothing else in the mix changes
+
+Why (editor 2026-12-28, C20_GIFTTAG_EN, the wife hears of the affair: 'njen uzdih se ne slisi, moral bi biti originalen od wana ze
+generiran s posnetkom?'): her double sob, as loud as her words in the clip, was in no version of the scene. Her shot had no words, so it
+stood in the list with "voice": null; the own-sound layer is the stem WITHOUT the voice, so the sob fell between the two layers, in six
+places of the opening and six more in scenes that were already approved. A viewer sees a mouth open wide and hears nothing.
+
+In the list (intercut.py): a shot gets "breath": [[from, to], [from, to, LU], ...] in seconds of its clip. The sound comes from HappyWan's own
+voice stem (tmp/stems/htdemucs/<clip>_src/vocals.wav), not from the restored voice (the restoration pushes breaths 4 to 10 LU down and dulls
+them), at its clip's own time. LU = its loudest 200 ms beside the words of the scene; without it the relation it has in the clip, at most -4.
+A range may run on past the end of its shot (a sigh that dies over the next picture). Usual: a sob or gasp that carries the shot -3 to -6, an
+audible breath -7 to -12, the breath before a line as HappyWan made it (about -14). Stays out: a breath under another person's words, the
+end of a word whose start was cut away, a far figure in a wide shot, a planned silence.
+A sound is taken for the person's when both the stem and the finished voice hold it (paper, steps and cups stay in the stem but not in the voice)."""
+import json, os, subprocess, sys
+import numpy as np
+SR, FPS = 48000, 24
+C = {}
+def pcm(f):
+    if f not in C: C[f] = np.frombuffer(subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", f, "-vn", "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout, np.float32).reshape(-1, 2).astype(np.float64)
+    return C[f]
+def loud(x, step=.02):
+    """K-weighted loudness of the 200 ms windows of a stereo sound, one every 20 ms"""
+    from scipy.signal import lfilter
+    if len(x) < int(.2 * SR): x = np.vstack([x, np.zeros((int(.2 * SR) - len(x), 2))])
+    y = lfilter([1, -2, 1], [1, -1.99004745483398, .99007225036621], lfilter([1.53512485958697, -2.69169618940638, 1.19839281085285], [1, -1.69065929318241, .73248077421585], x, axis=0), axis=0)
+    c = np.concatenate([[0], np.cumsum((y ** 2).sum(1))]); w = int(.2 * SR); i = np.arange(0, len(y) - w + 1, int(step * SR)); return -.691 + 10 * np.log10((c[i + w] - c[i]) / w + 1e-12)
+def words(x): q = loud(x); q = q[q > -40]; return float(np.percentile(q, 65)) if len(q) else None      # the level of the words in a voice track
+stem = lambda c: f"tmp/stems/htdemucs/{c}_src/vocals.wav"
+def lay(S, voice, laid=None):
+    """adds the "breath" ranges of the shots (each with "at" and "fa" in frames) to the voice track; returns [(clip, from, to, scene second, LU)]"""
+    ref, out = words(voice), []
+    for s in S:
+        for q in s.get("breath", []):
+            w = pcm(stem(s["clip"])); x = w[int(q[0] * SR):int(q[1] * SR)].copy(); top = loud(x).max(); own = words(w)
+            rel = q[2] if len(q) > 2 else min(-4.0, top - own) if own is not None else -8.0; x *= 10 ** (((ref if ref is not None else -14.4) + rel - top) / 20)
+            a, b = int(.015 * SR), int(min(.06, (q[1] - q[0]) / 3) * SR); x[:a] *= np.sin(np.linspace(0, np.pi / 2, a))[:, None] ** 2; x[-b:] *= np.cos(np.linspace(0, np.pi / 2, b))[:, None] ** 2
+            t = s["at"] / FPS + q[0] - s["fa"] / FPS; i = int(round(t * SR)); x = x[max(0, -i):]; i = max(0, i); x = x[:len(voice) - i]; voice[i:i + len(x)] += x; out.append((s["clip"], q[0], q[1], t, rel))
+    if laid is not None: laid += [o[:4] for o in out]
+    return out
+def left_out(S, laid, skip=(), files={}):
+    """[(scene from, to, clip, clip from, to, dB beside the words)] of the sounds of a person inside a shot that no laid range covers"""
+    h, out = .05, []; db = lambda y: 20 * np.log10(np.sqrt((y ** 2).mean()) + 1e-9) if len(y) else -180
+    for s in S:
+        c = s.get("clip"); f = files.get(c) or f"clips/{c}.mp4"
+        if not c or c in skip or not os.path.exists(stem(c)) or not os.path.exists(f): continue
+        v, w = pcm(f), pcm(stem(c)); n = int(h * SR)
+        if ("lev", c) not in C:
+            m = min(len(v), len(w)) // n; e = 20 * np.log10(np.sqrt((w[:m * n].reshape(m, n, 2) ** 2).mean((1, 2))) + 1e-9); r = 20 * np.log10(np.sqrt((v[:m * n].reshape(m, n, 2) ** 2).mean((1, 2))) + 1e-9); k = e[e > -40]; C["lev", c] = (e, r, np.percentile(k, 80) if len(k) else 0)
+        e, r, ref = C["lev", c]; a, b, t0 = s["fa"] / FPS, s["fb"] / FPS, s["at"] / FPS; on = (e > ref - 27) & (r > -48); cur = None; ev = []
+        cov = lambda x: any(q[0] == c and q[1] - .03 <= x <= q[2] + .03 and abs(q[3] + x - q[1] - (t0 + x - a)) < .12 for q in laid)
+        for i in range(int(a / h), min(len(on), int(np.ceil(b / h)))):
+            x = i * h
+            if not on[i] or cov(x + h / 2): continue
+            if cur and x - cur[1] < .13: cur[1] = x + h; cur[2] = max(cur[2], e[i] - ref)
+            else: cur = [x, x + h, e[i] - ref]; ev.append(cur)
+        for x, y, l in ev:
+            i, j = int(round(x / h)), int(round(y / h))
+            if y - x < .1 or (x < a + h and i > 1 and on[i - 1] and on[i - 2]): continue                 # too short, or the end of a sound that began before the shot
+            while j < len(on) and on[j] and not cov((j + .5) * h): j += 1                                  # where it really ends, also past the cut
+            out.append((t0 + x - a, t0 + j * h - a, c, x, j * h, l))
+    return out
+def prep(E):
+    """the shots of a list with their frames, and what the list lays: [(clip, from, to, scene second)]"""
+    S, laid, t = E["shots"], [], 0
+    for s in S:
+        s["fa"], s["fb"] = round(s["in"] * FPS), round(s["out"] * FPS); s["at"] = t; t += s["fb"] - s["fa"]
+        if not s.get("clip"): continue
+        r = s["voice"] if "voice" in s else [s["fa"] / FPS, s["fb"] / FPS]
+        for q in ([] if not r else r if isinstance(r[0], list) else [r]): laid.append((s["clip"], q[0], q[1], s["at"] / FPS + q[0] - s["fa"] / FPS + (q[2] if len(q) > 2 else 0)))
+        for q in s.get("breath", []): laid.append((s["clip"], q[0], q[1], s["at"] / FPS + q[0] - s["fa"] / FPS))
+    laid += [(y["clip"], y["in"], y["out"], y["at"]) for y in E.get("voices", [])]; return S, laid
+def warn(o): return f"WARN person  {o[0]:.2f}-{o[1]:.2f} s: {o[2]} makes a sound here ({o[3]:.2f}-{o[4]:.2f} of the clip, {o[5]:+.0f} dB beside the words: a gasp, a sob, a sigh, a laugh, a breath) and nothing lays it: \"breath\": [[{max(0, o[3] - .03):.2f}, {o[4] + .05:.2f}]] on that shot, or say why it stays out"
+if __name__ == "__main__":
+    if "--into" in sys.argv:
+        import soundfile as sf
+        i = sys.argv.index("--into"); mix, voice, new = sys.argv[i + 1:i + 4]; S, _ = prep(json.load(open(sys.argv[1]))); v = sf.read(voice, always_2d=True)[0]; m = sf.read(mix, always_2d=True)[0]; u = v.copy()
+        for o in lay(S, u): print(f"laid  {o[3]:7.2f} s  {o[0]} {o[1]:.2f}-{o[2]:.2f}, {o[4]:+.0f} LU beside the words")
+        n = min(len(m), len(u)); m[:n] += u[:n] - v[:n]; sf.write(new, m.astype(np.float32), SR); sf.write(new[:-4] + "_voice.wav", u.astype(np.float32), SR)
+    else:
+        P = json.load(open("plan.json")); silent = {c["id"] for l in P["locations"] for c in l.get("clips", []) if c.get("silent")}
+        for f in sys.argv[1:]:
+            E = json.load(open(f)); S, laid = prep(E); L = left_out(S, laid, silent | set(E.get("takes", {})), E.get("voice_files", {})); print(f"{f}: {len(L)} sounds of people that the cut leaves out")
+            for o in L: print("  " + warn(o))

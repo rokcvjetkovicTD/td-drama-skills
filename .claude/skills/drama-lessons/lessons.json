@@ -1,5 +1,5 @@
 {
- "next_id": 651,
+ "next_id": 653,
  "lessons": [
   {
    "id": 1,
@@ -16755,6 +16755,44 @@
      "date": "2026-12-28",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-28: centred labels lay on the handle of the scoop, on a hand and on the pouch; upper left (x 31, y 196 to 241 of 480x854) they are clear in all three."
+    }
+   ]
+  },
+  {
+   "id": 651,
+   "stage": "edit",
+   "rule": "What a person does with her voice beside the words (a sob, a gasp, a sigh, a laugh, the breath before a line) was made by HappyWan together with the face and goes into the cut with the picture: a shot without words gets \"breath\": [[from, to]] in intercut.py's list, never only \"voice\": null. intercut.py names every one that is left out (WARN person); run breaths.py on older lists.",
+   "why": "The own-sound layer is the stem without the voice and the voice layer holds only the words, so a sob falls between the two: the viewer sees a mouth open wide and hears nothing.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-28, editor: 'na 0:24 se njen uzdih ne slisi, moral bi biti originalen od wana ze generiran s posnetkom?' Her double sob on hearing of the affair, as loud as her words in the clip, was in no version since 17 December; 6 places in the opening, 5 in approved scenes. Laid from the voice stem: likeness to HappyWan's sound 0.96, 14 dB over the silence around it."
+    }
+   ]
+  },
+  {
+   "id": 652,
+   "stage": "edit",
+   "rule": "The theme waits for the person: when a wordless moment holds a sob, a gasp or a sigh, the music stays at its level under words until that sound is over and rises on the next cut or chord, so it answers her instead of covering her.",
+   "why": "A swell set for every gap between the words starts on the sob it should answer and masks its second half.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-28, 0:24: the theme rose 10 dB from 23.5 s, the second half of her sob stood only 3 LU over it; now it rises from 24.95 to the chord at 25.2 s as she gets up, and the sob stands 14 to 18 dB over what is around it."
     }
    ]
   }
