@@ -95,6 +95,12 @@ Rules live in SKILL.md, not here.
   12 of 40 takes on C20_DUBAI_DE, 2026-12-24), so line_edges.py flags the cleaned line although every word is there. A raised-cosine fade over
   the last 130 ms plus 50 ms of silence gives the word a natural release and passes the check (70 ms did not); keep the unfaded file aside and
   transcribe the last word again. Tags did not change a voice's speed: three recordings of a 16-word line ran 6.2 to 6.6 s of speech.
+- A trailing ' [pause]' in the spoken text can let a single-line take run out instead of stopping inside its last word: line 20 fell from -5 to
+  -28 dB in its last 50 ms, but a second line still stopped at -8 dB, and one recording with it came back 12 s long and 20 percent higher. Worth one
+  try on a line whose last syllable the fade would eat ('deiner' read as 'dein...' after the 130 ms fade); check the end and the pitch again
+  (C20_DUBAI_DE, 2026-12-28).
+- preflight's WARN level wants Audio 1 at -16 LUFS: level the guide lines per speaker (one gain for all lines of a speaker, from the loudness of the
+  lines in a row), keep the unlevelled files aside, then run comfy.py --dialogue again. A new voice came at -21.3 LUFS, the two others at -16 and -17.
 - Voice isolation bills a sound under 4.6 s as the 5.3 s it is padded to: clean the short takes of one speaker in one file (the takes in a
   row with 0.6 s of silence between them, cut apart again by their known offsets) and pay for the real seconds (C20_DUBAI_DE: 16 takes, 64.6 s).
   A measurement cannot hear; the editor can, before anything is paid.
@@ -260,6 +266,14 @@ Rules live in SKILL.md, not here.
   of whichever clip was built last (C20_OMA_DE S21, S23). It now reads scenes/<clip>/dialogue_plan.json (the house
   dialogue tool's input: each cue with its own file and text), compares the words and files this clip got, and marks
   the row '(the part of the line in this clip)'. Keep one file per cue in that plan, as the house tool asks
+
+## clean_voice.py without ElevenLabs: the voice stem as its input
+- When ElevenLabs is dropped for an ad (L610), the chain runs locally and free: Demucs (`python3 -m demucs --two-stems=vocals
+  -n htdemucs`) gives the voice stem, and `clean_voice.py --file <stem as 48 kHz mono wav> <the speaker's voice sample>
+  <out.wav>` takes the hiss out and sets the tone to the sample. C20_DANCE_EN S01b (2026-12-28): the clip as made had its
+  room sound 27 dB under the speech (the prompt had asked for 'the soft rustle of cloth'); the stem's pauses were at -60
+  and -53 dB, after clean_voice.py -66 dB under the speech, lag 0.0 ms. A candidate until the editor's ear says yes: both
+  versions went to the editor at one loudness, the cleaned one with the clip's own room sound low-passed at 700 Hz.
 
 ## Voice-over: picture_fit.py --vo and vo_block.py
 - picture_fit.py --vo lays the take on a clip with no mouth on screen (R27) and takes each line from its spoken words
