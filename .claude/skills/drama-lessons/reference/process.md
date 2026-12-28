@@ -408,7 +408,8 @@ Sources: the team's sound_and_edit.md (bed and effects), L326 (music), L453 (dea
   the camera by tracking the background against one frame with a mask on three sides (a top strip alone gave the wrong
   direction), and the eyes. When either turns back, end the shot before the turn, start the bridge after it with one
   optical-flow in-between frame, and re-time its camera to carry the arriving motion, settle and reframe in one move
-  (bridge_retime.py, tools.md Edit lists and joins). A look into the camera is never kept (C20 5:27, L522).
+  (bridge_retime.py, tools.md Edit lists and joins). A look into the camera is never kept (C20 5:27, L522). When the two
+  takes were filmed from two camera positions, bridge_fit.py matches the light and lets the camera leave and settle softly.
 - Every version of the cut is made on one lossless master of the picture (libx264 -qp 0): never re-encode the last
   review file into the next one. Each pass strengthens the 8x8 block edges, seen as faint horizontal lines on walls,
   sky and skin once the 480p picture is enlarged (C20: about 12 passes). The review copy is encoded from the master
