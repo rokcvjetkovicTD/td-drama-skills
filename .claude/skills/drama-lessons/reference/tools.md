@@ -397,6 +397,13 @@ Rules live in SKILL.md, not here.
   raw/<id>_t<k>_smooth.mp4, else raw/<id>_t<k>.mp4. In a cloud session with torch 2.16 it stopped at "module 'torch.jit'
   has no attribute 'load'": the loader is taken from torch.jit._serialization when the short name is gone (C20_OMA_DE,
   2026-12-25).
+  INVENTED (2026-12-28): the restoration can also make sound where the clip has none. C20_DUBAI_DE I1WN (a 1.2 s line, then 7 s of a silent face):
+  the restored voice held pulses of unvoiced hiss at the level of the words from 3.0 to 5.5 s and at 7.2 to 7.9 s, where the raw sound has only its
+  room 25 dB under the words; the speech check passed (no word), voice_score.py read it as 5.8 s of speech in a clip with 1.2 s, and the review copy
+  carried it. The script now prints INVENTED with the stretch (restored voice within 18 dB of its loudest words, raw sound 14 dB or more under it,
+  0.15 s or longer); silence it with `--mute a-b a-b` (every stretch after ONE --mute: a second --mute replaces the first), then finish the clip
+  again. The pulses differ from run to run, so mute the whole silent stretch, clear of the words beside it. A quick hand check on any finished clip:
+  the share of 'dead air' in finish_wan.sh's report against the silent seconds the clip should have (I1WN: 38 percent in place of 76).
   It cleans ElevenLabs takes too, free, before they become Audio 1 or a voice-over (R16): all lines of one speaker in one
   file with 0.6 s of silence between them, the untouched takes as the guide, then cut apart again. C20_GIFTTAG_EN, 18 lines
   on voice_score.py's scale: the two actresses rose from a middle value of 6.7 to 7.35 (eight of nine lines better, a

@@ -1,5 +1,5 @@
 {
- "next_id": 655,
+ "next_id": 656,
  "lessons": [
   {
    "id": 1,
@@ -16842,6 +16842,25 @@
      "date": "2026-12-28",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-28, 0:24: the theme rose 10 dB from 23.5 s, the second half of her sob stood only 3 LU over it; now it rises from 24.95 to the chord at 25.2 s as she gets up, and the sob stands 14 to 18 dB over what is around it."
+    }
+   ]
+  },
+  {
+   "id": 655,
+   "stage": "qa",
+   "rule": "After every voice restoration, hold the finished voice against the clip's raw sound over time, not only its words: a stretch where the finished voice is loud and the raw sound is quiet is sound the restoration invented (voice_restore.py prints INVENTED), and it is silenced with --mute before anyone hears the clip. The longer a clip's silent face after a short line, the more likely it is.",
+   "why": "The restoration model is generative: it brings a coded voice back to studio quality, and it can also turn the room of a silent stretch into hiss or whisper at the level of the words; the speech check hears no word in it and the quality meter counts it as speech, so nothing flags it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE I1WN, 2026-12-28 (voice chain restore): a 1.2 s line, then 7 s of a silent face. The restored voice held unvoiced pulses at speech level from 3.0 to 5.5 s and 7.2 to 7.9 s where the raw sound has only its room (25 dB under the words); SPEECH OK, voice_score.py 5.8 s of speech, dead air 38 percent in place of 76. Found by printing both sounds' loudness per quarter second before the comparison went to the editor; muted, finished again (dead air 76 percent, CPPS 5.5 to 7.7). The three other clips of the wave had none. voice_restore.py now names such stretches."
     }
    ]
   }
