@@ -1,5 +1,5 @@
 {
- "next_id": 660,
+ "next_id": 661,
  "lessons": [
   {
    "id": 1,
@@ -16957,6 +16957,25 @@
      "date": "2026-12-28",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE I1WN, 2026-12-28 (voice chain restore): a 1.2 s line, then 7 s of a silent face. The restored voice held unvoiced pulses at speech level from 3.0 to 5.5 s and 7.2 to 7.9 s where the raw sound has only its room (25 dB under the words); SPEECH OK, voice_score.py 5.8 s of speech, dead air 38 percent in place of 76. Found by printing both sounds' loudness per quarter second before the comparison went to the editor; muted, finished again (dead air 76 percent, CPPS 5.5 to 7.7). The three other clips of the wave had none. voice_restore.py now names such stretches."
+    }
+   ]
+  },
+  {
+   "id": 660,
+   "stage": "prompts",
+   "rule": "In a clip made without Audio 1, give a hit line its own clip with the line first; where two lines must share a clip, write the end of the second line about 2 s later than its words need and make the clip that much longer. The model starts a later line late and still ends it at its written end, so it is rushed.",
+   "why": "The row's 'By mm.ss he has finished' acts as a deadline: the line that started late is squeezed into what is left, and a hit spoken in half its time does not land.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE R1, 2026-12-28, seven speaking clips without takes: every first line ran at 2.8 to 4.1 words a second and began within 0.8 s of its written time; the two second lines began 1.6 and 2.1 s late and were squeezed ('Dann gib mir etwas anderes zu sehen.': seven words in 1.1 s, x0.51 of a clean reading, written to end by 07.20 and ended at 6.94 s; 'Zweimal?' x0.58). The editor has not yet heard them; the measure is speech_natural.py's RUSHED against the old takes of the same words."
     }
    ]
   }
