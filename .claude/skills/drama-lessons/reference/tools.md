@@ -126,6 +126,10 @@ Rules live in SKILL.md, not here.
   the task's token, and its first 60 lines print it into the session
 - HappyWan "edit": true changes a supplied clip and bills its source seconds as well (a 4 s shot costs 8 s). Not tried with a
   line in Audio 1 yet: a test first, priced and asked (R39)
+- router.py batch in the old format (`{"model", "body", "clip"}`): a body's `@file:` paths are passed on as written, and comfy.py
+  runs in the kit folder, so a path relative to the ad folder is answered 'refs are at most 10 image files that are there'
+  (nothing is sent or billed; seen 2026-12-29 on a still, with '.' and with the full ad folder as the project). Write the
+  full path after `@file:`, or use the new jobs format, whose refs are made absolute. `estimate` does not catch it.
 - HappyWan (wan/happywan): 2 to 45 s, 480p, image references, first and last frame, audio at the same price. What the
   task's comfy.py takes changes: read its usage first (process.md 10) [L277]
 - HappyWan billed 0.050 USD a second at 480P on every job so far (about 10.55 credits a second); Command Center's free

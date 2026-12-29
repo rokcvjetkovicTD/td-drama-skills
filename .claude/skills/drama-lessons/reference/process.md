@@ -66,6 +66,12 @@ Built on 7 Dec 2026 from the AI CC meeting of 4 Dec 2026 and the cost, source an
   Another direction of the same room is a crop of the 4K master first; buy a new view only for a wall the master does not
   show, name every fixture of that wall by its place, and compare it with the master object by object before a clip uses
   it (L100, L567).
+- An edit gets ONE picture, the one to edit (C20_DUBAI_DE, 2026-12-29, 0.05 USD lost): 'Edit the first image ... the dress
+  of the woman in the second image, the window of the second image', with a close-up and the dinner frame attached, came
+  back as the dinner frame made again, wide, with both people (correlation 0.56 with the second picture, -0.20 with the
+  first). What the second picture would have given is written in words; and what can be changed in the reference itself is
+  changed there first, free (a dress colour: a hue shift of its pixels below the chin), so the edit changes one or two
+  things and 'Keep everything exactly the same' can open it.
 - A still without people describes only the space and the camera height: "where neighbours could stand for a photo" or
   "as seen by a man at the top of a ladder" put the people and the ladder in, although the prompt said it is empty (L419).
 - A close single's start frame comes from that person's sheet and at most the plate behind them, never from the wide
