@@ -660,7 +660,8 @@ test (overrides.md O4).
 - Submitting a finished drama (L207): td_upload_link with kind final, intro and the whole shot list from 0 to the end
   without gaps (first shot of each generation with its prompt up to 3000 characters, model, refs, settings); then PUT
   the file, then the timeline strip (144x256 frames, 10 a row) to the "pictures" address. Build the list from the edit
-  list frame-exact (patch shots by clip time). td_edit and the package are not offered by the AICC endpoint.
+  list frame-exact (patch shots by clip time). The package goes to td_task's own address, td_edit and td_edit_file go through
+  the connector (tools.md, Submitting to Command Center).
 - Upload a final, or a corrected final, only after the editor approved that exact version in the chat: "finish the
   ad" or an approved rough cut is not that approval, and a fix after review is a new version with its own yes. Keep the
   build and the upload in separate commands (L403, L412).

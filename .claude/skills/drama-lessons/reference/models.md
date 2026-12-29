@@ -225,7 +225,8 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   line, and run the speech check again: it costs nothing. [L327]
 - A regeneration with the same Audio 1 and times is a new performance: lines land 0.2 to 0.5 s off the old clip on
   many words (121 of 266 in one ad), so a voice cleaned on the old clip does not fit the new lips. Lock the picture of
-  lip-synced clips before their voices go out for outside cleaning. [L452, L438]
+  lip-synced clips before their voices go out for outside cleaning. One shot made again under a voice that is already approved: the voice
+  stays, the picture is laid under it (lips_to_voice.py, tools.md Lip-sync). [L452, L438]
 
 ### Picture
 - It does a written action literally: "counts on the fingers of one hand under the tray" brought the hand out under
