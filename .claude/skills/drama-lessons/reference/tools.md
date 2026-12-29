@@ -497,6 +497,12 @@ Rules live in SKILL.md, not here.
   {"t0", "t1", "clip"}. A two-shot with both people in profile reads 'face 0 percent, wide or no face' (the detector
   finds no face from the side; C20_DANCE_EN S11, a medium two-shot by eye): look at such a shot and say its size in
   the message beside the tool's line.
+- A lock takes out a shift, not a zoom. Of 15 HappyWan clips written as held (C20_DANCE_EN's ending, 2026-12-29) three
+  held as made (1 to 2.4 px), eleven floated 6 to 18 px and locked to 0.5 to 2.6 px (steady_shots.py, 2 to 5.6 percent
+  of zoom), and one crept in slowly (a couple on a sofa, 24.5 px): after the lock 6.5 to 7 px stay in any 2.8 s of it.
+  steady_shots.py's 'move' mode keeps such a zoom on purpose, and a scale fit on background points did not hold on
+  that soft wall (8 to 54 points; chained frame to frame it read 19.6 percent of zoom, fitted straight to the last
+  frame 8.0): the clip is made again or goes to the editor as a question, with the pixels.
 - `scripts/float_check.py <clip> [<clip id>]` measures every shot without a region drawn by hand, and
   `float_check.py --edl <edl.json>` every shot of a cut on the pictures it uses; scene_check.py clip runs it on every
   clip. It masks the large people (the detector of people_check.py), follows the band above the heads and the strips
