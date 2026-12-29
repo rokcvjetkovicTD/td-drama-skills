@@ -1,5 +1,5 @@
 {
- "next_id": 689,
+ "next_id": 695,
  "lessons": [
   {
    "id": 1,
@@ -10602,12 +10602,13 @@
   {
    "id": 401,
    "stage": "qa",
-   "rule": "The approver can reject a finished drama for its voices alone, although every clip passed our checks (speech, pitch, nothing between the words): the first final was sent back as a technical defect, 'audio very bad', and was approved after the editor ran the voices layer through Auphonic (auphonic.com) and nothing else changed. Before a final goes to approval, compare the voices layer's balance on the words: energy at 8 to 12 kHz against 500 to 1000 Hz. Ours sat at -9 dB (bright, hissy on the consonants); the approved one at about -16 dB. If it is brighter than about -14 dB, say so to the editor and offer the stems before uploading; the cleaner itself is the editor's call (see the lesson on proposing Auphonic). The Auphonic settings used are not known.",
+   "rule": "A reviewer can send a finished drama back for its voices alone, although every clip passed our checks. Before a final goes out run voice_even.py on the voices layer of the whole cut: 8 to 12 kHz against 0.5 to 1 kHz at -19 dB or lower in the middle and no line over -14 dB; even it out, let the editor hear the same places before and after, and when the voice still does not please, propose Auphonic on the voices layer (R45).",
    "why": "Two days of clips were approved one by one on a phone-size review and the fault was only named at approval; the check that would have caught it is a single measurement.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_NAN_EN"
+    "C20_NAN_EN",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-17",
    "evidence": [
@@ -10615,10 +10616,16 @@
      "date": "2026-12-17",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN: video 7 rejected ('I1: Technical defect: ... voice cleaner ker je audio ful slab'), video 10 approved (editor: 'odobreno!'). Editor's cleaned voices against ours, on the words: 4-8 kHz -3.5 dB, 8-12 kHz -6.9 dB, 12-16 kHz -8.1 dB, below 2 kHz within 1 dB; between the words -121 dB against -81 dB; the family's murmurs and laughter in the Christmas scenes gone (speech-frame level there -19 dB); timing identical (lag 0, correlation 0.92 to 0.97). The reading that the highs were the fault is mine, from these numbers."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-29: sent back again for speech ('relatively weak speech') with 39 of 128 lines over -14 dB at 8 to 12 kHz (Sarah 24, Narrator 13), median -17.5, reference drama -26.3 with none; the check of this lesson had not been run before the upload. Now a script: voice_even.py."
     }
    ],
    "history": [
-    "The approver can reject a finished drama for its voices alone, although every clip passed our checks (speech, pitch, nothing between the words): the first final was sent back as a technical defect, 'audio very bad', and was approved after the editor ran the voices layer through a voice cleaner and nothing else changed. Before a final goes to approval, compare the voices layer's balance on the words: energy at 8 to 12 kHz against 500 to 1000 Hz. Ours sat at -9 dB (bright, hissy on the consonants); the approved one at about -16 dB. If it is brighter than about -14 dB, say so to the editor and offer the stems before uploading. Which cleaner the editor used and its settings are not known yet: ask and add them here."
+    "The approver can reject a finished drama for its voices alone, although every clip passed our checks (speech, pitch, nothing between the words): the first final was sent back as a technical defect, 'audio very bad', and was approved after the editor ran the voices layer through a voice cleaner and nothing else changed. Before a final goes to approval, compare the voices layer's balance on the words: energy at 8 to 12 kHz against 500 to 1000 Hz. Ours sat at -9 dB (bright, hissy on the consonants); the approved one at about -16 dB. If it is brighter than about -14 dB, say so to the editor and offer the stems before uploading. Which cleaner the editor used and its settings are not known yet: ask and add them here.",
+    "The approver can reject a finished drama for its voices alone, although every clip passed our checks (speech, pitch, nothing between the words): the first final was sent back as a technical defect, 'audio very bad', and was approved after the editor ran the voices layer through Auphonic (auphonic.com) and nothing else changed. Before a final goes to approval, compare the voices layer's balance on the words: energy at 8 to 12 kHz against 500 to 1000 Hz. Ours sat at -9 dB (bright, hissy on the consonants); the approved one at about -16 dB. If it is brighter than about -14 dB, say so to the editor and offer the stems before uploading; the cleaner itself is the editor's call (see the lesson on proposing Auphonic). The Auphonic settings used are not known."
    ]
   },
   {
@@ -12942,12 +12949,13 @@
   {
    "id": 486,
    "stage": "edit",
-   "rule": "A mute inside a phrase is heard as the voice cutting out. Mute a doubled word or syllable only where the speaker pauses anyway (a doubled word at a line's start, before a breath). A doubled syllable inside a phrase comes out of voice and picture by the same whole frames, under a 0.7 to 1.2 s cutaway that shows what the words name: keep the word's first complete pass and the next word's onset (take that onset from the unmuted isolation, tmp/iso/<clip>_iso.mp3, when the mute took it), then transcribe the join again.",
+   "rule": "A mute inside a phrase is heard as the voice cutting out. Mute a doubled word or syllable only where the speaker pauses anyway (a doubled word at a line's start, before a breath). When the line starts over the listener's face (J-cut), take the first copy out and let the off-screen words before it start later by the same time: lips and length stay, the gap before the line is filled with the scene's own air, and the time to take out is measured from the silence before the first copy to the silence before the second (comparing the two words' waves jumps by whole pitch periods). A doubled syllable with the mouth on screen comes out of voice and picture by the same whole frames, under a 0.7 to 1.2 s cutaway that shows what the words name: keep the word's first complete pass and the next word's onset (take that onset from the unmuted isolation, tmp/iso/<clip>_iso.mp3, when the mute took it). Then transcribe the join again and run said_twice.py.",
    "why": "The editor heard the C20 mute as a break ('Glas se tam za trenutek prekine'): HappyWan said 'Leiter-leiter gefallen', the mute left 0.24 s of digital silence between 'Leiter' and 'gefallen' and took most of 'ge'; the cleaning pass kept the hole.",
-   "status": "candidate",
-   "seen": 3,
+   "status": "confirmed",
+   "seen": 4,
    "ads": [
-    "C20_LEITER_DE"
+    "C20_LEITER_DE",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-18",
    "evidence": [
@@ -12965,7 +12973,20 @@
      "date": "2026-12-21",
      "ad": "C20_LEITER_DE",
      "text": "C20 v27: Maria's doubled last word 'offen' at the end of a voice-over line was muted in the pause before Thomas answers. Whisper then heard one 'offen', and the voice reads as unbroken."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "7:11, 'belong-belongs' in a line that starts over James's face (J-cut): 0.272 s out from the silence before the first b to the silence before the second, the off-screen words 'Actually, I'm not the one who' 0.27 s later, the gap before them filled with the scene's own air. Sarah's lips, the length and the sound outside 429.1-431.1 s stay; the cut to her 3 frames later, 9 frames changed. Both recognizers then hear one 'belongs' at 0.99."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "note: The J-cut way (first copy out, the off-screen words later) went to the editor in final v19 on 2026-12-29; the verdict on how it sounds is open."
     }
+   ],
+   "history": [
+    "A mute inside a phrase is heard as the voice cutting out. Mute a doubled word or syllable only where the speaker pauses anyway (a doubled word at a line's start, before a breath). A doubled syllable inside a phrase comes out of voice and picture by the same whole frames, under a 0.7 to 1.2 s cutaway that shows what the words name: keep the word's first complete pass and the next word's onset (take that onset from the unmuted isolation, tmp/iso/<clip>_iso.mp3, when the mute took it), then transcribe the join again."
    ]
   },
   {
@@ -13694,12 +13715,13 @@
   {
    "id": 516,
    "stage": "edit",
-   "rule": "Fix the word at the second the editor names, and find where the second copy comes from before you cut anything. Compare the final voice there with the cast take and with the clip's raw Wan audio: voice level in 5 ms steps and a spectrogram from 1 s before to 1 s after, plus faster-whisper on each file (medium does not hear a quiet repeat and stretches the first word's time over both). A word heard twice at a speaker change is usually our own edit: a voice switch between the dry take and the clip's own Wan voice inside the word lets both copies through (L518). The model can also double a word itself (C20 B10: a quiet 'Du' 0.8 s before 'Du bist'). Fix the one at the named second, report any other you find as a second item, and say which file the copy came from.",
+   "rule": "Fix the word at the second the editor names, and find where the second copy comes from before you cut anything. said_twice.py names a word the model said twice in seconds: finish_wan.sh runs it on every raw clip, and it runs on the film's voice layer before a final goes out. For a quiet repeat after a pause compare the final voice there with the cast take and with the clip's raw Wan audio: voice level in 5 ms steps and a spectrogram from 1 s before to 1 s after, plus faster-whisper on each file (it writes a repeat once: a low probability, or the first word's time stretched over both). A word heard twice at a speaker change is usually our own edit: a voice switch between the dry take and the clip's own Wan voice inside the word lets both copies through (L518). The model can also double a word itself (C20 B10: a quiet 'Du' 0.8 s before 'Du bist'; C20_NEIGHBOUR_EN S32: 'belong-belongs'). Fix the one at the named second, report any other you find as a second item, and say which file the copy came from.",
    "why": "The editor said '6:38 ponovi besedo dvakrat'. I removed a real doubled 'Du' at 6:40 instead of the 'offen' at 6:38 and had to be told again ('ne nevem kaj si zamenjal ker je podvojena beseda offen').",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_LEITER_DE"
+    "C20_LEITER_DE",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-21",
    "evidence": [
@@ -13707,10 +13729,16 @@
      "date": "2026-12-21",
      "ad": "C20_LEITER_DE",
      "text": "C20 v26->v27: the second 'offen' at v26 398.975-399.30 was in the Auphonic-cleaned voice too and missing from take T06 (offen 13.16-13.68, then Du 13.94). The B10 clip's audio was 1.3 s longer there than the take. Whisper medium put 'offen' over 398.46-398.94 (the first one) and heard nothing in the repeat alone."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "Editor: 'Pri 7:13 se \"belongs\" sliši 2x.' HappyWan said 'belong-belongs' in raw/S32_v1.mp4 (0.27 s apart); my word checks had passed it 17 cuts long, because the recognizer wrote one 'belongs' (probability 0.41 to 0.63). said_twice.py (new) names it first in the film and in 94 raw clips, with no false alarm; nothing else in the 519 s is said twice."
     }
    ],
    "history": [
-    "Fix the word at the second the editor names. When a HappyWan clip with two voices hands over from one speaker to the next (a voice-over line, then another person's line), the model can double the word on each side of the switch: the last word of the first line comes again, quiet and creaky, after a short dip ('offen ... offen', 0.33 s), and the first word of the next line comes twice ('Du ... Du bist'). faster-whisper medium does not hear the quiet repeat and gives the first word's time across both. Before cutting anything, list the voice level in 5 ms steps and a spectrogram from 1 s before to 1 s after the named second, against the same words in the dry take: a voiced segment the take does not have is the repeat. Check both sides of the nearest speaker switch, fix the one at the named second, and report any other doubled word you find as a second item. A repeat at the end of a line is muted in the pause after it (L486)."
+    "Fix the word at the second the editor names. When a HappyWan clip with two voices hands over from one speaker to the next (a voice-over line, then another person's line), the model can double the word on each side of the switch: the last word of the first line comes again, quiet and creaky, after a short dip ('offen ... offen', 0.33 s), and the first word of the next line comes twice ('Du ... Du bist'). faster-whisper medium does not hear the quiet repeat and gives the first word's time across both. Before cutting anything, list the voice level in 5 ms steps and a spectrogram from 1 s before to 1 s after the named second, against the same words in the dry take: a voiced segment the take does not have is the repeat. Check both sides of the nearest speaker switch, fix the one at the named second, and report any other doubled word you find as a second item. A repeat at the end of a line is muted in the pause after it (L486).",
+    "Fix the word at the second the editor names, and find where the second copy comes from before you cut anything. Compare the final voice there with the cast take and with the clip's raw Wan audio: voice level in 5 ms steps and a spectrogram from 1 s before to 1 s after, plus faster-whisper on each file (medium does not hear a quiet repeat and stretches the first word's time over both). A word heard twice at a speaker change is usually our own edit: a voice switch between the dry take and the clip's own Wan voice inside the word lets both copies through (L518). The model can also double a word itself (C20 B10: a quiet 'Du' 0.8 s before 'Du bist'). Fix the one at the named second, report any other you find as a second item, and say which file the copy came from."
    ]
   },
   {
@@ -18002,6 +18030,123 @@
   },
   {
    "id": 688,
+   "stage": "voices",
+   "rule": "Check the accent of every voice before its clip is paid for and again on the finished cut (accent_check.py, English ads): HappyWan copies the accent of the guide take, and a British voice sample in the same job does not correct it.",
+   "why": "A reviewer sent a finished film back for three lines of one British character that sound American; words, pitch, squeaks and lip sync had all passed.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-29: 'And?', 'Because they sell out fast, and you don't want to run out.', 'How many?' read 0.97 to 1.00 American in the take, the raw clip and the finished voice; the other two lines of the same clip and voice 0.90 to 0.95 British; reviewer named the three lines by ear."
+    }
+   ]
+  },
+  {
+   "id": 689,
+   "stage": "dialogue",
+   "rule": "Record the lines of one speaker for a scene in one ElevenLabs request and cut them apart: a short line (one to twelve words) sent alone can come back in another accent than the cast voice.",
+   "why": "Each of the three lines with the wrong accent had been its own request; the long lines of the same voice, recorded the same day, are British.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-29: takes N053 (1 word), N059 (2 words) and N057 (12 words) alone: American 1.00; N055 (10 words in three sentences) British 1.00. The remedy itself is not tried yet."
+    }
+   ],
+   "history": [
+    "Never record a line of one to three words alone in ElevenLabs: put it into one request with a longer line of the same speaker and cut it out, or its accent drifts from the cast voice."
+   ]
+  },
+  {
+   "id": 690,
+   "stage": "edit",
+   "rule": "Before a final goes out, read every place for a room a phone can play (room_gaps.py): a place where more than half of the pauses hold only voice and music gets HappyWan's own cleaned sounds first, then one source the story has there; a low hum does not count.",
+   "why": "The film was sent back with 'more attention to sound design'; every clip had passed its own bed check, but a low-passed hum is silence on a phone, and one list had turned the clips' own sounds off for their hiss.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-29: empty pauses in the kitchen explanation 82 %, dinner 70 %, call 59 %, evening kitchen 55 %; after the family next door, spring birds and the clips' own steps, drawer and cup 15, 54 (meant silence), 35 and 47 %."
+    }
+   ]
+  },
+  {
+   "id": 691,
+   "stage": "qa",
+   "rule": "Judge the level of one action K-weighted over 125 ms against the speech (room_gaps.py --events), never by a percentile of its shot or by 10 ms blocks.",
+   "why": "A percentile over the shot said the actions of the ending lay 22 to 37 dB under the narrator; raised by 5 to 10 dB they would have stood 4 dB under him.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-29: 'tag into the box' -46 dBFS by percentile, 13 dB under the speech by the ear's measure; after the first raise 4 dB under; the raise was taken back to 0 to 4 dB."
+    }
+   ]
+  },
+  {
+   "id": 692,
+   "stage": "edit",
+   "rule": "After every sound laid into a finished mix, run the recogniser again on that place: a short, bright sound (a cup, a knock) that lands inside a word can change the word although it lies 17 dB under the speech. It moves into a pause or stays out, even when it is HappyWan's own.",
+   "why": "The level rules are averages: a cup's click is over in 0.1 s and sits exactly in the band of the consonants.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-29, 6:08.27: the clip's own cup laid under 'calling' at -17.4 dB, the recogniser heard 'cooling' (0.82) in both windows; without the cup 'calling' (0.97 in a 4 s window)."
+    }
+   ]
+  },
+  {
+   "id": 693,
+   "stage": "scenes",
+   "rule": "An insert that shows only things (the product, gifts, a table, a room) always moves: a hand does something in it (lays the scoop down, turns the pouch, lifts the cup), or the camera glides slowly closer or sideways. 'Locked off and perfectly still' is for rows with people: with only things in the frame it comes back as a photo, and steam alone does not save it. One that is already in the cut gets a free camera move from its paid still or from the clip itself (still_move.py); a move from the still also keeps the small print true that HappyWan smears at 480p. repeat_check.py lists them (STILL), shot_spec.py and preflight.py warn before a clip is paid.",
+   "why": "Editor, 2026-12-29: 'Pri 8:30 je namesto vložka statična slika.' (at 8:30 there is a static picture instead of an insert). The plan had 'move': 'static' for it, the prompt said 'locked off and perfectly still ... without moving', the clip went through five cuts, and repeat_check had printed it as 'someone keeps still: no fault'.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "S38d, three gifts, 8:29.96-8:32.96: frame step 0.15, 1 percent of the picture moved; the frother's print read 'Tasty Bous' in the clip and 'Tasty Dose' in the still. Final v19: still_move.py from the still, 1.09x closer with a small walk round the gifts (--orbit -80 --edge 65,16), the film's light by one curve per channel, 72 frames changed, free; the editor's verdict open. The same sentence made the pouch at 5:42.42-5:44.67 (S25, SETUP P) just as still: offered."
+    }
+   ]
+  },
+  {
+   "id": 694,
    "stage": "workflow",
    "rule": "Before any generation starts, the editor is briefed on what is actually under way and answers: the job (a whole drama from a script, new intros for a finished ad, a localisation, a fix, a test, anything else), what is made new and what is reused untouched, what the people and places come from, which look stages of the lead are made, how the clips are made, and every departure from the usual way with its reason. Every later price opens with the brief's first line, and a change in any line is briefed again before the next generation.",
    "why": "Without the brief the editor judges the work as a whole drama made the usual way and finds the differences himself, one question at a time, after money is spent.",

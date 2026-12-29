@@ -39,7 +39,7 @@ With "cam" placed by hand and "positions" (blender_set.py) the width check measu
 Prints the setup table for blocking/<Lxx>.md section 4, the SETUP lines for FRAMING, the LIGHT line for LOOK and
 WARN lines; writes blocking/<Lxx>_setups.out.json, which preflight.py compares with every clip prompt.
 --sb also prints, per setup, the window.__sb.set({...}) object for a picture in assets/shot_builder.html."""
-import json, math, os, sys
+import json, math, os, re, sys
 # Camera movement (R44; Maša and the editor 2026-12-21, L489): steady and intentional; a setup holds (static) unless a
 # move or a focus pull adds meaning to its beat; never shake. Every wording ends on a steady frame, so the model
 # does not read a move as handheld. {who} is the setup's speaker or subject.
@@ -157,6 +157,8 @@ def main():
             if size in ("WS", "MWS"): W(f"SETUP {k}: a focus pull in a {size} is hard to see on a phone; use MS or tighter")
             dd = h * st.get("lens", deflens) / SENSOR_H
             if fr and dd < 2.2: W(f"SETUP {k}: the person stands {dd:.1f} m from the camera, too close for a near target at least 1.5 m in front of her; use MS at 85 to 100 mm (2.4 to 2.8 m)")
+        if size == "INSERT" and move == "static" and not fr and not st.get("action") and not re.search(r"\bhands?\b|finger|\bheld\b|walk|pour|\beyes?\b|mouth|face|chin", st.get("subject", ""), re.I):
+            W(f"SETUP {k}: only things in the frame and a camera that stands still: it comes back as a photo (the editor: 'a static picture instead of an insert'). Give it 'move': 'push_in' or 'slide_left'/'slide_right', or write what moves in it, 'action': 'her hand lays the scoop down' (craft.md section 3)")
         if move == "push_in" and size == "CU": W(f"SETUP {k}: a push-in starts one size wider than it ends; never from a CU")
         if move == "push_in_fast" and size not in ("MS", "MCU"): W(f"SETUP {k}: a fast push-in starts at MS or MCU and lands one size tighter")
         if size == "CU" and fr and st.get("speaks", True): W(f"SETUP {k}: a CU of a speaker; a speaker's close shot is MCU (R25). Set \"speaks\": false for a silent reaction or the after look")

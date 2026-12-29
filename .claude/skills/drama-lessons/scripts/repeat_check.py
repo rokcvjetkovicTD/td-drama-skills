@@ -14,8 +14,10 @@ frames of one clip, for certain. The picture alone is not enough: a label over t
 approved). The final's own list is package.json, it covers every shot.
 Repeat: at least 8 frames in a row that match another place of the cut (same offset, at least 2 s apart; 60x106 gray,
 the caption band left out, correlation above 0.995). Frozen: 12 or more frames in a row that hardly change (mean step
-under 0.12 levels; a push-in over a still picture is not caught, look at the last shot). Black: 2 or more frames under
-level 20. Every second frame is compared, about a minute for a 9 minute film. A deliberate later product shot shows up
+under 0.12 levels; a push-in over a still picture is not caught, look at the last shot). Still: for 1.2 s or more less than 2.5
+percent of the picture moves, the camera neither: an insert that reads as a photo although it is a clip (C20_NEIGHBOUR_EN 8:30, three
+gifts with a thread of steam, 3 s: the editor saw 'a static picture instead of an insert'; the pouch at 5:42 was the second). Give it a
+hand or a camera move: a free one is still_move.py. Black: 2 or more frames under level 20. Every second frame is compared, about a minute for a 9 minute film. A deliberate later product shot shows up
 as a repeat too: look at the frames before you judge. Proved on C20 v38: it named every scene shot the reviewer had
 listed, at the same times."""
 import argparse, json, os, re, subprocess, sys, numpy as np
@@ -63,6 +65,13 @@ for s, e, d in sorted(found, key=lambda r: -(r[1] - r[0])):
 print(f'{f}: {n} frames ({t(n)})')
 for s, e, d in sorted(best): print(f'REPEAT {t(s)}-{t(e + 1)} is shown again at {t(s + d)}-{t(e + d + 1)} ({e - s + 1} frames){what((s + e) // 2, (s + e) // 2 + d)}')
 for s, e in runs(step < 0.12, 12): print(f'FROZEN {t(s)}-{t(e + 1)} ({e - s + 2} frames)')
+still = np.zeros(n, bool); w = 29                                  # near-still shots: in 1.2 s fewer than 2.5 % of the pixels change by more than 6 levels
+from scipy.ndimage import maximum_filter1d, minimum_filter1d
+for a in range(0, n - w + 1, 1000):
+    q = X[a:a + 1000 + w - 1]; m = len(q) - w + 1; share = ((maximum_filter1d(q, w, axis=0) - minimum_filter1d(q, w, axis=0))[w // 2:w // 2 + m] > 6).mean(1)
+    for i in np.where(share < .025)[0]:
+        if mean[a + i:a + i + w].min() >= 20: still[a + i:a + i + w] = True
+for s, e in runs(still, w): print(f'STILL {t(s)}-{t(e + 1)} ({e - s + 1} frames): nothing moves there, the camera neither; it reads as a photo')
 for s, e in runs(mean < 20, 2): print(f'BLACK {t(s)}-{t(e + 1)} ({e - s + 1} frames)')
 same = 0                                                           # the same source frames in two shots, whatever lies over them
 for x, (t0, n0, k0, f0) in enumerate(TAKE):
@@ -73,4 +82,4 @@ if TAKE:
     c = np.zeros(n, bool)
     for t0, n0, _, _ in TAKE: c[t0:t0 + n0] = True
     for s, e in runs(~c, 2): print(f'WARN no shot list for {t(s)}-{t(e + 1)}: there only the picture was compared')
-print(f'{same} time(s) the same source frames, ' if TAKE else '', end=''); print(f'{len(best)} repeat(s), {len(runs(step < 0.12, 12))} frozen, {len(runs(mean < 20, 2))} black')
+print(f'{same} time(s) the same source frames, ' if TAKE else '', end=''); print(f'{len(best)} repeat(s), {len(runs(step < 0.12, 12))} frozen, {len(runs(still, w))} still, {len(runs(mean < 20, 2))} black')

@@ -429,6 +429,12 @@ for a, b, t in rows:
     if row_intent(t): n_moves += 1
 if rows and n_moves >= 2 and n_moves > len(rows) / 3:
     W("intent", f"{n_moves} of {len(rows)} rows move or pull focus; most rows hold, a move only where it adds meaning to the beat (R44, craft.md section 3)")
+for a, b, t in rows:                                                                    # an insert of things only, held: it comes back as a photo (C20_NEIGHBOUR_EN S25 5:42, S38d 8:30)
+    m = re.search(r"\bSETUP ([A-Z])\b", t); line = re.search(rf"^SETUP {m.group(1)}: (.*)$", P, re.M) if m else None
+    if line and re.match(r"(an? )?insert\b", line.group(1), re.I) and not row_intent(t) and not row_intent(line.group(1)) and b - a >= 1.2:
+        q = re.sub(r"no (hands?|people|person)[^.;,]*", "", re.sub(r'"[^"]*"', "", t), flags=re.I)
+        if not re.search(r"\bhands?\b|finger|\bheld\b|walk|pour|lift|stir|\beyes?\b|mouth|\bface\b|chin|\b(?:takes?|sets?|lays?|puts?|opens?|slides?|turns?|falls?|drops?|rises?)\b", q, re.I):
+            W("intent", f"row {a:05.2f}: SETUP {m.group(1)} shows only things and the camera is locked off: it comes back as a photo ('a static picture instead of an insert'). Write a slow push-in or slide for it, or a hand that does something (craft.md section 3)")
 for h in hits_here:
     if int(h) not in lt: continue
     st_, en_ = lt[int(h)]
