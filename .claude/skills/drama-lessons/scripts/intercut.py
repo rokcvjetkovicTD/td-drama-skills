@@ -45,7 +45,7 @@ its raw's own sound + 2 dB (none when it was made with its sound off). The stem 
 the seconds; "own_db" -10 to -14 on that shot takes them out. Bed: one continuous loop under the whole scene, <bed_under> dB under the voice.
 Captions: the rows of tmp/<clip>_tv.ass whose words are in a laid voice, moved to the scene's time and burned once at the end; a
 row keeps its height; a row never starts before its voice or runs into the next row, nor stands on the last frame of the shot before; WARN caption names a row that comes up before its
-words, WARN word cut a range that ends or starts inside a word (set it by the sound, not by the transcript), WARN voice track names sound in the voice track where no caption speaks. Writes <out.mp4>, <out>_list.json
+words, WARN cheek a shot over which another shot's words run while the speaker stands at its edge with a still cheek (L669, people_check.py --over), WARN word cut a range that ends or starts inside a word (set it by the sound, not by the transcript), WARN voice track names sound in the voice track where no caption speaks. Writes <out.mp4>, <out>_list.json
 (the shots with their scene times) and tmp/<out>_captions.ass, and prints every shot, the mean length and the loudness."""
 import json, os, re, subprocess, sys
 import numpy as np, soundfile as sf
@@ -258,6 +258,9 @@ def cap_words(rows):
         k = free[int(a * 100):int(b * 100)]; top = lev[int(a * 100):int(b * 100)][k].max()
         if k.sum() >= 12: print(f"WARN voice track  {a:.2f}-{b:.2f} s: {k.sum() / 100:.1f} s of sound where no caption speaks, up to {top:+.0f} dB to the voice: steps or a thud the isolation kept (narrow that shot's \"voice\", its own sound has them), a breath, a laugh, or a missing row")
 if not NOCAP: cap_words(rows)
+if not OLD:                                 # one shot's words over the picture of another, at whose edge the speaker stands with a cheek that does not move (WARN cheek)
+    try: import people_check; people_check.over([(s["at"] / FPS, (s["at"] + s["n"]) / FPS, s.get("clip") or os.path.basename(s["pic"]), None if s.get("pic") else s["clip"], (s["at"] - s["fa"]) / FPS) for s in S], [o for o in laid if o[0] not in E.get("takes", {})], f"tmp/{NAME}_pic.mp4", NAME)
+    except Exception as x: print(f"note  the check for the speaker's still cheek did not run ({x}): look yourself at every shot over which another shot's words run")
 rows = [r[:3] for r in rows]
 for q, r in zip(rows, rows[1:]): q[1] = min(q[1], r[0] - .02)
 if OLD and not NOCAP:

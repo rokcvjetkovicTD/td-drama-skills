@@ -872,6 +872,12 @@ Rules live in SKILL.md, not here.
   42 clips: one real fault (L06d), six shoulders in the foreground, one mirror (2026-12-24).
 - Free repair in the cut: lay the line over the listener's face (from the first frame after the cut) and show the speaker just before
   it in a clean shot in which she turns to the partner; a crop alone fails when the person stands close to her face.
+- `--over <edl.json> [<film.mp4> [<second where the list starts>]]` (2026-12-29, L669) names every shot over which another shot's words run
+  for 0.3 s or more while somebody stands at its edge with the head in the frame: `WARN cheek`, with tmp/<name>_over.png (the shot and
+  its edge enlarged). intercut.py runs it on every render. On C20_GIFTTAG_EN it named 4 of 50 such shots: three real faults (her cheek
+  still under her own words, 15 to 31 % of the width) and one with only hair and a shoulder, which may stay. Voice-overs ("takes") are left out.
+  Free repairs, in this order: the speaker's own shot runs on (lips in time by themselves); the listener alone from another take; a crop
+  of at most 115 % away from her. After a crop look at the enlarged edge again: a dark strip of 5 % was still cheek under the hair.
 
 ## intercut.py and finish_lines.py: a scene from one-speaker clips
 - People's own sounds (L653): `"breath": [[13.92, 15.0]]` on a shot lays the sob, gasp, sigh or the breath before a line from HappyWan's own voice stem, at its

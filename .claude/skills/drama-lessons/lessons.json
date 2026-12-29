@@ -1,5 +1,5 @@
 {
- "next_id": 669,
+ "next_id": 670,
  "lessons": [
   {
    "id": 1,
@@ -17352,6 +17352,25 @@
      "date": "2026-12-29",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE intro 1, 2026-12-29: the script's '(beugt sich über den Tisch, wischt ... die Träne von der Wange)' across a table the set file gives as 1.1 m wide, the two women's faces about 1.5 m apart. Made twice (the reach hidden behind the Wife's hair in Sabine's close shot; shown in the wide, where the clip drew the arm across). Editor: 'Stegovanje roke, da ji pobriše solze, je nesmiselno, ker je miza preširoka. Regeneriraj ta prizor z drugačno izvedbo.' New staging, priced 0.60 USD: Sabine pushes her folded napkin across, the Wife dries her own cheeks."
+    }
+   ]
+  },
+  {
+   "id": 669,
+   "stage": "edit",
+   "rule": "Words that run on over the listener need a picture without the speaker's face: over her shoulder her cheek stands large and soft in the foreground and stays still under her own words. First ask whether the cut is needed at all: her own shot runs on when it carries a gesture or the feeling. Where the listener's reaction is the point, show him alone or with only her hair and shoulder, or crop her out (at most 115 %, then look at the enlarged edge). Plan the silent listening shot that way from the start. intercut.py names every such shot (WARN cheek).",
+   "why": "The editor saw it at once and asked whether the cut was needed at all: it had been made for the rhythm, not for an action or a feeling.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN rough cut v10, 0:50.0-0:51.7 (S03cp under S03c; editor 2026-12-29: 'jasno se vidi iz njenega hrbta da se lice ne premika', 'ali je sploh potreben ta rez?'); the same at 0:06.6 (S01) and 1:27.9 (S04ap under S04b), 3 of 50 shots with another shot's words. v11, free: 0:51 and 1:28 run on in the speaker's own shot (5.8 and 5.6 s), 0:07 cropped 115 %"
     }
    ]
   }
