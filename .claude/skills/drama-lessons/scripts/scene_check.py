@@ -19,6 +19,9 @@ pre   reads plan.json "states" and "props" (written at stage 5 with the clip tim
         a change at the cut is a WARN (show it on screen, or say it is a jump in time);
         a cut that jumps in time on purpose is written into the states: "S31": {"jump": "four weeks later", "start": ...}: noted, not warned;
       - the change of place: a person in both clips who stands somewhere else at the new place must be seen leaving or arriving;
+      - who comes and who goes at one place, over all its clips so far: a person named for the first time, or somewhere else than
+        when he was last seen there, appears before the viewer's eyes, also a small figure behind a window (WARN comes), and one who
+        is never named again vanishes (WARN goes); C20_NEIGHBOUR_EN 6:23, James on a ladder that had stood empty; L664;
       - inside the clip: every change from start to end is named in the storyboard;
       - every state item (gloves, a phone, a tray) is written in the prompt;
       - the join: the first row's SETUP is not the previous clip's last SETUP (a jump), unless the clip opens exactly
@@ -165,6 +168,36 @@ def void_share(png):
     return float(((np.abs(a[low] - bg).max(2) <= 6) & (sat[low] < 12)).mean())
 
 
+AWAY = r"\b(gone|left the|leaves|out of (?:the )?(?:frame|view|picture|room)|not (?:seen|visible|in the picture)|walk(?:s|ing)? (?:off|out|away))\b"
+
+
+def comes_goes(cid, order, loc_of, st):
+    """Who comes and who goes at one place, over all its clips so far, not only the neighbours: [(kind, message)]. A person behind
+    a window counts: James was written only into the two clips in which he speaks, so the cut put him on a ladder that had stood
+    empty for a minute (C20_NEIGHBOUR_EN 6:23); a change across two clips of other people counts too (L664)."""
+    i = order.index(cid); at = lambda c: st.get(c, {}); names = lambda c, part: {w: s for w, s in at(c).get(part, {}).items() if w[:1].isupper()}
+    if at(cid).get("jump") or not at(cid).get("start"): return []
+    before, k = [], i - 1
+    while k >= 0 and loc_of.get(order[k]) == loc_of.get(cid):
+        before.insert(0, order[k])
+        if at(order[k]).get("jump"): break
+        k -= 1
+    if not before: return []
+    after = [c for c in order[i:] if loc_of.get(c) == loc_of.get(cid)]; prev = before[-1]; spot = lambda s: s.split(",")[0]; out = []
+    for who, now in names(cid, "start").items():
+        if who in names(prev, "end") or re.search(AWAY, now, re.I): continue               # the neighbours are compared above
+        last = next(((c, {**names(c, "start"), **names(c, "end")}[who]) for c in reversed(before) if who in {**names(c, "start"), **names(c, "end")}), None)
+        if not last:
+            out.append(("comes", f"{cid}, {who}: '{spot(now)}' and named in no clip of this place before: appears on the cut. Show the arrival on screen, or write the "
+                                 f"person's place into the clips from {before[0]} on (also behind a window, or 'out of the frame')"))
+        elif not covered(spot(last[1]), spot(now), 0.34):
+            out.append(("comes", f"{cid}, {who}: last seen '{spot(last[1])}' ({last[0]}), now '{spot(now)}': show the change on screen, also when other people stand between the two shots"))
+    for who, end in names(prev, "end").items():
+        if not re.search(AWAY, end, re.I) and not any(who in names(c, part) for c in after for part in ("start", "end")):
+            out.append(("goes", f"{cid}, {who}: last named '{spot(end)}' at the end of {prev}, then in no clip of this place: show the person leave, or write their place into every clip whose picture shows that spot"))
+    return out
+
+
 def pre(cid):
     P = plan(); cl = clip_list(P); order = [c["id"] for c in cl]
     loc_of = {c["id"]: c.get("loc") for c in cl}
@@ -195,6 +228,8 @@ def pre(cid):
                 old = st[prev].get("end", {}).get(who)
                 if who != "set" and old and not re.search(r"\b(gone|left the|leaves|out of (the )?frame|walks? (off|out))\b", old, re.I) and not covered(old.split(",")[0], now.split(",")[0], 0.34):
                     W("place", f"{prev} -> {cid}, {who}: ends '{old.split(',')[0]}' / starts '{now.split(',')[0]}': show the way there (an exit in the last shot of the old place, an entrance in the first of the new), or call it a time jump")
+        for kind, msg in (comes_goes(cid, order, loc_of, st) if cid in order else []):
+            W(kind, msg)
         for who, end in me.get("end", {}).items():
             start = me.get("start", {}).get(who, "")
             if start and not covered(start, end, 0.75) and not covered(" ".join(set(keywords(end)) - set(keywords(start))), text, 0.5):

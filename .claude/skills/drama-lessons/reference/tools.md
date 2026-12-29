@@ -26,6 +26,12 @@ Rules live in SKILL.md, not here.
   embed_utterance on 5 s or more, the dot product of two embeddings. Read on C20_DUBAI_DE (2026-12-28): one voice against itself 0.91 to 0.98
   (two halves of its lines; a clip against its guide take 0.96), a library preview against the same voice's own takes 0.80 to 0.87, two
   different women or men 0.61 to 0.77. Lines under 3 s rank unsteadily: pool every line of a speaker.
+- Clips of one video model sit close together, so the scale above does not carry over to them unchanged (C20_DANCE_EN, 2026-12-29, lines cut by
+  their times from a Demucs voice stem; a line cut a little wide would add to it): in a finished HappyWan ad the lead's lines in the hall read
+  0.92 against the rival's lines of the same clips, two different women, and 0.89 against the lead's own voice-over from another clip; in our
+  new clip the lead read 0.70 against the other woman of that clip, 0.81 to 0.83 against the lead's lines in the finished ad, and 0.77 to 0.81
+  against the 2 to 3 s samples she was made from. Use the figure to rank candidates and to spot a clear miss (under about 0.75), never as proof
+  that two clips share a voice: give the editor the times to listen to.
 - Finding the voices of a finished video in the workspace: `GET /v2/voices?page_size=100` with next_page_token (1,792 voices, 18 pages), every
   preview_url fetched (api.us.elevenlabs.io rewritten to api.elevenlabs.io; 257 MB in 45 s), one embedding per preview (about 4 minutes for
   1,742), ranked against each character's pooled lines. A top match at 0.86 to 0.87 with several entries of one actress beside it is a
@@ -722,6 +728,14 @@ Rules live in SKILL.md, not here.
   darker than both neighbours. Lift it in the same ffmpeg chain as the cut, with
   `geq=lum='(lum(X,Y)-16)*(g0+(g1-g0)*N/(n-1))+16':cb='cb(X,Y)':cr='cr(X,Y)'`, where g0 and g1 come from the Y-plane
   means of both seams. An RGB round trip through numpy and libx264 left a -1.8 level offset, even with BT.709 tags.
+- Someone who must arrive in a shot of a finished film (C20_NEIGHBOUR_EN 6:21 to 6:49, 2026-12-29: 1 picture and 4 clips, 14 s, 0.75
+  USD, all first takes, sound untouched): (1) take the last frame of the shot before; a picture edit adds the person, and only the
+  person's region goes back into that frame (same place, light matched); (2) HappyWan first/last frame from the one to the other,
+  4 s, audio off: one continuous shot with the shot before (background within 0.15 px), its first frame skipped; (3) the next clip of
+  that setup opens on a late, settled frame of it; (4) a shot with a line is ordered in reference mode with the line cut from the
+  film's own voice layer as Audio 1; its in-point is where the loudness curve of the clip's own voice lies on the film's (match 0.99,
+  lips right to the frame), so the sound stays; (5) one tone curve per shot (these clips came 2 levels too dark), captions burned from
+  the same .ass, patch_film.py; then the same frames into the clips of the edit list, and one full render to prove it.
 - bridge_fit.py <prev raw> <first_frame's number> <bridge> <next raw> <last_frame's number> <out> --frames 40 --bg <where only the
   place is seen>: fits a bridge between two takes of one moment filmed from two camera positions (C20_NEIGHBOUR_EN S07br, 2 s, first
   try, 21.10 credits, 1:51 of rough cut v6). The bridge met both pictures to 0.1 px and the camera went one way only, and still
@@ -775,6 +789,12 @@ Rules live in SKILL.md, not here.
   stills). `aligned <still> <reference> <out>` for a still that is an edit of the reference (the frame with a man made to stand, the camera tilted up):
   the reference is laid over it and the map is fitted on the half that still agrees. `regions <still> <reference> <out> skin=...:... wall=...:...`
   for a new angle: like areas in pairs (boxes in 480x854), matched from dark to light, one gentle colour matrix for all.
+- still_match.py regions and a box on the wrong thing (C20_OMA_DE, 2026-12-29): the 'cabinet' box of the reference frame lay on the
+  woman's hair, the fit pulled the whole still to red (hair a +6.7 -> +12.2, the cabinets from blue-grey to mauve), and the clip that
+  opened on it was generated before the matched still was looked at: 0.40 USD at risk. Since then the script writes `<out>.boxes.jpg`
+  (both pictures with their boxes) and prints WARN box when an area's a or b lies 6 or more from its partner's. LOOK at the boxes and at
+  the matched still before it opens a clip. The clip was saved free: `match_look.py fit <clip> <the RIGHT still> <cube>` and `apply`
+  lay its first frame on the still it should have opened on (hair back to L 24 a +6.8, cabinets a -1.2 b -2.9; the same at 6 s).
 - `scripts/match_look.py fit <clip> <the frame it opened on> <out.cube>`, then `apply`: the model's own shift against its opening frame, undone
   with a 3D LUT fitted on the clip's first frame (free, seconds). C20_DUBAI_DE I3W3_t3: after it the wife's face, her dress, the sky and the table
   read within one unit of the body's frames on L, a, b and saturation (before: face saturation 49 against 53.5, table b 20.4 against 24.5).
@@ -1216,6 +1236,12 @@ Rules live in SKILL.md, not here.
 - `scripts/ring_out.py <src> <out> <first frame> <last frame> <x> <y>`: a small ring painted out of a hand in a held shot
   (found afresh in every frame, filled from the skin beside it); free, where a new take would bring the ring back from
   its reference frames (C20_OMA_DE S41: 157 frames, checked enlarged at the start, the middle and the last frames).
+  Several rings, or one ring in several shots, go in one run (groups of first frame, last frame, x, y): the picture is
+  encoded once. `--box <first> <last> <x0> <y0> <x1> <y1>` takes a larger ring with a stone, or one at the edge of the
+  frame, where the small window leaves half of it (C20_OMA_DE S48, 2026-12-29: two rings on hands that rest on a counter,
+  in a wide and in a two-shot). Paint the rings out BEFORE the clip's frames become references: with ring-free frames
+  the next clips of the scene came back with bare hands, with the first take's frames a second take had brought the
+  ring back (S41).
 - A join made by hand that ends a clip at its own cut: cut by frame number, not by seconds. A cut found at 4.42 s is
   frame 106, which starts at 4.4167 s; `trim=0:4.42` kept that frame, and the clip's next shot flashed for one frame
   before the following clip (C20_OMA_DE, the phone sequence; the editor saw it in the review file: 'nenaden cut vmes

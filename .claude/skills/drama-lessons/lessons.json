@@ -1,5 +1,5 @@
 {
- "next_id": 671,
+ "next_id": 673,
  "lessons": [
   {
    "id": 1,
@@ -14307,7 +14307,7 @@
    "rule": "When a character holds the silver cup through an emotional push-in or close shot (tears, a breakdown), name the cup's shape in that storyboard row itself ('the egg-shaped, handle-free silver cup held upright in both hands round its body'), not only in KEY PROPS; and when a clip's last frame shows a wrong prop, pass the next clip only a crop of that frame without the prop (a face crop), never the whole frame.",
    "why": "In C20 S29 the G push on a crying Emma turned the egg-shaped tumbler into a straight mug with a handle from the shot's first frame, although KEY PROPS said 'handle-free' twice and the cup reference was passed; S30 then got the shape in its E and A rows and only a face crop of S29's last frame, and its cup stayed right in every shot.",
    "status": "retired",
-   "seen": 3,
+   "seen": 4,
    "ads": [
     "C20_NEIGHBOUR_EN",
     "C20_OMA_DE"
@@ -14333,6 +14333,11 @@
      "date": "2026-12-28",
      "ad": "",
      "text": "retired: merged into product_and_policy.md section 3"
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE S48 (2026-12-29): Maria's hands rest on a counter in a wide and a two-shot and the model put two rings on them, although CHARACTERS says her hands are bare and the negative prompt names a ring (as in S41). Painted out with ring_out.py before any frame of the clip became a reference: the four later clips of the scene, made with the ring-free frames, show bare hands."
     }
    ]
   },
@@ -16806,9 +16811,10 @@
    "rule": "Write the performance of a speaking close shot as a person talking, and open the shot on a real close-up: her head moves a little with her words, her eyes go to the side and come back, she blinks, her lips form every word fully and the corners of her mouth move, real-time speed, natural pace, with what she wants and one or two cues placed in time; never a list of what stays still ('eyelids and eyebrows relaxed, small unhurried mouth movements, stays still'). A close single opens on a still made from the person's clear portrait with the focus on the eyes and the background far out of focus, colour-matched to the footage (still_match.py), never on a crop of a wide frame, and the clear portrait is attached beside the sheet.",
    "why": "The model does what the words weigh: a prompt with seventy words of holding still gives a talking portrait, and a clip keeps the optics of its opening frame, so a soft enlargement stays a soft enlargement with a sharp backdrop; both read as AI at once, whatever the colours.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_DUBAI_DE"
+    "C20_DUBAI_DE",
+    "C20_OMA_DE"
    ],
    "created": "2026-12-28",
    "evidence": [
@@ -16816,6 +16822,11 @@
      "date": "2026-12-28",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE 2026-12-28. Batch 1 (five clips, written small after pilot 2 had overshot): editor 'Prizori še vedno zgledajo nerealistično, malo preveč AI'. The same two clips made again with the same takes: the Wife's close shot on a new still from her portrait and with the new wording: mouth corners 0.026 to 0.041 while she speaks (live video 0.035 to 0.054), head roll 1.3 to 4.8 degrees, background detail 1.96 to 1.16; Sabine with the wording alone: blinks 1.3 to 3.8 in 10 s (live video 5.5), brows 0.015 to 0.032 (0.033). Editor after the old / new comparison: 'Pripravi po receptu'. Still open: facial detail is capped by 480p at about three quarters of the live video's close shots (an unsharp mask of 0.35 closes it where the background is soft), and Sabine's mouth shaping did not rise."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE 2026-12-29, the ladies' room (six clips): the speaking shots written as people talking read travel 0.67 to 0.83 face heights a second and mouth corners 0.046 to 0.067 in the medium shots (the same ad's reception, written with holding words: 0.53 and 0.032) and corners 0.051 in the first close single. The two close singles opened on one still made from her portrait, matched to the footage with still_match.py regions (skin, dress, wall): face detail 83 against 7 behind her. Both left the still's size within the first second: one a little, the other, whose row said 'leans in a little towards the lens', ended as a tight close-up with the hair at the top edge. Write no lean towards the lens in a close single, and cut in after the first second."
     }
    ]
   },
@@ -17275,10 +17286,11 @@
    "stage": "scenes",
    "rule": "A person who changes pose between two shots of one scene (stands in one, sits in the next) makes the change on screen: plan the clip in which he sits down as he speaks, opening on the frame in which he still stands. An eyeline of another person that follows him down does not carry it, and a few seconds on another face are not enough. Where no such clip exists, keep him out of the picture until a later shot (his line heard over the listeners' faces) and tell the editor what the paid fix would be.",
    "why": "The viewer sees only the two pictures of him: standing, then seated four seconds later reads as a jump, whatever the script says happened in between. The states check compares neighbouring clips only, so a change across two clips of other people goes unseen.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_DUBAI_DE"
+    "C20_DUBAI_DE",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-29",
    "evidence": [
@@ -17286,6 +17298,11 @@
      "date": "2026-12-29",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE intro 1, 2026-12-29: I1H1 (the toast, the Husband on his feet) and I1H2 (his answer, opened on the live video's frame with him seated) with 4.5 s of the Wife's close shot between them, in which her eyes follow him down. Editor on the first cut: '0:11 se mož kar iz kadra v kader prvo stoji potem je kar sede, kar je malce nesmiselno za tako hiter prehod'. The script itself says '(setzt sich, sieht sie nicht an ...)': the sit-down belonged in his clip. Free re-cut: his answer laid over Sabine's and the Wife's faces, he is next seen seated 8 s later in the wipe shot; the paid fix (his answer in a clip that opens on the toast frame and shows him sit) offered."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN 6:21-6:33, 2026-12-29: James on the ladder in the wides and on the ground in his own shots, three seconds apart with Emma between them; scene_check.py pre now compares a person with the last clip that named him at the place, also across clips of other people (WARN comes)."
     }
    ]
   },
@@ -17435,6 +17452,44 @@
      "date": "2026-12-29",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN v12 at 1:39.9: a low hit (impact_low_phone) on a plain hard cut from the evening hallway to the kitchen, against R31 (nothing on hard cuts); editor 2026-12-29, the second time in a row: 'tudi pri 1:40 odstrani zvočni efekt, ker nič ne doda'. v13: out, the cut stands on the cupboards she really opens; the two hits left sit on the white flashes (1:19, 2:39). When one effect is taken out, go through all others of the ad at once with the same question"
+    }
+   ]
+  },
+  {
+   "id": 671,
+   "stage": "scenes",
+   "rule": "A person seen only through a window or far in the background is planned like the leads: one place, and what he stands on, in every clip whose picture shows that spot; he arrives on screen, his wide and his close shots show him at the same place, and he leaves on screen or behind something. Never write him only into the clips in which he speaks.",
+   "why": "The viewer keeps the picture of the empty spot: when the next cut puts a man there, he has appeared out of nothing, and when his own close shot has him on the ground while the wide has him on a ladder, the two shots contradict each other.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN final, editor 2026-12-29: 'Pri 6:23 se James kar naenkrat pojavi na lestvi, čeprav ga v prejšnjem kadru tam ni bilo.' The ladder stood empty in 24 kitchen shots, James was on it in two wides and on the ground beside it in his own two shots; the states named him only in S28 and S29 and the check compared only people named on both sides (now WARN comes / goes). Four shots made again, 0.75 USD, sound untouched."
+    }
+   ]
+  },
+  {
+   "id": 672,
+   "stage": "edit",
+   "rule": "Before you pay for an action that is missing at a cut, look at the unused frames before and after the used parts of the two shots: move the cut so that the next shot opens on the end of that action, and end the caption on the new cut.",
+   "why": "A generated multi-shot clip holds the action around its cuts, and the first edit has trimmed it away; the frames are paid, in the same light, and continue into the part that is already in the film.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN 6:48, 2026-12-29: in the new shot Sarah still held the phone when the wide showed empty hands on the worktop. The wide's unused first 21 frames (raw S30, 7.2 to 8.1 s) show her hand leaving the pocket of her gilet: cut 20 frames earlier, the phone is put away, no new clip (0.20 USD not spent), the rest of the wide bit-identical."
     }
    ]
   }
