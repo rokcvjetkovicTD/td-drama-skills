@@ -6,6 +6,8 @@
         that lesson gets one more sighting instead (and the new ad), and is promoted when seen in 2 ads.
         A rule that is only somewhat similar stops with the existing one shown: use `seen`, or repeat with --new.
   python3 lesson.py seen <id> "<evidence>" [--ad <AD_CODE>]   one more sighting of an existing lesson
+  python3 lesson.py note <id> "<what happened>" [--ad <AD_CODE>]   evidence that is no sighting: the editor turned the result down, a try
+        failed, a doubt. Nothing is counted or promoted; it is shown as the lesson's last evidence.
   python3 lesson.py confirm <id> "<editor's words>"   the editor confirmed it: status confirmed
   python3 lesson.py retire <id> "<reason>"            wrong or outdated: kept in the file, no longer shown as a rule
   python3 lesson.py edit <id> "<new rule>"            reword (keeps history)
@@ -134,6 +136,8 @@ if cmd == "add":
         if best and score >= 0.5: print(f"  note: related to L{best['id']} ({score:.2f}): {best['rule']}")
 elif cmd == "seen":
     l = find(d, args[0]); sighting(l, args[1], ad); print(f"seen {l['seen']}x: {head(l)}")
+elif cmd == "note":
+    l = find(d, args[0]); l["evidence"].append({"date": today, "ad": ad or "", "text": "note: " + args[1]}); print(f"noted, not counted (seen {l['seen']}x, {l['status']}): {head(l)}")
 elif cmd == "confirm":
     l = find(d, args[0]); l["status"] = "confirmed"
     l["evidence"].append({"date": today, "ad": ad or "", "text": "editor: " + args[1]}); print(f"confirmed: {head(l)}")

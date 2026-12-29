@@ -414,6 +414,7 @@ Rules live in SKILL.md, not here.
   closed sounds give lip_closures.py no verdict: look at mouth_sheet.py instead.
 - Order the clip at least a second longer than the shot and let the line begin early in it: 9 to 10 frames before the first word had to
   carry 12 to 20 frames of film; with 20 or more no frame is made there. `--sway 2.4` keeps the face alive on the cut when there are too few.
+- No approved example yet: the editor turned down the film with these two shots (2026-12-29, reason not named) and kept the version before.
 - C20_NEIGHBOUR_EN 6:27 and 6:33 (2026-12-29): the new shots spoke 0.64 and 0.56 s too early; offsets -10, -7, -3 and -3, -13 frames, the
   same as found by hand in half an hour; tried on two clips whose offset was known (+5, +10) and on a voice with changed pauses (-7, -12, -9).
 
