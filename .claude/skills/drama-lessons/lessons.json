@@ -1,5 +1,5 @@
 {
- "next_id": 671,
+ "next_id": 673,
  "lessons": [
   {
    "id": 1,
@@ -17259,10 +17259,11 @@
    "stage": "scenes",
    "rule": "A person who changes pose between two shots of one scene (stands in one, sits in the next) makes the change on screen: plan the clip in which he sits down as he speaks, opening on the frame in which he still stands. An eyeline of another person that follows him down does not carry it, and a few seconds on another face are not enough. Where no such clip exists, keep him out of the picture until a later shot (his line heard over the listeners' faces) and tell the editor what the paid fix would be.",
    "why": "The viewer sees only the two pictures of him: standing, then seated four seconds later reads as a jump, whatever the script says happened in between. The states check compares neighbouring clips only, so a change across two clips of other people goes unseen.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_DUBAI_DE"
+    "C20_DUBAI_DE",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-29",
    "evidence": [
@@ -17270,6 +17271,11 @@
      "date": "2026-12-29",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE intro 1, 2026-12-29: I1H1 (the toast, the Husband on his feet) and I1H2 (his answer, opened on the live video's frame with him seated) with 4.5 s of the Wife's close shot between them, in which her eyes follow him down. Editor on the first cut: '0:11 se mož kar iz kadra v kader prvo stoji potem je kar sede, kar je malce nesmiselno za tako hiter prehod'. The script itself says '(setzt sich, sieht sie nicht an ...)': the sit-down belonged in his clip. Free re-cut: his answer laid over Sabine's and the Wife's faces, he is next seen seated 8 s later in the wipe shot; the paid fix (his answer in a clip that opens on the toast frame and shows him sit) offered."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN 6:21-6:33, 2026-12-29: James on the ladder in the wides and on the ground in his own shots, three seconds apart with Emma between them; scene_check.py pre now compares a person with the last clip that named him at the place, also across clips of other people (WARN comes)."
     }
    ]
   },
@@ -17419,6 +17425,44 @@
      "date": "2026-12-29",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN v12 at 1:39.9: a low hit (impact_low_phone) on a plain hard cut from the evening hallway to the kitchen, against R31 (nothing on hard cuts); editor 2026-12-29, the second time in a row: 'tudi pri 1:40 odstrani zvočni efekt, ker nič ne doda'. v13: out, the cut stands on the cupboards she really opens; the two hits left sit on the white flashes (1:19, 2:39). When one effect is taken out, go through all others of the ad at once with the same question"
+    }
+   ]
+  },
+  {
+   "id": 671,
+   "stage": "scenes",
+   "rule": "A person seen only through a window or far in the background is planned like the leads: one place, and what he stands on, in every clip whose picture shows that spot; he arrives on screen, his wide and his close shots show him at the same place, and he leaves on screen or behind something. Never write him only into the clips in which he speaks.",
+   "why": "The viewer keeps the picture of the empty spot: when the next cut puts a man there, he has appeared out of nothing, and when his own close shot has him on the ground while the wide has him on a ladder, the two shots contradict each other.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN final, editor 2026-12-29: 'Pri 6:23 se James kar naenkrat pojavi na lestvi, čeprav ga v prejšnjem kadru tam ni bilo.' The ladder stood empty in 24 kitchen shots, James was on it in two wides and on the ground beside it in his own two shots; the states named him only in S28 and S29 and the check compared only people named on both sides (now WARN comes / goes). Four shots made again, 0.75 USD, sound untouched."
+    }
+   ]
+  },
+  {
+   "id": 672,
+   "stage": "edit",
+   "rule": "Before you pay for an action that is missing at a cut, look at the unused frames before and after the used parts of the two shots: move the cut so that the next shot opens on the end of that action, and end the caption on the new cut.",
+   "why": "A generated multi-shot clip holds the action around its cuts, and the first edit has trimmed it away; the frames are paid, in the same light, and continue into the part that is already in the film.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN 6:48, 2026-12-29: in the new shot Sarah still held the phone when the wide showed empty hands on the worktop. The wide's unused first 21 frames (raw S30, 7.2 to 8.1 s) show her hand leaving the pocket of her gilet: cut 20 frames earlier, the phone is put away, no new clip (0.20 USD not spent), the rest of the wide bit-identical."
     }
    ]
   }

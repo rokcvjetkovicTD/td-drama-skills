@@ -247,6 +247,9 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   video models forget a dropped pair of glasses or a handed-over bag between clips unless every prompt states it.
 - The states at every cut (where each person stands and whom they face, what is in their hands, what they wear down
   to gloves and glasses, the set pieces) are written in plan.json "states" and checked by scene_check.py pre (R23).
+  A small figure behind a window or far in the background is a person too: its place, and what it stands on, goes into
+  every clip whose picture shows that spot, its first appearance is an arrival on screen, and its wide and its close
+  shots show the same place (WARN comes / goes; C20_NEIGHBOUR_EN 6:23: James on a ladder that had just stood empty).
 - A clip that continues a conversation opens exactly on the last frame of the clip before it: nobody walks in again,
   and a push-in moves only the camera (editor 2026-12-18, L468).
 - A change of place that runs on in time shows everybody leaving: in the last shot of the old place each person who will

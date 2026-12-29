@@ -719,6 +719,14 @@ Rules live in SKILL.md, not here.
   darker than both neighbours. Lift it in the same ffmpeg chain as the cut, with
   `geq=lum='(lum(X,Y)-16)*(g0+(g1-g0)*N/(n-1))+16':cb='cb(X,Y)':cr='cr(X,Y)'`, where g0 and g1 come from the Y-plane
   means of both seams. An RGB round trip through numpy and libx264 left a -1.8 level offset, even with BT.709 tags.
+- Someone who must arrive in a shot of a finished film (C20_NEIGHBOUR_EN 6:21 to 6:49, 2026-12-29: 1 picture and 4 clips, 14 s, 0.75
+  USD, all first takes, sound untouched): (1) take the last frame of the shot before; a picture edit adds the person, and only the
+  person's region goes back into that frame (same place, light matched); (2) HappyWan first/last frame from the one to the other,
+  4 s, audio off: one continuous shot with the shot before (background within 0.15 px), its first frame skipped; (3) the next clip of
+  that setup opens on a late, settled frame of it; (4) a shot with a line is ordered in reference mode with the line cut from the
+  film's own voice layer as Audio 1; its in-point is where the loudness curve of the clip's own voice lies on the film's (match 0.99,
+  lips right to the frame), so the sound stays; (5) one tone curve per shot (these clips came 2 levels too dark), captions burned from
+  the same .ass, patch_film.py; then the same frames into the clips of the edit list, and one full render to prove it.
 - bridge_fit.py <prev raw> <first_frame's number> <bridge> <next raw> <last_frame's number> <out> --frames 40 --bg <where only the
   place is seen>: fits a bridge between two takes of one moment filmed from two camera positions (C20_NEIGHBOUR_EN S07br, 2 s, first
   try, 21.10 credits, 1:51 of rough cut v6). The bridge met both pictures to 0.1 px and the camera went one way only, and still
