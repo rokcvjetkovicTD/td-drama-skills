@@ -111,8 +111,11 @@ with few buyers means check the hold; record the change and the new number as a 
   visibly younger, less puffy face (eyes open, jaw and chin showing) and a slightly slimmer figure, the after still a
   shock; an edit of the before sheet barely moves the face (editor 2026-12-18, L341). Never thin everywhere with the
   stomach unchanged (it read as pregnant, L93). Option the editor may pick (L63): after a more glamorous redo, the earlier softer after becomes the mid.
-  A second step between mid and after (the script shows a result and promises more time, L547) is the same recipe one
-  stage on: the mid face crop as identity, the after face crop as direction, "only half of the way there, exactly in the
+  At stage 1 every time marker of the script gets one look stage, and the final after is kept for the last marker (editor,
+  L547): when the script shows a result and then promises more time (six weeks, then 'Call me in 8 weeks'), the scenes before
+  the promise get their own sheet, clearly better, the dress closes, strong enough for what the others say about her, but
+  fuller, with simpler hair and less make-up; the after is revealed in full figure at the last marker, not in a video call
+  that shows only the face. This second step between mid and after is the same recipe one stage on: the mid face crop as identity, the after face crop as direction, "only half of the way there, exactly in the
   middle", the figure given as a dress size against both; HappyWan keeps it when the character line says the same full,
   soft build "exactly as on her sheet in every shot" (approved, C20_GIFTTAG_EN 2026-12-23, 0.059 USD on the first take).
 - Wardrobe by story day (editor, L126): every new day of the story and every special activity (sport, sleep, party,
@@ -307,6 +310,10 @@ One source per location, in one LIGHT line (shot_spec writes it) repeated word f
 - Ratio: up to 2.5:1 high key (the after); 3 to 5:1 for conflict; over 6:1 low key (night, shame).
 - Kelvin: 1900 candle, 2700 table lamp, 3200 tungsten, 4300 office, 5600 daylight, 6500 overcast.
 - Night interiors: visible practical lamps, never high key. The grade stays the template's.
+- A close shot of a woman who must look good (on her way or after) is lit 2:1, bright and soft, the key high and in front,
+  also at night, and she stands tall with her head up ("when she looks down, only her eyes go down"). A lamp above her at
+  3:1 and a lowered head put a shadow under her chin and make her neck look fuller. Attach a clean frame of her from the
+  approved scene of the same evening, close and head and shoulders (L590; face_compare.py, tools.md).
 
 | Pattern | Use | Phrase (untested) |
 |---|---|---|
@@ -442,6 +449,7 @@ the set and the named people". The model still cut 0.55 s early (0.9 s without t
 |---|---|
 | A face drifts | short CHARACTERS line: age, role, state, unique features, what they hold, "100% matches the reference" (tested) |
 | A person appears where they should not | their @image only in rows where they are in frame (tested) |
+| The partner stands in a close shot whose row keeps them out of frame (their sheet is attached, or LAYOUT puts them behind the speaker), and the viewer sees a second man | that close shot as its own job: only the speaker's sheet, a clean frame of the approved shot before it as the opening frame, a background without an open doorway, not a word about the partner ("her eyes rest on one point close beside the lens", "the only person in the frame, from edge to edge"; untested wording). people_check.py counts the people of every shot after every clip; from a clip that has the fault keep only the clean shots (L485) |
 | Extra cuts | "Cuts only at the specified points; the camera does not cut on its own." (tested) |
 | Sides swap | LAYOUT: one camera side, each look from the camera (tested) |
 | First frame wrong | describe frame one in the first row: who is where, holding what, looking where |
@@ -473,8 +481,17 @@ Not for us: improving the script; positive phrasing inside the team template; vo
 lens or director names; video-to-video edits of a reference.
 
 ## 7. Rhythm, cutting and sound
+- A shot changes only where the change underlines an action or a feeling: a blow and the reaction to it, a gesture with a
+  prop, a character's turn, a move through the room; never only to keep the picture lively. A line without such a point
+  stays in one shot with a slow push-in, also for 6 to 8 s (the rhythm WARN of preflight stays, with that reason). One
+  setup per person until that person changes, tighter as the tension rises, back to the two-shot when an action involves
+  both, the wide at the end of a location; a clip never opens on the person and size the clip before it ended on (editor, L420).
 - Every cut changes size, angle, place or action; never the same SETUP twice in a row. Cut on stressed words; the
-  product appears on its word.
+  product appears on its word. A person's getting up and the line said at its end stay in one shot (L530, process.md 8).
+- Each shot is used once in an ad, product shots and a memory inside a later scene too: show another side or moment of the
+  same thing, or a free move over the paid still of the place (still_move.py). A clip that needs two product inserts gets
+  two different SETUPs: another side and background, another move, where the words allow it another content (the pouch
+  and the cup, then the pouch with the gifts). repeat_check.py --lists on every rough cut (editor, L545).
 - Pace by section (R49, reference/benchmark.md): median shots of 1.3 to 2.3 s in a conflict, 2.5 to 3.7 s in
   dialogue, 2 to 4 s a day in a montage and 2 s or less in the payoff. A row over about 7 s stalls (change size at a
   pause), except the one hold of 6 to 10 s on the key line of the turn, carried by a slow push-in or a walk.
@@ -494,7 +511,9 @@ lens or director names; video-to-video edits of a reference.
   for as long as the reaction is the point (R20; benchmark V2 00:19.9, the coach's ultimatum 6.3 s over the mother's
   face): plan one or two silent listening shots per dialogue scene, 2 to 6 s, "<Name> listens in silence, lips closed
   and still" (open on the test bench as T18 until it holds), never a moving mouth under another voice (L447), the listener
-  alone in the frame or with only the speaker's hair and shoulder: her cheek in the foreground stays still (L669, WARN cheek).
+  alone in the frame or with only the speaker's hair and shoulder: her cheek in the foreground stays still under her own words
+  (L669, WARN cheek). First ask whether the cut is needed at all: her own shot runs on when it carries a gesture or the
+  feeling. In a clip that exists already, crop her out (at most 115 %, then look at the enlarged edge).
 - Inside a scene a hard cut by default; smash cut for the hook and the turn; a match cut for the transformation (the
   after reveal in the same setup and pose as a before shot). A wordless beat of 2 to 5 s on a face at every turn and
   after the strongest hit, the music up 3 to 8 dB (R49); the pace pass keeps it (process.md 7).
@@ -526,7 +545,9 @@ pause, the face and the swell are enough (editor, L670; intercut.py asks for eac
 nothing on hard cuts and dips; a drone only as the lead into a change of act; a sound-effect bed under the voices and
 foley on every insert and background action. Music from ElevenLabs Music is one continuous bed per act (the problem
 and the solution, as the script has them), about 20 dB under the voice and ducked only 1 to 3 dB, never out within the
-act, also through a dip; its cue or key changes only at the turn; the beats are carried by swells of 3 to 8 dB in the
+act, also through a dip; under the problem part too it is warm, full and steady (soft felt piano in broken chords over a
+warm string pad, one major key, about 70 BPM), never a dark drone, never sparse single notes with long silences (editor,
+L513); its cue or key changes only at the turn; the beats are carried by swells of 3 to 8 dB in the
 wordless gaps, a low layer at the reframe and a swell that resolves under the last line, never a tension drone under
 hope. From the locked picture write a time-coded cue sheet (what the viewer feels at each beat, the swells and holds, the one
 change at the turn, the spot effects, the room's texture, the transitions) and show it to the editor before any music or

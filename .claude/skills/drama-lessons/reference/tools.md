@@ -94,6 +94,9 @@ Rules live in SKILL.md, not here.
   34 line takes only this one is marked SKIP. The second recording of the line, already paid for, was clean. With no
   clean recording: ask for three new ones of that line alone in one go (about 0.5 credit a character each) and run --compare on them:
   of five recordings of 'I thought you had surgery.' one was clean at 'thought you', of four of line 49 three.
+  An ad made with takes: the model copies a fault of the guide take at the same words, and a word standing alone after half a
+  second of silence is swallowed; so before a clip is priced its guide lines are read, every recording of the line that is
+  already paid for is compared, and the editor gets the clip's exact guide audio with the price (editor, L591).
   A single LISTEN where a word ends in t and the next begins with a vowel is a British glottal t, not a fault: 'what I'm' (130 ms
   rough) in a take, and 'accident in', 'different about', 'that is' (60 to 100 ms) in three clips the editor had approved
   (C20_GIFTTAG_EN, 2026-12-28). No new recording for it: name the second in the guide mp3 and let the editor hear it.
@@ -126,6 +129,10 @@ Rules live in SKILL.md, not here.
   the task's token, and its first 60 lines print it into the session
 - HappyWan "edit": true changes a supplied clip and bills its source seconds as well (a 4 s shot costs 8 s). Not tried with a
   line in Audio 1 yet: a test first, priced and asked (R39)
+- router.py batch in the old format (`{"model", "body", "clip"}`): a body's `@file:` paths are passed on as written, and comfy.py
+  runs in the kit folder, so a path relative to the ad folder is answered 'refs are at most 10 image files that are there'
+  (nothing is sent or billed; seen 2026-12-29 on a still, with '.' and with the full ad folder as the project). Write the
+  full path after `@file:`, or use the new jobs format, whose refs are made absolute. `estimate` does not catch it.
 - HappyWan (wan/happywan): 2 to 45 s, 480p, image references, first and last frame, audio at the same price. What the
   task's comfy.py takes changes: read its usage first (process.md 10) [L277]
 - HappyWan billed 0.050 USD a second at 480P on every job so far (about 10.55 credits a second); Command Center's free
@@ -138,6 +145,12 @@ Rules live in SKILL.md, not here.
   cc_comfy.py sends it, 21.1 credits. With both ends on one frame the state of that frame holds and the shot sways a
   little (C20_DANCE_EN S01d_t4, 2026-12-28: a gap between two hands that three text takes had closed, L618). The frame is
   taken from the clip without re-encoding: `ffmpeg -i raw/<clip>.mp4 -vf "select=eq(n\,0)" -frames:v 1 tmp/<frame>.png`.
+- A first frame alone (no last_frame) makes a whole silent shot from a still (C20_DUBAI_DE I1Wt, 2026-12-29): media [{"type": "first_frame",
+  "url": "@file:<the still at 480x854, PNG, full path>"}], parameters 480P, 9:16, duration 5, audio false, a prompt of about 1,200 characters
+  (who she is, what she does and when, what stays as in the first frame) and a negative prompt; cc_comfy.py sends it, 52.75 credits (0.25 USD),
+  139 s. The clip opened on the still (correlation 0.999, mean difference 2 of 255) and held its framing, its face and its sharpness for
+  the 5 s; no once-a-second double step (skip_smooth: 20 % of 5). The file comes without a sound track: give it a silent one
+  (`-f lavfi -i anullsrc=r=48000:cl=stereo -c:v copy -c:a aac -shortest`) before finish_wan.sh and intercut.py.
 - HappyWan and HappyWan Prime take audio only as reference_audio and speak the lines again. Only wan/wan2.7-i2v with
   driving_audio plays our audio untouched: 2 to 15 s, one first frame [L315]
 - wan2.7-i2v makes only 720P or 1080P and needs the audio as a public URL: it is not 480p, so it is used only with the
@@ -381,7 +394,8 @@ Rules live in SKILL.md, not here.
 ## The same person as in the approved scene: face_compare.py
 - face_compare.py <out.jpg> "label|clip|second" ... lays one person's face from several clips side by side at the same
   face size, neck and shoulders included, and prints skin tone and light. Run it on every pilot against the approved
-  scene of the same evening, and send the picture with the pilot [L589] [L590]
+  scene of the same evening, neck and shoulders in the crop, compare the neck, the jaw and the light on the skin, and send the
+  picture with the pilot: the face alone passes a clip in which she looks heavier than an hour before (editor) [L589] [L590]
 - `scripts/same_face.py <before portrait> <picture>...` (a crop as `file@x0,y0,x1,y1`): is the after still her? Seven
   distances between eyes, nose and mouth over the distance of the outer eye corners, each picture against the first,
   in percent. Only for faces that look at the camera with a closed, unsmiling mouth; a smiling or turned face is marked
@@ -494,7 +508,10 @@ Rules live in SKILL.md, not here.
   share of the close shots in the cut's time, WARN over 30 percent. Its last line and float_check.py --edl's go into
   every message that shows a cut (L631). Measured on C20_DANCE_EN: an intro planned by L631 13 percent (2 of 13
   shots), the intro the editor called too close 55 (7 of 12, although it had been counted as 5 by setup names), the
-  finished ad it stands in front of 74 in its body and 56 in its ending.
+  finished ad it stands in front of 74 in its body and 56 in its ending. A shot list of your own is rows of
+  {"t0", "t1", "clip"}. A two-shot with both people in profile reads 'face 0 percent, wide or no face' (the detector
+  finds no face from the side; C20_DANCE_EN S11, a medium two-shot by eye): look at such a shot and say its size in
+  the message beside the tool's line.
 - `scripts/float_check.py <clip> [<clip id>]` measures every shot without a region drawn by hand, and
   `float_check.py --edl <edl.json>` every shot of a cut on the pictures it uses; scene_check.py clip runs it on every
   clip. It masks the large people (the detector of people_check.py), follows the band above the heads and the strips
@@ -642,7 +659,10 @@ Rules live in SKILL.md, not here.
 - One shot or one caption changed in an approved film: `scripts/patch_film.py <film> <out> <first>-<last>:<new.mp4>` encodes only that shot and
   copies the rest bit for bit, the sound too, and proves it (25 s for 9 min in place of a full render; every hard cut of our films is a key
   frame). The labelled copy is patched the same way with the shot's labelled version. Change the shot's list as well, or the next full render
-  brings the old picture back (C20_GIFTTAG_EN v9, 2026-12-29: two repeated inserts and a caption on two chins).
+  brings the old picture back (C20_GIFTTAG_EN v9, 2026-12-29: two repeated inserts and a caption on two chins). `--sound <new.m4a>` lays the film's new sound
+  and lets a new shot be longer or shorter; the film's mix from before the limiter gets the same frames in the same place, and only short windows around the change
+  come from the scene's new mix, at the gain measured on its unchanged speech (v14: +12 frames, 213 of 12946 frames changed, no sample outside the windows).
+- A cut inside someone's getting up or sitting down: `scripts/people_check.py --moves <film.mp4>` names it (WARN move, about 35 s for 9 min; L530).
 - The whole ad from finished parts of intercut.py: join the pictures of the finished files, but build the sound from the parts' own tmp/<NAME>_mix.wav at
   the gain of their finished files (fit it by projection: the finished file runs 239 samples late, the limiter's look-ahead) and limit once, with
   `alimiter=…:latency=1`. Where one theme runs on over a join, fill the cutter's 20 ms fade with the theme itself, or the music dips there. A swell the
@@ -754,7 +774,10 @@ Rules live in SKILL.md, not here.
   that setup opens on a late, settled frame of it; (4) a shot with a line is ordered in reference mode with the line cut from the
   film's own voice layer as Audio 1; its in-point is where the loudness curve of the clip's own voice lies on the film's (match 0.99,
   lips right to the frame), so the sound stays; (5) one tone curve per shot (these clips came 2 levels too dark), captions burned from
-  the same .ass, patch_film.py; then the same frames into the clips of the edit list, and one full render to prove it.
+  the same .ass, patch_film.py; then the same frames into the clips of the edit list, and one full render to prove it; (6) he leaves
+  on screen too: the first version cut to the wide on the last word of the call, and its window was empty one frame after he had stood
+  there. The clip's own tail had it all (he pockets the phone and walks off, she lowers hers and looks up), so the shot runs on to one
+  frame before the next line; four calm frames left out (a double step no larger than the steps around it) made it fit.
 - bridge_fit.py <prev raw> <first_frame's number> <bridge> <next raw> <last_frame's number> <out> --frames 40 --bg <where only the
   place is seen>: fits a bridge between two takes of one moment filmed from two camera positions (C20_NEIGHBOUR_EN S07br, 2 s, first
   try, 21.10 credits, 1:51 of rough cut v6). The bridge met both pictures to 0.1 px and the camera went one way only, and still
@@ -791,6 +814,12 @@ Rules live in SKILL.md, not here.
   C20_NEIGHBOUR_EN's 13 Christmas clips came down to one real fault this way (S32's swallowed "I'm").
 
 ## match_look.py: a clip back on the colours of the frame it opened on, and BT.709
+- match_look.py on a clip that does not open on its still pixel for pixel (2026-12-29, C20_DUBAI_DE I1WR: HappyWan widened the frame): `fit` prints
+  a mean colour error of 0.12 where aligned clips give 0.015, and its table then moved the cheeks to L 55, hue 55 (the footage: 46, 50). Read
+  that error before `apply`: over about 0.05 the clip is graded by anchors instead, the cheeks of the clip against the cheeks of the footage's
+  close shots, as a small colour table for the warm mid-tones only (L +4.7, a -1.6, b +3.8, weighted by b, a and L so that a blue window, a
+  green dress and the shadows stay; applied the way match_look applies its own, with the bt709 matrices named): cheeks L 45.5, a 21.0,
+  b 24.6 against 46.1, 21.0, 24.7.
 - ffmpeg decodes an untagged file with BT.601 whatever its size; players show untagged HD with BT.709. A frame pulled from a finished master
   with plain `ffmpeg -ss ... -frames:v 1 x.png` is therefore cooler and duller than the master is seen (C20_DUBAI_DE, an untagged 1080x1920
   libx264 master: face L -0.7, Lab b -1.2; table L -1.3, b -2.4; saturation -2). Pull every reference frame of existing footage with
@@ -888,7 +917,10 @@ Rules live in SKILL.md, not here.
 - An ad that keeps its takes to the end (R14's last sentence): the quote of a line stands only in the kit's cue line ('[1.0–4.2s] Husband says “...”'),
   so preflight's delivery check on a hit line ('the prompt does not say how it is said') cannot see the delivery written in the row ('says his line
   flat and cold, through his teeth'). The WARN stays with that reason; the cue lines of comfy.py --dialogue are left as the kit wrote them
-  (C20_DUBAI_DE, 2026-12-28).
+  (C20_DUBAI_DE, 2026-12-28). Where the row quotes the line as well, the delivery in the row counts (since 2026-12-29).
+- WARN height (scene_check.py pre): the state says a person stands on the snow, the ground or the floor, but the set file still has them raised
+  ("positions", "z"), or the other way round. The stills and close shots were framed on the set's place: correct the file, then look at every shot
+  of that person again, the close ones first (L671; C20_NEIGHBOUR_EN 6:26, James at z 1.1 while every state had him on the snow).
 - A line after a silent action in the same clip comes early or late by up to 2.8 s (models.md 2), so a prop that both a wide and a close shot show
   is better planned backwards from the frames the clips open on: write the close shot so that its state at each cut is the state of the wide's
   opening frame (C20_DUBAI_DE: the Wife lowers her glass while she waits, because the wide of the answer opens on a frame with her hands low).
@@ -902,6 +934,19 @@ Rules live in SKILL.md, not here.
   measure on the foreground and the background: in a real close shot the face is the sharp layer. The live video's close shot read face 3.7 to 4.3,
   hair in front 0.4, guests behind 2.0; ours 2.9 to 3.4, 0.7, 2.9. A close shot opened on an upscaled crop of a wide frame had half the detail of
   the live video's close shots (Laplacian 31 to 54 against 61 to 105) and eyes without lights in them (contrast 12 to 18 against 28).
+
+## same_setup.py: the place behind the people, shot beside shot
+- `scripts/same_setup.py <clip>` (3 s; scene_check.py clip runs it, `<clip>=<raw.mp4>` for another take) puts the shots of a new clip in a yellow
+  frame beside the earlier shots of the same SETUP; with a place, or with no name for all places (20 s for 143 shots), it lays out the whole cut
+  SETUP by SETUP: tmp/<name>_setups_seen.png. It judges nothing, look at it from edge to edge before the editor sees the clip and before the final (L675).
+- C20_NEIGHBOUR_EN (2026-12-29): S12r had half a street behind the stairs of the hall and reached the final. The sheets of the finished film then
+  showed three more differences that single frames had hidden: one house's front door white, red and dark; the same end of the street behind both people of a
+  conversation (S02 B and C: the camera had turned round, the background had not); a small tree on the kitchen counter in the last wide shot only.
+- Colour does not find it: 60 parts of every shot compared with the other shots of the SETUP missed S12r clip by clip (a dark street and dark
+  hair in the foreground are the same to it) and named two good shots.
+- The replacement is a new silent shot in first-frame mode, 4 s, 0.20 USD: its first frame an unused frame of the same person in the next shot of that
+  SETUP (serious, lips closed, over a second after the cut), so hall, light and clothes are right from the start (L625). Take the frames after the first blink, with the whole
+  reaction in them; the double steps go out with skip_smooth.py first.
 
 ## people_check.py: a person in a shot who should not be there
 - `scripts/people_check.py <clip>` runs by itself at the end of finish_wan.sh; `--edl <edl.json>` checks every shot of a cut
@@ -944,7 +989,8 @@ Rules live in SKILL.md, not here.
   the looped bed in the mix to the sample, takes it out and lays its air_bed.py version at the same loudness; everything else stays (2026-12-29, about 10 s).
 - Whether music covers a sniff, sigh or gasp (L654) is read above 2.5 kHz, not on the whole level: Emma's sniff in the street's swell is 3.5 dB
   under the music as a whole and 22 to 36 dB over it up there, because soft piano and strings hold almost nothing in that range.
-  Look at the face first: what is under another person's words, on closed lips or far away in a wide shot stays out.
+  Look at the face first: what lies on closed lips or far away in a wide shot stays out. What lies under another person's words is laid too: move that shot by
+  some frames in the list (the shot before it longer, the one after it later on the same clock) until the sound falls into the pause (L653, C20_GIFTTAG_EN 3:32).
 - The end of a voice range is set by its sound, not by the transcript: `WARN word cut` (intercut.py; `scripts/breaths.py <edl.json>` on any list) names a range
   that stops or starts inside a word and the second to put there. A weak last consonant gets its own range in "voices", split in the silence before it, with "db"
   (C20_GIFTTAG_EN 'Call me in 8 weeks': the ks +9 dB; about 8 to 14 dB under the vowel reads as finished).
@@ -969,7 +1015,15 @@ Rules live in SKILL.md, not here.
   "take" in plan.json locations[].clips, and a clip made with its sound off "silent": true (C20_DANCE_EN, 2026-12-28).
   Such clips never pass scene_check.py clip, so run its parts by hand on every clip before the cut: people_check.py,
   face_height.py and float_check.py, and `float_check.py --edl <edl.json>` on the cut itself; on C20_DANCE_EN the
-  camera was not measured and the editor saw it move in the finished intro.
+  camera was not measured and the editor saw it move in the finished intro. The voice checks of finish_wan.sh are skipped
+  too: `voice_score.py --files <clip>=<voice file> ...` and `voice_tone.py <Speaker>_<clip>=<voice file>:<from>:<to> ...`
+  on every finished voice before the cut is shown (on the same ad a hall scene went out unmeasured and the editor asked
+  why some voices were muffled: one clip at PQ 6.2, one line MUFFLED; L676). local_voice.py only cleans: it cannot bring
+  back highs the model did not make, and matched to a dark 2 to 3 s sample it took 3 to 4 dB more off one clip at 2.5
+  and 5 kHz. `voice_restore.py <clips>` reads the same takes from plan.json, needs no ElevenLabs either, and gave PQ 7.4
+  to 8.2 against 6.2 to 7.9; with no guide take it prints 'no guide found' and leaves the tone as made, so a short quiet
+  line can stay dark: measure its vowels against the speaker's other lines (voice_balance.py) and lift that span with
+  one shelf when they lie 5 dB or more apart (`treble=g=5:f=3000:t=s:enable='between(t,a,b)'`).
 - Coverage: each clip holds ONE speaker's lines in the order of the scene, the partner silent or out of frame, plus a few
   seconds of listening; the scene is then cut from these clips. Second speakers inside a clip start 2 to 2.5 s late and
   the shot waits for them; with one speaker per clip the edit decides the rhythm. C20_GIFTTAG_EN dinner and hallway
@@ -1167,6 +1221,27 @@ Rules live in SKILL.md, not here.
 - Check the lag at a dozen points along the file (no drift), match the speech level with one gain and cut off only the
   additions; a file laid in from 0 puts every voice 8 s late [L416]
 
+## The final and its package (free; scripts/examples/finish_*, label_check_*, pack_*)
+The order that worked for a 9 minute film of 228 shots (C20_GIFTTAG_EN, 2026-12-29):
+- Every part of the approved cut is rendered once more from its clips without captions and without labels (qp 0) and joined; then
+  prove that it IS the approved cut: psnr frame by frame, every place under 37 dB looked at. Only then the one grade, then the time
+  labels with their fades, then all captions, then one encode with the sound (8 to 9 min in the background on 4 cores; 140 MB at
+  -crf 15 with AAC 256k: Command Center takes 200 MB).
+- A part that already carries a burned label gets it twice when the labels are laid on the whole film. No other check sees it: the
+  words, the place and the time are right, the box is only darker. Read each label's strength on the finished file (label_check).
+- One person whose skin differs from clip to clip in one scene: measure the skin of each clip, one gain per channel and clip towards
+  their middle, a few percent (lut3d with enable='between(n,a,b)'); never a mask on the face.
+- The sound comes from the mix before the limiter, limited once (alimiter=limit=0.8:latency=1: -1.5 dB true peak after AAC).
+- The checks of stage 10 run on the finished file, not on the cut before it: labels, captions (caps_voice.py), voice_score.py on every
+  finished voice, flash_check, repeat_check, skip_check, the levels, one frame of every setup only for its background (L675).
+- The package holds the clips as they were generated (the raw files), never the smoothed, cleaned or locked copies; what the edit did
+  to a shot stands in its "motion". pack_check proves it: the raw files byte for byte, every shot's in and out by picture (0.99).
+- A change in one scene after the final (C20_GIFTTAG_EN, the window over the call): make only that scene's lossless part again, then the
+  grade, the labels, the captions and the encode run as before (about 5 min). Compare the new film with the former one frame by frame and
+  sample by sample: x264 gives the same bits for the same picture, so 12131 of 12946 frames and the whole sound were identical, the rest lay
+  in the changed scene. Every check of the former final still holds, only the changed scene is looked at again; then the strip, shots.json
+  and the package. Keep the parts, the scripts and the former final until the film is submitted.
+
 ## Submitting to Command Center: td_upload_link and td_edit
 - Upload a final in four steps, after the editor's yes on that exact version (process.md 10). (1) td_upload_link with
   kind final, the intro and the whole shot list from 0 to the end, no gap [L377]
@@ -1204,8 +1279,10 @@ Rules live in SKILL.md, not here.
 - Before a final goes out, `scripts/repeat_check.py <video>` (30 s for 9 min) lists footage shown twice, frozen and
   black frames. Run it on every ROUGH cut, with the shot lists of its parts: `--lists edl_opening.json edl_kitchen.json@270.125 ...`
   (@ = the part's second in the film). Each repeat then says THE SAME FOOTAGE (replace it) or two moments of someone who keeps still
-  (no fault): C20_GIFTTAG_EN v8 had 2 real ones among 6 (2026-12-28). On C20 v38 it named every replayed scene shot the CC reviewer had listed, at the same times; v39 came
-  back with none. A still with a push-in over it is not caught: look at the last shot (C20, 2026-12-23) [L561, L562]
+  (no fault): C20_GIFTTAG_EN v8 had 2 real ones among 6 (2026-12-28). With lists it also compares the shots by their source: SAME FRAMES
+  names every two shots that use the same 8 or more frames of a clip, whatever label, caption or grade lies over them. The final:
+  `--lists final/package.json` (every shot, no part left out). On C20 v38 it named every replayed scene shot the CC reviewer had listed,
+  at the same times; v39 came back with none. A still with a push-in over it is not caught: look at the last shot (C20, 2026-12-23) [L561, L562]
 - Small jumps inside a shot. HappyWan leaves one frame a second out of every clip it delivers (raw frames 24, 48, 72 ...:
   a double step; one clip of the ad every 20; our download does not touch the file). Seen where a hand, a head or the
   camera moves just then; an editor who has noticed one sees them all.
@@ -1220,10 +1297,19 @@ Rules live in SKILL.md, not here.
     list's `"pics"` at the `_smooth.mp4` files (intercut.py), the voices stay as they are.
   - After the cut: `scripts/skip_check.py <video>` (40 s for 9 min) lists the places left, strongest first. On C20 v43 it
     listed 155, after smoothing 18: gestures without a missing frame and places already evened.
+  - A title or a card laid over a shot is listed on the frame it fades out, at its own place in the picture (C20_DANCE_EN:
+    '6 WEEKS' at 47%/27%, 3.1x, gone in the same cut without the title): read where the place lies, or run the check on
+    the cut before its titles. A place that the raw clip has too, alone and off the 24-frame phase, with even steps
+    around it (face area 0.4, 0.9, 1.3, 1.5, 1.2 px a frame), is a head that starts to move: leave it.
   - A camera move of 3 px a frame or more (a slide along a table, a push-in): the three steps skip_smooth.py makes are a
     third faster than their neighbours and still read as a small pulse. `scripts/even_slide.py <raw> <out> --box <table and
     products, in pixels>` on the untouched raw clip instead: each double step is spread over 25 frames, at most 10 % faster
     (30 s for a 3 s clip; silent clips only). C20_NEIGHBOUR_EN S38a: 4.8 / 10.0 / 5.1 px became 5.1 / 5.3 / 5.4.
+  - A slow turn that moves in fours (2.5 / 4.8 / 2.2 / 0.0 px: every 4th frame stands still): it stutters six times a second, no
+    still shows it, and the picture as a whole looks calm. `scripts/even_turn.py --check <clip or film>` names it (WARN turn; 2 s a
+    clip, half a minute for 9 min of film; finish_wan.sh runs it on every raw clip), `scripts/even_turn.py <raw> <out>` spreads the
+    same way evenly over the same frames (30 s; silent shots only). C20_NEIGHBOUR_EN: 1 of 75 raw clips had it, a 3 s clip made
+    from a first frame in which only a head turns [L673].
   - How: the two frames at the jump (n-1, n) are made anew so the double step becomes three even ones. Their place comes
     from the optical flow times the share of the way, their texture from the nearest real frame; RIFE 4.25 lite (ONNX, MIT)
     only where the flow does not hold. RIFE alone is not enough: asked for 1/6 of the way it leaves movements under 6 px at

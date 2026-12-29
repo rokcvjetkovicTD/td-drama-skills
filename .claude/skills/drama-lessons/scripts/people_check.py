@@ -3,6 +3,7 @@
     python3 people_check.py <clip> [<video>]            (from the ad folder) a generated clip; by default plan.json "take", or else the take marked best in progress.json
     python3 people_check.py --edl <edl.json>            every shot of a cut made with intercut.py
     python3 people_check.py --over <edl.json> [<film.mp4> [<second of the film where the list starts>]]    whose words run over whose shoulder (WARN cheek); intercut.py runs it on every render
+    python3 people_check.py --moves <film.mp4>          every cut that falls into the middle of a person's getting up or sitting down (WARN move, L530; about 30 s for 9 min)
 Run it on every new clip and on every cut before the editor sees it. The model draws a person whose sheet is attached, or whom LAYOUT places "behind her", into shots whose row keeps him
 out of frame (L485): C20_GIFTTAG_EN L06d (2026-12-24) had the husband standing behind the wife while she looked at him beside the lens; the editor saw a second man.
 How: the people of a shot are "frames" of its SETUP in blocking/<place>*_setups.json (the file whose SETUP line stands in the prompt word for word); the people seen are counted by an open
@@ -91,7 +92,32 @@ def over_list(edl, video=None, t0=0):
     if not os.path.exists(video): sys.exit(f"{video} is not there: give the finished cut, python3 people_check.py --over {edl} <film.mp4> [<second where the list starts>]")
     bad = over(S, [q for q in L if q[0] not in e.get("takes", {})], video, name, t0)      # a take is a voice-over: nobody in the picture speaks it (L447 is its rule)
     print(f"{name}: " + (f"{bad} shot(s) with another shot's words over somebody at the edge, tmp/{name}_over.png" if bad else "no speaker's shoulder under another shot's picture")); return bad
+def moves(video, lim=14):
+    """Every hard cut before which the largest face climbs or sinks through the frame faster than <lim> percent of its height a second, and by more than 1.6 of its own heights
+    (a head that only bows moves about 1.3), still at the cut: the rise or the sitting down is broken off. The editor on C20_GIFTTAG_EN 3:57 (a husband pushes his chair back, a cut, he stands and speaks): 'mozev dvig je prekinjen z rezom ... vstane in izgovori repliko v enem
+    neprekinjenem kadru'. A cut into another angle in which the same movement goes on is fine: look at tmp/<name>_moves.png (four frames before the cut, two after it), then decide."""
+    import subprocess, logging; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "drama-ad", "scripts")); a, sys.argv = sys.argv, ["x", "y"]
+    import mediapipe as mp
+    from common import FACE_MODEL
+    from mediapipe.tasks.python import vision, BaseOptions
+    sys.argv = a; ff = lambda vf, w, h, c: np.frombuffer(subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", video, "-an", "-vf", vf + f",scale={w}:{h}:in_color_matrix=bt709:in_range=tv,format={'gray' if c == 1 else 'bgr24'}", "-fps_mode", "passthrough", "-f", "rawvideo", "-"], capture_output=True).stdout, np.uint8).reshape((-1, h, w) if c == 1 else (-1, h, w, c))
+    g = ff("null", 48, 86, 1).astype(np.int16); d = np.abs(np.diff(g, axis=0)).mean((1, 2)); lo = np.array([np.median(d[max(0, i - 6):i + 7]) for i in range(len(d))]); cut = [i + 1 for i in range(len(d)) if d[i] > 9 and d[i] > 3 * lo[i] and i > 12]
+    want = sorted({c + k for c in cut for k in (-10, -7, -4, -1, 0, 6) if 0 <= c + k < len(g)}); V = dict(zip(want, ff("select='" + "+".join(f"eq(n\\,{i})" for i in want) + "'", 360, 640, 3)))
+    L = vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(base_options=BaseOptions(model_asset_path=FACE_MODEL), num_faces=2, min_face_detection_confidence=.35)); o, R = [], []
+    def face(i):
+        q = L.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(cv2.cvtColor(V[i], cv2.COLOR_BGR2RGB)))).face_landmarks
+        if not q: return None
+        f = max(q, key=lambda f: f[152].y - f[10].y); return 100 * np.mean([f[k].y for k in (159, 386)]), 100 * (f[152].y - f[10].y), 100 * np.mean([p.x for p in f])
+    for c in cut:
+        F = [face(c + k) for k in (-10, -7, -4, -1)]
+        if any(f is None or f[1] < 7 for f in F[1:]) or max(abs(F[k][2] - F[k + 1][2]) for k in (1, 2)) > 12: continue      # no face, a far one, or two different people
+        v = [(F[k + 1][0] - F[k][0]) * 8 for k in (1, 2)]                                                                                  # percent of the frame height a second
+        if v[0] * v[1] > 0 and min(abs(x) for x in v) > max(lim, 1.6 * F[2][1]): o.append((c, v)); R.append(np.hstack([V[c + k] for k in (-10, -7, -4, -1, 0, 6) if c + k in V]))
+    for c, v in o: print(f"WARN move  {int(c / 24 // 60)}:{c / 24 % 60:05.2f} (frame {c}): the cut breaks off a person's {'getting up' if v[1] < 0 else 'sitting down'} (the face moves {abs(v[1]):.0f} percent of the height a second): let the movement end inside its shot, or go on in the next one (L530)")
+    if R: w = min(x.shape[1] for x in R); f = f"tmp/{os.path.splitext(os.path.basename(video))[0]}_moves.png"; os.makedirs("tmp", exist_ok=True); cv2.imwrite(f, np.vstack([x[:, :w] for x in R])); print("look at", f)
+    print(f"{video}: {len(cut)} cuts, {len(o)} inside a person's getting up or sitting down"); return o
 def main(a):
+    if a[0] == "--moves": return moves(a[1])
     if a[0] == "--over": return over_list(a[1], a[2] if len(a) > 2 else None, float(a[3]) if len(a) > 3 else 0)
     if a[0] == "--edl":
         e = json.load(open(a[1])); name = os.path.splitext(os.path.basename(a[1]))[0]; Q = []; t0 = 0

@@ -11,5 +11,11 @@ tools. The reference files name them where they help (process.md 7).
 - `mix_film_music_example.py`: music under a whole film whose voices, own sounds and rooms are approved (C20_NEIGHBOUR_EN
   v12): the lock's own sound rebuilt without the AAC step and proved, the voice's times from its energy, the cue sheet as a
   level curve, the 15 dB floor read only while a voice sounds, a low hit made in the key, one gain (process.md 7).
+- `finish_master_example.py`, `finish_film_example.py`, `label_check_example.py`: the final of a 9 minute film from its lossless parts:
+  the captions on the film's clock, the proof against the approved cut, one grade, the labels, one encode, each label's strength
+  on the finished file (C20_GIFTTAG_EN; tools.md, The final and its package).
+- `call_window_example.py`: the listener's small window over a video call, cut from the silent moments of both callers' clips: a transparent layer, the
+  lossless picture with it, the proof that nothing else changed (L678).
+- `pack_cc_example.py`, `pack_check_example.py`: Command Center's shot list and package.zip, and the proof that both are true.
 - `mk_tick_example.py`: a wind-up alarm clock's ticking from nothing, every tick at a given second (on the eighth notes of the
   music), checked with the AudioSet classifier (C20_GIFTTAG_EN ending; tools.md, Overlays and inserts).

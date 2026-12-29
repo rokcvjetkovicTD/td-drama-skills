@@ -1,5 +1,5 @@
 {
- "next_id": 674,
+ "next_id": 684,
  "lessons": [
   {
    "id": 1,
@@ -11125,7 +11125,7 @@
    "stage": "scenes",
    "rule": "Change the shot only where the change underlines an action or an emotion: a blow and the reaction to it, a gesture with a prop, a character's turn (ashamed to cold), a move through the room; never only to keep the picture lively. A line without such a point stays in one shot with a slow push-in, also when it runs 6 to 8 s (the rhythm WARN of preflight stays, with that reason). Tighten the sizes as the tension rises, keep one setup per person until that person changes, go back to the two-shot when an action involves both, and end a location on the wide. Propose writing the template's FORMAT line as 'a new shot only at the points the shot list names, each one for a blow, an action or a change of speaker', not 'every shot a different angle': it replaces team wording, so it needs the editor's yes and an entry in overrides.md. Plan the clip seams the same way: a clip never opens on the person and size the clip before it ended on.",
    "why": "The editor's words (2026-12-17): change the shot when it underlines the action or the emotion, not just for variety; mind continuity between clips and film-like transitions between shots.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN",
@@ -11147,6 +11147,11 @@
      "date": "2026-12-28",
      "ad": "C20_DANCE_EN",
      "text": "C20_DANCE_EN intro 2 (2026-12-28): the first plan gave every line its own single (10 camera positions, 14 shots in 44 s) and the editor wrote 'closeupov in premikov kamere je malo prevec, zato izgubijo ucinek' (L631). Intro 3 was then planned this way before any clip: 13 lines in 7 speaking shots, all two-shots or wides (lines 11 to 16 in one two-shot of the two watchers, 17 and 18 in one two-shot, 19 in a wide, 20 to 22 in one two-shot); close only where the brief names it (the push-in on 'Look again.', the quick shot of the mentor, line 23). The first draft of the same scenes had 19 rows, 15 of them MCU singles or inserts."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "",
+     "text": "retired: merged into R49 and craft.md section 7"
     }
    ],
    "history": [
@@ -12888,7 +12893,7 @@
    "stage": "prompts",
    "rule": "A character whose sheet is attached, or whom LAYOUT places behind the speaker, tends to stand in every shot of the clip, also where the row keeps them out of frame: a close shot of the speaker, who looks at the partner beside the lens, then shows the partner behind her, and the viewer sees a second man. Give such a close shot its own job: only the speaker's sheet, a clean frame of the approved shot before it as the opening frame, a background without an open doorway, and not a word about the partner ('her eyes rest on one point close beside the lens', 'the only person in the frame, from edge to edge'; prepared so on C20_GIFTTAG_EN L06e). people_check.py counts the people of every shot after every clip and in every cut; from a clip that has the fault keep only the clean shots",
    "why": "A reaction shot with the person they react to standing behind them breaks the geography the patch was made to fix.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_LEITER_DE",
@@ -12910,6 +12915,11 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN L07j 2026-12-24: only Sarah's sheet and the empty kitchen still, no doorway, no word about the partner: 21 s in two setups, nobody else in the frame on the first take"
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "",
+     "text": "retired: merged into craft.md section 6 (toolbox: the partner stands in a close shot) and people_check.py"
     }
    ],
    "history": [
@@ -13596,7 +13606,7 @@
    "stage": "edit",
    "rule": "Under the problem part too, the music bed is warm, full and steady: soft felt piano in broken chords over a warm string pad, in one major key for the act, about 70 BPM, never a dark drone and never sparse single notes with long silences. The beats are carried by the mix (swells in the gaps, a lifted montage), not by thinning the music out. Model: scripts/examples/mk_music_act_example.py and mix_act_stereo_example.py.",
    "why": "After rejecting an ominous drone (v1) and sparse minor sections ducked under the words (v2), the editor chose the fuller, steadier of two warm beds: the benchmark's sound (reference/benchmark.md V1: one G major cue of piano over a string pad for 117 s).",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -13612,6 +13622,11 @@
      "date": "2026-12-21",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN Act 1 v1 approved ('Potrdi prvo dejanje', 2026-12-21): one D major theme of felt piano over a string pad under the whole betrayal act, 20 dB under the voice, swells of 5 to 8 dB in the gaps, its own final chord on the act's last line."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "",
+     "text": "retired: merged into R31 and craft.md section 7 (Effects and music)"
     }
    ]
   },
@@ -13738,7 +13753,7 @@
    "stage": "edit",
    "rule": "Measure the sound holes (arc_sheet LEVEL, R50) on the joined cut, not only on each act: an act's held end beat and the next act's establishing beat add up at the join, and the last 10 s window of a single act still holds its last line, so a quiet ending never shows there. At a change of act keep the end beat to the face and the walk-out (team: 1.4 to 2 s for the last clip) and the new place to 1.5 to 2.5 s before its first word, and let the music swell into the dip and the new cue arrive in the black.",
    "why": "Two acts approved one by one met at a 14.5 s stretch without a word, 15.6 LU under the cut, which a viewer hears as the sound dropping out between the acts.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -13759,6 +13774,11 @@
      "date": "2026-12-28",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN rough cut v5 (2026-12-28): the kitchen's end and the door together made a 10 s window 19 LU under the cut; the theme's last chord was there but at -40 dB. Lifted to the level of the theme itself and the next act's theme started on the cut: 8 LU."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "",
+     "text": "retired: merged into R50 and process.md section 7 (Levels, holes on the joined cut)"
     }
    ]
   },
@@ -14059,9 +14079,9 @@
   {
    "id": 530,
    "stage": "qa",
-   "rule": "When a speaker's shot after a rise (standing up from a chair) comes out too high for 1:1, keep the rise and regenerate only the standing part: a one-shot patch of the person standing in the close setup of the same place (HEADROOM block, the line as Audio 1), cut on the action from the old shot when the person is about two thirds up (eyes still inside 1:1), the patch taken from about 1 s before the first word to 0.5 s after the last, and the rest of the old clip kept after it. Measure the eyes of the whole new clip with the 1:1 check afterwards.",
+   "rule": "A person's getting up and the line said at the end of that movement stay in ONE uninterrupted shot: a cut in the middle of the rise reads as a broken movement, also when it is meant as a cut on the action. When the standing head then sits too high for 1:1, crop that same take first: the window at the very top of the frame, up to 115 percent, placed so that the person keeps room on the side he looks to (intercut.py \"zoom\", \"dx\", \"dy\"), and measure with face_height.py that the eyes lie at 22 percent or lower while he speaks. Only when the crop does not reach that, the whole shot, rise and line, is made again (priced and asked) with the standing face planned lower; never a patch that takes over inside the movement. people_check.py --moves finds such cuts (WARN move).",
    "why": "Regenerating the whole clip risks the shots that were right (here the hit 'I know.' and his reaction); a patch of the standing part alone costs the line's seconds only, and the cut on the rise hides the change of setup.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -14077,7 +14097,20 @@
      "date": "2026-12-22",
      "ad": "",
      "text": "editor: Editor 2026-12-21/22: 'Popravi Jamesov kader', then 'Potrdi večerjo' on the dinner v2 with the patch cut on James's rise (C20_GIFTTAG_EN L05d)."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "",
+     "text": "editor: Editor 2026-12-29: 'Pri 3:57 je mozev dvig prekinjen z rezom. Popravi, da vstane in izgovori repliko v enem neprekinjenem kadru.' (C20_GIFTTAG_EN L05d). The patch of 21 December, 0.30 USD, had been the fault: the first take already held the rise and the line in one shot, 95 frames; cropped to 115 percent at the top its eyes lie at 23 to 25 percent during the line (20 to 21.6 before), free"
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "",
+     "text": "retired: merged into craft.md section 7 and process.md section 8 (Repairs: a cut inside a rise)"
     }
+   ],
+   "history": [
+    "When a speaker's shot after a rise (standing up from a chair) comes out too high for 1:1, keep the rise and regenerate only the standing part: a one-shot patch of the person standing in the close setup of the same place (HEADROOM block, the line as Audio 1), cut on the action from the old shot when the person is about two thirds up (eyes still inside 1:1), the patch taken from about 1 s before the first word to 0.5 s after the last, and the rest of the old clip kept after it. Measure the eyes of the whole new clip with the 1:1 check afterwards."
    ]
   },
   {
@@ -14451,7 +14484,7 @@
    "stage": "scenes",
    "rule": "Each shot is used once in an ad, product shots too, and a memory inside a later scene as well: show a new view of the same thing (another side or moment, or free with still_move.py from the paid still of the place). When a clip needs two product inserts (the product named, later the offer), write them as two different shots: another side and background, another camera move (a slide, then a push-in) and where the words allow another content (the pouch and the cup; then the pouch with the three gifts). Never the same SETUP row twice in one clip. Run repeat_check.py with --lists on every rough cut, not only before the upload.",
    "why": "Two rows with the same setup come back as the same picture with the same move; the reviewer reads it as one shot used twice.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_TRAKTOR_DE",
@@ -14468,6 +14501,11 @@
      "date": "2026-12-28",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-28: the approved kitchen scene showed 1.5 s of the plate and 2.3 s of the gym from act 2 again as memories (5:35 and 5:36 of the film). Nobody saw it for eight versions of the rough cut; repeat_check.py on the whole film named both. Replaced free by two new views of the same places, camera moves on stills that were paid already (still_move.py)."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "",
+     "text": "retired: merged into R49 and craft.md section 7"
     }
    ],
    "history": [
@@ -14501,7 +14539,7 @@
    "stage": "script",
    "rule": "At stage 1, map every time marker of the script to one look stage of the transforming lead and keep the final after for the last marker. When the script shows a result and then promises more time (C20_GIFTTAG_EN: six weeks, then 'Call me in 8 weeks'), the scenes before the promise get their own sheet between mid and after: clearly better, the dress closes, strong enough for what the others say about her, but fuller, with simpler hair and less make-up. The after is then revealed full figure at the last marker, not in a video call that shows only the face.",
    "why": "The editor asked how the story could make sense: Sarah was already the final after picture at six weeks, and only then was the product explained and eight more weeks promised. The script has that order; the plan made it worse by putting the 10 out of 10 after sheet at the six-week mirror, so the eight weeks had nothing left to show.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -14517,6 +14555,11 @@
      "date": "2026-12-23",
      "ad": "",
      "text": "editor: da ostane skripta tako kot mora ampak se ustavi not mid verzijo in šele nato after (2026-12-23)"
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "",
+     "text": "retired: merged into R7 and craft.md section 2 (the mid look)"
     }
    ],
    "history": [
@@ -15490,10 +15533,11 @@
    "stage": "qa",
    "rule": "Before a pilot is shown, set the person beside frames of the approved scene the story comes from (same evening, same look), all cropped to the same face size with the neck and the shoulders in the crop, and compare the neck, the jaw and the light on the skin. Measuring the face alone passes a clip in which she looks heavier than an hour before.",
    "why": "The viewer compares her with the shot before; a look that jumps back spoils the story, and the pilot sets the look of every clip after it.",
-   "status": "confirmed",
-   "seen": 2,
+   "status": "retired",
+   "seen": 3,
    "ads": [
-    "C20_GIFTTAG_EN"
+    "C20_GIFTTAG_EN",
+    "C20_DUBAI_DE"
    ],
    "created": "2026-12-24",
    "evidence": [
@@ -15511,6 +15555,16 @@
      "date": "2026-12-24",
      "ad": "",
      "text": "editor: Potrdi in posnemi (editor, 2026-12-24, after the pilot was shown beside the dinner frames)"
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-29: the comparison was made for the wide pilot against the live video's dinner frames, where the lead's face is 230 px of 1920; her close single was then held against the same wide frames and passed on colour. Beside the live video's own close-up of her (face 542 px) she was older, redder and flatter, and the editor asked why the scene looks unreal. The frames to hold a close shot against are the footage's close shots of that person, also from another scene."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "",
+     "text": "retired: merged into tools.md, The same person as in the approved scene"
     }
    ]
   },
@@ -15519,7 +15573,7 @@
    "stage": "prompts",
    "rule": "A close shot of a woman who must look good (on her way or after) is lit 2:1, bright and soft, the key high and in front, also at night, and she stands tall with her head up ('when she looks down, only her eyes go down'). Light 'from the lamps above her' at 3:1 and a lowered head put a shadow under her chin and make her neck look fuller. Attach a clean frame of her from the approved scene of the same evening, close and head and shoulders.",
    "why": "The same sheet and the same words for her build gave a slim neck at the dinner (2:1) and a full one in the kitchen (3:1 from above).",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -15540,6 +15594,11 @@
      "date": "2026-12-24",
      "ad": "",
      "text": "editor: Potrdi in posnemi (editor, 2026-12-24: the pilot in soft 2:1 light, head up, is approved)"
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "",
+     "text": "retired: merged into craft.md section 4 and tools.md (face_compare.py)"
     }
    ]
   },
@@ -15548,7 +15607,7 @@
    "stage": "voices",
    "rule": "The video model copies a fault of the guide take at the same words: a vowel whose voice breaks for 50 to 90 ms comes back as a skip, and a word standing alone after half a second of silence is swallowed. Before a clip is priced, check its guide lines (preflight runs take_breaks.py), compare every recording of the line that is already paid for and use the clean one, and send the editor the clip's exact guide audio with the price.",
    "why": "A take costs cents, the clip a dollar; the editor heard the skip only in the paid pilot, while a clean second recording of the same line had been lying in takes/ for two days. Measurements cannot hear, the editor can.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -15574,6 +15633,11 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN lines 41 and 49 (2026-12-24): the words 'thought you' broke in 3 of 5 recordings of line 41; three new recordings of each marked line alone (276 credits for both lines, 184 characters a version) gave one clean version of 41 and three of 49; take_breaks.py --compare put the clean one first"
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "",
+     "text": "retired: merged into tools.md, Takes (take_breaks.py); a new ad records no takes (R14, R16)"
     }
    ]
   },
@@ -15795,7 +15859,7 @@
    "stage": "prompts",
    "rule": "No line of a HappyWan clip waits for the silent beat written before it: the first line can start more than a second before its place in Audio 1, and a line after a pause or a laugh comes 0.3 to 1.7 s early. Never plan the only copy of a silent reaction in front of a line; put it after a line, in a row of its own, or into the silent clip, and write a wait before a line about 1 s longer than the edit needs.",
    "why": "The model starts to speak with the first frames when the row's action and the line belong together, and the look that should come first is spoken over",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN",
@@ -15817,6 +15881,11 @@
      "date": "2026-12-28",
      "ad": "C20_GIFTTAG_EN",
      "text": "L08c and L08s (call clips, one speaker each, 2026-12-28): six lines written after a silent beat came 0.3 to 0.75 s early, and 'I told you' 1.7 s early, because the laugh written before it (5.5 s) already came at 4.05 s; the waits after the lines kept their length and gave all the reactions of the edit"
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "",
+     "text": "retired: merged into models.md section 2 (a wait before a line about 1 s longer)"
     }
    ],
    "history": [
@@ -16389,9 +16458,10 @@
    "rule": "A new shot that must sit beside existing footage (an intros-only iteration, a patch) opens on a frame from the settled part of that footage's shot: at least a second after its cut, with no caption, and only after the shot has been followed frame by frame (saturation and colour of dress, skin, sky and table; the lead's pose), because a video model's first second after a cut can sit in another state and the new clip keeps the opening frame's state for its whole length. Write LIGHT from the level measured on that frame (shot_spec light.mood), never the default high key, and bind exposure and colours to the frame in LOOK (its softness too only in a wide shot: a close shot has the focus on the eyes, L642). Leave out the cues that overshoot ('wide eyes', 'brows lift', 'open disbelief'), but never write the face still in their place: 'eyelids and eyebrows relaxed, small mouth movements' gave talking portraits the editor called too AI; the performance is written as a person talking (L642).",
    "why": "The editor judges such a shot at the cut into the old footage: a brighter, cooler, more saturated picture and a bigger expression than the shots around it read as artificial at once, although every check on the clip itself passes.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
-    "C20_DUBAI_DE"
+    "C20_DUBAI_DE",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-28",
    "evidence": [
@@ -16409,6 +16479,11 @@
      "date": "2026-12-28",
      "ad": "",
      "text": "editor: Editor 2026-12-28 on C20_DUBAI_DE: pilot 2 'ne deluje dovolj realistično. Svetloba nanjo pada nenaravno, barve so preveč nasičene, poteze obraza pa preveč poudarjene'; pilot 3, opened on the settled frame with the measured light and the small performance: 'Potrdi pilot 3'."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S12h (2026-12-29, 0.20 USD, first take): Sarah's silent reaction again with the right hall behind her; first frame = an unused frame of her next shot of the same setup (S13 raw 106, 1.7 s after its cut, serious, no caption). Colours within 1 L of that shot, camera still within 0.6 px, hall, tray and clothes unchanged over 4 s; the version made from references (S12r) had built the hall mirrored with half the street in it."
     }
    ],
    "history": [
@@ -16487,7 +16562,7 @@
    "stage": "prompts",
    "rule": "A door that a clip opens or holds ajar is written with its hinge side and the side its leaf lies on, as the camera sees it ('hinged at its right edge, the leaf at the right of the gap, opening towards the camera'), in every clip that shows it; and a clip that continues a door's state is generated after the clip that set it, with that clip's last frame attached. From the location still alone HappyWan put the leaf on the other side of the opening.",
    "why": "A door is a set piece with a state (R23): when its leaf changes sides between two clips, the viewer sees another door, and the action no longer leads from one clip to the next (L619).",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_OMA_DE",
@@ -16509,6 +16584,11 @@
      "date": "2026-12-28",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-28: the street still of the house had the open leaf on the other side than the finished door scene; the reference for the closing shot is a mirrored crop of the same still, the prompt names the hinge side and the side of the sun."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "",
+     "text": "retired: merged into process.md section 6 (Continuity across cuts)"
     }
    ]
   },
@@ -16974,7 +17054,7 @@
    "rule": "The small time labels of one montage (WEEK 1, 3, 5) stand in one and the same corner, chosen after looking at every shot they stand on: inside the 1:1 zone (22 to 78 percent of the height), off faces and hands, off the product's name and off the object the shot is about.",
    "why": "A label set once in the middle covers something else in every shot, and Command Center refuses lettering outside the square.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -16984,6 +17064,11 @@
      "date": "2026-12-28",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-28: centred labels lay on the handle of the scoop, on a hand and on the pouch; upper left (x 31, y 196 to 241 of 480x854) they are clear in all three."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "2026-12-29: approved in the cut ('Potrdi oglas v14'); read on the finished file, all six labels stand once, inside 1:1, off faces"
     }
    ]
   },
@@ -17028,10 +17113,10 @@
   {
    "id": 653,
    "stage": "edit",
-   "rule": "What a person does with her voice beside the words (a sob, a gasp, a sigh, a laugh, the breath before a line) was made by HappyWan together with the face and goes into the cut with the picture: a shot without words gets \"breath\": [[from, to]] in intercut.py's list, never only \"voice\": null. intercut.py names every one that is left out (WARN person); run breaths.py on older lists.",
+   "rule": "What a person does with her voice beside the words (a sob, a gasp, a sigh, a laugh, the breath before a line) was made by HappyWan together with the face and goes into the cut with the picture: a shot without words gets \"breath\": [[from, to]] in intercut.py's list, never only \"voice\": null. That another person's words lie over it is no reason to leave it out: move the shot by some frames until the sound falls into the pause, the scene keeps its length. intercut.py names every one that is left out (WARN person); run breaths.py on older lists; before a scene goes to the editor each of these lines is laid or has a reason he would accept.",
    "why": "The own-sound layer is the stem without the voice and the voice layer holds only the words, so a sob falls between the two: the viewer sees a mouth open wide and hears nothing.",
-   "status": "confirmed",
-   "seen": 1,
+   "status": "retired",
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -17041,7 +17126,20 @@
      "date": "2026-12-28",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-28, editor: 'na 0:24 se njen uzdih ne slisi, moral bi biti originalen od wana ze generiran s posnetkom?' Her double sob on hearing of the affair, as loud as her words in the clip, was in no version since 17 December; 6 places in the opening, 5 in approved scenes. Laid from the voice stem: likeness to HappyWan's sound 0.96, 14 dB over the silence around it."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 3:32, editor 2026-12-29: 'njen zvok, ko se nasmehne, je utisan. Wan ga je ustvaril v originalu, je res?' True: a short laugh through the nose, 7 dB under the words, noted in plan.json as left out on purpose because Olivia's 'Look at you!' lay over it. v14: the smile shot 13 frames later, the laugh stands alone in the pause, 18 dB over the room; three more of the same scene laid (Olivia's laugh, James's effort, Sarah's sigh)"
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "",
+     "text": "retired: merged into process.md section 7 and tools.md (intercut.py: breath, WARN person)"
     }
+   ],
+   "history": [
+    "What a person does with her voice beside the words (a sob, a gasp, a sigh, a laugh, the breath before a line) was made by HappyWan together with the face and goes into the cut with the picture: a shot without words gets \"breath\": [[from, to]] in intercut.py's list, never only \"voice\": null. intercut.py names every one that is left out (WARN person); run breaths.py on older lists."
    ]
   },
   {
@@ -17050,7 +17148,7 @@
    "rule": "The theme waits for the person: when a wordless moment holds a sob, a gasp or a sigh, the music stays at its level under words until that sound is over and rises on the next cut or chord, so it answers her instead of covering her.",
    "why": "A swell set for every gap between the words starts on the sob it should answer and masks its second half.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -17060,6 +17158,11 @@
      "date": "2026-12-28",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-28, 0:24: the theme rose 10 dB from 23.5 s, the second half of her sob stood only 3 LU over it; now it rises from 24.95 to the chord at 25.2 s as she gets up, and the sob stands 14 to 18 dB over what is around it."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "2026-12-29: her sobs and breaths stay in front of the music in the approved cut ('Potrdi oglas v14')"
     }
    ]
   },
@@ -17145,7 +17248,7 @@
    "stage": "edit",
    "rule": "A laid line ends where its SOUND ends plus 40 ms, never at the end of the word in the transcript: a last s, z, t or k runs on for 50 to 120 ms behind it. intercut.py and breaths.py name every range that stops or starts inside a word (WARN word cut); a last s that stands more than 16 dB under the vowel before it is lifted on its own, split in the silence before it.",
    "why": "The recogniser writes the whole word from half of it, so every words check passes and only the listener hears that the word is not finished; Command Center has rejected a cut for a cut-off last word before.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -17156,6 +17259,11 @@
      "date": "2026-12-28",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-28, editor: 'Pri 6:22 ne izgovori 8 weeks do konca'. Charlotte's 'Call me in 8 weeks' was laid to 15.20 of the clip, her s ran to 15.31: gone since the first rhythm preview and through five versions. A scan of all 134 ranges found one more, 'look like this' (30 ms). Range to 15.36, the ks lifted 9 dB: 14 dB under its vowel, Sarah's own 'weeks' 8."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "",
+     "text": "retired: merged into process.md section 7 (Joins and trims) and tools.md (WARN word cut)"
     }
    ]
   },
@@ -17295,7 +17403,7 @@
    "stage": "qa",
    "rule": "The bed under a scene's voices is read in the speech band (1 to 4 kHz) in every review copy before the editor hears it, and lies there 52 dB or more under the speech: low-pass it (air_bed.py) and lay it lower until finish_wan.sh's line passes. A bed with voices in it (a party, a cafe, a reception) is never a stand-in at the level table's 22 to 25 dB: its murmur under a clean voice is heard as a voice that is not clean, not real and recorded from far away, and no check of the voice alone sees it.",
    "why": "The editor judges the voice by what lies under it too. A fault in the bed is heard as a fault of the voice, in every clip of every scene that shares the bed, and it comes back with each new scene until the bed is read by a check.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_OMA_DE",
@@ -17317,6 +17425,11 @@
      "date": "2026-12-29",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-29: a room bed too, not only a party: sfx/lib_bed_room_hp80.wav at 25 dB under lay -42 dB at 1 to 4 kHz beside the speech under the whole dinner and hallway through all versions, starting with a step at 3:22, the second the editor asked about ('kaj tam okrog 3:20 je glas in efekti od wana original ali je kaksen vstavek?'). Swapped in the finished mix for its air version: -52 dB, the room as loud as before."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "",
+     "text": "retired: merged into R45 and process.md section 7 (Levels: the bed)"
     }
    ]
   },
@@ -17325,7 +17438,7 @@
    "stage": "edit",
    "rule": "What a cleaned or restored voice took out of a clip is settled before anyone sees the scene: every LOST line of voice_restore.py and every WARN pressed of intercut.py or breaths.py is looked up in the spectrum and in the picture, then given back from HappyWan's own sound (a word's end or a breath with --raw, an object such as a zip with --keep) or named as staying out. A pilot that goes into the film as a finished clip stands in no list: check it by name, breaths.py <clip>.",
    "why": "The cleaner takes whatever is not clear speech for noise: a zip, the breath after a line, a soft last consonant. The words check passes, because every word is still recognised, and a warning in a log nobody reads is no check.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN",
@@ -17342,6 +17455,11 @@
      "date": "2026-12-29",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE intro 1, 2026-12-29: three WARN pressed on one clip (I1WN 0.98-1.24, 3.25-3.39, 3.51-3.58 s), none real: the raw sound there is 3 dB over its own room floor (-38 against -41 dB, the words at -17), her lips are closed and nothing moves in the picture. Two of the three lie inside a stretch muted for invented sound (L659), which reads as 75 dB lower. They stay out, each named in plan.json with its reason."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "",
+     "text": "retired: merged into R45 and process.md section 7 (Voice chain)"
     }
    ]
   },
@@ -17401,7 +17519,7 @@
    "stage": "edit",
    "rule": "Words that run on over the listener need a picture without the speaker's face: over her shoulder her cheek stands large and soft in the foreground and stays still under her own words. First ask whether the cut is needed at all: her own shot runs on when it carries a gesture or the feeling. Where the listener's reaction is the point, show him alone or with only her hair and shoulder, or crop her out (at most 115 %, then look at the enlarged edge). Plan the silent listening shot that way from the start. intercut.py names every such shot (WARN cheek).",
    "why": "The editor saw it at once and asked whether the cut was needed at all: it had been made for the rhythm, not for an action or a feeling.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -17412,6 +17530,16 @@
      "date": "2026-12-29",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN rough cut v10, 0:50.0-0:51.7 (S03cp under S03c; editor 2026-12-29: 'jasno se vidi iz njenega hrbta da se lice ne premika', 'ali je sploh potreben ta rez?'); the same at 0:06.6 (S01) and 1:27.9 (S04ap under S04b), 3 of 50 shots with another shot's words. v11, free: 0:51 and 1:28 run on in the speaker's own shot (5.8 and 5.6 s), 0:07 cropped 115 %"
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "editor: The editor asked at 0:51 whether the cut was needed at all, left version A (her own shot runs on) and approved the ad with it: 'Potrdi oglas v14' (2026-12-29)"
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "",
+     "text": "retired: merged into craft.md section 7 (Speaker changes) and tools.md (people_check.py --over)"
     }
    ]
   },
@@ -17420,7 +17548,7 @@
    "stage": "edit",
    "rule": "A boom right after a hard line said in close-up adds nothing: the pause, the face that takes the hit and the music's swell of about 5 dB carry it. Play every beat once without its boom, and keep a boom only where something is missing without it: a threat or a reveal that the picture alone does not land.",
    "why": "The editor heard it as an effect for its own sake; every laid sound must do a job that the picture, the voice and the music do not do already.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
@@ -17436,16 +17564,21 @@
      "date": "2026-12-29",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN v12 at 1:39.9: a low hit (impact_low_phone) on a plain hard cut from the evening hallway to the kitchen, against R31 (nothing on hard cuts); editor 2026-12-29, the second time in a row: 'tudi pri 1:40 odstrani zvočni efekt, ker nič ne doda'. v13: out, the cut stands on the cupboards she really opens; the two hits left sit on the white flashes (1:19, 2:39). When one effect is taken out, go through all others of the ad at once with the same question"
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "",
+     "text": "retired: merged into R31 and craft.md section 7 (Effects and music)"
     }
    ]
   },
   {
    "id": 671,
    "stage": "scenes",
-   "rule": "A person seen only through a window or far in the background is planned like the leads: one place, and what he stands on, in every clip whose picture shows that spot; he arrives on screen, his wide and his close shots show him at the same place, and he leaves on screen or behind something. Never write him only into the clips in which he speaks.",
+   "rule": "A person seen only through a window or far in the background is planned like the leads: one place, and what he stands on, in every clip whose picture shows that spot, and the same in the set file (\"positions\", \"z\"); he arrives on screen, his wide and his close shots show him at the same place, and he leaves on screen or behind something. Never write him only into the clips in which he speaks. A close shot has to prove the place by itself: his boots on the ground in the picture, or the thing beside him (a ladder) plainly taller than he is, with a gap between them; cut at the knees with the top of the ladder at his chest he reads as standing on it. After a continuity repair look at every shot of the chain again, the close ones too, and judge each by its picture, never by the states.",
    "why": "The viewer keeps the picture of the empty spot: when the next cut puts a man there, he has appeared out of nothing, and when his own close shot has him on the ground while the wide has him on a ladder, the two shots contradict each other.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -17455,14 +17588,49 @@
      "date": "2026-12-29",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN final, editor 2026-12-29: 'Pri 6:23 se James kar naenkrat pojavi na lestvi, čeprav ga v prejšnjem kadru tam ni bilo.' The ladder stood empty in 24 kitchen shots, James was on it in two wides and on the ground beside it in his own two shots; the states named him only in S28 and S29 and the check compared only people named on both sides (now WARN comes / goes). Four shots made again, 0.75 USD, sound untouched."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN 6:26, editor 2026-12-29: 'Ko pride, naj v bližnjih kadrih stoji ob lestvi, ne na njej. Zdaj je v enem kadru že skoraj ob lestvi, takoj po rezu pa je na njej, kar deluje nerealno.' Four shots had just been repaired for 0.75 USD; his two close shots were passed as 'on the ground beside it' from the states, although the picture is cut at the knees and the ladder ends at his chest. The set file still had him at z 1.1; scene_check.py pre now warns (WARN height)."
     }
+   ],
+   "history": [
+    "A person seen only through a window or far in the background is planned like the leads: one place, and what he stands on, in every clip whose picture shows that spot; he arrives on screen, his wide and his close shots show him at the same place, and he leaves on screen or behind something. Never write him only into the clips in which he speaks."
    ]
   },
   {
    "id": 672,
    "stage": "edit",
-   "rule": "Before you pay for an action that is missing at a cut, look at the unused frames before and after the used parts of the two shots: move the cut so that the next shot opens on the end of that action, and end the caption on the new cut.",
+   "rule": "Before you pay for an action that is missing at a cut (somebody leaves, a phone is put away), look at the unused frames around it: let the shot run on to one frame before the next spoken word when its own tail shows the action, or open the next shot earlier when its head does. Then compare every person and every thing of the two frames at the new cut one by one, also the small figure in the window.",
    "why": "A generated multi-shot clip holds the action around its cuts, and the first edit has trimmed it away; the frames are paid, in the same light, and continue into the part that is already in the film.",
+   "status": "candidate",
+   "seen": 2,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN 6:48, 2026-12-29: in the new shot Sarah still held the phone when the wide showed empty hands on the worktop. The wide's unused first 21 frames (raw S30, 7.2 to 8.1 s) show her hand leaving the pocket of her gilet: cut 20 frames earlier, the phone is put away, no new clip (0.20 USD not spent), the rest of the wide bit-identical."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN 6:48, 2026-12-29, second look: the cut to the head of the wide explained the phone and made James vanish (beside the ladder in one frame, an empty garden in the next); only the hands had been compared. The new clip's own unused tail had both: he pockets his phone and walks out behind Emma's head, Sarah lowers hers and looks up. The shot now runs 41 frames on, to 1 frame before 'Here.' (four calm frames left out), the wide opens on the word; 0 USD, sound untouched."
+    }
+   ],
+   "history": [
+    "Before you pay for an action that is missing at a cut, look at the unused frames before and after the used parts of the two shots: move the cut so that the next shot opens on the end of that action, and end the caption on the new cut."
+   ]
+  },
+  {
+   "id": 673,
+   "stage": "tools",
+   "rule": "A silent clip that HappyWan makes from a first frame is measured part by part before it is cut: when a head or a hand turns slowly it can move in fours (slow, double, slow, stop) and stutter six times a second. finish_wan.sh says WARN turn; even_turn.py spreads the same way evenly over the same frames. A clip that is cut without finish_wan.sh gets even_turn.py --check by hand.",
+   "why": "Every single frame is perfect and the picture as a whole is calm, so contact sheets, the seam checks and the check for one double step a second all pass; only the steps of the moving part show it.",
    "status": "candidate",
    "seen": 1,
    "ads": [
@@ -17473,12 +17641,210 @@
     {
      "date": "2026-12-29",
      "ad": "C20_NEIGHBOUR_EN",
-     "text": "C20_NEIGHBOUR_EN 6:48, 2026-12-29: in the new shot Sarah still held the phone when the wide showed empty hands on the worktop. The wide's unused first 21 frames (raw S30, 7.2 to 8.1 s) show her hand leaving the pocket of her gilet: cut 20 frames earlier, the phone is put away, no new clip (0.20 USD not spent), the rest of the wide bit-identical."
+     "text": "C20_NEIGHBOUR_EN S29jF, 2026-12-29 (3 s, Sarah turns to the window): steps 1.9 4.9 2.4 0.0 2.5 4.8 2.1 0.0 px; it had already gone to the editor in a final. After even_turn.py 2.1 2.3 2.4 2.5 2.4 2.3 2.3 2.1. 1 of the ad's 75 raw clips had it, the finished film has none."
     }
    ]
   },
   {
-   "id": 673,
+   "id": 674,
+   "stage": "reference",
+   "rule": "When the people of a finished ad are used again and its original references cannot be had, no person is re-drawn through a sheet: every new shot of a person starts from the ad's own frame of that person at the size the new shot needs, as an edit that names only what changes (the dress, the place behind her, a person in front, the light). Before the first clip the new still's face stands beside the ad's own close-up at the same size, and age, cheek colour, face contrast and skin texture are read off both; no word about tiredness, lids or lines goes into a still's or a sheet's prompt for a face that a reference already shows.",
+   "why": "Each re-drawing moves the face a little (a sheet from frames, a portrait from the sheet, a still from the portrait), and words for her state are drawn as age. A colour match to the wide shot does not see it: there her face is small.",
+   "status": "candidate",
+   "seen": 2,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-29: new intros for a live video from October whose Drive folders hold finals only. The Wife's close shots opened on a still made from a portrait made from a sheet made from frames, with 'a full, tired face', 'heavy lids' and 'fine lines under her eyes' in the prompts and a light line 'soft, even and dim' measured on the wide. Beside the live video's own close-up of her (frame 5101) she was about ten years older; cheeks L 34 to 39 against 46, hue 44 to 46 against 49 to 50, face contrast 43 to 53 against 58, skin texture about 25 percent lower at the same face size. Editor after three rounds on realism: 'zakaj prizor deluje tako nerealistično? V vseh dosedanjih dramah je bila izvedba precej bolj realistična. Je težava v referenčnem videu?' The shots that open on the live video's own frames (the wide, Sabine's close shot) had passed. The fix (a still edited from frame 5101, a test clip) is priced and not yet made."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-29, the test (0.63 USD: three stills and a 10 s clip): the first still, an edit with two references, came back as the second reference made again; one picture per edit worked on the second try (the dress recoloured locally first, the edit only removed the woman in front and replaced the place behind her). The clip opened on a cut of that still showed the live video's lead: side by side with frames 4701 and 5101 the same woman at the same age, cheeks after a small skin colour table L 45.5, a 21.0, b 24.6 against 46.1, 21.0, 24.7; the old clip L 38.8, a 26.5, b 27.3. Skin texture stays lower than the live video's close-ups (0.74/1.56/2.48 with unsharp 0.60 against 0.85/1.84/3.32): what 480p gives a face of 23 percent of the frame. Sent to the editor beside the live video and the old clip; his verdict is open."
+    }
+   ]
+  },
+  {
+   "id": 675,
+   "stage": "qa",
+   "rule": "Before the editor sees a new clip, and once more on the finished film, look at every shot only for what stands behind the people, over the whole width of the picture, beside the other shots of the same camera setup (scripts/same_setup.py lays them out; scene_check.py clip runs it): inside or outside, whose house, which door, which tree, and whether the background turned round when the camera did. A wrong background is repaired or priced before the clip is shown, never noted and left.",
+   "why": "HappyWan mixes the places its SET text names (a hall and the street in one picture, one house's red door on the other house), and an approval covers only what the editor was asked about, here her face; the background is then found in the finished film.",
+   "status": "confirmed",
+   "seen": 2,
+   "ads": [
+    "C20_NEIGHBOUR_EN",
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S12r (2:57-3:00): approved on 2026-12-21 for Sarah's reaction, the strip of blue street beside the stairs was only noted; editor 2026-12-29 on the final: 'namesto notranjosti hise je kar polovica stopnisce in polovica okolica'. The same look at all 144 shots of the film found one more: Sarah's front door is white at 0:03, red at 0:24-0:37 and dark at 0:48."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "2026-12-29, the finished 9 minutes: one frame of every clip and setup (about 110) on eight sheets, the views of one setup side by side, read only for what stands behind the people: no wrong house, door, tree or time of day; 10 minutes, free"
+    }
+   ],
+   "history": [
+    "Before the editor sees a new clip, and once more on the finished film, look at one frame of every shot only for what stands behind the people, over the whole width of the picture: inside or outside, whose house, which door, which tree, with the shots of the same camera setup side by side. A wrong background is repaired before the clip is shown, never noted and left."
+   ]
+  },
+  {
+   "id": 676,
+   "stage": "qa",
+   "rule": "No cut is shown before every spoken clip's finished voice has been scored and read for tone: voice_score.py --files on each clip's voice file and voice_tone.py on each speaker's lines, also when the clips skipped finish_wan.sh, where those checks otherwise run. A clip under PQ 7.0 or a line marked MUFFLED is fixed first (voice_restore.py from the raw sound; one shelf on a span whose vowels are 5 dB or more darker than the same speaker's other lines), and the scores go into the message beside shot_sizes and float_check. Pitch and the word check say nothing about how clear a voice is.",
+   "why": "The editor hears a muffled voice at once, and both tools find it in a minute; a cut that goes out without them costs a round with him",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DANCE_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN, the new ending's hall scene (2026-12-29): shown with words, pitch, camera and shot sizes measured and the voices not; editor: 'zakaj so nekateri glasovi tako muffled?'. Measured afterwards: the local clean chain had Sarah's close-up line at PQ 6.21 and her 'Sure, honey.' 13 dB under the other voices at 3.5 to 9 kHz (MUFFLED); the raw clips read 6.6 to 6.8, the finished ad's own voices 6.9 to 7.0. Restored from the raw sound the six clips read 7.4 to 8.2 with no line MUFFLED. My reading of the cause, not the editor's: HappyWan's own voice is dull above 3.5 kHz, most in lines asked for quiet or low, and a chain that only cleans cannot bring that back."
+    }
+   ]
+  },
+  {
+   "id": 677,
+   "stage": "reference",
+   "rule": "A video call needs a visible sign of the call from its first full-frame shot, chosen in the blocking plan before the clips are paid for: the caller's arm stretched towards the lens, as if holding the phone, or a small rounded window with the listener laid over the picture in the edit. A person who looks straight into a locked-off lens with both hands on a cup or in the lap reads as an interview, not as a call. When the reference shows a call without a phone or an interface, write down what makes it readable there (the arm, the wide front-camera look, the changing distance) and keep that sign.",
+   "why": "The plan took 'no phone, no split screen, no interface' from the reference's notes and left out the stretched arm that stands in the same notes as the only sign of the phone. Both clips came out clean and well acted, but nothing in them says that the two women are in two homes on a call.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN, 2026-12-29: with the final film finished, the editor asked whether the talk of lines 52-60 should look like a FaceTime call and how the script means it. The brief says 'video call'; most shots of the reference's call show the stretched arm (all but the extreme close-up and the tightest ones); ours (L08s, L08c) show both hands free."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "",
+     "text": "editor: A bi moral biti dvogovor na koncu posnet tako, da izgleda kot klic prek FaceTima? ... Dodaj okence (2026-12-29)"
+    }
+   ]
+  },
+  {
+   "id": 678,
+   "stage": "edit",
+   "rule": "The listener's small window in a video call costs nothing when both callers' clips are already made: take a stretch in which that person only listens (lips closed, or a smile; judge the lips on an enlarged sheet), let it run to and fro inside that one stretch so it never jumps, and start or end it on the neighbouring frame where the same person is full-frame just before or after. The window keeps one place for the whole call, inside 1:1, off every face, the product and the captions (96x144 px at x 12, y 190 in 480x854), without buttons, names or a phone maker's look. A cut-in to a memory carries no window, which also tells the call and the memory apart. Lay it as a transparent layer over the scene's lossless picture before the grade (scripts/examples/call_window_example.py).",
+   "why": "A call of two full-frame faces can be made readable in the edit without new clips; a window that jumps, talks or touches the speaker's face would look like a mistake.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN, 2026-12-29: sample of lines 52-60 from L08s and L08c, 14 shots: no jump inside the window, picture outside it and sound unchanged. The first place and size (116x174 at x 14, y 196) touched the face in the close-ups; the free edge was measured with the face landmarks. The editor has not judged the sample yet."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "",
+     "text": "editor: Dodaj okence (2026-12-29, after the sample with the window beside the German original)"
+    }
+   ],
+   "history": [
+    "The listener's small window in a video call costs nothing when both callers' clips are already made: take a stretch in which that person only listens (lips closed, or a smile; judge the lips on an enlarged sheet), let it run to and fro inside that one stretch so it never jumps, and start or end it on the neighbouring frame where the same person is full-frame just before or after. The window keeps one place for the whole call, inside 1:1, off every face, the product and the captions (96x144 px at x 12, y 190 in 480x854), without buttons, names or a phone maker's look. A cut-in to a memory carries no window, which also tells the call and the memory apart."
+   ]
+  },
+  {
+   "id": 679,
+   "stage": "prompts",
+   "rule": "A silent close shot of a person from existing footage (a reaction, a tear, a look) is ordered in HappyWan's first-frame mode: the still as the clip's first frame, no reference images, no audio, a short prompt of what the person does and when. It opens on the still and holds its sharpness, its framing and its face to the last frame. Reference mode draws the scene anew from its references: softer, flatter, a little wider, with a face that drifts and with objects the prompt names. A spoken shot cannot take a first frame, so plan the scene so that the close shots that carry a face are silent and the lines play in the wider shots, as the footage itself does.",
+   "why": "The still at 480p already looks like the footage; what loses the look is the mode, not the still, the prompt or the finishing.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-29: the same still (an edit of the live video's own close-up) made two clips. Reference mode (I1WR, 10 s): first frame 0.36 correlated with the still, face 23 percent of the frame height instead of 29, three candles drawn in from the light line, eye edges 16.6 raw and 22.1 after sharpening, fine skin 2.44 and 3.11 (the live video's close-ups 25 to 28 and 4.0 to 4.9); editor: 'Videz še ni pravi'; finishing that reached the numbers coarsened the skin. First-frame mode (I1Wt, 5 s, 0.25 USD, first take): correlation 0.999, face 28.8 to 29.4 percent throughout, eye edges 23.4 to 27.6, fine skin 3.9 to 4.2, face shape within 0.02 of the still, float 1.4 px, no added objects. She cried more openly than the prompt asked (brows knit, mouth open from 4 s). The editor's verdict on the first-frame clip is open."
+    }
+   ]
+  },
+  {
+   "id": 680,
+   "stage": "voices",
+   "rule": "New intros for a finished ad whose voices were made in ElevenLabs take no sample of those voices either: the model gives each character its voice from the description in the prompt, as R14 says for a new ad. Tell the editor before the first clip that the intro's voices will then differ from the body's, and keep each character's lines of an intro in one clip where the shot starts on a first frame, because no sample can carry a voice between such clips.",
+   "why": "A sample cut from the body is an ElevenLabs voice used as a reference, which the editor ended on 2026-12-28; and with no reference audio a spoken shot can start exactly on a frame of the footage.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-29 (new intros for a live video from October): the clips had been made with the lines in the prompt and a 5 to 8 s sample of each speaker cut from the live video. Editor on the cut: 'celoten video je slabo generiran, od videza do izgovorjave, brez uporabe elevenlabs za referenco, pullaj latest git repo'. Asked in a dialog whether that meant takes again, the way it was, or no samples at all (the consequence named: 'Glasovi v uvodu potem ne bodo enaki kot v telesu'), he chose 'Brez vzorcev glasu'."
+    }
+   ]
+  },
+  {
+   "id": 681,
+   "stage": "workflow",
+   "rule": "A verdict without a detail ('the look is not right yet', 'badly generated') or a sentence that can be read two opposite ways is answered with one dialog of named choices before the next paid try: what exactly bothers him, several answers allowed, each choice with its consequence. Guessing the cause and testing one guess at a time costs rounds and money and can miss the point.",
+   "why": "The editor's eye sees the whole at once; the session measures one axis at a time and takes the first measurable gap for the cause.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-29: after 'zakaj prizor deluje tako nerealistično?' and 'Videz še ni pravi' three paid tries went to single guesses (the lead's face, then sharpness: 0.63 and 0.25 USD). His next message was 'celoten video je slabo generiran, od videza do izgovorjave, brez uporabe elevenlabs za referenco', readable as 'use ElevenLabs again' or as 'use none'. One dialog with two questions was answered at once: no voice samples, and all four offered points of the look (soft picture, faces not the same, acting and movement, light and colours)."
+    }
+   ]
+  },
+  {
+   "id": 682,
+   "stage": "qa",
+   "rule": "Every check of a final runs on the file that goes out: after another export run all of them again, the repeat check too. A shot used twice is found by its source frames (repeat_check.py --lists final/package.json), not by the picture alone.",
+   "why": "A label, a caption or another grade makes the same footage look a little different: one export stays just under the check's threshold, the next one just over it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-29: the zip of the dress stood at 2:58 and again at 6:09 (28 frames) in the approved cut and in two finals. The check on the first export named only four moments of people who keep still and was not run again on the second; on the third it named the zip. Compared by source frames it is the only one in 228 shots."
+    }
+   ]
+  },
+  {
+   "id": 683,
    "stage": "edit",
    "rule": "The rooms of a rough cut are read on the cut itself before the editor hears it (roughcut.py prints hiss: and WARN hiss cut from the assembler's stems): an edit list's room level stands on another scale than the bed of a review copy, so a cut built from clean review copies can carry its rooms 4 to 10 dB louder at 1 to 4 kHz, most under the softly spoken lines. Set each place's room so that its softest entry stays 52 dB or more under the speech and the median sits where the accepted review copies had it; never copy plan.json's under into the edit list.",
    "why": "The editor heard a voice that is not clean and recorded from far away twice on this ad, and both times the cause was the room under the voice, not the voice (L665). The per-clip check reads review copies; the cut lays its rooms again, on its own scale, and no check read them.",

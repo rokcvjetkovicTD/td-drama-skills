@@ -391,10 +391,12 @@ EMO = (r"hurt|stun|shak|bitter|break|trembl|crack|chok|gasp|shock|desperat|plead
        r"defensive|guarded|tired|sad|resigned|hopeful|excited|disbelie|hesitant|asham|embarrass|venom|tears|crying|sob|relieved|joy")
 def _delivery(n):
     q = L[str(n)].get("text", "").strip()[:24]
-    k = P.find(q) if q else -1
-    if k <= 0: return None                       # not quoted in this prompt (a coverage clip, a voice-over)
-    parts = P[max(0, k - 90):k].split('"')
-    return parts[-2] if len(parts) >= 2 else parts[0]
+    ks = [m.start() for m in re.finditer(re.escape(q), P)] if q else []
+    if not ks or ks[-1] <= 0: return None        # not quoted in this prompt (a coverage clip, a voice-over)
+    said = []                                    # a spoken clip quotes the line twice: in the kit's cue line and in its storyboard row, where the delivery stands
+    for k in reversed(ks):
+        parts = P[max(0, k - 90):k].split('"'); said.append(parts[-2] if len(parts) >= 2 else parts[0])
+    return next((d for d in said if re.search(EMO, d, re.I)), said[0])
 for h in hits_here:
     who = L[str(h)].get("name", L[str(h)].get("label", ""))
     ans = next((n for n in LINES if n > int(h) and L[str(n)].get("name", L[str(n)].get("label", "")) != who), None)

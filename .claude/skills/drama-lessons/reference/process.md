@@ -18,6 +18,11 @@ Built on 7 Dec 2026 from the AI CC meeting of 4 Dec 2026 and the cost, source an
   by the team and moves some minutes after a call: read it before and a few minutes after a batch and report the
   difference as an upper bound; never turn one reading into a new price (L427, L397).
 - German drama scripts: about 130 spoken words per minute (1,272 words in lines.json is about 9 to 10 min).
+- A whole ad as it came out (C20_GIFTTAG_EN, 953 words, 8:59, 228 shots, photoreal, HappyWan 480p, 2026-12-29): 61.18 USD = 70 stills
+  3.65, 78 clips 56.25, music 1.28. 43.65 of it stand in the film; 12.60 went into 15 clips that do not: 7.20 because the final after look
+  stood at six weeks and was seen only when nine kitchen clips were made (L547: map the time markers at stage 1), 1.85 lip-sync, 1.05
+  one word that skipped in the take (L591), 1.00 the first pilot's voices, 1.20 voice tests, 0.30 a patch. The weeks, the door, the call
+  and the ending (2:15 of film) cost 7.40 on the lean path: stills with a free camera move, silent clips under the narrator.
 
 ## 2. Sources and downloads
 - Look in td_task first (seen 2026-12-22, C20_OMA_DE, a cloud session): `reference.download` fetches the reference
@@ -66,6 +71,12 @@ Built on 7 Dec 2026 from the AI CC meeting of 4 Dec 2026 and the cost, source an
   Another direction of the same room is a crop of the 4K master first; buy a new view only for a wall the master does not
   show, name every fixture of that wall by its place, and compare it with the master object by object before a clip uses
   it (L100, L567).
+- An edit gets ONE picture, the one to edit (C20_DUBAI_DE, 2026-12-29, 0.05 USD lost): 'Edit the first image ... the dress
+  of the woman in the second image, the window of the second image', with a close-up and the dinner frame attached, came
+  back as the dinner frame made again, wide, with both people (correlation 0.56 with the second picture, -0.20 with the
+  first). What the second picture would have given is written in words; and what can be changed in the reference itself is
+  changed there first, free (a dress colour: a hue shift of its pixels below the chin), so the edit changes one or two
+  things and 'Keep everything exactly the same' can open it.
 - A still without people describes only the space and the camera height: "where neighbours could stand for a photo" or
   "as seen by a man at the top of a ladder" put the people and the ladder in, although the prompt said it is empty (L419).
 - A close single's start frame comes from that person's sheet and at most the plate behind them, never from the wide
@@ -234,6 +245,16 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   is what `fps=30` does to our clips). Then the intro is enlarged and conformed the same way and the body stays as it is. A body
   with real detail above 480p, or with 30 real frames a second, is the editor's decision before the export: generation stays
   at 480p.
+  That share says nothing about faces: on the cheeks, at the same face size, our close shots held 15 to 25 % less texture
+  than the body's own close-ups (three sizes of detail, the body 0.86/1.84/3.25 against ours 0.62/1.43/2.43), and the editor
+  saw it ('zakaj prizor deluje tako nerealistično?'). Measure the skin of a close shot against the body's own close-up before
+  saying the two will sit together.
+- The people of a finished ad whose original references cannot be had (C20_DUBAI_DE: an October ad by other creators, its
+  Drive folders hold finals only): look for the original references first (section 2); without them, every new shot of a
+  person starts from the ad's own frame of that person at the size the new shot needs, as an edit that names only what
+  changes (dress, place, light, a person in front). A sheet drawn from frames, a portrait from the sheet and a still from the
+  portrait are three re-drawings: the lead came out older, redder and smoother, and the editor called the scene unreal. Read
+  the ad's own close-ups for the light of a close shot (brightness, colour and contrast of the cheeks), not its wide shots.
 
 ## 6. Coverage and continuity
 - About 40 s of dialogue or more in a location: at least four setups besides inserts (the master, one close setup per
@@ -281,6 +302,10 @@ drives the editor's open Blender and is only for adjusting a built set live and 
     shows them apart (L257).
   - A change of state is a natural human action that causes it (he turns the loose ring and slides it off over the
     knuckle, then looks at it), never an object moving by itself (L264).
+  - A door that a clip opens or holds ajar is written with its hinge side and the side its leaf lies on, as the camera sees
+    it ("hinged at its right edge, the leaf at the right of the gap, opening towards the camera"), in every clip that
+    shows it, and a clip that continues its state is generated after the clip that set it, with that clip's last frame
+    attached: from the location still alone HappyWan put the leaf on the other side of the opening (L629).
   - A removed prop is gone from every shot of the location, first of all the arrival wide: one frame per shot of all
     the location's clips before saying it is gone. Where a person walks behind it, two cleaned stills crossfaded over
     the walk (bag_fix2.py); an inpaint fill leaves a smudge (L267).
@@ -331,6 +356,11 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   when the location type matches, then el_sfx.py. Each hit is laid by its own loud part (an ElevenLabs effect can lead
   in for 0.2 to 0.9 s) on the picture's own moment, found on a sheet of every frame with burned-in times, and judged
   inside the full cut. Never a whole effects pass on clips the editor has not named (L368).
+- What a person does with the voice beside the words (a sob, a gasp, a sigh, a laugh, the breath before a line) HappyWan
+  made together with the face, so it goes into the cut with the picture (editor, L653): a shot without words gets "breath"
+  in intercut.py's list, never only "voice": null (WARN person names each one that is left out; breaths.py on older lists).
+  Another person's words over it are no reason to leave it out: move the shot by some frames until the sound falls into the
+  pause, the scene keeps its length. Before a scene goes to the editor each of these lines is laid or has a reason he accepts.
 - An indoor-sounding voice outdoors: keep the speaker's voice and shorten its room tail (dereverb per frequency, EQ
   towards her good outdoor line, level matched); never swap in the dry take (L193).
 - A colour change of a liquid or object keeps the generated pixels and shifts only their shade (a tint under a soft
@@ -380,7 +410,11 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   levelling) and "tv" (isolation, then the team's TV dialogue treatment), written in plan.json "voice_chain". On 2026-12-28
   it took "restore" on C20_GIFTTAG_EN and C20_NEIGHBOUR_EN ('Glasovi B', over clean) and "clean" on C20_OMA_DE (over tv and
   restore; on 2026-12-29, 47 clips later, the editor called that ad's voices unacceptable, 'ni dovolj čist, realističen,
-  posnet od daleč', and it went to "restore" with cleaned beds: PQ 7.56 -> 7.85, 43 of 47 better, the takes 7.76). Older ads carry "tv" or "close" (isolation, then scripts/close_mic.py, 2026-12-17). Never two of them on a voice.
+  posnet od daleč', and it went to "restore" with cleaned beds: PQ 7.56 -> 7.85, 43 of 47 better, the takes 7.76). The
+  same on C20_DANCE_EN, an ad without ElevenLabs: "clean" from the voice stem on 2026-12-28 ('Zvok B'), and on 2026-12-29,
+  after a new scene, 'zakaj so nekateri glasovi tako muffled?' and 'Glas B za ves oglas' for "restore" (PQ 6.2 to 7.9 ->
+  7.4 to 8.2). Twice now "clean" was taken on a pilot and refused once a whole scene was heard: on a pilot, play the two
+  chains on the scene's quietest lines too, not only on its first clip. Older ads carry "tv" or "close" (isolation, then scripts/close_mic.py, 2026-12-17). Never two of them on a voice.
 - Hiss between the words has three doors, and all three stood open when the editor heard "static, as if badly recorded"
   (C20_NEIGHBOUR_EN L04, 2026-12-24): (1) the voice: the isolation left the video model's hiss 27 to 35 dB under the
   speech in 5 of 12 clips and the compressor of close_mic.py lifted it; (2) the clip's own sound: the no_vocals stem
@@ -391,10 +425,14 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   and a sound of the story that lived in the voice track goes with the noise (C20_NEIGHBOUR_EN S27: the phone's buzz before
   "Sorry. Hello?"; S05: the steps of a man walking off). LOST names it; plan.json "voice_keep" brings it back. A laugh or a
   sob that came back changed keeps its raw sound (finish_wan.sh ... -- --raw a-b). In every chain only the sounds the model
-  invented at speech level are muted (-- --mute a-b); the breaths next to a line stay (L408).
+  invented at speech level are muted (-- --mute a-b); the breaths next to a line stay (L408). Every LOST line and every WARN
+  pressed (intercut.py, breaths.py) is settled before anyone sees the scene: looked up in the spectrum and in the picture,
+  then given back from HappyWan's own sound (a word's end or a breath with --raw, an object such as a zip with --keep) or
+  named as staying out. A pilot that goes into the film as a finished clip stands in no list: breaths.py <clip> (L666).
 - A voice still darker than its partner in the scene is made clearer with voice_restore.py <clip> --bright 3 (2 s; the
   setting stays with the clip). Clearness is read apart on the vowels and on the s and sh sounds (voice_restore.py prints
   what it lifted): a short line without an s reads dark in any average, and lifting its highs only brings hiss.
+- The same chain over a whole film (C20_GIFTTAG_EN final, 44 finished voices, 2026-12-29): PQ 7.82 in the mean, the lowest 7.19, none under 7.0.
 - Where a voice loses its quality (25 clips, C20_GIFTTAG_EN, voice_score.py): the ElevenLabs take 7.4, HappyWan's raw voice
   6.7, isolated 7.0, after close_mic.py 6.8, restored 7.8. So the take needs no polishing, no 3:1 compressor touches a
   generated voice (L604), and Audio 1 goes out at -16 LUFS (L605, guide_level.py; preflight WARN level). finish_wan.sh rates
@@ -453,7 +491,7 @@ Every other level in these files points here (cleanup 2026-12-18: four different
 |---|---|---|
 | Finished voice | -16 LUFS, peak under -1.5 dB | voice_restore.py; clean_voice.py, close_mic.py or the team's TV treatment where the ad carries that chain (R45) |
 | Hiss between the words, every layer | under -52 dB to the speech at 1 to 4 kHz | intercut.py WARN hiss (clean cut: voice under -56, own sounds under -66, bed -56); the last loudness step is one gain, loudnorm lifts the pauses by 3 dB |
-| The bed: room tone or the place's ambience | 22 dB under (street, cafe) to 25 dB under (quiet room) while its hiss band allows it: finish_wan.sh reads it in every review copy (WARN hiss bed; air_bed.py --check) and a bed that fails is low-passed with air_bed.py and laid lower until it passes (C20_NEIGHBOUR_EN: 31 to 34 under; C20_OMA_DE: a party murmur 36, a kitchen 31, a street 38). A bed with voices in it (a party, a cafe) is the loudest in that band: never lay it by the table's number alone. A silent clip's bed lies at the level of its spoken neighbours | after the treatment, clean, never amplified from a near-silent file; finish_wan.sh lays it on the review copy from plan.json "sound" |
+| The bed: room tone or the place's ambience | 22 dB under (street, cafe) to 25 dB under (quiet room) while its hiss band allows it: finish_wan.sh reads it in every review copy (WARN hiss bed; air_bed.py --check) and a bed that fails is low-passed with air_bed.py and laid lower until it passes (C20_NEIGHBOUR_EN: 31 to 34 under; C20_OMA_DE: a party murmur 36, a kitchen 31, a street 38). A bed with voices in it (a party, a cafe) is the loudest in that band: its murmur makes a clean voice sound far away and unclean, so never lay it by the table's number alone (editor, L665). A silent clip's bed lies at the level of its spoken neighbours | after the treatment, clean, never amplified from a near-silent file; finish_wan.sh lays it on the review copy from plan.json "sound" |
 | Foreground action (footsteps, a box set down, a gate) | 14 to 18 dB under | drama-ad el_sfx.py, on the frame of the action |
 | Small background detail | 19 to 24 dB under | |
 | Distant life (a car far off, a dog, a laugh across the room) | 26 to 28 dB under | |
@@ -464,7 +502,16 @@ Every other level in these files points here (cleanup 2026-12-18: four different
 
 Sources: the team's sound_and_edit.md (bed and effects), L326 (music), L453 (dead air), benchmark.md (holes, stereo).
 
+Holes are measured on the joined cut, not only on each act (L519): an act's held end beat and the next act's establishing
+beat add up at the join (14.5 s without a word, 15.6 LU under the cut, between two approved acts), and the last 10 s window
+of a single act still holds its last line. At a change of act keep the end beat to the face and the walk-out (1.4 to 2 s),
+the new place to 1.5 to 2.5 s before its first word, and let the music swell into the dip and the new cue arrive in the black.
+
 ### Joins and trims (R41)
+- A laid line ends where its SOUND ends plus 40 ms, never at the end of the word in the transcript: a last s, z, t or k runs
+  on for 50 to 120 ms behind it, the recogniser writes the whole word from half of it, and only the listener hears that it
+  is not finished (editor; Command Center has rejected a cut for it). WARN word cut (intercut.py, breaths.py) names the
+  range; a last s more than 16 dB under its vowel is lifted on its own, split in the silence before it (L658).
 - After finish_clip check the last shot: when the trim (last word + tail) lands just after a cut, a fraction of the end
   beat stays as a flash. Pass a tail that keeps the whole end beat (clip length minus the last word) or one that ends
   before that cut (L121).
@@ -537,6 +584,11 @@ Sources: the team's sound_and_edit.md (bed and effects), L326 (music), L453 (dea
 - A clip regenerated only for its picture keeps its approved sound: map the new picture onto it shot by shot (anchors
   per phrase, speed changes only in pauses), then check mouths against the sound (L189). A patch shot that speaks
   faster or later: interpolate to 96 fps (minterpolate, mci) and map it with anchors at phrase starts and ends (L203).
+- A cut that falls into a person's getting up (WARN move of people_check.py --moves), or a head too high for 1:1 once he
+  stands: crop that same take first, the window at the very top of the frame, up to 115 percent, placed so that he keeps
+  room on the side he looks to (intercut.py "zoom", "dx", "dy"), and measure with face_height.py that the eyes lie at 22
+  percent or lower while he speaks. Only when the crop does not reach that, the whole shot, rise and line, is made again
+  (priced and asked) with the standing face planned lower; never a patch that takes over inside the movement (editor, L530).
 - Before a patch shot goes in, look at the shots before and after: next to the same person in a similar size, replace
   that end with the patch's head or tail so they become one shot (L205).
 - The isolated voice of a patch still carries the model's own noises (steps in the snow, a crowd, cloth) where nobody
