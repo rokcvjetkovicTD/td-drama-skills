@@ -452,6 +452,31 @@ Rules live in SKILL.md, not here.
   from the chain after Wan. On more speech it did: the call clips L08s and L08c (nine
   lines, 2026-12-28, guides cleaned the same way, 7.8 both) gave the best raw HappyWan voices of the ad, 7.0 for Sarah and
   7.7 for Charlotte against 6.0 to 6.6 in the clips before, and 7.6 and 7.9 finished: clean every guide and sample.
+- `scripts/voice_polish.py <clip> ...` (2026-12-29, C20_OMA_DE; the editor's verdict on it is still open): the dialogue polish after the
+  restoration, for an ad whose restored voices the editor calls unpolished ('Glas še ni spoliran ... po studijskih standardih') although every
+  check passes (PQ 7.8 like the takes, no hiss, every line within 1.5 LU, no MUFFLED line). What the measurements showed: the restored
+  voices carry their guide takes' tone to within 1.4 dB a band, and a take is a raw close recording. Against the dialogue of the ad's
+  reference film (`voice_polish.py --measure <file>`; Demucs changes a voice's bands by 0.1 dB, measured on our own cut) ours had +6 to +9 dB
+  at 80 to 160 Hz, +3.5 at 160 to 315 Hz, the same level from 315 Hz to 3 kHz, +5 at 5 to 8 kHz and +8 to +12 at 8 to 12 kHz, and s sounds at
+  -9 dB against the vowels where the film's lay at -11.4. The narrator's six takes were the worst and each had another tone (8 to 12 kHz from
+  -6.6 to -18 dB, s from -3.6 to -9.9): restored with their own take as the guide they kept it. The tool cuts the lows (high-pass 80 Hz, -5 dB at
+  100 Hz to 0 at 500), the air (-2 dB at 8 kHz to -5 at 16; the vowels' bands at 2 to 6 kHz stay), and every s frame over -10 dB loses its
+  excess (at most 6 dB); the narrator's lines are then matched to their common middle (voice_restore.match, at most 4 dB a band) so the
+  narrator sounds the same in every block. PQ, P808 and CPPS do not hear any of it (under 0.1 for six variants on eleven clips; 7.85 > 7.82
+  over the ad), so only a listening file decides: the same passages as heard, polished, and polished without the air cut.
+  Two faults of the first version, both silent in every check: it turned a whole file down when the equaliser lifted a peak over the
+  ceiling (57 of 59 voices came out 1 to 3.4 LU quieter, each by another amount: hold the peaks with the limiter and keep the loudness), and
+  a second pass of the plain limiter put the voice 3 ms late (`alimiter ... latency=1` keeps it on the sample; cut_hiss.py then read the
+  polished cut with the unpolished voice file and found 7 entries in place of 67: it now takes the voice file that fits the stem).
+- breaths.py on a cut made by roughcut.py from whole clips: `breaths.py --film edl.json tmp/asm_starts.json <stems>_dia.wav` and `breaths.py
+  <every spoken clip>` after the restoration, before the cut is shown. C20_OMA_DE (47 restored clips): four sounds of the people were gone
+  and no line of voice_restore.py had been read as one: Maria's second sob before her first line (S04 1.0 s, back with --raw), Thomas's
+  exhale as he turns away (--keep, since --raw at the voice's level left it under -40 dB), the kiss itself in the hook (S01 0.5 s, --keep)
+  and the breath before a line (S47, --raw). Lines that only look lost: a line in a clip that is mostly silent reads +14 to +20 dB 'beside
+  the words' (the reference is the clip's middle level), a cup in the stem, a guest's voice far off.
+- An edit point of the engagement cut must not go through a breath: read the voice's 10 ms levels 60 ms inside and 80 ms outside every in
+  and out point (both over -32 dB to the speech = a sound is cut) and move the trim to the breath's start or end. C20_OMA_DE: 6 of 126
+  entries began in the middle of an inhale after pace_edl.py's 0.3 s rule.
 - `scripts/voice_swap_mix.py` changes the voices inside a cut that is already mixed and approved. `--edl <list.json> <voice
   stem.wav> <out.wav>` for a cut of intercut.py: the new layer comes from the cut's own list, after the list has given the
   old stem back on the old voices (C20_GIFTTAG_EN evening: 75 dB under it), and a gain that had made up for the old voice is

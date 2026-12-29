@@ -1,5 +1,5 @@
 {
- "next_id": 684,
+ "next_id": 685,
  "lessons": [
   {
    "id": 1,
@@ -17867,6 +17867,25 @@
      "date": "2026-12-29",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE rough cut v1, 2026-12-29: review copies -53 to -60 dB at 1 to 4 kHz; the first assembly with the plan's numbers -45 to -53 (13 of 74 entries over -52, the softest lines 10 dB up). With the party murmur at -43, the kitchen at -35, the office at -32 and the street at -42 every entry is at -52 or lower, median -59. Found by the new check before the cut went out."
+    }
+   ]
+  },
+  {
+   "id": 684,
+   "stage": "voices",
+   "rule": "When the editor calls restored voices unpolished although every check passes, measure the dialogue's spectrum and its s sounds against a finished film's dialogue (the ad's reference, voice_polish.py --measure) before anything else: the restoration gives each voice the tone of its guide take, and a take is a raw close recording with a full fundamental, a hyped top end and sharp s sounds, the narrator's takes most of all and each with another tone. voice_polish.py takes the voices to a film's dialogue tone (lows, air, a de-esser, the narrator's lines to one tone); the same passages before and after go to the editor in one listening file, because the listening models hear none of it.",
+   "why": "PQ, P808, CPPS, the hiss band, the loudness of every line and the muffled check all passed twice while the editor heard a voice that is not polished; a tone that is wrong for the whole cast at once has no check, since every check compares the voices with each other or with their takes.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE rough cut v1, 2026-12-29 (editor: 'Glas še ni spoliran ... spoliraj po studijskih standardih'): against the reference film's dialogue ours had +6 to +9 dB at 80 to 160 Hz, +8 to +12 dB at 8 to 12 kHz and s sounds at -9 against -11.4 dB; the narrator's takes -2 to -7. Six polish variants moved PQ by under 0.1. Rough cut v2 carries the polish and went out with an A/B/C listening file; the editor's verdict is still open."
     }
    ]
   }
