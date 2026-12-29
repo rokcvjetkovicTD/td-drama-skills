@@ -326,6 +326,15 @@ Rules live in SKILL.md, not here.
   The map shows what is unused, not what is good: before an unused stretch goes into a plan or lowers a price, read why it was
   left out (plan.json `review_<take>` and `status` of that clip) and look at it large. C20_GIFTTAG_EN: two "free" stretches
   for the ending had been replaced for a brand mark on a stopwatch and printed packs; the price had to go back up.
+- vo_block.py times its captions sentence by sentence since 2026-12-29: the script's letters and the spoken letters differ where a
+  number or a name is written out ("500.000" against "fünfhunderttausend", "2.0" against "Two Point Oh"), so a share of the whole line
+  put the next sentence's caption into the sentence before it, further off the longer the pause between them (C20_OMA_DE line 79: 1.6 s
+  early after the sentences were laid on their pictures). Both wordings need the same number of sentences; otherwise the old way runs.
+- A narrator's take laid sentence by sentence on its pictures: cut the take in the middle of the silences between its sentences,
+  move each sentence so its first SOUND starts at its second, move the take's character times the same way (the captions follow), and let
+  vo_block.py build picture and captions from that fitted take. The block's sound is then the fitted voice as it is (no compressor on a
+  restored voice) plus each picture's own sound (tmp/<clip>_own.wav, 60 Hz high-pass, +2 dB, as own_sound.py lays it). A dip after the
+  block (R48) is faded into the block's last 6 frames with 2 black frames added, the sound with it.
 - finish_clip.sh's TV treatment puts a room on every voice, voice-over included. vo_block.py gives the narrator's voice
   a high-pass at 70 Hz, +1.5 dB at 3 kHz, light compression and -16 LUFS [L275]
 
@@ -507,6 +516,12 @@ Rules live in SKILL.md, not here.
   {"t0", "t1", "clip"}. A two-shot with both people in profile reads 'face 0 percent, wide or no face' (the detector
   finds no face from the side; C20_DANCE_EN S11, a medium two-shot by eye): look at such a shot and say its size in
   the message beside the tool's line.
+- A lock takes out a shift, not a zoom. Of 15 HappyWan clips written as held (C20_DANCE_EN's ending, 2026-12-29) three
+  held as made (1 to 2.4 px), eleven floated 6 to 18 px and locked to 0.5 to 2.6 px (steady_shots.py, 2 to 5.6 percent
+  of zoom), and one crept in slowly (a couple on a sofa, 24.5 px): after the lock 6.5 to 7 px stay in any 2.8 s of it.
+  steady_shots.py's 'move' mode keeps such a zoom on purpose, and a scale fit on background points did not hold on
+  that soft wall (8 to 54 points; chained frame to frame it read 19.6 percent of zoom, fitted straight to the last
+  frame 8.0): the clip is made again or goes to the editor as a question, with the pixels.
 - `scripts/float_check.py <clip> [<clip id>]` measures every shot without a region drawn by hand, and
   `float_check.py --edl <edl.json>` every shot of a cut on the pictures it uses; scene_check.py clip runs it on every
   clip. It masks the large people (the detector of people_check.py), follows the band above the heads and the strips
@@ -669,6 +684,19 @@ Rules live in SKILL.md, not here.
   It looks for a setup's still as locations/<place>*_set_<setup>.png and for its view with the same wildcard, so a
   variant staging whose id starts with the place's id (L01b beside L01) can be paired with the wrong view: look at
   tmp/<clip>_setups.png and compare the right pair yourself (C20_OMA_DE S01, 2026-12-24)
+- A room's "db" in an edit list is not plan.json's "under". "under" is LU under one clip's voice (finish_wan.sh's review copy); "db" is dB
+  under the RMS of the loud dialogue samples of the whole cut (assemble_sync.py), so a room laid with the plan's number comes out louder, and
+  louder still under a softly spoken line. C20_OMA_DE rough cut v1 (2026-12-29): the review copies read -53 to -60 dB at 1 to 4 kHz, the cut from
+  the same clips -45 to -53 (a median of 4 dB up, 10 dB under the softest lines); 13 dB under "under" 36 for the party murmur did not exist in
+  any check. roughcut.py now writes the assembler's stems (tmp/<cut name>_dia.wav and _fx.wav) and runs `cut_hiss.py <stems>` on every cut:
+  the room of each place against the speech of each of its entries, `WARN hiss cut  room <place> ... Lower its "db" by <n>`. What came out
+  clean there: the party murmur at -43 (under 36), the kitchen at -35 (31), the office at -32 (29), the street at -42 (38): the softest entry
+  under -52, the median at the review copies' -57 to -60. The clip's own sound is read only where an entry holds a second of pause.
+- A picture insert or a reframing goes on the clip WITHOUT captions (raw/<clip>_clean.mp4) and its captions (tmp/<clip>_tv.ass) are burned after
+  it: laid over the finished clip, an insert hides the words spoken under it and a zoom moves and enlarges them (C20_OMA_DE: the alarm insert
+  hid three caption rows in every review file). A row that starts under an insert of a product gets its own height (\pos y) so it keeps off the
+  pack. An overlay stream that ends on its last frame leaves the clip's own picture standing for one frame before the clip's cut: let the
+  insert run two frames longer and close it with the overlay's enable window (flash_check.py found the frame).
 - roughcut.py runs assemble_sync.py, which re-mixes every entry in mono and normalises it again, and its labelled copy
   uses a Mac font (/System/Library/Fonts/Helvetica.ttc): to join approved stereo act mixes, join the finished files frame-exact,
   make the dip with ffmpeg fades, run flash_check.py and arc_sheet.py, and draw the labels with Inter in the cloud
@@ -899,7 +927,10 @@ Rules live in SKILL.md, not here.
 - An ad that keeps its takes to the end (R14's last sentence): the quote of a line stands only in the kit's cue line ('[1.0–4.2s] Husband says “...”'),
   so preflight's delivery check on a hit line ('the prompt does not say how it is said') cannot see the delivery written in the row ('says his line
   flat and cold, through his teeth'). The WARN stays with that reason; the cue lines of comfy.py --dialogue are left as the kit wrote them
-  (C20_DUBAI_DE, 2026-12-28).
+  (C20_DUBAI_DE, 2026-12-28). Where the row quotes the line as well, the delivery in the row counts (since 2026-12-29).
+- WARN height (scene_check.py pre): the state says a person stands on the snow, the ground or the floor, but the set file still has them raised
+  ("positions", "z"), or the other way round. The stills and close shots were framed on the set's place: correct the file, then look at every shot
+  of that person again, the close ones first (L671; C20_NEIGHBOUR_EN 6:26, James at z 1.1 while every state had him on the snow).
 - A line after a silent action in the same clip comes early or late by up to 2.8 s (models.md 2), so a prop that both a wide and a close shot show
   is better planned backwards from the frames the clips open on: write the close shot so that its state at each cut is the state of the wide's
   opening frame (C20_DUBAI_DE: the Wife lowers her glass while she waits, because the wide of the answer opens on a frame with her hands low).
@@ -1215,6 +1246,11 @@ The order that worked for a 9 minute film of 228 shots (C20_GIFTTAG_EN, 2026-12-
   finished voice, flash_check, repeat_check, skip_check, the levels, one frame of every setup only for its background (L675).
 - The package holds the clips as they were generated (the raw files), never the smoothed, cleaned or locked copies; what the edit did
   to a shot stands in its "motion". pack_check proves it: the raw files byte for byte, every shot's in and out by picture (0.99).
+- A change in one scene after the final (C20_GIFTTAG_EN, the window over the call): make only that scene's lossless part again, then the
+  grade, the labels, the captions and the encode run as before (about 5 min). Compare the new film with the former one frame by frame and
+  sample by sample: x264 gives the same bits for the same picture, so 12131 of 12946 frames and the whole sound were identical, the rest lay
+  in the changed scene. Every check of the former final still holds, only the changed scene is looked at again; then the strip, shots.json
+  and the package. Keep the parts, the scripts and the former final until the film is submitted.
 
 ## Submitting to Command Center: td_upload_link and td_edit
 - Upload a final in four steps, after the editor's yes on that exact version (process.md 10). (1) td_upload_link with
@@ -1253,8 +1289,10 @@ The order that worked for a 9 minute film of 228 shots (C20_GIFTTAG_EN, 2026-12-
 - Before a final goes out, `scripts/repeat_check.py <video>` (30 s for 9 min) lists footage shown twice, frozen and
   black frames. Run it on every ROUGH cut, with the shot lists of its parts: `--lists edl_opening.json edl_kitchen.json@270.125 ...`
   (@ = the part's second in the film). Each repeat then says THE SAME FOOTAGE (replace it) or two moments of someone who keeps still
-  (no fault): C20_GIFTTAG_EN v8 had 2 real ones among 6 (2026-12-28). On C20 v38 it named every replayed scene shot the CC reviewer had listed, at the same times; v39 came
-  back with none. A still with a push-in over it is not caught: look at the last shot (C20, 2026-12-23) [L561, L562]
+  (no fault): C20_GIFTTAG_EN v8 had 2 real ones among 6 (2026-12-28). With lists it also compares the shots by their source: SAME FRAMES
+  names every two shots that use the same 8 or more frames of a clip, whatever label, caption or grade lies over them. The final:
+  `--lists final/package.json` (every shot, no part left out). On C20 v38 it named every replayed scene shot the CC reviewer had listed,
+  at the same times; v39 came back with none. A still with a push-in over it is not caught: look at the last shot (C20, 2026-12-23) [L561, L562]
 - Small jumps inside a shot. HappyWan leaves one frame a second out of every clip it delivers (raw frames 24, 48, 72 ...:
   a double step; one clip of the ad every 20; our download does not touch the file). Seen where a hand, a head or the
   camera moves just then; an editor who has noticed one sees them all.

@@ -172,6 +172,30 @@ def void_share(png):
 AWAY = r"\b(gone|left the|leaves|out of (?:the )?(?:frame|view|picture|room)|not (?:seen|visible|in the picture)|walk(?:s|ing)? (?:off|out|away))\b"
 
 
+GROUND = r"\bon the (?:[a-z-]+ )?(?:snow|ground|floor|grass|lawn|path|pavement|street|road|sand)\b"
+RAISED = r"\bon (?:the|a|his|her|their) (?:[a-z-]+ )?(?:ladder|step-?ladder|stepladder|roof|balcony|scaffold)\b"
+
+
+def heights(cid, loc, P, me, rows):
+    """The set and the states must agree on what a person stands on. James stood on the snow in every state while the set still had him
+    1.1 m up on the ladder, and his two close shots kept that place through a repair of four other shots (C20_NEIGHBOUR_EN 6:26, L671)."""
+    clip = next((c for l in P.get("locations", []) for c in l.get("clips", []) if c.get("id") == cid), {})
+    f = next((f for f in (f"blocking/{cid}_setups.json", f"blocking/{clip.get('staging')}_setups.json", f"blocking/{loc}_setups.json") if os.path.exists(f)), None)
+    if not f: return []
+    L = json.load(open(f, encoding="utf-8")); used = {r[2] for r in rows}; out = []
+    for who in {**me.get("start", {}), **me.get("end", {})}:
+        spots = {part: me[part][who].split(",")[0] for part in ("start", "end") if who in me.get(part, {})}
+        base = (L.get("positions") or {}).get(who)
+        zs = {float(q.get("z") or 0) for q in [((v.get("positions") or {}).get(who, base)) for k, v in (L.get("setups") or {}).items() if not used or k in used] or [base] if isinstance(q, dict)}
+        if not zs: continue
+        low = [s for s in spots.values() if re.search(GROUND, s, re.I)]
+        if min(zs) >= 0.3 and low and not any(re.search(RAISED, s, re.I) for s in spots.values()):
+            out.append(f"{who}: the state says '{low[0]}' but {f} has {who} {max(zs):g} m above the floor: correct \"positions\" there and look at the stills and shots framed on that place, the close ones too")
+        elif max(zs) < 0.3 and all(re.search(RAISED, s, re.I) and not re.search(r"\bhands?\b", s, re.I) for s in spots.values()):
+            out.append(f"{who}: the state says '{next(iter(spots.values()))}' but {f} has {who} on the floor (no \"z\"): the set's view shows another height than the shot")
+    return out
+
+
 def comes_goes(cid, order, loc_of, st):
     """Who comes and who goes at one place, over all its clips so far, not only the neighbours: [(kind, message)]. A person behind
     a window counts: James was written only into the two clips in which he speaks, so the cut put him on a ladder that had stood
@@ -231,6 +255,8 @@ def pre(cid):
                     W("place", f"{prev} -> {cid}, {who}: ends '{old.split(',')[0]}' / starts '{now.split(',')[0]}': show the way there (an exit in the last shot of the old place, an entrance in the first of the new), or call it a time jump")
         for kind, msg in (comes_goes(cid, order, loc_of, st) if cid in order else []):
             W(kind, msg)
+        for msg in heights(cid, loc_of.get(cid), P, me, rows):
+            W("height", msg)
         for who, end in me.get("end", {}).items():
             start = me.get("start", {}).get(who, "")
             if start and not covered(start, end, 0.75) and not covered(" ".join(set(keywords(end)) - set(keywords(start))), text, 0.5):

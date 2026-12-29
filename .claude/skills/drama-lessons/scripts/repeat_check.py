@@ -2,10 +2,15 @@
 """Before a final goes out: does the cut show the same footage twice, a frozen picture or black? (CC rejection of C20
 video 15: ten closing shots replayed scene footage.)
     python3 repeat_check.py <video.mp4> [--lists edl_a.json edl_b.json edl_c.json@270.125 ...]
+    python3 repeat_check.py <final.mp4> --lists final/package.json
 --lists: the shot lists of the film's parts in their order (@ = the part's second in the film, else it follows the one
 before). Then every repeat says what it is: THE SAME FOOTAGE (a fault: two places show the same frames of one clip) or two
 moments of someone who keeps still (no fault). Run it so on every rough cut, not only at the end: C20_GIFTTAG_EN had two
 memory inserts from act 2 in an approved scene (2026-12-28), found eight versions later.
+With --lists the shots are also compared by their source: SAME FRAMES names every two shots that use the same 8 or more
+frames of one clip, for certain. The picture alone is not enough: a label over the shot or another grade hides a repeat
+(C20_GIFTTAG_EN: the zip of the dress at 2:58 and 6:09, on the edge of the threshold, was in the film the editor had
+approved). The final's own list is package.json, it covers every shot.
 Repeat: at least 8 frames in a row that match another place of the cut (same offset, at least 2 s apart; 60x106 gray,
 the caption band left out, correlation above 0.995). Frozen: 12 or more frames in a row that hardly change (mean step
 under 0.12 levels; a push-in over a still picture is not caught, look at the last shot). Black: 2 or more frames under
@@ -14,10 +19,13 @@ as a repeat too: look at the frames before you judge. Proved on C20 v38: it name
 listed, at the same times."""
 import argparse, json, os, re, subprocess, sys, numpy as np
 ap = argparse.ArgumentParser(usage=__doc__); ap.add_argument('video'); ap.add_argument('--lists', nargs='+', default=[]); a_ = ap.parse_args(); f = a_.video; W, H = 60, 106; SRC = []; at = 0
+TAKE = []                                                          # film frame, frames, clip with its take, first source frame
 for x in a_.lists:                                                 # which frame of which clip every film frame shows
-    p, _, s = x.partition('@'); at = round(float(s) * 24) if s else at
-    for q in json.load(open(p, encoding='utf-8'))['shots']:
-        fa, fb = round(q['in'] * 24), round(q['out'] * 24); SRC.append((at, fb - fa, re.sub(r'(_t\d+x?)?(_smooth|_clean|_pic|_steady)*(\.\w+)?$', '', os.path.basename(q.get('pic') or q.get('clip') or q.get('file') or '?')), fa)); at += fb - fa
+    p, _, s = x.partition('@'); at = round(float(s) * 24) if s else at; L = json.load(open(p, encoding='utf-8'))
+    for q in L['shots'] if 'shots' in L else [q for v in L['parts'].values() for q in v]:
+        if 'from' in q: at = round(q['from'] * 24)
+        fa, fb = round(q['in'] * 24), round(q['out'] * 24); SRC.append((at, fb - fa, re.sub(r'(_t\d+x?)?(_smooth|_clean|_pic|_steady)*(\.\w+)?$', '', os.path.basename(q.get('pic') or q.get('clip') or q.get('file') or '?')), fa))
+        TAKE.append((at, fb - fa, re.sub(r'(_smooth|_clean|_pic|_steady)*(\.\w+)?$', '', os.path.basename(q.get('pic') or q.get('clip') or q.get('file') or '?')), fa)); at += fb - fa
 def what(i, j):
     if not SRC: return ''
     (k, u), (m, v) = (next(((k, fa + x - t0) for t0, n_, k, fa in SRC if t0 <= x < t0 + n_), ('?', -9999)) for x in (int(i), int(j)))
@@ -52,4 +60,13 @@ print(f'{f}: {n} frames ({t(n)})')
 for s, e, d in sorted(best): print(f'REPEAT {t(s)}-{t(e + 1)} is shown again at {t(s + d)}-{t(e + d + 1)} ({e - s + 1} frames){what((s + e) // 2, (s + e) // 2 + d)}')
 for s, e in runs(step < 0.12, 12): print(f'FROZEN {t(s)}-{t(e + 1)} ({e - s + 2} frames)')
 for s, e in runs(mean < 20, 2): print(f'BLACK {t(s)}-{t(e + 1)} ({e - s + 1} frames)')
-print(f'{len(best)} repeat(s), {len(runs(step < 0.12, 12))} frozen, {len(runs(mean < 20, 2))} black')
+same = 0                                                           # the same source frames in two shots, whatever lies over them
+for x, (t0, n0, k0, f0) in enumerate(TAKE):
+    for t1, n1, k1, f1 in TAKE[x + 1:]:
+        o = min(f0 + n0, f1 + n1) - max(f0, f1); one = k0 == k1 or k0.split('_t')[0] == k1.split('_t')[0] and ('_t' in k0) != ('_t' in k1)
+        if one and k0 != '?' and o >= 8: same += 1; u = max(f0, f1); print(f'SAME FRAMES {k0} {u / 24:.2f}-{(u + o) / 24:.2f} s is used twice: {t(t0 + u - f0)} and {t(t1 + u - f1)} ({o} frames)')
+if TAKE:
+    c = np.zeros(n, bool)
+    for t0, n0, _, _ in TAKE: c[t0:t0 + n0] = True
+    for s, e in runs(~c, 2): print(f'WARN no shot list for {t(s)}-{t(e + 1)}: there only the picture was compared')
+print(f'{same} time(s) the same source frames, ' if TAKE else '', end=''); print(f'{len(best)} repeat(s), {len(runs(step < 0.12, 12))} frozen, {len(runs(mean < 20, 2))} black')

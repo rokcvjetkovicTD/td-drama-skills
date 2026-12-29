@@ -20,9 +20,14 @@ FONT = next((f for f in ('/System/Library/Fonts/Helvetica.ttc', os.path.join(os.
 name = os.path.basename(out)[:-4]
 
 if '--label-only' not in flags:
-    r = subprocess.run(['python3', f'{HERE}/assemble_sync.py', edl_path, out], capture_output=True, text=True)
+    # the assembler's stems (the clips' own sound, and what the edit added) for the hiss check of the whole cut: a room laid by an edit
+    # list's "db" came out 4 to 10 dB louder at 1 to 4 kHz than in the review copies of the same clips (C20_OMA_DE rough cut v1, 2026-12-29)
+    stems = os.environ.get('ASM_STEMS') or f'tmp/{name}'; os.makedirs(os.path.dirname(stems) or '.', exist_ok=True)
+    r = subprocess.run(['python3', f'{HERE}/assemble_sync.py', edl_path, out], capture_output=True, text=True, env={**os.environ, 'ASM_STEMS': stems})
     if r.returncode: sys.exit(r.stderr[-800:])
     print('\n'.join(l[:300] for l in r.stdout.strip().splitlines()[-2:]))
+    h = subprocess.run(['python3', f'{HERE}/cut_hiss.py', stems, '--edl', edl_path], capture_output=True, text=True)
+    print((h.stdout.strip() or ('hiss: not read: ' + h.stderr.strip()[-300:]))[:3000])
     flash = subprocess.Popen(['python3', f'{HERE}/flash_check.py', out], stdout=subprocess.PIPE, text=True)   # one core, beside the sync check and the labels
 
 starts = json.load(open('tmp/asm_starts.json'))            # [file, start, end] per entry, written by assemble_sync.py
