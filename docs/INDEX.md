@@ -195,6 +195,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/scene_check.py` | The scene check (standing steps 6, 7 and 8): the same three looks at every scene, before and after it is paid. |
 | `scripts/set_map.py` | A top-down map of a Blender set for the editor: the furniture in its colours, the people with their names, the walks as |
 | `scripts/shake_check.py` | Camera steadiness per shot: is a clip shot like the others of the drama (locked-off) or does the frame shake? |
+| `scripts/shot_sizes.py` | How close is a cut? Every shot's largest face in percent of the frame height, and the share of close shots. |
 | `scripts/shot_spec.py` | Camera setups of one location: distance, lens, angle and light wording, plus a crop and subtitle prediction |
 | `scripts/skip_check.py` | skip_check.py <video> [--from S] [--to S] [--jobs 4] |
 | `scripts/skip_smooth.py` | skip_smooth.py <clip.mp4> [<clip.mp4> ...] [--every 24] [--jobs 4] [--sheet sheet.jpg] |
