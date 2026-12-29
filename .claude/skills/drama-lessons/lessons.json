@@ -14299,7 +14299,7 @@
    "rule": "When a character holds the silver cup through an emotional push-in or close shot (tears, a breakdown), name the cup's shape in that storyboard row itself ('the egg-shaped, handle-free silver cup held upright in both hands round its body'), not only in KEY PROPS; and when a clip's last frame shows a wrong prop, pass the next clip only a crop of that frame without the prop (a face crop), never the whole frame.",
    "why": "In C20 S29 the G push on a crying Emma turned the egg-shaped tumbler into a straight mug with a handle from the shot's first frame, although KEY PROPS said 'handle-free' twice and the cup reference was passed; S30 then got the shape in its E and A rows and only a face crop of S29's last frame, and its cup stayed right in every shot.",
    "status": "retired",
-   "seen": 3,
+   "seen": 4,
    "ads": [
     "C20_NEIGHBOUR_EN",
     "C20_OMA_DE"
@@ -14325,6 +14325,11 @@
      "date": "2026-12-28",
      "ad": "",
      "text": "retired: merged into product_and_policy.md section 3"
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE S48 (2026-12-29): Maria's hands rest on a counter in a wide and a two-shot and the model put two rings on them, although CHARACTERS says her hands are bare and the negative prompt names a ring (as in S41). Painted out with ring_out.py before any frame of the clip became a reference: the four later clips of the scene, made with the ring-free frames, show bare hands."
     }
    ]
   },
@@ -16798,9 +16803,10 @@
    "rule": "Write the performance of a speaking close shot as a person talking, and open the shot on a real close-up: her head moves a little with her words, her eyes go to the side and come back, she blinks, her lips form every word fully and the corners of her mouth move, real-time speed, natural pace, with what she wants and one or two cues placed in time; never a list of what stays still ('eyelids and eyebrows relaxed, small unhurried mouth movements, stays still'). A close single opens on a still made from the person's clear portrait with the focus on the eyes and the background far out of focus, colour-matched to the footage (still_match.py), never on a crop of a wide frame, and the clear portrait is attached beside the sheet.",
    "why": "The model does what the words weigh: a prompt with seventy words of holding still gives a talking portrait, and a clip keeps the optics of its opening frame, so a soft enlargement stays a soft enlargement with a sharp backdrop; both read as AI at once, whatever the colours.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_DUBAI_DE"
+    "C20_DUBAI_DE",
+    "C20_OMA_DE"
    ],
    "created": "2026-12-28",
    "evidence": [
@@ -16808,6 +16814,11 @@
      "date": "2026-12-28",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE 2026-12-28. Batch 1 (five clips, written small after pilot 2 had overshot): editor 'Prizori še vedno zgledajo nerealistično, malo preveč AI'. The same two clips made again with the same takes: the Wife's close shot on a new still from her portrait and with the new wording: mouth corners 0.026 to 0.041 while she speaks (live video 0.035 to 0.054), head roll 1.3 to 4.8 degrees, background detail 1.96 to 1.16; Sabine with the wording alone: blinks 1.3 to 3.8 in 10 s (live video 5.5), brows 0.015 to 0.032 (0.033). Editor after the old / new comparison: 'Pripravi po receptu'. Still open: facial detail is capped by 480p at about three quarters of the live video's close shots (an unsharp mask of 0.35 closes it where the background is soft), and Sabine's mouth shaping did not rise."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE 2026-12-29, the ladies' room (six clips): the speaking shots written as people talking read travel 0.67 to 0.83 face heights a second and mouth corners 0.046 to 0.067 in the medium shots (the same ad's reception, written with holding words: 0.53 and 0.032) and corners 0.051 in the first close single. The two close singles opened on one still made from her portrait, matched to the footage with still_match.py regions (skin, dress, wall): face detail 83 against 7 behind her. Both left the still's size within the first second: one a little, the other, whose row said 'leans in a little towards the lens', ended as a tight close-up with the hair at the top edge. Write no lean towards the lens in a close single, and cut in after the first second."
     }
    ]
   },

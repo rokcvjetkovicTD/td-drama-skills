@@ -1188,6 +1188,12 @@ Rules live in SKILL.md, not here.
 - `scripts/ring_out.py <src> <out> <first frame> <last frame> <x> <y>`: a small ring painted out of a hand in a held shot
   (found afresh in every frame, filled from the skin beside it); free, where a new take would bring the ring back from
   its reference frames (C20_OMA_DE S41: 157 frames, checked enlarged at the start, the middle and the last frames).
+  Several rings, or one ring in several shots, go in one run (groups of first frame, last frame, x, y): the picture is
+  encoded once. `--box <first> <last> <x0> <y0> <x1> <y1>` takes a larger ring with a stone, or one at the edge of the
+  frame, where the small window leaves half of it (C20_OMA_DE S48, 2026-12-29: two rings on hands that rest on a counter,
+  in a wide and in a two-shot). Paint the rings out BEFORE the clip's frames become references: with ring-free frames
+  the next clips of the scene came back with bare hands, with the first take's frames a second take had brought the
+  ring back (S41).
 - A join made by hand that ends a clip at its own cut: cut by frame number, not by seconds. A cut found at 4.42 s is
   frame 106, which starts at 4.4167 s; `trim=0:4.42` kept that frame, and the clip's next shot flashed for one frame
   before the following clip (C20_OMA_DE, the phone sequence; the editor saw it in the review file: 'nenaden cut vmes
