@@ -606,7 +606,11 @@ Rules live in SKILL.md, not here.
   2026-12-21: 'to ni realistično serija still, tega se nesme počet'). Show a mechanism with real footage: the speaker
   explaining, the person's own close-up in natural light, a real prop insert [L508, replaces L385]
 
-## Edit lists and joins: assemble_sync.py, roughcut.py, scene_check.py seq, join_match.py
+## Edit lists and joins: assemble_sync.py, roughcut.py, scene_check.py seq, join_match.py, patch_film.py
+- One shot or one caption changed in an approved film: `scripts/patch_film.py <film> <out> <first>-<last>:<new.mp4>` encodes only that shot and
+  copies the rest bit for bit, the sound too, and proves it (25 s for 9 min in place of a full render; every hard cut of our films is a key
+  frame). The labelled copy is patched the same way with the shot's labelled version. Change the shot's list as well, or the next full render
+  brings the old picture back (C20_GIFTTAG_EN v9, 2026-12-29: two repeated inserts and a caption on two chins).
 - The whole ad from finished parts of intercut.py: join the pictures of the finished files, but build the sound from the parts' own tmp/<NAME>_mix.wav at
   the gain of their finished files (fit it by projection: the finished file runs 239 samples late, the limiter's look-ahead) and limit once, with
   `alimiter=…:latency=1`. Where one theme runs on over a join, fill the cutter's 20 ms fade with the theme itself, or the music dips there. A swell the
