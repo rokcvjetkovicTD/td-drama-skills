@@ -145,6 +145,7 @@ def db(x): return 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9)
 import breaths                              # the sobs, sighs, laughs and breaths that HappyWan made with the face: laid where the list names them, named where it does not
 heard = list(laid)
 for o in breaths.cut_off(laid, {**{k: v["file"] for k, v in E.get("takes", {}).items()}, **E.get("voice_files", {})}, breaths.soft_ends(E)): print(breaths.warn_cut(o))
+for o in breaths.pressed(laid, {**{k: v["file"] for k, v in E.get("takes", {}).items()}, **E.get("voice_files", {})}): print(breaths.warn_pressed(o))      # a word's end, a breath or a zip that the cleaned voice no longer holds
 BREATH = breaths.lay(S, voice, heard)
 for c, a, b, at, lu in BREATH: print(f"breath {at:.2f} s: {c} {a:.2f}-{b:.2f}, {lu:+.0f} LU beside the words")
 for o in breaths.left_out(S, heard, {c for c in CL if CL[c].get("silent")} | set(E.get("takes", {})), E.get("voice_files", {})): print(breaths.warn(o))

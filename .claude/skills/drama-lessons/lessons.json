@@ -1,5 +1,5 @@
 {
- "next_id": 668,
+ "next_id": 669,
  "lessons": [
   {
    "id": 1,
@@ -17273,7 +17273,7 @@
    "stage": "qa",
    "rule": "The bed under a scene's voices is read in the speech band (1 to 4 kHz) in every review copy before the editor hears it, and lies there 52 dB or more under the speech: low-pass it (air_bed.py) and lay it lower until finish_wan.sh's line passes. A bed with voices in it (a party, a cafe, a reception) is never a stand-in at the level table's 22 to 25 dB: its murmur under a clean voice is heard as a voice that is not clean, not real and recorded from far away, and no check of the voice alone sees it.",
    "why": "The editor judges the voice by what lies under it too. A fault in the bed is heard as a fault of the voice, in every clip of every scene that shares the bed, and it comes back with each new scene until the bed is read by a check.",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 1,
    "ads": [
     "C20_OMA_DE"
@@ -17284,11 +17284,35 @@
      "date": "2026-12-29",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE 2026-12-29, editor after the reception scene (and after an echo in the bridal suite the day before): 'glas je nesprejemljiv spet... ni dovolj čist, realističen, posnet od daleč. To je vedno znova težava, popravi po studijskih standardih'. Measured: the voices alone were dry and clean (voice_studio.py floor -85 dB, no room tail; PQ 7.3 to 7.9), but the hotel's party murmur, laid 25 to 28 dB under as the stand-in bed of the hallway, the bridal suite and the reception, lay 35 dB under the speech at 1 to 4 kHz (the limit is -52), and the kitchen and office beds 42 to 48 under. finish_wan.sh never read that band and takes the rumble off a bed before levelling, which lifts the rest. After: every bed low-passed and laid at 31 to 38 under (-53 to -59 in the band, 57 review copies), the ad's 47 spoken clips moved from the chain clean to restore (PQ 7.56 -> 7.85, the studio takes 7.76). Waiting for the editor's ear on the result."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "",
+     "text": "editor: editor 2026-12-29, after the A/B file (30 s as sent the day before, then the same 30 s with the restored voices and the low-passed beds), the reception and the whole ad with the new sound, asked 'Je glas zdaj dovolj čist, da sprožim damski salon?': 'Sproži damski salon'"
     }
    ]
   },
   {
    "id": 666,
+   "stage": "edit",
+   "rule": "What a cleaned or restored voice took out of a clip is settled before anyone sees the scene: every LOST line of voice_restore.py and every WARN pressed of intercut.py or breaths.py is looked up in the spectrum and in the picture, then given back from HappyWan's own sound (a word's end or a breath with --raw, an object such as a zip with --keep) or named as staying out. A pilot that goes into the film as a finished clip stands in no list: check it by name, breaths.py <clip>.",
+   "why": "The cleaner takes whatever is not clear speech for noise: a zip, the breath after a line, a soft last consonant. The words check passes, because every word is still recognised, and a warning in a log nobody reads is no check.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-29, the editor on the whole ad: 'kaj tam okrog 3:20 je glas in efekti od wana original ali je kaksen vstavek?'. Looked up: the mirror shot had lost the zip of the dress (loud in the approved pilot, silent in nine versions of the film), the breath after 'That is not fair' (12 dB) and the end of 'fair' (11 dB); in other scenes the p of 'cup' (15 dB) and the n of 'done' (10 dB). voice_restore.py had printed LOST for two of the five. Given back from the raw clips, the rest of the mix unchanged."
+    }
+   ]
+  },
+  {
+   "id": 667,
    "stage": "edit",
    "rule": "A bed cut from the wordless gaps of a finished ad is read with sound_tags.py before it is called a room: such gaps often hold the ad's music. A new intro in front of that ad gets a music-free room made with air_bed.py (or the ad's own music as one continuous, evened stem), never a loop of a few seconds of it; and where the ad's background starts or stops on a cut, it fades over the half second that holds no speech.",
    "why": "A level and a spectrum cannot tell a murmur from quiet music, and a loop of a musical fragment is heard as music that repeats, however low it lies; the session cannot listen, the editor can.",
@@ -17307,7 +17331,7 @@
    ]
   },
   {
-   "id": 667,
+   "id": 668,
    "stage": "scenes",
    "rule": "A touch or a hand-over between two seated people is held against the set's distances before it is written: read the table's width and the seats from the set file, and take a seated arm as about 1 m from the far shoulder to the fingertips when the person leans in. Where the distance is longer, an object crosses the table (a glass, a napkin) and each person acts on her own side; a hand on a face belongs to people who sit side by side.",
    "why": "The script's stage direction says what happens, not whether it fits the room; the model draws a long arm to make it fit, and the viewer sees an arm that cannot be.",
