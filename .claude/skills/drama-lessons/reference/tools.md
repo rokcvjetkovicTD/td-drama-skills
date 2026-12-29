@@ -1030,6 +1030,10 @@ Rules live in SKILL.md, not here.
   to 8.2 against 6.2 to 7.9; with no guide take it prints 'no guide found' and leaves the tone as made, so a short quiet
   line can stay dark: measure its vowels against the speaker's other lines (voice_balance.py) and lift that span with
   one shelf when they lie 5 dB or more apart (`treble=g=5:f=3000:t=s:enable='between(t,a,b)'`).
+  intercut.py still needs each clip's Demucs stems (tmp/stems/htdemucs/<clip>_src) for the clip's own sound: a clip that only went
+  through voice_restore.py stops it with 'float - NoneType' in lufs(); run local_voice.py on it once for the stems. A caption step
+  that hears a whole track can miss one short unstressed word that the clip alone has ('some' in 'leave some cake'): hear the
+  track a second time with the caption rows as the prompt before calling the word missing.
 - Coverage: each clip holds ONE speaker's lines in the order of the scene, the partner silent or out of frame, plus a few
   seconds of listening; the scene is then cut from these clips. Second speakers inside a clip start 2 to 2.5 s late and
   the shot waits for them; with one speaker per clip the edit decides the rhythm. C20_GIFTTAG_EN dinner and hallway
