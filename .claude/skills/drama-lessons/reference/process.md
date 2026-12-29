@@ -234,6 +234,16 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   is what `fps=30` does to our clips). Then the intro is enlarged and conformed the same way and the body stays as it is. A body
   with real detail above 480p, or with 30 real frames a second, is the editor's decision before the export: generation stays
   at 480p.
+  That share says nothing about faces: on the cheeks, at the same face size, our close shots held 15 to 25 % less texture
+  than the body's own close-ups (three sizes of detail, the body 0.86/1.84/3.25 against ours 0.62/1.43/2.43), and the editor
+  saw it ('zakaj prizor deluje tako nerealistično?'). Measure the skin of a close shot against the body's own close-up before
+  saying the two will sit together.
+- The people of a finished ad whose original references cannot be had (C20_DUBAI_DE: an October ad by other creators, its
+  Drive folders hold finals only): look for the original references first (section 2); without them, every new shot of a
+  person starts from the ad's own frame of that person at the size the new shot needs, as an edit that names only what
+  changes (dress, place, light, a person in front). A sheet drawn from frames, a portrait from the sheet and a still from the
+  portrait are three re-drawings: the lead came out older, redder and smoother, and the editor called the scene unreal. Read
+  the ad's own close-ups for the light of a close shot (brightness, colour and contrast of the cheeks), not its wide shots.
 
 ## 6. Coverage and continuity
 - About 40 s of dialogue or more in a location: at least four setups besides inserts (the master, one close setup per

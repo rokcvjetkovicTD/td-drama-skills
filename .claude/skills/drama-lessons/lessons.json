@@ -1,5 +1,5 @@
 {
- "next_id": 671,
+ "next_id": 672,
  "lessons": [
   {
    "id": 1,
@@ -15486,9 +15486,10 @@
    "rule": "Before a pilot is shown, set the person beside frames of the approved scene the story comes from (same evening, same look), all cropped to the same face size with the neck and the shoulders in the crop, and compare the neck, the jaw and the light on the skin. Measuring the face alone passes a clip in which she looks heavier than an hour before.",
    "why": "The viewer compares her with the shot before; a look that jumps back spoils the story, and the pilot sets the look of every clip after it.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
-    "C20_GIFTTAG_EN"
+    "C20_GIFTTAG_EN",
+    "C20_DUBAI_DE"
    ],
    "created": "2026-12-24",
    "evidence": [
@@ -15506,6 +15507,11 @@
      "date": "2026-12-24",
      "ad": "",
      "text": "editor: Potrdi in posnemi (editor, 2026-12-24, after the pilot was shown beside the dinner frames)"
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-29: the comparison was made for the wide pilot against the live video's dinner frames, where the lead's face is 230 px of 1920; her close single was then held against the same wide frames and passed on colour. Beside the live video's own close-up of her (face 542 px) she was older, redder and flatter, and the editor asked why the scene looks unreal. The frames to hold a close shot against are the footage's close shots of that person, also from another scene."
     }
    ]
   },
@@ -17414,6 +17420,25 @@
      "date": "2026-12-29",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN v11 at 1:12.5: boom_clean right after 'Before the belly.', the only boom of the ad; editor 2026-12-29: 'odstrani zvočni efekt, ker nič ne doda'. v12: taken out of the finished mix with layer_out.py (free); the pause of 1.4 s keeps the swell and the family behind the door"
+    }
+   ]
+  },
+  {
+   "id": 671,
+   "stage": "reference",
+   "rule": "When the people of a finished ad are used again and its original references cannot be had, no person is re-drawn through a sheet: every new shot of a person starts from the ad's own frame of that person at the size the new shot needs, as an edit that names only what changes (the dress, the place behind her, a person in front, the light). Before the first clip the new still's face stands beside the ad's own close-up at the same size, and age, cheek colour, face contrast and skin texture are read off both; no word about tiredness, lids or lines goes into a still's or a sheet's prompt for a face that a reference already shows.",
+   "why": "Each re-drawing moves the face a little (a sheet from frames, a portrait from the sheet, a still from the portrait), and words for her state are drawn as age. A colour match to the wide shot does not see it: there her face is small.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-29: new intros for a live video from October whose Drive folders hold finals only. The Wife's close shots opened on a still made from a portrait made from a sheet made from frames, with 'a full, tired face', 'heavy lids' and 'fine lines under her eyes' in the prompts and a light line 'soft, even and dim' measured on the wide. Beside the live video's own close-up of her (frame 5101) she was about ten years older; cheeks L 34 to 39 against 46, hue 44 to 46 against 49 to 50, face contrast 43 to 53 against 58, skin texture about 25 percent lower at the same face size. Editor after three rounds on realism: 'zakaj prizor deluje tako nerealistično? V vseh dosedanjih dramah je bila izvedba precej bolj realistična. Je težava v referenčnem videu?' The shots that open on the live video's own frames (the wide, Sabine's close shot) had passed. The fix (a still edited from frame 5101, a test clip) is priced and not yet made."
     }
    ]
   }
