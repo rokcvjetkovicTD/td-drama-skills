@@ -65,7 +65,7 @@ stage card prints the rules of a stage with its reading list. Rule numbers are f
 takes the next free number and sits in its stage section. Sources in brackets: L = lesson (evidence in lessons.json),
 s = a step of the old SKILL.md, a file name = an old reference file (both in `reference/archive/`).
 
-### The job brief (every stage)
+### The job brief (stages 0 to 10)
 - **R51.** MUST (the editor's order, 2026-12-29): before any generation starts, brief the editor on what is actually under way and wait for the answer. The brief says what the job is (a whole drama from a script, new intros for a finished ad, a localisation, a fix, a test, anything else), what is made new and what is reused untouched, what the people and places come from (original sheets and pictures, sheets re-drawn from a video, frames of a finished video), which look stages of the lead are made (R7), how the clips are made and whose voices they carry, and every rule that will not run the usual way with its reason. It stands at the top of the first price of an ad and of every chat; every later price opens with its first line, and a change in any of its lines is briefed again before the next generation. The answered brief is kept in plan.json "job_brief" (process.md 10, The job brief; preflight.py and cc_comfy.py print WARN brief without it). [L694, L687]
 
 ### Script (stage 1)
