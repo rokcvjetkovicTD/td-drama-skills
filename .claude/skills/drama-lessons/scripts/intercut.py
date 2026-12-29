@@ -241,6 +241,7 @@ def cap_fit(rows, auto):
         worst, x = max(L)
         if worst > 1490: print(f"WARN caption  {x:.2f} s, shot {k + 1}: the caption covers the mouth even at the bottom of the 1:1 zone: lift the face (zoom and a minus dy)")
         elif not auto: print(f'WARN caption  {x:.2f} s, shot {k + 1}: the caption lies on the face: set "cap_y": {y} on that shot, or "cap_auto": true')
+NOCAP = NOCAP or head is None              # nobody speaks in this cut: no captions to burn
 if not NOCAP and not OLD: cap_fit(rows, E.get("cap_auto"))
 def cap_words(rows):
     """each row against the laid voice: a row that comes up before its words (whisper stretches a first word over the silence or the breath

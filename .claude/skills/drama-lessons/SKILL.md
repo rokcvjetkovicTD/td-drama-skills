@@ -178,7 +178,7 @@ subtitles show the script words, and a remix never takes the reference's people,
    (R39, process.md 9).
 7. **After every clip** (stage 7). First take the one-frame-a-second jumps out of a HappyWan raw clip (free, under a
    minute): `scripts/skip_smooth.py <raw> --sheet tmp/<clip_id>_skips.jpg`, look at the sheet and use `<raw>_smooth.mp4`
-   from there on (L577, tools.md "Small jumps inside a shot"). A HappyWan clip is finished with `scripts/finish_wan.sh <clip_id> <raw> <first>
+   from there on (L577, tools.md "Small jumps inside a shot"); a `WARN turn` of finish_wan.sh is taken out with `scripts/even_turn.py`. A HappyWan clip is finished with `scripts/finish_wan.sh <clip_id> <raw> <first>
    <last> full` (R45: the voice brought back to studio quality, the end beat kept, the scene's bed on the review copy). It
    runs the subtitles and the voice, 1:1 subtitle, 1:1 face and speech checks (R25), rates how good the voice sounds (a
    WARN voice is repaired before the editor hears it) and ends with `scene_check.py clip`: the length, the first

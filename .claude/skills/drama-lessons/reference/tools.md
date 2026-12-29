@@ -636,7 +636,10 @@ Rules live in SKILL.md, not here.
 - One shot or one caption changed in an approved film: `scripts/patch_film.py <film> <out> <first>-<last>:<new.mp4>` encodes only that shot and
   copies the rest bit for bit, the sound too, and proves it (25 s for 9 min in place of a full render; every hard cut of our films is a key
   frame). The labelled copy is patched the same way with the shot's labelled version. Change the shot's list as well, or the next full render
-  brings the old picture back (C20_GIFTTAG_EN v9, 2026-12-29: two repeated inserts and a caption on two chins).
+  brings the old picture back (C20_GIFTTAG_EN v9, 2026-12-29: two repeated inserts and a caption on two chins). `--sound <new.m4a>` lays the film's new sound
+  and lets a new shot be longer or shorter; the film's mix from before the limiter gets the same frames in the same place, and only short windows around the change
+  come from the scene's new mix, at the gain measured on its unchanged speech (v14: +12 frames, 213 of 12946 frames changed, no sample outside the windows).
+- A cut inside someone's getting up or sitting down: `scripts/people_check.py --moves <film.mp4>` names it (WARN move, about 35 s for 9 min; L530).
 - The whole ad from finished parts of intercut.py: join the pictures of the finished files, but build the sound from the parts' own tmp/<NAME>_mix.wav at
   the gain of their finished files (fit it by projection: the finished file runs 239 samples late, the limiter's look-ahead) and limit once, with
   `alimiter=…:latency=1`. Where one theme runs on over a join, fill the cutter's 20 ms fade with the theme itself, or the music dips there. A swell the
@@ -735,7 +738,10 @@ Rules live in SKILL.md, not here.
   that setup opens on a late, settled frame of it; (4) a shot with a line is ordered in reference mode with the line cut from the
   film's own voice layer as Audio 1; its in-point is where the loudness curve of the clip's own voice lies on the film's (match 0.99,
   lips right to the frame), so the sound stays; (5) one tone curve per shot (these clips came 2 levels too dark), captions burned from
-  the same .ass, patch_film.py; then the same frames into the clips of the edit list, and one full render to prove it.
+  the same .ass, patch_film.py; then the same frames into the clips of the edit list, and one full render to prove it; (6) he leaves
+  on screen too: the first version cut to the wide on the last word of the call, and its window was empty one frame after he had stood
+  there. The clip's own tail had it all (he pockets the phone and walks off, she lowers hers and looks up), so the shot runs on to one
+  frame before the next line; four calm frames left out (a double step no larger than the steps around it) made it fit.
 - bridge_fit.py <prev raw> <first_frame's number> <bridge> <next raw> <last_frame's number> <out> --frames 40 --bg <where only the
   place is seen>: fits a bridge between two takes of one moment filmed from two camera positions (C20_NEIGHBOUR_EN S07br, 2 s, first
   try, 21.10 credits, 1:51 of rough cut v6). The bridge met both pictures to 0.1 px and the camera went one way only, and still
@@ -789,6 +795,12 @@ Rules live in SKILL.md, not here.
   stills). `aligned <still> <reference> <out>` for a still that is an edit of the reference (the frame with a man made to stand, the camera tilted up):
   the reference is laid over it and the map is fitted on the half that still agrees. `regions <still> <reference> <out> skin=...:... wall=...:...`
   for a new angle: like areas in pairs (boxes in 480x854), matched from dark to light, one gentle colour matrix for all.
+- still_match.py regions and a box on the wrong thing (C20_OMA_DE, 2026-12-29): the 'cabinet' box of the reference frame lay on the
+  woman's hair, the fit pulled the whole still to red (hair a +6.7 -> +12.2, the cabinets from blue-grey to mauve), and the clip that
+  opened on it was generated before the matched still was looked at: 0.40 USD at risk. Since then the script writes `<out>.boxes.jpg`
+  (both pictures with their boxes) and prints WARN box when an area's a or b lies 6 or more from its partner's. LOOK at the boxes and at
+  the matched still before it opens a clip. The clip was saved free: `match_look.py fit <clip> <the RIGHT still> <cube>` and `apply`
+  lay its first frame on the still it should have opened on (hair back to L 24 a +6.8, cabinets a -1.2 b -2.9; the same at 6 s).
 - `scripts/match_look.py fit <clip> <the frame it opened on> <out.cube>`, then `apply`: the model's own shift against its opening frame, undone
   with a 3D LUT fitted on the clip's first frame (free, seconds). C20_DUBAI_DE I3W3_t3: after it the wife's face, her dress, the sky and the table
   read within one unit of the body's frames on L, a, b and saturation (before: face saturation 49 against 53.5, table b 20.4 against 24.5).
@@ -919,7 +931,8 @@ Rules live in SKILL.md, not here.
   the looped bed in the mix to the sample, takes it out and lays its air_bed.py version at the same loudness; everything else stays (2026-12-29, about 10 s).
 - Whether music covers a sniff, sigh or gasp (L654) is read above 2.5 kHz, not on the whole level: Emma's sniff in the street's swell is 3.5 dB
   under the music as a whole and 22 to 36 dB over it up there, because soft piano and strings hold almost nothing in that range.
-  Look at the face first: what is under another person's words, on closed lips or far away in a wide shot stays out.
+  Look at the face first: what lies on closed lips or far away in a wide shot stays out. What lies under another person's words is laid too: move that shot by
+  some frames in the list (the shot before it longer, the one after it later on the same clock) until the sound falls into the pause (L653, C20_GIFTTAG_EN 3:32).
 - The end of a voice range is set by its sound, not by the transcript: `WARN word cut` (intercut.py; `scripts/breaths.py <edl.json>` on any list) names a range
   that stops or starts inside a word and the second to put there. A weak last consonant gets its own range in "voices", split in the silence before it, with "db"
   (C20_GIFTTAG_EN 'Call me in 8 weeks': the ks +9 dB; about 8 to 14 dB under the vowel reads as finished).
@@ -1203,6 +1216,11 @@ Rules live in SKILL.md, not here.
     third faster than their neighbours and still read as a small pulse. `scripts/even_slide.py <raw> <out> --box <table and
     products, in pixels>` on the untouched raw clip instead: each double step is spread over 25 frames, at most 10 % faster
     (30 s for a 3 s clip; silent clips only). C20_NEIGHBOUR_EN S38a: 4.8 / 10.0 / 5.1 px became 5.1 / 5.3 / 5.4.
+  - A slow turn that moves in fours (2.5 / 4.8 / 2.2 / 0.0 px: every 4th frame stands still): it stutters six times a second, no
+    still shows it, and the picture as a whole looks calm. `scripts/even_turn.py --check <clip or film>` names it (WARN turn; 2 s a
+    clip, half a minute for 9 min of film; finish_wan.sh runs it on every raw clip), `scripts/even_turn.py <raw> <out>` spreads the
+    same way evenly over the same frames (30 s; silent shots only). C20_NEIGHBOUR_EN: 1 of 75 raw clips had it, a 3 s clip made
+    from a first frame in which only a head turns [L673].
   - How: the two frames at the jump (n-1, n) are made anew so the double step becomes three even ones. Their place comes
     from the optical flow times the share of the way, their texture from the nearest real frame; RIFE 4.25 lite (ONNX, MIT)
     only where the flow does not hold. RIFE alone is not enough: asked for 1/6 of the way it leaves movements under 6 px at
