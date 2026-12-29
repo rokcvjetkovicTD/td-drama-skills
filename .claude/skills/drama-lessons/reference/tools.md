@@ -894,6 +894,10 @@ Rules live in SKILL.md, not here.
 - Giving such a sound back in a mix that is finished: add (new voice minus old voice), only inside those spans, at the gain MEASURED on that clip's own words in the
   mix. A mono voice laid in stereo is 3 dB lower; with 0 dB assumed the zip came out 5 dB too loud. Then compare the two mixes before the AAC encoder: they may
   differ only in the spans (after it, codec noise near -45 dB is everywhere).
+- One effect out of a finished mix (the editor: "take that sound out", L670): `scripts/layer_out.py <edl.json> <second>` names the layers that sound there,
+  then `scripts/layer_out.py <edl.json> <layer number> <scene mix.wav> <film mix.wav> <start s> <out.wav>` subtracts exactly what intercut.py laid, at the gain the film
+  has it, and proves that no other sample moved (C20_GIFTTAG_EN v12: the boom at 1:12 out of 9 minutes, 69 dB down). It needs the mix from before the limiter: keep that .wav
+  of every rough cut. FAIL means the film was made from another version of the scene mix. Take the layer out of the list too.
 - A bed that hisses under a scene of a finished mix (R45) needs no new mix: `scripts/air_bed.py --swap <mix.wav> <old bed> <new bed> <from s> <to s> <out.wav>` finds
   the looped bed in the mix to the sample, takes it out and lays its air_bed.py version at the same loudness; everything else stays (2026-12-29, about 10 s).
 - Whether music covers a sniff, sigh or gasp (L654) is read above 2.5 kHz, not on the whole level: Emma's sniff in the street's swell is 3.5 dB

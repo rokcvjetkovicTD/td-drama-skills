@@ -1,5 +1,5 @@
 {
- "next_id": 670,
+ "next_id": 671,
  "lessons": [
   {
    "id": 1,
@@ -17376,6 +17376,25 @@
      "date": "2026-12-29",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN rough cut v10, 0:50.0-0:51.7 (S03cp under S03c; editor 2026-12-29: 'jasno se vidi iz njenega hrbta da se lice ne premika', 'ali je sploh potreben ta rez?'); the same at 0:06.6 (S01) and 1:27.9 (S04ap under S04b), 3 of 50 shots with another shot's words. v11, free: 0:51 and 1:28 run on in the speaker's own shot (5.8 and 5.6 s), 0:07 cropped 115 %"
+    }
+   ]
+  },
+  {
+   "id": 670,
+   "stage": "edit",
+   "rule": "A boom right after a hard line said in close-up adds nothing: the pause, the face that takes the hit and the music's swell of about 5 dB carry it. Play every beat once without its boom, and keep a boom only where something is missing without it: a threat or a reveal that the picture alone does not land.",
+   "why": "The editor heard it as an effect for its own sake; every laid sound must do a job that the picture, the voice and the music do not do already.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN v11 at 1:12.5: boom_clean right after 'Before the belly.', the only boom of the ad; editor 2026-12-29: 'odstrani zvočni efekt, ker nič ne doda'. v12: taken out of the finished mix with layer_out.py (free); the pause of 1.4 s keeps the swell and the family behind the door"
     }
    ]
   }

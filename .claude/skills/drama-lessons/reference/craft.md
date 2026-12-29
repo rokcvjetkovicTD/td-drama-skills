@@ -520,8 +520,9 @@ in full at its place in the story, right after the scene that leads to it, so th
 stayed for the hook gets the whole moment and its aftermath; in the edit list the hook and the replay are two entries
 of the same clip (editor, L159). Joins between clips follow R41 (process.md 7).
 
-Effects and music (R31, reference/benchmark.md): one or two booms in the whole ad, on the biggest threat or reveal
-(benchmark V4 01:00.4); a whoosh with a low hit only where the picture moves (a whip, a flash), the same every time;
+Effects and music (R31, reference/benchmark.md): at most one or two booms in the whole ad, on the biggest threat or reveal
+(benchmark V4 01:00.4), each kept only where the beat misses something without it: after a hard line said in close-up the
+pause, the face and the swell are enough (editor, L670); a whoosh with a low hit only where the picture moves (a whip, a flash), the same every time;
 nothing on hard cuts and dips; a drone only as the lead into a change of act; a sound-effect bed under the voices and
 foley on every insert and background action. Music from ElevenLabs Music is one continuous bed per act (the problem
 and the solution, as the script has them), about 20 dB under the voice and ducked only 1 to 3 dB, never out within the
