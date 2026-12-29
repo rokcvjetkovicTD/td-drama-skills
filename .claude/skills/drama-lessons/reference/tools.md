@@ -964,7 +964,7 @@ Rules live in SKILL.md, not here.
   camera was not measured and the editor saw it move in the finished intro. The voice checks of finish_wan.sh are skipped
   too: `voice_score.py --files <clip>=<voice file> ...` and `voice_tone.py <Speaker>_<clip>=<voice file>:<from>:<to> ...`
   on every finished voice before the cut is shown (on the same ad a hall scene went out unmeasured and the editor asked
-  why some voices were muffled: one clip at PQ 6.2, one line MUFFLED; L675). local_voice.py only cleans: it cannot bring
+  why some voices were muffled: one clip at PQ 6.2, one line MUFFLED; L676). local_voice.py only cleans: it cannot bring
   back highs the model did not make, and matched to a dark 2 to 3 s sample it took 3 to 4 dB more off one clip at 2.5
   and 5 kHz. `voice_restore.py <clips>` reads the same takes from plan.json, needs no ElevenLabs either, and gave PQ 7.4
   to 8.2 against 6.2 to 7.9; with no guide take it prints 'no guide found' and leaves the tone as made, so a short quiet
