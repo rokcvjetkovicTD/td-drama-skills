@@ -9,6 +9,8 @@ recorded" (editor 2026-12-24, C20_NEIGHBOUR_EN): in its rough cut v4 the street 
     python3 air_bed.py <file>                                            only reads the file
     python3 air_bed.py --check <review copy> <the clip with its voice alone, or - for a silent clip> [<bed file> <under>]
                                                                          what lies under the voice of a review copy, against the speech
+    python3 air_bed.py --swap <mix.wav> <old bed> <new bed> <from s> <to s> <out.wav>
+                                                                         takes a looped bed out of a finished mix and lays another at the same loudness
 Prints the bands against the whole and how loud the bed may lie before 1 to 4 kHz comes within 52 dB of the speech (R45).
 
 --check (finish_wan.sh runs it on every review copy since 2026-12-29): the review copy minus the clip's voice is the bed as it was laid;
@@ -24,6 +26,22 @@ import numpy as np
 from scipy.ndimage import uniform_filter1d
 from scipy.signal import butter, lfilter, sosfiltfilt
 SR = 48000; BANDS = ((60, 250), (250, 1000), (1000, 4000), (4000, 12000))
+
+def swap(mix, old, new, a, b, out):
+    """The bed under one part of a finished mix changed, all else to the sample as it was. intercut.py lays a bed as a loop from the part's first sample, so its gain is
+    the least squares of the mix against that loop at 2 to 9 kHz in the quietest half seconds (C20_GIFTTAG_EN, 2026-12-29, the dinner: 12 of them agreed within 0.2 dB;
+    its 1 to 4 kHz went from -42 to -52 dB beside the speech, the room's loudness stayed). Windows that disagree mean another file, another start or a bed that was treated."""
+    import soundfile as sf
+    rd = lambda f: sf.read(f, always_2d=True); A, sr = rd(mix); A = A.astype(float); i, j = int(round(float(a) * sr)), int(round(float(b) * sr)); n = j - i; D = A[i:j]; H = sr // 2; f = int(.02 * sr); w = [slice(k, k + H) for k in range(0, n - H, H)]
+    def loop(p):
+        x, r = rd(p)
+        if r != sr: raise SystemExit(f"{p}: {r} Hz, the mix {sr} Hz: resample the bed first")
+        x = x.astype(float); return np.vstack([np.broadcast_to(x, (len(x), A.shape[1])) if x.shape[1] == 1 else x] * (n // len(x) + 2))[:n]
+    O, N = loop(old), loop(new); q = butter(4, [2000, 9000], "band", fs=sr, output="sos"); d, k = sosfiltfilt(q, D, axis=0), sosfiltfilt(q, O, axis=0)
+    g = np.array([(d[s] * k[s]).sum() / (k[s] ** 2).sum() for s in w]); r = np.array([((d[s] - v * k[s]) ** 2).sum() / (d[s] ** 2).sum() for s, v in zip(w, g)]); best = np.argsort(r)[:12]; G = float(np.median(g[best])); sd = float(np.std(g[best]) / abs(G))
+    if G <= 0 or sd > .05: raise SystemExit(f"{old} is not in this part of the mix as a loop from {a} s (gains differ by {sd * 100:.0f} %): nothing written")
+    e = np.ones(n); e[:f] = np.linspace(0, 1, f); e[-f:] = np.linspace(1, 0, f); rms = lambda x: np.sqrt((x ** 2).mean()); K = G * rms(O) / rms(N); A[i:j] += (K * N - G * O) * e[:, None]; sf.write(out, A.astype(np.float32), sr)
+    h = butter(4, [1000, 4000], "band", fs=sr, output="sos"); print(f"{out}: {old} was laid at {20 * np.log10(G):+.2f} dB (12 windows within {sd * 100:.1f} %), now {new} as loud; its 1 to 4 kHz {20 * np.log10(rms(sosfiltfilt(h, N, axis=0)) * K / (rms(sosfiltfilt(h, O, axis=0)) * G)):+.0f} dB")
 
 def pcm(f):
     return np.frombuffer(subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", f, "-vn", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout, np.float32).astype(float)
@@ -64,6 +82,9 @@ if __name__ == "__main__":
     if sys.argv[1] == "--check":
         if len(sys.argv) < 4: sys.exit(__doc__)
         check(*sys.argv[2:6]); sys.exit(0)
+    if sys.argv[1] == "--swap":
+        if len(sys.argv) != 8: sys.exit(__doc__)
+        swap(*sys.argv[2:8]); sys.exit(0)
     x = pcm(sys.argv[1]); show(sys.argv[1], x)
     if len(sys.argv) > 2:
         import soundfile as sf

@@ -888,6 +888,8 @@ Rules live in SKILL.md, not here.
 - Giving such a sound back in a mix that is finished: add (new voice minus old voice), only inside those spans, at the gain MEASURED on that clip's own words in the
   mix. A mono voice laid in stereo is 3 dB lower; with 0 dB assumed the zip came out 5 dB too loud. Then compare the two mixes before the AAC encoder: they may
   differ only in the spans (after it, codec noise near -45 dB is everywhere).
+- A bed that hisses under a scene of a finished mix (R45) needs no new mix: `scripts/air_bed.py --swap <mix.wav> <old bed> <new bed> <from s> <to s> <out.wav>` finds
+  the looped bed in the mix to the sample, takes it out and lays its air_bed.py version at the same loudness; everything else stays (2026-12-29, about 10 s).
 - Whether music covers a sniff, sigh or gasp (L654) is read above 2.5 kHz, not on the whole level: Emma's sniff in the street's swell is 3.5 dB
   under the music as a whole and 22 to 36 dB over it up there, because soft piano and strings hold almost nothing in that range.
   Look at the face first: what is under another person's words, on closed lips or far away in a wide shot stays out.
