@@ -1,5 +1,5 @@
 {
- "next_id": 683,
+ "next_id": 684,
  "lessons": [
   {
    "id": 1,
@@ -17778,10 +17778,10 @@
   {
    "id": 679,
    "stage": "prompts",
-   "rule": "A silent close shot of a person from existing footage (a reaction, a tear, a look) is ordered in HappyWan's first-frame mode: the still as the clip's first frame, no reference images, no audio, a short prompt of what the person does and when. It opens on the still and holds its sharpness, its framing and its face to the last frame. Reference mode draws the scene anew from its references: softer, flatter, a little wider, with a face that drifts and with objects the prompt names. A spoken shot cannot take a first frame, so plan the scene so that the close shots that carry a face are silent and the lines play in the wider shots, as the footage itself does.",
+   "rule": "A shot of a person from existing footage is ordered in HappyWan's first-frame mode: a frame of the footage (or an edit of one) as the clip's first frame, no reference images, no reference audio, the prompt saying what the person does and says and when. It opens on that frame and holds its sharpness, its framing, its face and its light to the last frame; with sound on it speaks its line in the model's own voice. Reference mode draws the scene anew from its references: softer, flatter, a little wider, with a face that drifts and with objects the prompt names. A voice sample cannot go with a first frame, so each character's lines of a scene sit in one clip.",
    "why": "The still at 480p already looks like the footage; what loses the look is the mode, not the still, the prompt or the finishing.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_DUBAI_DE"
    ],
@@ -17791,7 +17791,15 @@
      "date": "2026-12-29",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE 2026-12-29: the same still (an edit of the live video's own close-up) made two clips. Reference mode (I1WR, 10 s): first frame 0.36 correlated with the still, face 23 percent of the frame height instead of 29, three candles drawn in from the light line, eye edges 16.6 raw and 22.1 after sharpening, fine skin 2.44 and 3.11 (the live video's close-ups 25 to 28 and 4.0 to 4.9); editor: 'Videz še ni pravi'; finishing that reached the numbers coarsened the skin. First-frame mode (I1Wt, 5 s, 0.25 USD, first take): correlation 0.999, face 28.8 to 29.4 percent throughout, eye edges 23.4 to 27.6, fine skin 3.9 to 4.2, face shape within 0.02 of the still, float 1.4 px, no added objects. She cried more openly than the prompt asked (brows knit, mouth open from 4 s). The editor's verdict on the first-frame clip is open."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE I1Sf, 2026-12-29 (7 s, 0.35 USD, first take): a spoken shot from frame 902 of the live video with sound on and no sample. First frame 0.999 correlated with the frame; her face, her earrings and the light stayed the live video's (the reference-mode clip of the same line had other earrings and a rounder face); eye edges 19.6 to 28.9 against 19.8 to 27.0 in the live video. Both sentences spoken with the lips, 0.6 to 0.8 s later than written; the voice the model's own (0.72 to her voice in the live video, 0.84 with her sample), 8.0 after restoring. Two double-step patterns (every 24 and every 20 frames) needed two passes of skip_smooth.py."
     }
+   ],
+   "history": [
+    "A silent close shot of a person from existing footage (a reaction, a tear, a look) is ordered in HappyWan's first-frame mode: the still as the clip's first frame, no reference images, no audio, a short prompt of what the person does and when. It opens on the still and holds its sharpness, its framing and its face to the last frame. Reference mode draws the scene anew from its references: softer, flatter, a little wider, with a face that drifts and with objects the prompt names. A spoken shot cannot take a first frame, so plan the scene so that the close shots that carry a face are silent and the lines play in the wider shots, as the footage itself does."
    ]
   },
   {
@@ -17853,6 +17861,25 @@
      "date": "2026-12-29",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-29: shown as a short free sample beside the final (Sarah's own unused close-up in place of the zip, the voice and the sound unchanged) and swapped after the editor's word 'Zamenjaj kader', before the upload."
+    }
+   ]
+  },
+  {
+   "id": 683,
+   "stage": "edit",
+   "rule": "The rooms of a rough cut are read on the cut itself before the editor hears it (roughcut.py prints hiss: and WARN hiss cut from the assembler's stems): an edit list's room level stands on another scale than the bed of a review copy, so a cut built from clean review copies can carry its rooms 4 to 10 dB louder at 1 to 4 kHz, most under the softly spoken lines. Set each place's room so that its softest entry stays 52 dB or more under the speech and the median sits where the accepted review copies had it; never copy plan.json's under into the edit list.",
+   "why": "The editor heard a voice that is not clean and recorded from far away twice on this ad, and both times the cause was the room under the voice, not the voice (L665). The per-clip check reads review copies; the cut lays its rooms again, on its own scale, and no check read them.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE rough cut v1, 2026-12-29: review copies -53 to -60 dB at 1 to 4 kHz; the first assembly with the plan's numbers -45 to -53 (13 of 74 entries over -52, the softest lines 10 dB up). With the party murmur at -43, the kitchen at -35, the office at -32 and the street at -42 every entry is at -52 or lower, median -59. Found by the new check before the cut went out."
     }
    ]
   }

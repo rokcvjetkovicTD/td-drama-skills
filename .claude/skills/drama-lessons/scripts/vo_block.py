@@ -67,6 +67,36 @@ for n in range(edl["first"], edl["last"] + 1):
                 return t0 if f <= f0 + 1e-6 else (t1 if f >= f1 - 1e-6 else t0 + (t1 - t0) * (f - f0) / (f1 - f0))
         return cum[-1][3]
     toks = lines[str(n)]["text"].split(); C = sum(len(t) for t in toks)
+    # Sentence by sentence (2026-12-29): the script's letters and the spoken letters differ where a number or a name is written out
+    # ("500.000" against "fünfhunderttausend", "2.0" against "Two Point Oh"), so a fraction of the whole line put the next sentence's caption
+    # into the sentence before it, and further off the longer the pause between them (C20_OMA_DE line 79: 1.6 s early). When both
+    # wordings have the same number of sentences, each caption is timed inside its own sentence.
+    def _sents(seq, key):
+        out, cur_ = [], []
+        for q in seq:
+            cur_.append(q)
+            if key(q)[-1:] in ".?!": out.append(cur_); cur_ = []
+        if cur_: out.append(cur_)
+        return out
+    ss, sw = _sents(toks, lambda t: t), _sents(lw, lambda w: w[0])
+    if len(ss) == len(sw) and len(ss) > 1:
+        edges, acc = [], 0
+        for g in ss: edges.append((acc, acc + sum(len(t) for t in g))); acc = edges[-1][1]
+        cums = []
+        for g in sw:
+            tot_, acc_, c_ = sum(len(w[0]) for w in g), 0, []
+            for w in g: c_.append((acc_ / tot_, (acc_ + len(w[0])) / tot_, w[1], w[2])); acc_ += len(w[0])
+            cums.append(c_)
+        def t_at(f, end=False):
+            pos_ = f * C
+            k = next((i for i, (e0, e1) in enumerate(edges) if pos_ < e1 - 1e-6 or (end and pos_ <= e1 + 1e-6)), len(edges) - 1)
+            if end and abs(pos_ - edges[k][0]) < 1e-6 and k: k -= 1
+            e0, e1 = edges[k]; q = min(1.0, max(0.0, (pos_ - e0) / (e1 - e0))); c_ = cums[k]
+            for f0, f1, t0, t1 in c_:
+                if q <= f1 + 1e-9:
+                    if end and abs(q - f0) < 1e-6 and c_.index((f0, f1, t0, t1)): return c_[c_.index((f0, f1, t0, t1)) - 1][3]
+                    return t0 if q <= f0 + 1e-6 else (t1 if q >= f1 - 1e-6 else t0 + (t1 - t0) * (q - f0) / (f1 - f0))
+            return c_[-1][3]
     chunks, chunk = [], []
     for t in toks:
         trial = chunk + [t]

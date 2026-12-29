@@ -17,7 +17,12 @@ Built on 7 Dec 2026 from the AI CC meeting of 4 Dec 2026 and the cost, source an
   1,000 credits per minute; a sound effect with a set duration 40 credits per second). The workspace counter is shared
   by the team and moves some minutes after a call: read it before and a few minutes after a batch and report the
   difference as an upper bound; never turn one reading into a new price (L427, L397).
-- German drama scripts: about 130 spoken words per minute (1,272 words in lines.json is about 9 to 10 min).
+- German drama scripts: about 130 spoken words per minute (1,272 words in lines.json is about 9 to 10 min). That is the speech
+  alone. A whole ad made with HappyWan runs longer: C20_OMA_DE (79 lines, 1,199 words, 68 clips, 2026-12-29) was 823 s as joined clips
+  (87 words per minute) and 691 s after the engagement cut (104 words per minute) against 553 s planned at 130. Pauses of 0.6 s or more
+  were 398 s of the joined clips; 109 trims at shot changes took 132 s, and 95 of the 218 pauses lay inside one shot, where only a
+  punch-in could cut them. Plan the runtime at about 105 words per minute and tell the editor the length of the joined clips as soon as
+  the last one is made.
 - A whole ad as it came out (C20_GIFTTAG_EN, 953 words, 8:59, 228 shots, photoreal, HappyWan 480p, 2026-12-29): 61.18 USD = 70 stills
   3.65, 78 clips 56.25, music 1.28. 43.65 of it stand in the film; 12.60 went into 15 clips that do not: 7.20 because the final after look
   stood at six weeks and was seen only when nine kitchen clips were made (L547: map the time markers at stage 1), 1.85 lip-sync, 1.05
