@@ -12,7 +12,8 @@ long enough to judge. How long is enough (C20_GIFTTAG_EN, 2026-12-29, pieces cut
 So a stretch under 1.2 s is only a hint: read the take, the raw clip and the finished voice of the same line; the same answer in all three is a finding
 ('And?', 'How many?': 0.97 to 1.00 American in all three, the reviewer heard it).
 Model: CommonAccent XLSR (MIT), English only, 1.26 GB from huggingface.co on the first run into ~/.cache/td_voice/accent, one fixed commit, weights only
-(no code of that repository is run). About 1 s a stretch. A meter does not replace an ear: name the stretches to the editor."""
+(no code of that repository is run). 1 to 8 s a stretch by its length: a film of 9 minutes (92 stretches) takes 6 minutes in two
+background processes. A meter does not replace an ear: name the stretches to the editor."""
 import os, subprocess, sys, warnings
 import numpy as np
 warnings.filterwarnings("ignore"); HOME = os.path.expanduser("~/.cache/td_voice/accent"); SR = 16000

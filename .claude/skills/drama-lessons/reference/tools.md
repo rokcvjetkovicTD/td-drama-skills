@@ -1278,7 +1278,7 @@ Rules live in SKILL.md, not here.
   Harmony changes: cosine distance of the chroma 2 s before and after each moment.
 
 ## Before a final goes out: accent_check.py, voice_even.py, room_gaps.py
-- `scripts/accent_check.py <file>[@from-to,...]` (English only, about 1 s a stretch, 1.26 GB on the first run) reads the American and the British share of a
+- `scripts/accent_check.py <file>[@from-to,...]` (English only, 1 to 8 s a stretch, a whole film in 6 minutes in the background, 1.26 GB on the first run) reads the American and the British share of a
   voice. HappyWan copies the accent of Audio 1; a British voice sample beside it does not correct it: C20_GIFTTAG_EN's 'And?', 'Because they sell out fast ...' and
   'How many?' read 0.97 to 1.00 American in the take, the raw clip and the finished voice, the two longer lines of the same clip and voice 0.90 to 0.95 British.
   The take had been checked for words, pitch and squeaks, never for its accent. Under 1.2 s one reading is chance (6 of 22 British pieces of 0.8 s read American): believe it only when
