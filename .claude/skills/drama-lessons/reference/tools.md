@@ -1247,6 +1247,25 @@ Rules live in SKILL.md, not here.
 - Key: chroma_cqt of the harmonic part per 5 s against the Krumhansl profiles; one key over a whole act means one cue.
   Harmony changes: cosine distance of the chroma 2 s before and after each moment.
 
+## Before a final goes out: accent_check.py, voice_even.py, room_gaps.py
+- `scripts/accent_check.py <file>[@from-to,...]` (English only, about 1 s a stretch, 1.26 GB on the first run) reads the American and the British share of a
+  voice. HappyWan copies the accent of Audio 1; a British voice sample beside it does not correct it: C20_GIFTTAG_EN's 'And?', 'Because they sell out fast ...' and
+  'How many?' read 0.97 to 1.00 American in the take, the raw clip and the finished voice, the two longer lines of the same clip and voice 0.90 to 0.95 British.
+  The take had been checked for words, pitch and squeaks, never for its accent. Under 1.2 s one reading is chance (6 of 22 British pieces of 0.8 s read American): believe it only when
+  take, raw clip and finished voice agree. By eye on a wide-band spectrogram: the vowel of 'fast' has its two lowest bands near 800 and 1400 Hz in a southern British mouth, near 1000 to 1200 and
+  1750 to 2100 Hz in an American one.
+- A silent track reads as some accent too: a first reading said the whole mirror monologue was American, because the voices file was empty in that scene. The script now stops on silence; for any other
+  measure on a layer, print its level at that place first.
+- `scripts/voice_even.py` (17 s for 9 minutes) is the free counterpart of what an outside cleaner did to a rejected final (L401): there 4 to 8 kHz came down by 3.5 dB, 8 to 12 kHz by 6.9 and nothing under
+  2 kHz by more than 1. It needs the voices layer of the whole film (stems of the recipe) and the phrases with their speakers. Loudness of a line is read on 180 to 3500 Hz: a breath in a line
+  once made it lift the line by 4.7 dB. After it: words before and after by the same recogniser (differences come from its windows: hear a doubtful place again in a 6 s window), lag 0, no new clicks.
+- `scripts/room_gaps.py` lists the pauses of every place that hold only voice and music. Clips whose own sound was turned off for its hiss (own_db -60 in an intercut.py list) are the first suspects:
+  cleaned with dehiss.py their few real sounds come back alone (the drawer, five steps towards the present, the fingers on the cup). One source of the story carries several places: the same
+  family round the table, behind the door of the corridor (low-pass 850 Hz) and next door to the kitchen (750 Hz), silent where a line is intimate.
+- Two voices rated under equal conditions: a voice taken out of a finished mix (demucs) loses about 0.6 of PQ, so a reference drama's stem is compared with a stem of our own mix, never with our
+  clean layer (C20_GIFTTAG_EN: ours 6.9, the reference 7.0; our clean layer 7.5).
+- A file named 'family' can be a ping and a knock: read a bed with sound_tags.py before it plays somebody's party.
+
 ## Outside cleaning (Auphonic): layers out and back
 - Hand-over MP3s decode to exactly the video's sample count (frames / 24 x 48000 at 48 kHz): the whole mix, and voices,
   effects and music as three layers on the mix's own scale and timing [L396]

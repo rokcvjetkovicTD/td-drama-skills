@@ -1,5 +1,5 @@
 {
- "next_id": 686,
+ "next_id": 690,
  "lessons": [
   {
    "id": 1,
@@ -10602,12 +10602,13 @@
   {
    "id": 401,
    "stage": "qa",
-   "rule": "The approver can reject a finished drama for its voices alone, although every clip passed our checks (speech, pitch, nothing between the words): the first final was sent back as a technical defect, 'audio very bad', and was approved after the editor ran the voices layer through Auphonic (auphonic.com) and nothing else changed. Before a final goes to approval, compare the voices layer's balance on the words: energy at 8 to 12 kHz against 500 to 1000 Hz. Ours sat at -9 dB (bright, hissy on the consonants); the approved one at about -16 dB. If it is brighter than about -14 dB, say so to the editor and offer the stems before uploading; the cleaner itself is the editor's call (see the lesson on proposing Auphonic). The Auphonic settings used are not known.",
+   "rule": "A reviewer can send a finished drama back for its voices alone, although every clip passed our checks. Before a final goes out run voice_even.py on the voices layer of the whole cut: 8 to 12 kHz against 0.5 to 1 kHz at -19 dB or lower in the middle and no line over -14 dB; even it out, let the editor hear the same places before and after, and when the voice still does not please, propose Auphonic on the voices layer (R45).",
    "why": "Two days of clips were approved one by one on a phone-size review and the fault was only named at approval; the check that would have caught it is a single measurement.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_NAN_EN"
+    "C20_NAN_EN",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-17",
    "evidence": [
@@ -10615,10 +10616,16 @@
      "date": "2026-12-17",
      "ad": "C20_NAN_EN",
      "text": "C20_NAN_EN: video 7 rejected ('I1: Technical defect: ... voice cleaner ker je audio ful slab'), video 10 approved (editor: 'odobreno!'). Editor's cleaned voices against ours, on the words: 4-8 kHz -3.5 dB, 8-12 kHz -6.9 dB, 12-16 kHz -8.1 dB, below 2 kHz within 1 dB; between the words -121 dB against -81 dB; the family's murmurs and laughter in the Christmas scenes gone (speech-frame level there -19 dB); timing identical (lag 0, correlation 0.92 to 0.97). The reading that the highs were the fault is mine, from these numbers."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-29: sent back again for speech ('relatively weak speech') with 39 of 128 lines over -14 dB at 8 to 12 kHz (Sarah 24, Narrator 13), median -17.5, reference drama -26.3 with none; the check of this lesson had not been run before the upload. Now a script: voice_even.py."
     }
    ],
    "history": [
-    "The approver can reject a finished drama for its voices alone, although every clip passed our checks (speech, pitch, nothing between the words): the first final was sent back as a technical defect, 'audio very bad', and was approved after the editor ran the voices layer through a voice cleaner and nothing else changed. Before a final goes to approval, compare the voices layer's balance on the words: energy at 8 to 12 kHz against 500 to 1000 Hz. Ours sat at -9 dB (bright, hissy on the consonants); the approved one at about -16 dB. If it is brighter than about -14 dB, say so to the editor and offer the stems before uploading. Which cleaner the editor used and its settings are not known yet: ask and add them here."
+    "The approver can reject a finished drama for its voices alone, although every clip passed our checks (speech, pitch, nothing between the words): the first final was sent back as a technical defect, 'audio very bad', and was approved after the editor ran the voices layer through a voice cleaner and nothing else changed. Before a final goes to approval, compare the voices layer's balance on the words: energy at 8 to 12 kHz against 500 to 1000 Hz. Ours sat at -9 dB (bright, hissy on the consonants); the approved one at about -16 dB. If it is brighter than about -14 dB, say so to the editor and offer the stems before uploading. Which cleaner the editor used and its settings are not known yet: ask and add them here.",
+    "The approver can reject a finished drama for its voices alone, although every clip passed our checks (speech, pitch, nothing between the words): the first final was sent back as a technical defect, 'audio very bad', and was approved after the editor ran the voices layer through Auphonic (auphonic.com) and nothing else changed. Before a final goes to approval, compare the voices layer's balance on the words: energy at 8 to 12 kHz against 500 to 1000 Hz. Ours sat at -9 dB (bright, hissy on the consonants); the approved one at about -16 dB. If it is brighter than about -14 dB, say so to the editor and offer the stems before uploading; the cleaner itself is the editor's call (see the lesson on proposing Auphonic). The Auphonic settings used are not known."
    ]
   },
   {
@@ -17935,6 +17942,85 @@
      "date": "2026-12-29",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN (2026-12-29): still_L03_W_ground_t1, 0.05 USD, right in the first take: James from head to boots on the snow, the ladder beside him taller than he is; both close shots made from it (0.45 USD) right in the first take too. The editor saw the collage first and answered 'Naroči popravek'."
+    }
+   ]
+  },
+  {
+   "id": 686,
+   "stage": "voices",
+   "rule": "Check the accent of every voice before its clip is paid for and again on the finished cut (accent_check.py, English ads): HappyWan copies the accent of the guide take, and a British voice sample in the same job does not correct it.",
+   "why": "A reviewer sent a finished film back for three lines of one British character that sound American; words, pitch, squeaks and lip sync had all passed.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-29: 'And?', 'Because they sell out fast, and you don't want to run out.', 'How many?' read 0.97 to 1.00 American in the take, the raw clip and the finished voice; the other two lines of the same clip and voice 0.90 to 0.95 British; reviewer named the three lines by ear."
+    }
+   ]
+  },
+  {
+   "id": 687,
+   "stage": "dialogue",
+   "rule": "Record the lines of one speaker for a scene in one ElevenLabs request and cut them apart: a short line (one to twelve words) sent alone can come back in another accent than the cast voice.",
+   "why": "Each of the three lines with the wrong accent had been its own request; the long lines of the same voice, recorded the same day, are British.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-29: takes N053 (1 word), N059 (2 words) and N057 (12 words) alone: American 1.00; N055 (10 words in three sentences) British 1.00. The remedy itself is not tried yet."
+    }
+   ],
+   "history": [
+    "Never record a line of one to three words alone in ElevenLabs: put it into one request with a longer line of the same speaker and cut it out, or its accent drifts from the cast voice."
+   ]
+  },
+  {
+   "id": 688,
+   "stage": "edit",
+   "rule": "Before a final goes out, read every place for a room a phone can play (room_gaps.py): a place where more than half of the pauses hold only voice and music gets HappyWan's own cleaned sounds first, then one source the story has there; a low hum does not count.",
+   "why": "The film was sent back with 'more attention to sound design'; every clip had passed its own bed check, but a low-passed hum is silence on a phone, and one list had turned the clips' own sounds off for their hiss.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-29: empty pauses in the kitchen explanation 82 %, dinner 70 %, call 59 %, evening kitchen 55 %; after the family next door, spring birds and the clips' own steps, drawer and cup 15, 54 (meant silence), 35 and 47 %."
+    }
+   ]
+  },
+  {
+   "id": 689,
+   "stage": "qa",
+   "rule": "Judge the level of one action K-weighted over 125 ms against the speech (room_gaps.py --events), never by a percentile of its shot or by 10 ms blocks.",
+   "why": "A percentile over the shot said the actions of the ending lay 22 to 37 dB under the narrator; raised by 5 to 10 dB they would have stood 4 dB under him.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-29: 'tag into the box' -46 dBFS by percentile, 13 dB under the speech by the ear's measure; after the first raise 4 dB under; the raise was taken back to 0 to 4 dB."
     }
    ]
   }
