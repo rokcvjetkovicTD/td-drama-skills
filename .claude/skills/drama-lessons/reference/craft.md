@@ -241,7 +241,7 @@ Wording in the prompt (one move per shot, written as a timed event):
   cut, so every cut lands on a settled frame.
 - Write the camera's move and the person's movement in separate sentences.
 - A row that shows only things (the product, gifts, a room) is never written as held: it comes back as a photo, also with
-  steam in it (the editor: "a static picture instead of an insert", L686). Give it a hand that does something, or a slow
+  steam in it (the editor: "a static picture instead of an insert", L693). Give it a hand that does something, or a slow
   push-in or slide; shot_spec.py, preflight.py and repeat_check.py (STILL) name the ones that hold.
 - A held row with a person is written as "one held shot, the camera locked off and perfectly still from the first to the last
   frame" (why: models.md 3, L263). Never cut back to a moving setup of the same person after

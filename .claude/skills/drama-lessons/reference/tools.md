@@ -141,7 +141,7 @@ Rules live in SKILL.md, not here.
   the same rate. C20 B14_p2: 6 s out + 3 s in = 94.95 credits, about 0.45 USD. cc_comfy's estimate counts only the output
   ($0.30-0.32), so add the input seconds yourself in the price table. Keep the reference to the 2-3 s the motion needs.
 - A held insert on HappyWan (with a hand or a person in it; of things only it comes back as a photo, and small print smears at 480p: a free
-  move over the still is better, still_move.py, L686): a body with media [{"type": "first_frame", "url": "@file:tmp/<frame>.png"}, {"type": "last_frame",
+  move over the still is better, still_move.py, L693): a body with media [{"type": "first_frame", "url": "@file:tmp/<frame>.png"}, {"type": "last_frame",
   the same file}], parameters 480P, 9:16, duration 2, audio false, no reference_task_type (auto) and no reference_* media;
   cc_comfy.py sends it, 21.1 credits. With both ends on one frame the state of that frame holds and the shot sways a
   little (C20_DANCE_EN S01d_t4, 2026-12-28: a gap between two hands that three text takes had closed, L618). The frame is
@@ -709,7 +709,7 @@ Rules live in SKILL.md, not here.
   `WARN fold` names edges that bent. C20_GIFTTAG_EN (2026-12-28): 8 of the ending's 31 shots (18 of 69 s) and two memory inserts of the kitchen
   that had shown act 2's footage again, instead of about 1.10 USD of silent clips; the editor's verdict is still open.
   - Several things that must all stay whole in the frame: a small push-in and `--orbit` (the wall behind slides, the things stay). A big thing right
-    in front of others (a cup before a box) needs a wide guard round its edge, or its rim doubles: C20_NEIGHBOUR_EN's three gifts (8:30, L686) with
+    in front of others (a cup before a box) needs a wide guard round its edge, or its rim doubles: C20_NEIGHBOUR_EN's three gifts (8:30, L693) with
     `--from 718,1338,1370 --to 702,1434,1256 --orbit -80 --edge 65,16`; the default edge with an orbit of 120 doubled the rim. Look at the first and the last frame.
   - A frozen wisp of steam gives the photo away: take it out of the still first (R13; a grey opening as wide as three wisps, inside a soft mask),
     keep the depth file under the new name.
@@ -876,7 +876,7 @@ Rules live in SKILL.md, not here.
 - repeat_check.py on a film cut with assemble_sync.py: give it the edit list (`--lists edl_final.json`, from the ad folder; since 2026-12-29).
   Then every REPEAT says whether it is the same footage or one person who keeps still, and the last line counts the shots that share source
   frames. C20_NEIGHBOUR_EN v17: five repeats, all people standing or listening, no source frame used twice.
-- STILL (since 2026-12-29) names every place where for 1.2 s or more nothing moves and the camera neither: an insert that reads as a photo (L686).
+- STILL (since 2026-12-29) names every place where for 1.2 s or more nothing moves and the camera neither: an insert that reads as a photo (L693).
   A REPEAT inside one shot of things ("someone keeps still") was the same fault, seen five cuts earlier and passed: read both lines together.
 
 ## speech_look.py: is the word missing, dragged or late?
