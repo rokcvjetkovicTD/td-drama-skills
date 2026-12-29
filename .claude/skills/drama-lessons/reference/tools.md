@@ -140,7 +140,8 @@ Rules live in SKILL.md, not here.
 - HappyWan extend (reference_task_type extend, video only, L520) bills the reference video's seconds as well, at about
   the same rate. C20 B14_p2: 6 s out + 3 s in = 94.95 credits, about 0.45 USD. cc_comfy's estimate counts only the output
   ($0.30-0.32), so add the input seconds yourself in the price table. Keep the reference to the 2-3 s the motion needs.
-- A held insert on HappyWan: a body with media [{"type": "first_frame", "url": "@file:tmp/<frame>.png"}, {"type": "last_frame",
+- A held insert on HappyWan (with a hand or a person in it; of things only it comes back as a photo, and small print smears at 480p: a free
+  move over the still is better, still_move.py, L686): a body with media [{"type": "first_frame", "url": "@file:tmp/<frame>.png"}, {"type": "last_frame",
   the same file}], parameters 480P, 9:16, duration 2, audio false, no reference_task_type (auto) and no reference_* media;
   cc_comfy.py sends it, 21.1 credits. With both ends on one frame the state of that frame holds and the shot sways a
   little (C20_DANCE_EN S01d_t4, 2026-12-28: a gap between two hands that three text takes had closed, L618). The frame is
@@ -682,6 +683,15 @@ Rules live in SKILL.md, not here.
   20 s a shot. For objects, rooms, streets and the product; never for a face or hands. Look at the still at full size first, and at the last frame;
   `WARN fold` names edges that bent. C20_GIFTTAG_EN (2026-12-28): 8 of the ending's 31 shots (18 of 69 s) and two memory inserts of the kitchen
   that had shown act 2's footage again, instead of about 1.10 USD of silent clips; the editor's verdict is still open.
+  - Several things that must all stay whole in the frame: a small push-in and `--orbit` (the wall behind slides, the things stay). A big thing right
+    in front of others (a cup before a box) needs a wide guard round its edge, or its rim doubles: C20_NEIGHBOUR_EN's three gifts (8:30, L686) with
+    `--from 718,1338,1370 --to 702,1434,1256 --orbit -80 --edge 65,16`; the default edge with an orbit of 120 doubled the rim. Look at the first and the last frame.
+  - A frozen wisp of steam gives the photo away: take it out of the still first (R13; a grey opening as wide as three wisps, inside a soft mask),
+    keep the depth file under the new name.
+  - The film's light: put the still into the clip's framing, read one curve per channel (B, G, R) against the clip's graded frame, blur 0.4 px to its
+    sharpness; the mean difference went from 11 to 2.5 levels.
+  - A paid clip whose camera stood still is a source too: `still_move.py clip.mp4 out.mp4 --start <frame> --frames n --from 240,427,478 --to 236,426,430
+    --far .85 --edge 15,6` (480 px: at most 115 percent). No orbit in front of a window: it bent the ladder behind the pouch.
 - A clock's ticking on the beat of the music, made free: scripts/examples/mk_tick_example.py (C20_GIFTTAG_EN ending, 2026-12-28).
 - Never paint an effect on a person: no glow, highlight, tint or drawn overlay on a face or body to show water under
   the skin or any other mechanism. The editor rejected the light-blue glow cut-ins this file once described (C20,
@@ -841,6 +851,8 @@ Rules live in SKILL.md, not here.
 - repeat_check.py on a film cut with assemble_sync.py: give it the edit list (`--lists edl_final.json`, from the ad folder; since 2026-12-29).
   Then every REPEAT says whether it is the same footage or one person who keeps still, and the last line counts the shots that share source
   frames. C20_NEIGHBOUR_EN v17: five repeats, all people standing or listening, no source frame used twice.
+- STILL (since 2026-12-29) names every place where for 1.2 s or more nothing moves and the camera neither: an insert that reads as a photo (L686).
+  A REPEAT inside one shot of things ("someone keeps still") was the same fault, seen five cuts earlier and passed: read both lines together.
 
 ## speech_look.py: is the word missing, dragged or late?
 - Word times cannot tell. Whisper stretches the first word of a line back over the silence or breath before it: finish_wan.sh
@@ -848,6 +860,14 @@ Rules live in SKILL.md, not here.
   swallowed word as if it had been said. `speech_look.py <clip>` prints the voiced stretches of the clip beside its guide
   lines; `speech_look.py out.png raw/x.mp4:0.4:2.2:"raw" takes/y.wav:0:1.5:"take"` shows both as spectrograms. Eight warnings of
   C20_NEIGHBOUR_EN's 13 Christmas clips came down to one real fault this way (S32's swallowed "I'm").
+
+## said_twice.py: a word the model said twice
+- `said_twice.py <raw clip | voice.wav | the film's voice layer>`: WARN twice with the second, the distance and the words there. 5 s a clip, 7 s for
+  9 minutes without a hit. finish_wan.sh runs it on every raw clip; run it once more on the voice layer of the final (assemble_sync.py with
+  ASM_STEMS=<prefix> writes <prefix>_dia.wav). The recognizer hides such a word: it writes it once, with a low probability [L516]
+- The repair in a J-cut (C20_NEIGHBOUR_EN 7:11, free): the first copy out, the off-screen words before it later by the same time, the gap filled with
+  the scene's own air, the lips untouched; then the cut to the speaker and the caption move with the words [L486]
+- patch_sound.py puts the repaired stretch into the finished film's sound packet by packet, everything else stays bit for bit; then patch_film.py --sound.
 
 ## match_look.py: a clip back on the colours of the frame it opened on, and BT.709
 - match_look.py on a clip that does not open on its still pixel for pixel (2026-12-29, C20_DUBAI_DE I1WR: HappyWan widened the frame): `fit` prints
