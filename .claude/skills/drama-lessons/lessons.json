@@ -17385,7 +17385,7 @@
    "rule": "A boom right after a hard line said in close-up adds nothing: the pause, the face that takes the hit and the music's swell of about 5 dB carry it. Play every beat once without its boom, and keep a boom only where something is missing without it: a threat or a reveal that the picture alone does not land.",
    "why": "The editor heard it as an effect for its own sake; every laid sound must do a job that the picture, the voice and the music do not do already.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -17395,6 +17395,11 @@
      "date": "2026-12-29",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN v11 at 1:12.5: boom_clean right after 'Before the belly.', the only boom of the ad; editor 2026-12-29: 'odstrani zvočni efekt, ker nič ne doda'. v12: taken out of the finished mix with layer_out.py (free); the pause of 1.4 s keeps the swell and the family behind the door"
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN v12 at 1:39.9: a low hit (impact_low_phone) on a plain hard cut from the evening hallway to the kitchen, against R31 (nothing on hard cuts); editor 2026-12-29, the second time in a row: 'tudi pri 1:40 odstrani zvočni efekt, ker nič ne doda'. v13: out, the cut stands on the cupboards she really opens; the two hits left sit on the white flashes (1:19, 2:39). When one effect is taken out, go through all others of the ad at once with the same question"
     }
    ]
   }
