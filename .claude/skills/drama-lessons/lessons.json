@@ -1,5 +1,5 @@
 {
- "next_id": 686,
+ "next_id": 687,
  "lessons": [
   {
    "id": 1,
@@ -17935,6 +17935,25 @@
      "date": "2026-12-29",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN (2026-12-29): still_L03_W_ground_t1, 0.05 USD, right in the first take: James from head to boots on the snow, the ladder beside him taller than he is; both close shots made from it (0.45 USD) right in the first take too. The editor saw the collage first and answered 'Naroči popravek'."
+    }
+   ]
+  },
+  {
+   "id": 686,
+   "stage": "workflow",
+   "rule": "A departure from the usual way of making a drama is told to the editor at the moment it happens, in one line that names the rule and the reason (a look stage not made, sheets re-drawn because the originals are missing, a clip recipe swapped for a test), and stays in every report until the editor has answered it. A job on a finished ad opens with the list of what cannot run the usual way.",
+   "why": "The editor found the departures himself, one question at a time, and asked whether the protocol is followed at all. Each departure had a reason and a yes to its price, but none had been named to him as a departure from the rulebook.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE, 2026-12-29: three new intros for a live October ad without original references. Only the before look of the lead was made (R7 asks for before, mid and after), the sheets were re-drawn from crops of the master, and from the 29th the clips started from frames of the live video with no sheet. The editor asked 'Kakšna sta mid in after?' and then 'kako potem delaš? a se ne držiš protokola izdelave dram kot jih imamo v skillih?'"
     }
    ]
   }

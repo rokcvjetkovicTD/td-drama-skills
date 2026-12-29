@@ -1441,6 +1441,12 @@ The order that worked for a 9 minute film of 228 shots (C20_GIFTTAG_EN, 2026-12-
   before calling it a fail; the recogniser can skip a clip's opening segment.
 
 ## Cloud session and packages
+- A cloud chat's ad folder lives only in that chat's container (it is git-ignored; C20_DUBAI_DE: 2.7 GB, 1.8 GB of it
+  tmp/). A new chat starts with the repo alone: no plan.json, no progress.json, no cuts, none of the scripts in tmp/.
+  'Continue in a new chat' (SKILL.md, Keep the chat light) therefore needs the folder moved first, and the editor is told
+  so with the proposal. Until then stay in the chat and print the stage card after every context summary, before the
+  next command of the ad (C20_DUBAI_DE: it was printed two clips late, and a new chat was offered twice as if the folder
+  travelled).
 - finish_clip.sh stops on 'libEGL.so.1: cannot open shared object file' (mediapipe's face check) in a Linux session:
   apt-get install -y libegl1 libgles2 libgl1; scripts/setup.sh does it [L231]
 - take_pitch.py and voice_continuity.py need librosa (scripts/setup.sh installs it); without it the pitch check is
