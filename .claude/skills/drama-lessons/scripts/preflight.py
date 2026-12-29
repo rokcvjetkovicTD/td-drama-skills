@@ -44,6 +44,7 @@ Checks, each from a failure we already paid for:
            with 'a third of the way down' / 'the top fifth': the eyes come back on the top line of the 1:1 crop (L592)
   voice    a guide line whose voice breaks twice within 0.35 s (take_breaks.py): the model copies the skip; single places
            are printed as LISTEN, for the message in which the editor gets the guide audio
+  brief    plan.json "job_brief" with the editor's answer: what is under way is said before anything is generated (R51)
 Prints WARN lines with the fix; 'PREFLIGHT OK' when nothing is found. Fix every WARN or say why it stays."""
 import glob, json, os, re, sys
 
@@ -429,6 +430,12 @@ for a, b, t in rows:
     if row_intent(t): n_moves += 1
 if rows and n_moves >= 2 and n_moves > len(rows) / 3:
     W("intent", f"{n_moves} of {len(rows)} rows move or pull focus; most rows hold, a move only where it adds meaning to the beat (R44, craft.md section 3)")
+for a, b, t in rows:                                                                    # an insert of things only, held: it comes back as a photo (C20_NEIGHBOUR_EN S25 5:42, S38d 8:30)
+    m = re.search(r"\bSETUP ([A-Z])\b", t); line = re.search(rf"^SETUP {m.group(1)}: (.*)$", P, re.M) if m else None
+    if line and re.match(r"(an? )?insert\b", line.group(1), re.I) and not row_intent(t) and not row_intent(line.group(1)) and b - a >= 1.2:
+        q = re.sub(r"no (hands?|people|person)[^.;,]*", "", re.sub(r'"[^"]*"', "", t), flags=re.I)
+        if not re.search(r"\bhands?\b|finger|\bheld\b|walk|pour|lift|stir|\beyes?\b|mouth|\bface\b|chin|\b(?:takes?|sets?|lays?|puts?|opens?|slides?|turns?|falls?|drops?|rises?)\b", q, re.I):
+            W("intent", f"row {a:05.2f}: SETUP {m.group(1)} shows only things and the camera is locked off: it comes back as a photo ('a static picture instead of an insert'). Write a slow push-in or slide for it, or a hand that does something (craft.md section 3)")
 for h in hits_here:
     if int(h) not in lt: continue
     st_, en_ = lt[int(h)]
@@ -561,6 +568,12 @@ if cid == next((c["id"] for l_ in plan["locations"] for c in l_.get("clips", [])
         W("look", f"plan.json \"look\" has no {', '.join(miss)}: write the thesis, three to five rules and the one break before the pilot (R46, craft.md 9)")
     elif not 3 <= len(lk["rules"]) <= 5:
         W("look", f"plan.json \"look\" has {len(lk['rules'])} rule(s); three to five, each from one lever of craft.md 9")
+
+# ---- the job brief (R51): the editor knows what is under way before anything is generated ----
+jb = plan.get("job_brief") or {}
+if not (jb.get("job") and jb.get("answered")):
+    W("brief", "plan.json \"job_brief\" " + ("has no answer yet" if jb.get("job") else "is missing") + ": before this generation brief the editor on what is under way (the job, what is new, what is reused, "
+      "the references, the look stages, the clip recipe, every departure with its reason) and write the answer to \"answered\" (R51, process.md 10, The job brief)")
 
 # ---- tone: the model keeps the tone of the guide take, so a dark take gives a muffled clip (C20_GIFTTAG_EN L05f) ----
 try:

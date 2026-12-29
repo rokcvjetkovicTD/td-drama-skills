@@ -260,6 +260,10 @@ def main():
             if body.get("size"):      # a still
                 print(f"{j['clip']:<22} {j['model']:<30} {body['size']}  refs {len(images(body))} img  ${pr[0]:.3f}" + (f" to ${pr[1]:.3f}" if pr[1] - pr[0] > 1e-6 else "")); continue
         print(f"{j['clip']:<12} {j['model']:<42} {res} {dur} s  refs {img} img + {audio} audio  sound {'on' if snd else 'off'}  ${pr[0]:.2f}-${pr[1]:.2f}")
+    try: jb = json.load(open("plan.json", encoding="utf-8")).get("job_brief") or {}      # a drama ad's folder: the job brief of R51
+    except (OSError, ValueError): jb = None
+    if jb is not None and not (jb.get("job") and jb.get("answered")):
+        print("WARN brief  plan.json \"job_brief\" " + ("has no answer yet" if jb.get("job") else "is missing") + ": brief the editor on what is under way before this generation and write the answer (R51, process.md 10, The job brief)")
     so_far = spent(project); budget = json.load(open("project.json")).get("budget_per_project_usd", 50)
     print(f"Total: ${total_lo:.3f}-${total_hi:.3f} (at the 211 credits to the dollar of December 2026: {total_lo * 211:.2f}-{total_hi * 211:.2f} credits)\nProject so far: ${so_far:.2f} of ${budget}")
     if cmd == "estimate":
