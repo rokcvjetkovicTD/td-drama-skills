@@ -780,6 +780,12 @@ Rules live in SKILL.md, not here.
   stills). `aligned <still> <reference> <out>` for a still that is an edit of the reference (the frame with a man made to stand, the camera tilted up):
   the reference is laid over it and the map is fitted on the half that still agrees. `regions <still> <reference> <out> skin=...:... wall=...:...`
   for a new angle: like areas in pairs (boxes in 480x854), matched from dark to light, one gentle colour matrix for all.
+- still_match.py regions and a box on the wrong thing (C20_OMA_DE, 2026-12-29): the 'cabinet' box of the reference frame lay on the
+  woman's hair, the fit pulled the whole still to red (hair a +6.7 -> +12.2, the cabinets from blue-grey to mauve), and the clip that
+  opened on it was generated before the matched still was looked at: 0.40 USD at risk. Since then the script writes `<out>.boxes.jpg`
+  (both pictures with their boxes) and prints WARN box when an area's a or b lies 6 or more from its partner's. LOOK at the boxes and at
+  the matched still before it opens a clip. The clip was saved free: `match_look.py fit <clip> <the RIGHT still> <cube>` and `apply`
+  lay its first frame on the still it should have opened on (hair back to L 24 a +6.8, cabinets a -1.2 b -2.9; the same at 6 s).
 - `scripts/match_look.py fit <clip> <the frame it opened on> <out.cube>`, then `apply`: the model's own shift against its opening frame, undone
   with a 3D LUT fitted on the clip's first frame (free, seconds). C20_DUBAI_DE I3W3_t3: after it the wife's face, her dress, the sky and the table
   read within one unit of the body's frames on L, a, b and saturation (before: face saturation 49 against 53.5, table b 20.4 against 24.5).
