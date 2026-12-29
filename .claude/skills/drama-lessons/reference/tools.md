@@ -485,7 +485,10 @@ Rules live in SKILL.md, not here.
   share of the close shots in the cut's time, WARN over 30 percent. Its last line and float_check.py --edl's go into
   every message that shows a cut (L631). Measured on C20_DANCE_EN: an intro planned by L631 13 percent (2 of 13
   shots), the intro the editor called too close 55 (7 of 12, although it had been counted as 5 by setup names), the
-  finished ad it stands in front of 74 in its body and 56 in its ending.
+  finished ad it stands in front of 74 in its body and 56 in its ending. A shot list of your own is rows of
+  {"t0", "t1", "clip"}. A two-shot with both people in profile reads 'face 0 percent, wide or no face' (the detector
+  finds no face from the side; C20_DANCE_EN S11, a medium two-shot by eye): look at such a shot and say its size in
+  the message beside the tool's line.
 - `scripts/float_check.py <clip> [<clip id>]` measures every shot without a region drawn by hand, and
   `float_check.py --edl <edl.json>` every shot of a cut on the pictures it uses; scene_check.py clip runs it on every
   clip. It masks the large people (the detector of people_check.py), follows the band above the heads and the strips
@@ -1192,6 +1195,10 @@ Rules live in SKILL.md, not here.
     list's `"pics"` at the `_smooth.mp4` files (intercut.py), the voices stay as they are.
   - After the cut: `scripts/skip_check.py <video>` (40 s for 9 min) lists the places left, strongest first. On C20 v43 it
     listed 155, after smoothing 18: gestures without a missing frame and places already evened.
+  - A title or a card laid over a shot is listed on the frame it fades out, at its own place in the picture (C20_DANCE_EN:
+    '6 WEEKS' at 47%/27%, 3.1x, gone in the same cut without the title): read where the place lies, or run the check on
+    the cut before its titles. A place that the raw clip has too, alone and off the 24-frame phase, with even steps
+    around it (face area 0.4, 0.9, 1.3, 1.5, 1.2 px a frame), is a head that starts to move: leave it.
   - A camera move of 3 px a frame or more (a slide along a table, a push-in): the three steps skip_smooth.py makes are a
     third faster than their neighbours and still read as a small pulse. `scripts/even_slide.py <raw> <out> --box <table and
     products, in pixels>` on the untouched raw clip instead: each double step is spread over 25 frames, at most 10 % faster
