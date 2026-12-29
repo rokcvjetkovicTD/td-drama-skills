@@ -1171,6 +1171,11 @@ Rules live in SKILL.md, not here.
     `<clip>_smooth.mp4` (same frames, length and sound; 22 s of clip in about 45 s). Give that file to finish_wan.sh.
     Doing it here costs a minute a clip; on the finished film the same work took half a day, because captions, zooms, our
     own cuts and every shot's own phase then have to be told apart.
+  - `WARN jumps` (2026-12-29): finish_wan.sh runs `skip_smooth.py --check <raw>` (1 s a clip, nothing written) on every raw clip it
+    is given and names one that still has the pattern, at the start and at the end of its run. A session's own wave script can
+    leave the smoothing out and no other check said so: on C20_DUBAI_DE two waves were finished and cut without it, and 3 of 5
+    clips of the scene had the pattern. A cut that takes its pictures from the raws needs no new finishing for it: point the
+    list's `"pics"` at the `_smooth.mp4` files (intercut.py), the voices stay as they are.
   - After the cut: `scripts/skip_check.py <video>` (40 s for 9 min) lists the places left, strongest first. On C20 v43 it
     listed 155, after smoothing 18: gestures without a missing frame and places already evened.
   - A camera move of 3 px a frame or more (a slide along a table, a push-in): the three steps skip_smooth.py makes are a

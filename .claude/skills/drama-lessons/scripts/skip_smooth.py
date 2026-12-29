@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """skip_smooth.py <clip.mp4> [<clip.mp4> ...] [--every 24] [--jobs 4] [--sheet sheet.jpg]
+skip_smooth.py --check <clip.mp4> [...]      only looks: one line `WARN jumps` for a clip that still has the pattern, nothing written
+                                             (finish_wan.sh runs it on every raw clip it is given, 2026-12-29)
 Takes the small jumps out of HappyWan clips and writes <clip>_smooth.mp4 next to each: same number of frames, same length,
 same sound, so frame numbers, lip sync and a build made from the clips stay as they are.
 HappyWan leaves one frame a second out (the step into raw frames 24, 48, 72 ... is double; a few clips: every 20). Around
@@ -126,7 +128,11 @@ def clip(path, o, model_):
             rate = {}
             for p in ([o.every] if o.every else [24, 20]):                              # share of double steps at the model's places and halfway between them
                 a, b = ([x for x in ex.map(looks, J(p, off)) if x is not None] for off in (0, p // 2)); rate[p] = (np.mean(a) if a else 0, np.mean(b) if b else 0, len(a))
-            p = max(rate, key=lambda k: rate[k][0] - rate[k][1]); hit, ctl, n = rate[p]; print(f'{path}: {N} frames, {len(cuts) - 2} cut(s); every {p}: {hit:.0%} of {n} steps double, {ctl:.0%} halfway between')
+            p = max(rate, key=lambda k: rate[k][0] - rate[k][1]); hit, ctl, n = rate[p]
+            if o.check:
+                if hit >= .3 and hit >= ctl + .25: print(f'WARN jumps  {path}: {hit:.0%} of {n} steps into every {p}th frame are double (HappyWan left a frame a second out; seen where a hand, a head or the camera moves just then): python3 skip_smooth.py {path} --sheet tmp/skips.jpg, look at the sheet, then finish and cut {os.path.splitext(path)[0]}_smooth.mp4 (standing step 7)')
+                return
+            print(f'{path}: {N} frames, {len(cuts) - 2} cut(s); every {p}: {hit:.0%} of {n} steps double, {ctl:.0%} halfway between')
             if not o.every and (hit < .3 or hit < ctl + .25): print('  no regular jumps found (or nothing moves): left alone. --every 24 forces it'); return
             R = list(ex.map(place, J(p, 0))); new = {m: f for _, fs, _ in R for m, f in fs}
         enc = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-s', f'{w}x{h}', '-r', s['r_frame_rate'], '-i', '-', '-i', path, '-map', '0:v', '-map', '1:a?', *(['-vf', 'setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709'] if s.get('color_space', 'unknown') in ('unknown', 'bt709') else []), '-c:v', 'libx264', '-crf', '8', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
@@ -140,5 +146,5 @@ def clip(path, o, model_):
             T += [np.zeros_like(T[0])] * (len(T) % 2); f = o.sheet if len(o.clips) == 1 else os.path.splitext(o.sheet)[0] + '_' + os.path.splitext(os.path.basename(path))[0] + '.jpg'; cv2.imwrite(f, np.vstack([np.hstack(T[i:i + 2]) for i in range(0, len(T), 2)]), [1, 88]); print('  sheet:', f)
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('clips', nargs='+'); ap.add_argument('--every', type=int); ap.add_argument('--jobs', type=int, default=4); ap.add_argument('--sheet'); o = ap.parse_args(); m = model()
+    ap = argparse.ArgumentParser(); ap.add_argument('clips', nargs='+'); ap.add_argument('--every', type=int); ap.add_argument('--jobs', type=int, default=4); ap.add_argument('--sheet'); ap.add_argument('--check', action='store_true'); o = ap.parse_args(); m = None if o.check else model()
     for c in o.clips: clip(c, o, m)
