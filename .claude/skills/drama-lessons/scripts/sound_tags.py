@@ -23,7 +23,7 @@ The classes are a hint, not a measure of quality: a quiet tune under loud speech
 import os, subprocess, sys
 import numpy as np
 
-MODEL = "MIT/ast-finetuned-audioset-10-10-0.4593"
+MODEL, REV = "MIT/ast-finetuned-audioset-10-10-0.4593", "f826b80d28226b62986cc218e5cec390b1096902"   # a fixed commit, never main
 GROUPS = {"music": (.3, ("Music", "Musical instrument", "Singing", "Guitar", "Violin, fiddle", "Accordion", "Drum", "Piano", "Banjo", "Bass guitar", "Plucked string instrument",
                          "Bowed string instrument", "Folk music", "Country", "Pop music", "Dance music", "Rock music", "Bluegrass", "Music of Latin America", "Orchestra",
                          "Percussion", "Drum kit", "Acoustic guitar", "Electric guitar", "Strum", "Mandolin", "Harmonica", "Flute", "Soundtrack music", "Background music",
@@ -41,7 +41,7 @@ def tags(x, win=3.0, hop=1.0):
     import torch
     from transformers import ASTFeatureExtractor, ASTForAudioClassification
     from transformers.utils import logging; logging.set_verbosity_error()
-    fe = ASTFeatureExtractor.from_pretrained(MODEL); m = ASTForAudioClassification.from_pretrained(MODEL).eval(); lab = m.config.id2label
+    fe = ASTFeatureExtractor.from_pretrained(MODEL, revision=REV); m = ASTForAudioClassification.from_pretrained(MODEL, revision=REV).eval(); lab = m.config.id2label
     n, h = int(win * 16000), int(hop * 16000); starts = list(range(0, max(1, len(x) - n + h), h)) or [0]; out = []
     for i in range(0, len(starts), 8):
         seg = [x[s:s + n] for s in starts[i:i + 8]]

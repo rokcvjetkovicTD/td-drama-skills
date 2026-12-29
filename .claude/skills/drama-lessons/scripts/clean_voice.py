@@ -33,7 +33,7 @@ def model():
         subprocess.run(pip + ["download", "--no-deps", "-d", K, "clearvoice==0.1.2"], check=True); subprocess.run([sys.executable, "-m", "zipfile", "-e", glob.glob(f"{K}/clearvoice-*.whl")[0], f"{K}/src"], check=True)
     if not os.path.isdir(f"{K}/py/rotary_embedding_torch"): subprocess.run(pip + ["install", "--no-deps", "--target", f"{K}/py", "einops==0.8.0", "rotary_embedding_torch==0.8.3"], check=True)
     if not os.path.exists(f"{K}/last_best_checkpoint.pt"):
-        from huggingface_hub import hf_hub_download; hf_hub_download("alibabasglab/MossFormer2_SE_48K", "last_best_checkpoint.pt", local_dir=K)
+        from huggingface_hub import hf_hub_download; hf_hub_download("alibabasglab/MossFormer2_SE_48K", "last_best_checkpoint.pt", local_dir=K, revision="eff8c97925c8bec812af707814b3e5d777fd4503")  # fixed commit, never main
     sys.path.insert(0, f"{K}/py"); ti, cv = types.ModuleType("torchinfo"), types.ModuleType("clearvoice"); ti.summary = None; cv.__path__ = [f"{K}/src/clearvoice"]; sys.modules.update({"torchinfo": ti, "clearvoice": cv})
     try: import torchaudio  # noqa: F401
     except ImportError:                                                                          # only its kaldi fbank is used (plain Python): the version of this torch, else the newest there is

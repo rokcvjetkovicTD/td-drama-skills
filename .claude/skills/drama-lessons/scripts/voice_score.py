@@ -22,15 +22,16 @@ def fetch(url, p, least):
     if not os.path.exists(p + ".part") or os.path.getsize(p + ".part") < least: sys.exit(f"{url} did not arrive (huggingface.co limits the rate: wait a minute and run again)")
     os.replace(p + ".part", p); return p
 
+# Fetched from one fixed commit, never from main: the repo is public (2026-12-29) and a changed upstream model must not reach a session unseen.
 def models():
     import torch, onnxruntime as ort
     from safetensors.torch import load_file
     if not os.path.isdir(f"{HOME}/pkg/audiobox_aesthetics"): subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-deps", "--target", f"{HOME}/pkg", "audiobox_aesthetics==0.0.4"], check=True, capture_output=True)
     m = types.ModuleType("audiobox_aesthetics"); m.__path__ = [f"{HOME}/pkg/audiobox_aesthetics"]; sys.modules["audiobox_aesthetics"] = m   # its own __init__ wants torchaudio; the model alone does not
     from audiobox_aesthetics.model.aes import AesMultiOutput
-    A = f"{HF}/facebook/audiobox-aesthetics/resolve/main"; cfg = fetch(f"{A}/config.json", f"{HOME}/aes/config.json", 300); w = fetch(f"{A}/model.safetensors", f"{HOME}/aes/model.safetensors", 415000000)
+    A = f"{HF}/facebook/audiobox-aesthetics/resolve/9b1dd8e5df9af7216e836a98974fe3b82c56ded6"; cfg = fetch(f"{A}/config.json", f"{HOME}/aes/config.json", 300); w = fetch(f"{A}/model.safetensors", f"{HOME}/aes/model.safetensors", 415000000)
     a = AesMultiOutput(**json.load(open(cfg))); a.load_state_dict(load_file(w), strict=False); a.eval(); torch.set_num_threads(max(1, min(4, os.cpu_count() or 1)))
-    return torch, a, ort.InferenceSession(fetch(f"{HF}/OpenVoiceOS-Model-Exports/dnsmos-onnx/resolve/main/model_v8.onnx", f"{HOME}/dnsmos/model_v8.onnx", 200000))
+    return torch, a, ort.InferenceSession(fetch(f"{HF}/OpenVoiceOS-Model-Exports/dnsmos-onnx/resolve/27691a53aa069b27be6ac957013d43b3c442da9d/model_v8.onnx", f"{HOME}/dnsmos/model_v8.onnx", 200000))
 
 def load(f, a=None, b=None):
     r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error"] + (["-ss", str(a)] if a is not None else []) + ["-i", f] + (["-t", str(b - a)] if a is not None else []) + ["-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True)

@@ -26,7 +26,7 @@ def model():
     if not os.path.isdir(f"{K}/py/rotary_embedding_torch"): subprocess.run(pip + ["install", "--no-deps", "--target", f"{K}/py", "einops==0.8.0", "rotary_embedding_torch==0.8.3"], check=True)
     for f in ("last_best_checkpoint_m.pt", "last_best_checkpoint_g.pt"):
         if not os.path.exists(f"{K}/{f}"):
-            from huggingface_hub import hf_hub_download; hf_hub_download("alibabasglab/MossFormer2_SR_48K", f, local_dir=K)
+            from huggingface_hub import hf_hub_download; hf_hub_download("alibabasglab/MossFormer2_SR_48K", f, local_dir=K, revision="39eb1f25ea84f5e0315ade9ac0070fff216fc690")  # fixed commit, never main
     sys.path.insert(0, f"{K}/py"); ta, tt, ti, cv = (types.ModuleType(n) for n in ("torchaudio", "torchaudio.transforms", "torchinfo", "clearvoice"))
     tt.Spectrogram = tt.Resample = object; ti.summary = None; ta.transforms = tt; cv.__path__ = [f"{K}/src/clearvoice"]; sys.modules.update({"torchaudio": ta, "torchaudio.transforms": tt, "torchinfo": ti, "clearvoice": cv})
     import warnings; warnings.filterwarnings("ignore")
