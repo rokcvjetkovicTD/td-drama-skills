@@ -1,5 +1,5 @@
 {
- "next_id": 660,
+ "next_id": 661,
  "lessons": [
   {
    "id": 1,
@@ -16963,6 +16963,25 @@
      "date": "2026-12-28",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE I1WN, 2026-12-28 (voice chain restore): a 1.2 s line, then 7 s of a silent face. The restored voice held unvoiced pulses at speech level from 3.0 to 5.5 s and 7.2 to 7.9 s where the raw sound has only its room (25 dB under the words); SPEECH OK, voice_score.py 5.8 s of speech, dead air 38 percent in place of 76. Found by printing both sounds' loudness per quarter second before the comparison went to the editor; muted, finished again (dead air 76 percent, CPPS 5.5 to 7.7). The three other clips of the wave had none. voice_restore.py now names such stretches."
+    }
+   ]
+  },
+  {
+   "id": 660,
+   "stage": "characters",
+   "rule": "A lead's look is one look for the whole ad: when a sheet is replaced after footage exists (the after sheet most of all), every scene of that period is made again with it, also in a body the task calls unchanged; an intro with the new face in front of an ending with the old one is not a version to show. Before the new sheet is ordered, list every scene of the ad that shows that look, say how each would be replaced (an edit of the existing clip, or a new generation) and price the whole, so the editor decides on the sheet and on its consequences in one answer.",
+   "why": "Saying that the rest keeps the old face is not the same as asking: the editor reads the note as a detail and judges the result when he sees it, after the money is spent on a version he cannot use.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DANCE_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN (2026-12-28 and 29): a new after sheet was made for intro 3 only, two clips and a finished candidate followed, each message noting that the body's last 76 s keep the old after. The editor on the candidate: 'Ni okej, ker je na koncu celotnega oglasa se vedno Sarahin stari after ... Sarah pa mora imeti povsod, kjer jo vidimo v after obdobju, dosledno podobo. Zamenjaj stari after z novim tudi na koncu oglasa. Stari after lahko zavrzemo, ker ni ustrezal lepotnim standardom.'"
     }
    ]
   }
