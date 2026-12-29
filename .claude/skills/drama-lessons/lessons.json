@@ -1,5 +1,5 @@
 {
- "next_id": 679,
+ "next_id": 680,
  "lessons": [
   {
    "id": 1,
@@ -17743,6 +17743,25 @@
      "date": "2026-12-29",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN, 2026-12-29: sample of lines 52-60 from L08s and L08c, 14 shots: no jump inside the window, picture outside it and sound unchanged. The first place and size (116x174 at x 14, y 196) touched the face in the close-ups; the free edge was measured with the face landmarks. The editor has not judged the sample yet."
+    }
+   ]
+  },
+  {
+   "id": 679,
+   "stage": "prompts",
+   "rule": "A silent close shot of a person from existing footage (a reaction, a tear, a look) is ordered in HappyWan's first-frame mode: the still as the clip's first frame, no reference images, no audio, a short prompt of what the person does and when. It opens on the still and holds its sharpness, its framing and its face to the last frame. Reference mode draws the scene anew from its references: softer, flatter, a little wider, with a face that drifts and with objects the prompt names. A spoken shot cannot take a first frame, so plan the scene so that the close shots that carry a face are silent and the lines play in the wider shots, as the footage itself does.",
+   "why": "The still at 480p already looks like the footage; what loses the look is the mode, not the still, the prompt or the finishing.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-29: the same still (an edit of the live video's own close-up) made two clips. Reference mode (I1WR, 10 s): first frame 0.36 correlated with the still, face 23 percent of the frame height instead of 29, three candles drawn in from the light line, eye edges 16.6 raw and 22.1 after sharpening, fine skin 2.44 and 3.11 (the live video's close-ups 25 to 28 and 4.0 to 4.9); editor: 'Videz še ni pravi'; finishing that reached the numbers coarsened the skin. First-frame mode (I1Wt, 5 s, 0.25 USD, first take): correlation 0.999, face 28.8 to 29.4 percent throughout, eye edges 23.4 to 27.6, fine skin 3.9 to 4.2, face shape within 0.02 of the still, float 1.4 px, no added objects. She cried more openly than the prompt asked (brows knit, mouth open from 4 s). The editor's verdict on the first-frame clip is open."
     }
    ]
   }
