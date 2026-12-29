@@ -1,5 +1,5 @@
 {
- "next_id": 677,
+ "next_id": 679,
  "lessons": [
   {
    "id": 1,
@@ -17705,6 +17705,44 @@
      "date": "2026-12-29",
      "ad": "C20_DANCE_EN",
      "text": "C20_DANCE_EN, the new ending's hall scene (2026-12-29): shown with words, pitch, camera and shot sizes measured and the voices not; editor: 'zakaj so nekateri glasovi tako muffled?'. Measured afterwards: the local clean chain had Sarah's close-up line at PQ 6.21 and her 'Sure, honey.' 13 dB under the other voices at 3.5 to 9 kHz (MUFFLED); the raw clips read 6.6 to 6.8, the finished ad's own voices 6.9 to 7.0. Restored from the raw sound the six clips read 7.4 to 8.2 with no line MUFFLED. My reading of the cause, not the editor's: HappyWan's own voice is dull above 3.5 kHz, most in lines asked for quiet or low, and a chain that only cleans cannot bring that back."
+    }
+   ]
+  },
+  {
+   "id": 677,
+   "stage": "reference",
+   "rule": "A video call needs a visible sign of the call from its first full-frame shot, chosen in the blocking plan before the clips are paid for: the caller's arm stretched towards the lens, as if holding the phone, or a small rounded window with the listener laid over the picture in the edit. A person who looks straight into a locked-off lens with both hands on a cup or in the lap reads as an interview, not as a call. When the reference shows a call without a phone or an interface, write down what makes it readable there (the arm, the wide front-camera look, the changing distance) and keep that sign.",
+   "why": "The plan took 'no phone, no split screen, no interface' from the reference's notes and left out the stretched arm that stands in the same notes as the only sign of the phone. Both clips came out clean and well acted, but nothing in them says that the two women are in two homes on a call.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN, 2026-12-29: with the final film finished, the editor asked whether the talk of lines 52-60 should look like a FaceTime call and how the script means it. The brief says 'video call'; most shots of the reference's call show the stretched arm (all but the extreme close-up and the tightest ones); ours (L08s, L08c) show both hands free."
+    }
+   ]
+  },
+  {
+   "id": 678,
+   "stage": "edit",
+   "rule": "The listener's small window in a video call costs nothing when both callers' clips are already made: take a stretch in which that person only listens (lips closed, or a smile; judge the lips on an enlarged sheet), let it run to and fro inside that one stretch so it never jumps, and start or end it on the neighbouring frame where the same person is full-frame just before or after. The window keeps one place for the whole call, inside 1:1, off every face, the product and the captions (96x144 px at x 12, y 190 in 480x854), without buttons, names or a phone maker's look. A cut-in to a memory carries no window, which also tells the call and the memory apart.",
+   "why": "A call of two full-frame faces can be made readable in the edit without new clips; a window that jumps, talks or touches the speaker's face would look like a mistake.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN, 2026-12-29: sample of lines 52-60 from L08s and L08c, 14 shots: no jump inside the window, picture outside it and sound unchanged. The first place and size (116x174 at x 14, y 196) touched the face in the close-ups; the free edge was measured with the face landmarks. The editor has not judged the sample yet."
     }
    ]
   }
