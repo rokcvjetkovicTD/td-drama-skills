@@ -20,7 +20,9 @@ In the list (intercut.py): a shot gets "breath": [[from, to], [from, to, LU], ..
 voice stem (tmp/stems/htdemucs/<clip>_src/vocals.wav), not from the restored voice (the restoration pushes breaths 4 to 10 LU down and dulls
 them), at its clip's own time. LU = its loudest 200 ms beside the words of the scene; without it the relation it has in the clip, at most -4.
 A range may run on past the end of its shot (a sigh that dies over the next picture). Usual: a sob or gasp that carries the shot -3 to -6, an
-audible breath -7 to -12, the breath before a line as HappyWan made it (about -14). Stays out: a breath under another person's words, the
+audible breath -7 to -12, the breath before a line as HappyWan made it (about -14). A sound that
+would lie under another person's words is no reason to drop it: move that shot by some frames, the scene keeps its length, until the sound falls into the pause (the editor, 3:32 of
+C20_GIFTTAG_EN: 'njen zvok, ko se nasmehne, je utisan'; her little laugh 13 frames later stands alone after 'Look at you!'). Stays out: the
 end of a word whose start was cut away, a far figure in a wide shot, a planned silence.
 WARN word cut (editor 2026-12-28, 'pri 6:22 ne izgovori "8 weeks" do konca'): a laid range that ends inside a consonant. The end had been set at the
 end of the word as the transcript gave it, 15.20; the s of 'weeks' ran to 15.31, and the words check had passed the line five times, because the

@@ -36,7 +36,8 @@ the height it needs. A mouth that stays covered even at 1490 (the bottom of the 
 "captions": false beside "shots": no caption file is read and none is burned (a cut whose captions are made elsewhere, such as new
 intros for a body with its own caption style, or a rough cut of clips that are not finished yet).
 "layers": [{"file", "at": scene second, "in", "out", "db" or "env": [[scene second, dB], ...], "fade_in", "fade_out", "lp", "hp",
-"loop": seconds, "room": seconds of a dark tail (the next room), "music": true}] lays sounds and music (stems: <out>_fx.wav, _music.wav).
+"loop": seconds, "room": seconds of a dark tail (the next room), "music": true}] lays sounds and music (stems: <out>_fx.wav, _music.wav). A boom, an impact, a whoosh, a sting
+also needs "why": what it adds ("the white flash: the jump to that evening"); without it WARN effect names it, and says when it lies on a hard cut (L670).
 
 Picture: raw/<clip>_clean.mp4 (the finished clip without captions), else its take in plan.json. Voice: clips/<clip>.mp4 (the
 finished voice chain), or the file named for it in "voice_files": {"L07h": "tmp/new/L07h.wav"} (to hear another treatment in the
@@ -115,7 +116,7 @@ def add(dst, x, at, f_in, f_out):
     x = x.copy(); a, b = int(f_in * SR), int(f_out * SR)
     if a: x[:a] *= np.sin(np.linspace(0, np.pi / 2, a))[:, None] ** 2
     if b: x[-b:] *= np.cos(np.linspace(0, np.pi / 2, b))[:, None] ** 2
-    i0 = max(0, -at); x = x[i0:]; at = max(0, at); x = x[:len(dst) - at]; dst[at:at + len(x)] += x
+    i0 = max(0, -at); x = x[i0:]; at = max(0, at); x = x[:max(0, len(dst) - at)]; dst[at:at + len(x)] += x      # a sound that starts after the cut's end is left out
 def row_tail(o, s):
     """samples at the head of the shot in which its own sound is still that of the row before: the model cuts its sound up to 0.1 s after its picture"""
     h = SR // 100; a = s["fa"] * SPF; x = o[max(0, a - 6 * h):a + 40 * h].mean(1); m = len(x) // h
@@ -160,6 +161,10 @@ if E.get("bed"):
     x = pcm(E["bed"]); reps = int(np.ceil(len(mix) / len(x))) + 1; bed = np.vstack([x] * reps)[:len(mix)]
     bed *= 10 ** ((vl - E.get("bed_under", 27) - db(bed)) / 20); mix = mix + bed
 LAY = np.zeros_like(mix); MUS = np.zeros_like(mix)
+for y in E.get("layers", []):               # an accent has a job that the picture, the voice and the music do not do already, or it is left out (L670: the editor took two out of one ad)
+    if y.get("music") or y.get("why") or not re.search(r"boom|impact|whoosh|swoosh|sting|riser|thud|slam|(?<![a-z])hit(?![a-z])", os.path.basename(y["file"]), re.I): continue
+    d, k = min((abs(y["at"] - s["at"] / FPS), k) for k, s in enumerate(S)); plain = d < .12 and not any("fade" in str(s.get("grade", "")) for s in S[max(0, k - 1):k + 1])
+    print(f"WARN effect  {y['at']:.2f} s: {os.path.basename(y['file'])}" + (" lies on a hard cut, where R31 lays no effect" if plain else "") + ': what does it add that the picture, the voice and the music do not? Write it in the layer as "why", or take the layer out (L670)')
 for y in E.get("layers", []):
     x = pcm(y["file"]); a = y.get("in", 0); x = x[int(a * SR):int(y["out"] * SR) if "out" in y else None]
     if y.get("loop"): x = np.vstack([x] * (int(np.ceil(y["loop"] * SR / len(x))) + 1))[:int(y["loop"] * SR)]
@@ -236,6 +241,7 @@ def cap_fit(rows, auto):
         worst, x = max(L)
         if worst > 1490: print(f"WARN caption  {x:.2f} s, shot {k + 1}: the caption covers the mouth even at the bottom of the 1:1 zone: lift the face (zoom and a minus dy)")
         elif not auto: print(f'WARN caption  {x:.2f} s, shot {k + 1}: the caption lies on the face: set "cap_y": {y} on that shot, or "cap_auto": true')
+NOCAP = NOCAP or head is None              # nobody speaks in this cut: no captions to burn
 if not NOCAP and not OLD: cap_fit(rows, E.get("cap_auto"))
 def cap_words(rows):
     """each row against the laid voice: a row that comes up before its words (whisper stretches a first word over the silence or the breath

@@ -474,7 +474,7 @@ lens or director names; video-to-video edits of a reference.
 
 ## 7. Rhythm, cutting and sound
 - Every cut changes size, angle, place or action; never the same SETUP twice in a row. Cut on stressed words; the
-  product appears on its word.
+  product appears on its word. A person's getting up and the line said at its end stay in one shot (L530).
 - Pace by section (R49, reference/benchmark.md): median shots of 1.3 to 2.3 s in a conflict, 2.5 to 3.7 s in
   dialogue, 2 to 4 s a day in a montage and 2 s or less in the payoff. A row over about 7 s stalls (change size at a
   pause), except the one hold of 6 to 10 s on the key line of the turn, carried by a slow push-in or a walk.
@@ -522,7 +522,7 @@ of the same clip (editor, L159). Joins between clips follow R41 (process.md 7).
 
 Effects and music (R31, reference/benchmark.md): at most one or two booms in the whole ad, on the biggest threat or reveal
 (benchmark V4 01:00.4), each kept only where the beat misses something without it: after a hard line said in close-up the
-pause, the face and the swell are enough (editor, L670); a whoosh with a low hit only where the picture moves (a whip, a flash), the same every time;
+pause, the face and the swell are enough (editor, L670; intercut.py asks for each accent's "why": WARN effect); a whoosh with a low hit only where the picture moves (a whip, a flash), the same every time;
 nothing on hard cuts and dips; a drone only as the lead into a change of act; a sound-effect bed under the voices and
 foley on every insert and background action. Music from ElevenLabs Music is one continuous bed per act (the problem
 and the solution, as the script has them), about 20 dB under the voice and ducked only 1 to 3 dB, never out within the

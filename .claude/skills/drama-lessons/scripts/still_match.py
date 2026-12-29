@@ -82,6 +82,16 @@ def regions(still, ref, out, pairs):
     for name, sb, rb in names:
         t, b0, b1 = lab_stats(r[rb[1]:rb[3], rb[0]:rb[2]]), lab_stats(s[sb[1]:sb[3], sb[0]:sb[2]]), lab_stats(o[sb[1]:sb[3], sb[0]:sb[2]])
         print(f"{name:10s} " + "   ".join("%6.1f %+5.1f %+5.1f" % tuple(v) for v in (t, b0, b1)))
+        if abs(t[1] - b0[1]) > 6 or abs(t[2] - b0[2]) > 6:
+            print(f"WARN box {name}: the reference area reads a {t[1]:+.1f} b {t[2]:+.1f}, the still's a {b0[1]:+.1f} b {b0[2]:+.1f}: 6 or more apart, so one of the two boxes may lie on "
+                  f"another thing (hair for a cabinet); the whole picture is pulled to it. Look at {out}.boxes.jpg before the still is used")
+    # both pictures with their boxes drawn: a box on the wrong thing is seen at once (C20_OMA_DE 2026-12-29: a 'cabinet' box lay on the
+    # woman's hair in the reference frame, the still turned red, and a clip that opened on it was generated before anyone looked)
+    v = np.hstack([s.copy(), r.copy()])
+    for k, (name, sb, rb) in enumerate(names):
+        col = [(0, 0, 255), (0, 255, 255), (255, 255, 0), (0, 255, 0), (255, 0, 255)][k % 5]
+        cv2.rectangle(v, (sb[0], sb[1]), (sb[2], sb[3]), col, 2); cv2.rectangle(v, (W + rb[0], rb[1]), (W + rb[2], rb[3]), col, 2); cv2.putText(v, name, (sb[0], max(12, sb[1] - 4)), cv2.FONT_HERSHEY_SIMPLEX, .45, col, 1); cv2.putText(v, name, (W + rb[0], max(12, rb[1] - 4)), cv2.FONT_HERSHEY_SIMPLEX, .45, col, 1)
+    cv2.imwrite(out + ".boxes.jpg", v); print(f"LOOK at {out}.boxes.jpg (the still left, the reference right) and at the matched still before it opens a clip")
     print(out)
 
 
