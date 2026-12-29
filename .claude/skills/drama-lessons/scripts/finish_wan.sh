@@ -63,6 +63,9 @@ D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$raw")
 # the once-a-second double step still in the picture (standing step 7): named here, because a session's own wave script can leave
 # skip_smooth.py out and nothing else says so (C20_DUBAI_DE, 2026-12-29: two waves finished and cut with it, 3 of 5 clips of the scene had it)
 jumps=$(python3 "$S/skip_smooth.py" --check "$raw" < /dev/null 2>/dev/null | grep "^WARN jumps" || true)
+# a slow turn that stands still on every 4th frame (C20_NEIGHBOUR_EN S29jF: seen in no still and not by the line above)
+turn=$(python3 "$S/even_turn.py" --check "$raw" < /dev/null 2>/dev/null | grep "^WARN turn" || true); [ -z "$turn" ] || jumps="${jumps:+$jumps
+}$turn"
 [ -z "$jumps" ] || echo "$jumps"
 F='W0000\|I0000\|INFO\|WARNING\|Warning\|HF Hub\|Exception ignored\|Traceback\|File "\|TypeError\|AttributeError\|^ *\^'
 if [ "$a" = "0" ]; then

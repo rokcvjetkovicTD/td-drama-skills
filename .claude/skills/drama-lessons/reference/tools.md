@@ -735,7 +735,10 @@ Rules live in SKILL.md, not here.
   that setup opens on a late, settled frame of it; (4) a shot with a line is ordered in reference mode with the line cut from the
   film's own voice layer as Audio 1; its in-point is where the loudness curve of the clip's own voice lies on the film's (match 0.99,
   lips right to the frame), so the sound stays; (5) one tone curve per shot (these clips came 2 levels too dark), captions burned from
-  the same .ass, patch_film.py; then the same frames into the clips of the edit list, and one full render to prove it.
+  the same .ass, patch_film.py; then the same frames into the clips of the edit list, and one full render to prove it; (6) he leaves
+  on screen too: the first version cut to the wide on the last word of the call, and its window was empty one frame after he had stood
+  there. The clip's own tail had it all (he pockets the phone and walks off, she lowers hers and looks up), so the shot runs on to one
+  frame before the next line; four calm frames left out (a double step no larger than the steps around it) made it fit.
 - bridge_fit.py <prev raw> <first_frame's number> <bridge> <next raw> <last_frame's number> <out> --frames 40 --bg <where only the
   place is seen>: fits a bridge between two takes of one moment filmed from two camera positions (C20_NEIGHBOUR_EN S07br, 2 s, first
   try, 21.10 credits, 1:51 of rough cut v6). The bridge met both pictures to 0.1 px and the camera went one way only, and still
@@ -1206,6 +1209,11 @@ Rules live in SKILL.md, not here.
     third faster than their neighbours and still read as a small pulse. `scripts/even_slide.py <raw> <out> --box <table and
     products, in pixels>` on the untouched raw clip instead: each double step is spread over 25 frames, at most 10 % faster
     (30 s for a 3 s clip; silent clips only). C20_NEIGHBOUR_EN S38a: 4.8 / 10.0 / 5.1 px became 5.1 / 5.3 / 5.4.
+  - A slow turn that moves in fours (2.5 / 4.8 / 2.2 / 0.0 px: every 4th frame stands still): it stutters six times a second, no
+    still shows it, and the picture as a whole looks calm. `scripts/even_turn.py --check <clip or film>` names it (WARN turn; 2 s a
+    clip, half a minute for 9 min of film; finish_wan.sh runs it on every raw clip), `scripts/even_turn.py <raw> <out>` spreads the
+    same way evenly over the same frames (30 s; silent shots only). C20_NEIGHBOUR_EN: 1 of 75 raw clips had it, a 3 s clip made
+    from a first frame in which only a head turns [L673].
   - How: the two frames at the jump (n-1, n) are made anew so the double step becomes three even ones. Their place comes
     from the optical flow times the share of the way, their texture from the nearest real frame; RIFE 4.25 lite (ONNX, MIT)
     only where the flow does not hold. RIFE alone is not enough: asked for 1/6 of the way it leaves movements under 6 px at

@@ -1,5 +1,5 @@
 {
- "next_id": 673,
+ "next_id": 674,
  "lessons": [
   {
    "id": 1,
@@ -17477,8 +17477,35 @@
   {
    "id": 672,
    "stage": "edit",
-   "rule": "Before you pay for an action that is missing at a cut, look at the unused frames before and after the used parts of the two shots: move the cut so that the next shot opens on the end of that action, and end the caption on the new cut.",
+   "rule": "Before you pay for an action that is missing at a cut (somebody leaves, a phone is put away), look at the unused frames around it: let the shot run on to one frame before the next spoken word when its own tail shows the action, or open the next shot earlier when its head does. Then compare every person and every thing of the two frames at the new cut one by one, also the small figure in the window.",
    "why": "A generated multi-shot clip holds the action around its cuts, and the first edit has trimmed it away; the frames are paid, in the same light, and continue into the part that is already in the film.",
+   "status": "candidate",
+   "seen": 2,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN 6:48, 2026-12-29: in the new shot Sarah still held the phone when the wide showed empty hands on the worktop. The wide's unused first 21 frames (raw S30, 7.2 to 8.1 s) show her hand leaving the pocket of her gilet: cut 20 frames earlier, the phone is put away, no new clip (0.20 USD not spent), the rest of the wide bit-identical."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN 6:48, 2026-12-29, second look: the cut to the head of the wide explained the phone and made James vanish (beside the ladder in one frame, an empty garden in the next); only the hands had been compared. The new clip's own unused tail had both: he pockets his phone and walks out behind Emma's head, Sarah lowers hers and looks up. The shot now runs 41 frames on, to 1 frame before 'Here.' (four calm frames left out), the wide opens on the word; 0 USD, sound untouched."
+    }
+   ],
+   "history": [
+    "Before you pay for an action that is missing at a cut, look at the unused frames before and after the used parts of the two shots: move the cut so that the next shot opens on the end of that action, and end the caption on the new cut."
+   ]
+  },
+  {
+   "id": 673,
+   "stage": "tools",
+   "rule": "A silent clip that HappyWan makes from a first frame is measured part by part before it is cut: when a head or a hand turns slowly it can move in fours (slow, double, slow, stop) and stutter six times a second. finish_wan.sh says WARN turn; even_turn.py spreads the same way evenly over the same frames. A clip that is cut without finish_wan.sh gets even_turn.py --check by hand.",
+   "why": "Every single frame is perfect and the picture as a whole is calm, so contact sheets, the seam checks and the check for one double step a second all pass; only the steps of the moving part show it.",
    "status": "candidate",
    "seen": 1,
    "ads": [
@@ -17489,7 +17516,7 @@
     {
      "date": "2026-12-29",
      "ad": "C20_NEIGHBOUR_EN",
-     "text": "C20_NEIGHBOUR_EN 6:48, 2026-12-29: in the new shot Sarah still held the phone when the wide showed empty hands on the worktop. The wide's unused first 21 frames (raw S30, 7.2 to 8.1 s) show her hand leaving the pocket of her gilet: cut 20 frames earlier, the phone is put away, no new clip (0.20 USD not spent), the rest of the wide bit-identical."
+     "text": "C20_NEIGHBOUR_EN S29jF, 2026-12-29 (3 s, Sarah turns to the window): steps 1.9 4.9 2.4 0.0 2.5 4.8 2.1 0.0 px; it had already gone to the editor in a final. After even_turn.py 2.1 2.3 2.4 2.5 2.4 2.3 2.3 2.1. 1 of the ad's 75 raw clips had it, the finished film has none."
     }
    ]
   }
