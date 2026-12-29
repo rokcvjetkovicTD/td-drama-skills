@@ -280,6 +280,13 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   turn it keeps swaying with the dancers (2.5 px of jitter). The finished ad's own dance shots, made by a colleague on
   the same model, do the same (105 to 260 px, 1.7 to 4.2 px). Plan a dance turn as a moving shot and smooth only the
   held part after it (steady_shots.py, the move kept), or keep the turn out of a shot that must hold.
+  What holds the camera through a turn (C20_DANCE_EN, 2026-12-29, two of two): the shot made between one and the same
+  first and last frame (tools.md, a held insert on HappyWan: no reference images, no sound, through cc_comfy.py), the
+  frame taken from the settled end of the take that moved, the prompt saying what happens in between and that the shot
+  ends exactly as it began. A medium two-shot with a full turn under his arm: 272 px before, 3.9 px as made; a wide
+  with a turn that fails: 103 px before, 0.5 px. The people, the clothes and the hall came from the frame alone (5 s
+  and 3 s, 0.25 and 0.15 USD); a fitted dress flared out during the turn and was fitted again at the end. It suits a
+  silent shot only: such a clip takes no voice sample.
 - A frame of the clip before, passed as an @image for the look, carries that clip's inventions on: a ring the model
   put on her hand in the dance clip came back in the push-in made with its frame (C20_DANCE_EN S04a and S04d take 2).
   Look at the frame for such details before it is passed, and name the state in CHARACTERS ('plain bare hands').

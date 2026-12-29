@@ -6,8 +6,8 @@ entry by entry, as air_bed.py --check reads one review copy. roughcut.py runs it
 
 The stems are the assembler's (ASM_STEMS=<prefix> in front of assemble_sync.py; roughcut.py sets tmp/<cut name>): <prefix>_dia.wav holds
 the clips' own sound, <prefix>_fx.wav what the edit added (the rooms, a bed, spots), both on one scale. For every entry of the edit list
-the entry's voice (clips/<clip>.mp4, which holds the voice alone; for a narrator block tmp/voice_new/<clip>.wav) is fitted into the
-dialogue stem; what is left of that stem is the clip's own sound, and with the fx stem it is everything under the voice there.
+the entry's voice (tmp/voice_polish/<clip>.wav, clips/<clip>.mp4, which holds the voice alone, or tmp/voice_new/<clip>.wav: the one that
+fits the stem best) is fitted into the dialogue stem; what is left of that stem is the clip's own sound, and with the fx stem it is everything under the voice there.
 speech = the 60th percentile of the voice's 20 ms levels; a pause = no word within 0.4 s. Hiss is steady, so the room counts by its
 median and the clip's own sound by the 20th percentile of the pauses, and only where an entry holds a second of pause or more (a cup
 or a step in an entry's only short pause is no hiss: C20_OMA_DE S19, a cup set down in 0.3 s of pause, read -41 dB).
@@ -41,11 +41,16 @@ def main(pre, limit=-52., edl_path="edl.json"):
     band = butter(4, [1000, 4000], "band", fs=SR, output="sos"); rows = []
     for (f, a, b), e in zip(starts, edl):
         c = os.path.splitext(os.path.basename(f))[0]
-        vf = next((p for p in (f"clips/{c}.mp4", f"tmp/voice_new/{c}.wav") if os.path.exists(p)), None)
-        if vf is None or c in silent or b - a < 1.5: continue
-        k1 = round(e["in"] * 24); v = pcm(vf, k1 / 24 if k1 else None, b - a); d = dia[int(a * SR):int(b * SR)]; x = fx[int(a * SR):int(b * SR)]
-        n = min(len(v), len(d)); v, d, x = v[:n], d[:n], x[:n]
-        if n < SR or np.dot(v, v) < 1e-6: continue
+        if c in silent or b - a < 1.5: continue
+        k1 = round(e["in"] * 24); d = dia[int(a * SR):int(b * SR)]; x = fx[int(a * SR):int(b * SR)]; best = None
+        for vf in (f"tmp/voice_polish/{c}.wav", f"clips/{c}.mp4", f"tmp/voice_new/{c}.wav"):      # the voice file this cut was built from: the one that fits the stem (a polished
+            if not os.path.exists(vf): continue                                                  # voice and the voice it was made from differ in tone, an older one by 3 ms as well)
+            v = pcm(vf, k1 / 24 if k1 else None, b - a); n = min(len(v), len(d))
+            if n < SR or np.dot(v[:n], v[:n]) < 1e-6: continue
+            r = np.dot(v[:n], d[:n]) / np.sqrt(np.dot(v[:n], v[:n]) * np.dot(d[:n], d[:n]) + 1e-20)
+            if best is None or r > best[0]: best = (r, v[:n])
+        if best is None or best[0] < .5: continue
+        v = best[1]; n = len(v); d, x = d[:n], x[:n]
         g = np.dot(v, d) / np.dot(v, v); ev = lev(g * v) if g > 0 else np.zeros(0)
         if (ev > -45).sum() < 25: continue                                    # no words of this voice in the entry
         sp = np.percentile(ev[ev > -45], 60); quiet = ~(uniform_filter1d((ev > sp - 24).astype(float), 41) > 0)
