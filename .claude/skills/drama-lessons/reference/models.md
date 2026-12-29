@@ -192,6 +192,11 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   1.1 s (6 words a second, half the length of a clean reading); 'Zweimal?' after a listening pause began 2.1 s late and ran x0.58. The first
   line of each of seven clips kept a natural pace (2.8 to 4.1 words a second). So a hit line stands first in a clip of its own; where two lines
   must share a clip, write the second one's end 2 s later than its words need and leave the clip that much longer.
+- An opening still that is tighter than the row's action needs is not kept (C20_DUBAI_DE I1WR, 2026-12-29): with a head-and-shoulders still
+  (face 29 % of the frame height) and a row in which a hand lifts a glass in front of her, the clip opened wider (face 23 %, first frame
+  correlation 0.36 with the still, 0.9 and more on clips that keep their still), with a table edge, a glass and three tall candles at the edge:
+  the LIGHT line's source 'the candles on the table at camera right' was drawn. The face stayed the still's. Frame the still as wide as the
+  action needs, and name in a light line's source only what the place shows.
 - A pronunciation note for a swallowed ending helped only in part: 'the word weinen is spoken whole, in two clear syllables, wei-nen' lengthened
   the ending from 0.15 to 0.23 s (a clean reading 0.27 s), but three recognisers still heard 'Wein' or 'wahr ein' and the speech gate kept its
   REAL ERROR. The next step is the repair ladder (process.md 8), not a third take with the same line.

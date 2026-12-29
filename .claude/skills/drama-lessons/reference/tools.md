@@ -782,6 +782,12 @@ Rules live in SKILL.md, not here.
   C20_NEIGHBOUR_EN's 13 Christmas clips came down to one real fault this way (S32's swallowed "I'm").
 
 ## match_look.py: a clip back on the colours of the frame it opened on, and BT.709
+- match_look.py on a clip that does not open on its still pixel for pixel (2026-12-29, C20_DUBAI_DE I1WR: HappyWan widened the frame): `fit` prints
+  a mean colour error of 0.12 where aligned clips give 0.015, and its table then moved the cheeks to L 55, hue 55 (the footage: 46, 50). Read
+  that error before `apply`: over about 0.05 the clip is graded by anchors instead, the cheeks of the clip against the cheeks of the footage's
+  close shots, as a small colour table for the warm mid-tones only (L +4.7, a -1.6, b +3.8, weighted by b, a and L so that a blue window, a
+  green dress and the shadows stay; applied the way match_look applies its own, with the bt709 matrices named): cheeks L 45.5, a 21.0,
+  b 24.6 against 46.1, 21.0, 24.7.
 - ffmpeg decodes an untagged file with BT.601 whatever its size; players show untagged HD with BT.709. A frame pulled from a finished master
   with plain `ffmpeg -ss ... -frames:v 1 x.png` is therefore cooler and duller than the master is seen (C20_DUBAI_DE, an untagged 1080x1920
   libx264 master: face L -0.7, Lab b -1.2; table L -1.3, b -2.4; saturation -2). Pull every reference frame of existing footage with
