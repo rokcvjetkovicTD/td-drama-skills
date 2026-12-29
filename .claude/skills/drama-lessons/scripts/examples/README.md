@@ -16,6 +16,8 @@ tools. The reference files name them where they help (process.md 7).
   on the finished file (C20_GIFTTAG_EN; tools.md, The final and its package).
 - `call_window_example.py`: the listener's small window over a video call, cut from the silent moments of both callers' clips: a transparent layer, the
   lossless picture with it, the proof that nothing else changed (L678).
+- `recipe_layers_example.py`: the editor's recipe (td_edit) in layers: picture with voices, music, effects, captions, time labels, from the final
+  mix and the parts' stems (C20_GIFTTAG_EN; tools.md, Submitting to Command Center).
 - `pack_cc_example.py`, `pack_check_example.py`: Command Center's shot list and package.zip, and the proof that both are true.
 - `mk_tick_example.py`: a wind-up alarm clock's ticking from nothing, every tick at a given second (on the eighth notes of the
   music), checked with the AudioSet classifier (C20_GIFTTAG_EN ending; tools.md, Overlays and inserts).
