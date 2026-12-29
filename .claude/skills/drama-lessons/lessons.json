@@ -1,5 +1,5 @@
 {
- "next_id": 666,
+ "next_id": 668,
  "lessons": [
   {
    "id": 1,
@@ -17284,6 +17284,44 @@
      "date": "2026-12-29",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE 2026-12-29, editor after the reception scene (and after an echo in the bridal suite the day before): 'glas je nesprejemljiv spet... ni dovolj čist, realističen, posnet od daleč. To je vedno znova težava, popravi po studijskih standardih'. Measured: the voices alone were dry and clean (voice_studio.py floor -85 dB, no room tail; PQ 7.3 to 7.9), but the hotel's party murmur, laid 25 to 28 dB under as the stand-in bed of the hallway, the bridal suite and the reception, lay 35 dB under the speech at 1 to 4 kHz (the limit is -52), and the kitchen and office beds 42 to 48 under. finish_wan.sh never read that band and takes the rumble off a bed before levelling, which lifts the rest. After: every bed low-passed and laid at 31 to 38 under (-53 to -59 in the band, 57 review copies), the ad's 47 spoken clips moved from the chain clean to restore (PQ 7.56 -> 7.85, the studio takes 7.76). Waiting for the editor's ear on the result."
+    }
+   ]
+  },
+  {
+   "id": 666,
+   "stage": "edit",
+   "rule": "A bed cut from the wordless gaps of a finished ad is read with sound_tags.py before it is called a room: such gaps often hold the ad's music. A new intro in front of that ad gets a music-free room made with air_bed.py (or the ad's own music as one continuous, evened stem), never a loop of a few seconds of it; and where the ad's background starts or stops on a cut, it fades over the half second that holds no speech.",
+   "why": "A level and a spectrum cannot tell a murmur from quiet music, and a loop of a musical fragment is heard as music that repeats, however low it lies; the session cannot listen, the editor can.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE intro 1, 2026-12-29: the bed was 4 s from two wordless gaps of the live video (13.5 to 15.1 and 16.9 to 19.25 s), mirrored and looped, noted on 2026-12-24 as 'no music by measurement; a mono, band-limited room murmur', and laid 18 dB under the voice to match the live video's level. Editor on the cut: 'glasba v ozadju ni okej. Čudno se ponavlja in drami nič ne doda.' sound_tags.py on the bed: Music 0.43 to 0.57 in every window; on the live video: music under its dinner from 6 to 60 s, up in the gaps (its stem at -34 dB there, -44 to -60 under the lines). New bed: the quiet stretches of our own clips through air_bed.py, 32 dB under the voice (1 to 4 kHz at -52 dB to the speech), music in 0 percent of its windows."
+    }
+   ]
+  },
+  {
+   "id": 667,
+   "stage": "scenes",
+   "rule": "A touch or a hand-over between two seated people is held against the set's distances before it is written: read the table's width and the seats from the set file, and take a seated arm as about 1 m from the far shoulder to the fingertips when the person leans in. Where the distance is longer, an object crosses the table (a glass, a napkin) and each person acts on her own side; a hand on a face belongs to people who sit side by side.",
+   "why": "The script's stage direction says what happens, not whether it fits the room; the model draws a long arm to make it fit, and the viewer sees an arm that cannot be.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE intro 1, 2026-12-29: the script's '(beugt sich über den Tisch, wischt ... die Träne von der Wange)' across a table the set file gives as 1.1 m wide, the two women's faces about 1.5 m apart. Made twice (the reach hidden behind the Wife's hair in Sabine's close shot; shown in the wide, where the clip drew the arm across). Editor: 'Stegovanje roke, da ji pobriše solze, je nesmiselno, ker je miza preširoka. Regeneriraj ta prizor z drugačno izvedbo.' New staging, priced 0.60 USD: Sabine pushes her folded napkin across, the Wife dries her own cheeks."
     }
    ]
   }
