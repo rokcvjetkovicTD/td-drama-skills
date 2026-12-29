@@ -894,6 +894,19 @@ Rules live in SKILL.md, not here.
   hair in front 0.4, guests behind 2.0; ours 2.9 to 3.4, 0.7, 2.9. A close shot opened on an upscaled crop of a wide frame had half the detail of
   the live video's close shots (Laplacian 31 to 54 against 61 to 105) and eyes without lights in them (contrast 12 to 18 against 28).
 
+## same_setup.py: the place behind the people, shot beside shot
+- `scripts/same_setup.py <clip>` (3 s; scene_check.py clip runs it, `<clip>=<raw.mp4>` for another take) puts the shots of a new clip in a yellow
+  frame beside the earlier shots of the same SETUP; with a place, or with no name for all places (20 s for 143 shots), it lays out the whole cut
+  SETUP by SETUP: tmp/<name>_setups_seen.png. It judges nothing, look at it from edge to edge before the editor sees the clip and before the final (L675).
+- C20_NEIGHBOUR_EN (2026-12-29): S12r had half a street behind the stairs of the hall and reached the final. The sheets of the finished film then
+  showed three more differences that single frames had hidden: one house's front door white, red and dark; the same end of the street behind both people of a
+  conversation (S02 B and C: the camera had turned round, the background had not); a small tree on the kitchen counter in the last wide shot only.
+- Colour does not find it: 60 parts of every shot compared with the other shots of the SETUP missed S12r clip by clip (a dark street and dark
+  hair in the foreground are the same to it) and named two good shots.
+- The replacement is a new silent shot in first-frame mode, 4 s, 0.20 USD: its first frame an unused frame of the same person in the next shot of that
+  SETUP (serious, lips closed, over a second after the cut), so hall, light and clothes are right from the start (L625). Take the frames after the first blink, with the whole
+  reaction in them; the double steps go out with skip_smooth.py first.
+
 ## people_check.py: a person in a shot who should not be there
 - `scripts/people_check.py <clip>` runs by itself at the end of finish_wan.sh; `--edl <edl.json>` checks every shot of a cut
   made with intercut.py: run it, with flash_check.py, before the editor sees the cut (4 s a clip, 25 s for 28 shots).

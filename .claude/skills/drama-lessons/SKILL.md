@@ -184,7 +184,8 @@ subtitles show the script words, and a remix never takes the reference's people,
    WARN voice is repaired before the editor hears it) and ends with `scene_check.py clip`: the length, the first
    and the last shot at least 1 s (R41), speech naturalness against the takes, the people in every shot against its SETUP
    (people_check.py, L485), the camera floating in a held shot (float_check.py, L631: lock it with the steady_shots.py line
-   it prints before the cut) and dead air (L453). Every LISTEN line is
+   it prints before the cut) and dead air (L453); open the sheet of its LOOK line: the place behind the people beside the
+   earlier shots of the same SETUP (same_setup.py, L675). Every LISTEN line is
    played to the editor beside its take. Review craft by craft with every hit frozen (R26, craft.md 8); run
    focus_check.py on every focus pull and tick the QA list in product_and_policy.md. Repair the cheapest way, never with
    ElevenLabs audio over a generated mouth (R27, process.md 8).
@@ -192,7 +193,8 @@ subtitles show the script words, and a remix never takes the reference's people,
    `scene_check.py seq <the scene's clip ids in story order>`: the approved and the new clips with their beds as one
    file, a sheet of every shot's first and last frame, flashes, the same setup across a join, the framing where a clip continues the last shot
    (join_match.py repairs it free, L488), dead air and loudness.
-   Look at the sheet for sides, eyelines, hands, props, wardrobe and what stands behind each person; listen to the
+   Look at the sheet for sides, eyelines, hands, props, wardrobe and what stands behind each person (for a whole cut
+   `same_setup.py` with no name: a sheet per place, SETUP by SETUP, L675); listen to the
    sequence twice on headphones, without picture (a street or a dub?) and with it (are the reactions and hits long
    enough?); then send the sequence, not single clips. Run continuity_pair.py and fill the continuity sheet (R28).
    Build each rough cut with

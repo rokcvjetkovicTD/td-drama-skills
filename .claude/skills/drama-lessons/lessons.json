@@ -16403,9 +16403,10 @@
    "rule": "A new shot that must sit beside existing footage (an intros-only iteration, a patch) opens on a frame from the settled part of that footage's shot: at least a second after its cut, with no caption, and only after the shot has been followed frame by frame (saturation and colour of dress, skin, sky and table; the lead's pose), because a video model's first second after a cut can sit in another state and the new clip keeps the opening frame's state for its whole length. Write LIGHT from the level measured on that frame (shot_spec light.mood), never the default high key, and bind exposure and colours to the frame in LOOK (its softness too only in a wide shot: a close shot has the focus on the eyes, L642). Leave out the cues that overshoot ('wide eyes', 'brows lift', 'open disbelief'), but never write the face still in their place: 'eyelids and eyebrows relaxed, small mouth movements' gave talking portraits the editor called too AI; the performance is written as a person talking (L642).",
    "why": "The editor judges such a shot at the cut into the old footage: a brighter, cooler, more saturated picture and a bigger expression than the shots around it read as artificial at once, although every check on the clip itself passes.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
-    "C20_DUBAI_DE"
+    "C20_DUBAI_DE",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-28",
    "evidence": [
@@ -16423,6 +16424,11 @@
      "date": "2026-12-28",
      "ad": "",
      "text": "editor: Editor 2026-12-28 on C20_DUBAI_DE: pilot 2 'ne deluje dovolj realistično. Svetloba nanjo pada nenaravno, barve so preveč nasičene, poteze obraza pa preveč poudarjene'; pilot 3, opened on the settled frame with the measured light and the small performance: 'Potrdi pilot 3'."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S12h (2026-12-29, 0.20 USD, first take): Sarah's silent reaction again with the right hall behind her; first frame = an unused frame of her next shot of the same setup (S13 raw 106, 1.7 s after its cut, serious, no caption). Colours within 1 L of that shot, camera still within 0.6 px, hall, tray and clothes unchanged over 4 s; the version made from references (S12r) had built the hall mirrored with half the street in it."
     }
    ],
    "history": [
@@ -17548,7 +17554,7 @@
   {
    "id": 675,
    "stage": "qa",
-   "rule": "Before the editor sees a new clip, and once more on the finished film, look at one frame of every shot only for what stands behind the people, over the whole width of the picture: inside or outside, whose house, which door, which tree, with the shots of the same camera setup side by side. A wrong background is repaired before the clip is shown, never noted and left.",
+   "rule": "Before the editor sees a new clip, and once more on the finished film, look at every shot only for what stands behind the people, over the whole width of the picture, beside the other shots of the same camera setup (scripts/same_setup.py lays them out; scene_check.py clip runs it): inside or outside, whose house, which door, which tree, and whether the background turned round when the camera did. A wrong background is repaired or priced before the clip is shown, never noted and left.",
    "why": "HappyWan mixes the places its SET text names (a hall and the street in one picture, one house's red door on the other house), and an approval covers only what the editor was asked about, here her face; the background is then found in the finished film.",
    "status": "candidate",
    "seen": 1,
@@ -17562,6 +17568,9 @@
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S12r (2:57-3:00): approved on 2026-12-21 for Sarah's reaction, the strip of blue street beside the stairs was only noted; editor 2026-12-29 on the final: 'namesto notranjosti hise je kar polovica stopnisce in polovica okolica'. The same look at all 144 shots of the film found one more: Sarah's front door is white at 0:03, red at 0:24-0:37 and dark at 0:48."
     }
+   ],
+   "history": [
+    "Before the editor sees a new clip, and once more on the finished film, look at one frame of every shot only for what stands behind the people, over the whole width of the picture: inside or outside, whose house, which door, which tree, with the shots of the same camera setup side by side. A wrong background is repaired before the clip is shown, never noted and left."
    ]
   }
  ]

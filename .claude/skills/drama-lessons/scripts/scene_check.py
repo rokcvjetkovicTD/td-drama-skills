@@ -35,7 +35,8 @@ pre   reads plan.json "states" and "props" (written at stage 5 with the clip tim
 clip  the final against the raw: length (the end beat kept), first and last shot at least 1 s, speech naturalness
       (speech_natural.py), the people in every shot against its SETUP (people_check.py), the camera floating in a shot
       written as held (float_check.py), dead air in the review copy with the bed (out/<id>_review.mp4), and every caption
-      against the words the clip says and against its length.
+      against the words the clip says and against its length; the sheet for the eye: what stands behind the people in
+      every shot, beside the earlier shots of its SETUP (same_setup.py, L675).
 seq   joins the review copies (or the clips, flagged dry; or the part named after '=', such as a trimmed edit part
       S05c=tmp/S05c_edit.mp4) into out/seq_<first>-<last>.mp4, frame-exact and with one sound format (48 kHz: the
       concat demuxer shifts every clip after a part of another sample rate, L457), and writes a sheet with the
@@ -383,6 +384,9 @@ def clip(cid, raw, final=None):
         elif x.startswith("note") or "close shot" in x: print(x.strip())
     if fl.returncode != 0 or "FLOAT CHECK" not in fl.stdout:
         print(f"{cid}: float_check.py did not run through ({(fl.stderr.strip().splitlines() or ['no output'])[-1][:120]}): measure the camera of every shot by hand (shake_check.py)")
+    # the place behind the people, for the eye: this clip's shots beside the earlier shots of their SETUP (L675; C20_NEIGHBOUR_EN S12r)
+    bg = subprocess.run([sys.executable, os.path.join(HERE, "same_setup.py"), f"{cid}={raw}"], capture_output=True, text=True).stdout.strip()
+    print(bg.splitlines()[-1] if bg else f"LOOK {cid}: same_setup.py did not run through: look at the background of every shot by eye, beside the earlier shots of its SETUP")
     rev = f"out/{cid}_review.mp4"
     if os.path.exists(rev):
         d = dead_air(rev)
