@@ -4,6 +4,8 @@ with the face, so they are the clip's own and in sync to the frame; a cut that t
 
     python3 breaths.py <edl.json> [<edl.json> ...]                               every such sound inside a shot that nothing lays, and every line that
                                                                                  the list cuts inside a word (about 10 s a list)
+    python3 breaths.py <clip>[=<voice file>] ...                                 the same for a finished clip that is in no list (a pilot that went
+                                                                                 into the film whole): what its restored voice lost
     python3 breaths.py <edl.json> --into <mix.wav> <voice.wav> <new mix.wav>      lays the list's "breath" ranges into a finished mix (and
                                                                                  <new mix>_voice.wav): nothing else in the mix changes
     python3 breaths.py --film <edl.json> <starts.json> <voice layer.wav>          a whole film's list (roughcut.py: "clips" with "file"): what isolation or
@@ -23,6 +25,12 @@ end of a word whose start was cut away, a far figure in a wide shot, a planned s
 WARN word cut (editor 2026-12-28, 'pri 6:22 ne izgovori "8 weeks" do konca'): a laid range that ends inside a consonant. The end had been set at the
 end of the word as the transcript gave it, 15.20; the s of 'weeks' ran to 15.31, and the words check had passed the line five times, because the
 recogniser writes 'weeks' from 'week-'. The end of a range is where the SOUND ends plus 40 ms, never the end of the word in a transcript.
+WARN pressed (editor 2026-12-29, 'tam okrog 3:20 je glas in efekti od wana original?'): a sound inside a line that the restoration pushed at least
+8 dB under what HappyWan made: the breath after 'That is not fair' (-11 dB beside the words, -23 in the film), the end of 'fair', the p of 'cup',
+and the zip of the dress in the only shot where it closes, loud in the pilot the editor had approved and silent in nine versions of the film.
+voice_restore.py had printed LOST for two of the four in a log nobody read, and the pilot stood in no list, so no check here looked at it.
+Look at the spectrum and the picture: a word's end or a breath comes back with voice_restore.py --raw a-b, an object (a zip, a knock) with
+--keep a-b@dB; a rattle of the microphone stays out.
 A sound is taken for the person's when both the stem and the finished voice hold it (paper, steps and cups stay in the stem but not in the voice)."""
 import json, os, subprocess, sys
 import numpy as np
@@ -91,6 +99,20 @@ def cut_off(laid, files={}, soft=()):
             u, w = sorted((i, j)); top, high = (e[u:w].max(), g[u:w].max()) if w > u else (-180, -180)
             if w - u >= 3 and (high > top - 4 or top > ref - 18): out.append((t + edge - a, c, edge, j / 100, top - ref, "end" if step > 0 else "start"))      # a consonant (its sound is in the highs) or something loud; a breath's tail is neither
     return out
+def pressed(laid, files={}):
+    """[(scene second, clip, from, to, dB beside the words in HappyWan's stem, dB lost)] of the sounds inside the laid ranges that the finished voice holds at least 8 dB lower (about 0.2 s a clip)"""
+    from scipy.signal import butter, sosfiltfilt
+    out, h, hp = [], SR // 100, butter(4, [150, 7000], "band", fs=SR, output="sos")      # above 7 kHz the chain softens every s on purpose
+    for c, a, b, t in laid:
+        f = files.get(c) or f"clips/{c}.mp4"
+        if not os.path.exists(stem(c)) or not os.path.exists(f): continue
+        if ("press", f) not in C:
+            lv = lambda x: 10 * np.log10(np.convolve(sosfiltfilt(hp, x.mean(1)) ** 2, np.ones(h * 3) / h / 3, "same")[::h] + 1e-12); x, y = lv(pcm(stem(c))), lv(pcm(f)); n = min(len(x), len(y)); C["press", f] = (x[:n] - np.percentile(x[:n], 95), y[:n] - np.percentile(y[:n], 95))
+        x, y = C["press", f]; i, e = int(a * 100), min(int(b * 100), len(x)); on = (x[i:e] > -24) & (x[i:e] - y[i:e] > 8); k = np.where(on)[0]
+        for q in np.split(k, np.where(np.diff(k) > 3)[0] + 1) if len(k) else []:
+            if q[-1] - q[0] >= 5: u = slice(i + q[0], i + q[-1] + 1); out.append((t + q[0] / 100, c, (i + q[0]) / 100, (i + q[-1] + 1) / 100, float(x[u].max()), float(np.median(x[u] - y[u]))))
+    return sorted(set(out))
+def warn_pressed(o): return f"WARN pressed  {o[0]:.2f} s: {o[1]} {o[2]:.2f}-{o[3]:.2f}: HappyWan's own sound, {o[4]:+.0f} dB beside the words, is {o[5]:.0f} dB lower in the finished voice: a word's end or a breath -> voice_restore.py {o[1]} --raw {o[2] - .05:.2f}-{o[3] + .05:.2f}, an object in the picture -> --keep, or say why it stays out"
 def warn_cut(o): return f"WARN word cut  {o[0]:.2f} s: {o[1]}'s range {'stops' if o[5] == 'end' else 'starts'} at {o[2]:.2f} inside a sound that {'runs on to' if o[5] == 'end' else 'began at'} {o[3]:.2f} ({o[4]:+.0f} dB beside the words): a word loses its {'last' if o[5] == 'end' else 'first'} sound; {'end it at' if o[5] == 'end' else 'start it at'} {o[3] + (.04 if o[5] == 'end' else -.02):.2f}"
 def soft_ends(E): return {(s["clip"], round(q[1], 3)) for s in E["shots"] if s.get("clip") and s.get("voice") for q in (s["voice"] if isinstance(s["voice"][0], list) else [s["voice"]]) if len(q) > 4 and q[4] >= .1} | {(y["clip"], round(y["out"], 3)) for y in E.get("voices", []) if y.get("fade_out", 0) >= .1}
 def prep(E):
@@ -135,6 +157,12 @@ if __name__ == "__main__":
     else:
         P = json.load(open("plan.json")); silent = {c["id"] for l in P["locations"] for c in l.get("clips", []) if c.get("silent")}
         for f in sys.argv[1:]:
+            if not f.endswith(".json"):                                                                     # a finished clip without a list
+                c, _, v = f.partition("="); o = pressed([(c, 0, 1e6, 0)], {c: v} if v else {}); print(f"{f}: {len(o)} sounds that the finished voice lost" if os.path.exists(stem(c)) else f"{f}: NOT CHECKED, no {stem(c)}")
+                for x in o: print("  " + warn_pressed(x))
+                continue
             E = json.load(open(f)); S, laid = prep(E); L = left_out(S, laid, silent | set(E.get("takes", {})), E.get("voice_files", {})); print(f"{f}: {len(L)} sounds of people that the cut leaves out")
             for o in L: print("  " + warn(o))
             for o in cut_off(laid, {**{k: v["file"] for k, v in E.get("takes", {}).items()}, **E.get("voice_files", {})}, soft_ends(E)): print("  " + warn_cut(o))
+            br = {(x["clip"], q[0], q[1]) for x in S for q in x.get("breath", [])}                              # laid from HappyWan's own stem: nothing lost there
+            for o in pressed([q for q in laid if q[:3] not in br], {**{k: v["file"] for k, v in E.get("takes", {}).items()}, **E.get("voice_files", {})}): print("  " + warn_pressed(o))

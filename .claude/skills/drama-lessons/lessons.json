@@ -1,5 +1,5 @@
 {
- "next_id": 663,
+ "next_id": 664,
  "lessons": [
   {
    "id": 1,
@@ -17221,6 +17221,25 @@
      "date": "2026-12-28",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-28: the bedroom still (L09b_master) was approved and paid with one white drawer front without knobs above two oak ones; found only when the drawer became a shot of its own. Repaired in the still, second attempt clean at five times magnification."
+    }
+   ]
+  },
+  {
+   "id": 663,
+   "stage": "edit",
+   "rule": "What a cleaned or restored voice took out of a clip is settled before anyone sees the scene: every LOST line of voice_restore.py and every WARN pressed of intercut.py or breaths.py is looked up in the spectrum and in the picture, then given back from HappyWan's own sound (a word's end or a breath with --raw, an object such as a zip with --keep) or named as staying out. A pilot that goes into the film as a finished clip stands in no list: check it by name, breaths.py <clip>.",
+   "why": "The cleaner takes whatever is not clear speech for noise: a zip, the breath after a line, a soft last consonant. The words check passes, because every word is still recognised, and a warning in a log nobody reads is no check.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-29, the editor on the whole ad: 'kaj tam okrog 3:20 je glas in efekti od wana original ali je kaksen vstavek?'. Looked up: the mirror shot had lost the zip of the dress (loud in the approved pilot, silent in nine versions of the film), the breath after 'That is not fair' (12 dB) and the end of 'fair' (11 dB); in other scenes the p of 'cup' (15 dB) and the n of 'done' (10 dB). voice_restore.py had printed LOST for two of the five. Given back from the raw clips, the rest of the mix unchanged."
     }
    ]
   }
