@@ -226,6 +226,14 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   film. Prove it before the editor sees it: the body's sound against the finished ad (correlation 1.0000, level within
   0.05 dB) and three frames (PSNR about 47 dB at CRF 17); the join's glare frames show up in flash_check.py as three
   one-frame shots, as they do in the finished ad.
+- The body's size and frame rate are measured as well, and the final takes them (C20_DUBAI_DE, 2026-12-29: a live video of
+  1080x1920 at 30 fps, our clips 480x854 at 24). Two measures say how the body was made: (1) the share of its detail above
+  the limit of a 480-wide picture (0.8 to 2.1 % of all detail, against 0.4 to 1.7 % for the same frames shrunk to 480 and
+  enlarged again: an enlarged 480p picture, and ours enlarged with Lanczos carry 1.5 to 1.6 %); (2) repeated frames where
+  something moves (every fifth step under a quarter of the median change: 24 frames a second with every fifth repeated, which
+  is what `fps=30` does to our clips). Then the intro is enlarged and conformed the same way and the body stays as it is. A body
+  with real detail above 480p, or with 30 real frames a second, is the editor's decision before the export: generation stays
+  at 480p.
 
 ## 6. Coverage and continuity
 - About 40 s of dialogue or more in a location: at least four setups besides inserts (the master, one close setup per
@@ -239,6 +247,9 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   video models forget a dropped pair of glasses or a handed-over bag between clips unless every prompt states it.
 - The states at every cut (where each person stands and whom they face, what is in their hands, what they wear down
   to gloves and glasses, the set pieces) are written in plan.json "states" and checked by scene_check.py pre (R23).
+  A small figure behind a window or far in the background is a person too: its place, and what it stands on, goes into
+  every clip whose picture shows that spot, its first appearance is an arrival on screen, and its wide and its close
+  shots show the same place (WARN comes / goes; C20_NEIGHBOUR_EN 6:23: James on a ladder that had just stood empty).
 - A clip that continues a conversation opens exactly on the last frame of the clip before it: nobody walks in again,
   and a push-in moves only the camera (editor 2026-12-18, L468).
 - A change of place that runs on in time shows everybody leaving: in the last shot of the old place each person who will
@@ -368,7 +379,8 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   "clean" (voice isolation, then scripts/clean_voice.py: a noise model, the tone of the clip's own studio take, light
   levelling) and "tv" (isolation, then the team's TV dialogue treatment), written in plan.json "voice_chain". On 2026-12-28
   it took "restore" on C20_GIFTTAG_EN and C20_NEIGHBOUR_EN ('Glasovi B', over clean) and "clean" on C20_OMA_DE (over tv and
-  restore). Older ads carry "tv" or "close" (isolation, then scripts/close_mic.py, 2026-12-17). Never two of them on a voice.
+  restore; on 2026-12-29, 47 clips later, the editor called that ad's voices unacceptable, 'ni dovolj čist, realističen,
+  posnet od daleč', and it went to "restore" with cleaned beds: PQ 7.56 -> 7.85, 43 of 47 better, the takes 7.76). Older ads carry "tv" or "close" (isolation, then scripts/close_mic.py, 2026-12-17). Never two of them on a voice.
 - Hiss between the words has three doors, and all three stood open when the editor heard "static, as if badly recorded"
   (C20_NEIGHBOUR_EN L04, 2026-12-24): (1) the voice: the isolation left the video model's hiss 27 to 35 dB under the
   speech in 5 of 12 clips and the compressor of close_mic.py lifted it; (2) the clip's own sound: the no_vocals stem
@@ -441,7 +453,7 @@ Every other level in these files points here (cleanup 2026-12-18: four different
 |---|---|---|
 | Finished voice | -16 LUFS, peak under -1.5 dB | voice_restore.py; clean_voice.py, close_mic.py or the team's TV treatment where the ad carries that chain (R45) |
 | Hiss between the words, every layer | under -52 dB to the speech at 1 to 4 kHz | intercut.py WARN hiss (clean cut: voice under -56, own sounds under -66, bed -56); the last loudness step is one gain, loudnorm lifts the pauses by 3 dB |
-| The bed: room tone or the place's ambience | 22 dB under (street, cafe) to 25 dB under (quiet room) while its hiss band allows it: air_bed.py prints the number (C20_NEIGHBOUR_EN: 31 to 34 under) | after the treatment, clean, never amplified from a near-silent file; finish_wan.sh lays it on the review copy from plan.json "sound" |
+| The bed: room tone or the place's ambience | 22 dB under (street, cafe) to 25 dB under (quiet room) while its hiss band allows it: finish_wan.sh reads it in every review copy (WARN hiss bed; air_bed.py --check) and a bed that fails is low-passed with air_bed.py and laid lower until it passes (C20_NEIGHBOUR_EN: 31 to 34 under; C20_OMA_DE: a party murmur 36, a kitchen 31, a street 38). A bed with voices in it (a party, a cafe) is the loudest in that band: never lay it by the table's number alone. A silent clip's bed lies at the level of its spoken neighbours | after the treatment, clean, never amplified from a near-silent file; finish_wan.sh lays it on the review copy from plan.json "sound" |
 | Foreground action (footsteps, a box set down, a gate) | 14 to 18 dB under | drama-ad el_sfx.py, on the frame of the action |
 | Small background detail | 19 to 24 dB under | |
 | Distant life (a car far off, a dog, a laugh across the room) | 26 to 28 dB under | |

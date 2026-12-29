@@ -36,7 +36,8 @@ the height it needs. A mouth that stays covered even at 1490 (the bottom of the 
 "captions": false beside "shots": no caption file is read and none is burned (a cut whose captions are made elsewhere, such as new
 intros for a body with its own caption style, or a rough cut of clips that are not finished yet).
 "layers": [{"file", "at": scene second, "in", "out", "db" or "env": [[scene second, dB], ...], "fade_in", "fade_out", "lp", "hp",
-"loop": seconds, "room": seconds of a dark tail (the next room), "music": true}] lays sounds and music (stems: <out>_fx.wav, _music.wav).
+"loop": seconds, "room": seconds of a dark tail (the next room), "music": true}] lays sounds and music (stems: <out>_fx.wav, _music.wav). A boom, an impact, a whoosh, a sting
+also needs "why": what it adds ("the white flash: the jump to that evening"); without it WARN effect names it, and says when it lies on a hard cut (L670).
 
 Picture: raw/<clip>_clean.mp4 (the finished clip without captions), else its take in plan.json. Voice: clips/<clip>.mp4 (the
 finished voice chain), or the file named for it in "voice_files": {"L07h": "tmp/new/L07h.wav"} (to hear another treatment in the
@@ -45,7 +46,7 @@ its raw's own sound + 2 dB (none when it was made with its sound off). The stem 
 the seconds; "own_db" -10 to -14 on that shot takes them out. Bed: one continuous loop under the whole scene, <bed_under> dB under the voice.
 Captions: the rows of tmp/<clip>_tv.ass whose words are in a laid voice, moved to the scene's time and burned once at the end; a
 row keeps its height; a row never starts before its voice or runs into the next row, nor stands on the last frame of the shot before; WARN caption names a row that comes up before its
-words, WARN word cut a range that ends or starts inside a word (set it by the sound, not by the transcript), WARN voice track names sound in the voice track where no caption speaks. Writes <out.mp4>, <out>_list.json
+words, WARN cheek a shot over which another shot's words run while the speaker stands at its edge with a still cheek (L669, people_check.py --over), WARN word cut a range that ends or starts inside a word (set it by the sound, not by the transcript), WARN voice track names sound in the voice track where no caption speaks. Writes <out.mp4>, <out>_list.json
 (the shots with their scene times) and tmp/<out>_captions.ass, and prints every shot, the mean length and the loudness."""
 import json, os, re, subprocess, sys
 import numpy as np, soundfile as sf
@@ -115,7 +116,7 @@ def add(dst, x, at, f_in, f_out):
     x = x.copy(); a, b = int(f_in * SR), int(f_out * SR)
     if a: x[:a] *= np.sin(np.linspace(0, np.pi / 2, a))[:, None] ** 2
     if b: x[-b:] *= np.cos(np.linspace(0, np.pi / 2, b))[:, None] ** 2
-    i0 = max(0, -at); x = x[i0:]; at = max(0, at); x = x[:len(dst) - at]; dst[at:at + len(x)] += x
+    i0 = max(0, -at); x = x[i0:]; at = max(0, at); x = x[:max(0, len(dst) - at)]; dst[at:at + len(x)] += x      # a sound that starts after the cut's end is left out
 def row_tail(o, s):
     """samples at the head of the shot in which its own sound is still that of the row before: the model cuts its sound up to 0.1 s after its picture"""
     h = SR // 100; a = s["fa"] * SPF; x = o[max(0, a - 6 * h):a + 40 * h].mean(1); m = len(x) // h
@@ -145,6 +146,7 @@ def db(x): return 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9)
 import breaths                              # the sobs, sighs, laughs and breaths that HappyWan made with the face: laid where the list names them, named where it does not
 heard = list(laid)
 for o in breaths.cut_off(laid, {**{k: v["file"] for k, v in E.get("takes", {}).items()}, **E.get("voice_files", {})}, breaths.soft_ends(E)): print(breaths.warn_cut(o))
+for o in breaths.pressed(laid, {**{k: v["file"] for k, v in E.get("takes", {}).items()}, **E.get("voice_files", {})}): print(breaths.warn_pressed(o))      # a word's end, a breath or a zip that the cleaned voice no longer holds
 BREATH = breaths.lay(S, voice, heard)
 for c, a, b, at, lu in BREATH: print(f"breath {at:.2f} s: {c} {a:.2f}-{b:.2f}, {lu:+.0f} LU beside the words")
 for o in breaths.left_out(S, heard, {c for c in CL if CL[c].get("silent")} | set(E.get("takes", {})), E.get("voice_files", {})): print(breaths.warn(o))
@@ -159,6 +161,10 @@ if E.get("bed"):
     x = pcm(E["bed"]); reps = int(np.ceil(len(mix) / len(x))) + 1; bed = np.vstack([x] * reps)[:len(mix)]
     bed *= 10 ** ((vl - E.get("bed_under", 27) - db(bed)) / 20); mix = mix + bed
 LAY = np.zeros_like(mix); MUS = np.zeros_like(mix)
+for y in E.get("layers", []):               # an accent has a job that the picture, the voice and the music do not do already, or it is left out (L670: the editor took two out of one ad)
+    if y.get("music") or y.get("why") or not re.search(r"boom|impact|whoosh|swoosh|sting|riser|thud|slam|(?<![a-z])hit(?![a-z])", os.path.basename(y["file"]), re.I): continue
+    d, k = min((abs(y["at"] - s["at"] / FPS), k) for k, s in enumerate(S)); plain = d < .12 and not any("fade" in str(s.get("grade", "")) for s in S[max(0, k - 1):k + 1])
+    print(f"WARN effect  {y['at']:.2f} s: {os.path.basename(y['file'])}" + (" lies on a hard cut, where R31 lays no effect" if plain else "") + ': what does it add that the picture, the voice and the music do not? Write it in the layer as "why", or take the layer out (L670)')
 for y in E.get("layers", []):
     x = pcm(y["file"]); a = y.get("in", 0); x = x[int(a * SR):int(y["out"] * SR) if "out" in y else None]
     if y.get("loop"): x = np.vstack([x] * (int(np.ceil(y["loop"] * SR / len(x))) + 1))[:int(y["loop"] * SR)]
@@ -257,6 +263,9 @@ def cap_words(rows):
         k = free[int(a * 100):int(b * 100)]; top = lev[int(a * 100):int(b * 100)][k].max()
         if k.sum() >= 12: print(f"WARN voice track  {a:.2f}-{b:.2f} s: {k.sum() / 100:.1f} s of sound where no caption speaks, up to {top:+.0f} dB to the voice: steps or a thud the isolation kept (narrow that shot's \"voice\", its own sound has them), a breath, a laugh, or a missing row")
 if not NOCAP: cap_words(rows)
+if not OLD:                                 # one shot's words over the picture of another, at whose edge the speaker stands with a cheek that does not move (WARN cheek)
+    try: import people_check; people_check.over([(s["at"] / FPS, (s["at"] + s["n"]) / FPS, s.get("clip") or os.path.basename(s["pic"]), None if s.get("pic") else s["clip"], (s["at"] - s["fa"]) / FPS) for s in S], [o for o in laid if o[0] not in E.get("takes", {})], f"tmp/{NAME}_pic.mp4", NAME)
+    except Exception as x: print(f"note  the check for the speaker's still cheek did not run ({x}): look yourself at every shot over which another shot's words run")
 rows = [r[:3] for r in rows]
 for q, r in zip(rows, rows[1:]): q[1] = min(q[1], r[0] - .02)
 if OLD and not NOCAP:

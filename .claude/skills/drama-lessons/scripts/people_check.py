@@ -2,6 +2,7 @@
 """people_check.py: is there a person in a shot who should not be there? Counts the people in every shot and compares them with the people of its SETUP.
     python3 people_check.py <clip> [<video>]            (from the ad folder) a generated clip; by default plan.json "take", or else the take marked best in progress.json
     python3 people_check.py --edl <edl.json>            every shot of a cut made with intercut.py
+    python3 people_check.py --over <edl.json> [<film.mp4> [<second of the film where the list starts>]]    whose words run over whose shoulder (WARN cheek); intercut.py runs it on every render
 Run it on every new clip and on every cut before the editor sees it. The model draws a person whose sheet is attached, or whom LAYOUT places "behind her", into shots whose row keeps him
 out of frame (L485): C20_GIFTTAG_EN L06d (2026-12-24) had the husband standing behind the wife while she looked at him beside the lens; the editor saw a second man.
 How: the people of a shot are "frames" of its SETUP in blocking/<place>*_setups.json (the file whose SETUP line stands in the prompt word for word); the people seen are counted by an open
@@ -58,7 +59,40 @@ def rows(cid):
         for k, line in q.items():
             if isinstance(line, str) and line in t: W[k] = src.get(k, {}).get("frames")
     return [(float(a), float(b), k, W.get(k)) for a, b, k in re.findall(r"^(\d+\.\d+)-(\d+\.\d+) \| (?:SETUP )?(\w+)[:,.]", t, re.M)]   # "SETUP C: ..." and "SETUP C, @image2 behind her: ..."
+def over(S, laid, video, name, t0=0):
+    """WARN cheek: another shot's words run for 0.3 s or more over a shot at whose edge somebody stands with the head in the frame. In a shot over the shoulder that is the speaker herself: her cheek, soft and
+    large in the foreground, does not move with her words, and the editor sees it at once (C20_GIFTTAG_EN 0:51, 2026-12-29: 3 real faults and one shot with only her hair in 50 such shots).
+    S: [(from s, to s, name, clip or None for a picture, second of the cut at which the clip's 0 lies)]; laid: [(clip, in, out, second of the cut)]; t0: where the cut starts in the video"""
+    q = cv2.VideoCapture(video); run = None; sheet = []; bad = 0
+    for k, (a, b, nm, clip, off) in enumerate(S, 1):
+        W = [(max(a, at), min(b, at + y - x), c) for c, x, y, at in laid if min(b, at + y - x) - max(a, at) >= .3 and not (c == clip and abs(at - x - off) < .06)]
+        if not W: continue
+        x, y = min(w[0] for w in W), max(w[1] for w in W); hit = []; run = run or net()
+        for t in (x + .05, (x + y) / 2, y - .08):
+            q.set(cv2.CAP_PROP_POS_FRAMES, round((t0 + t) * 24)); ok, f = q.read(); e = [z for z in people(run, f, .28) if z[1] < .4 and (z[0] < .03 and z[2] < .45 or z[2] > .97 and z[0] > .55)] if ok else []
+            if e: hit.append((t, f, min(e, key=lambda z: z[2] - z[0])))
+        if len(hit) < 2: continue
+        t, f, z = hit[0]; left = z[0] < .03; bad += 1; h, w = f.shape[:2]
+        print(f"WARN cheek  {x:.2f}-{y:.2f} s, shot {k} ({nm}): words of {', '.join(sorted({c for *_, c in W}))} run over it while somebody stands at its {'left' if left else 'right'} edge, {(z[2] if left else 1 - z[0]) * 100:.0f} % of the width. If that is the speaker, her cheek stays still under her own words: let her own shot run on, crop her out (at most 115 %) or show the listener alone; only hair and a shoulder from behind may stay. Look: tmp/{name}_over.png")
+        for t, f, z in (hit[0], hit[-1]):
+            g = f.copy(); cv2.rectangle(g, (int(z[0] * w), int(z[1] * h)), (int(z[2] * w), int(z[3] * h)), (0, 0, 255), 2); cv2.putText(g, f"shot {k}  {t:.2f}", (int(w * .3), 28), cv2.FONT_HERSHEY_SIMPLEX, .6, (0, 255, 255), 2)
+            c = f[:, :w // 4] if left else f[:, -(w // 4):]; c = cv2.convertScaleAbs(c, alpha=1.4, beta=8)[int(h * .08):int(h * .58)]; sheet.append(np.hstack([cv2.resize(g, (h * 9 // 16 * 480 // h, 480)), cv2.resize(c, (int(c.shape[1] * 480 / c.shape[0]), 480), interpolation=cv2.INTER_CUBIC)]))
+    if sheet:
+        w = max(s.shape[1] for s in sheet); sheet = [np.hstack([s, np.zeros((480, w - s.shape[1], 3), np.uint8)]) for s in sheet]; sheet += [np.zeros_like(sheet[0])] * (-len(sheet) % 4); cv2.imwrite(f"tmp/{name}_over.png", np.vstack([np.hstack(sheet[i:i + 4]) for i in range(0, len(sheet), 4)]))
+    return bad
+def over_list(edl, video=None, t0=0):
+    """over() for a list that is already cut: the same stretches as intercut.py lays"""
+    e = json.load(open(edl)); name = os.path.splitext(os.path.basename(edl))[0]; name = name[4:] if name.startswith("edl_") else name; S, L, t = [], [], 0
+    for s in e["shots"]:
+        n = round(s["out"] * 24) - round(s["in"] * 24); off = (t - round(s["in"] * 24)) / 24; c = None if s.get("pic") else s.get("clip"); S.append((t / 24, (t + n) / 24, c or os.path.basename(s["pic"]), c, off)); t += n
+        r = (s["voice"] if "voice" in s else [s["in"], s["out"]]) if c else None
+        for q in [] if not r else r if isinstance(r[0], list) else [r]: L.append((c, q[0], q[1], off + q[0] + (q[2] if len(q) > 2 else 0)))
+    L += [(v["clip"], v["in"], v["out"], v["at"]) for v in e.get("voices") or []]; video = video or f"tmp/{name}_pic.mp4"
+    if not os.path.exists(video): sys.exit(f"{video} is not there: give the finished cut, python3 people_check.py --over {edl} <film.mp4> [<second where the list starts>]")
+    bad = over(S, [q for q in L if q[0] not in e.get("takes", {})], video, name, t0)      # a take is a voice-over: nobody in the picture speaks it (L447 is its rule)
+    print(f"{name}: " + (f"{bad} shot(s) with another shot's words over somebody at the edge, tmp/{name}_over.png" if bad else "no speaker's shoulder under another shot's picture")); return bad
 def main(a):
+    if a[0] == "--over": return over_list(a[1], a[2] if len(a) > 2 else None, float(a[3]) if len(a) > 3 else 0)
     if a[0] == "--edl":
         e = json.load(open(a[1])); name = os.path.splitext(os.path.basename(a[1]))[0]; Q = []; t0 = 0
         for i, s in enumerate(e["shots"], 1):
