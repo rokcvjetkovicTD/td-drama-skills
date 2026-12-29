@@ -2,16 +2,19 @@
 """One tone for a speaker from line to line and no sharp s sounds: the last look at the voices layer of a finished cut (after voice_restore.py, before the mix).
 
     python3 voice_even.py <voices.wav> <phrases.json>                       measures only: every speaker's tone against a finished drama, the sharp lines by film time
-    python3 voice_even.py <voices.wav> <phrases.json> --out <new.wav>       evens it out (17 s for a film of 9 minutes), then measures the new file
+    python3 voice_even.py <voices.wav> <phrases.json> --out <new.wav> [--knee -17.5]   evens it out (under a minute for a film of 9 minutes), then measures the new file;
+                                                                            --knee: from which level to the vowels an s is held (-16 leaves more s, -19 less)
 phrases.json: [[from s, to s, "Sarah"], ...], a line or a breath group each (the captions' times with the speaker of lines.json).
 
 Why: the lines of one speaker come from many clips, each restored on its own, so her voice changes its tone from cut to cut, and the restored voice is far brighter
 on top than a mixed drama. Two finals of this editor were sent back for "weak" voices with every clip at PQ 7 to 8 (C20_NAN_EN, C20_GIFTTAG_EN): that meter hears only up to 8 kHz.
 C20_GIFTTAG_EN, 128 phrases, against the finished reference drama (39): 8 to 12 kHz against 0.5 to 1 kHz -17.5 dB in the middle (reference -26.3), 39 lines over -14 (reference none);
-the strongest s sounds 14.4 dB under the vowels (17.9). After this script: -23.0, no line over -14, s sounds 19.2 under; every word, start time (lag 0 samples), breath and laugh the same; PQ 7.49 to 7.47.
+the strongest s sounds 14.4 dB under the vowels (17.9). After this script: -22.5, no line over -14, s sounds 18.0 under; every word, start time (lag 0 samples), breath and laugh the same; PQ 7.49 to 7.47. The first
+version held the s sounds down to 19.2 and took 5 to 8 kHz 4 dB under the reference (voice_polish.py --measure): that is the way to a muffled voice, so they stop at the reference now.
 What it does, line by line: the tone curve measured on the vowels moves three quarters of the way to the speaker's own middle, which itself moves 60 % towards the reference (at most -5 and
-+4 dB under 4 kHz, never brighter on top); s sounds over -18.5 dB to the line's vowels are cut to a third (at most 11 dB); the line keeps its loudness, a line that sinks far under its
++4 dB under 4 kHz, never brighter on top); s sounds over -17.5 dB to the line's vowels are cut to a third (at most 11 dB, fully from 8 kHz up, not at all under 4.5); the line keeps its loudness, a line that sinks far under its
 speaker's usual level comes up by at most 3 dB. It is an equaliser: no compressor, no isolation, no model, so nothing is spoken again.
+voice_polish.py is the same idea one step earlier, clip by clip with one fixed curve (it also cuts the lows); this one works on the finished cut and evens the lines out against each other. Never both.
 It changes a voice the editor may have approved: it is said, and the editor hears the same places before and after in one file (R45). A faint or rough voice is not its case."""
 import json, sys
 import numpy as np, soundfile as sf
@@ -19,7 +22,7 @@ from scipy.ndimage import minimum_filter1d, uniform_filter1d
 from scipy.signal import butter, sosfilt
 SR = 48000; C = np.array([90, 130, 200, 320, 500, 800, 1250, 2000, 3150, 5000, 7000, 9000, 11500, 14500.])       # centres of the tone curve
 REF = np.array([-22.2, -3.7, 4.0, 2.9, 2.2, 1.0, -3.1, -7.4, -11.5, -18.7, -25.5, -30.3, -34.1, -40.1])           # the reference drama's speakers (V1), vowels, dB against 350 to 1800 Hz
-KNEE, RATIO, MOST = -18.5, 3.0, -11.0; T = lambda s: f"{int(s // 60)}:{s % 60:04.1f}"
+KNEE, RATIO, MOST = -17.5, 3.0, -11.0; T = lambda s: f"{int(s // 60)}:{s % 60:04.1f}"
 
 
 def frames(m, n, h): p = np.pad(m, (n // 2, n)); return np.lib.stride_tricks.sliding_window_view(p, n)[::h][:(len(p) - n) // h + 1]
@@ -56,7 +59,8 @@ def ola(x, n, h, gain):                                                         
 
 def even(X, P):
     m = X.mean(1).astype(np.float64); Tn = tone(m, P); who = sorted({p[2] for p in P}); G = np.zeros_like(Tn); mid = {w: np.median(Tn[[i for i, p in enumerate(P) if p[2] == w]], 0) for w in who}
-    goal = {w: v + np.where(C < 4000, np.clip(.6 * (REF - v), -2.5, 2.5), np.clip(.6 * (REF - v), -5, 0)) for w, v in mid.items()}
+    pull = lambda d: np.select([C < 4000, C < 8000], [np.clip(.6 * d, -2.5, 2.5), np.clip(.3 * d, -2.5, 0)], np.clip(.6 * d, -5, 0))          # 4 to 8 kHz carries the consonants: half as much there
+    goal = {w: v + pull(REF - v) for w, v in mid.items()}
     for i, (a, b, w) in enumerate(P):
         d = goal[w] - Tn[i]; d[:3] = d[:3].mean(); d = np.convolve(np.pad(d, 1, mode="edge"), [.25, .5, .25], "valid"); s = min(1, (b - a) / 1.2); d *= .75 * s + .35 * (1 - s); G[i] = np.where(C < 4000, np.clip(d, -5, 4), np.clip(d, -8, 1.5))
     kx, ky = [], []                                                                                  # every line has its own curve; the next one takes over in the pause
@@ -68,7 +72,7 @@ def even(X, P):
     for a, b, _ in P: i, j = int(a * SR / h), max(int(a * SR / h) + 2, int(b * SR / h)); lv[max(0, i - 8):j + 20] = np.percentile(lo[i:j], 92)
     ok = ~np.isnan(lv); lv = np.interp(np.arange(K), np.nonzero(ok)[0], lv[ok]); red = np.maximum(-np.maximum(0, hi - lv - KNEE) * (1 - 1 / RATIO), MOST); red = uniform_filter1d(minimum_filter1d(red, 5), 5); rel = np.empty_like(red); s = 0.
     for i, v in enumerate(red): s = v if v < s else s + (v - s) * .12; rel[i] = s                    # closes at once, opens over about 25 ms
-    sh = np.clip(np.log2(np.maximum(f, 1) / 3600) / np.log2(5600 / 3600), 0, 1); O = np.stack([ola(Y[:, c], n, h, lambda Z: Z * 10 ** (rel[:len(Z), None] * sh[None] / 20)) for c in range(X.shape[1])], 1); mo = O.mean(1)
+    sh = np.clip(np.log2(np.maximum(f, 1) / 4500) / np.log2(8000 / 4500), 0, 1); O = np.stack([ola(Y[:, c], n, h, lambda Z: Z * 10 ** (rel[:len(Z), None] * sh[None] / 20)) for c in range(X.shape[1])], 1); mo = O.mean(1)
     kw = lambda x: sosfilt(butter(2, [180, 3500], "band", fs=SR, output="sos"), x); A, B = kw(m), kw(mo); at = lambda a, b: slice(int(a * SR), int(b * SR))                     # loudness of the vowels: a breath in a line fooled it by 5 dB
     keep = [float(np.clip(10 * np.log10((A[at(a, b)] ** 2).mean() / ((B[at(a, b)] ** 2).mean() + 1e-15)), -2, 2)) for a, b, _ in P]; top = [10 * np.log10(np.mean(np.sort(A[at(a, b)] ** 2)[-int(.4 * (b - a) * SR):]) + 1e-12) for a, b, _ in P]
     usual = {w: np.median([v for v, p in zip(top, P) if p[2] == w]) for w in who}; up = [float(np.clip(.6 * (usual[p[2]] - 1 - v), 0, 3)) for v, p in zip(top, P)]; g = [x + y for x, y in zip(keep, up)]
@@ -78,7 +82,9 @@ def even(X, P):
 
 
 def main():
+    global KNEE
     A = sys.argv[1:]; out = None
+    if "--knee" in A: i = A.index("--knee"); KNEE = float(A[i + 1]); del A[i:i + 2]
     if "--out" in A: i = A.index("--out"); out = A[i + 1]; del A[i:i + 2]
     if len(A) != 2: sys.exit(__doc__)
     X, sr = sf.read(A[0], dtype="float32", always_2d=True); P = [tuple(p[:3]) for p in json.load(open(A[1]))]

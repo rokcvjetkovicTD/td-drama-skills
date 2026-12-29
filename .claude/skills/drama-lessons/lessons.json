@@ -1,5 +1,5 @@
 {
- "next_id": 692,
+ "next_id": 693,
  "lessons": [
   {
    "id": 1,
@@ -18083,6 +18083,25 @@
      "date": "2026-12-29",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-29: 'tag into the box' -46 dBFS by percentile, 13 dB under the speech by the ear's measure; after the first raise 4 dB under; the raise was taken back to 0 to 4 dB."
+    }
+   ]
+  },
+  {
+   "id": 692,
+   "stage": "edit",
+   "rule": "After every sound laid into a finished mix, run the recogniser again on that place: a short, bright sound (a cup, a knock) that lands inside a word can change the word although it lies 17 dB under the speech. It moves into a pause or stays out, even when it is HappyWan's own.",
+   "why": "The level rules are averages: a cup's click is over in 0.1 s and sits exactly in the band of the consonants.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-29, 6:08.27: the clip's own cup laid under 'calling' at -17.4 dB, the recogniser heard 'cooling' (0.82) in both windows; without the cup 'calling' (0.97 in a 4 s window)."
     }
    ]
   }

@@ -1286,9 +1286,12 @@ Rules live in SKILL.md, not here.
   1750 to 2100 Hz in an American one.
 - A silent track reads as some accent too: a first reading said the whole mirror monologue was American, because the voices file was empty in that scene. The script now stops on silence; for any other
   measure on a layer, print its level at that place first.
-- `scripts/voice_even.py` (17 s for 9 minutes) is the free counterpart of what an outside cleaner did to a rejected final (L401): there 4 to 8 kHz came down by 3.5 dB, 8 to 12 kHz by 6.9 and nothing under
-  2 kHz by more than 1. It needs the voices layer of the whole film (stems of the recipe) and the phrases with their speakers. Loudness of a line is read on 180 to 3500 Hz: a breath in a line
-  once made it lift the line by 4.7 dB. After it: words before and after by the same recogniser (differences come from its windows: hear a doubtful place again in a 6 s window), lag 0, no new clicks.
+- `scripts/voice_even.py` (under a minute for 9 minutes of film) is the free counterpart of what an outside cleaner did to a rejected final (L401): there 4 to 8 kHz came down by 3.5 dB, 8 to 12 kHz by
+  6.9 and nothing under 2 kHz by more than 1. It needs the voices layer of the whole film (stems of the recipe) and the phrases with their speakers. Loudness of a line is read on 180 to 3500 Hz: a
+  breath in a line once made it lift the line by 4.7 dB. After it: words before and after by the same recogniser (differences come from its windows: hear a doubtful place again in a 6 s window), lag 0,
+  no new clicks. It works on the finished cut, line against line; voice_polish.py does the like clip by clip before the cut with one fixed curve and also cuts the lows: one of the two, never both.
+  Read the result with `voice_polish.py --measure <new voices> <reference's voices>` too: the first setting (s sounds at 19 dB under the vowels) had put 5 to 8 kHz 4 dB under the reference, the way to
+  a muffled voice; now 2 dB, s sounds level with the reference (-11.8 and -11.9). `--knee -16` leaves more s, `--knee -19` less: the editor's ear decides.
 - `scripts/room_gaps.py` lists the pauses of every place that hold only voice and music. Clips whose own sound was turned off for its hiss (own_db -60 in an intercut.py list) are the first suspects:
   cleaned with dehiss.py their few real sounds come back alone (the drawer, five steps towards the present, the fingers on the cup). One source of the story carries several places: the same
   family round the table, behind the door of the corridor (low-pass 850 Hz) and next door to the kitchen (750 Hz), silent where a line is intimate.
