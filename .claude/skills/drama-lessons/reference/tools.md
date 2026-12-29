@@ -395,6 +395,22 @@ Rules live in SKILL.md, not here.
   drops (b, p, f) or hums (m). mouth_sheet.py with step 0.042 around five or six such words shows it. C20_GIFTTAG_EN L07j
   read -333 and -542 ms (r 0.36 to 0.74) and was exact on all six: the correlation had locked on the neighbouring syllable.
 
+### lips_to_voice.py: a new picture under a voice that stays (free)
+- When: a spoken shot is generated again (place, prop, light, face) and the editor has already approved the voice in the film. HappyWan
+  speaks the line in another rhythm (L452), the approved voice is never cut or stretched, so the picture follows it. picture_fit.py is for a
+  whole clip under a studio take (it stretches phrases and repeats frames); this one is for one shot, and nothing in a phrase is touched.
+- `python3 lips_to_voice.py raw/<clip>.mp4 <approved voice or stem .wav> <second of the shot's first frame in it> <frames> <out.mp4> --dry`
+  prints every phrase with its offset in whole frames (1 s), without `--dry` it writes the shot (15 s): the clip's own frames while he
+  speaks, made frames only in the lead-in and in the pauses, exactly the asked length, no sound, no captions. Give it the voice alone (the
+  dialogue or phone stem), not the mix with music.
+- The proof of the lips is in that print: "spread" under half a frame means that both readings run alike inside the phrase, so the lips sit
+  as in the raw clip, where they belong to their own voice. lip_offset.py jumps on such short lines (also on the approved old shot) and three
+  closed sounds give lip_closures.py no verdict: look at mouth_sheet.py instead.
+- Order the clip at least a second longer than the shot and let the line begin early in it: 9 to 10 frames before the first word had to
+  carry 12 to 20 frames of film; with 20 or more no frame is made there. `--sway 2.4` keeps the face alive on the cut when there are too few.
+- C20_NEIGHBOUR_EN 6:27 and 6:33 (2026-12-29): the new shots spoke 0.64 and 0.56 s too early; offsets -10, -7, -3 and -3, -13 frames, the
+  same as found by hand in half an hour; tried on two clips whose offset was known (+5, +10) and on a voice with changed pauses (-7, -12, -9).
+
 ## The same person as in the approved scene: face_compare.py
 - face_compare.py <out.jpg> "label|clip|second" ... lays one person's face from several clips side by side at the same
   face size, neck and shoulders included, and prints skin tone and light. Run it on every pilot against the approved
@@ -815,6 +831,9 @@ Rules live in SKILL.md, not here.
   - Any warp of YUV planes fills its border by replication, never with 0. U and V at 0 are green: C20 v30 showed green
     lines on the left edge of the bridge (up to 17 percent of the edge pixels; the editor saw them). Fixed in v31. After
     every warp, count edge pixels with U and V both under 100: the original clip has none.
+- repeat_check.py on a film cut with assemble_sync.py: give it the edit list (`--lists edl_final.json`, from the ad folder; since 2026-12-29).
+  Then every REPEAT says whether it is the same footage or one person who keeps still, and the last line counts the shots that share source
+  frames. C20_NEIGHBOUR_EN v17: five repeats, all people standing or listening, no source frame used twice.
 
 ## speech_look.py: is the word missing, dragged or late?
 - Word times cannot tell. Whisper stretches the first word of a line back over the silence or breath before it: finish_wan.sh
