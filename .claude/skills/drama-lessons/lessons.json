@@ -15437,10 +15437,10 @@
   {
    "id": 585,
    "stage": "edit",
-   "rule": "Compare every caption with the faces under it before a cut goes out: under the chin and inside the 1:1 zone, never on the mouth, also of a listener who lowers his head (intercut.py: cap_auto, WARN caption).",
+   "rule": "Compare every caption with the faces under it before a cut goes out: under the chin and inside the 1:1 zone, never on the mouth, also of a listener who lowers his head (intercut.py: cap_auto, WARN caption). In a close-up with no room for two lines under the chin the line becomes two captions of one line each, changed on the cut or at a pause of the voice.",
    "why": "In close framing the standard caption height lies on chins and mouths; on a contact sheet of whole shots it is easy to miss.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -15450,7 +15450,15 @@
      "date": "2026-12-24",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN: the approved dinner cut v6 has a caption on the chin of the listening husband at 0:31; in the kitchen preview 27 of 58 captions had to go to the bottom of the zone (2026-12-24)"
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-29, 6:09: a close-up came in under a line that had two caption lines; at the lowest place inside 1:1 (y 1490 of 1920) the upper line touched the chin (73.8 % of the height, the upper line begins at about 71.5 %). Split at the cut into 'And that's why your belly' and 'looks flatter instead of harder.', one line each, it starts at 74.8 %. The editor took the sample ('Zamenjaj kader')."
     }
+   ],
+   "history": [
+    "Compare every caption with the faces under it before a cut goes out: under the chin and inside the 1:1 zone, never on the mouth, also of a listener who lowers his head (intercut.py: cap_auto, WARN caption)."
    ]
   },
   {
@@ -17830,7 +17838,7 @@
    "rule": "Every check of a final runs on the file that goes out: after another export run all of them again, the repeat check too. A shot used twice is found by its source frames (repeat_check.py --lists final/package.json), not by the picture alone.",
    "why": "A label, a caption or another grade makes the same footage look a little different: one export stays just under the check's threshold, the next one just over it.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -17840,6 +17848,11 @@
      "date": "2026-12-29",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-29: the zip of the dress stood at 2:58 and again at 6:09 (28 frames) in the approved cut and in two finals. The check on the first export named only four moments of people who keep still and was not run again on the second; on the third it named the zip. Compared by source frames it is the only one in 228 shots."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-29: shown as a short free sample beside the final (Sarah's own unused close-up in place of the zip, the voice and the sound unchanged) and swapped after the editor's word 'Zamenjaj kader', before the upload."
     }
    ]
   }
