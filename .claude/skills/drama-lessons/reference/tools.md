@@ -155,6 +155,12 @@ Rules live in SKILL.md, not here.
   voice, lips with the words. That clip had two double-step patterns, every 24 and every 20 frames: run skip_smooth.py again on
   the `_smooth` file when finish_wan.sh still prints WARN jumps (the WARN turn of the first pass was gone after the second).
   preflight.py prints 'no Audio 1' and 'no sheet passed' for such a body: both stay, said with the price.
+  Two speakers in one such clip work too (I1Df, 16 s, 168.8 credits, first take: a man rises and toasts, his wife answers, he
+  answers and sits; 26 words right, each from its own mouth, his two lines in one voice). The lines came up to 0.6 s off their
+  written seconds and faster than written (3.4 to 5.8 words a second). 'The quiet murmur of a few dinner guests' in the prompt
+  came as short voiced sounds between the lines, 11 to 15 dB under the words: voice_restore.py prints LOST and intercut.py
+  WARN pressed for them. Measure their pitch and run a recogniser there; without words they are the room and stay in the
+  clip's own sound.
 - HappyWan and HappyWan Prime take audio only as reference_audio and speak the lines again. Only wan/wan2.7-i2v with
   driving_audio plays our audio untouched: 2 to 15 s, one first frame [L315]
 - wan2.7-i2v makes only 720P or 1080P and needs the audio as a public URL: it is not 480p, so it is used only with the
@@ -394,6 +400,23 @@ Rules live in SKILL.md, not here.
 - The proof on short lines is the closed sounds: on m, b, p, f and v the lips must be shut in the frames where the voice
   drops (b, p, f) or hums (m). mouth_sheet.py with step 0.042 around five or six such words shows it. C20_GIFTTAG_EN L07j
   read -333 and -542 ms (r 0.36 to 0.74) and was exact on all six: the correlation had locked on the neighbouring syllable.
+
+### lips_to_voice.py: a new picture under a voice that stays (free)
+- When: a spoken shot is generated again (place, prop, light, face) and the editor has already approved the voice in the film. HappyWan
+  speaks the line in another rhythm (L452), the approved voice is never cut or stretched, so the picture follows it. picture_fit.py is for a
+  whole clip under a studio take (it stretches phrases and repeats frames); this one is for one shot, and nothing in a phrase is touched.
+- `python3 lips_to_voice.py raw/<clip>.mp4 <approved voice or stem .wav> <second of the shot's first frame in it> <frames> <out.mp4> --dry`
+  prints every phrase with its offset in whole frames (1 s), without `--dry` it writes the shot (15 s): the clip's own frames while he
+  speaks, made frames only in the lead-in and in the pauses, exactly the asked length, no sound, no captions. Give it the voice alone (the
+  dialogue or phone stem), not the mix with music.
+- The proof of the lips is in that print: "spread" under half a frame means that both readings run alike inside the phrase, so the lips sit
+  as in the raw clip, where they belong to their own voice. lip_offset.py jumps on such short lines (also on the approved old shot) and three
+  closed sounds give lip_closures.py no verdict: look at mouth_sheet.py instead.
+- Order the clip at least a second longer than the shot and let the line begin early in it: 9 to 10 frames before the first word had to
+  carry 12 to 20 frames of film; with 20 or more no frame is made there. `--sway 2.4` keeps the face alive on the cut when there are too few.
+- No approved example yet: the editor turned down the film with these two shots (2026-12-29, reason not named) and kept the version before.
+- C20_NEIGHBOUR_EN 6:27 and 6:33 (2026-12-29): the new shots spoke 0.64 and 0.56 s too early; offsets -10, -7, -3 and -3, -13 frames, the
+  same as found by hand in half an hour; tried on two clips whose offset was known (+5, +10) and on a voice with changed pauses (-7, -12, -9).
 
 ## The same person as in the approved scene: face_compare.py
 - face_compare.py <out.jpg> "label|clip|second" ... lays one person's face from several clips side by side at the same
@@ -840,6 +863,9 @@ Rules live in SKILL.md, not here.
   - Any warp of YUV planes fills its border by replication, never with 0. U and V at 0 are green: C20 v30 showed green
     lines on the left edge of the bridge (up to 17 percent of the edge pixels; the editor saw them). Fixed in v31. After
     every warp, count edge pixels with U and V both under 100: the original clip has none.
+- repeat_check.py on a film cut with assemble_sync.py: give it the edit list (`--lists edl_final.json`, from the ad folder; since 2026-12-29).
+  Then every REPEAT says whether it is the same footage or one person who keeps still, and the last line counts the shots that share source
+  frames. C20_NEIGHBOUR_EN v17: five repeats, all people standing or listening, no source frame used twice.
 
 ## speech_look.py: is the word missing, dragged or late?
 - Word times cannot tell. Whisper stretches the first word of a line back over the silence or breath before it: finish_wan.sh
@@ -1059,6 +1085,10 @@ Rules live in SKILL.md, not here.
   to 8.2 against 6.2 to 7.9; with no guide take it prints 'no guide found' and leaves the tone as made, so a short quiet
   line can stay dark: measure its vowels against the speaker's other lines (voice_balance.py) and lift that span with
   one shelf when they lie 5 dB or more apart (`treble=g=5:f=3000:t=s:enable='between(t,a,b)'`).
+  intercut.py still needs each clip's Demucs stems (tmp/stems/htdemucs/<clip>_src) for the clip's own sound: a clip that only went
+  through voice_restore.py stops it with 'float - NoneType' in lufs(); run local_voice.py on it once for the stems. A caption step
+  that hears a whole track can miss one short unstressed word that the clip alone has ('some' in 'leave some cake'): hear the
+  track a second time with the caption rows as the prompt before calling the word missing.
 - Coverage: each clip holds ONE speaker's lines in the order of the scene, the partner silent or out of frame, plus a few
   seconds of listening; the scene is then cut from these clips. Second speakers inside a clip start 2 to 2.5 s late and
   the shot waits for them; with one speaker per clip the edit decides the rhythm. C20_GIFTTAG_EN dinner and hallway
@@ -1074,6 +1104,9 @@ Rules live in SKILL.md, not here.
   turned down (it differs by up to 28 dB between takes and jumps at every cut), one bed under everything, layers for
   sounds and music with their own level curve, captions moved to the scene's clock and ended at the cut when the voice
   has ended. A 70 s scene renders in about 25 s. The EDL is kept in the ad folder (edl_<scene>_v<n>.json).
+  A sentence that runs on over a cutaway and back into its own clip: give the first shot one "voice" range to the end of
+  the sentence and start the next shot's range there. A caption row is shown with the range that holds more than half of
+  it, so a range that ends where the clip comes back shows the row only from there (C20_DUBAI_DE: 1.4 s after its words).
 - Words that run on under pictures: `"voices": [{"clip", "in", "out", "at"}]` lays them at a second of the scene, the shots get
   `"voice": null`. WARN lips names each shot whose mouth is more than a frame off its own words, with the right "in".
 - WARN cut names a shot that runs past a hard cut of its own clip (the clip's next shot flashes up for some frames; a hold
@@ -1301,6 +1334,16 @@ The order that worked for a 9 minute film of 228 shots (C20_GIFTTAG_EN, 2026-12-
   `pictureCheck` there too: {"looked": [every id of td_task.preSubmit.look], "findings": []}, after a look at a frame of
   every shot (the strip's frames at 216x384 are enough to look at). Then td_edit_file and td_edit through the connector,
   and td_aicc_length with the film's seconds.
+- A 9 minute drama whole (C20_GIFTTAG_EN, 2026-12-29, video 18, no refusal, about 8 minutes with the recipe): 228 shots in one
+  233 KB payload, the film of 141 MB in 14 s, the strip, package.zip of 448 MB in four parts of 128 MiB (202, 202, 202, then 200
+  with the number of clips), td_aicc_length, then the recipe. Read the Drive file's size afterwards: equal to the byte.
+  - The recipe in layers instead of twenty clips: one clean picture (graded, no captions, no labels) with the voices as its own
+    sound, cut into the film's shots; music and effects each as one file; the .ass; the time labels as texts (x and y 0 to 1, size
+    for a 1080x1920 picture). A caption, a label or the music can then be changed long after the container is gone.
+  - The stems of the parts rarely carry the final levels. `scripts/examples/recipe_layers_example.py` measures them against the
+    mix and gives the rest to the music, so the three layers add up to the mix exactly.
+  - Drive shows Command Center's own file name (UK_Final_video_I1_...); the film waits in the app for the editor's approval, tell
+    them so in the closing message.
 - An intros-only iteration (new intros in front of a finished ad's body): the shot list still runs to the end of the
   film. The body's shots: find its cuts (isolated spikes of the frame difference, thr 12 and 2.2 times the neighbours,
   plus the cuts noted by eye), and give each generation of the finished ad its span by laying the quoted lines of its
