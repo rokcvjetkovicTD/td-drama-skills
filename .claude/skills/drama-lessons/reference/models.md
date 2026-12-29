@@ -47,6 +47,9 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   parameters: resolution "480P", ratio "9:16", duration 2 to 45 whole seconds, audio true or false, watermark false.
   The schema also takes a first and a last frame, but not together with reference images. The full schema:
   GET .../v2/models/<model>/openapi.json through Command Center. [L281, L277, wan_body.py, start text]
+- A spoken shot cannot start on an exact frame: extend (reference_task_type extend) refuses any reference_audio although the
+  schema lists it, and a first or last frame goes with no reference media. To go on from the last frame before a cut, lay
+  a silent 2 s first/last-frame bridge in a pause, then the new take (tools.md, Edit lists and joins). [L520]
 - Limits on top of the schema: at most 10 reference images a job (process.md 3); references as JPEG about 1920 px
   wide, since 4K PNGs failed; a clip split at a natural cut above two speakers or 45 s of audio. A speaking clip is
   about 15 s and 4 lines unless the editor's proven setup runs longer (overrides.md O8); clips of 18 to 44 s with up to
@@ -184,6 +187,14 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   the man's sample (about 89 Hz against 106, HNR 3.9 dB). Against the pooled lines of the same speaker in the finished ad the voices read 0.79 to
   0.85 (clips of the same speakers made with takes 0.75 to 0.83; that speaker's own lines 0.90, the other woman 0.82). Two clips of one speaker
   from the same sample read 0.85 to each other but 0.70 to 0.75 to her clip made with a take: one route per character in an ad.
+- A second line without Audio 1 is squeezed into the time that is left before its written end (C20_DUBAI_DE R1, 2026-12-28): 'At 04.20 Husband
+  ... says ...: "Dann gib mir etwas anderes zu sehen." ... By 07.20 he has finished' began 1.6 s late and still ended at 6.94 s, seven words in
+  1.1 s (6 words a second, half the length of a clean reading); 'Zweimal?' after a listening pause began 2.1 s late and ran x0.58. The first
+  line of each of seven clips kept a natural pace (2.8 to 4.1 words a second). So a hit line stands first in a clip of its own; where two lines
+  must share a clip, write the second one's end 2 s later than its words need and leave the clip that much longer.
+- A pronunciation note for a swallowed ending helped only in part: 'the word weinen is spoken whole, in two clear syllables, wei-nen' lengthened
+  the ending from 0.15 to 0.23 s (a clean reading 0.27 s), but three recognisers still heard 'Wein' or 'wahr ein' and the speech gate kept its
+  REAL ERROR. The next step is the repair ladder (process.md 8), not a third take with the same line.
 - The same clip made both ways (test T19, C20_DUBAI_DE I3W2, 9 s, one speaker, two short lines, 2026-12-28): with the take as Audio 1 and the
   body's voice sample as Audio 2 the lines began 0.3 and 1.6 s late and ran x0.95 and x0.85 of the take; with the lines only in the prompt (cue lines
   with times, the rows without the words) and the sample as the only audio they began 2.1 and 2.4 s late and ran x0.75 and x0.46 (four words in 0.6 s),
@@ -213,6 +224,10 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   "raises the cup to her mouth, tips it towards her and drinks one small sip: her lips on the rim" drank; the
   receiver's hands under a box with the giver's on its sides came out as clasped hands in 2 of 2 takes, and the box
   changed size. Write what the camera must see. [L449, L463, L422]
+- A walk takes the shortest way. A long path in one row (down the ladder, over the lawn, through the gate, along the
+  pavement) sent a man straight over the low garden wall towards the camera, also with the gate wide open, the wall named
+  as one nobody steps over and the path called his only way out. End the shot before the person reaches the wall, or in
+  the open gateway when the way to it is short; the next shot picks them up on the pavement. [L484]
 - A push-in on a person who stands in place was read as the person walking towards the other: write it as a camera
   move only, the person's feet still (process.md 6). [L468]
 - With the location master and a whole-room description attached, it rebuilt the wide from the master, even with an

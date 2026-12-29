@@ -5,6 +5,8 @@
 2. During the ad: `lesson.py add|seen|confirm|edit|retire` (never by hand).
 3. Right after: `scripts/save_lessons.sh "<AD_CODE>: <what was learned>"` → commit + push to `main`.
    - Push refused → the script pushes `lessons/<AD_CODE>`; the editor merges the pull request on GitHub.
+   - Before it commits and before it pushes, `scripts/secret_check.py` checks every added line of every commit: a key,
+     a token, a signed link or a company e-mail stops it with `FAIL` and nothing goes public (public repo, 2026-12-29).
 4. Standing step 10 (end of the ad): every lesson of the ad is saved and pushed before the report.
 5. At the end of every ad: confirmed lessons are folded into the rulebook or a reference file and retired as merged,
    and tool notes move into `reference/tools.md`; that is one commit, `fold: L.. into R..`.

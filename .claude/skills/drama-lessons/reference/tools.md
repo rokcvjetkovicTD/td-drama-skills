@@ -595,12 +595,22 @@ Rules live in SKILL.md, not here.
 - An overlay or insert laid with ffmpeg sits on the 24 fps grid: start at a whole frame (k/24), end exactly on the
   clip's own shot change (hold the last frame with tpad clone), then flash_check.py on the clip [L386]
 - Every gap between an insert and a cut leaves a 1 to 11 frame flash, found otherwise only after a full rebuild [L386]
+- A free insert from a still that is paid already: `scripts/still_move.py <still.png> <out.mp4> --from x,y,width --to x,y,width --frames n` makes a
+  real camera move with depth (near things pass faster than the wall, so it is no zoomed photo) at 480x854, 24 fps, with the clips' grain, about
+  20 s a shot. For objects, rooms, streets and the product; never for a face or hands. Look at the still at full size first, and at the last frame;
+  `WARN fold` names edges that bent. C20_GIFTTAG_EN (2026-12-28): 8 of the ending's 31 shots (18 of 69 s) and two memory inserts of the kitchen
+  that had shown act 2's footage again, instead of about 1.10 USD of silent clips; the editor's verdict is still open.
+- A clock's ticking on the beat of the music, made free: scripts/examples/mk_tick_example.py (C20_GIFTTAG_EN ending, 2026-12-28).
 - Never paint an effect on a person: no glow, highlight, tint or drawn overlay on a face or body to show water under
   the skin or any other mechanism. The editor rejected the light-blue glow cut-ins this file once described (C20,
   2026-12-21: 'to ni realistično serija still, tega se nesme počet'). Show a mechanism with real footage: the speaker
   explaining, the person's own close-up in natural light, a real prop insert [L508, replaces L385]
 
-## Edit lists and joins: assemble_sync.py, roughcut.py, scene_check.py seq, join_match.py
+## Edit lists and joins: assemble_sync.py, roughcut.py, scene_check.py seq, join_match.py, patch_film.py
+- One shot or one caption changed in an approved film: `scripts/patch_film.py <film> <out> <first>-<last>:<new.mp4>` encodes only that shot and
+  copies the rest bit for bit, the sound too, and proves it (25 s for 9 min in place of a full render; every hard cut of our films is a key
+  frame). The labelled copy is patched the same way with the shot's labelled version. Change the shot's list as well, or the next full render
+  brings the old picture back (C20_GIFTTAG_EN v9, 2026-12-29: two repeated inserts and a caption on two chins).
 - The whole ad from finished parts of intercut.py: join the pictures of the finished files, but build the sound from the parts' own tmp/<NAME>_mix.wav at
   the gain of their finished files (fit it by projection: the finished file runs 239 samples late, the limiter's look-ahead) and limit once, with
   `alimiter=…:latency=1`. Where one theme runs on over a join, fill the cutter's 20 ms fade with the theme itself, or the music dips there. A swell the
@@ -860,6 +870,10 @@ Rules live in SKILL.md, not here.
 - The end of a voice range is set by its sound, not by the transcript: `WARN word cut` (intercut.py; `scripts/breaths.py <edl.json>` on any list) names a range
   that stops or starts inside a word and the second to put there. A weak last consonant gets its own range in "voices", split in the silence before it, with "db"
   (C20_GIFTTAG_EN 'Call me in 8 weeks': the ks +9 dB; about 8 to 14 dB under the vowel reads as finished).
+- `own tail` (2026-12-28): HappyWan cuts its sound up to 0.1 s after its picture, so a shot that starts on the clip's own cut still sounds of the row
+  before for some frames (the clock's rattle 80 ms into the plate shot, +8 dB). intercut.py finds that tail, leaves it out and prints it; nothing to set.
+- `WARN voice track` with about 0.1 to 0.2 s right before a word that begins with s, f or h: Whisper starts the word at its vowel, so the caption comes
+  late. Start the row at the sound's own onset (C20_GIFTTAG_EN 'Starving yourself': 0.21 s earlier).
 - `--sound <old finished file>` (2026-12-28): when only sounds or levels changed, the picture and burned captions of the old file are taken over bit for bit
   and only the sound is built again (C20_GIFTTAG_EN opening, 178 s: 1 minute in place of 4). It stops when a shot or a caption differs.
 - A dry voice-over take (narrator, a faceless thought) goes into the list's "takes": {"VO19": {"file": "takes/vo/…wav", "ass": "tmp/VO19_tv.ass"}}
@@ -867,6 +881,10 @@ Rules live in SKILL.md, not here.
 - Colour tags: intercut.py, skip_smooth.py and steady_shots.py write BT.709 tags since 2026-12-28. Before, their files were untagged: the numbers were
   right, but a player shows an untagged 480p file with the BT.601 matrix, so shots of one ad changed colour from part to part. To repair an older
   file without touching the picture: `-vf setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709` in the next encode.
+- A film joined with -c copy can come out without its colour tags (C20_NEIGHBOUR_EN v12). Read them on every final (ffprobe
+  -show_entries stream=color_range,color_space,color_transfer,color_primaries) and write them without an encode, in two steps:
+  `ffmpeg -i in.mp4 -c copy -bsf:v h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1:video_full_range_flag=0 tagged.mp4`,
+  then `ffmpeg -i tagged.mp4 -c copy -movflags +faststart+write_colr final/<name>.mp4`; the md5 of the decoded picture stays the same.
 - A cut from clips that did not go through finish_wan.sh (an ad without ElevenLabs, L610; a rough cut): give intercut.py
   "pics" (the raw takes), "voice_files" (tmp/local/<clip>_voice.wav from local_voice.py) and "captions": false; it looks for
   the stems in tmp/stems/htdemucs/<clip>_src, so link them once: `ln -sfn local/demucs tmp/stems`; every clip needs its
@@ -908,7 +926,7 @@ Rules live in SKILL.md, not here.
 - Before a kept clip is given up for a wrong object or an old look at its edge, try a crop of 1.5 and look at it frame by frame:
   two kitchen clips with a look-alike pouch kept five shots so (12 s, C20_GIFTTAG_EN L07c and L07h). The crop only cuts away;
   nothing is painted (R27).
-- Before it goes out: repeat_check.py and flash_check.py on the file, lone_sounds.py on tmp/<name>_voice.wav (it reads only a
+- Before it goes out: repeat_check.py (with `--lists`, below) and flash_check.py on the file, lone_sounds.py on tmp/<name>_voice.wav (it reads only a
   wav), Whisper on the whole scene, and the captions on a sheet with the 1:1 lines drawn in.
 - WARN voice track (since 2026-12-24) names sound in the voice track where no caption speaks. The voice isolation keeps steps,
   thuds and breaths where nobody speaks, and the voice chain's compressor lifts them to the level of speech: the steps of
@@ -1106,7 +1124,9 @@ Rules live in SKILL.md, not here.
   file from the body's first second as one shot, and the intro's .ass (C20_DANCE_EN video 17: accepted).
 
 - Before a final goes out, `scripts/repeat_check.py <video>` (30 s for 9 min) lists footage shown twice, frozen and
-  black frames. On C20 v38 it named every replayed scene shot the CC reviewer had listed, at the same times; v39 came
+  black frames. Run it on every ROUGH cut, with the shot lists of its parts: `--lists edl_opening.json edl_kitchen.json@270.125 ...`
+  (@ = the part's second in the film). Each repeat then says THE SAME FOOTAGE (replace it) or two moments of someone who keeps still
+  (no fault): C20_GIFTTAG_EN v8 had 2 real ones among 6 (2026-12-28). On C20 v38 it named every replayed scene shot the CC reviewer had listed, at the same times; v39 came
   back with none. A still with a push-in over it is not caught: look at the last shot (C20, 2026-12-23) [L561, L562]
 - Small jumps inside a shot. HappyWan leaves one frame a second out of every clip it delivers (raw frames 24, 48, 72 ...:
   a double step; one clip of the ad every 20; our download does not touch the file). Seen where a hand, a head or the
@@ -1141,6 +1161,9 @@ Rules live in SKILL.md, not here.
   spoke. C20_NEIGHBOUR_EN S38b: 23 frames out, 5 px, no join visible (2026-12-28).
 - router.py report rewrites report.md from scratch: keep the ad's own report in ad_report.md and append it after the
   LAST router.py report; after any later run, append it again [L409]
+- router.py report counts only what stands in costs.csv, and clips made with the task's house comfy.py are not in it: on
+  C20_NEIGHBOUR_EN it said $5.50 of $45.72. Run `scripts/house_costs.py <ad folder>` before the last report: it adds them
+  from their .comfy.json files and prints the billed total, which goes into the Slack line and ad_report.md.
 - td_aicc_cost takes only tool comfy or higgsfield, and we note only Higgsfield (R42): an ElevenLabs Music track (0.15
   USD a minute) goes into report.md with its minutes and one line to the editor [L289]
 
@@ -1227,6 +1250,16 @@ Rules live in SKILL.md, not here.
 - caps_check.py (from the ad folder, after roughcut.py): finds every burned caption in the pixels of each clip (finished
   clip against its clean picture, tmp/clean_sources.json) and lists words heard with no caption on screen, captions
   outside the 1:1 zone and captions with no word under them. Run it on every final before it is sent.
+- caps_voice.py <film> <voice layer> (10 s for 9 minutes, no clean pictures needed): every caption found in the finished film's
+  pixels against the LOUDNESS of the voice. UNCAPTIONED = voice without a caption, EARLY = a caption 0.35 s or more before
+  its voice, SILENT = a caption nobody speaks. Run it on every final: caps_check.py and caption_sync.py read the
+  recogniser's word times, which run over the pauses, and nine captions of C20_NEIGHBOUR_EN's locked film got past them
+  (one left the screen 0.7 s before "five o'clock" was said). Laughs, sobs and a "hm" are listed too: nothing to do there.
+- What to look for [L544]: HappyWan sometimes says a phrase twice or adds one, and subs.py captions only the script's own
+  occurrence, so the first one gets its caption too; it starts a caption on the first word it recognises (an "Ach," or a
+  name before a pause is missed, the caption comes a second late) and lets one leave before a product name ends. Read the
+  captions from the pixels and look at the frame before telling the editor that one is missing: logs/<clip>_subs.log is
+  overwritten by any later re-finish.
 - caps_patch.py <approved clip> <out> '<events>': adds a caption row, or lets one start earlier or stay longer, on
   frames of the approved clip that carry no caption; every other frame stays bit-identical (lossless intermediate, the
   sound copied). With --new it also swaps the clip's first frames for a new shot and burns its rows there once.
