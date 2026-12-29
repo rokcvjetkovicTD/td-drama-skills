@@ -1,5 +1,5 @@
 {
- "next_id": 688,
+ "next_id": 689,
  "lessons": [
   {
    "id": 1,
@@ -17997,6 +17997,25 @@
      "date": "2026-12-29",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE, 2026-12-29: three new intros for a live October ad without original references. Only the before look of the lead was made (R7 asks for before, mid and after), the sheets were re-drawn from crops of the master, and from the 29th the clips started from frames of the live video with no sheet. The editor asked 'Kakšna sta mid in after?' and then 'kako potem delaš? a se ne držiš protokola izdelave dram kot jih imamo v skillih?'"
+    }
+   ]
+  },
+  {
+   "id": 688,
+   "stage": "workflow",
+   "rule": "Before any generation starts, the editor is briefed on what is actually under way and answers: the job (a whole drama from a script, new intros for a finished ad, a localisation, a fix, a test, anything else), what is made new and what is reused untouched, what the people and places come from, which look stages of the lead are made, how the clips are made, and every departure from the usual way with its reason. Every later price opens with the brief's first line, and a change in any line is briefed again before the next generation.",
+   "why": "Without the brief the editor judges the work as a whole drama made the usual way and finds the differences himself, one question at a time, after money is spent.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE, 2026-12-29: after asking to see the reference pictures, what the mid and after sheets look like and whether the protocol is followed, the editor wrote: 'vedno me briefaj pred začetkom generacije kar dejansko je v teku! ali delamo celotno dramo ali samo introte ali karkoli drugega, zapiši kot nujno pravilo'. 12.73 USD were spent by then on new intros for a finished ad."
     }
    ]
   }
