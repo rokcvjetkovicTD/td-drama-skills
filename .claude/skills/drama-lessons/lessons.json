@@ -1,5 +1,5 @@
 {
- "next_id": 690,
+ "next_id": 692,
  "lessons": [
   {
    "id": 1,
@@ -12033,7 +12033,7 @@
   {
    "id": 452,
    "stage": "edit",
-   "rule": "Lock the picture of every lip-synced clip before the voices go out for outside cleaning (the editor's Auphonic pass) and before word fixes: each HappyWan regeneration is a new performance with its own rhythm, so a voice cleaned on the old clips sits 0.2-0.5 s off the new lips on almost half the words (C20: 121 of 266 words). Never cut or stretch the editor's cleaned voice to fit new lips (C20 v8/v9: heard as a chopped voice, rejected). When clips are regenerated after the cleaning: isolate the voices of ONLY the regenerated window (voice_iso.py per clip, a doubled syllable with --mute, a missing word from the take put in before the cleaning), send it as one MP3 that starts on a named frame, the editor cleans it, then cut off only the tool's additions (L416), put it into the earlier cleaned track 1:1 with one level match, run the team's subs.py on the new voice for every regenerated clip (fix a 'chunk not heard' row by the energy envelope) and rebuild the mix, every sting re-placed on the picture it marks (L498), never left on a subtitle row. C20 v11: median voice-to-lips 0 ms, 90 % of words within 20 ms. Say in the price question of any regeneration after cleaning that it brings this round back. One shot made again under a voice that is already approved needs none of this: the voice stays whole and the new picture is laid under it (lips_to_voice.py: the clip's own frames while the person speaks, made frames only in the lead-in and the pauses).",
+   "rule": "Lock the picture of every lip-synced clip before the voices go out for outside cleaning (the editor's Auphonic pass) and before word fixes: each HappyWan regeneration is a new performance with its own rhythm, so a voice cleaned on the old clips sits 0.2-0.5 s off the new lips on almost half the words (C20: 121 of 266 words). Never cut or stretch the editor's cleaned voice to fit new lips (C20 v8/v9: heard as a chopped voice, rejected). When clips are regenerated after the cleaning: isolate the voices of ONLY the regenerated window (voice_iso.py per clip, a doubled syllable with --mute, a missing word from the take put in before the cleaning), send it as one MP3 that starts on a named frame, the editor cleans it, then cut off only the tool's additions (L416), put it into the earlier cleaned track 1:1 with one level match, run the team's subs.py on the new voice for every regenerated clip (fix a 'chunk not heard' row by the energy envelope) and rebuild the mix, every sting re-placed on the picture it marks (L498), never left on a subtitle row. C20 v11: median voice-to-lips 0 ms, 90 % of words within 20 ms. Say in the price question of any regeneration after cleaning that it brings this round back. One shot made again under a voice that is already approved needs none of this: the voice stays whole and the new picture is laid under it (lips_to_voice.py: the clip's own frames while the person speaks, made frames only in the lead-in and the pauses; right by measure, not yet in an approved film).",
    "why": "The editor sees the lips drift or hears a chopped voice; both cost a round.",
    "status": "confirmed",
    "seen": 3,
@@ -12057,12 +12057,18 @@
      "date": "2026-12-29",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN 6:27 and 6:33 (2026-12-29): two new close shots of James spoke 0.64 and 0.56 s before the approved phone voice; laid under it by whole-frame offsets per phrase (-10, -7, -3 and -3, -13), spread 0.2 frames, the film's sound unchanged to the bit."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "note: The editor turned down the film with this fix (v17, 2026-12-29: 'Ta popravek ni dober. Pusti prejšnjo verzijo.') and kept the version before; which part was wrong was not named. The rhythm of its own per generation is measured again; the way of laying the picture under the voice has no approved example yet."
     }
    ],
    "history": [
     "Lock the picture of every lip-synced clip before the voices go out for outside cleaning (the editor's Auphonic pass) and before word fixes: each HappyWan regeneration is a new performance with its own rhythm, so a voice cleaned and fixed on the old clips sits 0.2-0.5 s off the new lips on almost half the words (C20: 121 of 266 words after the L02 regeneration), and moving the cleaned voice onto the new lips means cutting it (heard as a chopped voice). When a regeneration after cleaning cannot be avoided, say so in the price question: it brings back a voice-isolation round, the editor's cleaning and every word fix of those clips.",
     "Lock the picture of every lip-synced clip before the voices go out for outside cleaning (the editor's Auphonic pass) and before word fixes: each HappyWan regeneration is a new performance with its own rhythm, so a voice cleaned on the old clips sits 0.2-0.5 s off the new lips on almost half the words (C20: 121 of 266 words). Never cut or stretch the editor's cleaned voice to fit new lips (C20 v8/v9: heard as a chopped voice, rejected). When clips are regenerated after the cleaning: isolate the voices of ONLY the regenerated window (voice_iso.py per clip, a doubled syllable with --mute, a missing word from the take put in before the cleaning), send it as one MP3 that starts on a named frame, the editor cleans it, then cut off only the tool's additions (L416), put it into the earlier cleaned track 1:1 with one level match, run the team's subs.py on the new voice for every regenerated clip (fix a 'chunk not heard' row by the energy envelope) and rebuild the mix, whose stings follow the new subtitle rows. C20 v11: median voice-to-lips 0 ms, 90 % of words within 20 ms. Say in the price question of any regeneration after cleaning that it brings this round back.",
-    "Lock the picture of every lip-synced clip before the voices go out for outside cleaning (the editor's Auphonic pass) and before word fixes: each HappyWan regeneration is a new performance with its own rhythm, so a voice cleaned on the old clips sits 0.2-0.5 s off the new lips on almost half the words (C20: 121 of 266 words). Never cut or stretch the editor's cleaned voice to fit new lips (C20 v8/v9: heard as a chopped voice, rejected). When clips are regenerated after the cleaning: isolate the voices of ONLY the regenerated window (voice_iso.py per clip, a doubled syllable with --mute, a missing word from the take put in before the cleaning), send it as one MP3 that starts on a named frame, the editor cleans it, then cut off only the tool's additions (L416), put it into the earlier cleaned track 1:1 with one level match, run the team's subs.py on the new voice for every regenerated clip (fix a 'chunk not heard' row by the energy envelope) and rebuild the mix, every sting re-placed on the picture it marks (L498), never left on a subtitle row. C20 v11: median voice-to-lips 0 ms, 90 % of words within 20 ms. Say in the price question of any regeneration after cleaning that it brings this round back."
+    "Lock the picture of every lip-synced clip before the voices go out for outside cleaning (the editor's Auphonic pass) and before word fixes: each HappyWan regeneration is a new performance with its own rhythm, so a voice cleaned on the old clips sits 0.2-0.5 s off the new lips on almost half the words (C20: 121 of 266 words). Never cut or stretch the editor's cleaned voice to fit new lips (C20 v8/v9: heard as a chopped voice, rejected). When clips are regenerated after the cleaning: isolate the voices of ONLY the regenerated window (voice_iso.py per clip, a doubled syllable with --mute, a missing word from the take put in before the cleaning), send it as one MP3 that starts on a named frame, the editor cleans it, then cut off only the tool's additions (L416), put it into the earlier cleaned track 1:1 with one level match, run the team's subs.py on the new voice for every regenerated clip (fix a 'chunk not heard' row by the energy envelope) and rebuild the mix, every sting re-placed on the picture it marks (L498), never left on a subtitle row. C20 v11: median voice-to-lips 0 ms, 90 % of words within 20 ms. Say in the price question of any regeneration after cleaning that it brings this round back.",
+    "Lock the picture of every lip-synced clip before the voices go out for outside cleaning (the editor's Auphonic pass) and before word fixes: each HappyWan regeneration is a new performance with its own rhythm, so a voice cleaned on the old clips sits 0.2-0.5 s off the new lips on almost half the words (C20: 121 of 266 words). Never cut or stretch the editor's cleaned voice to fit new lips (C20 v8/v9: heard as a chopped voice, rejected). When clips are regenerated after the cleaning: isolate the voices of ONLY the regenerated window (voice_iso.py per clip, a doubled syllable with --mute, a missing word from the take put in before the cleaning), send it as one MP3 that starts on a named frame, the editor cleans it, then cut off only the tool's additions (L416), put it into the earlier cleaned track 1:1 with one level match, run the team's subs.py on the new voice for every regenerated clip (fix a 'chunk not heard' row by the energy envelope) and rebuild the mix, every sting re-placed on the picture it marks (L498), never left on a subtitle row. C20 v11: median voice-to-lips 0 ms, 90 % of words within 20 ms. Say in the price question of any regeneration after cleaning that it brings this round back. One shot made again under a voice that is already approved needs none of this: the voice stays whole and the new picture is laid under it (lips_to_voice.py: the clip's own frames while the person speaks, made frames only in the lead-in and the pauses)."
    ]
   },
   {
@@ -17620,6 +17626,11 @@
      "date": "2026-12-29",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN 6:21-6:36 repaired (2026-12-29, 0.90 USD): he crosses both panes, stops at the ladder, and both close shots show him from head to boots on the snow with the whole ladder beside him; set file z 0, no WARN height in any of the 63 clips."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "note: The editor turned down the film with this fix (v17, 2026-12-29: 'Ta popravek ni dober. Pusti prejšnjo verzijo.') and kept the version before; which part was wrong was not named. The two old close shots, cut at the knees beside the ladder's top, stay in the film."
     }
    ],
    "history": [
@@ -17923,13 +17934,18 @@
      "date": "2026-12-29",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN 6:21 (2026-12-29), a window with a wide and a narrow pane: S28jB named no panes and James came out from behind the middle post (editor: 'V kader mora priti čez obe, ne samo čez eno'). With both panes and the post named (S28kB) he crossed both in each of two takes; v1 opened with a strip of him 14 to 26 px wide and he popped in, v2 with a 12 px toe: boot, hand and face follow in one step, the join measures as the approved one (1.31 against 1.24). 0.20 USD each."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "note: The editor turned down the film with this fix (v17, 2026-12-29: 'Ta popravek ni dober. Pusti prejšnjo verzijo.') and kept the version before; which part was wrong was not named. What the rule says about the model holds by measure (both panes crossed in two of two takes, no pop at the join), the finished scene is not an approved example."
     }
    ]
   },
   {
    "id": 685,
    "stage": "scenes",
-   "rule": "When a person has to stand at an exact place of a setup (beside a ladder, boots in the picture, a given size), settle it with a rough collage from our own pictures before anything is paid: show it to the editor with the price, then send it to Seedream as Image 1 ('Image 1 is a rough collage that fixes the layout: turn it into one naturally photographed picture with exactly the framing of Image 1 and with the man and every object in the same place, pose and size'), with an approved picture of the person as Image 2 for face, clothes and light. The still, cropped to the final framing, is the first frame of the shot.",
+   "rule": "When a person has to stand at an exact place of a setup (beside a ladder, boots in the picture, a given size), settle it with a rough collage from our own pictures before anything is paid: show it to the editor with the price, then send it to Seedream as Image 1 ('Image 1 is a rough collage that fixes the layout: turn it into one naturally photographed picture with exactly the framing of Image 1 and with the man and every object in the same place, pose and size'), with an approved picture of the person as Image 2 for face, clothes and light. The still, cropped to the final framing and laid beside its neighbour shots of the cut, goes to the editor for a yes of its own before a clip is paid, in a repair too; then it is the first frame of the shot.",
    "why": "Words alone leave place and size to the model (he stood on the ladder or was cut at the knees), and the editor then judges a finished shot; a collage is free and is judged before the money.",
    "status": "candidate",
    "seen": 1,
@@ -17942,11 +17958,57 @@
      "date": "2026-12-29",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN (2026-12-29): still_L03_W_ground_t1, 0.05 USD, right in the first take: James from head to boots on the snow, the ladder beside him taller than he is; both close shots made from it (0.45 USD) right in the first take too. The editor saw the collage first and answered 'Naroči popravek'."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "note: The editor turned down the film with this fix (v17, 2026-12-29: 'Ta popravek ni dober. Pusti prejšnjo verzijo.') and kept the version before; which part was wrong was not named. The yes to the collage and the price was no yes to the look: 0.85 USD of clips were made in one go and are not used. The still alone (0.05 USD) would have shown the new close shots first."
     }
+   ],
+   "history": [
+    "When a person has to stand at an exact place of a setup (beside a ladder, boots in the picture, a given size), settle it with a rough collage from our own pictures before anything is paid: show it to the editor with the price, then send it to Seedream as Image 1 ('Image 1 is a rough collage that fixes the layout: turn it into one naturally photographed picture with exactly the framing of Image 1 and with the man and every object in the same place, pose and size'), with an approved picture of the person as Image 2 for face, clothes and light. The still, cropped to the final framing, is the first frame of the shot."
    ]
   },
   {
    "id": 686,
+   "stage": "voices",
+   "rule": "When the editor calls restored voices unpolished although every check passes, measure the dialogue's spectrum and its s sounds against a finished film's dialogue (the ad's reference, voice_polish.py --measure) before anything else: the restoration gives each voice the tone of its guide take, and a take is a raw close recording with a full fundamental, a hyped top end and sharp s sounds, the narrator's takes most of all and each with another tone. voice_polish.py takes the voices to a film's dialogue tone (lows, air, a de-esser, the narrator's lines to one tone); the same passages before and after go to the editor in one listening file, because the listening models hear none of it.",
+   "why": "PQ, P808, CPPS, the hiss band, the loudness of every line and the muffled check all passed twice while the editor heard a voice that is not polished; a tone that is wrong for the whole cast at once has no check, since every check compares the voices with each other or with their takes.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE rough cut v1, 2026-12-29 (editor: 'Glas še ni spoliran ... spoliraj po studijskih standardih'): against the reference film's dialogue ours had +6 to +9 dB at 80 to 160 Hz, +8 to +12 dB at 8 to 12 kHz and s sounds at -9 against -11.4 dB; the narrator's takes -2 to -7. Six polish variants moved PQ by under 0.1. Rough cut v2 carries the polish and went out with an A/B/C listening file; the editor's verdict is still open."
+    }
+   ]
+  },
+  {
+   "id": 687,
+   "stage": "workflow",
+   "rule": "A departure from the usual way of making a drama is told to the editor at the moment it happens, in one line that names the rule and the reason (a look stage not made, sheets re-drawn because the originals are missing, a clip recipe swapped for a test), and stays in every report until the editor has answered it. A job on a finished ad opens with the list of what cannot run the usual way.",
+   "why": "The editor found the departures himself, one question at a time, and asked whether the protocol is followed at all. Each departure had a reason and a yes to its price, but none had been named to him as a departure from the rulebook.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE, 2026-12-29: three new intros for a live October ad without original references. Only the before look of the lead was made (R7 asks for before, mid and after), the sheets were re-drawn from crops of the master, and from the 29th the clips started from frames of the live video with no sheet. The editor asked 'Kakšna sta mid in after?' and then 'kako potem delaš? a se ne držiš protokola izdelave dram kot jih imamo v skillih?'"
+    }
+   ]
+  },
+  {
+   "id": 688,
    "stage": "voices",
    "rule": "Check the accent of every voice before its clip is paid for and again on the finished cut (accent_check.py, English ads): HappyWan copies the accent of the guide take, and a British voice sample in the same job does not correct it.",
    "why": "A reviewer sent a finished film back for three lines of one British character that sound American; words, pitch, squeaks and lip sync had all passed.",
@@ -17965,7 +18027,7 @@
    ]
   },
   {
-   "id": 687,
+   "id": 689,
    "stage": "dialogue",
    "rule": "Record the lines of one speaker for a scene in one ElevenLabs request and cut them apart: a short line (one to twelve words) sent alone can come back in another accent than the cast voice.",
    "why": "Each of the three lines with the wrong accent had been its own request; the long lines of the same voice, recorded the same day, are British.",
@@ -17987,7 +18049,7 @@
    ]
   },
   {
-   "id": 688,
+   "id": 690,
    "stage": "edit",
    "rule": "Before a final goes out, read every place for a room a phone can play (room_gaps.py): a place where more than half of the pauses hold only voice and music gets HappyWan's own cleaned sounds first, then one source the story has there; a low hum does not count.",
    "why": "The film was sent back with 'more attention to sound design'; every clip had passed its own bed check, but a low-passed hum is silence on a phone, and one list had turned the clips' own sounds off for their hiss.",
@@ -18006,7 +18068,7 @@
    ]
   },
   {
-   "id": 689,
+   "id": 691,
    "stage": "qa",
    "rule": "Judge the level of one action K-weighted over 125 ms against the speech (room_gaps.py --events), never by a percentile of its shot or by 10 ms blocks.",
    "why": "A percentile over the shot said the actions of the ending lay 22 to 37 dB under the narrator; raised by 5 to 10 dB they would have stood 4 dB under him.",

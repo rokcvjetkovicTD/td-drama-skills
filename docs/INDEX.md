@@ -135,10 +135,12 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/coffee_shade.py` | Give the visible coffee a darker shade and keep everything else of the generated picture (editor 2026-12-10: |
 | `scripts/consonant_patch.py` | Fix a word Seedance said almost right by replacing only its unvoiced consonants, keeping the speaker's own vowels. |
 | `scripts/continuity_pair.py` | Continuity between clips (standing step 8, reference/process.md section 6): for every pair of consecutive |
+| `scripts/cut_hiss.py` | The hiss rule (R45) on a whole cut: what lies under the voices of a rough cut, read at 1 to 4 kHz in the pauses against the speech, |
 | `scripts/cut_moment.py` | cut_moment.py <raw.mp4> <a> <b> <out.mp4> [--n 4] [--box x0,y0,x1,y1] [--sheet sheet.jpg] |
 | `scripts/dehiss.py` | A clip's own sound (Demucs no_vocals stem, or a silent clip's raw sound) without the hiss of the video model; steps, cloth, a door |
 | `scripts/emotion_check.py` | Emotion check of the dialogue before the clips are made (reference/craft.md section 5). Since 2026-12-28 an ad has no |
 | `scripts/even_slide.py` | even_slide.py <raw.mp4> <out.mp4> [--box x0,y0,x1,y1] [--half 12] [--jobs 3] |
+| `scripts/even_turn.py` | even_turn.py --check <clip or film.mp4> [...] only looks: `WARN turn` for every place where a part of the picture stands still |
 | `scripts/f0_low.py` | Median pitch of a span by autocorrelation inside a given range (for low male voices the usual estimate jumps an octave). |
 | `scripts/face_compare.py` | Is she the same woman as an hour before? One person's face from several clips at the same face size, neck and shoulders in the crop, |
 | `scripts/face_height.py` | How high the faces sit in a clip or a still, in percent of the frame height from the top: forehead, eyes, chin of every face, every few frames. It gives the number crop_check.py's |
@@ -161,10 +163,12 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/intercut.py` | Cut a scene from coverage: clips with one speaker each, intercut shot by shot, with lines that may run on over the next |
 | `scripts/join_match.py` | Make a clip that continues the one before it open as ONE shot with it: same framing at the cut, then its own. |
 | `scripts/kit_check.py` | Ask the task's own kit whether it takes the jobs: free, nothing is sent. Run it BEFORE a price goes to the editor: the kit |
+| `scripts/layer_out.py` | layer_out.py: one laid sound out of a finished mix, everything else bit for bit (an effect the editor does not want, free, a few seconds). |
 | `scripts/lesson.py` | Lessons store for drama ads. Source: ../lessons.json; readable copy: ../lessons.md (rewritten on every change). |
 | `scripts/line_edges.py` | Line files cut inside a sound: the first 20 ms or the last 50 ms of sound in a takes/lines file is nearly as loud |
 | `scripts/lip_closures.py` | Lip-sync proof on the closed sounds: at every m, b and p the lips must be shut. For short lines (under about 4 s), where |
 | `scripts/lip_offset.py` | Lip-sync check of one clip (C20_GIFTTAG_EN, editor 2026-12-17 "lipsync ni usklajen"): r of 0.5 or more on clips the editor approved, 0.3 or less means look at mouth_sheet.py. Mouth-to-voice offset of one clip: mouth opening of the largest face (inner lips over face height, 24 fps) against |
+| `scripts/lips_to_voice.py` | A spoken shot is generated again, but the voice in the film is approved and stays: lay the new picture under the old voice (free). |
 | `scripts/local_voice.py` | The local voice chain of an ad made without ElevenLabs (L610, L626): the clip's own voice, cleaned on this machine, free. |
 | `scripts/lone_sounds.py` | Leftovers in the voice track: short sounds that stand alone in silence (the end of a word or a hum left behind by a |
 | `scripts/match_look.py` | Bring a generated clip back to the colours of the frame it opened on, and read colours by region. |
@@ -192,6 +196,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/ring_out.py` | Paint a small ring out of a hand in a held shot, without a new generation: in every frame the ring is found afresh near |
 | `scripts/roughcut.py` | Rough cut for the editor's review, in one step (run from the ad folder): |
 | `scripts/same_face.py` | Is the after still her? The proportions of a face that weight, make-up and hair do not move, each picture against the first. |
+| `scripts/same_setup.py` | same_setup.py: the shots of one camera setup side by side, to see whether the same place stands behind the people. (from the ad folder) |
 | `scripts/scene_check.py` | The scene check (standing steps 6, 7 and 8): the same three looks at every scene, before and after it is paid. |
 | `scripts/set_map.py` | A top-down map of a Blender set for the editor: the furniture in its colours, the people with their names, the walks as |
 | `scripts/shake_check.py` | Camera steadiness per shot: is a clip shot like the others of the drama (locked-off) or does the frame shake? |
@@ -227,6 +232,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/voice_check.py` | Voice check: does each speaker in a finished clip still sound like their cast voice? |
 | `scripts/voice_continuity.py` | Is each character's voice the same from clip to clip? voice_check.py compares a clip with its own scene audio, so it |
 | `scripts/voice_iso.py` | The clean voice of a generated clip: ElevenLabs voice isolation of the clip's own sound, put back in sync. |
+| `scripts/voice_polish.py` | The dialogue polish: a restored voice brought from the tone of a raw studio take to the tone of a finished film's dialogue. Free, about |
 | `scripts/voice_restore.py` | The generated voice of a clip brought back to studio quality, free: the voice chain "restore", the default since 2026-12-28 |
 | `scripts/voice_score.py` | How good the voice of a clip sounds, stage by stage, so a bad voice is found before the editor hears it. |
 | `scripts/voice_studio.py` | Studio-grade check of voice samples before a voice is shortlisted (R14; editor 2026-12-16: 'studio grade, no squeal'). |
@@ -238,8 +244,12 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/archive/` | old versions, never read during an ad |
 | `scripts/examples/README.md` | Examples from earlier ads |
 | `scripts/examples/build_shots_example.py` |  |
+| `scripts/examples/call_window_example.py` | The listener's small window over a video call (C20_GIFTTAG_EN lines 52-60, approved by the editor 2026-12-29; L677, L678): both women were filmed full-frame, looking into a steady lens, and |
+| `scripts/examples/finish_film_example.py` | The finishing pass of a long film's picture (C20_GIFTTAG_EN, 9 min, 2026-12-29; R50, tools.md "The final and its package"): the lossless parts of the |
+| `scripts/examples/finish_master_example.py` | Before the grade: every caption of the scenes on the film's clock, and the proof that the film built again from its lossless parts is the approved cut (C20_GIFTTAG_EN, |
 | `scripts/examples/intro_join_example.py` | EXAMPLE (C20_DANCE_EN, 2026-12-28; copy it into the ad folder and set the measured values): finish a new intro of an |
 | `scripts/examples/intro_sound_example.py` | EXAMPLE (C20_DANCE_EN, 2026-12-28; copy it into the ad folder and set the measured values): the sound of a new intro |
+| `scripts/examples/label_check_example.py` | How strongly each time label really stands in the FINISHED film: (film - graded picture) against (label laid over the graded picture). 1.00 = once; clearly more = it stands there twice, as on |
 | `scripts/examples/mix_act_stereo_example.py` | The sound pass of one act as the editor approved it (C20_GIFTTAG_EN kitchen-to-mirror v3a, 116 s, editor 2026-12-21: |
 | `scripts/examples/mix_film_music_example.py` | Music under a whole film on its picture lock (C20_NEIGHBOUR_EN rough cut v12, 8:39, 2026-12-28; the sound pass of one act the editor approved is mix_act_stereo_example.py, this is the same recipe for a film |
 | `scripts/examples/mk_music_act_example.py` | Music for one act with ElevenLabs Music, as the editor approved it (C20_GIFTTAG_EN kitchen-to-mirror v3a, editor |
@@ -249,4 +259,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/examples/pace_auto_example.py` | Pace plan for the clips after the first 100 s (S07 to S31), made from the classified pauses in tmp/pace_plan.json |
 | `scripts/examples/pace_example.py` | Pace pass on the first 100 s (editor 2026-12-10: "Da, naredi v12"): dead pauses out, tension pauses kept, |
 | `scripts/examples/pace_subs_fix_example.py` | After mk_pace.py: move subtitles that sit below the 1:1 crop up to y=1467 and burn them again on the paced file |
+| `scripts/examples/pack_cc_example.py` | What Command Center wants beside the final (td_task: package.how, sendWith; read them again that day): final/shots.json (every shot from 0 to the end; the first shot of each generation |
+| `scripts/examples/pack_check_example.py` | Is package.json true? Nothing named that is not packed and nothing packed that is not named; every generated clip byte for byte the raw file; and for every shot the packed clip's frame |
+| `scripts/examples/recipe_layers_example.py` | The editor's recipe of a submitted film in layers (td_edit), as sent for C20_GIFTTAG_EN (539 s, 228 shots, 2026-12-29: accepted). |
 | `scripts/examples/sfx_prep_example.py` | Make the generated low sounds audible on a phone speaker and steady enough for a bed. |
