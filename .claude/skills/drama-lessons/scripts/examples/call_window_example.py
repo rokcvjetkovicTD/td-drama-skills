@@ -6,14 +6,15 @@ nothing said "call". The window is cut for free from the silent moments of the s
     same     proof: not one pixel outside the window and its shadow changed, and the window stands on exactly the planned frames
 Needs from the ad: edl_call_v1.json (the scene's shot list), SRC = its lossless picture, FILM0 = the film frame it starts on, raw/<clip>_t1.mp4 of both callers.
 To adapt: CROP (head and shoulders in each setup of each clip, all the same size in the window), T (which silent stretch under which shot: judge the lips on an enlarged sheet, 8 pictures a second),
+keep a product or lettering out of the crop's edge (the first crop cut the pouch in half),
 and the window's place: measure the free edge beside the speaker's face with the face landmarks in every shot, inside 1:1 (here x 96 was the nearest a face came to the left edge)."""
 import json, subprocess, sys
 import numpy as np, cv2
 W, H, TW, TH, X0, Y0, RAD = 480, 854, 96, 144, 12, 190, 14; FILM0 = 10172; SRC = "tmp/_fin_call_pic.mp4"; LAYER = "tmp/final/call_window.mov"; PIC = "tmp/final/call_window_pic.mp4"
-CROP = {"P": (122, 118, 250), "Q": (14, 60, 452), "G": (128, 128, 250), "H": (14, 40, 452)}                      # x, y, width of the head and shoulders in the clip (2:3)
+CROP = {"P": (102, 118, 250), "Q": (14, 60, 452), "G": (128, 128, 250), "H": (14, 40, 452)}                      # x, y, width of the head and shoulders in the clip (2:3)
 # shot of edl_call_v1.json -> clip of the listener, lowest and highest frame of one silent stretch, how it starts ("end": ends on that frame), which frame. The window walks to and fro inside
 # the stretch, so it never jumps; where the same woman is full-frame just before or after, it starts or ends on the neighbouring frame of her clip.
-T = {3: ("L08c", 0, 33, "end", 33), 4: ("L08s", 568, 592, "up", 568), 5: ("L08c", 395, 419, "up", 395), 7: ("L08c", 444, 482, "end", 482), 10: ("L08s", 361, 391, "up", 372), 11: ("L08c", 171, 195, "up", 171), 12: ("L08s", 568, 592, "down", 592), 13: ("L08c", 266, 309, "up", 266),
+T = {3: ("L08c", 0, 33, "end", 33), 4: ("L08s", 568, 592, "up", 568), 5: ("L08c", 395, 419, "up", 395), 7: ("L08c", 444, 482, "end", 482), 10: ("L08s", 361, 391, "up", 361), 11: ("L08c", 171, 195, "up", 171), 12: ("L08s", 568, 592, "down", 592), 13: ("L08c", 266, 309, "up", 266),
      14: ("L08s", 470, 494, "down", 494), 15: ("L08c", 395, 419, "up", 395), 16: ("L08s", 470, 494, "up", 477), 17: ("L08c", 444, 482, "end", 482), 18: ("L08s", 568, 592, "up", 576), 19: ("L08c", 503, 527, "up", 509)}
 WHO = {"L08s": "Sarah", "L08c": "Charlotte"}
 E = json.load(open("edl_call_v1.json"))["shots"]; SHOTS, _a = [], 0

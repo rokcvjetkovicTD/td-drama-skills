@@ -1,5 +1,5 @@
 {
- "next_id": 679,
+ "next_id": 680,
  "lessons": [
   {
    "id": 1,
@@ -17757,6 +17757,25 @@
    ],
    "history": [
     "The listener's small window in a video call costs nothing when both callers' clips are already made: take a stretch in which that person only listens (lips closed, or a smile; judge the lips on an enlarged sheet), let it run to and fro inside that one stretch so it never jumps, and start or end it on the neighbouring frame where the same person is full-frame just before or after. The window keeps one place for the whole call, inside 1:1, off every face, the product and the captions (96x144 px at x 12, y 190 in 480x854), without buttons, names or a phone maker's look. A cut-in to a memory carries no window, which also tells the call and the memory apart."
+   ]
+  },
+  {
+   "id": 679,
+   "stage": "qa",
+   "rule": "Every check of a final runs on the file that goes out: after another export run all of them again, the repeat check too. A shot used twice is found by its source frames (repeat_check.py --lists final/package.json), not by the picture alone.",
+   "why": "A label, a caption or another grade makes the same footage look a little different: one export stays just under the check's threshold, the next one just over it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-29: the zip of the dress stood at 2:58 and again at 6:09 (28 frames) in the approved cut and in two finals. The check on the first export named only four moments of people who keep still and was not run again on the second; on the third it named the zip. Compared by source frames it is the only one in 228 shots."
+    }
    ]
   }
  ]

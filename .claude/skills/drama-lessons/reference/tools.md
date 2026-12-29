@@ -1205,6 +1205,11 @@ The order that worked for a 9 minute film of 228 shots (C20_GIFTTAG_EN, 2026-12-
   finished voice, flash_check, repeat_check, skip_check, the levels, one frame of every setup only for its background (L675).
 - The package holds the clips as they were generated (the raw files), never the smoothed, cleaned or locked copies; what the edit did
   to a shot stands in its "motion". pack_check proves it: the raw files byte for byte, every shot's in and out by picture (0.99).
+- A change in one scene after the final (C20_GIFTTAG_EN, the window over the call): make only that scene's lossless part again, then the
+  grade, the labels, the captions and the encode run as before (about 5 min). Compare the new film with the former one frame by frame and
+  sample by sample: x264 gives the same bits for the same picture, so 12131 of 12946 frames and the whole sound were identical, the rest lay
+  in the changed scene. Every check of the former final still holds, only the changed scene is looked at again; then the strip, shots.json
+  and the package. Keep the parts, the scripts and the former final until the film is submitted.
 
 ## Submitting to Command Center: td_upload_link and td_edit
 - Upload a final in four steps, after the editor's yes on that exact version (process.md 10). (1) td_upload_link with
@@ -1243,8 +1248,10 @@ The order that worked for a 9 minute film of 228 shots (C20_GIFTTAG_EN, 2026-12-
 - Before a final goes out, `scripts/repeat_check.py <video>` (30 s for 9 min) lists footage shown twice, frozen and
   black frames. Run it on every ROUGH cut, with the shot lists of its parts: `--lists edl_opening.json edl_kitchen.json@270.125 ...`
   (@ = the part's second in the film). Each repeat then says THE SAME FOOTAGE (replace it) or two moments of someone who keeps still
-  (no fault): C20_GIFTTAG_EN v8 had 2 real ones among 6 (2026-12-28). On C20 v38 it named every replayed scene shot the CC reviewer had listed, at the same times; v39 came
-  back with none. A still with a push-in over it is not caught: look at the last shot (C20, 2026-12-23) [L561, L562]
+  (no fault): C20_GIFTTAG_EN v8 had 2 real ones among 6 (2026-12-28). With lists it also compares the shots by their source: SAME FRAMES
+  names every two shots that use the same 8 or more frames of a clip, whatever label, caption or grade lies over them. The final:
+  `--lists final/package.json` (every shot, no part left out). On C20 v38 it named every replayed scene shot the CC reviewer had listed,
+  at the same times; v39 came back with none. A still with a push-in over it is not caught: look at the last shot (C20, 2026-12-23) [L561, L562]
 - Small jumps inside a shot. HappyWan leaves one frame a second out of every clip it delivers (raw frames 24, 48, 72 ...:
   a double step; one clip of the ad every 20; our download does not touch the file). Seen where a hand, a head or the
   camera moves just then; an editor who has noticed one sees them all.
