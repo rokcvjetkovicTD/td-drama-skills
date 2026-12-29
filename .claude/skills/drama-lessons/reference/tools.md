@@ -94,6 +94,9 @@ Rules live in SKILL.md, not here.
   34 line takes only this one is marked SKIP. The second recording of the line, already paid for, was clean. With no
   clean recording: ask for three new ones of that line alone in one go (about 0.5 credit a character each) and run --compare on them:
   of five recordings of 'I thought you had surgery.' one was clean at 'thought you', of four of line 49 three.
+  An ad made with takes: the model copies a fault of the guide take at the same words, and a word standing alone after half a
+  second of silence is swallowed; so before a clip is priced its guide lines are read, every recording of the line that is
+  already paid for is compared, and the editor gets the clip's exact guide audio with the price (editor, L591).
   A single LISTEN where a word ends in t and the next begins with a vowel is a British glottal t, not a fault: 'what I'm' (130 ms
   rough) in a take, and 'accident in', 'different about', 'that is' (60 to 100 ms) in three clips the editor had approved
   (C20_GIFTTAG_EN, 2026-12-28). No new recording for it: name the second in the guide mp3 and let the editor hear it.
@@ -376,7 +379,8 @@ Rules live in SKILL.md, not here.
 ## The same person as in the approved scene: face_compare.py
 - face_compare.py <out.jpg> "label|clip|second" ... lays one person's face from several clips side by side at the same
   face size, neck and shoulders included, and prints skin tone and light. Run it on every pilot against the approved
-  scene of the same evening, and send the picture with the pilot [L589] [L590]
+  scene of the same evening, neck and shoulders in the crop, compare the neck, the jaw and the light on the skin, and send the
+  picture with the pilot: the face alone passes a clip in which she looks heavier than an hour before (editor) [L589] [L590]
 - `scripts/same_face.py <before portrait> <picture>...` (a crop as `file@x0,y0,x1,y1`): is the after still her? Seven
   distances between eyes, nose and mouth over the distance of the outer eye corners, each picture against the first,
   in percent. Only for faces that look at the camera with a closed, unsmiling mouth; a smiling or turned face is marked
@@ -782,6 +786,12 @@ Rules live in SKILL.md, not here.
   C20_NEIGHBOUR_EN's 13 Christmas clips came down to one real fault this way (S32's swallowed "I'm").
 
 ## match_look.py: a clip back on the colours of the frame it opened on, and BT.709
+- match_look.py on a clip that does not open on its still pixel for pixel (2026-12-29, C20_DUBAI_DE I1WR: HappyWan widened the frame): `fit` prints
+  a mean colour error of 0.12 where aligned clips give 0.015, and its table then moved the cheeks to L 55, hue 55 (the footage: 46, 50). Read
+  that error before `apply`: over about 0.05 the clip is graded by anchors instead, the cheeks of the clip against the cheeks of the footage's
+  close shots, as a small colour table for the warm mid-tones only (L +4.7, a -1.6, b +3.8, weighted by b, a and L so that a blue window, a
+  green dress and the shadows stay; applied the way match_look applies its own, with the bt709 matrices named): cheeks L 45.5, a 21.0,
+  b 24.6 against 46.1, 21.0, 24.7.
 - ffmpeg decodes an untagged file with BT.601 whatever its size; players show untagged HD with BT.709. A frame pulled from a finished master
   with plain `ffmpeg -ss ... -frames:v 1 x.png` is therefore cooler and duller than the master is seen (C20_DUBAI_DE, an untagged 1080x1920
   libx264 master: face L -0.7, Lab b -1.2; table L -1.3, b -2.4; saturation -2). Pull every reference frame of existing footage with
@@ -893,6 +903,19 @@ Rules live in SKILL.md, not here.
   measure on the foreground and the background: in a real close shot the face is the sharp layer. The live video's close shot read face 3.7 to 4.3,
   hair in front 0.4, guests behind 2.0; ours 2.9 to 3.4, 0.7, 2.9. A close shot opened on an upscaled crop of a wide frame had half the detail of
   the live video's close shots (Laplacian 31 to 54 against 61 to 105) and eyes without lights in them (contrast 12 to 18 against 28).
+
+## same_setup.py: the place behind the people, shot beside shot
+- `scripts/same_setup.py <clip>` (3 s; scene_check.py clip runs it, `<clip>=<raw.mp4>` for another take) puts the shots of a new clip in a yellow
+  frame beside the earlier shots of the same SETUP; with a place, or with no name for all places (20 s for 143 shots), it lays out the whole cut
+  SETUP by SETUP: tmp/<name>_setups_seen.png. It judges nothing, look at it from edge to edge before the editor sees the clip and before the final (L675).
+- C20_NEIGHBOUR_EN (2026-12-29): S12r had half a street behind the stairs of the hall and reached the final. The sheets of the finished film then
+  showed three more differences that single frames had hidden: one house's front door white, red and dark; the same end of the street behind both people of a
+  conversation (S02 B and C: the camera had turned round, the background had not); a small tree on the kitchen counter in the last wide shot only.
+- Colour does not find it: 60 parts of every shot compared with the other shots of the SETUP missed S12r clip by clip (a dark street and dark
+  hair in the foreground are the same to it) and named two good shots.
+- The replacement is a new silent shot in first-frame mode, 4 s, 0.20 USD: its first frame an unused frame of the same person in the next shot of that
+  SETUP (serious, lips closed, over a second after the cut), so hall, light and clothes are right from the start (L625). Take the frames after the first blink, with the whole
+  reaction in them; the double steps go out with skip_smooth.py first.
 
 ## people_check.py: a person in a shot who should not be there
 - `scripts/people_check.py <clip>` runs by itself at the end of finish_wan.sh; `--edl <edl.json>` checks every shot of a cut
@@ -1166,6 +1189,22 @@ Rules live in SKILL.md, not here.
   cross-correlation with the file you sent, 8 kHz coarse, 48 kHz fine [L416]
 - Check the lag at a dozen points along the file (no drift), match the speech level with one gain and cut off only the
   additions; a file laid in from 0 puts every voice 8 s late [L416]
+
+## The final and its package (free; scripts/examples/finish_*, label_check_*, pack_*)
+The order that worked for a 9 minute film of 228 shots (C20_GIFTTAG_EN, 2026-12-29):
+- Every part of the approved cut is rendered once more from its clips without captions and without labels (qp 0) and joined; then
+  prove that it IS the approved cut: psnr frame by frame, every place under 37 dB looked at. Only then the one grade, then the time
+  labels with their fades, then all captions, then one encode with the sound (8 to 9 min in the background on 4 cores; 140 MB at
+  -crf 15 with AAC 256k: Command Center takes 200 MB).
+- A part that already carries a burned label gets it twice when the labels are laid on the whole film. No other check sees it: the
+  words, the place and the time are right, the box is only darker. Read each label's strength on the finished file (label_check).
+- One person whose skin differs from clip to clip in one scene: measure the skin of each clip, one gain per channel and clip towards
+  their middle, a few percent (lut3d with enable='between(n,a,b)'); never a mask on the face.
+- The sound comes from the mix before the limiter, limited once (alimiter=limit=0.8:latency=1: -1.5 dB true peak after AAC).
+- The checks of stage 10 run on the finished file, not on the cut before it: labels, captions (caps_voice.py), voice_score.py on every
+  finished voice, flash_check, repeat_check, skip_check, the levels, one frame of every setup only for its background (L675).
+- The package holds the clips as they were generated (the raw files), never the smoothed, cleaned or locked copies; what the edit did
+  to a shot stands in its "motion". pack_check proves it: the raw files byte for byte, every shot's in and out by picture (0.99).
 
 ## Submitting to Command Center: td_upload_link and td_edit
 - Upload a final in four steps, after the editor's yes on that exact version (process.md 10). (1) td_upload_link with
