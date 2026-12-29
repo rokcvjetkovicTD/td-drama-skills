@@ -195,6 +195,10 @@ what depends on the model: its call, its limits, how it behaves and what it cost
 - A pronunciation note for a swallowed ending helped only in part: 'the word weinen is spoken whole, in two clear syllables, wei-nen' lengthened
   the ending from 0.15 to 0.23 s (a clean reading 0.27 s), but three recognisers still heard 'Wein' or 'wahr ein' and the speech gate kept its
   REAL ERROR. The next step is the repair ladder (process.md 8), not a third take with the same line.
+  When the scene was made again for another reason (I1Sz, 2026-12-29: the same note, the line said after a held look, nothing else
+  moving while she speaks), the word came whole: two of three recognisers heard 'weinen' and the speech gate passed. With the note: whole
+  in 1 of 2 takes; without it: 0 of 1. In that clip the first line, written at 1.2 s after a look up and a tipped glass, began at 2.34 s and
+  the second, written at 3.2, at 4.16: an action before a line costs about a second, so write the line's time after the action's end.
 - The same clip made both ways (test T19, C20_DUBAI_DE I3W2, 9 s, one speaker, two short lines, 2026-12-28): with the take as Audio 1 and the
   body's voice sample as Audio 2 the lines began 0.3 and 1.6 s late and ran x0.95 and x0.85 of the take; with the lines only in the prompt (cue lines
   with times, the rows without the words) and the sample as the only audio they began 2.1 and 2.4 s late and ran x0.75 and x0.46 (four words in 0.6 s),

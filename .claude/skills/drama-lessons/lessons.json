@@ -17154,7 +17154,7 @@
    "rule": "After every voice restoration, hold the finished voice against the clip's raw sound over time, not only its words: a stretch where the finished voice is loud and the raw sound is quiet is sound the restoration invented (voice_restore.py prints INVENTED), and it is silenced with --mute before anyone hears the clip. The longer a clip's silent face after a short line, the more likely it is.",
    "why": "The restoration model is generative: it brings a coded voice back to studio quality, and it can also turn the room of a silent stretch into hiss or whisper at the level of the words; the speech check hears no word in it and the quality meter counts it as speech, so nothing flags it.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_DUBAI_DE",
     "C20_OMA_DE"
@@ -17170,6 +17170,11 @@
      "date": "2026-12-28",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE S47 (2026-12-28): a 2.6 s line in a close single, then 6 s of a wide in which she walks out and he stands silent. The restored voice held a loud voice-like sound at 5.9 to 7.85 s (-23.8 dB; the raw sound there -37.6 dB, unvoiced: 8 percent of its frames have a pitch; these are her steps), voice_swap.py printed BACK 6.16-6.85 (-67>-3) and a recogniser read a whole sentence into it. Muted with --mute 5.80-7.95, the steps come from the own-sound layer; the man's sigh at 9.66 s, which the restoration had lost, kept with --keep 9.60-10.00@0."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE I1Sz 2026-12-29: invented sound also BEFORE a line that starts late. The restored voice stood at 1 dB of its loudest words from 0.41 to 1.38 s, while she looks up and tips her glass with closed lips and the raw sound holds only room (-37 to -43 dB, the line begins at 2.34 s). Muted 0.00 to 1.48 s; voice 7.7 after it. intercut.py had named the same place as WARN word cut ('a sound that began at 0.05')."
     }
    ]
   },
@@ -17303,10 +17308,11 @@
    "stage": "edit",
    "rule": "What a cleaned or restored voice took out of a clip is settled before anyone sees the scene: every LOST line of voice_restore.py and every WARN pressed of intercut.py or breaths.py is looked up in the spectrum and in the picture, then given back from HappyWan's own sound (a word's end or a breath with --raw, an object such as a zip with --keep) or named as staying out. A pilot that goes into the film as a finished clip stands in no list: check it by name, breaths.py <clip>.",
    "why": "The cleaner takes whatever is not clear speech for noise: a zip, the breath after a line, a soft last consonant. The words check passes, because every word is still recognised, and a warning in a log nobody reads is no check.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_GIFTTAG_EN"
+    "C20_GIFTTAG_EN",
+    "C20_DUBAI_DE"
    ],
    "created": "2026-12-29",
    "evidence": [
@@ -17314,6 +17320,11 @@
      "date": "2026-12-29",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-29, the editor on the whole ad: 'kaj tam okrog 3:20 je glas in efekti od wana original ali je kaksen vstavek?'. Looked up: the mirror shot had lost the zip of the dress (loud in the approved pilot, silent in nine versions of the film), the breath after 'That is not fair' (12 dB) and the end of 'fair' (11 dB); in other scenes the p of 'cup' (15 dB) and the n of 'done' (10 dB). voice_restore.py had printed LOST for two of the five. Given back from the raw clips, the rest of the mix unchanged."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE intro 1, 2026-12-29: three WARN pressed on one clip (I1WN 0.98-1.24, 3.25-3.39, 3.51-3.58 s), none real: the raw sound there is 3 dB over its own room floor (-38 against -41 dB, the words at -17), her lips are closed and nothing moves in the picture. Two of the three lie inside a stretch muted for invented sound (L659), which reads as 75 dB lower. They stay out, each named in plan.json with its reason."
     }
    ]
   },
@@ -17339,10 +17350,10 @@
   {
    "id": 668,
    "stage": "scenes",
-   "rule": "A touch or a hand-over between two seated people is held against the set's distances before it is written: read the table's width and the seats from the set file, and take a seated arm as about 1 m from the far shoulder to the fingertips when the person leans in. Where the distance is longer, an object crosses the table (a glass, a napkin) and each person acts on her own side; a hand on a face belongs to people who sit side by side.",
+   "rule": "A touch or a hand-over between two seated people is held against the set's distances before it is written: read the table's width and the seats from the set file, and take a seated arm as about 1 m from the far shoulder to the fingertips when the person leans in. Where the distance is longer, each person acts on her own side and nothing crosses the table: the comfort becomes a gesture with what she already holds, answered in kind (a glass tipped to her, a glass lifted back), and what the touch did she does herself (she wipes her own cheeks). Offer two such stagings that differ in kind, each priced, before any is made; an object pushed across is the weaker choice, and a hand on a face belongs to people who sit side by side.",
    "why": "The script's stage direction says what happens, not whether it fits the room; the model draws a long arm to make it fit, and the viewer sees an arm that cannot be.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_DUBAI_DE"
    ],
@@ -17357,7 +17368,15 @@
      "date": "2026-12-29",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE 2026-12-29: the staging offered in its place, Sabine pushing her folded napkin across the table and the Wife drying her own cheeks (two clips, 0.60 USD, prompts shown), was declined by the editor with 'Druga izvedba prizora', without a reason. An object that crosses the table is physically right and still not what he wanted: offer two stagings that differ in kind (here: a private toast with the glass she already holds; a sign with her own fingertip), each priced, before any is made."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-29: of the two stagings offered after the napkin was declined, the editor took the private toast ('Naredi zdravico') over the sign with a fingertip on her own cheek. Made in one take each (Sabine tips the glass she holds and says the line, 7 s; the Wife wipes her cheeks and lifts her glass, 5 s; 0.60 USD), both right at the first check; it also answers the scene's own action, a toast the husband refused her."
     }
+   ],
+   "history": [
+    "A touch or a hand-over between two seated people is held against the set's distances before it is written: read the table's width and the seats from the set file, and take a seated arm as about 1 m from the far shoulder to the fingertips when the person leans in. Where the distance is longer, an object crosses the table (a glass, a napkin) and each person acts on her own side; a hand on a face belongs to people who sit side by side."
    ]
   }
  ]

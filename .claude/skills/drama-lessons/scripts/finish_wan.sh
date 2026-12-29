@@ -60,6 +60,10 @@ PY
   [ -z "$amb" ] && echo "WARN no ambience bed for $c (plan.json sound): the review copy would be dry voice (R45)"
 fi
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$raw")
+# the once-a-second double step still in the picture (standing step 7): named here, because a session's own wave script can leave
+# skip_smooth.py out and nothing else says so (C20_DUBAI_DE, 2026-12-29: two waves finished and cut with it, 3 of 5 clips of the scene had it)
+jumps=$(python3 "$S/skip_smooth.py" --check "$raw" < /dev/null 2>/dev/null | grep "^WARN jumps" || true)
+[ -z "$jumps" ] || echo "$jumps"
 F='W0000\|I0000\|INFO\|WARNING\|Warning\|HF Hub\|Exception ignored\|Traceback\|File "\|TypeError\|AttributeError\|^ *\^'
 if [ "$a" = "0" ]; then
   if [ -n "$amb" ]; then
@@ -127,4 +131,5 @@ python3 "$S/own_sound.py" "$c" --fresh < /dev/null 2>&1 | grep -E "^WARN|review"
 # how good the voice sounds, before the editor hears it: under 7.0 or worse than the raw one is a WARN (R45)
 echo "== voice quality";     python3 "$S/voice_score.py" "$c" --stages guide,raw,finished < /dev/null 2>&1 | grep -v "$F" || true
 echo "== scene check";        python3 "$S/scene_check.py" clip "$c" "$raw" "clips/$c.mp4" < /dev/null 2>&1 | grep -v "$F"
+[ -z "$jumps" ] || echo "$jumps"
 [ -z "$warn" ] || echo "$warn"
