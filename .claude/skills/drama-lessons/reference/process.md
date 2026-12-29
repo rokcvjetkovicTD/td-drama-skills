@@ -396,7 +396,11 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   levelling) and "tv" (isolation, then the team's TV dialogue treatment), written in plan.json "voice_chain". On 2026-12-28
   it took "restore" on C20_GIFTTAG_EN and C20_NEIGHBOUR_EN ('Glasovi B', over clean) and "clean" on C20_OMA_DE (over tv and
   restore; on 2026-12-29, 47 clips later, the editor called that ad's voices unacceptable, 'ni dovolj čist, realističen,
-  posnet od daleč', and it went to "restore" with cleaned beds: PQ 7.56 -> 7.85, 43 of 47 better, the takes 7.76). Older ads carry "tv" or "close" (isolation, then scripts/close_mic.py, 2026-12-17). Never two of them on a voice.
+  posnet od daleč', and it went to "restore" with cleaned beds: PQ 7.56 -> 7.85, 43 of 47 better, the takes 7.76). The
+  same on C20_DANCE_EN, an ad without ElevenLabs: "clean" from the voice stem on 2026-12-28 ('Zvok B'), and on 2026-12-29,
+  after a new scene, 'zakaj so nekateri glasovi tako muffled?' and 'Glas B za ves oglas' for "restore" (PQ 6.2 to 7.9 ->
+  7.4 to 8.2). Twice now "clean" was taken on a pilot and refused once a whole scene was heard: on a pilot, play the two
+  chains on the scene's quietest lines too, not only on its first clip. Older ads carry "tv" or "close" (isolation, then scripts/close_mic.py, 2026-12-17). Never two of them on a voice.
 - Hiss between the words has three doors, and all three stood open when the editor heard "static, as if badly recorded"
   (C20_NEIGHBOUR_EN L04, 2026-12-24): (1) the voice: the isolation left the video model's hiss 27 to 35 dB under the
   speech in 5 of 12 clips and the compressor of close_mic.py lifted it; (2) the clip's own sound: the no_vocals stem
