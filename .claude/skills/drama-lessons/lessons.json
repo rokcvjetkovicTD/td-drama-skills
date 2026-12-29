@@ -1,5 +1,5 @@
 {
- "next_id": 675,
+ "next_id": 677,
  "lessons": [
   {
    "id": 1,
@@ -17547,6 +17547,44 @@
      "date": "2026-12-29",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE 2026-12-29, the test (0.63 USD: three stills and a 10 s clip): the first still, an edit with two references, came back as the second reference made again; one picture per edit worked on the second try (the dress recoloured locally first, the edit only removed the woman in front and replaced the place behind her). The clip opened on a cut of that still showed the live video's lead: side by side with frames 4701 and 5101 the same woman at the same age, cheeks after a small skin colour table L 45.5, a 21.0, b 24.6 against 46.1, 21.0, 24.7; the old clip L 38.8, a 26.5, b 27.3. Skin texture stays lower than the live video's close-ups (0.74/1.56/2.48 with unsharp 0.60 against 0.85/1.84/3.32): what 480p gives a face of 23 percent of the frame. Sent to the editor beside the live video and the old clip; his verdict is open."
+    }
+   ]
+  },
+  {
+   "id": 675,
+   "stage": "qa",
+   "rule": "Before the editor sees a new clip, and once more on the finished film, look at one frame of every shot only for what stands behind the people, over the whole width of the picture: inside or outside, whose house, which door, which tree, with the shots of the same camera setup side by side. A wrong background is repaired before the clip is shown, never noted and left.",
+   "why": "HappyWan mixes the places its SET text names (a hall and the street in one picture, one house's red door on the other house), and an approval covers only what the editor was asked about, here her face; the background is then found in the finished film.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S12r (2:57-3:00): approved on 2026-12-21 for Sarah's reaction, the strip of blue street beside the stairs was only noted; editor 2026-12-29 on the final: 'namesto notranjosti hise je kar polovica stopnisce in polovica okolica'. The same look at all 144 shots of the film found one more: Sarah's front door is white at 0:03, red at 0:24-0:37 and dark at 0:48."
+    }
+   ]
+  },
+  {
+   "id": 676,
+   "stage": "qa",
+   "rule": "No cut is shown before every spoken clip's finished voice has been scored and read for tone: voice_score.py --files on each clip's voice file and voice_tone.py on each speaker's lines, also when the clips skipped finish_wan.sh, where those checks otherwise run. A clip under PQ 7.0 or a line marked MUFFLED is fixed first (voice_restore.py from the raw sound; one shelf on a span whose vowels are 5 dB or more darker than the same speaker's other lines), and the scores go into the message beside shot_sizes and float_check. Pitch and the word check say nothing about how clear a voice is.",
+   "why": "The editor hears a muffled voice at once, and both tools find it in a minute; a cut that goes out without them costs a round with him",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DANCE_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN, the new ending's hall scene (2026-12-29): shown with words, pitch, camera and shot sizes measured and the voices not; editor: 'zakaj so nekateri glasovi tako muffled?'. Measured afterwards: the local clean chain had Sarah's close-up line at PQ 6.21 and her 'Sure, honey.' 13 dB under the other voices at 3.5 to 9 kHz (MUFFLED); the raw clips read 6.6 to 6.8, the finished ad's own voices 6.9 to 7.0. Restored from the raw sound the six clips read 7.4 to 8.2 with no line MUFFLED. My reading of the cause, not the editor's: HappyWan's own voice is dull above 3.5 kHz, most in lines asked for quiet or low, and a chain that only cleans cannot bring that back."
     }
    ]
   }

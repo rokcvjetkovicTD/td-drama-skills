@@ -967,7 +967,15 @@ Rules live in SKILL.md, not here.
   "take" in plan.json locations[].clips, and a clip made with its sound off "silent": true (C20_DANCE_EN, 2026-12-28).
   Such clips never pass scene_check.py clip, so run its parts by hand on every clip before the cut: people_check.py,
   face_height.py and float_check.py, and `float_check.py --edl <edl.json>` on the cut itself; on C20_DANCE_EN the
-  camera was not measured and the editor saw it move in the finished intro.
+  camera was not measured and the editor saw it move in the finished intro. The voice checks of finish_wan.sh are skipped
+  too: `voice_score.py --files <clip>=<voice file> ...` and `voice_tone.py <Speaker>_<clip>=<voice file>:<from>:<to> ...`
+  on every finished voice before the cut is shown (on the same ad a hall scene went out unmeasured and the editor asked
+  why some voices were muffled: one clip at PQ 6.2, one line MUFFLED; L676). local_voice.py only cleans: it cannot bring
+  back highs the model did not make, and matched to a dark 2 to 3 s sample it took 3 to 4 dB more off one clip at 2.5
+  and 5 kHz. `voice_restore.py <clips>` reads the same takes from plan.json, needs no ElevenLabs either, and gave PQ 7.4
+  to 8.2 against 6.2 to 7.9; with no guide take it prints 'no guide found' and leaves the tone as made, so a short quiet
+  line can stay dark: measure its vowels against the speaker's other lines (voice_balance.py) and lift that span with
+  one shelf when they lie 5 dB or more apart (`treble=g=5:f=3000:t=s:enable='between(t,a,b)'`).
 - Coverage: each clip holds ONE speaker's lines in the order of the scene, the partner silent or out of frame, plus a few
   seconds of listening; the scene is then cut from these clips. Second speakers inside a clip start 2 to 2.5 s late and
   the shot waits for them; with one speaker per clip the edit decides the rhythm. C20_GIFTTAG_EN dinner and hallway
