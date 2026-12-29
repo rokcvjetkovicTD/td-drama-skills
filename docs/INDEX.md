@@ -119,12 +119,14 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/bag_fix.py` | Remove the handbag from a locked-off shot: the cleaned still (Seedream edit of one frame) is put back only where it |
 | `scripts/bag_fix2.py` | Two cleaned stills for one locked-off shot where a person walks behind the prop: plate A (before they arrive) and plate B |
 | `scripts/blender_set.py` | Build a location as a simple 3D set in Blender and render every camera setup (standing step 4, |
+| `scripts/breaths.py` | The sounds a person makes beside the words: a gasp, a sob, a sigh, a laugh, the breath before a line. HappyWan makes them together |
 | `scripts/bridge_fit.py` | Fit a generated first/last-frame bridge between its two takes, free: its light, its small jumps in time and the way its camera leaves and stops. |
 | `scripts/bridge_retime.py` | Make a silent first/last-frame bridge continue the shot it follows (L522, tools.md: Edit lists and joins). |
 | `scripts/camera_motion.py` | Background motion of a shot, shared by shake_check.py and steady_shots.py. |
 | `scripts/caps_check.py` | Before a final goes out: every caption burned into it against every word heard in it (C20_TRAKTOR_DE, review |
 | `scripts/caps_patch.py` | Add a caption row to a finished clip, or lengthen one, WITHOUT touching any other frame (a fix version of an |
 | `scripts/caps_reburn.py` | Burn a clip's captions again, ONCE, on its clean picture, with a row added or retimed and everything else exactly as |
+| `scripts/caps_voice.py` | Before a final goes out: is a caption on the screen for as long as somebody speaks? The burned captions, found in the |
 | `scripts/caption_sync.py` | Every burned caption (tmp/<clip>_bold.ass) against the spoken word times (tmp/words/<clip>.json): prints captions |
 | `scripts/cc_comfy.py` | Drama bodies (spoken clips with the scene audio as reference) through Command Center's Comfy address. |
 | `scripts/clean_voice.py` | The clean voice chain (plan.json "voice_chain": "clean"): the clip's own voice without the video model's hiss, with the tone of its studio |
@@ -153,6 +155,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/hf_prompt.py` | Higgsfield version of a clip prompt: its guide forbids @tags; references are named by attachment order. |
 | `scripts/hf_put.py` | Upload local files to Higgsfield presigned URLs without retyping them. |
 | `scripts/hook_pick.py` | Hook pick (standing step 3, reference/craft.md section 1): list every complete sentence of the script as a |
+| `scripts/house_costs.py` | The jobs made with the task's house comfy.py written into the ad's costs.csv, so router.py report and its Slack line show |
 | `scripts/insert_pics.py` | insert_pics.py <clip> t0:t1:SRC:src_t0 [...]: picture-only inserts into tmp/<clip>_TV.mp4 (sound stays), frame exact. |
 | `scripts/insert_word.py` | Insert a short word of the approved take into a SILENT gap of a clip (a word the model left out). |
 | `scripts/intercut.py` | Cut a scene from coverage: clips with one speaker each, intercut shot by shot, with lines that may run on over the next |
@@ -169,12 +172,14 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/mix_bed.py` | Mix music and stings under a finished clip so the voice always wins (C20_NAN_EN, L323). |
 | `scripts/mix_cut.py` | Lay the music under a whole locked cut so the voice always wins (R31, L323, L326; Command Center: music at least |
 | `scripts/mouth_sheet.py` | Mouth crops every 0.2 s with the voice level printed under each: a quick look at lip-sync. |
+| `scripts/music_fit.py` | Fit a finished music track to the picture (free, after the order; made on C20_NEIGHBOUR_EN act 2, 2026-12-28: the first chord on the title, the bloom on the cut to the new face, the strongest chord on |
 | `scripts/music_mix.py` | Music as the last layer (standing step 9, reference/process.md section 7). The ad is cut and mixed without |
 | `scripts/old_vs_new.py` | Old vs new comparison of a fixed clip, for the editor (asked for on C20_NEIGHBOUR_EN S20, 2026-12-22). |
 | `scripts/own_sound.py` | The clip's own sound back under the finished voice in its review copy (L368: the clips' own HappyWan sounds first; |
 | `scripts/pace_cutcheck.py` | For paced clips: what is in every part that was cut out? Prints the level curve of each cut and the words (with |
 | `scripts/pace_edl.py` | Engagement cut on the edit list of a finished rough cut (R30, R49; made on C20_NEIGHBOUR_EN v9 > v10, 2026-12-28: |
 | `scripts/pace_scan.py` | Pace scan of the current rough cut (read only): per edit-list entry the silences, the lead and tail, the shot |
+| `scripts/patch_film.py` | Change whole shots of a finished film and leave everything else bit for bit as it was, the sound too (15 s for 9 min). |
 | `scripts/patch_match.py` | Word swaps that cannot be heard: match the ElevenLabs word to the voice Seedance gave the speaker in this clip, |
 | `scripts/people_check.py` | people_check.py: is there a person in a shot who should not be there? Counts the people in every shot and compares them with the people of its SETUP. |
 | `scripts/phoneme_fix.py` | Repair ONE sound inside a word with the speaker's own sound from the same clip (pitch, tone and loudness of the |
@@ -190,6 +195,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/scene_check.py` | The scene check (standing steps 6, 7 and 8): the same three looks at every scene, before and after it is paid. |
 | `scripts/set_map.py` | A top-down map of a Blender set for the editor: the furniture in its colours, the people with their names, the walks as |
 | `scripts/shake_check.py` | Camera steadiness per shot: is a clip shot like the others of the drama (locked-off) or does the frame shake? |
+| `scripts/shot_sizes.py` | How close is a cut? Every shot's largest face in percent of the frame height, and the share of close shots. |
 | `scripts/shot_spec.py` | Camera setups of one location: distance, lens, angle and light wording, plus a crop and subtitle prediction |
 | `scripts/skip_check.py` | skip_check.py <video> [--from S] [--to S] [--jobs 4] |
 | `scripts/skip_smooth.py` | skip_smooth.py <clip.mp4> [<clip.mp4> ...] [--every 24] [--jobs 4] [--sheet sheet.jpg] |
@@ -203,6 +209,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/stage.py` | Stage card: everything one stage of a drama ad needs, in one print (standing step 2). |
 | `scripts/steady_shots.py` | Steady the camera of chosen shots of a clip without generating again: the background of each shot is tracked |
 | `scripts/still_match.py` | Bring a generated still to the colours of the footage it must sit beside (C20_DUBAI_DE: the image model returns stills that are darker |
+| `scripts/still_move.py` | A free shot from a still that is paid already: a real camera move with depth. Near things pass faster than the wall |
 | `scripts/subs_11_check.py` | Check that every burned-in subtitle of a finished clip sits fully inside the 1:1 view (and the 4:5 view). |
 | `scripts/subs_bold.py` | Bold reference-style subtitles for a finished clip (editor's choice B, C20_DRESS_EN, 2026-12-14; lesson in lessons.json). |
 | `scripts/subs_fix.py` | Move subtitles that sit below the 1:1 crop up to y=1467 and split a two-line one into two single lines at the |
@@ -234,8 +241,10 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/examples/intro_join_example.py` | EXAMPLE (C20_DANCE_EN, 2026-12-28; copy it into the ad folder and set the measured values): finish a new intro of an |
 | `scripts/examples/intro_sound_example.py` | EXAMPLE (C20_DANCE_EN, 2026-12-28; copy it into the ad folder and set the measured values): the sound of a new intro |
 | `scripts/examples/mix_act_stereo_example.py` | The sound pass of one act as the editor approved it (C20_GIFTTAG_EN kitchen-to-mirror v3a, 116 s, editor 2026-12-21: |
+| `scripts/examples/mix_film_music_example.py` | Music under a whole film on its picture lock (C20_NEIGHBOUR_EN rough cut v12, 8:39, 2026-12-28; the sound pass of one act the editor approved is mix_act_stereo_example.py, this is the same recipe for a film |
 | `scripts/examples/mk_music_act_example.py` | Music for one act with ElevenLabs Music, as the editor approved it (C20_GIFTTAG_EN kitchen-to-mirror v3a, editor |
 | `scripts/examples/mk_music_example.py` | Music for C20_TAILLE with ElevenLabs Music (editor chose this source on 2026-12-10), three instrumental tracks whose |
+| `scripts/examples/mk_tick_example.py` | A wind-up alarm clock's ticking, made from nothing (free): every tick is two quick strikes of the escapement, 24 short metal modes with a pinch of noise, and a small carpeted room. |
 | `scripts/examples/music_sections_example.py` | Lay the three ElevenLabs music tracks under the cut (run from the ad folder): |
 | `scripts/examples/pace_auto_example.py` | Pace plan for the clips after the first 100 s (S07 to S31), made from the classified pauses in tmp/pace_plan.json |
 | `scripts/examples/pace_example.py` | Pace pass on the first 100 s (editor 2026-12-10: "Da, naredi v12"): dead pauses out, tension pauses kept, |

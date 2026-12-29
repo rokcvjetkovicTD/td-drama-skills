@@ -30,7 +30,7 @@ if not os.path.exists(df):
     import torch
     from PIL import Image
     from transformers import AutoImageProcessor, AutoModelForDepthEstimation
-    torch.set_num_threads(3); m = "depth-anything/Depth-Anything-V2-Small-hf"; P = AutoImageProcessor.from_pretrained(m); M = AutoModelForDepthEstimation.from_pretrained(m).eval()
+    torch.set_num_threads(3); m, r = "depth-anything/Depth-Anything-V2-Small-hf", "5426e4f0f36572d16453bbda7a8389317b1bef99"; P = AutoImageProcessor.from_pretrained(m, revision=r); M = AutoModelForDepthEstimation.from_pretrained(m, revision=r).eval()   # fixed commit, never main
     with torch.no_grad(): d = M(**P(images=Image.open(o.still).convert("RGB"), return_tensors="pt")).predicted_depth[0].numpy()
     d = cv2.resize(d, (wi, hi), interpolation=cv2.INTER_CUBIC); os.makedirs("tmp", exist_ok=True); np.save(df, ((d - d.min()) / (d.max() - d.min())).astype(np.float32))      # 0 far .. 1 near
 D = np.load(df)

@@ -5,6 +5,7 @@ usage: python3 tmp/splice_patch.py <clip> <patch.mp4> <span_start_frame> <span_e
 The patch's speech is cross-correlated with the TV audio to find the real shift Seedance made; the old picture is kept
 outside the span, the TV sound stays everywhere. Writes tmp/<clip>_TV.mp4 (the old one kept as tmp/<clip>_TV_prepatch.mp4)."""
 import json, os, shutil, subprocess, sys
+from fractions import Fraction
 import numpy as np
 
 clip, patch, f0, f1, off = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), float(sys.argv[5])
@@ -12,8 +13,8 @@ tv = f"tmp/{clip}_TV.mp4"
 if not os.path.exists(f"tmp/{clip}_TV_prepatch.mp4"):
     shutil.copy(tv, f"tmp/{clip}_TV_prepatch.mp4")
 src = f"tmp/{clip}_TV_prepatch.mp4"
-fps = eval(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0", src],
-                          capture_output=True, text=True).stdout.strip())
+fps = float(Fraction(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0", src],
+                          capture_output=True, text=True).stdout.strip()))   # "30000/1001", read as a number, not run as code
 
 
 def pcm(path, ss, t):

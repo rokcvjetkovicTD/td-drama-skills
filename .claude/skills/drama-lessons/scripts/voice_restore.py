@@ -41,7 +41,8 @@ editor's to judge."""
 import glob, hashlib, json, os, re, shutil, subprocess, sys, warnings
 import numpy as np, soundfile as sf
 from scipy.signal import fftconvolve, firwin2
-warnings.filterwarnings("ignore"); HOME = os.path.expanduser("~/.cache/td_voice/sidon"); URL = "https://huggingface.co/sarulab-speech/sidon-v0.1/resolve/main"; SR = 48000
+# Fetched from one fixed commit, never from main: the repo is public (2026-12-29) and a changed upstream model (these two files are TorchScript programs) must not reach a session unseen.
+warnings.filterwarnings("ignore"); HOME = os.path.expanduser("~/.cache/td_voice/sidon"); URL = "https://huggingface.co/sarulab-speech/sidon-v0.1/resolve/b3b02d8bbd55fdbc410e6e46e76ef95ace4fbf52"; SR = 48000
 BANDS = np.array([80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000, 5000, 6300, 8000, 10000, 12500, 16000])
 
 def load(f, sr=SR, af=None):
