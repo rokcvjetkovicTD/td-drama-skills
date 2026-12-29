@@ -1,5 +1,5 @@
 {
- "next_id": 677,
+ "next_id": 682,
  "lessons": [
   {
    "id": 1,
@@ -17713,6 +17713,114 @@
      "date": "2026-12-29",
      "ad": "C20_DANCE_EN",
      "text": "C20_DANCE_EN, the new ending's hall scene (2026-12-29): shown with words, pitch, camera and shot sizes measured and the voices not; editor: 'zakaj so nekateri glasovi tako muffled?'. Measured afterwards: the local clean chain had Sarah's close-up line at PQ 6.21 and her 'Sure, honey.' 13 dB under the other voices at 3.5 to 9 kHz (MUFFLED); the raw clips read 6.6 to 6.8, the finished ad's own voices 6.9 to 7.0. Restored from the raw sound the six clips read 7.4 to 8.2 with no line MUFFLED. My reading of the cause, not the editor's: HappyWan's own voice is dull above 3.5 kHz, most in lines asked for quiet or low, and a chain that only cleans cannot bring that back."
+    }
+   ]
+  },
+  {
+   "id": 677,
+   "stage": "reference",
+   "rule": "A video call needs a visible sign of the call from its first full-frame shot, chosen in the blocking plan before the clips are paid for: the caller's arm stretched towards the lens, as if holding the phone, or a small rounded window with the listener laid over the picture in the edit. A person who looks straight into a locked-off lens with both hands on a cup or in the lap reads as an interview, not as a call. When the reference shows a call without a phone or an interface, write down what makes it readable there (the arm, the wide front-camera look, the changing distance) and keep that sign.",
+   "why": "The plan took 'no phone, no split screen, no interface' from the reference's notes and left out the stretched arm that stands in the same notes as the only sign of the phone. Both clips came out clean and well acted, but nothing in them says that the two women are in two homes on a call.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN, 2026-12-29: with the final film finished, the editor asked whether the talk of lines 52-60 should look like a FaceTime call and how the script means it. The brief says 'video call'; most shots of the reference's call show the stretched arm (all but the extreme close-up and the tightest ones); ours (L08s, L08c) show both hands free."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "",
+     "text": "editor: A bi moral biti dvogovor na koncu posnet tako, da izgleda kot klic prek FaceTima? ... Dodaj okence (2026-12-29)"
+    }
+   ]
+  },
+  {
+   "id": 678,
+   "stage": "edit",
+   "rule": "The listener's small window in a video call costs nothing when both callers' clips are already made: take a stretch in which that person only listens (lips closed, or a smile; judge the lips on an enlarged sheet), let it run to and fro inside that one stretch so it never jumps, and start or end it on the neighbouring frame where the same person is full-frame just before or after. The window keeps one place for the whole call, inside 1:1, off every face, the product and the captions (96x144 px at x 12, y 190 in 480x854), without buttons, names or a phone maker's look. A cut-in to a memory carries no window, which also tells the call and the memory apart. Lay it as a transparent layer over the scene's lossless picture before the grade (scripts/examples/call_window_example.py).",
+   "why": "A call of two full-frame faces can be made readable in the edit without new clips; a window that jumps, talks or touches the speaker's face would look like a mistake.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN, 2026-12-29: sample of lines 52-60 from L08s and L08c, 14 shots: no jump inside the window, picture outside it and sound unchanged. The first place and size (116x174 at x 14, y 196) touched the face in the close-ups; the free edge was measured with the face landmarks. The editor has not judged the sample yet."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "",
+     "text": "editor: Dodaj okence (2026-12-29, after the sample with the window beside the German original)"
+    }
+   ],
+   "history": [
+    "The listener's small window in a video call costs nothing when both callers' clips are already made: take a stretch in which that person only listens (lips closed, or a smile; judge the lips on an enlarged sheet), let it run to and fro inside that one stretch so it never jumps, and start or end it on the neighbouring frame where the same person is full-frame just before or after. The window keeps one place for the whole call, inside 1:1, off every face, the product and the captions (96x144 px at x 12, y 190 in 480x854), without buttons, names or a phone maker's look. A cut-in to a memory carries no window, which also tells the call and the memory apart."
+   ]
+  },
+  {
+   "id": 679,
+   "stage": "prompts",
+   "rule": "A silent close shot of a person from existing footage (a reaction, a tear, a look) is ordered in HappyWan's first-frame mode: the still as the clip's first frame, no reference images, no audio, a short prompt of what the person does and when. It opens on the still and holds its sharpness, its framing and its face to the last frame. Reference mode draws the scene anew from its references: softer, flatter, a little wider, with a face that drifts and with objects the prompt names. A spoken shot cannot take a first frame, so plan the scene so that the close shots that carry a face are silent and the lines play in the wider shots, as the footage itself does.",
+   "why": "The still at 480p already looks like the footage; what loses the look is the mode, not the still, the prompt or the finishing.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-29: the same still (an edit of the live video's own close-up) made two clips. Reference mode (I1WR, 10 s): first frame 0.36 correlated with the still, face 23 percent of the frame height instead of 29, three candles drawn in from the light line, eye edges 16.6 raw and 22.1 after sharpening, fine skin 2.44 and 3.11 (the live video's close-ups 25 to 28 and 4.0 to 4.9); editor: 'Videz še ni pravi'; finishing that reached the numbers coarsened the skin. First-frame mode (I1Wt, 5 s, 0.25 USD, first take): correlation 0.999, face 28.8 to 29.4 percent throughout, eye edges 23.4 to 27.6, fine skin 3.9 to 4.2, face shape within 0.02 of the still, float 1.4 px, no added objects. She cried more openly than the prompt asked (brows knit, mouth open from 4 s). The editor's verdict on the first-frame clip is open."
+    }
+   ]
+  },
+  {
+   "id": 680,
+   "stage": "voices",
+   "rule": "New intros for a finished ad whose voices were made in ElevenLabs take no sample of those voices either: the model gives each character its voice from the description in the prompt, as R14 says for a new ad. Tell the editor before the first clip that the intro's voices will then differ from the body's, and keep each character's lines of an intro in one clip where the shot starts on a first frame, because no sample can carry a voice between such clips.",
+   "why": "A sample cut from the body is an ElevenLabs voice used as a reference, which the editor ended on 2026-12-28; and with no reference audio a spoken shot can start exactly on a frame of the footage.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-29 (new intros for a live video from October): the clips had been made with the lines in the prompt and a 5 to 8 s sample of each speaker cut from the live video. Editor on the cut: 'celoten video je slabo generiran, od videza do izgovorjave, brez uporabe elevenlabs za referenco, pullaj latest git repo'. Asked in a dialog whether that meant takes again, the way it was, or no samples at all (the consequence named: 'Glasovi v uvodu potem ne bodo enaki kot v telesu'), he chose 'Brez vzorcev glasu'."
+    }
+   ]
+  },
+  {
+   "id": 681,
+   "stage": "workflow",
+   "rule": "A verdict without a detail ('the look is not right yet', 'badly generated') or a sentence that can be read two opposite ways is answered with one dialog of named choices before the next paid try: what exactly bothers him, several answers allowed, each choice with its consequence. Guessing the cause and testing one guess at a time costs rounds and money and can miss the point.",
+   "why": "The editor's eye sees the whole at once; the session measures one axis at a time and takes the first measurable gap for the cause.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE 2026-12-29: after 'zakaj prizor deluje tako nerealistično?' and 'Videz še ni pravi' three paid tries went to single guesses (the lead's face, then sharpness: 0.63 and 0.25 USD). His next message was 'celoten video je slabo generiran, od videza do izgovorjave, brez uporabe elevenlabs za referenco', readable as 'use ElevenLabs again' or as 'use none'. One dialog with two questions was answered at once: no voice samples, and all four offered points of the look (soft picture, faces not the same, acting and movement, light and colours)."
     }
    ]
   }

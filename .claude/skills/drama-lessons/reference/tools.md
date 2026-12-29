@@ -145,6 +145,12 @@ Rules live in SKILL.md, not here.
   cc_comfy.py sends it, 21.1 credits. With both ends on one frame the state of that frame holds and the shot sways a
   little (C20_DANCE_EN S01d_t4, 2026-12-28: a gap between two hands that three text takes had closed, L618). The frame is
   taken from the clip without re-encoding: `ffmpeg -i raw/<clip>.mp4 -vf "select=eq(n\,0)" -frames:v 1 tmp/<frame>.png`.
+- A first frame alone (no last_frame) makes a whole silent shot from a still (C20_DUBAI_DE I1Wt, 2026-12-29): media [{"type": "first_frame",
+  "url": "@file:<the still at 480x854, PNG, full path>"}], parameters 480P, 9:16, duration 5, audio false, a prompt of about 1,200 characters
+  (who she is, what she does and when, what stays as in the first frame) and a negative prompt; cc_comfy.py sends it, 52.75 credits (0.25 USD),
+  139 s. The clip opened on the still (correlation 0.999, mean difference 2 of 255) and held its framing, its face and its sharpness for
+  the 5 s; no once-a-second double step (skip_smooth: 20 % of 5). The file comes without a sound track: give it a silent one
+  (`-f lavfi -i anullsrc=r=48000:cl=stereo -c:v copy -c:a aac -shortest`) before finish_wan.sh and intercut.py.
 - HappyWan and HappyWan Prime take audio only as reference_audio and speak the lines again. Only wan/wan2.7-i2v with
   driving_audio plays our audio untouched: 2 to 15 s, one first frame [L315]
 - wan2.7-i2v makes only 720P or 1080P and needs the audio as a public URL: it is not 480p, so it is used only with the
