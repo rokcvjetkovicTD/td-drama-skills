@@ -1,5 +1,5 @@
 {
- "next_id": 675,
+ "next_id": 676,
  "lessons": [
   {
    "id": 1,
@@ -17542,6 +17542,25 @@
      "date": "2026-12-29",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE 2026-12-29: new intros for a live video from October whose Drive folders hold finals only. The Wife's close shots opened on a still made from a portrait made from a sheet made from frames, with 'a full, tired face', 'heavy lids' and 'fine lines under her eyes' in the prompts and a light line 'soft, even and dim' measured on the wide. Beside the live video's own close-up of her (frame 5101) she was about ten years older; cheeks L 34 to 39 against 46, hue 44 to 46 against 49 to 50, face contrast 43 to 53 against 58, skin texture about 25 percent lower at the same face size. Editor after three rounds on realism: 'zakaj prizor deluje tako nerealistično? V vseh dosedanjih dramah je bila izvedba precej bolj realistična. Je težava v referenčnem videu?' The shots that open on the live video's own frames (the wide, Sabine's close shot) had passed. The fix (a still edited from frame 5101, a test clip) is priced and not yet made."
+    }
+   ]
+  },
+  {
+   "id": 675,
+   "stage": "qa",
+   "rule": "Before the editor sees a new clip, and once more on the finished film, look at one frame of every shot only for what stands behind the people, over the whole width of the picture: inside or outside, whose house, which door, which tree, with the shots of the same camera setup side by side. A wrong background is repaired before the clip is shown, never noted and left.",
+   "why": "HappyWan mixes the places its SET text names (a hall and the street in one picture, one house's red door on the other house), and an approval covers only what the editor was asked about, here her face; the background is then found in the finished film.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S12r (2:57-3:00): approved on 2026-12-21 for Sarah's reaction, the strip of blue street beside the stairs was only noted; editor 2026-12-29 on the final: 'namesto notranjosti hise je kar polovica stopnisce in polovica okolica'. The same look at all 144 shots of the film found one more: Sarah's front door is white at 0:03, red at 0:24-0:37 and dark at 0:48."
     }
    ]
   }
