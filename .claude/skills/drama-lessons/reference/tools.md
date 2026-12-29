@@ -94,6 +94,9 @@ Rules live in SKILL.md, not here.
   34 line takes only this one is marked SKIP. The second recording of the line, already paid for, was clean. With no
   clean recording: ask for three new ones of that line alone in one go (about 0.5 credit a character each) and run --compare on them:
   of five recordings of 'I thought you had surgery.' one was clean at 'thought you', of four of line 49 three.
+  An ad made with takes: the model copies a fault of the guide take at the same words, and a word standing alone after half a
+  second of silence is swallowed; so before a clip is priced its guide lines are read, every recording of the line that is
+  already paid for is compared, and the editor gets the clip's exact guide audio with the price (editor, L591).
   A single LISTEN where a word ends in t and the next begins with a vowel is a British glottal t, not a fault: 'what I'm' (130 ms
   rough) in a take, and 'accident in', 'different about', 'that is' (60 to 100 ms) in three clips the editor had approved
   (C20_GIFTTAG_EN, 2026-12-28). No new recording for it: name the second in the guide mp3 and let the editor hear it.
@@ -376,7 +379,8 @@ Rules live in SKILL.md, not here.
 ## The same person as in the approved scene: face_compare.py
 - face_compare.py <out.jpg> "label|clip|second" ... lays one person's face from several clips side by side at the same
   face size, neck and shoulders included, and prints skin tone and light. Run it on every pilot against the approved
-  scene of the same evening, and send the picture with the pilot [L589] [L590]
+  scene of the same evening, neck and shoulders in the crop, compare the neck, the jaw and the light on the skin, and send the
+  picture with the pilot: the face alone passes a clip in which she looks heavier than an hour before (editor) [L589] [L590]
 - `scripts/same_face.py <before portrait> <picture>...` (a crop as `file@x0,y0,x1,y1`): is the after still her? Seven
   distances between eyes, nose and mouth over the distance of the outer eye corners, each picture against the first,
   in percent. Only for faces that look at the camera with a closed, unsmiling mouth; a smiling or turned face is marked
@@ -1172,6 +1176,22 @@ Rules live in SKILL.md, not here.
   cross-correlation with the file you sent, 8 kHz coarse, 48 kHz fine [L416]
 - Check the lag at a dozen points along the file (no drift), match the speech level with one gain and cut off only the
   additions; a file laid in from 0 puts every voice 8 s late [L416]
+
+## The final and its package (free; scripts/examples/finish_*, label_check_*, pack_*)
+The order that worked for a 9 minute film of 228 shots (C20_GIFTTAG_EN, 2026-12-29):
+- Every part of the approved cut is rendered once more from its clips without captions and without labels (qp 0) and joined; then
+  prove that it IS the approved cut: psnr frame by frame, every place under 37 dB looked at. Only then the one grade, then the time
+  labels with their fades, then all captions, then one encode with the sound (8 to 9 min in the background on 4 cores; 140 MB at
+  -crf 15 with AAC 256k: Command Center takes 200 MB).
+- A part that already carries a burned label gets it twice when the labels are laid on the whole film. No other check sees it: the
+  words, the place and the time are right, the box is only darker. Read each label's strength on the finished file (label_check).
+- One person whose skin differs from clip to clip in one scene: measure the skin of each clip, one gain per channel and clip towards
+  their middle, a few percent (lut3d with enable='between(n,a,b)'); never a mask on the face.
+- The sound comes from the mix before the limiter, limited once (alimiter=limit=0.8:latency=1: -1.5 dB true peak after AAC).
+- The checks of stage 10 run on the finished file, not on the cut before it: labels, captions (caps_voice.py), voice_score.py on every
+  finished voice, flash_check, repeat_check, skip_check, the levels, one frame of every setup only for its background (L675).
+- The package holds the clips as they were generated (the raw files), never the smoothed, cleaned or locked copies; what the edit did
+  to a shot stands in its "motion". pack_check proves it: the raw files byte for byte, every shot's in and out by picture (0.99).
 
 ## Submitting to Command Center: td_upload_link and td_edit
 - Upload a final in four steps, after the editor's yes on that exact version (process.md 10). (1) td_upload_link with
