@@ -12,6 +12,10 @@ after=""   # a last line for the session: set when the merge displaced main's wo
 
 git add -A -- "$L"
 if ! git diff --cached --quiet -- "$L"; then
+  # The repo is public (2026-12-29): a key, a token, a signed link or a company e-mail is never committed.
+  if ! $PY scripts/secret_check.py --staged -- "$L"; then
+    echo "FAIL: this would publish what is listed above (hidden). Nothing was committed or pushed: take it out (lesson.py edit), then run this again."; exit 1
+  fi
   git commit -q -m "lessons: $msg" -- "$L" || { echo "FAIL commit"; exit 1; }
 fi
 
@@ -52,6 +56,11 @@ if git rev-parse -q --verify MERGE_HEAD >/dev/null; then
 fi
 $PY scripts/lint_skill.py 2>/dev/null | grep -E '^WARN (lessons|store)' | grep -E 'twice|next_id|store' && echo "FAIL: the lesson store is damaged (see above); tell the editor before pushing anything else."
 
+# Every commit this push would publish, not only the last state: a secret taken out later is still in the history.
+if ! $PY scripts/secret_check.py --range origin/main..HEAD; then
+  echo "FAIL: a commit this push would publish holds what is listed above (hidden). Nothing was pushed. Take it out (lesson.py edit), drop the old commits from the push with git reset --soft origin/main (every change stays staged), then run this again. If such a commit is already on a GitHub branch, tell the editor."
+  exit 1
+fi
 url=$(git remote get-url origin | sed -E 's#^git@github.com:#https://github.com/#; s#\.git$##; s#https://[^@]*@#https://#')
 if git push -q origin HEAD:main 2>/dev/null; then
   echo "SAVED to main ($(git log -1 --format=%h))"; [ -n "$after" ] && echo "$after"; exit 0

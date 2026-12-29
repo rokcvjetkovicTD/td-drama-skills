@@ -19,3 +19,11 @@ tmp/
 comfy.py
 .env
 *.env
+# nor anything else that holds a key (the repo is public since 2026-12-29)
+comfy-t_*/
+.claude/settings.local.json
+*.pem
+*.key
+.netrc
+.zshenv
+credentials*.json
