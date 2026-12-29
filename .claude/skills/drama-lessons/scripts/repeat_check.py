@@ -3,6 +3,7 @@
 video 15: ten closing shots replayed scene footage.)
     python3 repeat_check.py <video.mp4> [--lists edl_a.json edl_b.json edl_c.json@270.125 ...]
     python3 repeat_check.py <final.mp4> --lists final/package.json
+    python3 repeat_check.py <film.mp4> --lists edl_final.json       the edit list of assemble_sync.py / roughcut.py ("clips"), from the ad folder
 --lists: the shot lists of the film's parts in their order (@ = the part's second in the film, else it follows the one
 before). Then every repeat says what it is: THE SAME FOOTAGE (a fault: two places show the same frames of one clip) or two
 moments of someone who keeps still (no fault). Run it so on every rough cut, not only at the end: C20_GIFTTAG_EN had two
@@ -19,10 +20,13 @@ as a repeat too: look at the frames before you judge. Proved on C20 v38: it name
 listed, at the same times."""
 import argparse, json, os, re, subprocess, sys, numpy as np
 ap = argparse.ArgumentParser(usage=__doc__); ap.add_argument('video'); ap.add_argument('--lists', nargs='+', default=[]); a_ = ap.parse_args(); f = a_.video; W, H = 60, 106; SRC = []; at = 0
+def cut(C):                                                        # assemble_sync.py's edit list: its out frame is shown too; an out behind the clip's end is its last frame
+    nb = lambda c: int(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=nb_frames', '-of', 'csv=p=0', c['file']], capture_output=True, text=True).stdout.strip().strip(',') or 10 ** 6)
+    return [dict(c, out=(min(nb(c) - 1, round(c['out'] * 24)) + 1) / 24) for c in C]
 TAKE = []                                                          # film frame, frames, clip with its take, first source frame
 for x in a_.lists:                                                 # which frame of which clip every film frame shows
     p, _, s = x.partition('@'); at = round(float(s) * 24) if s else at; L = json.load(open(p, encoding='utf-8'))
-    for q in L['shots'] if 'shots' in L else [q for v in L['parts'].values() for q in v]:
+    for q in L['shots'] if 'shots' in L else cut(L['clips']) if 'clips' in L else [q for v in L['parts'].values() for q in v]:
         if 'from' in q: at = round(q['from'] * 24)
         fa, fb = round(q['in'] * 24), round(q['out'] * 24); SRC.append((at, fb - fa, re.sub(r'(_t\d+x?)?(_smooth|_clean|_pic|_steady)*(\.\w+)?$', '', os.path.basename(q.get('pic') or q.get('clip') or q.get('file') or '?')), fa))
         TAKE.append((at, fb - fa, re.sub(r'(_smooth|_clean|_pic|_steady)*(\.\w+)?$', '', os.path.basename(q.get('pic') or q.get('clip') or q.get('file') or '?')), fa)); at += fb - fa
