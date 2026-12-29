@@ -893,6 +893,8 @@ Rules live in SKILL.md, not here.
 - The repair in a J-cut (C20_NEIGHBOUR_EN 7:11, free): the first copy out, the off-screen words before it later by the same time, the gap filled with
   the scene's own air, the lips untouched; then the cut to the speaker and the caption move with the words [L486]
 - patch_sound.py puts the repaired stretch into the finished film's sound packet by packet, everything else stays bit for bit; then patch_film.py --sound.
+- Kept versions of a final are real copies: `cp new.mp4 old.mp4` writes through a hard link (`ln`), so a linked backup silently becomes the new film
+  (C20_NEIGHBOUR_EN v14, 2026-12-29; rebuilt from its full render). Use `cp --remove-destination`, and compare md5 of every kept version after a new final.
 
 ## match_look.py: a clip back on the colours of the frame it opened on, and BT.709
 - match_look.py on a clip that does not open on its still pixel for pixel (2026-12-29, C20_DUBAI_DE I1WR: HappyWan widened the frame): `fit` prints
