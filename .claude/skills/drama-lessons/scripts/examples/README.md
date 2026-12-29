@@ -11,3 +11,5 @@ tools. The reference files name them where they help (process.md 7).
 - `mix_film_music_example.py`: music under a whole film whose voices, own sounds and rooms are approved (C20_NEIGHBOUR_EN
   v12): the lock's own sound rebuilt without the AAC step and proved, the voice's times from its energy, the cue sheet as a
   level curve, the 15 dB floor read only while a voice sounds, a low hit made in the key, one gain (process.md 7).
+- `mk_tick_example.py`: a wind-up alarm clock's ticking from nothing, every tick at a given second (on the eighth notes of the
+  music), checked with the AudioSet classifier (C20_GIFTTAG_EN ending; tools.md, Overlays and inserts).

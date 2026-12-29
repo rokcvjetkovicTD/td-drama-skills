@@ -1,5 +1,5 @@
 {
- "next_id": 662,
+ "next_id": 665,
  "lessons": [
   {
    "id": 1,
@@ -14444,12 +14444,13 @@
   {
    "id": 545,
    "stage": "scenes",
-   "rule": "Each shot is used once in an ad, product shots too: when a clip needs two product inserts (the product named, later the offer), write them as two different shots: another side and background, another camera move (a slide, then a push-in) and where the words allow another content (the pouch and the cup; then the pouch with the three gifts). Never the same SETUP row twice in one clip, and before sending compare every pair of shots of the final (near-identical frames) for a repeat.",
+   "rule": "Each shot is used once in an ad, product shots too, and a memory inside a later scene as well: show a new view of the same thing (another side or moment, or free with still_move.py from the paid still of the place). When a clip needs two product inserts (the product named, later the offer), write them as two different shots: another side and background, another camera move (a slide, then a push-in) and where the words allow another content (the pouch and the cup; then the pouch with the three gifts). Never the same SETUP row twice in one clip. Run repeat_check.py with --lists on every rough cut, not only before the upload.",
    "why": "Two rows with the same setup come back as the same picture with the same move; the reviewer reads it as one shot used twice.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_TRAKTOR_DE"
+    "C20_TRAKTOR_DE",
+    "C20_GIFTTAG_EN"
    ],
    "created": "2026-12-22",
    "evidence": [
@@ -14457,7 +14458,15 @@
      "date": "2026-12-22",
      "ad": "C20_TRAKTOR_DE",
      "text": "C20_TRAKTOR_DE, Command Center rejection of 2026-12-22 at 7:01 and 7:26: S23's two inserts of the pouch and the steaming cup were both written as SETUP B with a slide to the right ('the same moving product shot is used twice; the second repeats the original camera movement')."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-28: the approved kitchen scene showed 1.5 s of the plate and 2.3 s of the gym from act 2 again as memories (5:35 and 5:36 of the film). Nobody saw it for eight versions of the rough cut; repeat_check.py on the whole film named both. Replaced free by two new views of the same places, camera moves on stills that were paid already (still_move.py)."
     }
+   ],
+   "history": [
+    "Each shot is used once in an ad, product shots too: when a clip needs two product inserts (the product named, later the offer), write them as two different shots: another side and background, another camera move (a slide, then a push-in) and where the words allow another content (the pouch and the cup; then the pouch with the three gifts). Never the same SETUP row twice in one clip, and before sending compare every pair of shots of the final (near-identical frames) for a repeat."
    ]
   },
   {
@@ -16899,10 +16908,10 @@
   {
    "id": 648,
    "stage": "costs",
-   "rule": "When the editor says the budget is reached, stop offering the full plan: list what is paid and not in the ad yet (takes, stills, whole seconds of used clips), cut a free sample of the open scenes from it, say in words what falls away, and price only what is still missing, clip by clip, with the total the ad ends at.",
+   "rule": "When the editor says the budget is reached, stop offering the full plan: list what is paid and not in the ad yet (takes, stills, whole seconds of used clips), cut a free sample of the open scenes from it, say in words what falls away, and price only what is still missing, clip by clip, with the total the ad ends at. A paid still of an object, a room, a street or the product becomes a shot for free (still_move.py); about a quarter of a narrated montage can be made so, faces and hands never.",
    "why": "An editor who hears a total cannot choose; a free sample beside a short list of missing shots is a choice, and most of a closing montage can stand on stills and seconds that are already paid.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -16912,7 +16921,15 @@
      "date": "2026-12-28",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-28: 'sva ze kar na budgetu'; the ending went from 76 s (3.80 USD) to 49 s (2.45), the weeks from 8 clips to 4 (1.05 USD); the editor chose it: 'Ustvari tedne varcno'."
+    },
+    {
+     "date": "2026-12-28",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-28, the ending: 8 of its 31 shots (18.2 of 68.9 s) are camera moves with depth on stills that were already paid (drawer, dawn street, window, wardrobe, gifts, pouch, tag), about 0.91 USD of silent clips not bought; the six clips that were bought came right on the first take (2.45 USD)."
     }
+   ],
+   "history": [
+    "When the editor says the budget is reached, stop offering the full plan: list what is paid and not in the ad yet (takes, stills, whole seconds of used clips), cut a free sample of the open scenes from it, say in words what falls away, and price only what is still missing, clip by clip, with the total the ad ends at."
    ]
   },
   {
@@ -17171,6 +17188,63 @@
   },
   {
    "id": 661,
+   "stage": "edit",
+   "rule": "HappyWan's own sound of a small mechanical thing (a clock, a zip, a machine) is named before its level is set: run sound_tags.py on it and read its flatness. A rattle without a tone (flatness over 0.6, the thing's own name not among the tags) is heard as hiss: mute that one shot and lay a made or library sound of the thing on the beats of the music; every own sound that is what it shows stays.",
+   "why": "Wan's own sounds come first (L368), but the editor refused hiss in tense moments, and a rattle under a key word sounds like a fault in the recording.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-28, L09y alarm clock under 'It's cortisol': flatness .64 to .88, tags Engine and Rattle, Alarm clock 0; replaced by three soft ticks on the theme's eighth notes (mk_tick_example.py). The other own sounds of the six clips stayed."
+    }
+   ]
+  },
+  {
+   "id": 662,
+   "stage": "locations",
+   "rule": "Look at every paid still once at full size, part by part, before a clip or a camera move is made from it: things that come in twos and threes (drawers, doors, chairs, handles) must share material, colour and knobs. A flat part that does not match is repaired free in the still: carry the light of the wrong board over to the texture of the right one, then make the move from the repaired still.",
+   "why": "In the small view of the approval the picture looks right; the move then shows the fault for two seconds in the middle of the frame, and a new image costs money.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-28",
+   "evidence": [
+    {
+     "date": "2026-12-28",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-28: the bedroom still (L09b_master) was approved and paid with one white drawer front without knobs above two oak ones; found only when the drawer became a shot of its own. Repaired in the still, second attempt clean at five times magnification."
+    }
+   ]
+  },
+  {
+   "id": 663,
+   "stage": "characters",
+   "rule": "A lead's look is one look for the whole ad: when a sheet is replaced after footage exists (the after sheet most of all), every scene of that period is made again with it, also in a body the task calls unchanged; an intro with the new face in front of an ending with the old one is not a version to show. Before the new sheet is ordered, list every scene of the ad that shows that look, say how each would be replaced (an edit of the existing clip, or a new generation) and price the whole, so the editor decides on the sheet and on its consequences in one answer.",
+   "why": "Saying that the rest keeps the old face is not the same as asking: the editor reads the note as a detail and judges the result when he sees it, after the money is spent on a version he cannot use.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DANCE_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN (2026-12-28 and 29): a new after sheet was made for intro 3 only, two clips and a finished candidate followed, each message noting that the body's last 76 s keep the old after. The editor on the candidate: 'Ni okej, ker je na koncu celotnega oglasa se vedno Sarahin stari after ... Sarah pa mora imeti povsod, kjer jo vidimo v after obdobju, dosledno podobo. Zamenjaj stari after z novim tudi na koncu oglasa. Stari after lahko zavrzemo, ker ni ustrezal lepotnim standardom.'"
+    }
+   ]
+  },
+  {
+   "id": 664,
    "stage": "scenes",
    "rule": "A person who changes pose between two shots of one scene (stands in one, sits in the next) makes the change on screen: plan the clip in which he sits down as he speaks, opening on the frame in which he still stands. An eyeline of another person that follows him down does not carry it, and a few seconds on another face are not enough. Where no such clip exists, keep him out of the picture until a later shot (his line heard over the listeners' faces) and tell the editor what the paid fix would be.",
    "why": "The viewer sees only the two pictures of him: standing, then seated four seconds later reads as a jump, whatever the script says happened in between. The states check compares neighbouring clips only, so a change across two clips of other people goes unseen.",

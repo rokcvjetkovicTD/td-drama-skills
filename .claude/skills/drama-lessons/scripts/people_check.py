@@ -12,7 +12,7 @@ import sys, os, re, json, glob, cv2, numpy as np
 K = os.path.expanduser("~/.cache/td_people"); F = "object_detection_yolox_2022nov.onnx"; S = 640
 def net():
     if not os.path.exists(f"{K}/{F}"):
-        from huggingface_hub import hf_hub_download; hf_hub_download("opencv/object_detection_yolox", F, local_dir=K)
+        from huggingface_hub import hf_hub_download; hf_hub_download("opencv/object_detection_yolox", F, local_dir=K, revision="78c368f74ce73ee28fc7a1be418a598c71b58b52")  # fixed commit, never main
     try:
         import onnxruntime as ort; s = ort.InferenceSession(f"{K}/{F}", providers=["CPUExecutionProvider"]); n = s.get_inputs()[0].name; return lambda b: s.run(None, {n: b})[0][0]
     except ImportError:
