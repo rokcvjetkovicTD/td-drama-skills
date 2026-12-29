@@ -1276,6 +1276,16 @@ The order that worked for a 9 minute film of 228 shots (C20_GIFTTAG_EN, 2026-12-
   `pictureCheck` there too: {"looked": [every id of td_task.preSubmit.look], "findings": []}, after a look at a frame of
   every shot (the strip's frames at 216x384 are enough to look at). Then td_edit_file and td_edit through the connector,
   and td_aicc_length with the film's seconds.
+- A 9 minute drama whole (C20_GIFTTAG_EN, 2026-12-29, video 18, no refusal, about 8 minutes with the recipe): 228 shots in one
+  233 KB payload, the film of 141 MB in 14 s, the strip, package.zip of 448 MB in four parts of 128 MiB (202, 202, 202, then 200
+  with the number of clips), td_aicc_length, then the recipe. Read the Drive file's size afterwards: equal to the byte.
+  - The recipe in layers instead of twenty clips: one clean picture (graded, no captions, no labels) with the voices as its own
+    sound, cut into the film's shots; music and effects each as one file; the .ass; the time labels as texts (x and y 0 to 1, size
+    for a 1080x1920 picture). A caption, a label or the music can then be changed long after the container is gone.
+  - The stems of the parts rarely carry the final levels. `scripts/examples/recipe_layers_example.py` measures them against the
+    mix and gives the rest to the music, so the three layers add up to the mix exactly.
+  - Drive shows Command Center's own file name (UK_Final_video_I1_...); the film waits in the app for the editor's approval, tell
+    them so in the closing message.
 - An intros-only iteration (new intros in front of a finished ad's body): the shot list still runs to the end of the
   film. The body's shots: find its cuts (isolated spikes of the frame difference, thr 12 and 2.2 times the neighbours,
   plus the cuts noted by eye), and give each generation of the finished ad its span by laying the quoted lines of its
