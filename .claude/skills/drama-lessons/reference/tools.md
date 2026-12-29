@@ -155,6 +155,12 @@ Rules live in SKILL.md, not here.
   voice, lips with the words. That clip had two double-step patterns, every 24 and every 20 frames: run skip_smooth.py again on
   the `_smooth` file when finish_wan.sh still prints WARN jumps (the WARN turn of the first pass was gone after the second).
   preflight.py prints 'no Audio 1' and 'no sheet passed' for such a body: both stay, said with the price.
+  Two speakers in one such clip work too (I1Df, 16 s, 168.8 credits, first take: a man rises and toasts, his wife answers, he
+  answers and sits; 26 words right, each from its own mouth, his two lines in one voice). The lines came up to 0.6 s off their
+  written seconds and faster than written (3.4 to 5.8 words a second). 'The quiet murmur of a few dinner guests' in the prompt
+  came as short voiced sounds between the lines, 11 to 15 dB under the words: voice_restore.py prints LOST and intercut.py
+  WARN pressed for them. Measure their pitch and run a recogniser there; without words they are the room and stay in the
+  clip's own sound.
 - HappyWan and HappyWan Prime take audio only as reference_audio and speak the lines again. Only wan/wan2.7-i2v with
   driving_audio plays our audio untouched: 2 to 15 s, one first frame [L315]
 - wan2.7-i2v makes only 720P or 1080P and needs the audio as a public URL: it is not 480p, so it is used only with the
@@ -1049,6 +1055,9 @@ Rules live in SKILL.md, not here.
   turned down (it differs by up to 28 dB between takes and jumps at every cut), one bed under everything, layers for
   sounds and music with their own level curve, captions moved to the scene's clock and ended at the cut when the voice
   has ended. A 70 s scene renders in about 25 s. The EDL is kept in the ad folder (edl_<scene>_v<n>.json).
+  A sentence that runs on over a cutaway and back into its own clip: give the first shot one "voice" range to the end of
+  the sentence and start the next shot's range there. A caption row is shown with the range that holds more than half of
+  it, so a range that ends where the clip comes back shows the row only from there (C20_DUBAI_DE: 1.4 s after its words).
 - Words that run on under pictures: `"voices": [{"clip", "in", "out", "at"}]` lays them at a second of the scene, the shots get
   `"voice": null`. WARN lips names each shot whose mouth is more than a frame off its own words, with the right "in".
 - WARN cut names a shot that runs past a hard cut of its own clip (the clip's next shot flashes up for some frames; a hold

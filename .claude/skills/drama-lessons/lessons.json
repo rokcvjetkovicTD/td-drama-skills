@@ -17781,7 +17781,7 @@
    "rule": "A shot of a person from existing footage is ordered in HappyWan's first-frame mode: a frame of the footage (or an edit of one) as the clip's first frame, no reference images, no reference audio, the prompt saying what the person does and says and when. It opens on that frame and holds its sharpness, its framing, its face and its light to the last frame; with sound on it speaks its line in the model's own voice. Reference mode draws the scene anew from its references: softer, flatter, a little wider, with a face that drifts and with objects the prompt names. A voice sample cannot go with a first frame, so each character's lines of a scene sit in one clip.",
    "why": "The still at 480p already looks like the footage; what loses the look is the mode, not the still, the prompt or the finishing.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_DUBAI_DE"
    ],
@@ -17796,6 +17796,11 @@
      "date": "2026-12-29",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE I1Sf, 2026-12-29 (7 s, 0.35 USD, first take): a spoken shot from frame 902 of the live video with sound on and no sample. First frame 0.999 correlated with the frame; her face, her earrings and the light stayed the live video's (the reference-mode clip of the same line had other earrings and a rounder face); eye edges 19.6 to 28.9 against 19.8 to 27.0 in the live video. Both sentences spoken with the lips, 0.6 to 0.8 s later than written; the voice the model's own (0.72 to her voice in the live video, 0.84 with her sample), 8.0 after restoring. Two double-step patterns (every 24 and every 20 frames) needed two passes of skip_smooth.py."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE I1Df, 2026-12-29 (16 s, 0.80 USD, first take): the whole exchange of a scene in one clip from frame 648 of the live video: a man rises and toasts, his wife answers, he answers and sits down. First frame 0.999 correlated; both faces stayed the live video's; all 26 words right by two recognisers, each line from its own mouth; his two lines in one voice (0.87 between them, 0.80 to his voice in the live video without any sample). Lines up to 0.6 s off the written seconds and faster than written; his last sentence low and breathy. One pass of skip_smooth.py (19 places)."
     }
    ],
    "history": [
