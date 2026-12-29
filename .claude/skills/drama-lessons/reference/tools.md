@@ -309,6 +309,15 @@ Rules live in SKILL.md, not here.
   The map shows what is unused, not what is good: before an unused stretch goes into a plan or lowers a price, read why it was
   left out (plan.json `review_<take>` and `status` of that clip) and look at it large. C20_GIFTTAG_EN: two "free" stretches
   for the ending had been replaced for a brand mark on a stopwatch and printed packs; the price had to go back up.
+- vo_block.py times its captions sentence by sentence since 2026-12-29: the script's letters and the spoken letters differ where a
+  number or a name is written out ("500.000" against "fünfhunderttausend", "2.0" against "Two Point Oh"), so a share of the whole line
+  put the next sentence's caption into the sentence before it, further off the longer the pause between them (C20_OMA_DE line 79: 1.6 s
+  early after the sentences were laid on their pictures). Both wordings need the same number of sentences; otherwise the old way runs.
+- A narrator's take laid sentence by sentence on its pictures: cut the take in the middle of the silences between its sentences,
+  move each sentence so its first SOUND starts at its second, move the take's character times the same way (the captions follow), and let
+  vo_block.py build picture and captions from that fitted take. The block's sound is then the fitted voice as it is (no compressor on a
+  restored voice) plus each picture's own sound (tmp/<clip>_own.wav, 60 Hz high-pass, +2 dB, as own_sound.py lays it). A dip after the
+  block (R48) is faded into the block's last 6 frames with 2 black frames added, the sound with it.
 - finish_clip.sh's TV treatment puts a room on every voice, voice-over included. vo_block.py gives the narrator's voice
   a high-pass at 70 Hz, +1.5 dB at 3 kHz, light compression and -16 LUFS [L275]
 
@@ -645,6 +654,19 @@ Rules live in SKILL.md, not here.
   It looks for a setup's still as locations/<place>*_set_<setup>.png and for its view with the same wildcard, so a
   variant staging whose id starts with the place's id (L01b beside L01) can be paired with the wrong view: look at
   tmp/<clip>_setups.png and compare the right pair yourself (C20_OMA_DE S01, 2026-12-24)
+- A room's "db" in an edit list is not plan.json's "under". "under" is LU under one clip's voice (finish_wan.sh's review copy); "db" is dB
+  under the RMS of the loud dialogue samples of the whole cut (assemble_sync.py), so a room laid with the plan's number comes out louder, and
+  louder still under a softly spoken line. C20_OMA_DE rough cut v1 (2026-12-29): the review copies read -53 to -60 dB at 1 to 4 kHz, the cut from
+  the same clips -45 to -53 (a median of 4 dB up, 10 dB under the softest lines); 13 dB under "under" 36 for the party murmur did not exist in
+  any check. roughcut.py now writes the assembler's stems (tmp/<cut name>_dia.wav and _fx.wav) and runs `cut_hiss.py <stems>` on every cut:
+  the room of each place against the speech of each of its entries, `WARN hiss cut  room <place> ... Lower its "db" by <n>`. What came out
+  clean there: the party murmur at -43 (under 36), the kitchen at -35 (31), the office at -32 (29), the street at -42 (38): the softest entry
+  under -52, the median at the review copies' -57 to -60. The clip's own sound is read only where an entry holds a second of pause.
+- A picture insert or a reframing goes on the clip WITHOUT captions (raw/<clip>_clean.mp4) and its captions (tmp/<clip>_tv.ass) are burned after
+  it: laid over the finished clip, an insert hides the words spoken under it and a zoom moves and enlarges them (C20_OMA_DE: the alarm insert
+  hid three caption rows in every review file). A row that starts under an insert of a product gets its own height (\pos y) so it keeps off the
+  pack. An overlay stream that ends on its last frame leaves the clip's own picture standing for one frame before the clip's cut: let the
+  insert run two frames longer and close it with the overlay's enable window (flash_check.py found the frame).
 - roughcut.py runs assemble_sync.py, which re-mixes every entry in mono and normalises it again, and its labelled copy
   uses a Mac font (/System/Library/Fonts/Helvetica.ttc): to join approved stereo act mixes, join the finished files frame-exact,
   make the dip with ffmpeg fades, run flash_check.py and arc_sheet.py, and draw the labels with Inter in the cloud

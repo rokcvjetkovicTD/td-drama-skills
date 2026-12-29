@@ -1,5 +1,5 @@
 {
- "next_id": 673,
+ "next_id": 674,
  "lessons": [
   {
    "id": 1,
@@ -17474,6 +17474,25 @@
      "date": "2026-12-29",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN 6:48, 2026-12-29: in the new shot Sarah still held the phone when the wide showed empty hands on the worktop. The wide's unused first 21 frames (raw S30, 7.2 to 8.1 s) show her hand leaving the pocket of her gilet: cut 20 frames earlier, the phone is put away, no new clip (0.20 USD not spent), the rest of the wide bit-identical."
+    }
+   ]
+  },
+  {
+   "id": 673,
+   "stage": "edit",
+   "rule": "The rooms of a rough cut are read on the cut itself before the editor hears it (roughcut.py prints hiss: and WARN hiss cut from the assembler's stems): an edit list's room level stands on another scale than the bed of a review copy, so a cut built from clean review copies can carry its rooms 4 to 10 dB louder at 1 to 4 kHz, most under the softly spoken lines. Set each place's room so that its softest entry stays 52 dB or more under the speech and the median sits where the accepted review copies had it; never copy plan.json's under into the edit list.",
+   "why": "The editor heard a voice that is not clean and recorded from far away twice on this ad, and both times the cause was the room under the voice, not the voice (L665). The per-clip check reads review copies; the cut lays its rooms again, on its own scale, and no check read them.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE rough cut v1, 2026-12-29: review copies -53 to -60 dB at 1 to 4 kHz; the first assembly with the plan's numbers -45 to -53 (13 of 74 entries over -52, the softest lines 10 dB up). With the party murmur at -43, the kitchen at -35, the office at -32 and the street at -42 every entry is at -52 or lower, median -59. Found by the new check before the cut went out."
     }
    ]
   }
