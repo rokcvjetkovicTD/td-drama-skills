@@ -26,6 +26,12 @@ Rules live in SKILL.md, not here.
   embed_utterance on 5 s or more, the dot product of two embeddings. Read on C20_DUBAI_DE (2026-12-28): one voice against itself 0.91 to 0.98
   (two halves of its lines; a clip against its guide take 0.96), a library preview against the same voice's own takes 0.80 to 0.87, two
   different women or men 0.61 to 0.77. Lines under 3 s rank unsteadily: pool every line of a speaker.
+- Clips of one video model sit close together, so the scale above does not carry over to them unchanged (C20_DANCE_EN, 2026-12-29, lines cut by
+  their times from a Demucs voice stem; a line cut a little wide would add to it): in a finished HappyWan ad the lead's lines in the hall read
+  0.92 against the rival's lines of the same clips, two different women, and 0.89 against the lead's own voice-over from another clip; in our
+  new clip the lead read 0.70 against the other woman of that clip, 0.81 to 0.83 against the lead's lines in the finished ad, and 0.77 to 0.81
+  against the 2 to 3 s samples she was made from. Use the figure to rank candidates and to spot a clear miss (under about 0.75), never as proof
+  that two clips share a voice: give the editor the times to listen to.
 - Finding the voices of a finished video in the workspace: `GET /v2/voices?page_size=100` with next_page_token (1,792 voices, 18 pages), every
   preview_url fetched (api.us.elevenlabs.io rewritten to api.elevenlabs.io; 257 MB in 45 s), one embedding per preview (about 4 minutes for
   1,742), ranked against each character's pooled lines. A top match at 0.86 to 0.87 with several entries of one actress beside it is a
