@@ -474,7 +474,7 @@ lens or director names; video-to-video edits of a reference.
 
 ## 7. Rhythm, cutting and sound
 - Every cut changes size, angle, place or action; never the same SETUP twice in a row. Cut on stressed words; the
-  product appears on its word.
+  product appears on its word. A person's getting up and the line said at its end stay in one shot (L530).
 - Pace by section (R49, reference/benchmark.md): median shots of 1.3 to 2.3 s in a conflict, 2.5 to 3.7 s in
   dialogue, 2 to 4 s a day in a montage and 2 s or less in the payoff. A row over about 7 s stalls (change size at a
   pause), except the one hold of 6 to 10 s on the key line of the turn, carried by a slow push-in or a walk.

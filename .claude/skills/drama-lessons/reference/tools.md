@@ -627,7 +627,10 @@ Rules live in SKILL.md, not here.
 - One shot or one caption changed in an approved film: `scripts/patch_film.py <film> <out> <first>-<last>:<new.mp4>` encodes only that shot and
   copies the rest bit for bit, the sound too, and proves it (25 s for 9 min in place of a full render; every hard cut of our films is a key
   frame). The labelled copy is patched the same way with the shot's labelled version. Change the shot's list as well, or the next full render
-  brings the old picture back (C20_GIFTTAG_EN v9, 2026-12-29: two repeated inserts and a caption on two chins).
+  brings the old picture back (C20_GIFTTAG_EN v9, 2026-12-29: two repeated inserts and a caption on two chins). `--sound <new.m4a>` lays the film's new sound
+  and lets a new shot be longer or shorter; the film's mix from before the limiter gets the same frames in the same place, and only short windows around the change
+  come from the scene's new mix, at the gain measured on its unchanged speech (v14: +12 frames, 213 of 12946 frames changed, no sample outside the windows).
+- A cut inside someone's getting up or sitting down: `scripts/people_check.py --moves <film.mp4>` names it (WARN move, about 35 s for 9 min; L530).
 - The whole ad from finished parts of intercut.py: join the pictures of the finished files, but build the sound from the parts' own tmp/<NAME>_mix.wav at
   the gain of their finished files (fit it by projection: the finished file runs 239 samples late, the limiter's look-ahead) and limit once, with
   `alimiter=…:latency=1`. Where one theme runs on over a join, fill the cutter's 20 ms fade with the theme itself, or the music dips there. A swell the
@@ -902,7 +905,8 @@ Rules live in SKILL.md, not here.
   the looped bed in the mix to the sample, takes it out and lays its air_bed.py version at the same loudness; everything else stays (2026-12-29, about 10 s).
 - Whether music covers a sniff, sigh or gasp (L654) is read above 2.5 kHz, not on the whole level: Emma's sniff in the street's swell is 3.5 dB
   under the music as a whole and 22 to 36 dB over it up there, because soft piano and strings hold almost nothing in that range.
-  Look at the face first: what is under another person's words, on closed lips or far away in a wide shot stays out.
+  Look at the face first: what lies on closed lips or far away in a wide shot stays out. What lies under another person's words is laid too: move that shot by
+  some frames in the list (the shot before it longer, the one after it later on the same clock) until the sound falls into the pause (L653, C20_GIFTTAG_EN 3:32).
 - The end of a voice range is set by its sound, not by the transcript: `WARN word cut` (intercut.py; `scripts/breaths.py <edl.json>` on any list) names a range
   that stops or starts inside a word and the second to put there. A weak last consonant gets its own range in "voices", split in the silence before it, with "db"
   (C20_GIFTTAG_EN 'Call me in 8 weeks': the ks +9 dB; about 8 to 14 dB under the vowel reads as finished).

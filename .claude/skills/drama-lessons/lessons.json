@@ -14059,7 +14059,7 @@
   {
    "id": 530,
    "stage": "qa",
-   "rule": "When a speaker's shot after a rise (standing up from a chair) comes out too high for 1:1, keep the rise and regenerate only the standing part: a one-shot patch of the person standing in the close setup of the same place (HEADROOM block, the line as Audio 1), cut on the action from the old shot when the person is about two thirds up (eyes still inside 1:1), the patch taken from about 1 s before the first word to 0.5 s after the last, and the rest of the old clip kept after it. Measure the eyes of the whole new clip with the 1:1 check afterwards.",
+   "rule": "A person's getting up and the line said at the end of that movement stay in ONE uninterrupted shot: a cut in the middle of the rise reads as a broken movement, also when it is meant as a cut on the action. When the standing head then sits too high for 1:1, crop that same take first: the window at the very top of the frame, up to 115 percent, placed so that the person keeps room on the side he looks to (intercut.py \"zoom\", \"dx\", \"dy\"), and measure with face_height.py that the eyes lie at 22 percent or lower while he speaks. Only when the crop does not reach that, the whole shot, rise and line, is made again (priced and asked) with the standing face planned lower; never a patch that takes over inside the movement. people_check.py --moves finds such cuts (WARN move).",
    "why": "Regenerating the whole clip risks the shots that were right (here the hit 'I know.' and his reaction); a patch of the standing part alone costs the line's seconds only, and the cut on the rise hides the change of setup.",
    "status": "confirmed",
    "seen": 1,
@@ -14077,7 +14077,15 @@
      "date": "2026-12-22",
      "ad": "",
      "text": "editor: Editor 2026-12-21/22: 'Popravi Jamesov kader', then 'Potrdi večerjo' on the dinner v2 with the patch cut on James's rise (C20_GIFTTAG_EN L05d)."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "",
+     "text": "editor: Editor 2026-12-29: 'Pri 3:57 je mozev dvig prekinjen z rezom. Popravi, da vstane in izgovori repliko v enem neprekinjenem kadru.' (C20_GIFTTAG_EN L05d). The patch of 21 December, 0.30 USD, had been the fault: the first take already held the rise and the line in one shot, 95 frames; cropped to 115 percent at the top its eyes lie at 23 to 25 percent during the line (20 to 21.6 before), free"
     }
+   ],
+   "history": [
+    "When a speaker's shot after a rise (standing up from a chair) comes out too high for 1:1, keep the rise and regenerate only the standing part: a one-shot patch of the person standing in the close setup of the same place (HEADROOM block, the line as Audio 1), cut on the action from the old shot when the person is about two thirds up (eyes still inside 1:1), the patch taken from about 1 s before the first word to 0.5 s after the last, and the rest of the old clip kept after it. Measure the eyes of the whole new clip with the 1:1 check afterwards."
    ]
   },
   {
@@ -17017,10 +17025,10 @@
   {
    "id": 653,
    "stage": "edit",
-   "rule": "What a person does with her voice beside the words (a sob, a gasp, a sigh, a laugh, the breath before a line) was made by HappyWan together with the face and goes into the cut with the picture: a shot without words gets \"breath\": [[from, to]] in intercut.py's list, never only \"voice\": null. intercut.py names every one that is left out (WARN person); run breaths.py on older lists.",
+   "rule": "What a person does with her voice beside the words (a sob, a gasp, a sigh, a laugh, the breath before a line) was made by HappyWan together with the face and goes into the cut with the picture: a shot without words gets \"breath\": [[from, to]] in intercut.py's list, never only \"voice\": null. That another person's words lie over it is no reason to leave it out: move the shot by some frames until the sound falls into the pause, the scene keeps its length. intercut.py names every one that is left out (WARN person); run breaths.py on older lists; before a scene goes to the editor each of these lines is laid or has a reason he would accept.",
    "why": "The own-sound layer is the stem without the voice and the voice layer holds only the words, so a sob falls between the two: the viewer sees a mouth open wide and hears nothing.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -17030,7 +17038,15 @@
      "date": "2026-12-28",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-28, editor: 'na 0:24 se njen uzdih ne slisi, moral bi biti originalen od wana ze generiran s posnetkom?' Her double sob on hearing of the affair, as loud as her words in the clip, was in no version since 17 December; 6 places in the opening, 5 in approved scenes. Laid from the voice stem: likeness to HappyWan's sound 0.96, 14 dB over the silence around it."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 3:32, editor 2026-12-29: 'njen zvok, ko se nasmehne, je utisan. Wan ga je ustvaril v originalu, je res?' True: a short laugh through the nose, 7 dB under the words, noted in plan.json as left out on purpose because Olivia's 'Look at you!' lay over it. v14: the smile shot 13 frames later, the laugh stands alone in the pause, 18 dB over the room; three more of the same scene laid (Olivia's laugh, James's effort, Sarah's sigh)"
     }
+   ],
+   "history": [
+    "What a person does with her voice beside the words (a sob, a gasp, a sigh, a laugh, the breath before a line) was made by HappyWan together with the face and goes into the cut with the picture: a shot without words gets \"breath\": [[from, to]] in intercut.py's list, never only \"voice\": null. intercut.py names every one that is left out (WARN person); run breaths.py on older lists."
    ]
   },
   {
