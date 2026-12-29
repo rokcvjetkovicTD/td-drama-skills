@@ -445,6 +445,17 @@ Rules live in SKILL.md, not here.
 - `scripts/voice_swap.py [--lay] <clip> ...`: the new voice (tmp/voice_new) against the voice of the finished clip, GONE and BACK with
   their times; --lay puts it into clips/<clip>.mp4 with the picture copied and keeps the clip before in clips/voice_v1.
 - `scripts/air_bed.py <in> <out.wav> [<pole Hz> ...]`: a street or room bed without its hiss band, looped, and how loud it may lie.
+  `--check <review copy> <clip | ->` reads what lies under the voice of a review copy against the speech at 1 to 4 kHz, as intercut.py reads
+  a cut; finish_wan.sh runs it on every review copy since 2026-12-29 and prints WARN hiss bed over -52 dB. The number a bed FILE prints
+  ('free of hiss at N dB under') does not hold for the bed as finish_wan.sh lays it: the script takes the rumble under 80 Hz off before it
+  levels the bed, so a bed that is mostly rumble is lifted (C20_OMA_DE: a kitchen bed 'free at 20 under' lay at -42 at 25 under). Read the
+  review copy. C20_OMA_DE 2026-12-29: a party murmur (voices behind a wall) 25 dB under lay at -35 in the hallway, bridal suite and
+  reception; the editor: 'glas je nesprejemljiv spet ... ni dovolj čist, realističen, posnet od daleč', and the voices alone measured dry
+  and clean. With three poles (620, 1000, 2600) at 36 under it reads -55 to -59; the kitchen bed at 31 under -55 to -59, a street at 38
+  under -53. A silent clip's bed now lies 'under' dB under a voice at -16 LUFS like its spoken neighbours (it was a fixed -30 LUFS, 6 to
+  22 dB louder than beside it) and is read against a voice-over at that level.
+- finish_wan.sh printed only the last line of own_sound.py until 2026-12-29, so WARN own (the echo of a voice in the own-sound layer, the
+  line above it) never reached a finish log: 'no WARN own' read in a log of before that date says nothing. Run own_sound.py <clip> to see.
 - Not Resemble Enhance for on-screen voices: it scored as high, but wiped a laugh and the breaths and moved the pitch 5 to 23 cents.
 - `scripts/dehiss.py <in> <out.wav>`: a clip's own sound without the video model's hiss, events kept; intercut.py and own_sound.py do it themselves.
   Read a noise like this at its plateau (70th percentile over time per frequency): it is missing under the words, so its lowest level says nothing.

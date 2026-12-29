@@ -7,7 +7,18 @@ recorded" (editor 2026-12-24, C20_NEIGHBOUR_EN): in its rough cut v4 the street 
 
     python3 air_bed.py <in: mp3, wav, mp4> <out.wav> [<pole Hz> ...]     poles 620 and 2600; a bright recording needs a third (1000)
     python3 air_bed.py <file>                                            only reads the file
-Prints the bands against the whole and how loud the bed may lie before 1 to 4 kHz comes within 52 dB of the speech (R45)."""
+    python3 air_bed.py --check <review copy> <the clip with its voice alone, or - for a silent clip> [<bed file> <under>]
+                                                                         what lies under the voice of a review copy, against the speech
+Prints the bands against the whole and how loud the bed may lie before 1 to 4 kHz comes within 52 dB of the speech (R45).
+
+--check (finish_wan.sh runs it on every review copy since 2026-12-29): the review copy minus the clip's voice is the bed as it was laid;
+its 1 to 4 kHz in the pauses is read against the speech as intercut.py reads a cut, and over -52 dB it prints WARN hiss bed with the
+way out. Why: the level table allows a bed 22 to 25 dB under "while its hiss band allows it", but nothing read that band in a review
+copy, and finish_wan.sh takes the rumble off a bed before it levels it, which lifts what is left. C20_OMA_DE (2026-12-29, editor on the
+wedding scenes: 'glas je nesprejemljiv spet ... ni dovolj čist, realističen, posnet od daleč'): a murmur of party guests 25 dB under
+lay 35 dB under the speech at 1 to 4 kHz in every review copy of three scenes, a kitchen bed that reads "free of hiss at 20 dB under"
+as a file lay at -42. The voices themselves measured dry and clean: a murmur in the speech band under a voice is heard as a voice
+recorded from far away in a noisy room."""
 import subprocess, sys
 import numpy as np
 from scipy.ndimage import uniform_filter1d
@@ -30,8 +41,29 @@ def air(x, poles=(620, 2600)):
     n = min(int(1.2 * SR), len(x) // 3); w = np.linspace(0, 1, n); y = x[:-n].copy(); y[:n] = x[:n] * np.sqrt(w) + x[-n:] * np.sqrt(1 - w)     # the end runs into the start
     return y / np.sqrt((y ** 2).mean()) * 10 ** (-30 / 20)
 
+def check(review, clip, bed=None, under=None, limit=-52.):
+    """the bed of a review copy against the speech at 1 to 4 kHz (dB), read in the pauses; None when the clip holds too little speech"""
+    m = pcm(review); v = pcm(clip) if clip not in ("", "-") else np.zeros(0); n = min(len(v), len(m)); what = "under the voice"
+    ev = lev(v[:n]) if n else np.zeros(0)
+    if (ev > -45).sum() < 50:        # a silent clip: its sound is the bed, read against the voice-over the edit lays on it at -16 LUFS
+        r = m; sp = -17.0; quiet = np.ones(len(lev(r)), bool); what = "a silent clip: against a voice-over at -16 LUFS,"
+    else:
+        v, m = v[:n], m[:n]; g = np.dot(v, m) / np.dot(v, v); r = m - g * v; ev = lev(g * v)        # the review copy holds the same voice, sample on sample
+        sp = np.percentile(ev[ev > -45], 60); quiet = ~(uniform_filter1d((ev > sp - 24).astype(float), 41) > 0)
+    if quiet.sum() < 12: return None
+    b = lev(sosfiltfilt(butter(4, [1000, 4000], "band", fs=SR, output="sos"), r)); d = np.median(b[:len(quiet)][quiet]) - sp
+    whole = np.median(lev(r)[:len(quiet)][quiet]) - sp
+    line = f"{review}: {what} {whole:.0f} dB to the speech, at 1 to 4 kHz {d:.0f} dB (clean is under {limit:.0f})"
+    if d > limit:
+        fix = f': python3 air_bed.py {bed} sfx/<name>_air.wav [620 1000 2600], then plan.json "sound": that file as "bed", "under" two more than the number it prints, and this check again' if bed else ""
+        line = f"WARN hiss bed  {line}: between the lines it reads as static and the voice as recorded from far away; low-pass the bed, do not only turn it down{fix}"
+    print(line); return d
+
 if __name__ == "__main__":
     if len(sys.argv) < 2: sys.exit(__doc__)
+    if sys.argv[1] == "--check":
+        if len(sys.argv) < 4: sys.exit(__doc__)
+        check(*sys.argv[2:6]); sys.exit(0)
     x = pcm(sys.argv[1]); show(sys.argv[1], x)
     if len(sys.argv) > 2:
         import soundfile as sf

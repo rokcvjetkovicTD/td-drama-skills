@@ -63,7 +63,10 @@ D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$raw")
 F='W0000\|I0000\|INFO\|WARNING\|Warning\|HF Hub\|Exception ignored\|Traceback\|File "\|TypeError\|AttributeError\|^ *\^'
 if [ "$a" = "0" ]; then
   if [ -n "$amb" ]; then
-    ffmpeg -nostdin -v error -y -i "$raw" -stream_loop -1 -i "$amb" -filter_complex "[1:a]atrim=0:$D,loudnorm=I=-30:TP=-3:LRA=7,asetpts=N/SR/TB,afade=t=in:d=0.3,aresample=48000[a]" -map 0:v -map "[a]" -c:v libx264 -crf 17 -c:a aac -b:a 256k -t "$D" "clips/$c.mp4"
+    # the bed of a silent clip lies where it lies under the voices of the scene, "under" dB under a voice at -16 LUFS (until 2026-12-29 a
+    # fixed -30 LUFS: 8 to 18 dB over the bed of the spoken clips beside it, and its speech band read as static under the voice-over)
+    ffmpeg -nostdin -v error -y -i "$raw" -stream_loop -1 -i "$amb" -filter_complex "[1:a]atrim=0:$D,highpass=f=80,highpass=f=80,loudnorm=I=$(python3 -c "print(round(max(-16-$under,-69),1))"):TP=-3:LRA=7,asetpts=N/SR/TB,afade=t=in:d=0.3,aresample=48000[a]" -map 0:v -map "[a]" -c:v libx264 -crf 17 -c:a aac -b:a 256k -t "$D" "clips/$c.mp4"
+    python3 "$S/air_bed.py" --check "clips/$c.mp4" - "$amb" "$under" < /dev/null 2>&1 | tail -1
   else
     ffmpeg -nostdin -v error -y -i "$raw" -f lavfi -i "anoisesrc=color=white:amplitude=0.00003:sample_rate=48000" -map 0:v -map 1:a -c:v libx264 -crf 17 -c:a aac -b:a 128k -t "$D" "clips/$c.mp4"
   fi
@@ -71,7 +74,7 @@ if [ "$a" = "0" ]; then
   # the clip already carries its bed: the same file is its review copy, so scene_check.py seq does not play it as dry
   [ -n "$amb" ] && cp "clips/$c.mp4" "out/${c}_review.mp4"
   # and its own sound under it (L368; a silent clip holds no speech, so its raw sound goes in as it is)
-  python3 "$S/own_sound.py" "$c" --raw "$raw" --fresh < /dev/null 2>&1 | tail -1
+  python3 "$S/own_sound.py" "$c" --raw "$raw" --fresh < /dev/null 2>&1 | grep -E "^WARN|review" | tail -3
   python3 "$T/crop_check.py" "clips/$c.mp4" 1:1 < /dev/null 2>&1 | grep -E "PASS|FAIL|OUTSIDE" || true
   exit 0
 fi
@@ -113,10 +116,14 @@ if [ -n "$amb" ]; then
     || echo "WARN bed $amb: ${Ib:-?} LUFS after the 80 Hz high-pass, too quiet to level (loudnorm gates under -70 LUFS): make a bed with audible room sound, or lay the clip's own background under the voice (tools.md, Room tone)"
   ffmpeg -nostdin -v error -y -i "clips/$c.mp4" -stream_loop -1 -i "$amb" -filter_complex "[1:a]atrim=0:$L,highpass=f=80,highpass=f=80,loudnorm=I=$(python3 -c "print(round($V-$under,1))"):TP=-3:LRA=7[r];[0:a][r]amix=inputs=2:normalize=0:duration=first[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 256k "out/${c}_review.mp4"
   echo "out/${c}_review.mp4: review copy with the ambience $under dB under the voice (the edit adds it; clips/$c.mp4 stays voice only)"
+  # the bed's speech band against the voice, before the clip's own sound goes in (2026-12-29: a murmur 25 dB under lay 35 dB under the
+  # speech at 1 to 4 kHz in every review copy of three scenes, and the editor heard voices 'recorded from far away')
+  python3 "$S/air_bed.py" --check "out/${c}_review.mp4" "clips/$c.mp4" "$amb" "$under" < /dev/null 2>&1 | tail -1
 fi
 # the clip's own sound (steps, chairs, the room) under the voice of the review copy: the isolation keeps only the words
 # (L368; editor 2026-12-22: 'kaj si zakril vse ostale glasove prostorov in pustil samo glas?')
-python3 "$S/own_sound.py" "$c" --fresh < /dev/null 2>&1 | tail -1
+# its WARN lines stand above its last line (until 2026-12-29 'tail -1' hid WARN own, the echo of a voice in the own-sound layer)
+python3 "$S/own_sound.py" "$c" --fresh < /dev/null 2>&1 | grep -E "^WARN|review" | tail -3
 # how good the voice sounds, before the editor hears it: under 7.0 or worse than the raw one is a WARN (R45)
 echo "== voice quality";     python3 "$S/voice_score.py" "$c" --stages guide,raw,finished < /dev/null 2>&1 | grep -v "$F" || true
 echo "== scene check";        python3 "$S/scene_check.py" clip "$c" "$raw" "clips/$c.mp4" < /dev/null 2>&1 | grep -v "$F"
