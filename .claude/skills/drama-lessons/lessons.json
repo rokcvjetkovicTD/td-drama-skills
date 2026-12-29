@@ -18132,7 +18132,7 @@
    "rule": "An insert that shows only things (the product, gifts, a table, a room) always moves: a hand does something in it (lays the scoop down, turns the pouch, lifts the cup), or the camera glides slowly closer or sideways. 'Locked off and perfectly still' is for rows with people: with only things in the frame it comes back as a photo, and steam alone does not save it. One that is already in the cut gets a free camera move from its paid still or from the clip itself (still_move.py); a move from the still also keeps the small print true that HappyWan smears at 480p. repeat_check.py lists them (STILL), shot_spec.py and preflight.py warn before a clip is paid.",
    "why": "Editor, 2026-12-29: 'Pri 8:30 je namesto vložka statična slika.' (at 8:30 there is a static picture instead of an insert). The plan had 'move': 'static' for it, the prompt said 'locked off and perfectly still ... without moving', the clip went through five cuts, and repeat_check had printed it as 'someone keeps still: no fault'.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -18142,6 +18142,11 @@
      "date": "2026-12-29",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "S38d, three gifts, 8:29.96-8:32.96: frame step 0.15, 1 percent of the picture moved; the frother's print read 'Tasty Bous' in the clip and 'Tasty Dose' in the still. Final v19: still_move.py from the still, 1.09x closer with a small walk round the gifts (--orbit -80 --edge 65,16), the film's light by one curve per channel, 72 frames changed, free; the editor's verdict open. The same sentence made the pouch at 5:42.42-5:44.67 (S25, SETUP P) just as still: offered."
+    },
+    {
+     "date": "2026-12-29",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "S25's pouch (film 5:42.42-5:44.67, 54 frames, step 0.15): found by the scan after the editor's word on 8:30, offered with a short sample, editor: 'Vstavi pri 5:42'. A push-in of 1.11x from the clip's own frames (still_move.py --start 244, no orbit before the window), step 1.00, jitter 0.06 px, free; repeat_check then lists no STILL in the film (final v20). After v19 the editor said nothing against the moving gifts."
     }
    ]
   }
