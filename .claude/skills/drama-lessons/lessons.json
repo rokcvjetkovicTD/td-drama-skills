@@ -1,5 +1,5 @@
 {
- "next_id": 694,
+ "next_id": 695,
  "lessons": [
   {
    "id": 1,
@@ -18147,6 +18147,25 @@
      "date": "2026-12-29",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "S25's pouch (film 5:42.42-5:44.67, 54 frames, step 0.15): found by the scan after the editor's word on 8:30, offered with a short sample, editor: 'Vstavi pri 5:42'. A push-in of 1.11x from the clip's own frames (still_move.py --start 244, no orbit before the window), step 1.00, jitter 0.06 px, free; repeat_check then lists no STILL in the film (final v20). After v19 the editor said nothing against the moving gifts."
+    }
+   ]
+  },
+  {
+   "id": 694,
+   "stage": "workflow",
+   "rule": "Before any generation starts, the editor is briefed on what is actually under way and answers: the job (a whole drama from a script, new intros for a finished ad, a localisation, a fix, a test, anything else), what is made new and what is reused untouched, what the people and places come from, which look stages of the lead are made, how the clips are made, and every departure from the usual way with its reason. Every later price opens with the brief's first line, and a change in any line is briefed again before the next generation.",
+   "why": "Without the brief the editor judges the work as a whole drama made the usual way and finds the differences himself, one question at a time, after money is spent.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE, 2026-12-29: after asking to see the reference pictures, what the mid and after sheets look like and whether the protocol is followed, the editor wrote: 'vedno me briefaj pred začetkom generacije kar dejansko je v teku! ali delamo celotno dramo ali samo introte ali karkoli drugega, zapiši kot nujno pravilo'. 12.73 USD were spent by then on new intros for a finished ad."
     }
    ]
   }

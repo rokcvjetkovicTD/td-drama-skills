@@ -44,6 +44,7 @@ Checks, each from a failure we already paid for:
            with 'a third of the way down' / 'the top fifth': the eyes come back on the top line of the 1:1 crop (L592)
   voice    a guide line whose voice breaks twice within 0.35 s (take_breaks.py): the model copies the skip; single places
            are printed as LISTEN, for the message in which the editor gets the guide audio
+  brief    plan.json "job_brief" with the editor's answer: what is under way is said before anything is generated (R51)
 Prints WARN lines with the fix; 'PREFLIGHT OK' when nothing is found. Fix every WARN or say why it stays."""
 import glob, json, os, re, sys
 
@@ -567,6 +568,12 @@ if cid == next((c["id"] for l_ in plan["locations"] for c in l_.get("clips", [])
         W("look", f"plan.json \"look\" has no {', '.join(miss)}: write the thesis, three to five rules and the one break before the pilot (R46, craft.md 9)")
     elif not 3 <= len(lk["rules"]) <= 5:
         W("look", f"plan.json \"look\" has {len(lk['rules'])} rule(s); three to five, each from one lever of craft.md 9")
+
+# ---- the job brief (R51): the editor knows what is under way before anything is generated ----
+jb = plan.get("job_brief") or {}
+if not (jb.get("job") and jb.get("answered")):
+    W("brief", "plan.json \"job_brief\" " + ("has no answer yet" if jb.get("job") else "is missing") + ": before this generation brief the editor on what is under way (the job, what is new, what is reused, "
+      "the references, the look stages, the clip recipe, every departure with its reason) and write the answer to \"answered\" (R51, process.md 10, The job brief)")
 
 # ---- tone: the model keeps the tone of the guide take, so a dark take gives a muffled clip (C20_GIFTTAG_EN L05f) ----
 try:
