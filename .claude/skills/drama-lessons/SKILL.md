@@ -60,10 +60,13 @@ not a rank among them: "What wins" above still decides who wins.
 8. **Keep it.** The editor's yes or no, with its why, becomes a lesson at once (standing step 2).
 
 ## Core rulebook
-These 50 rules make a professional drama ad. Each says what must hold; the detail lives in the file it names, and the
+These 51 rules make a professional drama ad. Each says what must hold; the detail lives in the file it names, and the
 stage card prints the rules of a stage with its reading list. Rule numbers are fixed ids, not an order: a new rule
 takes the next free number and sits in its stage section. Sources in brackets: L = lesson (evidence in lessons.json),
 s = a step of the old SKILL.md, a file name = an old reference file (both in `reference/archive/`).
+
+### The job brief (every stage)
+- **R51.** MUST (the editor's order, 2026-12-29): before any generation starts, brief the editor on what is actually under way and wait for the answer. The brief says what the job is (a whole drama from a script, new intros for a finished ad, a localisation, a fix, a test, anything else), what is made new and what is reused untouched, what the people and places come from (original sheets and pictures, sheets re-drawn from a video, frames of a finished video), which look stages of the lead are made (R7), how the clips are made and whose voices they carry, and every rule that will not run the usual way with its reason. It stands at the top of the first price of an ad and of every chat; every later price opens with its first line, and a change in any of its lines is briefed again before the next generation. The answered brief is kept in plan.json "job_brief" (process.md 10, The job brief; preflight.py and cc_comfy.py print WARN brief without it). [L694, L687]
 
 ### Script (stage 1)
 - **R1.** Use the Command Center script word for word in the market language, wait for the market version and never suggest fixes; urgency or a foreign currency already in it stays and is only flagged (overrides.md O19, O20). Market details: product_and_policy.md 6; an ITER remix: process.md 5. [L1, L6, L28, L78, L213, L225]
@@ -139,7 +142,8 @@ subtitles show the script words, and a remix never takes the reference's people,
    task name exactly (for example `PACK 30.5 S7 C-MOM / Cortisol belly · DE`; from td_tasks or td_task "title", or ask
    the editor). In the Claude app use the session title tool (`set_session_title`, session "self"); without one, ask
    the editor to rename the chat. One chat per ad; the project folder keeps its `<AD_CODE>_<LANG>` name. Then read
-   this SKILL.md, run `$L show workflow` (R34) and the Command Center start check from the repo CLAUDE.md (R42).
+   this SKILL.md, run `$L show workflow` (R34) and the Command Center start check from the repo CLAUDE.md (R42). Say
+   in the first message what kind of job the task is (R51).
 2. **Lessons in, lessons out** (every stage). Before each stage, and again after a context summary, run
    `python3 "<this skill's folder>/scripts/stage.py" <stage number>`: one card with the team's stage text (replaced
    lines marked), our steps and rules for the stage, the sections to open and its lessons, confirmed first. Open only
@@ -166,8 +170,9 @@ subtitles show the script words, and a remix never takes the reference's people,
    CHARACTERS by how it sounds, and each line in its row with how it is said (craft.md 5). Run emotion_check.py for the
    stretches without a swing (R36); preflight.py checks the delivery of every hit (R15). When a character's first
    speaking clip is approved by ear, cut that character's voice sample (process.md 7, Voice chain).
-6. **Before every generation: scene check, preflight, price** (stage 6). Before the pilot and every regeneration open
-   craft.md section 6 for the problem at hand. Write the prompt with SETUP and LIGHT lines, LAYOUT, timing, reaction
+6. **Before every generation: scene check, preflight, price** (stage 6). First the job brief (R51): the whole brief at
+   the top of the first price of the ad and of the chat, its first line at the top of every later price. Before the
+   pilot and every regeneration open craft.md section 6 for the problem at hand. Write the prompt with SETUP and LIGHT lines, LAYOUT, timing, reaction
    rows and products as R18 to R24 say, plan.json "states" for the clip (R23) and "sound" for its place (R45). From the
    ad folder run `python3 "<this skill's folder>/scripts/scene_check.py" pre <clip_id>` and look at
    tmp/<clip_id>_setups.png (each setup's Blender view beside its still: same framing, same lens, the set built behind

@@ -671,6 +671,24 @@ test (overrides.md O4).
 - Upload a final, or a corrected final, only after the editor approved that exact version in the chat: "finish the
   ad" or an approved rough cut is not that approval, and a fix after review is a new version with its own yes. Keep the
   build and the upload in separate commands (L403, L412).
+- The job brief (R51; the editor, 2026-12-29: 'vedno me briefaj pred začetkom generacije kar dejansko je v teku! ali
+  delamo celotno dramo ali samo introte ali karkoli drugega'). At the top of the first price of an ad and of every chat,
+  in the editor's language, eight short lines at most:
+  1. Naloga: what the job is (a whole drama from a script, new intros for a finished ad, a localisation, a fix, a test).
+  2. Novo: what is generated (which scenes, about how many seconds).
+  3. Ostane: what is reused untouched (a body from which second, a hook cut from it).
+  4. Reference: what the people and places come from (original sheets and pictures, sheets re-drawn from a video,
+     frames of a finished video) and what is missing.
+  5. Videzi: which look stages of the lead are made (before, mid, after) and which are not, with the reason.
+  6. Recept: how the clips are made (sheets and pictures as references, or a first frame) and whose voices they carry.
+  7. Odstopanja: every rule that will not run the usual way, with its reason; 'nobenih' when there are none.
+  8. Cena: the estimated total and what is spent.
+  Nothing is generated before the editor answers it. Keep it in plan.json "job_brief" ({"job", "new", "reused",
+  "references", "looks", "recipe", "departures", "said", "answered"}); preflight.py and cc_comfy.py print
+  `WARN brief` while "answered" is empty. Every later price opens with line 1 in one sentence ('V teku: novi uvod 1 k
+  narejenemu oglasu; telo ostane.'). When a line changes (another recipe, a reference found or lost, a wider job), brief
+  again before the next generation and empty "answered". C20_DUBAI_DE: the editor learned one question at a time that
+  only intros were made, that the sheets were re-drawn and that no mid and after sheet existed, after 12.73 USD [L694].
 
 ## 11. Model and effort per stage (editor, 9 Dec 2026)
 Claude Fable 5.2 is the most capable model and costs twice Opus 5.5 (8 / 40 USD per million input / output tokens
