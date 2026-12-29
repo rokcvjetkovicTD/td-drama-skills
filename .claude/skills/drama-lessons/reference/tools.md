@@ -463,6 +463,12 @@ Rules live in SKILL.md, not here.
   raises it. Before steadying look at slit_scan.py <out.jpg> <clip> '<t0>-<t1>:c85' through the room [L167]
 - Straight lines = locked camera, straight slanted lines = a smooth move, wobbly lines = shake (c<x%> shows vertical
   motion, r<y%> horizontal). Steady only the wobble: steadying costs sharpness [L167]
+- `scripts/shot_sizes.py <video> [<out/<cut>_list.json> | <from s> <to s>]` answers 'how close is this cut?': the largest
+  face of every shot in percent of the frame height (close from 20, medium 12 to 20, wide under 12 or no face) and the
+  share of the close shots in the cut's time, WARN over 30 percent. Its last line and float_check.py --edl's go into
+  every message that shows a cut (L631). Measured on C20_DANCE_EN: an intro planned by L631 13 percent (2 of 13
+  shots), the intro the editor called too close 55 (7 of 12, although it had been counted as 5 by setup names), the
+  finished ad it stands in front of 74 in its body and 56 in its ending.
 - `scripts/float_check.py <clip> [<clip id>]` measures every shot without a region drawn by hand, and
   `float_check.py --edl <edl.json>` every shot of a cut on the pictures it uses; scene_check.py clip runs it on every
   clip. It masks the large people (the detector of people_check.py), follows the band above the heads and the strips
