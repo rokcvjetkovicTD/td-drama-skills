@@ -493,7 +493,8 @@ lens or director names; video-to-video edits of a reference.
   cut; a pre-lap of 0.1 to 0.3 s into the next speaker is fine. A line may run on over the listener's silent reaction
   for as long as the reaction is the point (R20; benchmark V2 00:19.9, the coach's ultimatum 6.3 s over the mother's
   face): plan one or two silent listening shots per dialogue scene, 2 to 6 s, "<Name> listens in silence, lips closed
-  and still" (open on the test bench as T18 until it holds), never a moving mouth under another voice (L447).
+  and still" (open on the test bench as T18 until it holds), never a moving mouth under another voice (L447), the listener
+  alone in the frame or with only the speaker's hair and shoulder: her cheek in the foreground stays still (L669, WARN cheek).
 - Inside a scene a hard cut by default; smash cut for the hook and the turn; a match cut for the transformation (the
   after reveal in the same setup and pose as a before shot). A wordless beat of 2 to 5 s on a face at every turn and
   after the strongest hit, the music up 3 to 8 dB (R49); the pace pass keeps it (process.md 7).
@@ -519,8 +520,9 @@ in full at its place in the story, right after the scene that leads to it, so th
 stayed for the hook gets the whole moment and its aftermath; in the edit list the hook and the replay are two entries
 of the same clip (editor, L159). Joins between clips follow R41 (process.md 7).
 
-Effects and music (R31, reference/benchmark.md): one or two booms in the whole ad, on the biggest threat or reveal
-(benchmark V4 01:00.4); a whoosh with a low hit only where the picture moves (a whip, a flash), the same every time;
+Effects and music (R31, reference/benchmark.md): at most one or two booms in the whole ad, on the biggest threat or reveal
+(benchmark V4 01:00.4), each kept only where the beat misses something without it: after a hard line said in close-up the
+pause, the face and the swell are enough (editor, L670; intercut.py asks for each accent's "why": WARN effect); a whoosh with a low hit only where the picture moves (a whip, a flash), the same every time;
 nothing on hard cuts and dips; a drone only as the lead into a change of act; a sound-effect bed under the voices and
 foley on every insert and background action. Music from ElevenLabs Music is one continuous bed per act (the problem
 and the solution, as the script has them), about 20 dB under the voice and ducked only 1 to 3 dB, never out within the

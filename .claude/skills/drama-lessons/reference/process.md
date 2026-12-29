@@ -226,6 +226,14 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   film. Prove it before the editor sees it: the body's sound against the finished ad (correlation 1.0000, level within
   0.05 dB) and three frames (PSNR about 47 dB at CRF 17); the join's glare frames show up in flash_check.py as three
   one-frame shots, as they do in the finished ad.
+- The body's size and frame rate are measured as well, and the final takes them (C20_DUBAI_DE, 2026-12-29: a live video of
+  1080x1920 at 30 fps, our clips 480x854 at 24). Two measures say how the body was made: (1) the share of its detail above
+  the limit of a 480-wide picture (0.8 to 2.1 % of all detail, against 0.4 to 1.7 % for the same frames shrunk to 480 and
+  enlarged again: an enlarged 480p picture, and ours enlarged with Lanczos carry 1.5 to 1.6 %); (2) repeated frames where
+  something moves (every fifth step under a quarter of the median change: 24 frames a second with every fifth repeated, which
+  is what `fps=30` does to our clips). Then the intro is enlarged and conformed the same way and the body stays as it is. A body
+  with real detail above 480p, or with 30 real frames a second, is the editor's decision before the export: generation stays
+  at 480p.
 
 ## 6. Coverage and continuity
 - About 40 s of dialogue or more in a location: at least four setups besides inserts (the master, one close setup per
@@ -239,6 +247,9 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   video models forget a dropped pair of glasses or a handed-over bag between clips unless every prompt states it.
 - The states at every cut (where each person stands and whom they face, what is in their hands, what they wear down
   to gloves and glasses, the set pieces) are written in plan.json "states" and checked by scene_check.py pre (R23).
+  A small figure behind a window or far in the background is a person too: its place, and what it stands on, goes into
+  every clip whose picture shows that spot, its first appearance is an arrival on screen, and its wide and its close
+  shots show the same place (WARN comes / goes; C20_NEIGHBOUR_EN 6:23: James on a ladder that had just stood empty).
 - A clip that continues a conversation opens exactly on the last frame of the clip before it: nobody walks in again,
   and a push-in moves only the camera (editor 2026-12-18, L468).
 - A change of place that runs on in time shows everybody leaving: in the last shot of the old place each person who will

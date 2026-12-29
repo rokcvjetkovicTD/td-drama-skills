@@ -719,6 +719,14 @@ Rules live in SKILL.md, not here.
   darker than both neighbours. Lift it in the same ffmpeg chain as the cut, with
   `geq=lum='(lum(X,Y)-16)*(g0+(g1-g0)*N/(n-1))+16':cb='cb(X,Y)':cr='cr(X,Y)'`, where g0 and g1 come from the Y-plane
   means of both seams. An RGB round trip through numpy and libx264 left a -1.8 level offset, even with BT.709 tags.
+- Someone who must arrive in a shot of a finished film (C20_NEIGHBOUR_EN 6:21 to 6:49, 2026-12-29: 1 picture and 4 clips, 14 s, 0.75
+  USD, all first takes, sound untouched): (1) take the last frame of the shot before; a picture edit adds the person, and only the
+  person's region goes back into that frame (same place, light matched); (2) HappyWan first/last frame from the one to the other,
+  4 s, audio off: one continuous shot with the shot before (background within 0.15 px), its first frame skipped; (3) the next clip of
+  that setup opens on a late, settled frame of it; (4) a shot with a line is ordered in reference mode with the line cut from the
+  film's own voice layer as Audio 1; its in-point is where the loudness curve of the clip's own voice lies on the film's (match 0.99,
+  lips right to the frame), so the sound stays; (5) one tone curve per shot (these clips came 2 levels too dark), captions burned from
+  the same .ass, patch_film.py; then the same frames into the clips of the edit list, and one full render to prove it.
 - bridge_fit.py <prev raw> <first_frame's number> <bridge> <next raw> <last_frame's number> <out> --frames 40 --bg <where only the
   place is seen>: fits a bridge between two takes of one moment filmed from two camera positions (C20_NEIGHBOUR_EN S07br, 2 s, first
   try, 21.10 credits, 1:51 of rough cut v6). The bridge met both pictures to 0.1 px and the camera went one way only, and still
@@ -872,6 +880,12 @@ Rules live in SKILL.md, not here.
   42 clips: one real fault (L06d), six shoulders in the foreground, one mirror (2026-12-24).
 - Free repair in the cut: lay the line over the listener's face (from the first frame after the cut) and show the speaker just before
   it in a clean shot in which she turns to the partner; a crop alone fails when the person stands close to her face.
+- `--over <edl.json> [<film.mp4> [<second where the list starts>]]` (2026-12-29, L669) names every shot over which another shot's words run
+  for 0.3 s or more while somebody stands at its edge with the head in the frame: `WARN cheek`, with tmp/<name>_over.png (the shot and
+  its edge enlarged). intercut.py runs it on every render. On C20_GIFTTAG_EN it named 4 of 50 such shots: three real faults (her cheek
+  still under her own words, 15 to 31 % of the width) and one with only hair and a shoulder, which may stay. Voice-overs ("takes") are left out.
+  Free repairs, in this order: the speaker's own shot runs on (lips in time by themselves); the listener alone from another take; a crop
+  of at most 115 % away from her. After a crop look at the enlarged edge again: a dark strip of 5 % was still cheek under the hair.
 
 ## intercut.py and finish_lines.py: a scene from one-speaker clips
 - People's own sounds (L653): `"breath": [[13.92, 15.0]]` on a shot lays the sob, gasp, sigh or the breath before a line from HappyWan's own voice stem, at its
@@ -881,6 +895,19 @@ Rules live in SKILL.md, not here.
 - The same check on a whole film (roughcut.py's list), after isolation or voice_restore.py: `scripts/breaths.py --film <edl.json> <starts.json>
   <name>_dia.wav` (14 s for 7 min; the raw clips' voice stems first, demucs --two-stems vocals). C20_NEIGHBOUR_EN v11, 2026-12-28: 4 places named,
   none a loss (a box set down, a car, an engine, the breath before a shout). Look at the face and at both spectrograms before you call a sound missing.
+- `WARN pressed` (2026-12-29; intercut.py, `scripts/breaths.py <edl.json>`, and `scripts/breaths.py <clip>` for a finished clip that went into the film without a
+  list, such as a pilot): a sound inside a line that the cleaned voice holds at least 8 dB lower than HappyWan made it. Look at the spectrum of the raw sound and at
+  the picture. A word's end or the breath after a line: `voice_restore.py <clip> --raw a-b`; an object the picture shows (a zip): `--keep a-b@dB`, about as loud as the
+  same object elsewhere in the film; a knock of the microphone stays out. 45 clips of C20_GIFTTAG_EN in 10 s: 8 places, 5 real.
+- Giving such a sound back in a mix that is finished: add (new voice minus old voice), only inside those spans, at the gain MEASURED on that clip's own words in the
+  mix. A mono voice laid in stereo is 3 dB lower; with 0 dB assumed the zip came out 5 dB too loud. Then compare the two mixes before the AAC encoder: they may
+  differ only in the spans (after it, codec noise near -45 dB is everywhere).
+- One effect out of a finished mix (the editor: "take that sound out", L670): `scripts/layer_out.py <edl.json> <second>` names the layers that sound there,
+  then `scripts/layer_out.py <edl.json> <layer number> <scene mix.wav> <film mix.wav> <start s> <out.wav>` subtracts exactly what intercut.py laid, at the gain the film
+  has it, and proves that no other sample moved (C20_GIFTTAG_EN v12: the boom at 1:12 out of 9 minutes, 69 dB down). It needs the mix from before the limiter: keep that .wav
+  of every rough cut. FAIL means the film was made from another version of the scene mix. Take the layer out of the list too.
+- A bed that hisses under a scene of a finished mix (R45) needs no new mix: `scripts/air_bed.py --swap <mix.wav> <old bed> <new bed> <from s> <to s> <out.wav>` finds
+  the looped bed in the mix to the sample, takes it out and lays its air_bed.py version at the same loudness; everything else stays (2026-12-29, about 10 s).
 - Whether music covers a sniff, sigh or gasp (L654) is read above 2.5 kHz, not on the whole level: Emma's sniff in the street's swell is 3.5 dB
   under the music as a whole and 22 to 36 dB over it up there, because soft piano and strings hold almost nothing in that range.
   Look at the face first: what is under another person's words, on closed lips or far away in a wide shot stays out.
@@ -1152,6 +1179,11 @@ Rules live in SKILL.md, not here.
     `<clip>_smooth.mp4` (same frames, length and sound; 22 s of clip in about 45 s). Give that file to finish_wan.sh.
     Doing it here costs a minute a clip; on the finished film the same work took half a day, because captions, zooms, our
     own cuts and every shot's own phase then have to be told apart.
+  - `WARN jumps` (2026-12-29): finish_wan.sh runs `skip_smooth.py --check <raw>` (1 s a clip, nothing written) on every raw clip it
+    is given and names one that still has the pattern, at the start and at the end of its run. A session's own wave script can
+    leave the smoothing out and no other check said so: on C20_DUBAI_DE two waves were finished and cut without it, and 3 of 5
+    clips of the scene had the pattern. A cut that takes its pictures from the raws needs no new finishing for it: point the
+    list's `"pics"` at the `_smooth.mp4` files (intercut.py), the voices stay as they are.
   - After the cut: `scripts/skip_check.py <video>` (40 s for 9 min) lists the places left, strongest first. On C20 v43 it
     listed 155, after smoothing 18: gestures without a missing frame and places already evened.
   - A camera move of 3 px a frame or more (a slide along a table, a push-in): the three steps skip_smooth.py makes are a
