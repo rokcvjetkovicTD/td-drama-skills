@@ -1,5 +1,5 @@
 {
- "next_id": 676,
+ "next_id": 677,
  "lessons": [
   {
    "id": 1,
@@ -17547,6 +17547,25 @@
   },
   {
    "id": 675,
+   "stage": "qa",
+   "rule": "Before the editor sees a new clip, and once more on the finished film, look at one frame of every shot only for what stands behind the people, over the whole width of the picture: inside or outside, whose house, which door, which tree, with the shots of the same camera setup side by side. A wrong background is repaired before the clip is shown, never noted and left.",
+   "why": "HappyWan mixes the places its SET text names (a hall and the street in one picture, one house's red door on the other house), and an approval covers only what the editor was asked about, here her face; the background is then found in the finished film.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S12r (2:57-3:00): approved on 2026-12-21 for Sarah's reaction, the strip of blue street beside the stairs was only noted; editor 2026-12-29 on the final: 'namesto notranjosti hise je kar polovica stopnisce in polovica okolica'. The same look at all 144 shots of the film found one more: Sarah's front door is white at 0:03, red at 0:24-0:37 and dark at 0:48."
+    }
+   ]
+  },
+  {
+   "id": 676,
    "stage": "qa",
    "rule": "No cut is shown before every spoken clip's finished voice has been scored and read for tone: voice_score.py --files on each clip's voice file and voice_tone.py on each speaker's lines, also when the clips skipped finish_wan.sh, where those checks otherwise run. A clip under PQ 7.0 or a line marked MUFFLED is fixed first (voice_restore.py from the raw sound; one shelf on a span whose vowels are 5 dB or more darker than the same speaker's other lines), and the scores go into the message beside shot_sizes and float_check. Pitch and the word check say nothing about how clear a voice is.",
    "why": "The editor hears a muffled voice at once, and both tools find it in a minute; a cut that goes out without them costs a round with him",
