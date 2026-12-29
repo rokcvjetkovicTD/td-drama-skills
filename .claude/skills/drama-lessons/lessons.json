@@ -1,5 +1,5 @@
 {
- "next_id": 661,
+ "next_id": 662,
  "lessons": [
   {
    "id": 1,
@@ -17166,6 +17166,25 @@
      "date": "2026-12-28",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE R1, 2026-12-28, seven speaking clips without takes: every first line ran at 2.8 to 4.1 words a second and began within 0.8 s of its written time; the two second lines began 1.6 and 2.1 s late and were squeezed ('Dann gib mir etwas anderes zu sehen.': seven words in 1.1 s, x0.51 of a clean reading, written to end by 07.20 and ended at 6.94 s; 'Zweimal?' x0.58). The editor has not yet heard them; the measure is speech_natural.py's RUSHED against the old takes of the same words."
+    }
+   ]
+  },
+  {
+   "id": 661,
+   "stage": "scenes",
+   "rule": "A person who changes pose between two shots of one scene (stands in one, sits in the next) makes the change on screen: plan the clip in which he sits down as he speaks, opening on the frame in which he still stands. An eyeline of another person that follows him down does not carry it, and a few seconds on another face are not enough. Where no such clip exists, keep him out of the picture until a later shot (his line heard over the listeners' faces) and tell the editor what the paid fix would be.",
+   "why": "The viewer sees only the two pictures of him: standing, then seated four seconds later reads as a jump, whatever the script says happened in between. The states check compares neighbouring clips only, so a change across two clips of other people goes unseen.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-29",
+   "evidence": [
+    {
+     "date": "2026-12-29",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE intro 1, 2026-12-29: I1H1 (the toast, the Husband on his feet) and I1H2 (his answer, opened on the live video's frame with him seated) with 4.5 s of the Wife's close shot between them, in which her eyes follow him down. Editor on the first cut: '0:11 se mož kar iz kadra v kader prvo stoji potem je kar sede, kar je malce nesmiselno za tako hiter prehod'. The script itself says '(setzt sich, sieht sie nicht an ...)': the sit-down belonged in his clip. Free re-cut: his answer laid over Sabine's and the Wife's faces, he is next seen seated 8 s later in the wipe shot; the paid fix (his answer in a clip that opens on the toast frame and shows him sit) offered."
     }
    ]
   }
