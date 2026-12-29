@@ -151,6 +151,10 @@ Rules live in SKILL.md, not here.
   139 s. The clip opened on the still (correlation 0.999, mean difference 2 of 255) and held its framing, its face and its sharpness for
   the 5 s; no once-a-second double step (skip_smooth: 20 % of 5). The file comes without a sound track: give it a silent one
   (`-f lavfi -i anullsrc=r=48000:cl=stereo -c:v copy -c:a aac -shortest`) before finish_wan.sh and intercut.py.
+  With audio true and the line in its row the same body makes a spoken shot (I1Sf, 7 s, 73.85 credits): it speaks in the model's own
+  voice, lips with the words. That clip had two double-step patterns, every 24 and every 20 frames: run skip_smooth.py again on
+  the `_smooth` file when finish_wan.sh still prints WARN jumps (the WARN turn of the first pass was gone after the second).
+  preflight.py prints 'no Audio 1' and 'no sheet passed' for such a body: both stay, said with the price.
 - HappyWan and HappyWan Prime take audio only as reference_audio and speak the lines again. Only wan/wan2.7-i2v with
   driving_audio plays our audio untouched: 2 to 15 s, one first frame [L315]
 - wan2.7-i2v makes only 720P or 1080P and needs the audio as a public URL: it is not 480p, so it is used only with the
