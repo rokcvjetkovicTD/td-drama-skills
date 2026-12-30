@@ -332,8 +332,9 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   The target is the benchmark's rhythm (R49, reference/benchmark.md): at a change of speaker the cut sits 0.05 to 0.3 s
   after the last word and the next line starts 0.1 to 0.4 s after the cut (overrides.md O25); the median shot of each
   section as R49 gives it, measured with arc_sheet.py --sections.
-- Music source: ElevenLabs Music (editor, 2026-12-14, R31), the full music made after picture lock and a short
-  sketch under the pilot (L323), each priced and asked before generating (recipe below, L208). Any other source (Meta Sound Collection, a business licence such as Epidemic Sound
+- Music source: proposed and asked for every ad before picture lock; ElevenLabs is no default any more (editor
+  2026-12-30, L701). Where the editor agrees to ElevenLabs Music (the source since 2026-12-14, R31), the full music is made
+  after picture lock and a short sketch under the pilot (L323), each priced and asked before generating (recipe below, L208). Any other source (Meta Sound Collection, a business licence such as Epidemic Sound
   Business or Artlist Max Business, ACE-Step) only with the editor's yes. Never YouTube, TikTok sounds or unlicensed
   tracks.
 - Write `music_cues.json` after picture lock either way (a lift under the hook, a low bed under the problem, warm
@@ -358,7 +359,7 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   raw envelope). Before any effect, check clip by clip which actions really lost their sound: loud ones (a bench
   crack, a clap, a cup set down) often survive the isolation; soft ones (a door, slippers, a blanket) and everything
   finished as picture plus dry voice-over do not. Order of sources: the raw clip, then drama-ad's assets/sfx_library
-  when the location type matches, then el_sfx.py. Each hit is laid by its own loud part (an ElevenLabs effect can lead
+  when the location type matches; el_sfx.py (ElevenLabs) only on the editor's yes for that sound (L701). Each hit is laid by its own loud part (an ElevenLabs effect can lead
   in for 0.2 to 0.9 s) on the picture's own moment, found on a sheet of every frame with burned-in times, and judged
   inside the full cut. Never a whole effects pass on clips the editor has not named (L368).
 - What a person does with the voice beside the words (a sob, a gasp, a sigh, a laugh, the breath before a line) HappyWan
@@ -467,7 +468,8 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   and the editor hears one scene both ways (L376, L609).
 - A voice-over take without a face goes through "restore" as well, with its OWN take as the guide: matched to the same
   speaker on screen it lost 5 dB under 200 Hz (another pitch). A take that stops inside its last sound gets a 130 ms fade.
-- The scene's bed (room tone or the place's ambience, then foley) is laid after the treatment, clean and never
+- The scene's bed (room tone or the place's ambience, then foley) is built from the clips' own sound (tools.md, Room tone
+  and footsteps; editor 2026-12-30, L701) and laid after the treatment, clean and never
   amplified, at the levels below: a bed mixed in before the compressor pumps up into hiss (L351), and a clip without
   one is dead air and reads as a dub (L453). No clip is reviewed dry: finish_wan.sh takes the bed from plan.json
   "sound". A voice heard from a distance (a wide, a shout across a street) gets distance in level and air (the
@@ -478,7 +480,9 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   every later clip, named in the prompt; never padded from a short line, never an ElevenLabs line or preview. A
   character without enough clean speech is flagged and gets a sample from the next approved clip. An ad already made
   with takes keeps its samples to its end.
-- Voice-over is HappyWan's voice too, never an ElevenLabs take (editor 2026-12-28, L641). The narrator's lines are
+- Voice-over is HappyWan's voice too (editor 2026-12-28, L641). An ElevenLabs voice-over is the one exception: proposed with
+  its reason and its price when we judge it better for that ad, and recorded only on the editor's yes (editor 2026-12-30,
+  L701). The narrator's lines are
   spoken in a voice clip: a short HappyWan clip of the narrator saying them in a close shot, the character's voice
   sample attached (a narrator who never appears gets a voice from CHARACTERS, approved by ear on the first voice
   clip, whose sample then carries it). Its sound goes through the ad's voice chain like every other voice (L481), is
@@ -503,7 +507,7 @@ Every other level in these files points here (cleanup 2026-12-18: four different
 | Finished voice | -16 LUFS, peak under -1.5 dB | voice_restore.py; clean_voice.py, close_mic.py or the team's TV treatment where the ad carries that chain (R45) |
 | Hiss between the words, every layer | under -52 dB to the speech at 1 to 4 kHz | intercut.py WARN hiss (clean cut: voice under -56, own sounds under -66, bed -56); the last loudness step is one gain, loudnorm lifts the pauses by 3 dB |
 | The bed: room tone or the place's ambience | 22 dB under (street, cafe) to 25 dB under (quiet room) while its hiss band allows it: finish_wan.sh reads it in every review copy (WARN hiss bed; air_bed.py --check) and a bed that fails is low-passed with air_bed.py and laid lower until it passes (C20_NEIGHBOUR_EN: 31 to 34 under; C20_OMA_DE: a party murmur 36, a kitchen 31, a street 38). A bed with voices in it (a party, a cafe) is the loudest in that band: its murmur makes a clean voice sound far away and unclean, so never lay it by the table's number alone (editor, L665). A silent clip's bed lies at the level of its spoken neighbours | after the treatment, clean, never amplified from a near-silent file; finish_wan.sh lays it on the review copy from plan.json "sound" |
-| Foreground action (footsteps, a box set down, a gate) | 14 to 18 dB under | drama-ad el_sfx.py, on the frame of the action |
+| Foreground action (footsteps, a box set down, a gate) | 14 to 18 dB under | the raw clip's own sound first (own_sound.py), then drama-ad's sfx library, el_sfx.py only on the editor's yes; on the frame of the action |
 | Small background detail | 19 to 24 dB under | |
 | Distant life (a car far off, a dog, a laugh across the room) | 26 to 28 dB under | |
 | Music under dialogue | at least 15 dB under in the worst second | mix_bed.py --under 21 --gap -4 (its defaults); 15 to 17 under a voice-over montage, 12 to 14 on a reveal or the last shot; read only while a voice sounds, not on the gap after a word or its soft end (L656) |
