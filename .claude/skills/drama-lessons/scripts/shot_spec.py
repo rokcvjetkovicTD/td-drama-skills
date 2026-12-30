@@ -29,7 +29,9 @@ people: "standing" or "sitting". time: morning | day | noon | evening | night. l
 camera); light.angle: degrees between the camera axis and the key light (0 near the lens, 45 Rembrandt, 90 side).
 Per setup: size (WS | MWS | MS | MCU | CU | INSERT), frames (people in frame), optional speaker (default: the first
 in frames), lens (mm; default from the size), angle (eye | slightly_high | slightly_low), move (static | alongside | lead | follow | push_in | push_in_fast | pull_back | slide_left | slide_right | tilt_up |
-tilt_down | pan_left | pan_right | rack_focus; craft.md section 3 maps each to its emotion), speaks (false for a silent reaction setup), focus_from and focus_to (for
+tilt_down | pan_left | pan_right | arc_left | arc_right | whip_pan_left | whip_pan_right | orbit_left | orbit_right | rack_focus; craft.md section 3 maps each to its emotion and holds the
+rules of the sideways ones), ends_on (for an arc or a whip pan: the end framing and on whom it ends, without a full stop: "ending on a medium close-up of Charlotte with Sarah as a soft edge of the frame"),
+speaks (false for a silent reaction setup), focus_from and focus_to (for
 rack_focus, each without commas: "the silver cup on the counter 0.8 m from the camera", "Maria's face 1.6 m behind it"),
 arrangement (single | ots | side | face | depth), over (the person whose shoulder is in the near foreground),
 screen and look (left | right) for a single, sides ({"Name": "left"|"right"}) for several people.
@@ -56,6 +58,13 @@ MOVES = {"static": "one held shot, the camera locked off and perfectly still fro
          "tilt_down": "the camera tilts slowly down, one smooth move, the frame perfectly steady",
          "pan_left": "the camera pans slowly to screen-left, one smooth move, the frame perfectly steady",
          "pan_right": "the camera pans slowly to screen-right, one smooth move, the frame perfectly steady",
+         # sideways moves (editor 2026-12-30, craft.md section 3): {ends} is the setup's "ends_on", the end framing and on whom it ends
+         "arc_left": "the camera travels slowly to screen-left in one smooth arc round {who}, {ends}at one even speed for the whole shot, smooth and steady as on a dolly track",
+         "arc_right": "the camera travels slowly to screen-right in one smooth arc round {who}, {ends}at one even speed for the whole shot, smooth and steady as on a dolly track",
+         "whip_pan_left": "the camera pans fast to screen-left along the faces, one decisive pan in under a second, {ends}then it holds, the frame perfectly steady",
+         "whip_pan_right": "the camera pans fast to screen-right along the faces, one decisive pan in under a second, {ends}then it holds, the frame perfectly steady",
+         "orbit_left": "the camera travels to screen-left in one smooth arc round {who} as they turn, at one even speed for the whole shot, the room sweeping past behind them, smooth and steady as on a dolly track",
+         "orbit_right": "the camera travels to screen-right in one smooth arc round {who} as they turn, at one even speed for the whole shot, the room sweeping past behind them, smooth and steady as on a dolly track",
          "rack_focus": "one held shot, the camera locked off and perfectly still for the whole shot; the focus starts on {focus_from}, sharp, while {focus_to} is softly out of focus; at the cue the focus pulls smoothly over about one second to {focus_to}, which stays sharp to the end of the shot"}
 
 SENSOR_H = 36.0                      # mm: the long side of a full-frame sensor is the height of a 9:16 frame
@@ -150,7 +159,7 @@ def main():
         fr = st.get("frames", []); speaker = st.get("speaker", fr[0] if fr else None)
         ang, move, arr = st.get("angle", "eye"), st.get("move", "static"), st.get("arrangement", "single" if len(fr) <= 1 else "side")
         if ang not in ("eye", "slightly_high", "slightly_low"): W(f"SETUP {k}: angle '{ang}' is not ours (eye, slightly_high, slightly_low)"); ang = "eye"
-        if move not in MOVES: W(f"SETUP {k}: move '{move}' is not ours ({', '.join(MOVES)}); smooth moves only, never handheld, zoom, crane or arc"); move = "static"
+        if move not in MOVES: W(f"SETUP {k}: move '{move}' is not ours ({', '.join(MOVES)}); smooth moves only, never handheld, zoom or crane"); move = "static"
         if move == "rack_focus":
             if not (st.get("focus_from") and st.get("focus_to")): W(f"SETUP {k}: rack_focus needs focus_from and focus_to (the two targets with their distances, craft.md section 3)"); move = "static"
             elif st.get("lens", deflens) < 65: W(f"SETUP {k}: a focus pull needs 65 to 100 mm; at {st.get('lens', deflens)} mm both targets stay sharp and the pull does not show")
@@ -159,6 +168,9 @@ def main():
             if fr and dd < 2.2: W(f"SETUP {k}: the person stands {dd:.1f} m from the camera, too close for a near target at least 1.5 m in front of her; use MS at 85 to 100 mm (2.4 to 2.8 m)")
         if size == "INSERT" and move == "static" and not fr and not st.get("action") and not re.search(r"\bhands?\b|finger|\bheld\b|walk|pour|\beyes?\b|mouth|face|chin", st.get("subject", ""), re.I):
             W(f"SETUP {k}: only things in the frame and a camera that stands still: it comes back as a photo (the editor: 'a static picture instead of an insert'). Give it 'move': 'push_in' or 'slide_left'/'slide_right', or write what moves in it, 'action': 'her hand lays the scoop down' (craft.md section 3)")
+        if move.startswith(("arc_", "whip_pan_")) and not st.get("ends_on"): W(f"SETUP {k}: {move} needs \"ends_on\": the end framing and on whom it ends ('ending on a medium close-up of Charlotte'); a row that named no end came back held (craft.md section 3, Sideways moves)")
+        if move.startswith("arc_") and size in ("MCU", "CU"): W(f"SETUP {k}: a slow arc starts on the two-shot or a medium single and ends tighter on the speaker; from a {size} there is no room left to travel (craft.md section 3, Sideways moves)")
+        if move.startswith(("whip_pan_", "orbit_")) and speaker and st.get("speaks", True): W(f"SETUP {k}: nobody speaks on screen in a whip pan or an orbit: the words land on blur and the speaker leaves the frame (R20); set \"speaks\": false")
         if move == "push_in" and size == "CU": W(f"SETUP {k}: a push-in starts one size wider than it ends; never from a CU")
         if move == "push_in_fast" and size not in ("MS", "MCU"): W(f"SETUP {k}: a fast push-in starts at MS or MCU and lands one size tighter")
         if size == "CU" and fr and st.get("speaks", True): W(f"SETUP {k}: a CU of a speaker; a speaker's close shot is MCU (R25). Set \"speaks\": false for a silent reaction or the after look")
@@ -227,7 +239,7 @@ def main():
         if arr == "depth" and len(fr) >= 2: parts.append(f"{frn[0]} nearer the camera, {frn[1]} further back")
         if arr == "face" and len(fr) >= 2: parts.append("facing each other in profile")
         if sd: parts.append(", ".join(f"{nm(n)} screen-{s}" for n, s in sd.items()) + (f", looking screen-{st['look']}" if st.get("look") else ""))
-        mword = MOVES[move].format(who=nm(speaker) if speaker else who, focus_from=st.get("focus_from", ""), focus_to=st.get("focus_to", ""))
+        mword = MOVES[move].format(who=nm(speaker) if speaker else who, focus_from=st.get("focus_from", ""), focus_to=st.get("focus_to", ""), ends=f"{st['ends_on']}, " if st.get("ends_on") else "")
         if move == "rack_focus": dof = "background softly out of focus"
         parts += [angw, f"{f} mm lens look", dof, mword]
         line = f"SETUP {k}: " + ", ".join(parts) + (f". Identical framing every time SETUP {k} returns." if move == "static" else f". The same focus pull every time SETUP {k} returns." if move == "rack_focus" else f". The same smooth move every time SETUP {k} returns.")

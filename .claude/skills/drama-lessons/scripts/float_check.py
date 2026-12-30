@@ -22,7 +22,7 @@ that moves (hair, a shoulder, a door), the smallest is the camera.
   jitter over 0.3 px              WARN shake (handheld look) in a held shot; a row that was asked to move warns over 0.5 px
                                   and gets a smoothing (C20_DANCE_EN S04d, a push-in: 1.10 px raw, 0.39 after smoothing
                                   0.8, 0.30 after 1.5 at twice the zoom: about 0.3 px is the floor in a push-in)
-  a row asked to move             a note with its numbers, no fault (push-in, pull-back, pan, tilt, slide, follow, lead)
+  a row asked to move             a note with its numbers, no fault (push-in, pull-back, pan, tilt, slide, follow, lead, arc, whip pan, orbit)
   people fill the frame           a note: a close shot cannot be read this way; draw a box of room for shake_check.py
                                   (the hood above her: b45,0,100,12) or judge it by eye
 Shots under 1 s are skipped. About 3 s a shot."""
@@ -31,7 +31,7 @@ import numpy as np, cv2
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from camera_motion import jitter_drift, zero
 W480 = 480
-MOVE = re.compile(r"glides|push[- ]?in|pull[- ]?back|pulls back|pans?\b|tilts?\b|slides?\b|follows|leads\b|tracks\b|dolly|alongside", re.I)
+MOVE = re.compile(r"glides|push[- ]?in|pull[- ]?back|pulls back|pans?\b|tilts?\b|slides?\b|follows|leads\b|tracks\b|dolly|alongside|travels|smooth arc", re.I)
 
 def read(path, a=None, b=None):
     """frames a..b of a video, 480 px wide, gray float32 and colour, and the fps"""
@@ -111,7 +111,7 @@ def rows_of(cid):
     setups = {m.group(1): bool(MOVE.search(m.group(2))) and "locked off" not in m.group(2) for m in re.finditer(r"^SETUP (\w+): (.*)$", t, re.M)}
     out = []
     for m in re.finditer(r"^(\d\d\.\d\d)-(\d\d\.\d\d) \| (.*)$", t, re.M):
-        s = re.match(r"SETUP (\w+)", m.group(3)); mv = bool(s and setups.get(s.group(1))) or bool(re.search(r"the camera (glides|pushes|pulls|pans|tilts|slides|follows|leads|tracks|comes|moves)", m.group(3), re.I))
+        s = re.match(r"SETUP (\w+)", m.group(3)); mv = bool(s and setups.get(s.group(1))) or bool(re.search(r"the camera (glides|pushes|pulls|pans|tilts|slides|follows|leads|tracks|comes|moves|travels)", m.group(3), re.I))
         out.append((float(m.group(1)), float(m.group(2)), mv))
     return out
 

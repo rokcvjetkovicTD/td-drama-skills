@@ -19,7 +19,7 @@ Checks, each from a failure we already paid for:
            ('no earrings'), 'no @ELEMENT', the retired black tumbler, handles or foreign cups next to the silver cup, frother switched on,
            milk, laptop and phone wording
   cut      a jump cut: two singles of the same person in a row from the same side at nearly the same size
-  camera   craft.md section 3: no zoom, crane, arc, handheld, dutch or extreme angles, no extreme close-up, no body-part
+  camera   craft.md section 3: no zoom, crane, handheld, dutch or extreme angles, no extreme close-up, no body-part
            framing, no camera or film brands
   intent   R44 (L489): more than a third of a clip's rows move or pull focus (most rows hold); a hit line whose row
            and reaction carry neither a named hold nor a move; two moves in one row
@@ -242,7 +242,7 @@ if re.search(r"\b(smart)?phone\b", q_nodlg) and not re.search(r"screen facing aw
 # ---- camera (reference/craft.md section 3) ---------------------------------------------------------
 qc = re.sub(r"\bno (zooms?|extreme close-ups?)\b", "", q)
 CAM = {r"\bzoom(s|ing)?\b|\bdolly zoom\b|\bvertigo\b": "zoom (write a slow dolly push-in: shot_spec move push_in)", r"\bcrane\b": "crane",
-       r"\barc(s|ing)? (slowly )?around\b": "arc move", r"\bhand-?held\b|\bshaky\b|\bcamera shake\b": "handheld camera",
+       r"\bhand-?held\b|\bshaky\b|\bcamera shake\b": "handheld camera",        # an arc is a planned move since 2026-12-30 (craft.md section 3, Sideways moves)
        r"\bdutch\b": "dutch angle", r"\bworm'?s-eye\b|\bbird'?s-eye\b": "extreme angle",
        r"\bslow[- ]motion\b|\bslo-?mo\b": "slow motion (floats; write 'real-time speed, natural pace')",
        r"\bextreme close-up\b|\bextreme wide\b": "extreme shot size",
@@ -411,7 +411,7 @@ for h in hits_here:
 MOVE_KINDS = {"push": r"push(?:es)?[- ]in\b|pushes in|glides (?:slowly )?forward", "pull": r"pull(?:s)?[- ]back|pulls back|glides (?:slowly )?backward(?! ahead)",
               "slide": r"glides (?:slowly )?sideways", "lead": r"glides (?:slowly )?backward ahead|backs away ahead",
               "follow": r"follows \w+ at walking pace", "alongside": r"glides alongside", "tilt": r"tilts (?:slowly )?(?:up|down)",
-              "pan": r"pans (?:slowly )?to", "focus": r"focus pulls|rack focus|pulls focus"}
+              "pan": r"pans (?:slowly )?to", "arc": r"in one smooth arc", "whip": r"pans fast to", "focus": r"focus pulls|rack focus|pulls focus"}
 HOLD = r"camera holds on|the camera stays on|holds on (?:her|his) face|locked off|perfectly still|held shot"
 so_moves = {}
 if os.path.exists(spath):
@@ -430,6 +430,15 @@ for a, b, t in rows:
     if row_intent(t): n_moves += 1
 if rows and n_moves >= 2 and n_moves > len(rows) / 3:
     W("intent", f"{n_moves} of {len(rows)} rows move or pull focus; most rows hold, a move only where it adds meaning to the beat (R44, craft.md section 3)")
+SIDE = {"arc", "whip"}                                                                  # sideways moves (editor 2026-12-30, craft.md section 3): never two in a row, no line spoken on screen in a whip pan or an orbit
+for (a, b, t), (a2, b2, t2) in zip(rows, rows[1:]):
+    if row_intent(t) & SIDE and row_intent(t2) & SIDE: W("intent", f"rows {a:05.2f} and {a2:05.2f}: two sideways moves in a row; a shot of another kind stands between them (craft.md section 3, Sideways moves)")
+for a, b, t in rows:
+    k_ = row_intent(t); line_ = " ".join([t] + [m.group(1) for m in [re.search(rf"^SETUP {x}: (.*)$", P, re.M) for x in re.findall(r"\bSETUP ([A-Z])\b", t)] if m])
+    if ("whip" in k_ or ("arc" in k_ and "as they turn" in line_)) and re.search(r'"[^"\n]{4,}"', t) and not re.search(r"voice-?over|off screen|off-screen", t, re.I):
+        W("intent", f"row {a:05.2f}: a line is spoken in a whip pan or an orbit; the words land on blur and the speaker leaves the frame (R20): give the line its own row before or after it (craft.md section 3, Sideways moves)")
+    if "arc" in k_ and "as they turn" not in line_ and b - a < 3.0:
+        W("intent", f"row {a:05.2f}: a slow arc in {b - a:.1f} s; it fills a row of 3.5 to 4.5 s, one line of about ten words (craft.md section 3, Sideways moves)")
 for a, b, t in rows:                                                                    # an insert of things only, held: it comes back as a photo (C20_NEIGHBOUR_EN S25 5:42, S38d 8:30)
     m = re.search(r"\bSETUP ([A-Z])\b", t); line = re.search(rf"^SETUP {m.group(1)}: (.*)$", P, re.M) if m else None
     if line and re.match(r"(an? )?insert\b", line.group(1), re.I) and not row_intent(t) and not row_intent(line.group(1)) and b - a >= 1.2:

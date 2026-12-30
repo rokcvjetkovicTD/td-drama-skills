@@ -221,7 +221,10 @@ wording (moves below) and repeats "the frame perfectly steady": steady means no 
 | alongside | company, a conversation on the move | two people walking and talking | at walking pace, the same side all the way |
 | tilt_up | rising, hope, admiration | from the silver cup on the table up to her hands lifting it | over hands and objects only, never over the body (R6); it ends on the object or the hands, never on a face: the move overshoots and the eyes land at about 16 percent (L374) |
 | tilt_down | shame, defeat, a discovery | from her face down to the letter in her hand | ends held on the object |
-| pan_left / pan_right | cause and effect, two people linked | from the speaker to the listener's reaction | one direction, ends held on the reaction |
+| pan_left / pan_right | cause and effect, two people linked | from the speaker to the listener's reaction; with someone who leaves at the end of a scene | one direction, ends held on the reaction or where the person goes |
+| arc_left / arc_right | the room turns round the speaker: depth, and who is in the frame changes without a cut | the line that explains, sets the stake, promises or proves; never the hit | a quarter circle at most over the whole row, from a two-shot to the speaker or from a single to two people; Sideways moves below |
+| whip_pan_left / whip_pan_right | the room answers | along a row of faces right after a peak | under 1.5 s, nobody speaks in it, it lands on one face and holds; Sideways moves below |
+| orbit_left / orbit_right | the camera turns with the action: joy, release | a dance turn or an embrace in the result | 2.5 to 3 s at one even speed, no line spoken on screen; Sideways moves below |
 | rack_focus | attention moves inside one frame: a revelation, a consequence, a link | product to face, speaker to listener, the lead to the person behind her | camera locked-off; rules below |
 | static (a named hold) | the stare, the frozen moment, the silence | the face just after a hit; a confrontation | write it as the intention: "the camera holds on her face" |
 
@@ -233,12 +236,61 @@ may close in once (one slow push-in at the hit, slightly high, the lead small in
 steady pull-back, the result may travel with her once (lead or tilt up, at eye level in a single). preflight warns when
 more than a third of a clip's rows move, and when a hit has neither a hold nor a move.
 
+Sideways moves (editor 2026-12-30; measured on the finished ad behind C20_DANCE_EN, another editor's work on HappyWan:
+135 shots, 19 prompt rows that asked for a sideways move, 16 of them made). **When a beat earns a move, plan a sideways
+one before a push-in to a close-up.** A sideways move shows the room in depth: something near the lens slides against
+the background and the picture behind the speaker changes, where a push-in only makes a face larger. That ad pushes in
+on a face in about 60 of the 109 shots of its body and ending and travels sideways in 13; the editor names the sideways
+ones as its filmic, dramatic moments and the push-ins as far too many (L631 rations those). A sideways move is still a
+move: the locked-off default, one move per row and the count below all hold.
+
+| Kind (shot_spec move) | What it does | Where | How it ran in that ad |
+|---|---|---|---|
+| slow arc (arc_left, arc_right) | carries one long line without a cut and changes who is in the frame | the line that explains, sets the stake, promises or proves (the deadline, the cause, "first you'll sleep better", week five); never a hit or a crying line: those keep a hold | a quarter circle at most; the whole row, 3.5 to 4.5 s = one line of about ten words; one slow even speed, 0.1 to 0.25 frame widths a second, half to three quarters of a frame width in all; it moves from the first frame and is cut while it still moves |
+| whip pan along faces (whip_pan_left, whip_pan_right) | the room answers in one shot instead of three reaction cuts | right after a peak (her entrance, her last line to the room), over three or more faces in a row | 1.2 to 1.6 s, about two frame widths at 2 to 3 widths a second; it lands on one face or group and holds half a second |
+| pan or follow with someone who leaves or crosses (pan_left, pan_right, follow) | an exit ends the scene; a walk opens the room | the last shot of a scene; the walk on to the dance floor | 1.2 to 1.8 s at about one frame width a second; a quarter second held on the people, then with them to where they go |
+| orbit (orbit_left, orbit_right) | the camera turns with the action | a dance turn or an embrace, in the result only | 2.5 to 3 s at one even speed of about one frame width a second, cut in and out on the move |
+
+- A slow arc has two frames to plan, its start and its end, each checked like a setup (both Blender views, the screen
+  sides, the light on the speaker, the eyes inside 1:1). It starts on the two-shot and ends on the speaker's medium
+  close-up with the listener as a soft edge of the frame, or it starts on a single and ends with the second person in
+  the frame (the listener's profile in the near foreground; the husband who comes up behind her). So the scene's
+  two-shot is a moving one and the cut has its wider frame (L631). It stays on its side of the line between the two
+  people: a quarter circle keeps both on their screen sides.
+- One thing near the lens slides across the frame for the depth: a shoulder, the table edge, the bag and the cup on
+  the table (the bag stayed readable through a 4 s arc).
+- The arcs of one location all travel the same way (that ad's five all go to the right).
+- Nobody speaks on screen in a whip pan or an orbit: the words would land on blur and the speaker would leave the
+  frame (R20). A voice-over may run under an orbit. A slow arc, a follow and an alongside keep the speaker in the
+  frame, so she speaks through them.
+- How often: one sideways move in a clip of dialogue, about one in 30 to 45 s (that ad's body: 7 in 214 s, 11 percent
+  of the time), up to one in 10 to 15 s in a dance or crowd scene (6 in 76 s). Never two in a row: each of the 13 has a
+  shot of another kind before and after it, and every slow arc stands between two singles.
+- Wording: the start framing, the direction, the end framing and on whom it ends, and that it runs for the whole row
+  at one even speed: "From 00.00 to 04.20 the camera travels slowly to screen-right in one smooth arc round the table,
+  from the two-shot of Sarah and Charlotte to a medium close-up of Charlotte, at one even speed for the whole shot,
+  smooth and steady as on a dolly track." shot_spec writes it from "move" and "ends_on". What the other editor's
+  wording made and what came back held: models.md 2, Picture. Our own wording has not made an arc, a whip pan or an
+  orbit yet: the first one of an ad is its test (R39, test T15) before a scene is planned on it.
+- Never: an arc on a hit; an arc round one person on a line under 3 s; more than a quarter circle in a dialogue; two
+  sideways moves in a row; a whip pan or an orbit under a line spoken on screen.
+- After the clip: float_check.py reads a row that asked for the move as a note, not a fault (it read that ad's arcs as
+  320 to 380 px of travel), and move_profile.py prints its speed for every quarter second against the figures in the
+  table. An asked move is never locked; when it shakes, steady_shots.py with the fourth field
+  'move' keeps the move and takes out the shake. An arc is cut at the borders of its row, moving; a whip pan after its
+  hold.
+- That ad also starts six shots on a thing or on the other person (the pointing finger, the bag, the listener's
+  shoulder) and travels to the speaker in the first second, the line spoken on the hold after it. Ours keep pan_left /
+  pan_right for that; a tilt that ends on a face still overshoots (L374). A pan out to a hand and back inside one row
+  came out once in two tries: plan it as a cut to an insert.
+
 Wording in the prompt (one move per shot, written as a timed event):
 - One move per storyboard row; never two moves in one row. A compound move becomes two rows in sequence.
 - Name the start framing, the end framing and the time: "From 04.20 to 07.00 the camera glides slowly forward on a
   dolly from a medium close-up to a close-up of Maria's face, then holds, the frame perfectly steady."
 - The move starts on its motivation (the word, the look, the gasp) and ends in a hold of at least 0.5 s before the
-  cut, so every cut lands on a settled frame.
+  cut, so every cut lands on a settled frame. A slow arc and an orbit are the exception: they fill their row at one
+  even speed and are cut moving (Sideways moves above).
 - Write the camera's move and the person's movement in separate sentences.
 - A row that shows only things (the product, gifts, a room) is never written as held: it comes back as a photo, also with
   steam in it (the editor: "a static picture instead of an insert", L693). Give it a hand that does something, or a slow
@@ -249,12 +301,13 @@ Wording in the prompt (one move per shot, written as a timed event):
   every shot's size at both ends before finishing.
 - Every end frame keeps a speaker's eyes and chin inside 1:1 (R25; crop_check after the clip).
 - The same move every time the setup returns (shot_spec). Speeds: slow = 5 to 10 s, "unhurried" (benchmark.md); fast = "decisive,
-  in under a second, then it holds".
+  in under a second, then it holds". A slow arc takes 3.5 to 4.5 s, a whip pan under 1.5 s.
 
-Never (editor): shake, handheld, "natural drift", zoom, dolly zoom, crane, arc around a person, slow motion. Two
-exceptions are open on the test bench (editor's yes for the test, 2026-12-14): a quarter arc around two people at a
-confrontation (T15) and a small rise to just above eye height for the after reveal (T16). Use them in an ad only
-after their test is won and recorded.
+Never (editor): shake, handheld, "natural drift", zoom, dolly zoom, crane, slow motion. An arc round a person stood
+on this list until 2026-12-30; it is now a planned move with its own rules (Sideways moves above), and test T15 is the
+cheap first try of our own arc wording. One exception stays open on the test bench (editor's yes for the test,
+2026-12-14): a small rise to just above eye height for the after reveal (T16). Use it in an ad only after its test is
+won and recorded.
 After each clip float_check.py (scene_check.py clip runs it; for a clip that skips finish_wan.sh run it by hand): a held
 shot stays under 2 px of drift and warns over 4, and the jitter must stay near 0.1 px in held and in moving shots (a large
 drift is fine when the move is intended). A close shot it cannot read gets shake_check.py with a region that shows only the room. Fix shake without generating:
@@ -300,6 +353,9 @@ Focus pull (rack_focus): the focus moves from one subject to another inside one 
 | The decision | MS 85 mm | hold, or a slow push-in to MCU, or rack focus from the product to her face |
 | The after reveal | MS, then MCU 85 mm (CU only while she is silent), at eye level (slightly low only in a wider frame, L239), soft 2:1 warm light | hold on an MCU from the first frame with the cup just below her chin, or lead (L374) |
 | The product | INSERT 100 mm, front side, real size, soft light | hold, or a slow slide or push-in |
+| The line that explains (the cause, the stake, the promise, the proof) | two-shot MS over the table, ending on the speaker's MCU | one slow arc for the whole line, or a hold |
+| The room reacts after a peak | MS along a row of three or more faces | one whip pan that lands on one face, or a held group |
+| The dance or the embrace of the result | MWS or MS of the pair | one orbit, or a hold; the lead's after look itself stays a hold or a lead (section 2) |
 
 Shot Builder (`assets/shot_builder.html`) stays unchanged: for a picture, serve it locally, run the object
 `shot_spec.py --sb` prints and screenshot the 2D view. Never copy its prompt.

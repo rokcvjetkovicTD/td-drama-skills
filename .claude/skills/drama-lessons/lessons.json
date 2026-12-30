@@ -1,5 +1,5 @@
 {
- "next_id": 699,
+ "next_id": 701,
  "lessons": [
   {
    "id": 1,
@@ -18294,6 +18294,44 @@
      "date": "2026-12-30",
      "ad": "C20_JACKET_EN",
      "text": "C20_JACKET_EN (UK-4.5 S1), stage 1, 2026-12-30: the question named both ways with the reference's numbers (9 shots in 14.4 s, median 1.7 s, 6 locked off); the editor confirmed the recommended steady option together with the first price ('Potrdi liste likov')."
+    }
+   ]
+  },
+  {
+   "id": 699,
+   "stage": "scenes",
+   "rule": "When a beat earns a camera move, plan a sideways one before a push-in to a close-up: a slow arc over the line that explains, sets the stake, promises or proves (a quarter circle at most, the whole row of 3.5 to 4.5 s and about ten words, one slow even speed, from the two-shot to the speaker's medium close-up or from a single to two people, cut while it still moves), a whip pan along three or more faces right after a peak (under 1.6 s, it lands on one face and holds), a pan or follow with someone who leaves or crosses, an orbit round a dance turn or an embrace of the result. About one sideways move in 30 to 45 s of dialogue and up to one in 10 to 15 s of a dance or crowd scene, never two in a row, never on a hit or a crying line, and nobody speaks on screen in a whip pan or an orbit. The camera stays locked off by default and push-ins to a close-up stay rationed (craft.md 3, Sideways moves).",
+   "why": "A sideways move shows the room in depth, something near the lens sliding against the background, and changes who is in the frame without a cut; a push-in only makes a face larger, and a film full of them loses the effect of each.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DANCE_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DANCE_EN",
+     "text": "Editor, 2026-12-30, on the finished ad behind C20_DANCE_EN (another editor's work): the horizontal camera moves give a very filmic and dramatic effect, the push-ins to a close-up are far too many; write rules from the horizontal ones for new dramas. Measured there: about 60 of the 109 shots of its body and ending push in on a face, 13 travel sideways (5 slow arcs of 3.4 to 4.6 s at 0.1 to 0.25 frame widths a second, 3 whip pans, 2 orbits, 1 follow, 1 arc round an embrace, 1 pan to a hand and back); in the body 7 in 214 s, 28 to 44 s apart, each with a shot of another kind before and after it."
+    }
+   ]
+  },
+  {
+   "id": 700,
+   "stage": "prompts",
+   "rule": "HappyWan makes a sideways camera move that one row asks for in a short camera sentence after the start framing and the action: name the direction and where the move ends (the end framing and on whom), give a slow arc its whole row of 3.5 to 4.5 s with one line, and keep a whip pan or an orbit in a row where nobody speaks. A slow arc then runs at 0.1 to 0.25 frame widths a second from the first frame to the cut, a whip pan at 2 to 3 for about two frame widths, an orbit round a pair that turns at about 1 (move_profile.py). An arc round one person with no direction and no end comes back held, and a pan to a thing and back inside one row comes out about half the time: plan that as a cut to an insert. Our own wording (shot_spec arc_left, arc_right, whip_pan_left, whip_pan_right, orbit_left, orbit_right with ends_on) is untested: the first one of an ad is its test (T15) before a scene is planned on it.",
+   "why": "An asked move that comes back held costs a take, and an arc planned without its end frame cannot be checked for screen sides, light and the 1:1 crop before the price.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DANCE_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DANCE_EN",
+     "text": "C20_DANCE_EN, 2026-12-30, the finished ad it was built on (another editor's prompts, 21 generations, 147 rows): 19 rows asked for a sideways move and 16 came out: slow arcs 6 of 8, fast arcs round a pair 3 of 3, whip pans 4 of 4, with a walk 2 of 2, a pan to a hand or a cup and back 1 of 2; 108 of the 147 rows asked for a push-in or a crash zoom."
     }
    ]
   }
