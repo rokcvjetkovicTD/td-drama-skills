@@ -612,6 +612,14 @@ Rules live in SKILL.md, not here.
   parallax, which a lock cannot take out) and for a close shot it cannot read (people fill the frame: draw a box for
   shake_check.py or judge by eye). On C20_DANCE_EN it read 15.2, 9.1 and 29.7 px on S04a, S04b and S06c where the
   regions drawn by hand gave 13.9, 9.0 and 28.6, and it found the unasked 133 px arc at the start of S05.
+- `scripts/move_profile.py <clip or film> [<from s> <to s>]` prints how one shot's move runs: the speed of the room round the
+  people in frame widths a second for every quarter second, the whole travel, and whether it moves in the first and the
+  last quarter second. It is the figure craft.md 3 (Sideways moves) plans by: a slow arc 0.1 to 0.25 for its whole row,
+  an orbit about 1, a whip pan 2 to 3 at its peak, a held shot 0.00 (a pair that sways up to 0.05). A zoom moves the room
+  too (a push-in reads 0.1 to 0.6), so look at the shot first and read the number only for a move that is sideways.
+  Finding the sideways shots of a finished film is still done by eye, five frames a shot: a figure that splits sideways
+  travel from zoom missed 2 of that ad's 13 and named 23 other shots (a push-in on a face away from the middle reads as
+  travel, an arc that also moves in reads as none; C20_DANCE_EN, 2026-12-30).
 - OpenCV's shift measure (cv2.phaseCorrelate) reads half a pixel for two EQUAL pictures on a side it pads to an odd
   length (25, 27, 45, 75, 81, 125, 135, 225, 243, 375, 405, 625 px). Added up frame by frame that is a camera that
   travels: top5 at 480x854 (42 px high, padded to 45) read 68 px over a locked shot, and so did every strip 72 percent

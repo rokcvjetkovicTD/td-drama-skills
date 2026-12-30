@@ -287,6 +287,30 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   with a turn that fails: 103 px before, 0.5 px. The people, the clothes and the hall came from the frame alone (5 s
   and 3 s, 0.25 and 0.15 USD); a fitted dress flared out during the turn and was fitted again at the end. It suits a
   silent shot only: such a clip takes no voice sample.
+- A sideways move asked for in a row is made (the finished ad behind C20_DANCE_EN, another editor's prompts, measured
+  2026-12-30: 19 rows asked for one, 16 came out; craft.md 3, Sideways moves, has the rules; L700). Her rows read: the start
+  framing, the action, then one short camera sentence, then the line; one such row among the six to ten of a clip.
+  - A slow arc: 6 of 8. "smooth arc to the right" from a medium single over the listener's shoulder, "smooth arc
+    around the table to the right" and "smooth arc to the right, moving in on <Name>" from a two-shot over the table,
+    "smooth arc around her to the right" on one woman at the hob under a voice-over: each ran for its whole row (3.4
+    to 4.6 s, one line of ten or eleven words) at 0.1 to 0.25 frame widths a second, 0.5 to 0.8 of a frame width in
+    all (one swung at 0.8 a second in its middle and travelled 1.4), started in the first frame and was still moving
+    at the cut. The sides of the two people held and nobody was added, except the husband of the next row, who walked
+    in before his row began. Came back held: "quick arc around her" with no direction and no end, on one woman who drinks
+    from the cup (25 px).
+  - A fast arc round a pair that turns or embraces ("fast arc around them", "arc around them, pushing in"): 3 of 3,
+    about one frame width a second for 2.4 to 3 s, in and out on the move; nobody speaks in them, one runs under a
+    voice-over.
+  - A whip pan ("whip pan across their faces", "along the faces", "following him", "to the right following them"): 4
+    of 4, rows of 1.2 to 1.6 s with "No one speaks"; 2 to 3 frame widths a second at the peak, about two frame widths;
+    one landed and held its last half second, one was still moving at the cut.
+  - With a walk ("fast dolly following them", "fast tracking shot with her"): 2 of 2; the walker stays in the frame
+    and spoke a three-word line in one.
+  - A pan to a hand or a thing and back inside one row: 1 of 2 (the hand that points at a chair came out, two bursts
+    of 2 frame widths a second within 1.6 s; the pan with the cup across the table came back as a small push-in).
+  float_check.py reads the slow arcs as 320 to 380 px of travel with 1.4 to 4.8 px around the smooth path; part of
+  that is the near things sliding against the room, so judge an arc's smoothness by eye before smoothing it. Ours:
+  shot_spec's arc, whip pan and orbit wordings name the direction and the end framing; they have not made a clip yet.
 - A frame of the clip before, passed as an @image for the look, carries that clip's inventions on: a ring the model
   put on her hand in the dance clip came back in the push-in made with its frame (C20_DANCE_EN S04a and S04d take 2).
   Look at the frame for such details before it is passed, and name the state in CHARACTERS ('plain bare hands').

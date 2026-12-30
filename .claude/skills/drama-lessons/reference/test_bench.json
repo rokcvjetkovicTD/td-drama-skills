@@ -144,12 +144,12 @@
   },
   {
    "id": "T15",
-   "name": "quarter_arc_confrontation",
+   "name": "slow_arc_two_shot_to_speaker",
    "block": "STORYBOARD",
-   "wording_b": "A slow quarter arc of the camera around two people facing each other at a confrontation, smooth as on a dolly track, the frame perfectly steady.",
-   "measure": "Faces and the room stay intact (no third body, no new furniture), the screen sides hold, no shake?",
-   "needs": "a clip with a confrontation of two people facing each other (editor's yes for the test, 2026-12-14)",
-   "rule_if_b": "Allow a quarter arc for confrontations only.",
+   "wording_b": "From the first frame to the last the camera travels slowly to screen-right in one smooth arc round the table, from the two-shot to a medium close-up of the speaker with the listener as a soft edge of the frame, at one even speed for the whole shot, smooth and steady as on a dolly track.",
+   "measure": "Does the frame travel sideways for the whole row (half to three quarters of a frame width in about 4 s, float_check.py) with the faces and the room intact (no third body, no new furniture), both people on their screen sides and no shake?",
+   "needs": "the first slow arc of an ad: a two-shot over a table with one line of about ten words (the editor allowed the move for new dramas on 2026-12-30; craft.md section 3, Sideways moves)",
+   "rule_if_b": "Our arc wording makes the move: plan slow arcs with shot_spec's arc_left and arc_right as craft.md section 3 says.",
    "status": "open"
   },
   {
