@@ -527,8 +527,12 @@ Rules live in SKILL.md, not here.
   stronger, 8 to 12 kHz -21.7 dB in the middle with no WARN, the strongest s -15.7, PQ 7.92 > 7.85, the floor between the words
   -76 > -72 dB, lag 0, no click. The compressor goes first: the evening tool then holds the s sounds the compressor lifted. With a
   target that was softer only by 2 dB at 9 kHz, 12 lines stayed over -14 dB. It went out as B / E / W (W: the clips' raw sound from
-  the Demucs stems of the raw files, the restoration's mutes laid on the voice stem, each part at the loudness of its B part); the
-  editor's verdict is open.
+  the Demucs stems of the raw files, the restoration's mutes laid on the voice stem, each part at the loudness of its B part), and
+  the editor kept E ('E ostane'). The chain is `voice_clear.py <voices.wav> <phrases.json> <out.wav>` now; plan.json "voice_clear"
+  names the approved layer. The layer the editor heard is the one that is laid: voice_even.py was changed by another session between
+  the listening file and the cut (it now keeps every line's loudness), and the same command gave a layer in which 18 of 215 lines
+  stood more than 1 dB (up to 2.9) apart from the approved one. A layer is built again only when the cut's sound changes, and then
+  the editor is told that the tool moved.
 - The layers of a roughcut.py film: `cut_layers.py <stems> <out>` writes the voices alone (each entry's voice file fitted into the dialogue
   stem), the effects (the clips' own sounds and the rooms) and the phrases with their speakers from the caption rows, and prints the places for
   room_gaps.py; `cut_layers.py --remix <cut> <stems> <old voices> <new voices> <out.mp4> [<new stems>]` makes the film's sound again with
@@ -1268,6 +1272,14 @@ Rules live in SKILL.md, not here.
   neighbours, level each to the same rms, loop them in random order with 60 ms crossfades to about 30 s at -54 dBFS rms,
   then set it as plan.json "sound" bed (C20 L03: sfx/L03_room_from_clips.wav from S20, a review sequence of seven clips
   at 0 percent dead air) [L526]
+- `room_from_clips.py <out.wav> <the place's clip ids> --air` is that recipe for a whole place, over all its clips, with air_bed.py
+  (three poles) after it. C20_OMA_DE rough cut v4 (2026-12-30): ten places from their own clips in place of four ordered beds, at "db"
+  -35 to -44 in the edit list: no entry over the hiss limit (rooms at 1 to 4 kHz median -58 dB to the speech), 0 to 8 percent of a
+  place's pauses empty, rooms and effects 31 to 40 dB under the speech. No bed held a word (a recogniser on each). What the ordered
+  party bed carried, guests behind a wall, is not in a bed made of the quiet quarter seconds: of the party only what the model put
+  into the clips is heard, so say that to the editor. To try room levels without assembling the picture again, the assembler's room
+  loop can be run alone on the dialogue stem (same levels; the loop's phase differs after a split entry); the cut that goes out is
+  assembled by roughcut.py with the final levels.
 - voice_restore.py after a line, in a shot where the person walks off: the restoration read her steps as a phrase, lifted them
   14 dB and gave them a voice-like sound (C20_OMA_DE S47: voice_swap.py printed BACK 6.16-6.85 (-67>-3); in the raw those
   seconds were unvoiced, 29 dB under the line; a recogniser read a whole sentence into the restored version). Every BACK

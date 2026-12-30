@@ -1,5 +1,5 @@
 {
- "next_id": 707,
+ "next_id": 708,
  "lessons": [
   {
    "id": 1,
@@ -18499,6 +18499,25 @@
      "date": "2026-12-30",
      "ad": "C20_DESSERT_EN",
      "text": "C20_DESSERT_EN stage 1, 2026-12-30: line 42 (first morning) comes before line 55 (the name); the Burn pouch is handed over at line 27. Editor's answer: 'Srebrna skodelica'."
+    }
+   ]
+  },
+  {
+   "id": 707,
+   "stage": "voices",
+   "rule": "When the editor asks for clearer, more pronounced voices after the polish and the evening, the gap to a finished film is how dense the speech is and how much it holds at 1.25 to 3 kHz, not the top: lay a gentle compressor on the restored voices layer, then lead the tone to a clearer target that keeps the check's values from 9 kHz up (voice_clear.py), and let the editor hear it beside the current voices and the clips' raw sound.",
+   "why": "The house checks only pull the top down, which alone makes a voice softer; a compressor is safe on a restored voice because it has no codec noise left to lift, and a clear voice with a soft top still passes the check a reviewer's rejections set.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE rough cut v2/v3, 2026-12-30: the polished layer stood level with the reference film at 1 to 4 kHz but its loud vowels 8.9 dB over a line's middle (reference 7.6). Compressor 2.5:1 and a clearer target: 6.4 dB, 1.25 to 5 kHz +1.6 to +2.7 dB, 8 to 12 kHz -21.7 dB with no WARN bright, PQ 7.92 > 7.85. Editor on B / E / W (the clips' raw sound, PQ 7.15): 'E ostane'"
     }
    ]
   }
