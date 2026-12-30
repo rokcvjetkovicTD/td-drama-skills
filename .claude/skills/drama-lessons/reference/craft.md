@@ -307,8 +307,13 @@ Wording in the prompt (one move per shot, written as a timed event):
   even speed and are cut moving (Sideways moves above).
 - Write the camera's move and the person's movement in separate sentences.
 - A row that shows only things (the product, gifts, a room) is never written as held: it comes back as a photo, also with
-  steam in it (the editor: "a static picture instead of an insert", L693). Give it a hand that does something, or a slow
-  push-in or slide; shot_spec.py, preflight.py and repeat_check.py (STILL) name the ones that hold.
+  steam in it (the editor: "a static picture instead of an insert"). Give it a hand that does something, or a slow
+  push-in or slide; shot_spec.py, preflight.py and repeat_check.py (STILL) name the ones that hold. One already in the cut gets a free
+  camera move from its paid still or the clip (still_move.py), which also keeps the small print true. Under the closing voice-over
+  the camera never comes closer: it glides sideways, "every object keeps its size, never closer", and what stands at the side it leaves keeps a hand's
+  width inside the frame (C20_NEIGHBOUR_EN: a push-in there was turned down, the sideways glide approved).
+- Steam that has to be seen gets its own block in the prompt: just poured, two or three ribbons from the whole surface, two cup heights above the
+  rim, always followed by new ones, the low sun from behind through it, a darker blurred background (C20_NEIGHBOUR_EN S38dS, S38eS: first takes, approved).
 - A held row with a person is written as "one held shot, the camera locked off and perfectly still from the first to the last
   frame" (why: models.md 3, L263). Never cut back to a moving setup of the same person after
   a short cutaway inside one line: the return starts at the start size again and reads as a jump back (L263). Check
@@ -572,6 +577,9 @@ lens or director names; video-to-video edits of a reference.
 - Last words running up to about 0.6 s over a silent insert of a hand or the product are an L-cut, not an automatic
   regeneration: show it with the times and the priced options. Product and ingredient inserts the brief asks for while
   a character names them may run 1 to 2 s as voice-over cutaways, the speaker back for the line's last words (R20).
+- The closing product voice-over is directed like the speaker's warmest scene line, said quietly to one friend, never "confident" or "clear" (that came
+  back as "robotic, too much like an advert"), 0.4 to 0.7 s between its sentences; two or three readings go to the editor side by side before one
+  goes into the film (C20_NEIGHBOUR_EN: the quiet, kind reading chosen).
 - Pictures under a narrator block (the voice-over that opens or closes the ad): a shot of a person keeps the lips
   closed for its whole length, measured with face landmarks (lip gap over face height: closed about 0.01 or less,
   speech about 0.06; a gape or a broad smile reaches 0.06 to 0.13 and reads as a reaction). A clip's listening frames
