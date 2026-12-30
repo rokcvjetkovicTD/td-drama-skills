@@ -136,6 +136,10 @@ Rules live in SKILL.md, not here.
   runs in the kit folder, so a path relative to the ad folder is answered 'refs are at most 10 image files that are there'
   (nothing is sent or billed; seen 2026-12-29 on a still, with '.' and with the full ad folder as the project). Write the
   full path after `@file:`, or use the new jobs format, whose refs are made absolute. `estimate` does not catch it.
+- router.py batch in the new jobs format: give the project as its full path, never `.`. With `.` a bare `out` becomes
+  `./images/<name>`, comfy.py resolves it in the kit folder and stops on 'No such file or directory:
+  ./images/<name>.comfy.json.part' before anything is sent (nothing billed; costs.csv gets a failed row without a request
+  id). The same batch with the full ad folder ran at once (C20_MUSEUM_DE, 2026-12-30).
 - HappyWan (wan/happywan): 2 to 45 s, 480p, image references, first and last frame, audio at the same price. What the
   task's comfy.py takes changes: read its usage first (process.md 10) [L277]
 - HappyWan billed 0.050 USD a second at 480P on every job so far (about 10.55 credits a second); Command Center's free
@@ -1361,6 +1365,9 @@ Rules live in SKILL.md, not here.
 - A line too short for that meter ('And?', 'How many?'): `scripts/vowel_check.py "<label>=<file>@<from>-<to>" ...` prints F1/F2 through its vowel, beside the same word from a
   long British line of the same speaker. The American 'And?' started at 540/2740 Hz (like 'ee') and slid down, the British ones stood at 1120/1730 from the first moment; the
   meter had called all of them American. 'How' and 'fast' differ less: a hint. The editor gets a file that plays every line old, then new.
+  It prints F3 too, the surest mark in a line with a word on -r ('there', 'her', 'years', 'under'): an American r pulls F3 under 2000 Hz (a woman about 2200), a British mouth leaves it at 2400
+  or higher. C20_NEIGHBOUR_EN: 'There she is. Sarah!' and 'Ten seconds. Don't move.' read American 0.97 to 1.00, F3 of 'There' stood at 2500 to 2600 and 'Don't move' had the vowels of the same
+  words in another line of the man: British, nothing was recorded again; on the polished voices without the scene's bed the meter itself read them 0.02 and 0.00.
 - A silent track reads as some accent too: a first reading said the whole mirror monologue was American, because the voices file was empty in that scene. The script now stops on silence; for any other
   measure on a layer, print its level at that place first.
 - `scripts/voice_even.py` (under a minute for 9 minutes of film) is the free counterpart of what an outside cleaner did to a rejected final (L401): there 4 to 8 kHz came down by 3.5 dB, 8 to 12 kHz by
@@ -1372,7 +1379,10 @@ Rules live in SKILL.md, not here.
 - The target is a choice: `voice_even.py --tone <film's voices.wav> <phrases.json> <tone.json>` reads the vowel tone of another film (one or two minutes of the ad's own reference through Demucs, its lines
   from ref/transcript.json), `--ref <tone.json>` then leads our voices there instead of to the house reference. In C20_NEIGHBOUR_EN the two pull in opposite directions: against the house film our voices
   were too bright on top, against the ad's own reference they had 3 to 5 dB too much at 200 to 500 Hz (boxy) and 5 to 6 dB too little at 2 to 3 kHz (not clear). So the editor gets three versions of the
-  same passages in one file: now, softer (house), clearer (own reference), every passage at one loudness (R45).
+  same passages in one file: now, softer (house), clearer (own reference), every passage at one loudness (R45). The editor took the clearer one ('Različica C', 2026-12-30): propose the ad's own
+  reference first, the house film when the ad has none.
+- After it read every line's level against the old layer: the first version gave back at most 2 dB of what the equaliser took, and 21 of 142 lines had come out up to 2.3 dB quieter in the film. Now each
+  line keeps its loudness within 0.3 dB, only lines far under their speaker's usual level come up (at most 3 dB).
 - What goes in: phrases.json from the caption rows, the rows of one speaker that follow within 0.3 s joined into one line, a border between two speakers in the quietest moment between them (rows 0.02 s
   apart made the gain jump inside a word: a click). A scene that lies whole in the voices layer (its bed, steps, beeps) is taken apart first, voices alone into the script, the rest added back after it;
   a line spoken through a phone filter in the effects layer stays out. The script holds peaks at the layer's own ceiling and never lifts a line over it.
@@ -1613,7 +1623,10 @@ The order that worked for a 9 minute film of 228 shots (C20_GIFTTAG_EN, 2026-12-
   answers 502 (C20_DUBAI_DE, 2026-12-24)
 - The ad folder in a cloud session: `~/Documents/Oglasi` as a link to `<repo>/Oglasi` (git ignores it) keeps the team's
   path and lets the editor open every file in the app; it survived a restart of the machine two days later
-  (C20_DUBAI_DE, 2026-12-22 to 24)
+  (C20_DUBAI_DE, 2026-12-22 to 24). Make the link before the first router.py call of the session: `router.py settings`
+  creates `~/Documents/Oglasi` as a real folder, a later `ln -s` behind `[ -e ... ] ||` is then skipped without a word, and
+  the app cannot open a file of the ad. When it happened: stop nothing that runs, move the folder's content into
+  `<repo>/Oglasi`, remove the empty folder and link it; the old full paths keep working (C20_MUSEUM_DE, 2026-12-30).
 
 ## Captions against the words heard: caps_check.py, caps_patch.py, caps_reburn.py
 - caps_check.py (from the ad folder, after roughcut.py): finds every burned caption in the pixels of each clip (finished

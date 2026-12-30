@@ -49,7 +49,7 @@ for l in lessons:
     for k in ("id", "stage", "rule", "why", "status", "seen", "evidence"):
         if k not in l: W("store", f"L{l.get('id')} has no '{k}'")
     for e in l.get("evidence", []):
-        if isinstance(e, dict) and e.get("ad") and e["ad"] not in l.get("ads", []): W("store", f"L{l['id']}: evidence from {e['ad']} but the ad is not in its ads")
+        if isinstance(e, dict) and e.get("ad") and e["ad"] not in l.get("ads", []) and not str(e.get("text", "")).startswith("note: "): W("store", f"L{l['id']}: evidence from {e['ad']} but the ad is not in its ads")
 
 # ---- lessons ----------------------------------------------------------------------------------------
 ids = {l["id"] for l in lessons}

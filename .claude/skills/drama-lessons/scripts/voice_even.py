@@ -19,7 +19,8 @@ speaker's usual level comes up by at most 3 dB. It is an equaliser: no compresso
 voice_polish.py is the same idea one step earlier, clip by clip with one fixed curve (it also cuts the lows); this one works on the finished cut and evens the lines out against each other. Never both, unless this script alone leaves its WARN: voices that start
 brighter than about -16.5 dB in the middle need the polish on the clips first (C20_OMA_DE: alone -20.8 with 17 lines over -14, after the polish -22.4 with none; tools.md).
 Which film is the target is a choice, so measure the ad's own reference first (--tone): C20_NEIGHBOUR_EN's has 5 to 6 dB more at 2 to 4 kHz on the vowels and 3 to 5 dB less at 200 to 500 Hz than the
-house reference, and our voices, 'too bright' against the house one, are boxy and set back against it. Towards the house one a voice gets softer, towards that one clearer and closer.
+house reference, and our voices, 'too bright' against the house one, are boxy and set back against it. Towards the house one a voice gets softer, towards that one clearer and closer: the editor took
+that one (2026-12-30, from a file with the same passages now / softer / clearer), so the ad's own reference is what we propose first.
 It changes a voice the editor may have approved: it is said, and the editor hears the same places before and after in one file (R45). A faint or rough voice is not its case."""
 import json, os, subprocess, sys
 import numpy as np, soundfile as sf
@@ -82,7 +83,7 @@ def even(X, P):
     for i, v in enumerate(red): s = v if v < s else s + (v - s) * .12; rel[i] = s                    # closes at once, opens over about 25 ms
     sh = np.clip(np.log2(np.maximum(f, 1) / 4500) / np.log2(8000 / 4500), 0, 1); O = np.stack([ola(Y[:, c], n, h, lambda Z: Z * 10 ** (rel[:len(Z), None] * sh[None] / 20)) for c in range(X.shape[1])], 1); mo = O.mean(1)
     kw = lambda x: sosfilt(butter(2, [180, 3500], "band", fs=SR, output="sos"), x); A, B = kw(m), kw(mo); at = lambda a, b: slice(int(a * SR), int(b * SR))                     # loudness of the vowels: a breath in a line fooled it by 5 dB
-    keep = [float(np.clip(10 * np.log10((A[at(a, b)] ** 2).mean() / ((B[at(a, b)] ** 2).mean() + 1e-15)), -2, 2)) for a, b, _ in P]; top = [10 * np.log10(np.mean(np.sort(A[at(a, b)] ** 2)[-int(.4 * (b - a) * SR):]) + 1e-12) for a, b, _ in P]
+    keep = [float(np.clip(10 * np.log10((A[at(a, b)] ** 2).mean() / ((B[at(a, b)] ** 2).mean() + 1e-15)), -5, 5)) for a, b, _ in P]; top = [10 * np.log10(np.mean(np.sort(A[at(a, b)] ** 2)[-int(.4 * (b - a) * SR):]) + 1e-12) for a, b, _ in P]
     usual = {w: np.median([v for v, p in zip(top, P) if p[2] == w]) for w in who}; up = [float(np.clip(.6 * (usual[p[2]] - 1 - v), 0, 3)) for v, p in zip(top, P)]
     peak = float(np.abs(X).max()); up = [min(u, max(0., 20 * np.log10(peak / (np.abs(O[at(a, b)]).max() * 10 ** (k / 20) + 1e-9)))) for u, k, (a, b, _) in zip(up, keep, P)]     # never lifted over the layer's own ceiling: a shout in a mostly silent row read as a quiet line (+3 dB)
     g = [x + y for x, y in zip(keep, up)]
