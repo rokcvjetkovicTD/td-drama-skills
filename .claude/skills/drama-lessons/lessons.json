@@ -1,5 +1,5 @@
 {
- "next_id": 712,
+ "next_id": 713,
  "lessons": [
   {
    "id": 1,
@@ -18561,7 +18561,7 @@
    "stage": "characters",
    "rule": "Measure an after sheet's most neutral portrait against the before face before anything is made from it (same_face.py). When it reads like another woman (about 7 percent or more), remake it once: name the before face's own features in place of the generic beauty ones (her own lips, her own straight brows, her own eyes; never full plush lips, arched brows, large eyes) and pass one identity picture with two views of her side by side, the front and a three-quarter portrait, so the price stays the same. Then look at every small portrait: the before face comes back in a whole row, which is replaced by a copy of the row above (free, R13).",
    "why": "An after that is a different woman breaks the reveal for the viewer, and every later look and clip is made from that sheet, so a late change means making them all again.",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 1,
    "ads": [
     "C20_DESSERT_EN"
@@ -18572,6 +18572,11 @@
      "date": "2026-12-30",
      "ad": "C20_DESSERT_EN",
      "text": "C20_DESSERT_EN 2026-12-30: take 1 (the benchmark wording unchanged) 8.6 percent on a neutral portrait, take 2 with the features named and a two-view identity picture 4.9 percent for 0.051 USD; all five portraits of its bottom row came back as the before face and were replaced by the middle row. The week-four edit of it kept the face."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "",
+     "text": "editor: novi potem je TOP (editor on take 2 of the after sheet, C20_DESSERT_EN, 2026-12-30)"
     }
    ]
   },
@@ -18596,6 +18601,25 @@
   },
   {
    "id": 711,
+   "stage": "voices",
+   "rule": "When the editor asks for clearer, more pronounced voices after the polish and the evening, the gap to a finished film is how dense the speech is and how much it holds at 1.25 to 3 kHz, not the top: lay a gentle compressor on the restored voices layer, then lead the tone to a clearer target that keeps the check's values from 9 kHz up (voice_clear.py), and let the editor hear it beside the current voices and the clips' raw sound.",
+   "why": "The house checks only pull the top down, which alone makes a voice softer; a compressor is safe on a restored voice because it has no codec noise left to lift, and a clear voice with a soft top still passes the check a reviewer's rejections set.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE rough cut v2/v3, 2026-12-30: the polished layer stood level with the reference film at 1 to 4 kHz but its loud vowels 8.9 dB over a line's middle (reference 7.6). Compressor 2.5:1 and a clearer target: 6.4 dB, 1.25 to 5 kHz +1.6 to +2.7 dB, 8 to 12 kHz -21.7 dB with no WARN bright, PQ 7.92 > 7.85. Editor on B / E / W (the clips' raw sound, PQ 7.15): 'E ostane'"
+    }
+   ]
+  },
+  {
+   "id": 712,
    "stage": "voices",
    "rule": "After a recast in an ad made with takes, put the dropped voice's own recordings into takes/dropped/ the same hour, cut every line of that speaker again (phone lines and voice-over too), and run voice_source.py after each later re-cut or restore of a line and before every final: both series say the same words, so no transcript, caption, level or quality check sees a dropped voice.",
    "why": "The old series keeps the plain name (takes/<scene>_iso.mp3), and that is the file one reaches for when a line is cut again days later.",

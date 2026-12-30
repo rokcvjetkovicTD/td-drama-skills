@@ -200,6 +200,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/repeat_check.py` | Before a final goes out: does the cut show the same footage twice, a frozen picture or black? (CC rejection of C20 |
 | `scripts/review_seq.py` | A review sequence of finished clips in exact sync, with each clip's own sound and one continuous room bed. |
 | `scripts/ring_out.py` | Paint a small ring out of a hand in a held shot, without a new generation: in every frame the ring is found afresh near |
+| `scripts/room_from_clips.py` | A steady room bed for a place from the sound HappyWan made in that place's own clips (R45, O26: a place's bed is built from the |
 | `scripts/room_gaps.py` | Is every place of the finished cut alive between the words? Per place, on the layers of the mix, for a listener on a phone. |
 | `scripts/roughcut.py` | Rough cut for the editor's review, in one step (run from the ad folder): |
 | `scripts/said_twice.py` | Does a voice say a word twice? HappyWan sometimes does ('belong-belongs', 'Leiter-leiter', 'Du ... Du bist'), and no word check |
@@ -238,6 +239,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/vo_block.py` | Builds a narrator block (voice-over over silent pictures) as clips/VO.mp4. Run from the ad folder: python3 vo_block.py tmp/vo_edl.json |
 | `scripts/voice_balance.py` | voice_balance.py <wav> <name:start:end> ...: each span's tone balance on its VOWEL frames, relative to 0.5-1 kHz (dB). |
 | `scripts/voice_check.py` | Voice check: does each speaker in a finished clip still sound like their cast voice? |
+| `scripts/voice_clear.py` | Clearer, more forward voices on the voices layer of a finished cut, for an editor who asks for it after the polish and the evening |
 | `scripts/voice_continuity.py` | Is each character's voice the same from clip to clip? voice_check.py compares a clip with its own scene audio, so it |
 | `scripts/voice_even.py` | One tone for a speaker from line to line and no sharp s sounds: the last look at the voices layer of a finished cut (after voice_restore.py, before the mix). |
 | `scripts/voice_iso.py` | The clean voice of a generated clip: ElevenLabs voice isolation of the clip's own sound, put back in sync. |
