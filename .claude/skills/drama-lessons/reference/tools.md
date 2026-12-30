@@ -537,6 +537,17 @@ Rules live in SKILL.md, not here.
   the listening file and the cut (it now keeps every line's loudness), and the same command gave a layer in which 18 of 215 lines
   stood more than 1 dB (up to 2.9) apart from the approved one. A layer is built again only when the cut's sound changes, and then
   the editor is told that the tool moved.
+- Single clips on the chain "raw" in an ad whose plan says "restore" (C20_OMA_DE 2026-12-30: three native takes replaced clips made
+  after takes; the editor on both ways of each: 'wanov zvok zmaga v obeh primerih'). finish_wan.sh reads the chain from plan.json for
+  the whole ad, so the plan's chain is switched for those runs and put back in the same script (a trap), and plan.json
+  "voice_chain_exceptions" names the clips. subs_tv.py times a row's start on the level of the clip's sound: with the room of a raw
+  clip under the words it began rows at 0.00 s, 2.6 s before the line, and stretched the last one over a 4 s pause. Until it reads the
+  words for a raw clip: set the rows in tmp/<clip>_tv.ass from tmp/words/<clip>.json (first word -0.05 s, last word +0.25 s; a word
+  after a pause is stretched backwards by the recogniser: take its start from the level) and `subs_tv.py <clip> --burn`.
+  In the cut such an entry has no voice apart from its sound: the approved voices layer of the cut before is carried over entry by
+  entry (same file, in and out: its stretch at the new film time) and a new entry takes the cut's own dialogue stem, so
+  `cut_layers.py --remix` leaves the raw clips as they are. Read the room at their joins (film sound 0.3 s before and after each):
+  here the raw clip's room stood 13 dB over the next old shot's, said to the editor with its film time before anything is laid.
 - The layers of a roughcut.py film: `cut_layers.py <stems> <out>` writes the voices alone (each entry's voice file fitted into the dialogue
   stem), the effects (the clips' own sounds and the rooms) and the phrases with their speakers from the caption rows, and prints the places for
   room_gaps.py; `cut_layers.py --remix <cut> <stems> <old voices> <new voices> <out.mp4> [<new stems>]` makes the film's sound again with
