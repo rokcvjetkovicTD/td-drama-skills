@@ -18284,9 +18284,10 @@
    "rule": "A task's house text for hooks (td_task 'hooks': a camera that keeps moving, quick zooms on the face) does not replace the steady frame of the start text and R44 in a drama. Ask it once at stage 1 with the reference opening's measured pace beside the question (shots, median length, how many are locked off) and recommend steady intros: short shots, people moving, one move at the strongest hit.",
    "why": "The house text is written for the editors' voice-over videos; followed literally it puts a push or a zoom into every intro shot, which the start text's lessons took out of earlier dramas, and an unasked choice is paid for in three intros.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_JACKET_EN"
+    "C20_JACKET_EN",
+    "C20_MUSEUM_DE"
    ],
    "created": "2026-12-30",
    "evidence": [
@@ -18294,6 +18295,11 @@
      "date": "2026-12-30",
      "ad": "C20_JACKET_EN",
      "text": "C20_JACKET_EN (UK-4.5 S1), stage 1, 2026-12-30: the question named both ways with the reference's numbers (9 shots in 14.4 s, median 1.7 s, 6 locked off); the editor confirmed the recommended steady option together with the first price ('Potrdi liste likov')."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE stage 1: asked with the reference's numbers (opening of two locked shots, 43 of 48 shots locked, median 1.52 s); the editor chose 'Mirna kot referenca'"
     }
    ]
   }
