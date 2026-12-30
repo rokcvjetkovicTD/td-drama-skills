@@ -35,8 +35,10 @@ def main():
     D = json.load(open(dp))["lines"]; base = os.path.dirname(dp); L = json.load(open("lines.json"))
     label = {v["name"]: v.get("label", "") for v in L.values()}
     if not os.path.exists(f"scenes/{cid}.mp3"):
-        a1 = next((f for f in (f"tmp/dlg/{cid}_audio1.wav", f"tmp/dlg/{cid}_audio.wav") if os.path.exists(f)), None) or sys.exit(f"no Audio 1 for {cid}")
-        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", a1, "-c:a", "libmp3lame", "-b:a", "192k", f"scenes/{cid}.mp3"], check=True)
+        a1 = next((f for f in (f"tmp/dlg/{cid}_audio1.wav", f"tmp/dlg/{cid}_audio.wav") if os.path.exists(f)), None)
+        # an ad whose speech comes from the prompt has no Audio 1 and no takes (R14, R16 since 2026-12-28): the plan's parts need no "file" then
+        if a1: subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", a1, "-c:a", "libmp3lame", "-b:a", "192k", f"scenes/{cid}.mp3"], check=True)
+        elif any(x.get("file") for x in D): sys.exit(f"no Audio 1 for {cid}")
     def add(d):
         n = 901
         while any(str(k) in d for k in range(n, n + len(D))): n += 10
@@ -49,6 +51,7 @@ def main():
     n0 = change("lines.json", add); nums = list(range(n0, n0 + len(D))); takes = []; old = {}; run = None
     try:
         for n, x in zip(nums, D):
+            if not x.get("file"): continue
             f = next((q for q in (x["file"], os.path.join("tmp", x["file"]), os.path.join(base, os.path.basename(x["file"]))) if os.path.exists(q)), None)
             if not f: sys.exit(f"take not found: {x['file']}")
             t = f"takes/lines/{n:03d}_{x['speaker']}.wav"; shutil.copy(f, t); takes.append(t)
