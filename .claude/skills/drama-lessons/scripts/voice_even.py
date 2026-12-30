@@ -6,7 +6,9 @@
                                                                             --knee: from which level to the vowels an s is held (-16 leaves more s, -19 less)
     python3 voice_even.py --tone <film's voices.wav> <phrases.json> <tone.json>     the tone of another film's speakers (the ad's own reference: a minute or two of it through Demucs,
                                                                             its lines from ref/transcript.json); then  --ref <tone.json>  leads our speakers towards that film
-phrases.json: [[from s, to s, "Sarah"], ...], a line or a breath group each (the captions' times with the speaker of lines.json).
+phrases.json: [[from s, to s, "Sarah"], ...], a line or a breath group each (the captions' times with the speaker of lines.json), every line of the film: the voice-over and a scene with captions of
+its own too. WARN outside = voices no row covers: they get the curve of the nearest row (C20_NEIGHBOUR_EN: the list had come from the caption rows of the clips and ended at 8:15.5, so the last line and the
+whole voice-over, 22 s, were not evened out, and the editor was told the polish covers the whole film).
 
 Why: the lines of one speaker come from many clips, each restored on its own, so her voice changes its tone from cut to cut, and the restored voice is far brighter
 on top than a mixed drama. Two finals of this editor were sent back for "weak" voices with every clip at PQ 7 to 8 (C20_NAN_EN, C20_GIFTTAG_EN): that meter hears only up to 8 kHz.
@@ -54,6 +56,18 @@ def measure(m, P):
     al = np.array([r[2:] for r in R]); hot = [r for r in R if r[2] > -14]; print(f"  all         {len(R):4d} lines  8-12 kHz {np.median(al[:, 0]):6.1f} dB (finished reference drama -26.3)       strongest s {np.median(al[:, 1]):6.1f} dB (reference -17.9)")
     if len(hot) > .03 * len(R) or np.median(al[:, 0]) > -19: print(f"WARN bright: {len(hot)} of {len(R)} lines stand over -14 dB at 8 to 12 kHz, like the voices a reviewer sent back: " + ", ".join(f"{T(r[0])} {r[1]}" for r in sorted(hot, key=lambda r: -r[2])[:12]) + (" ..." if len(hot) > 12 else ""))
     return al
+
+
+def outside(m, P):                                                                                   # voices no row covers
+    n = SR // 20; e = 10 * np.log10((m[:len(m) // n * n].reshape(-1, n).astype(np.float64) ** 2).mean(1) + 1e-14); on = e > np.percentile(e, 97) - 26; t = (np.arange(len(e)) + .5) / 20
+    for a, b, _ in P: on &= (t < a - .3) | (t > b + .3)
+    R = []
+    for k in np.nonzero(on)[0]:
+        if R and k - R[-1][1] <= 16: R[-1][1] = k; R[-1][2] += 1
+        else: R.append([k, k, 1])
+    R = [(a / 20, (b + 1) / 20, c / 20) for a, b, c in R if c >= 8]
+    if R: print(f"WARN outside: {sum(r[2] for r in R):.0f} s of voice in no row of phrases.json: " + ", ".join(f"{T(a)} to {T(b)}" for a, b, _ in R[:10]) + (" ..." if len(R) > 10 else "") + "  (a line or the voice-over: add its rows; a laugh, a sob: nothing to do)")
+    return R
 
 
 def ola(x, n, h, gain):                                                                              # x: one channel; gain(frame spectra) -> spectra; root-Hann windows, a quarter hop
@@ -115,7 +129,7 @@ def main():
     if P != sorted(P, key=lambda p: p[0]) or any(b <= a for a, b, _ in P): sys.exit("phrases.json: in the order of the film, every line with its end after its start")
     dead = [T(a) for a, b, _ in P if np.abs(X[int(a * SR):int(b * SR)]).max() < 10 ** (-45 / 20)]
     if dead: sys.exit(f"no voice at {', '.join(dead[:8])}: the wrong layer, or the times are not the film's")
-    print("now:"); measure(X.mean(1), P)
+    print("now:"); measure(X.mean(1), P); outside(X.mean(1), P)
     if out: Y = hold(*even(X, P), out); print("after:"); measure(Y.mean(1), P)
 
 
