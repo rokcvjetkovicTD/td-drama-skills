@@ -1529,6 +1529,8 @@ The order that worked for a 9 minute film of 228 shots (C20_GIFTTAG_EN, 2026-12-
     for a 1080x1920 picture). A caption, a label or the music can then be changed long after the container is gone.
   - The stems of the parts rarely carry the final levels. `scripts/examples/recipe_layers_example.py` measures them against the
     mix and gives the rest to the music, so the three layers add up to the mix exactly.
+    Voices and effects that went through one gain and one limiter do not add up by themselves (C20_NEIGHBOUR_EN: 11 dB under the film): run that limiter again on their sum, read its gain curve (output
+    divided by input, at the limiter's own delay: one sample there) and lay it on both layers: -119 dB. Measure the sum before the hand-in, after every late change of a voice.
   - Drive shows Command Center's own file name (UK_Final_video_I1_...); the film waits in the app for the editor's approval, tell
     them so in the closing message.
   - A corrected film after a rejection goes the whole way again (video 19, 2026-12-30): it gets a new number, and the shot list,
