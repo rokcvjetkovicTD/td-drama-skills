@@ -1228,6 +1228,24 @@ Rules live in SKILL.md, not here.
 - Since 2026-12-30 a place's bed and its foley come from the clips' own sound (the Demucs no_vocals recipes below); an
   el_sfx.py sound is ordered only when the editor has agreed to ElevenLabs for that item (L701). The el_sfx.py notes
   below hold for those cases and for the beds older ads already have.
+- `bed_from_clips.py <out.wav> <clip_id or sound file> ...` builds that bed in one step (free, a few seconds): the quarter
+  seconds of each clip's no_vocals stem that hold no event and no word, set to one level, shuffled into a loop of 30 s and
+  passed through air_bed.py's low-pass, because the steady sound of a HappyWan clip is the place's air and the model's hiss
+  together. It prints the "under" to start with; finish_wan.sh's hiss line on the first review copy decides. C20_JACKET_EN
+  S01 (2026-12-30, an airport hall, 13 s with one short line): 10 pieces, 2.5 s of material; the untreated loop at 22 under
+  read -37 dB at 1 to 4 kHz beside the speech (WARN hiss bed), the low-passed one at 30 under -54. A bed from one clip is
+  thin: build it again with every new clip of the place. Its far voices are not in it: Demucs puts a murmur into the voice
+  stem and the restoration drops it, which keeps the voice clean (L665); the life of the place comes from the own sounds.
+- own_sound.py on a clip with one short line in a long silence: the raw voice stem also holds what is no word (the murmur
+  of the place, breaths), all of it passes the loudness gate and the stem reads lower than its words, so the own sound was
+  laid too loud (C20_JACKET_EN S01: the stem -28.6 LUFS but -24.5 dBFS in the words; +13.1 dB instead of +9.4, a suitcase
+  rolling past 11 dB under her line instead of 15). Since 2026-12-30 the script reads the gain in the words alone when the
+  two figures lie more than 3 dB apart, and says so in a line with "levelled on the words".
+- LOST and WARN pressed in such a clip (voice_restore.py, breaths.py; C20_JACKET_EN S01: nine stretches): seven were the
+  hall's far voices, steady at -38 to -42 dBFS in the voice stem with no movement of her mouth; two were hers, a small gasp
+  and a sigh, and the restored voice still carried both. Before a --keep or --raw read the stretch in
+  tmp/iso/<clip>_restored.wav and on mouth_sheet.py: a sound that stands there 9 to 15 dB under the line with her mouth
+  open is not lost. A --keep on top lays it twice: at @0 it came out 5 dB under the line, where the raw clip has it 12 under.
 - Describe a room tone by what is heard at a normal level, never by how quiet it is: 'very quiet, a faint distant
   murmur ... calm steady ambience' came back at -67.6 LUFS, under the level that can be laid (22 s, 880 credits by the
   price list, C20_OMA_DE hallway, 2026-12-24). Measure every new bed with ebur128 before it goes into plan.json "sound"

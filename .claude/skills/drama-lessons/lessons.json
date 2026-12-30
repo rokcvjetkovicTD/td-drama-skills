@@ -1,5 +1,5 @@
 {
- "next_id": 706,
+ "next_id": 707,
  "lessons": [
   {
    "id": 1,
@@ -18437,6 +18437,11 @@
      "date": "2026-12-30",
      "ad": "C20_JACKET_EN",
      "text": "C20_JACKET_EN start still L01 B, 2026-12-30: the sheet's views were right, the three-quarter start still (sheet, plate, roses and cup as references; prompt 'her soft, heavy stomach ... sits in the middle of the frame') came back as a taut dome from under the bust; one edit with that wording (0.043 USD) gave a low soft roll with a fold, everything else unchanged."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_JACKET_EN",
+     "text": "note: C20_JACKET_EN S01 pilot, 2026-12-30: the fixed start still (a soft low roll) held only for the first frames; by 1.2 s HappyWan had redrawn the stomach as a round dome in every wide frame of both wide shots (13 s, the sheet and the still as references, CHARACTERS saying 'soft and wide and sits low, exactly as in @image2'). The still alone does not carry the shape through a clip."
     }
    ]
   },
@@ -18456,6 +18461,25 @@
      "date": "2026-12-30",
      "ad": "C20_JACKET_EN",
      "text": "C20_JACKET_EN start still L01 B, 2026-12-30: plate with the arrivals barrier as the second image and 'the top rail of the barrier crosses the frame in front of her' gave two barriers, one behind her at elbow height; the edit 'the steel rail that runs behind her ... is gone; the barrier in front of her ... is the only rail in the picture' removed it on the first try."
+    }
+   ]
+  },
+  {
+   "id": 706,
+   "stage": "prompts",
+   "rule": "On HappyWan a sound asked for in the background line can bring its source into the picture: before the price, read the DIALOGUE background of every clip for sounds made by people or things that are not in the shot (steps, suitcase wheels, voices, traffic) and either say where the source is ('behind the camera, never in the frame') or leave the sound to another clip of the place.",
+   "why": "A stranger who crosses a close shot or walks behind the lead in her last frame costs the shot or a regeneration, and a negative prompt did not stop it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_JACKET_EN",
+     "text": "C20_JACKET_EN S01 pilot, 2026-12-30: the background asked for 'a soft murmur of a few distant voices, suitcase wheels rolling on stone far away'; every row said Sarah alone and the negative prompt held 'a man in the frame, a second person in the foreground'. The clip came with a dark-haired man crossing the close shot's foreground at 6.2 to 6.9 s and two passers-by pulling suitcases behind her at 11 to 12.5 s. One clip, the cause is a reading, not proven."
     }
    ]
   }
