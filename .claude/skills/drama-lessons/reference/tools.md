@@ -136,6 +136,10 @@ Rules live in SKILL.md, not here.
   runs in the kit folder, so a path relative to the ad folder is answered 'refs are at most 10 image files that are there'
   (nothing is sent or billed; seen 2026-12-29 on a still, with '.' and with the full ad folder as the project). Write the
   full path after `@file:`, or use the new jobs format, whose refs are made absolute. `estimate` does not catch it.
+- router.py batch in the new jobs format: give the project as its full path, never `.`. With `.` a bare `out` becomes
+  `./images/<name>`, comfy.py resolves it in the kit folder and stops on 'No such file or directory:
+  ./images/<name>.comfy.json.part' before anything is sent (nothing billed; costs.csv gets a failed row without a request
+  id). The same batch with the full ad folder ran at once (C20_MUSEUM_DE, 2026-12-30).
 - HappyWan (wan/happywan): 2 to 45 s, 480p, image references, first and last frame, audio at the same price. What the
   task's comfy.py takes changes: read its usage first (process.md 10) [L277]
 - HappyWan billed 0.050 USD a second at 480P on every job so far (about 10.55 credits a second); Command Center's free
@@ -513,6 +517,18 @@ Rules live in SKILL.md, not here.
   above 5 kHz (and holds 7 dB more at 90 Hz). Led towards it (`--ref`), 9 of 215 lines stayed over -14 dB; led towards the house reference
   none did, so the house one was taken. A layer evened with the script as it stood on 2026-12-29 is evened again: that version could lift a
   row over the layer's own ceiling (its peak came out 2.4 dB higher, and the film's last gain 1.2 dB) and jump its gain inside a word.
+- 'Clearer and more pronounced' after the polish and the evening (C20_OMA_DE, the editor on hearing B against the evened D,
+  2026-12-30): beside the reference film's voices the polished layer was not duller (1 to 4 kHz level with it, 2 to 5 kHz against
+  0.3 to 1 kHz 2.4 dB over) but looser: the loud vowels stood 8.9 dB over a line's middle (reference 7.6), and the film was 1.9 LU
+  quieter than the reference film (-16.3 against -14.4 LUFS; -16 is the team's mark). A clearer layer for the ear, built on the
+  polished one: a 2.5:1 compressor whose threshold lies 5 dB under the loud vowels (attack 8 ms, release 140 ms, the speech band's
+  loudness kept, the layer's ceiling held; 8.9 > 6.4 dB), then `voice_even.py --ref <tone.json>` with a hand-made target that asks for
+  less at 130 to 320 Hz and more at 1.25 to 3 kHz and keeps the house values from 9 kHz up: 1.25 to 5 kHz came out 1.6 to 2.7 dB
+  stronger, 8 to 12 kHz -21.7 dB in the middle with no WARN, the strongest s -15.7, PQ 7.92 > 7.85, the floor between the words
+  -76 > -72 dB, lag 0, no click. The compressor goes first: the evening tool then holds the s sounds the compressor lifted. With a
+  target that was softer only by 2 dB at 9 kHz, 12 lines stayed over -14 dB. It went out as B / E / W (W: the clips' raw sound from
+  the Demucs stems of the raw files, the restoration's mutes laid on the voice stem, each part at the loudness of its B part); the
+  editor's verdict is open.
 - The layers of a roughcut.py film: `cut_layers.py <stems> <out>` writes the voices alone (each entry's voice file fitted into the dialogue
   stem), the effects (the clips' own sounds and the rooms) and the phrases with their speakers from the caption rows, and prints the places for
   room_gaps.py; `cut_layers.py --remix <cut> <stems> <old voices> <new voices> <out.mp4> [<new stems>]` makes the film's sound again with
@@ -612,6 +628,13 @@ Rules live in SKILL.md, not here.
   parallax, which a lock cannot take out) and for a close shot it cannot read (people fill the frame: draw a box for
   shake_check.py or judge by eye). On C20_DANCE_EN it read 15.2, 9.1 and 29.7 px on S04a, S04b and S06c where the
   regions drawn by hand gave 13.9, 9.0 and 28.6, and it found the unasked 133 px arc at the start of S05.
+- A job sent with TD_TASK=free (for no video) from a cloud session cannot fetch its result the way a task's job does:
+  cc_comfy.py's detour through Command Center needs the token of the task's house script, and free has no house
+  script (the kit address answers 'No task free of yours'). The clip is made and paid, the run stops at the download
+  with the proxy's 403 on the provider's storage host, and the second job of the batch is not sent. The host has to be
+  allowed in the cloud environment: say so at the price of a free job, propose the exact host the proxy names when
+  the first download stops (the editor allowed HappyWan's on 2026-12-30), then run the same batch again; the request
+  is kept and nothing is paid twice (test T15: A fetched 9 minutes after it was made, B sent then).
 - `scripts/move_profile.py <clip or film> [<from s> <to s>]` prints how one shot's move runs: the speed of the room round the
   people in frame widths a second for every quarter second, the whole travel, and whether it moves in the first and the
   last quarter second. It is the figure craft.md 3 (Sideways moves) plans by: a slow arc 0.1 to 0.25 for its whole row,
@@ -1612,7 +1635,10 @@ The order that worked for a 9 minute film of 228 shots (C20_GIFTTAG_EN, 2026-12-
   answers 502 (C20_DUBAI_DE, 2026-12-24)
 - The ad folder in a cloud session: `~/Documents/Oglasi` as a link to `<repo>/Oglasi` (git ignores it) keeps the team's
   path and lets the editor open every file in the app; it survived a restart of the machine two days later
-  (C20_DUBAI_DE, 2026-12-22 to 24)
+  (C20_DUBAI_DE, 2026-12-22 to 24). Make the link before the first router.py call of the session: `router.py settings`
+  creates `~/Documents/Oglasi` as a real folder, a later `ln -s` behind `[ -e ... ] ||` is then skipped without a word, and
+  the app cannot open a file of the ad. When it happened: stop nothing that runs, move the folder's content into
+  `<repo>/Oglasi`, remove the empty folder and link it; the old full paths keep working (C20_MUSEUM_DE, 2026-12-30).
 
 ## Captions against the words heard: caps_check.py, caps_patch.py, caps_reburn.py
 - caps_check.py (from the ad folder, after roughcut.py): finds every burned caption in the pixels of each clip (finished

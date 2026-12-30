@@ -264,6 +264,9 @@ def main():
     except (OSError, ValueError): jb = None
     if jb is not None and not (jb.get("job") and jb.get("answered")):
         print("WARN brief  plan.json \"job_brief\" " + ("has no answer yet" if jb.get("job") else "is missing") + ": brief the editor on what is under way before this generation and write the answer (R51, process.md 10, The job brief)")
+    if not os.environ.get("TD_KEY") and not cc_file_token(project):     # a cloud session (the proxy adds the key) without a house script beside the batch: TD_TASK=free, or a task whose kit was never downloaded here
+        print("WARN fetch  a cloud session without the task's house script in this folder: the result is fetched straight from the provider's storage host, which the cloud environment must allow "
+              "(a free job has no house script at all). Say so with the price; if the download stops with the proxy's 403, the clip is made and paid: get the host allowed and run the same batch again (tools.md, cc_comfy.py)")
     so_far = spent(project); budget = json.load(open("project.json")).get("budget_per_project_usd", 50)
     print(f"Total: ${total_lo:.3f}-${total_hi:.3f} (at the 211 credits to the dollar of December 2026: {total_lo * 211:.2f}-{total_hi * 211:.2f} credits)\nProject so far: ${so_far:.2f} of ${budget}")
     if cmd == "estimate":
