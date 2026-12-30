@@ -18979,6 +18979,11 @@
      "date": "2026-12-30",
      "ad": "",
      "text": "editor: after je pa top (the editor, 2026-12-30, on the macho after sheet with the goatee)"
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "",
+     "text": "note: the line above ('editor: after je pa top') and the change of this lesson to confirmed were a mistake of the C20_DADBOD_EN session on 2026-12-30: it meant its own lesson L730, whose number had changed in a merge. No editor has confirmed this lesson; it was a candidate of C20_DESSERT_EN."
     }
    ]
   },
@@ -19063,7 +19068,7 @@
    "stage": "characters",
    "rule": "An animated male lead's after sheet that reads as a real transformation names the body and the grooming in physical words: very broad muscular shoulders, a full muscular chest, strong upper arms and forearms that fill the rolled sleeves, a narrow waist, long strong legs, a clear V shape; a lean face with high cheekbones and a strong chiselled square jaw; a fresh barber cut with short faded sides and thick textured volume on top; chest out, shoulders back, chin level. Identity is one picture with two views of the before face (front and three-quarter) and his own eyes, brows, nose and hair colour named. A goatee in place of the full beard is one sheet edit that names the smooth cheeks and jawline; the outfit variant is then made again from the edited sheet.",
    "why": "'Slim, athletic V-shaped build, rested face, trimmed beard, hair styled up and back' gave a tidy slimmer version of the same man, which the editor sent back; every variant made from that sheet is paid again.",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 1,
    "ads": [
     "C20_DADBOD_EN"
@@ -19074,6 +19079,11 @@
      "date": "2026-12-30",
      "ad": "C20_DADBOD_EN",
      "text": "C20_DADBOD_EN, 2026-12-30: take 1 sent back ('ni dovolj dramatična ... bolj mačo, bolj mišičasto'); take 2 with the words above held on the first try (5.1 percent from the before face on a neutral portrait, the ad's other men 6.0 and 9.9); the goatee edit ('da bo videti hot') changed all 21 faces of the sheet and nothing else."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DADBOD_EN",
+     "text": "editor: after je pa top (the editor, 2026-12-30, on the macho after sheet with the goatee)"
     }
    ]
   },
