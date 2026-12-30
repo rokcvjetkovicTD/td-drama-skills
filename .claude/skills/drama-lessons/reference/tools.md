@@ -982,6 +982,19 @@ Rules live in SKILL.md, not here.
   (here -15 ms, correlation 0.89), then finish the clip from that raw. Judge the words on a transcription of the whole clip: a window of one
   short sentence flipped between 'Liegt ... Genen' and 'Legt ... Gehen' with the hint it was given, for the good take too.
 
+## blender_set.py: children, and one hall for several locations
+- The mannequins are adults (eyes at 1.58 m standing). A child of about ten stands with `"z": -0.33` in "positions": the
+  body sinks into the floor, the eyes sit at 1.25 m, and every single is framed and checked at the child's own eye
+  height (C20_MUSEUM_DE, 2026-12-30: four girls, MCU eyes at 30 percent on the first run).
+- Several locations in one large room (a museum hall with four stops): write the room and the furniture once in a small
+  builder in the ad folder (blocking/build_sets.py there) that writes one `<Lxx>_setups.json` per location with its own
+  positions, setups and light. Each file keeps its own id, and no object can stand differently in two of them.
+- The people-side cameras decide the axes: put what the people look at (the cases) on the -y side and the room behind
+  them on +y, so the automatic singles show faces with the hall behind; the few views from the other side (a wide from
+  behind the class) get "cam" and "aim" by hand and a "line_ok".
+- The prompts in tmp/<Lxx>_photoreal_prompts.json say 'photoreal wide photograph': for an animated ad write the wide's
+  prompt by hand ("a finished wide frame of a stylised 3D animated feature film", animated.md 1 and 3).
+
 ## shot_spec.py: the camera height of an insert
 - An insert takes "angle" too (2026-12-28): slightly_high = 'a little above it, looking down into it at about 35 degrees' (a plate, an open box, into a
   cup), slightly_low = 'low, just above the ground' (something set down on a floor); without it 'at table height', from where nobody sees into a box.
