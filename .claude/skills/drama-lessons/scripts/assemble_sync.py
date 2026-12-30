@@ -77,7 +77,9 @@ for c, s in zip(clips, starts):
     else: locs.append([c['loc'], s, s + c['dur']])
 PRE, POST = 0.7, 0.4
 for loc, a, b in locs:
-    room = edl['rooms'][loc]; r = load(room['file']); r /= np.sqrt(np.mean(r ** 2)) + 1e-9
+    room = edl.get('rooms', {}).get(loc)
+    if not room: continue      # a place without a room: an ad on the voice chain "raw", whose clips carry their own room (process.md 7)
+    r = load(room['file']); r /= np.sqrt(np.mean(r ** 2)) + 1e-9
     lead = room.get('lead', PRE)   # optional: 0 starts a new place's sound on the picture cut (overrides.md O24)
     a0 = max(0, a - lead); b0 = min(total, b + POST); L = int((b0 - a0) * SR)
     bed = np.zeros(L); pos = 0; xr = min(int(1.0 * SR), len(r) // 2)   # a file of 1 s or less looped forever (C20, 2026-12-22)

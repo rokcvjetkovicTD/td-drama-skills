@@ -1282,6 +1282,14 @@ Rules live in SKILL.md, not here.
 - Since 2026-12-30 a place's bed and its foley come from the clips' own sound (the Demucs no_vocals recipes below); an
   el_sfx.py sound is ordered only when the editor has agreed to ElevenLabs for that item (L701). The el_sfx.py notes
   below hold for those cases and for the beds older ads already have.
+- A rough cut of an ad on the chain "raw": the edit list gives each entry its "loc" and leaves "rooms" empty; assemble_sync.py
+  then lays no room (since 2026-12-30) and the clips' own rooms meet at the cuts. Read the floor of every shot in the cut (the
+  20th percentile of its 100 ms levels) and name each step to the editor: C20_JACKET_EN intro 1, nine shots from six clips: seven
+  joins within 3 dB, one of +6 dB where a clip without speech (gain by the ad's middle) follows a spoken one.
+- finish_lines.py on a clip whose speech comes from the prompt: the parts of tmp/dlg/<clip>_plan.json carry speaker, start, end
+  and text, no "file"; without takes and without Audio 1 it runs since 2026-12-30 (before: 'no Audio 1').
+- A clip without speech in plan.json: "coverage": true and no "line_times" (first and last 0 alone stop preflight.py with
+  KeyError '0').
 - An ad on the voice chain "raw" (process.md 7; raw_sound.py) lays no bed and no own-sound layer: skip the notes of this
   section for it until a join between two clips jumps. raw_sound.py gives a clip one gain, read on its loud blocks and held
   by its highest peak, with no limiter: the first version took the usual loudness reading (-30 LUFS for a clip whose one

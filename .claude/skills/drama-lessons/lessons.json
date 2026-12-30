@@ -1,5 +1,5 @@
 {
- "next_id": 718,
+ "next_id": 719,
  "lessons": [
   {
    "id": 1,
@@ -18299,10 +18299,11 @@
    "rule": "A task's house text for hooks (td_task 'hooks': a camera that keeps moving, quick zooms on the face) does not replace the steady frame of the start text and R44 in a drama. Ask it once at stage 1 with the reference opening's measured pace beside the question (shots, median length, how many are locked off) and recommend steady intros: short shots, people moving, one move at the strongest hit.",
    "why": "The house text is written for the editors' voice-over videos; followed literally it puts a push or a zoom into every intro shot, which the start text's lessons took out of earlier dramas, and an unasked choice is paid for in three intros.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_JACKET_EN",
-    "C20_MUSEUM_DE"
+    "C20_MUSEUM_DE",
+    "C20_DESSERT_EN"
    ],
    "created": "2026-12-30",
    "evidence": [
@@ -18315,6 +18316,11 @@
      "date": "2026-12-30",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE stage 1: asked with the reference's numbers (opening of two locked shots, 43 of 48 shots locked, median 1.52 s); the editor chose 'Mirna kot referenca'"
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DESSERT_EN",
+     "text": "C20_DESSERT_EN 2026-12-30, a whole drama without a reference video: asked with the intro's moving storyboard (10 shots, 23 s, steady, one push-in at the hit), the editor chose the task's moving camera for the intro ('Gibljiva po nalogi'); the rest of the ad stays steady. The recommendation was steady."
     }
    ]
   },
@@ -18720,6 +18726,25 @@
   },
   {
    "id": 717,
+   "stage": "characters",
+   "rule": "In the animated look a tired, sad man's face still comes out with a red nose and flushed cheeks, which beside a line about a beer belly reads as a drinker. Asking for an even skin tone in the prompt does not remove it: take the red out locally and free (pull the nose's red-green value in Lab towards the forehead's inside a feathered ellipse) and pass the fixed picture on as the reference. 'Stubble' is drawn as a short full beard with a moustache; a prompt that says the skin shows through does not change it.",
+   "why": "The face still is the identity of every sheet made from it: a red nose or a beard the task does not ask for comes back in every clip.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DADBOD_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DADBOD_EN",
+     "text": "C20_DADBOD_EN, 2026-12-30: two Seedream 5.5 1K takes of the lead's before look; take 2 named 'the same natural even skin tone as his forehead' and 'stubble of about three days, the skin showing through' and kept both the red nose (Lab a 163 against 152 on the forehead) and the beard; the local fix brought the nose to the forehead's tone."
+    }
+   ]
+  },
+  {
+   "id": 718,
    "stage": "tools",
    "rule": "A voice clip whose line names our gifts ('three gifts') carries the reference images TUMBLER, SPOON and FROTHER, named with @ in the prompt, although its picture is never used: the task's comfy.py stops the order otherwise, before anything is paid.",
    "why": "The kit reads the words of the prompt, not whether the picture goes into the film.",
