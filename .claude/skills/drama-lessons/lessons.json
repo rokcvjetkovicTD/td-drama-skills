@@ -1,5 +1,5 @@
 {
- "next_id": 720,
+ "next_id": 721,
  "lessons": [
   {
    "id": 1,
@@ -18784,6 +18784,25 @@
      "date": "2026-12-30",
      "ad": "C20_JACKET_EN",
      "text": "C20_JACKET_EN S02, 2026-12-30 (7 s, over the wife's shoulder): the row walked the pair 'towards the camera' for 5.5 s 'to four steps from the barrier'; by 4.2 s the rail stood behind their hips. I passed the clip; the editor saw it in the rough cut: 'S02 gresta kar skozi ograjo ob prihodu'. Repaired free in the edit: the shot ends at 3.3 s and the narration runs on over the next shot."
+    }
+   ]
+  },
+  {
+   "id": 720,
+   "stage": "voices",
+   "rule": "A voice made from its description alone can come out in the wrong accent for some speakers of an ad and right for others, and naming the accent in the voice line ('a natural British accent') did not turn it: measure every speaker's first clip on the voice alone (voice_restore.py --out, then accent_check.py; the r in 'your', 'car' with vowel_check.py) before the scene around it is paid for, and make a speaker's first speaking clip a short one.",
+   "why": "Two full clips were paid twice and still cannot go into a UK ad; a 4 s clip of the line alone would have shown it for a third of the price.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_JACKET_EN",
+     "text": "C20_JACKET_EN, 2026-12-30, HappyWan, speech from the prompt, no samples: Sarah British 0.97 to 1.00 in three clips; Emma ('Wait. Is that your mum?', heard as 'mom') and James American 0.95 to 1.00 in two takes each, the second with 'a natural British accent' in the voice line, also on the restored voices; F3 in Emma's 'your' falls to 2100 Hz. What turns it is not known yet."
     }
    ]
   }
