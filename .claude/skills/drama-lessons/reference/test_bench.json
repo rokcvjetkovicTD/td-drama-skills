@@ -203,6 +203,26 @@
    "needs": "a voice-over line over a scene that is generated anyway",
    "rule_if_b": "A narrator's line can be spoken from off screen inside the scene clip it plays over; the separate voice clip is kept for lines over pictures that are not generated with it.",
    "status": "open"
+  },
+  {
+   "id": "T21",
+   "name": "whip_pan_along_faces",
+   "block": "STORYBOARD",
+   "wording_b": "From 00.80 to 01.80 the camera pans fast to screen-right along the faces, one decisive pan in about a second, ending on the last face, then it holds, the frame perfectly steady.",
+   "measure": "Does the frame travel about two frame widths in about a second (move_profile.py: 2 to 3 frame widths a second at the peak) and land held on the named face, with every face it passes whole and the people in their written order?",
+   "needs": "a silent row of three or more faces in a line (seated villagers), right after a peak; the editor asked for the test on 2026-12-30 (craft.md section 3, Sideways moves)",
+   "rule_if_b": "Our whip pan wording makes the move: plan it with shot_spec's whip_pan_left and whip_pan_right as craft.md section 3 says.",
+   "status": "open"
+  },
+  {
+   "id": "T22",
+   "name": "orbit_round_the_dance",
+   "block": "STORYBOARD",
+   "wording_b": "From the first frame to the last the camera travels to screen-right in one smooth arc round the two as they turn, at one even speed for the whole shot, the room sweeping past behind them, smooth and steady as on a dolly track.",
+   "measure": "Does the room travel past at one even speed for the whole shot (move_profile.py: about one frame width a second) with both faces, the dress and the hands whole, and the lead's after look still hers at the end?",
+   "needs": "a silent dance turn or embrace of the result; the editor asked for the test on 2026-12-30 (craft.md section 3, Sideways moves)",
+   "rule_if_b": "Our orbit wording makes the move: plan it with shot_spec's orbit_left and orbit_right as craft.md section 3 says.",
+   "status": "open"
   }
  ]
 }
