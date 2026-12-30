@@ -503,8 +503,12 @@ Rules live in SKILL.md, not here.
   lines over -14, against -17.5): voice_even.py alone left -20.8 and 17 lines over (its pull stops at -5 dB above 8 kHz), voice_polish.py
   alone -18.9 and 47 lines. The polish on the clips and then `voice_even.py --knee -16` on the cut's voices layer: -22.4, no line over,
   the strongest s -17.5 (reference -17.9), 5 to 8 kHz 0.7 dB over the reference film's and 8 to 12 kHz level with it
-  (`voice_polish.py --measure`), PQ 7.92 > 7.90 on fourteen stretches, lag 0, no click, every script word. So: measure first; the polish
+  (`voice_polish.py --measure`), PQ 7.92 > 7.89 on fourteen stretches, lag 0, no click, every script word. So: measure first; the polish
   when the voices start over about -16.5, voice_even.py last in either case, and the editor hears before and after.
+  The target, measured first as voice_even.py asks (`--tone`): this ad's own reference film lies within 1.5 to 3 dB of the house reference
+  above 5 kHz (and holds 7 dB more at 90 Hz). Led towards it (`--ref`), 9 of 215 lines stayed over -14 dB; led towards the house reference
+  none did, so the house one was taken. A layer evened with the script as it stood on 2026-12-29 is evened again: that version could lift a
+  row over the layer's own ceiling (its peak came out 2.4 dB higher, and the film's last gain 1.2 dB) and jump its gain inside a word.
 - The layers of a roughcut.py film: `cut_layers.py <stems> <out>` writes the voices alone (each entry's voice file fitted into the dialogue
   stem), the effects (the clips' own sounds and the rooms) and the phrases with their speakers from the caption rows, and prints the places for
   room_gaps.py; `cut_layers.py --remix <cut> <stems> <old voices> <new voices> <out.mp4> [<new stems>]` makes the film's sound again with
