@@ -537,6 +537,13 @@ Rules live in SKILL.md, not here.
   the listening file and the cut (it now keeps every line's loudness), and the same command gave a layer in which 18 of 215 lines
   stood more than 1 dB (up to 2.9) apart from the approved one. A layer is built again only when the cut's sound changes, and then
   the editor is told that the tool moved.
+- A thing the model put on a plain surface by itself, painted out of held shots (C20_OMA_DE: a smoke detector with a red light on
+  the kitchen ceiling, in ten stretches of nine edit files): find every place first with a scan of the whole film for its mark (here
+  a small red blob in the top eighth, four frames a second), then per shot one ellipse over the thing AND its shadow, filled in every
+  frame with a second-order surface fitted to a ring of the surface around it, a little grain, a soft edge. cv2.inpaint with a mask
+  on the disc alone dragged the shadow's edge inwards and left a dark smudge. The frames in which its light is off are filled too
+  (the shot's median position). Check with the place enlarged and the contrast tripled, and look at every other shot of the same set
+  for the thing without its light. The sound of the edit copies is copied, so the film's sound and music go back on unchanged.
 - Taking a picture insert out of a cut (C20_OMA_DE, the editor took back an insert he had chosen at stage 1): an insert baked into an
   edit copy is picture only, so the copy is built again without it and the film's sound is laid back unchanged (check: the new
   dialogue stem equals the old one sample for sample, the edit list and the starts are the same; then the old sound and the mix with

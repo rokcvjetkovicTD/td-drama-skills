@@ -1,5 +1,5 @@
 {
- "next_id": 736,
+ "next_id": 737,
  "lessons": [
   {
    "id": 1,
@@ -19184,6 +19184,25 @@
      "date": "2026-12-30",
      "ad": "C20_DRIVEWAY_EN",
      "text": "C20_DRIVEWAY_EN L02 masters t1, 2026-12-30: banks 0.85 m high as boxes became straight walls; editor: the ploughed snow makes no sense and is unrealistic. The low version is planned, not generated yet."
+    }
+   ]
+  },
+  {
+   "id": 736,
+   "stage": "edit",
+   "rule": "When the editor names a thing to take out of the picture, scan the whole cut for every place it shows before one instance is removed, and say the list back with film times: the same word can mean an insert we laid and an object the model put into the set by itself.",
+   "why": "One instance removed sends the cut back with the next film time, round after round; a scan of the film for the thing's mark takes a minute.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE 2026-12-30: 'the red light on the ceiling with the sensor'. The two smoke-detector inserts were taken out and the cut sent; the editor: '1:48 ševedno senzor z lučko', then 2:23 and 2:30. The model had put a detector with a red light on the kitchen ceiling in ten stretches of nine clips, found by a scan in a minute and painted out free"
     }
    ]
   }
