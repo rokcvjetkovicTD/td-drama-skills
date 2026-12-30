@@ -12,7 +12,8 @@ usage (from the ad folder; finish_wan.sh runs it at its end):
 
 A spoken clip: the Demucs no_vocals stem of tmp/iso/<clip>_src.wav (the clip's own sound that voice_iso.py kept; stems in
 tmp/stems, made once), high-passed at 60 Hz and levelled so it keeps the raw clip's balance to the voice (the finished
-voice's loudness minus the raw vocals stem's) + 2 dB (tools.md, Room tone and footsteps, L526); a silent clip +2 dB. The
+voice's loudness minus the raw vocals stem's; read in the words alone when that stem holds much that is no word and the two
+figures lie more than 3 dB apart) + 2 dB (tools.md, Room tone and footsteps, L526); a silent clip +2 dB. The
 video model's steady hiss is taken out of it first (dehiss.py), its events stay. A stem that still carries the voice with its
 room (less than 40 dB under the words and rising 15 dB or more with them) is laid only between the words, with a WARN own.
 It is mixed under out/<clip>_review.mp4, or under clips/<clip>.mp4 when there is no review copy yet. The copy without
@@ -26,6 +27,19 @@ def lufs(f):
                        capture_output=True, text=True).stderr
     m = re.findall(r"I:\s+(-?[0-9.]+) LUFS", r)
     return float(m[-1]) if m else None
+
+def words_gain(fin, raw):
+    """how much the voice was raised, read only where the finished voice speaks (dB); None with too little speech to read"""
+    import numpy as np
+    from dehiss import read
+    x, y = read(fin), read(raw); x = x.mean(1) if x.ndim == 2 else x; y = y.mean(1) if y.ndim == 2 else y
+    n = min(len(x), len(y)); h = 960
+    if n < h * 20: return None
+    lev = lambda z: 10 * np.log10((z[:(n // h) * h].astype(float).reshape(-1, h) ** 2).mean(1) + 1e-12)
+    ex, ey = lev(x), lev(y); sp = ex > np.percentile(ex, 92) - 18
+    if sp.sum() < 10: return None
+    m = lambda e: 10 * np.log10((10 ** (e[sp] / 10)).mean())
+    return float(m(ex) - m(ey))
 
 def dur(f):
     return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f],
@@ -60,6 +74,15 @@ def main():
         if gain is None:
             v_fin, v_raw = lufs(f"clips/{c}.mp4"), lufs(f"{st}/vocals.wav")
             gain = (v_fin - v_raw + 2.0) if (v_fin is not None and v_raw is not None) else 2.0
+            # A clip with one short line in a long silence: the raw voice stem also holds what is no word (the murmur of the place, breaths),
+            # all of it passes the loudness gate and pulls the stem's figure down, and the own sound came out louder than the raw balance
+            # (C20_JACKET_EN S01, 2026-12-30: 1.2 s of speech in 13 s, the stem -28.6 LUFS but -24.5 dBFS in the words; +13.1 dB instead of
+            # +9.4, a suitcase rolling past 11 dB under her line instead of 15). Only then the words decide.
+            w = words_gain(f"clips/{c}.mp4", f"{st}/vocals.wav")
+            if w is not None and gain - (w + 2.0) > 3.0:
+                print(f"{c}: the raw voice stem holds more than the words (a murmur, breaths): the own sound of the review copy is levelled "
+                      f"on the words, {w + 2.0:+.1f} dB instead of {gain:+.1f}")
+                gain = w + 2.0
     # the model's hiss stays out: the isolation takes it off the voice, this layer brought it back between the lines (dehiss.py)
     import soundfile as sf
     from dehiss import dehiss, read

@@ -324,7 +324,14 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   the lips moving through the move; her eyes stayed at 36 to 38 percent of the frame height while her face grew from
   13 to 27 percent. The held twin spoke the same words at 1.7 to 3.7 s and floated 4.7 px. shake_check.py on the band
   above the heads reads such an arc as 2.7 px of jitter because the band slides and scales: it is no shake figure
-  for a move that closes in. The whip pan and orbit wordings have not made a clip yet.
+  for a move that closes in.
+  Tests T21 and T22 (2026-12-30, one silent 4 s clip each, 42.2 credits): the whip pan wording (whip_pan_right with
+  ends_on) travelled 1.9 frame widths along four seated faces in their written order, 1.5 frame widths a second at the
+  peak, from 0.25 to 2.0 s where 0.8 to 1.8 was written, and held 1.8 s on the named face (her eyes at 33 percent);
+  two villagers without a sheet came from their two lines of description. The orbit wording (orbit_right) ran at one
+  even speed of 0.22 to 0.34 for the whole shot, 1.06 frame widths in 4 s, both faces, the joined hands and the fitted
+  dress whole; the pair's own turn showed the lead's back for 1.7 s. Both are steadier from frame to frame than the
+  other editor's (1.5 and 0.3 px against 2.8 to 5.6 and 2.3 to 3.7) and slower: her wording said 'whip' and 'fast'.
 - A frame of the clip before, passed as an @image for the look, carries that clip's inventions on: a ring the model
   put on her hand in the dance clip came back in the push-in made with its frame (C20_DANCE_EN S04a and S04d take 2).
   Look at the frame for such details before it is passed, and name the state in CHARACTERS ('plain bare hands').
