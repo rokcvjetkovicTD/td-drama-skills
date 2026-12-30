@@ -10,8 +10,10 @@ it makes the whole scene). Nothing is separated, restored, cleaned or laid under
 A spoken clip gets one gain that brings its words to -16 LUFS, read on its loud blocks alone (the 400 ms blocks within 10 LU of the
 loudest: in a clip with one short line the usual gate lets the room in, and C20_JACKET_EN S01 read -30 LUFS for a line at -22), and
 never more than its highest peak allows under -1.5 dB: no limiter, so nothing is pressed (S01: +5.3 dB, the peak decided; the level
-of the film is set once, on the whole cut). A silent clip (--silent) gets the middle gain of the ad's spoken clips so far
-(tmp/raw_gains.json; 5 dB before the first one), so the places keep the balance HappyWan gave them. It writes what finish_wan.sh needs: tmp/iso/<clip>_src.wav (the
+of the film is set once, on the whole cut). A clip without speech (--silent) is set so that its room, the floor of its sound (the
+20th percentile of its 100 ms levels), lies where the room of the ad's spoken clips lies after their gain (tmp/raw_gains.json; 5 dB
+before the first spoken clip): with the middle gain of the spoken clips instead, three clips without speech stood 7 dB over the
+dialogue beside them and the room jumped at the cut (C20_JACKET_EN intro 1, 2026-12-30). It writes what finish_wan.sh needs: tmp/iso/<clip>_src.wav (the
 untouched sound), tmp/voice_new/<clip>.wav and tmp/iso/<clip>_voice.wav (the levelled sound) and raw/<clip>_clean.mp4 (the picture with it).
 What this chain cannot do: the rooms of two clips are not the same room, so a cut between them can jump; read every join of a sequence
 (scene_check.py seq) and name a jump to the editor before any repair is laid over it."""
@@ -27,6 +29,15 @@ def meter(f):
     top = [x for x in m if x > max(m) - 10]
     return 10 * math.log10(sum(10 ** (x / 10) for x in top) / len(top)), (float(p[-1]) if p else None)
 
+def floor(f, gain=0.0):
+    """the room of a clip: the 20th percentile of its 100 ms levels (dBFS), after a gain"""
+    r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", f, "-vn", "-ac", "1", "-ar", "48000", "-f", "f32le", "-"], capture_output=True).stdout
+    import array
+    x = array.array("f"); x.frombytes(r[:len(r) // 4 * 4]); n = len(x) // 4800
+    if n < 5: return None
+    v = sorted(10 * math.log10(sum(y * y for y in x[i * 4800:(i + 1) * 4800]) / 4800 + 1e-12) for i in range(n))
+    return v[int(0.2 * (n - 1))] + gain
+
 def main():
     a = sys.argv[1:]
     if len(a) < 2: sys.exit(__doc__)
@@ -37,13 +48,18 @@ def main():
     book = "tmp/raw_gains.json"; G = json.load(open(book)) if os.path.exists(book) else {}
     lu, pk = meter(src)
     if silent or lu is None or lu < -60:
-        others = [v for k, v in G.items() if k != c and not k.startswith("_")]
-        g = statistics.median(others) if others else 5.0; what = f"a clip without speech: the middle gain of {len(others)} spoken clip(s)" if others else "a clip without speech: 5 dB, no spoken clip yet"
+        others = [v for k, v in G.items() if k != c and not k.startswith("_")]; rooms = [v for k, v in G.get("_floor", {}).items() if k != c]; own = floor(src)
+        if rooms and own is not None:
+            g = statistics.median(rooms) - own; what = f"a clip without speech: its room laid where the room of {len(rooms)} spoken clip(s) lies"
+        else:
+            g = statistics.median(others) if others else 5.0; what = f"a clip without speech: the middle gain of {len(others)} spoken clip(s)" if others else "a clip without speech: 5 dB, no spoken clip yet"
         if pk is not None: g = min(g, -1.5 - pk)
     else:
         want = -16.0 - lu; g = min(want, -1.5 - pk) if pk is not None else want
         what = f"its words {lu:.1f} LUFS as made" + (f", {want - g:.1f} dB short of -16 because its peak stands at {pk:.1f} dB" if want - g > 0.5 else "")
-        G[c] = round(g, 2); json.dump(G, open(book, "w"), indent=1)
+        G[c] = round(g, 2); fl = floor(src, g)
+        if fl is not None: G.setdefault("_floor", {})[c] = round(fl, 2)
+        json.dump(G, open(book, "w"), indent=1)
     out = f"tmp/voice_new/{c}.wav"
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", src, "-af", f"volume={g:.2f}dB",
                     "-ar", "48000", "-c:a", "pcm_s24le", out], check=True)
