@@ -1,5 +1,5 @@
 {
- "next_id": 737,
+ "next_id": 741,
  "lessons": [
   {
    "id": 1,
@@ -19116,7 +19116,7 @@
    "stage": "prompts",
    "rule": "An animated ad's first HappyWan clip holds the look when FORMAT and LOOK name the style in visible features (stylised 3D animated feature film, softly rounded characters, soft subsurface skin, expressive eyes, detailed hair and fabric, warm rich colour), every person has an animated sheet and the place is an animated plate cut from the set's wide: no photoreal word anywhere in the prompt. A wide with four people, each named once with a sheet and a place in LAYOUT, came back with exactly those four.",
    "why": "A style left to the template's 'photorealistic TV drama' words pulls an animated ad back to photoreal, and a wide with a group word brings strangers in.",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 1,
    "ads": [
     "C20_DADBOD_EN"
@@ -19127,6 +19127,11 @@
      "date": "2026-12-30",
      "ad": "C20_DADBOD_EN",
      "text": "C20_DADBOD_EN S01a_t1, 2026-12-30: 5 s, four sheets and one plate, sound on, no audio: the look of the sheets and the plate in every frame, four people each once, every word of the one line once (written at 0.5 s, heard from 1.2 s), 52.75 credits, about 9 minutes. accent_check.py read the raw clip as American 1.00 and the restored voice as 0.00 for both sides, while the r of 'your' and 'turn' was silent (F3 2460 to 2680 Hz): the editor's ear decides."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DADBOD_EN",
+     "text": "editor: the editor approved the intro made this way and both voices: 'Potrdi uvod in glasova' (2026-12-30, after the gazes were fixed)"
     }
    ]
   },
@@ -19155,7 +19160,7 @@
    "rule": "Before a clip or a sequence goes to the editor, read every person's eyes on enlarged frames of every shot (four or more frames a shot): whom do they look at, and does that person stand where the look goes? A face turned to a partner with the eyes on the lens, a speaker who turns to the camera to say his line, and a close single that looks to the side where nobody stands are faults to name before the editor sees them, whatever the words, the crops and the voice score say. In the prompt an EYELINES line names for every setup whom each person looks at and on which screen side that person is, the row repeats it, and a look away at a hit goes down and back to the same side, never across to the other one. A reverse shot over someone's shoulder needs the turn that makes it possible on screen, in the shot before.",
    "why": "A clip can pass speech, 1:1, people and float checks and still be unusable: the editor sees the broken looks in the first second, and both clips of the intro are paid again.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_DADBOD_EN"
    ],
@@ -19165,6 +19170,11 @@
      "date": "2026-12-30",
      "ad": "C20_DADBOD_EN",
      "text": "C20_DADBOD_EN S01a_t1 and S01b_t1, 2026-12-30, sent as fine: Mark said his line with his face to the camera, Oliver and Sarah looked into the lens while James's head stood at the right edge, and James's close shot looked screen-right after a row that sent his eyes 'to screen-right over the water', with the couple at screen-left. The editor: 'Uvod je slabo narejen. Obrnjen je proti njemu, ampak v resnici gleda v drugo smer. Pazi na postavitev likov in smer njihovih pogledov.' 126.6 credits."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DADBOD_EN",
+     "text": "C20_DADBOD_EN S01a_t2 and S01b_t2, 2026-12-30: with an EYELINES line per setup (whom each person looks at and on which screen side), the look repeated in the row and the turn that makes the reverse shot possible written at the end of the shot before, every look held in 22 enlarged frames on the first retry: the caller speaks to the lead, the couple look at the lead's head at the frame edge, the lead's close shot looks to the couple's side and drops straight down and back. 137.15 credits for both."
     }
    ]
   },
@@ -19189,6 +19199,82 @@
   },
   {
    "id": 736,
+   "stage": "characters",
+   "rule": "A garment that must sit differently on the after body (the before jumper, now loose) is put on by an edit of the after sheet, with a reference that shows only the knitted pattern, never the garment on the heavy body; the prompt says where it hangs (seams on the upper arms, straight fall from the chest, hem over the hips).",
+   "why": "The model takes the body together with the garment: the stomach came back under the jumper.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRIVEWAY_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DRIVEWAY_EN",
+     "text": "C20_DRIVEWAY_EN 2026-12-30: jumper_t1 with a crop of the before torso brought the stomach back; t2 with a pattern strip hangs loose and flat, first take."
+    }
+   ]
+  },
+  {
+   "id": 737,
+   "stage": "characters",
+   "rule": "Put the after lead's portrait beside the rival's in their party outfits before the after sheet is shown: when the rival still wins, edit the after sheet once ('Change ONE thing only: leaner', flat cheeks, defined jaw, firm neck, narrow waist, with the person's own eyes, nose, mouth and brows named as kept) and measure it again.",
+   "why": "A fresh after made from the before face stays close to the before face and reads as a haircut.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRIVEWAY_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DRIVEWAY_EN",
+     "text": "C20_DRIVEWAY_EN 2026-12-30: Oliver after t1 3.8 percent from the before but plain beside Ben; the edit t2 5.0 percent and clearly the better looking man."
+    }
+   ]
+  },
+  {
+   "id": 738,
+   "stage": "tools",
+   "rule": "cc_comfy.py loads every body of a batch before it sends the first: a job that uses another job's result goes into its own batch, started after that one; and a still without references leaves the image field out (an empty list is refused with 422, not billed).",
+   "why": "The batch stops before anything is made.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRIVEWAY_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DRIVEWAY_EN",
+     "text": "C20_DRIVEWAY_EN 2026-12-30: mid_top waiting for mid stopped with FileNotFoundError; MINI_carrier with image [] got HTTP 422."
+    }
+   ]
+  },
+  {
+   "id": 739,
+   "stage": "voices",
+   "rule": "A voice made from its description changes from one generation to the next, accent included, also with the wording that gave the approved voice: from the first approved line on, every clip of that speaker gets a sample as its audio reference, also when the approved line is shorter than the rule's 2 s of speech (the file must be 2 s long for HappyWan), and the short sample is named to the editor.",
+   "why": "Without the sample the speaker's next clip is paid for in another voice and made again.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_JACKET_EN",
+     "text": "C20_JACKET_EN, 2026-12-30: Emma approved by ear on two lines of 1.9 s (British 0.87 to 0.98 on the voice alone); her next clip S10 (14 s, the same wording, no sample because the rule asks for 2 s) read neither British nor American on line 6 and American 0.99 on line 12. Sarah's clip of the same batch, with her 4.4 s sample, read British 1.00 on every line."
+    }
+   ]
+  },
+  {
+   "id": 740,
    "stage": "edit",
    "rule": "When the editor names a thing to take out of the picture, scan the whole cut for every place it shows before one instance is removed, and say the list back with film times: the same word can mean an insert we laid and an object the model put into the set by itself.",
    "why": "One instance removed sends the cut back with the next film time, round after round; a scan of the film for the thing's mark takes a minute.",
