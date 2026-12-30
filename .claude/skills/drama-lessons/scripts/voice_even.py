@@ -16,7 +16,8 @@ version held the s sounds down to 19.2 and took 5 to 8 kHz 4 dB under the refere
 What it does, line by line: the tone curve measured on the vowels moves three quarters of the way to the speaker's own middle, which itself moves 60 % towards the reference (at most -5 and
 +4 dB under 4 kHz, never brighter on top); s sounds over -17.5 dB to the line's vowels are cut to a third (at most 11 dB, fully from 8 kHz up, not at all under 4.5); the line keeps its loudness, a line that sinks far under its
 speaker's usual level comes up by at most 3 dB. It is an equaliser: no compressor, no isolation, no model, so nothing is spoken again.
-voice_polish.py is the same idea one step earlier, clip by clip with one fixed curve (it also cuts the lows); this one works on the finished cut and evens the lines out against each other. Never both.
+voice_polish.py is the same idea one step earlier, clip by clip with one fixed curve (it also cuts the lows); this one works on the finished cut and evens the lines out against each other. Never both, unless this script alone leaves its WARN: voices that start
+brighter than about -16.5 dB in the middle need the polish on the clips first (C20_OMA_DE: alone -20.8 with 17 lines over -14, after the polish -22.4 with none; tools.md).
 Which film is the target is a choice, so measure the ad's own reference first (--tone): C20_NEIGHBOUR_EN's has 5 to 6 dB more at 2 to 4 kHz on the vowels and 3 to 5 dB less at 200 to 500 Hz than the
 house reference, and our voices, 'too bright' against the house one, are boxy and set back against it. Towards the house one a voice gets softer, towards that one clearer and closer.
 It changes a voice the editor may have approved: it is said, and the editor hears the same places before and after in one file (R45). A faint or rough voice is not its case."""

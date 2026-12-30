@@ -10605,11 +10605,12 @@
    "rule": "A reviewer can send a finished drama back for its voices alone, although every clip passed our checks. Before a final goes out run voice_even.py on the voices layer of the whole cut: 8 to 12 kHz against 0.5 to 1 kHz at -19 dB or lower in the middle and no line over -14 dB; even it out, let the editor hear the same places before and after, and when the voice still does not please, propose Auphonic on the voices layer (R45).",
    "why": "Two days of clips were approved one by one on a phone-size review and the fault was only named at approval; the check that would have caught it is a single measurement.",
    "status": "confirmed",
-   "seen": 3,
+   "seen": 4,
    "ads": [
     "C20_NAN_EN",
     "C20_GIFTTAG_EN",
-    "C20_NEIGHBOUR_EN"
+    "C20_NEIGHBOUR_EN",
+    "C20_OMA_DE"
    ],
    "created": "2026-12-17",
    "evidence": [
@@ -10627,6 +10628,11 @@
      "date": "2026-12-30",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN 2026-12-30: the final had gone to the editor before this check was run; then the editor asked how the voices sound and whether they can be cleaner and more polished. 42 of 160 caption rows stood over -14 dB at 8 to 12 kHz, median -19.9, one speaker's tone moved by 14 to 17 dB from cut to cut, although PQ was 7.4 to 8.1 and the pauses lay 60 dB under the speech. voice_even.py took the median to -22.8 with no line over the mark, free, every word the same."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE rough cut v2, 2026-12-30: after voice_polish.py (the editor's choice B) voice_even.py still warned: -18.9 dB in the middle, 47 of 215 lines over -14; voice_even.py --knee -16 on top brought -22.4 and none (v3), sent with a B against D listening file"
     },
     {
      "date": "2026-12-30",
@@ -18028,6 +18034,11 @@
      "date": "2026-12-30",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN 2026-12-30: asked for more cleanness, there was no noise left to take (pauses 60 dB under the speech); the room for polish was in the tone: against the ad's own reference film 3 to 5 dB too much at 200 to 500 Hz and 5 to 6 dB too little at 2 to 3 kHz. Three versions of five passages at one loudness went out in one file (now, softer, clearer); the editor's verdict is open."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "",
+     "text": "editor: editor 2026-12-30, after the A/B/C listening file (A as in v1, B polished, C polished without the air cut): 'B ostane'"
     }
    ]
   },

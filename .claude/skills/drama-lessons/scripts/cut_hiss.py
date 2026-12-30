@@ -48,7 +48,7 @@ def main(pre, limit=-52., edl_path="edl.json"):
             v = pcm(vf, k1 / 24 if k1 else None, b - a); n = min(len(v), len(d))
             if n < SR or np.dot(v[:n], v[:n]) < 1e-6: continue
             r = np.dot(v[:n], d[:n]) / np.sqrt(np.dot(v[:n], v[:n]) * np.dot(d[:n], d[:n]) + 1e-20)
-            if best is None or r > best[0]: best = (r, v[:n])
+            if best is None or r > best[0] + .02: best = (r, v[:n])
         if best is None or best[0] < .5: continue
         v = best[1]; n = len(v); d, x = d[:n], x[:n]
         g = np.dot(v, d) / np.dot(v, v); ev = lev(g * v) if g > 0 else np.zeros(0)
