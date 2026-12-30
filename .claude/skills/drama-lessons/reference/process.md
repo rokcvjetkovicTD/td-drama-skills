@@ -498,13 +498,14 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   naturalness, dead air). The editor listens on headphones: a meter or a transcript cannot approve a voice. When the
   editor says a voice is not okay, read voice_score.py first: a clip with an older chain is finished with "restore"
   (free); for one that has it, propose Auphonic on the voices layer and wait (L454).
-- Before a final goes to the reviewer, three reads of the whole cut that no clip check makes (C20_GIFTTAG_EN sent back 2026-12-29:
+- Before a final goes to the reviewer, these reads of the whole cut that no clip check makes (C20_GIFTTAG_EN sent back 2026-12-29:
   three lines with an American accent in a British mouth, "weak speech", "more attention to sound design"; tools.md, Before a final goes out):
   (1) an English ad: `scripts/accent_check.py` on every take before its clip is paid for, on every character's first clip, and on the
   finished voices line by line; (2) `scripts/voice_even.py <voices.wav> <phrases.json>`: one tone per speaker from cut to cut, no sharp s
   sounds, not brighter on top than a finished drama (L401), led towards the ad's own reference film (`--tone`, `--ref`; the editor's
   pick on C20_NEIGHBOUR_EN, tools.md); (3) `scripts/room_gaps.py <voices.wav> <effects.wav> --places "..."`: a room a
-  phone can play in every place, not only a hum. A WARN is mended before the upload or named to the editor with its film time.
+  phone can play in every place, not only a hum; (4) an ad made with takes: `scripts/voice_source.py`, with `--also` for the voice-over: every
+  voice from its speaker's own recording, none of a dropped one (C20_NEIGHBOUR_EN: two were still in version 21). A WARN is mended before the upload or named to the editor with its film time.
 
 ### Levels (one table for every mix; R45, R31)
 Every other level in these files points here (cleanup 2026-12-18: four different numbers for the bed had grown in).

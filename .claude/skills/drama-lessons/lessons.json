@@ -1,5 +1,5 @@
 {
- "next_id": 711,
+ "next_id": 714,
  "lessons": [
   {
    "id": 1,
@@ -18596,6 +18596,68 @@
      "date": "2026-12-30",
      "ad": "C20_JACKET_EN",
      "text": "C20_JACKET_EN S01 pilot, 2026-12-30: sent as the finished clip (voice restored, 7.3; own sound and a bed from the clip) and as the raw clip (5.7). Editor: 'Surova različica iz Wana je zelo dobra, bravo! Nadaljujemo v tej smeri.' The same day he had said that what native Wan makes is the best quality. My reading, not his words: it holds for this ad; whether raw becomes the start of every new ad is asked."
+    }
+   ]
+  },
+  {
+   "id": 711,
+   "stage": "voices",
+   "rule": "When the editor asks for clearer, more pronounced voices after the polish and the evening, the gap to a finished film is how dense the speech is and how much it holds at 1.25 to 3 kHz, not the top: lay a gentle compressor on the restored voices layer, then lead the tone to a clearer target that keeps the check's values from 9 kHz up (voice_clear.py), and let the editor hear it beside the current voices and the clips' raw sound.",
+   "why": "The house checks only pull the top down, which alone makes a voice softer; a compressor is safe on a restored voice because it has no codec noise left to lift, and a clear voice with a soft top still passes the check a reviewer's rejections set.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE rough cut v2/v3, 2026-12-30: the polished layer stood level with the reference film at 1 to 4 kHz but its loud vowels 8.9 dB over a line's middle (reference 7.6). Compressor 2.5:1 and a clearer target: 6.4 dB, 1.25 to 5 kHz +1.6 to +2.7 dB, 8 to 12 kHz -21.7 dB with no WARN bright, PQ 7.92 > 7.85. Editor on B / E / W (the clips' raw sound, PQ 7.15): 'E ostane'"
+    }
+   ]
+  },
+  {
+   "id": 712,
+   "stage": "voices",
+   "rule": "After a recast in an ad made with takes, put the dropped voice's own recordings into takes/dropped/ the same hour, cut every line of that speaker again (phone lines and voice-over too), and run voice_source.py after each later re-cut or restore of a line and before every final: both series say the same words, so no transcript, caption, level or quality check sees a dropped voice.",
+   "why": "The old series keeps the plain name (takes/<scene>_iso.mp3), and that is the file one reaches for when a line is cut again days later.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN, 2026-12-30, the editor: 'od kje je pobran VO na koncu ?' The voice-over (8:20 to the end) was the first Sarah, dropped on 2026-12-17, and James's 'Really. I already told everyone.' on the phone (6:44) the first James, dropped on 2026-12-18; both stood in 21 finals. Replaced free from the approved takes; voice_source.py names exactly these two on the old state and none on the new one."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "note: Exact span: the voice-over stood in the cuts from rough cut 9 (2026-12-28) to final v21, the phone line from rough cut 1 (2026-12-22) on, not '21 finals'. The same day's polish had missed the ending too: its phrase list stopped at 8:15.5 (voice_even.py now prints WARN outside)."
+    }
+   ]
+  },
+  {
+   "id": 713,
+   "stage": "locations",
+   "rule": "A wide made with the approved wide of another part of the place as its look reference says what of that reference is NOT in this view: Seedream carries a striking set piece of the look image over (a glowing exhibit, a lamp), also when the blockout has nothing there. Name it: 'the glowing model case of reference image 2 is not in this part of the hall'.",
+   "why": "A copied set piece puts a one-off exhibit in two places of the same room, and every crop of that wide has to avoid it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_MUSEUM_DE"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE L04_masterS: the drain model case of the case 1 wide came in at the left edge beside the product plinth, 9 m from where it stands; the four views towards the windows, which had no such piece near, stayed clean."
     }
    ]
   }
