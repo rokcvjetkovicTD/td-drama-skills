@@ -1,5 +1,5 @@
 {
- "next_id": 720,
+ "next_id": 721,
  "lessons": [
   {
    "id": 1,
@@ -18794,6 +18794,25 @@
      "date": "2026-12-30",
      "ad": "C20_JACKET_EN",
      "text": "C20_JACKET_EN S02, 2026-12-30 (7 s, over the wife's shoulder): the row walked the pair 'towards the camera' for 5.5 s 'to four steps from the barrier'; by 4.2 s the rail stood behind their hips. I passed the clip; the editor saw it in the rough cut: 'S02 gresta kar skozi ograjo ob prihodu'. Repaired free in the edit: the shot ends at 3.3 s and the narration runs on over the next shot."
+    }
+   ]
+  },
+  {
+   "id": 720,
+   "stage": "prompts",
+   "rule": "For a hot drink whose steam has to be seen, give the steam its own block in the prompt (just poured, two or three ribbons from the whole surface, two cup heights above the rim, always followed by new ones, the low sun from behind through it, against a darker blurred background) and let the camera glide sideways, 'every object keeps its size, never closer'; keep the things at the side the camera leaves a hand's width inside the frame.",
+   "why": "'Thin steam rises slowly' beside a locked camera came back as a photo; a sideways glide carries things out of the frame on one side.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S38dS and S38eS, 2026-12-30: clear curling steam in both first takes, size x0.997 and x0.998 over the shot, products right; the frother's whisk left the frame at the left after about 1.5 s."
     }
    ]
   }
