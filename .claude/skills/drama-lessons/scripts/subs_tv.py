@@ -70,7 +70,10 @@ W = json.load(open(wp))
 # level of the clip's sound, 10 ms frames
 H = 160; nf = len(x) // H
 db = np.array([20 * np.log10(np.sqrt(np.mean(x[i * H:(i + 1) * H] ** 2)) + 1e-9) for i in range(nf)])
-thr = np.percentile(db, 95) - 26
+# 26 dB under the loud frames, but never inside the clip's own floor: on the voice chain "raw" the room HappyWan made lies only 15 to 20 dB under
+# the voice, every frame read as loud and each caption walked back to the end of the line before it (C20_MUSEUM_DE S02: 'Wofür war das?' on
+# screen 4 s before it was said). A clip with a silent floor (restore, clean) keeps the old threshold.
+thr = max(np.percentile(db, 95) - 26, np.percentile(db, 30) + 8)
 def loud(i): return 0 <= i < nf and db[i] > thr
 def onset(t_in, lo):                      # walk back from a point inside the word to the last pause of 150 ms or more
     i = int(t_in * 100); quiet = 0; first = i

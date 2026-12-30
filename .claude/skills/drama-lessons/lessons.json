@@ -1,5 +1,5 @@
 {
- "next_id": 730,
+ "next_id": 731,
  "lessons": [
   {
    "id": 1,
@@ -19014,6 +19014,25 @@
      "date": "2026-12-30",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE S01: t1 Marie and Lena swapped in the hall wide; t2 with the mirrored order written out: Petra, Sofia, Lena, Marie, Emma, as planned."
+    }
+   ]
+  },
+  {
+   "id": 730,
+   "stage": "prompts",
+   "rule": "KEY PROP, RULES and the negative prompt say per clip what the cameras of THAT clip can see. A thing that stands behind the camera in every setup of the clip (the exhibit the people look at, the stage, the screen) is written as out of frame: 'it stands in front of them, behind the camera: never in the frame; behind them there is only <the place>: no <thing> stands behind them', with the thing in the negative prompt. Only a clip with a setup that looks at it names it as seen, and for that setup alone.",
+   "why": "Named as present 'in every shot', the thing is drawn into a shot that looks the other way: a second copy of it behind the people, in whatever form the model invents.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_MUSEUM_DE"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE S02_t1: KEY PROP named the lit case and its frozen figure 'in every shot' and RULES 'the only other figure is the wax figure inside the case'; the wordless group row came back with a second glass case and a white statue holding the roller behind the class (2.6 s). With the out-of-frame wording the patch S02a and S03 showed the empty hall behind them, two of two."
     }
    ]
   }

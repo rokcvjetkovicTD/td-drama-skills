@@ -361,6 +361,11 @@ Rules live in SKILL.md, not here.
   a high-pass at 70 Hz, +1.5 dB at 3 kHz, light compression and -16 LUFS [L275]
 
 ## Subtitles: subs_tv.py, subs_fix.py, caption_sync.py
+- On the voice chain "raw" every caption started at the end of the line before it, up to 4 s before its own words (C20_MUSEUM_DE
+  S01 to S03, 2026-12-30): the level threshold (26 dB under the loud frames) lay inside the room HappyWan made, 15 to 20 dB under
+  the voice, so every frame read as voice and each start walked back through the whole pause. Since then the threshold never lies
+  inside the clip's own floor (the 30th percentile plus 8 dB); a clip with a silent floor is read as before. After any change of
+  chain run `subs_tv.py <id>` again and read its printed starts against the line times.
 - drama-ad's subs.py rows can sit seconds off the speech (a row at 0.10 to 7.10 s for speech at 5.9 to 10.9 s): never
   time captions or cuts by the rows alone; subs_tv.py and subs_bold.py retime them to the words [L249]
 - After a bold re-burn run caption_sync.py <clips>: it lists captions more than 0.35 s from their first spoken word
@@ -819,6 +824,10 @@ Rules live in SKILL.md, not here.
   explaining, the person's own close-up in natural light, a real prop insert [L508, replaces L385]
 
 ## Edit lists and joins: assemble_sync.py, roughcut.py, scene_check.py seq, join_match.py, patch_film.py
+- One shot of a raw clip made again (a patch clip of that row alone) is laid in before the clip is finished, frame for frame, with
+  the clip's own sound kept: the cut frames from `ffmpeg -i raw.mp4 -vf "select='gt(scene,0.12)',showinfo" -f null -` (time x 24),
+  then trim=start_frame/end_frame on both files and concat, the patch's frames taken from its middle (never from frame 0), the
+  frame count equal before and after. finish_wan.sh then runs on that file (C20_MUSEUM_DE S02, frames 260 to 321, 2026-12-30).
 - One shot or one caption changed in an approved film: `scripts/patch_film.py <film> <out> <first>-<last>:<new.mp4>` encodes only that shot and
   copies the rest bit for bit, the sound too, and proves it (25 s for 9 min in place of a full render; every hard cut of our films is a key
   frame). The labelled copy is patched the same way with the shot's labelled version. Change the shot's list as well, or the next full render
