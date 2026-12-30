@@ -1,5 +1,5 @@
 {
- "next_id": 717,
+ "next_id": 718,
  "lessons": [
   {
    "id": 1,
@@ -18715,6 +18715,25 @@
      "date": "2026-12-30",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE rough cut v4, 2026-12-30: four voices named in one review. The friend's takes lie at 148 Hz (lines at 124 to 129 Hz in the film, raw 129): she 'sounds male'. The husband's lines score 7.38 restored, 7.35 polished, 7.25 with the compressor (the women 7.61), the trainer's 7.17, 7.08, 6.95, his raw voice 6.75; a tone of their own moved them by under 0.15. The shout scores P808 2.9 raw, 2.7 as take, 2.4 to 2.7 processed"
+    }
+   ]
+  },
+  {
+   "id": 717,
+   "stage": "tools",
+   "rule": "A voice clip whose line names our gifts ('three gifts') carries the reference images TUMBLER, SPOON and FROTHER, named with @ in the prompt, although its picture is never used: the task's comfy.py stops the order otherwise, before anything is paid.",
+   "why": "The kit reads the words of the prompt, not whether the picture goes into the film.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN VOwB, 2026-12-30: 'the prompt shows Three gifts without @TUMBLER, @SPOON, @FROTHER'; with the three images attached and named as key props it ran, every word right."
     }
    ]
   }
