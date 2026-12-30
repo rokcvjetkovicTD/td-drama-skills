@@ -1,5 +1,5 @@
 {
- "next_id": 733,
+ "next_id": 734,
  "lessons": [
   {
    "id": 1,
@@ -18331,11 +18331,12 @@
    "rule": "A task's house text for hooks (td_task 'hooks': a camera that keeps moving, quick zooms on the face) does not replace the steady frame of the start text and R44 in a drama. Ask it once at stage 1 with the reference opening's measured pace beside the question (shots, median length, how many are locked off) and recommend steady intros: short shots, people moving, one move at the strongest hit.",
    "why": "The house text is written for the editors' voice-over videos; followed literally it puts a push or a zoom into every intro shot, which the start text's lessons took out of earlier dramas, and an unasked choice is paid for in three intros.",
    "status": "confirmed",
-   "seen": 3,
+   "seen": 4,
    "ads": [
     "C20_JACKET_EN",
     "C20_MUSEUM_DE",
-    "C20_DESSERT_EN"
+    "C20_DESSERT_EN",
+    "C20_DRIVEWAY_EN"
    ],
    "created": "2026-12-30",
    "evidence": [
@@ -18353,6 +18354,11 @@
      "date": "2026-12-30",
      "ad": "C20_DESSERT_EN",
      "text": "C20_DESSERT_EN 2026-12-30, a whole drama without a reference video: asked with the intro's moving storyboard (10 shots, 23 s, steady, one push-in at the hit), the editor chose the task's moving camera for the intro ('Gibljiva po nalogi'); the rest of the ad stays steady. The recommendation was steady."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DRIVEWAY_EN",
+     "text": "C20_DRIVEWAY_EN stage 1, 2026-12-30: asked with the original's measured shots (3.7, 2.5 and 7.4 s, still frames) beside the task's moving-camera rule, the editor picked 'Original, hitrejsi': the original's shot order, a steady camera, shorter shots, one slow push."
     }
    ]
   },
@@ -19101,6 +19107,25 @@
      "date": "2026-12-30",
      "ad": "C20_DADBOD_EN",
      "text": "C20_DADBOD_EN S01a_t1, 2026-12-30: 5 s, four sheets and one plate, sound on, no audio: the look of the sheets and the plate in every frame, four people each once, every word of the one line once (written at 0.5 s, heard from 1.2 s), 52.75 credits, about 9 minutes. accent_check.py read the raw clip as American 1.00 and the restored voice as 0.00 for both sides, while the r of 'your' and 'turn' was silent (F3 2460 to 2680 Hz): the editor's ear decides."
+    }
+   ]
+  },
+  {
+   "id": 733,
+   "stage": "script",
+   "rule": "When a pack sells two products together and the story's characters name only one of them, ask once at stage 1 which pouch stands in the scenes: the named one alone, both, or none before the narrator. The editor chose the named one alone from the naming line on, with the second pouch first shown at the narrator's word for the pair.",
+   "why": "The task's pouch rule asks for both pouches wherever ours is shown, so a scene about one product would show another that nobody mentions.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRIVEWAY_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DRIVEWAY_EN",
+     "text": "C20_DRIVEWAY_EN stage 1, 2026-12-30 (Burn and Protein duo): the editor picked 'Samo Burn' over 'Obe vrecki' and 'Brez izdelka do konca'."
     }
    ]
   }
