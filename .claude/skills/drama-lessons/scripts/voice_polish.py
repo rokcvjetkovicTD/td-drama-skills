@@ -3,6 +3,9 @@
 1 s a clip. It changes no word, no timing and no level between the lines; it is the step a dialogue mixer does after the cleaning.
 
     python3 voice_polish.py <clip> [<clip> ...]              tmp/voice_new/<clip>.wav, else the sound of clips/<clip>.mp4 -> tmp/voice_polish/<clip>.wav
+    python3 voice_polish.py --lay <clip> [<clip> ...]          the same, then the polished voice into clips/<clip>.mp4 (picture copied) and tmp/<clip>_close.wav;
+                                                              the clip before it stays in clips/unpolished/<clip>.mp4. For an ad whose editor chose the polish:
+                                                              plan.json "voice_polish": {"lows": 1, "air": 1, "s": -10} makes finish_wan.sh lay it into every clip it finishes
     python3 voice_polish.py --files <in.wav>=<out.wav> ...     any voice files (a narrator's take, a block's fitted voice)
     [--lows 1.0] [--air 1.0] [--s -10] [--most 6]              how much of the low cut and of the air cut (0 = none, 1 = the house curve),
                                                               the ceiling of the s and sh sounds (dB against the vowels) and the most a frame loses
@@ -117,7 +120,11 @@ if __name__ == "__main__":
     lows, air, ceil_, most = opt("--lows", 1.0), opt("--air", 1.0), opt("--s", -10.0), opt("--most", 6.0); skip = set()
     for n in ("--lows", "--air", "--s", "--most"):
         if n in a: skip |= {a.index(n), a.index(n) + 1}
-    names = [x for i, x in enumerate(a) if i not in skip and x != "--files"]; jobs = []
+    lay = "--lay" in a
+    if "--lows" not in a and "--air" not in a and "--s" not in a and os.path.exists("plan.json"):          # the ad's own setting, when the editor chose one
+        import json; q = json.load(open("plan.json", encoding="utf-8")).get("voice_polish")
+        if isinstance(q, dict): lows, air, ceil_, most = float(q.get("lows", lows)), float(q.get("air", air)), float(q.get("s", ceil_)), float(q.get("most", most))
+    names = [x for i, x in enumerate(a) if i not in skip and x not in ("--files", "--lay")]; jobs = []
     if "--files" in a: jobs = [tuple(x.split("=", 1)) for x in names]
     else:
         os.makedirs("tmp/voice_polish", exist_ok=True)
@@ -130,4 +137,14 @@ if __name__ == "__main__":
         if miss > .15: pk = write(z, out, L0 + miss)                     # the limiter took a little loudness: once more, that much higher
         z = pcm(out)
         b, c2 = ltas(y), ltas(z); s = "" if d["s_before"] is None else f"; s sounds {d['s_before']:.1f}" + (f" > {d['s_after']:.1f} dB ({d['s_frames']} frames, at most {d['s_most']:.1f} dB)" if d["s_frames"] else " (under the ceiling)")
-        print(f"{out}: loudness {ebu(y):.1f} > {ebu(z):.1f} LUFS, peak {pk:+.1f} dB before the limiter; " + ("too short to read" if b is None else f"80-160 Hz {b[0]:.1f} > {c2[0]:.1f}, 160-315 {b[1]:.1f} > {c2[1]:.1f}, 2.5-5 kHz {b[5]:.1f} > {c2[5]:.1f}, 5-8 {b[6]:.1f} > {c2[6]:.1f}, 8-12 {b[7]:.1f} > {c2[7]:.1f}") + s)
+        if lay and out.startswith("tmp/voice_polish/"):
+            import shutil
+            c = os.path.basename(out)[:-4]; clip = f"clips/{c}.mp4"
+            if os.path.exists(clip):
+                os.makedirs("clips/unpolished", exist_ok=True)
+                if not os.path.exists(f"clips/unpolished/{c}.mp4"): shutil.copy(clip, f"clips/unpolished/{c}.mp4")
+                d = float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=duration", "-of", "csv=p=0", clip], capture_output=True, text=True).stdout.strip().strip(","))
+                subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", clip, "-i", out, "-filter_complex", f"[1:a]apad,atrim=0:{d},afade=t=out:st={d - .3:.3f}:d=0.3,aformat=channel_layouts=stereo[a]",
+                                "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", f"clips/{c}.new.mp4"], check=True)
+                os.replace(f"clips/{c}.new.mp4", clip); shutil.copy(out, f"tmp/{c}_close.wav")
+        print(f"{out}: " + ("laid into clips; " if lay else "") + f"loudness {ebu(y):.1f} > {ebu(z):.1f} LUFS, peak {pk:+.1f} dB before the limiter; " + ("too short to read" if b is None else f"80-160 Hz {b[0]:.1f} > {c2[0]:.1f}, 160-315 {b[1]:.1f} > {c2[1]:.1f}, 2.5-5 kHz {b[5]:.1f} > {c2[5]:.1f}, 5-8 {b[6]:.1f} > {c2[6]:.1f}, 8-12 {b[7]:.1f} > {c2[7]:.1f}") + s)

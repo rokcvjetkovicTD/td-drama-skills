@@ -495,6 +495,26 @@ Rules live in SKILL.md, not here.
   ceiling (57 of 59 voices came out 1 to 3.4 LU quieter, each by another amount: hold the peaks with the limiter and keep the loudness), and
   a second pass of the plain limiter put the voice 3 ms late (`alimiter ... latency=1` keeps it on the sample; cut_hiss.py then read the
   polished cut with the unpolished voice file and found 7 entries in place of 67: it now takes the voice file that fits the stem).
+  The editor heard the three versions and kept the polish (C20_OMA_DE, 2026-12-30: 'B ostane', over the version without the air cut and
+  over the unpolished one). `voice_polish.py --lay <clips>` lays it into the clips; plan.json "voice_polish" makes finish_wan.sh apply it to
+  every clip it finishes.
+- voice_polish.py AND voice_even.py on one ad: "never both" holds where voice_even.py alone reaches the mark of L401 (8 to 12 kHz at -19 dB
+  or lower in the middle, no line over -14). C20_OMA_DE's voices started brighter than C20_GIFTTAG_EN's (-15.4 dB in the middle, 89 of 215
+  lines over -14, against -17.5): voice_even.py alone left -20.8 and 17 lines over (its pull stops at -5 dB above 8 kHz), voice_polish.py
+  alone -18.9 and 47 lines. The polish on the clips and then `voice_even.py --knee -16` on the cut's voices layer: -22.4, no line over,
+  the strongest s -17.5 (reference -17.9), 5 to 8 kHz 0.7 dB over the reference film's and 8 to 12 kHz level with it
+  (`voice_polish.py --measure`), PQ 7.92 > 7.90 on fourteen stretches, lag 0, no click, every script word. So: measure first; the polish
+  when the voices start over about -16.5, voice_even.py last in either case, and the editor hears before and after.
+- The layers of a roughcut.py film: `cut_layers.py <stems> <out>` writes the voices alone (each entry's voice file fitted into the dialogue
+  stem), the effects (the clips' own sounds and the rooms) and the phrases with their speakers from the caption rows, and prints the places for
+  room_gaps.py; `cut_layers.py --remix <cut> <stems> <old voices> <new voices> <out.mp4> [<new stems>]` makes the film's sound again with
+  voice_even.py's layer, the picture copied. A caption row that waits through a silent reaction shot holds no voice: voice_even.py stops on
+  it ('no voice at ...'), so such rows are left out. Two voice files that hold the same voice (the wav and the clip's AAC copy of it) fit a
+  stem equally well and the AAC one wins by chance in the fourth decimal: take the first that fits.
+- room_gaps.py on a film whose rooms were laid low for the hiss rule (C20_OMA_DE: the party murmur at -45, kitchens at -35 on the
+  assembler's scale): no place read empty (0 to 1 percent of the pauses under -45 dB), the effects 27 to 40 dB under the speech; in the band
+  a phone plays (400 to 4000 Hz) 34 to 40 dB under. The life of a place comes from the clips' own sounds and from the music then, not from
+  the bed: read it again with the music layer.
 - breaths.py on a cut made by roughcut.py from whole clips: `breaths.py --film edl.json tmp/asm_starts.json <stems>_dia.wav` and `breaths.py
   <every spoken clip>` after the restoration, before the cut is shown. C20_OMA_DE (47 restored clips): four sounds of the people were gone
   and no line of voice_restore.py had been read as one: Maria's second sob before her first line (S04 1.0 s, back with --raw), Thomas's

@@ -10605,10 +10605,11 @@
    "rule": "A reviewer can send a finished drama back for its voices alone, although every clip passed our checks. Before a final goes out run voice_even.py on the voices layer of the whole cut: 8 to 12 kHz against 0.5 to 1 kHz at -19 dB or lower in the middle and no line over -14 dB; even it out, let the editor hear the same places before and after, and when the voice still does not please, propose Auphonic on the voices layer (R45).",
    "why": "Two days of clips were approved one by one on a phone-size review and the fault was only named at approval; the check that would have caught it is a single measurement.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_NAN_EN",
-    "C20_GIFTTAG_EN"
+    "C20_GIFTTAG_EN",
+    "C20_OMA_DE"
    ],
    "created": "2026-12-17",
    "evidence": [
@@ -10621,6 +10622,11 @@
      "date": "2026-12-29",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-29: sent back again for speech ('relatively weak speech') with 39 of 128 lines over -14 dB at 8 to 12 kHz (Sarah 24, Narrator 13), median -17.5, reference drama -26.3 with none; the check of this lesson had not been run before the upload. Now a script: voice_even.py."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE rough cut v2, 2026-12-30: after voice_polish.py (the editor's choice B) voice_even.py still warned: -18.9 dB in the middle, 47 of 215 lines over -14; voice_even.py --knee -16 on top brought -22.4 and none (v3), sent with a B against D listening file"
     }
    ],
    "history": [
@@ -17995,7 +18001,7 @@
    "stage": "voices",
    "rule": "When the editor calls restored voices unpolished although every check passes, measure the dialogue's spectrum and its s sounds against a finished film's dialogue (the ad's reference, voice_polish.py --measure) before anything else: the restoration gives each voice the tone of its guide take, and a take is a raw close recording with a full fundamental, a hyped top end and sharp s sounds, the narrator's takes most of all and each with another tone. voice_polish.py takes the voices to a film's dialogue tone (lows, air, a de-esser, the narrator's lines to one tone); the same passages before and after go to the editor in one listening file, because the listening models hear none of it.",
    "why": "PQ, P808, CPPS, the hiss band, the loudness of every line and the muffled check all passed twice while the editor heard a voice that is not polished; a tone that is wrong for the whole cast at once has no check, since every check compares the voices with each other or with their takes.",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 1,
    "ads": [
     "C20_OMA_DE"
@@ -18006,6 +18012,11 @@
      "date": "2026-12-29",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE rough cut v1, 2026-12-29 (editor: 'Glas še ni spoliran ... spoliraj po studijskih standardih'): against the reference film's dialogue ours had +6 to +9 dB at 80 to 160 Hz, +8 to +12 dB at 8 to 12 kHz and s sounds at -9 against -11.4 dB; the narrator's takes -2 to -7. Six polish variants moved PQ by under 0.1. Rough cut v2 carries the polish and went out with an A/B/C listening file; the editor's verdict is still open."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "",
+     "text": "editor: editor 2026-12-30, after the A/B/C listening file (A as in v1, B polished, C polished without the air cut): 'B ostane'"
     }
    ]
   },

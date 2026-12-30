@@ -97,7 +97,12 @@ if [ -f "tmp/${c}_headroom.json" ]; then python3 "$S/headroom_spans.py" "$c" < /
 python3 "$S/subs_tv.py" "$c" --fresh < /dev/null 2>&1 | grep -v "$F"
 if [ "$chain" != "tv" ]; then
   cp "clips/$c.mp4" "tmp/${c}_tvchain.mp4"
-  if [ "$chain" = "restore" ]; then cp "tmp/voice_new/$c.wav" "tmp/${c}_close.wav"
+  if [ "$chain" = "restore" ]; then
+    cp "tmp/voice_new/$c.wav" "tmp/${c}_close.wav"
+    # an ad whose editor chose the dialogue polish by ear (plan.json "voice_polish"; C20_OMA_DE 2026-12-30: 'B ostane'): every clip gets it right after its restoration
+    if python3 -c "import json,sys; sys.exit(0 if json.load(open('plan.json')).get('voice_polish') else 1)" 2>/dev/null; then
+      python3 "$S/voice_polish.py" "$c" < /dev/null 2>&1 | tail -1 | cut -c1-200 && [ -f "tmp/voice_polish/$c.wav" ] && cp "tmp/voice_polish/$c.wav" "tmp/${c}_close.wav"
+    fi
   elif [ "$chain" = "clean" ]; then python3 "$S/clean_voice.py" --wav "$c" < /dev/null 2>&1 | grep -v "$F" | tail -4
   else python3 "$S/close_mic.py" "tmp/iso/${c}_voice.wav" "tmp/${c}_close.wav" < /dev/null 2>&1 | tail -1; fi
   Lc=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "tmp/${c}_tvchain.mp4")
