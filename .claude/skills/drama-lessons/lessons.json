@@ -1,5 +1,5 @@
 {
- "next_id": 704,
+ "next_id": 705,
  "lessons": [
   {
    "id": 1,
@@ -18418,6 +18418,25 @@
      "date": "2026-12-30",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE stage 1, the editor: 'wan primarni vir useh zvokov'. Said for this ad; whether the music bed of R31 counts is asked when music is priced (my reading, not his words)."
+    }
+   ]
+  },
+  {
+   "id": 704,
+   "stage": "script",
+   "rule": "When the task's coffee marks are all NOT MARKED and its text would put a plain cup in every shot before the narrator first names the product, but the brief has already shown our pouch on screen before that line (handed over in the story), ask the cup once at stage 1 with both options; the editor chose the silver cup beside the pouch from the first drink on (R24, O14).",
+   "why": "Without the question the first-morning shot is made with a plain cup, against our one-cup rule, or with the silver cup against the task text, and either one can be sent back after it is paid for.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DESSERT_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DESSERT_EN",
+     "text": "C20_DESSERT_EN stage 1, 2026-12-30: line 42 (first morning) comes before line 55 (the name); the Burn pouch is handed over at line 27. Editor's answer: 'Srebrna skodelica'."
     }
    ]
   }
