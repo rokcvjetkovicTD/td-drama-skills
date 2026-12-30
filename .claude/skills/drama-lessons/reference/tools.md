@@ -1428,6 +1428,10 @@ The order that worked for a 9 minute film of 228 shots (C20_GIFTTAG_EN, 2026-12-
     mix and gives the rest to the music, so the three layers add up to the mix exactly.
   - Drive shows Command Center's own file name (UK_Final_video_I1_...); the film waits in the app for the editor's approval, tell
     them so in the closing message.
+  - A corrected film after a rejection goes the whole way again (video 19, 2026-12-30): it gets a new number, and the shot list,
+    strip, package, length and recipe are sent for that number (a recipe address works for one number only). In the shot list
+    only the replaced shots change; when a clip's first shot was replaced, its prompt moves to its next shot in the film.
+    td_task keeps reading `rejected` until the editor approves the new film in the app: that is no failed upload, say it.
 - An intros-only iteration (new intros in front of a finished ad's body): the shot list still runs to the end of the
   film. The body's shots: find its cuts (isolated spikes of the frame difference, thr 12 and 2.2 times the neighbours,
   plus the cuts noted by eye), and give each generation of the finished ad its span by laying the quoted lines of its
