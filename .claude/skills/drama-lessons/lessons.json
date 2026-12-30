@@ -1,5 +1,5 @@
 {
- "next_id": 717,
+ "next_id": 718,
  "lessons": [
   {
    "id": 1,
@@ -18721,6 +18721,25 @@
      "date": "2026-12-30",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE rough cut v4, 2026-12-30: four voices named in one review. The friend's takes lie at 148 Hz (lines at 124 to 129 Hz in the film, raw 129): she 'sounds male'. The husband's lines score 7.38 restored, 7.35 polished, 7.25 with the compressor (the women 7.61), the trainer's 7.17, 7.08, 6.95, his raw voice 6.75; a tone of their own moved them by under 0.15. The shout scores P808 2.9 raw, 2.7 as take, 2.4 to 2.7 processed"
+    }
+   ]
+  },
+  {
+   "id": 717,
+   "stage": "characters",
+   "rule": "In the animated look a tired, sad man's face still comes out with a red nose and flushed cheeks, which beside a line about a beer belly reads as a drinker. Asking for an even skin tone in the prompt does not remove it: take the red out locally and free (pull the nose's red-green value in Lab towards the forehead's inside a feathered ellipse) and pass the fixed picture on as the reference. 'Stubble' is drawn as a short full beard with a moustache; a prompt that says the skin shows through does not change it.",
+   "why": "The face still is the identity of every sheet made from it: a red nose or a beard the task does not ask for comes back in every clip.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DADBOD_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DADBOD_EN",
+     "text": "C20_DADBOD_EN, 2026-12-30: two Seedream 5.5 1K takes of the lead's before look; take 2 named 'the same natural even skin tone as his forehead' and 'stubble of about three days, the skin showing through' and kept both the red nose (Lab a 163 against 152 on the forehead) and the beard; the local fix brought the nose to the forehead's tone."
     }
    ]
   }
