@@ -18215,7 +18215,7 @@
    "stage": "scenes",
    "rule": "An insert that shows only things (the product, gifts, a table, a room) always moves: a hand does something in it (lays the scoop down, turns the pouch, lifts the cup), or the camera glides slowly closer or sideways. 'Locked off and perfectly still' is for rows with people: with only things in the frame it comes back as a photo, and steam alone does not save it. One that is already in the cut gets a free camera move from its paid still or from the clip itself (still_move.py); a move from the still also keeps the small print true that HappyWan smears at 480p. repeat_check.py lists them (STILL), shot_spec.py and preflight.py warn before a clip is paid.",
    "why": "Editor, 2026-12-29: 'Pri 8:30 je namesto vložka statična slika.' (at 8:30 there is a static picture instead of an insert). The plan had 'move': 'static' for it, the prompt said 'locked off and perfectly still ... without moving', the clip went through five cuts, and repeat_check had printed it as 'someone keeps still: no fault'.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -18236,6 +18236,16 @@
      "date": "2026-12-30",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "note: The editor turned down the free camera move over the still and the push-in on the pouch under the closing voice-over: 'Približevanje slike med VO ne paše, zato raje generiraj enak prizor kot filmski kader izdelka, v katerem se jasno vidi, da se iz skodelice dviga para' (2026-12-30). A closing product shot is generated, with moving steam that is clearly seen, and its camera does not come closer."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "editor: C20_NEIGHBOUR_EN: the product shots with moving steam and a sideways glide approved with the final, video 20, 2026-12-30."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "",
+     "text": "retired: merged into craft.md (rows that show only things; steam) (2026-12-30)"
     }
    ]
   },
@@ -18705,7 +18715,7 @@
    "stage": "voices",
    "rule": "A closing product voice-over is directed like the speaker's warmest scene line, said quietly to one friend ('softly, smiling, telling a close friend across the kitchen table'), never 'confident' or 'clear', with 0.4 to 0.7 s between its sentences; the editor hears it before it goes into the film.",
    "why": "Sales copy read 'warm, confident' and 'warm, clear' with long even pauses sounds like an announcer, and no meter shows it.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -18721,6 +18731,16 @@
      "date": "2026-12-30",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN 2026-12-30: three warm readings heard side by side; the editor on Jane 2 ('[quietly, kind, a little moved]', '[warmly]', '[friendly, relaxed]', '[kindly, sure]'; pauses about 0.7 s): 'Drugi glas je še najboljši', over 'softly, smiling, telling a close friend' and over HappyWan with her sample."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "editor: C20_NEIGHBOUR_EN: the editor approved the final with this voice-over in the app, video 20, 2026-12-30."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "",
+     "text": "retired: merged into craft.md (closing product voice-over) (2026-12-30)"
     }
    ]
   },
@@ -18851,7 +18871,7 @@
    "stage": "prompts",
    "rule": "For a hot drink whose steam has to be seen, give the steam its own block in the prompt (just poured, two or three ribbons from the whole surface, two cup heights above the rim, always followed by new ones, the low sun from behind through it, against a darker blurred background) and let the camera glide sideways, 'every object keeps its size, never closer'; keep the things at the side the camera leaves a hand's width inside the frame.",
    "why": "'Thin steam rises slowly' beside a locked camera came back as a photo; a sideways glide carries things out of the frame on one side.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -18862,6 +18882,16 @@
      "date": "2026-12-30",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S38dS and S38eS, 2026-12-30: clear curling steam in both first takes, size x0.997 and x0.998 over the shot, products right; the frother's whisk left the frame at the left after about 1.5 s."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "editor: C20_NEIGHBOUR_EN: both steam shots approved with the final, video 20, 2026-12-30."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "",
+     "text": "retired: merged into craft.md (rows that show only things; steam) (2026-12-30)"
     }
    ]
   },
