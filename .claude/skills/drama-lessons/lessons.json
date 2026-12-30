@@ -1,5 +1,5 @@
 {
- "next_id": 726,
+ "next_id": 727,
  "lessons": [
   {
    "id": 1,
@@ -18938,6 +18938,25 @@
      "date": "2026-12-30",
      "ad": "C20_DESSERT_EN",
      "text": "C20_DESSERT_EN S08s_t1 (24 s, 5 rows): SETUP H 11.2 to 19.6 s, eyes at 11 percent, the forehead out of the frame; SETUP D (close-up, no hand words) at 35 percent in the same clip. Patch S08sp_t1 (10 s, 0.50 USD) with the still refs/S08s_H_start.png (0.051 USD, eyes 38 percent): eyes 34 percent for the whole shot, every word, 161 Hz against 158 Hz; the pause after the first sentence 2.0 s against 0.5 s."
+    }
+   ]
+  },
+  {
+   "id": 726,
+   "stage": "prompts",
+   "rule": "A one-speaker coverage clip in which the partner is seen from behind says what the partner does while she listens, in every row that shows her: she stands still, her head level, her answer comes in another shot. Left open, HappyWan lets her answer a question with a nod, and the clip reads as a woman who nods and says nothing. Such a clip never goes to the editor alone as if it were the scene: either it is shown cut together with the partner's lines, or the message and a label on the picture say which lines are missing and where they will be cut in.",
+   "why": "The editor judges half a dialogue as the scene, sees a mute partner and loses trust in a clip that is right for its half; and a nod where an answer belongs stays in the cut unless the edit trims it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DESSERT_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DESSERT_EN",
+     "text": "C20_DESSERT_EN S08s (the pilot, Sarah's lines of the reveal, Diane with her back to the camera): Diane's head dips 11 px while Sarah asks her age and nods 11 px down and up on 'What do you use?'; her lines 'Sixty-four.' and 'Here, take this.' are other clips, not made yet. The editor: 'Zakaj prodajalka samo pokima, ne da bi kaj rekla? Izpade čudno.'"
     }
    ]
   }
