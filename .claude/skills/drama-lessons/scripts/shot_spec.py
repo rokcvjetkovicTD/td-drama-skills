@@ -239,7 +239,8 @@ def main():
         if arr == "depth" and len(fr) >= 2: parts.append(f"{frn[0]} nearer the camera, {frn[1]} further back")
         if arr == "face" and len(fr) >= 2: parts.append("facing each other in profile")
         if sd: parts.append(", ".join(f"{nm(n)} screen-{s}" for n, s in sd.items()) + (f", looking screen-{st['look']}" if st.get("look") else ""))
-        mword = MOVES[move].format(who=nm(speaker) if speaker else who, focus_from=st.get("focus_from", ""), focus_to=st.get("focus_to", ""), ends=f"{st['ends_on']}, " if st.get("ends_on") else "")
+        mword = MOVES[move].format(who=who if move.startswith("orbit_") else (nm(speaker) if speaker else who),      # an orbit goes round everyone in the frame, an arc round the speaker
+                                   focus_from=st.get("focus_from", ""), focus_to=st.get("focus_to", ""), ends=f"{st['ends_on']}, " if st.get("ends_on") else "")
         if move == "rack_focus": dof = "background softly out of focus"
         parts += [angw, f"{f} mm lens look", dof, mword]
         line = f"SETUP {k}: " + ", ".join(parts) + (f". Identical framing every time SETUP {k} returns." if move == "static" else f". The same focus pull every time SETUP {k} returns." if move == "rack_focus" else f". The same smooth move every time SETUP {k} returns.")

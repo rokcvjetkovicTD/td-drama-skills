@@ -1,5 +1,5 @@
 {
- "next_id": 707,
+ "next_id": 708,
  "lessons": [
   {
    "id": 1,
@@ -10638,6 +10638,11 @@
      "date": "2026-12-30",
      "ad": "C20_GIFTTAG_EN",
      "text": "note: C20_GIFTTAG_EN v19 (2026-12-30): voice_even.py changed the speech almost like the Auphonic pass this reviewer approved on C20_NAN_EN: 4 to 8 kHz -2.4 dB (Auphonic -3.5), 8 to 12 kHz -6.8 (-6.9), 12 to 16 kHz -6.9 (-8.1), below 2 kHz the same. It does not lift the quality score: 7 short lines stay at PQ 6.5 to 6.9. Whether the reviewer accepts it is open"
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_OMA_DE",
+     "text": "note: C20_OMA_DE 2026-12-30: after hearing the polished voices against the evened ones the editor asked for clearer and more pronounced voices. The evened layer passes the check but is the softer of the two; a layer with a compressor and a clearer target (1.25 to 5 kHz +1.6 to +2.7 dB, from 9 kHz as the check asks) passes it too. His verdict on it is open"
     }
    ],
    "history": [
@@ -18335,10 +18340,10 @@
   {
    "id": 700,
    "stage": "prompts",
-   "rule": "HappyWan makes a sideways camera move that one row asks for in a short camera sentence after the start framing and the action: name the direction and where the move ends (the end framing and on whom), give a slow arc its whole row of 3.5 to 4.5 s with one line, and keep a whip pan or an orbit in a row where nobody speaks. A slow arc then runs at 0.1 to 0.25 frame widths a second from the first frame to the cut, a whip pan at 2 to 3 for about two frame widths, an orbit round a pair that turns at about 1 (move_profile.py). An arc round one person with no direction and no end comes back held, and a pan to a thing and back inside one row comes out about half the time: plan that as a cut to an insert. Our own wording (shot_spec arc_left, arc_right, whip_pan_left, whip_pan_right, orbit_left, orbit_right with ends_on) is untested: the first one of an ad is its test (T15) before a scene is planned on it.",
+   "rule": "HappyWan makes a sideways camera move that one row asks for in a short camera sentence after the start framing and the action: name the direction and where the move ends (the end framing and on whom), give a slow arc its whole row of 3.5 to 4.5 s with one line, and keep a whip pan or an orbit in a row where nobody speaks. A slow arc then runs at 0.1 to 0.25 frame widths a second from the first frame to the cut, a whip pan at 2 to 3 for about two frame widths, an orbit round a pair that turns at about 1 (move_profile.py). An arc round one person with no direction and no end comes back held, and a pan to a thing and back inside one row comes out about half the time: plan that as a cut to an insert. Our own arc wording (shot_spec arc_left, arc_right with ends_on, repeated in the row, in FORMAT, FRAMING and HEADROOM) makes the move on the first try; the arc closes in for as long as it runs, so its row ends half a second after the line, and the speaker's eyes keep their height all the way. Our whip pan and orbit wordings are untested: the first one of an ad is its test before a scene is planned on it.",
    "why": "An asked move that comes back held costs a take, and an arc planned without its end frame cannot be checked for screen sides, light and the 1:1 crop before the price.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 3,
    "ads": [
     "C20_DANCE_EN"
    ],
@@ -18348,7 +18353,20 @@
      "date": "2026-12-30",
      "ad": "C20_DANCE_EN",
      "text": "C20_DANCE_EN, 2026-12-30, the finished ad it was built on (another editor's prompts, 21 generations, 147 rows): 19 rows asked for a sideways move and 16 came out: slow arcs 6 of 8, fast arcs round a pair 3 of 3, whip pans 4 of 4, with a walk 2 of 2, a pan to a hand or a cup and back 1 of 2; 108 of the 147 rows asked for a push-in or a crash zoom."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DANCE_EN",
+     "text": "Test T15 (for no video, 2026-12-30): the held clip and the arc clip from one prompt; the arc travelled 0.67 of a frame width in 5 s at 0.06 to 0.23 a second, both people on their sides, 9 of 9 words, the speaker's eyes at 36 to 38 percent of the frame height from the first second to the last, her face from 13 to 27 percent."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DANCE_EN",
+     "text": "The editor on the arc clip of test T15 (2026-12-30): the test is confirmed, a very good camera movement; he asks for the other moves to be tried too."
     }
+   ],
+   "history": [
+    "HappyWan makes a sideways camera move that one row asks for in a short camera sentence after the start framing and the action: name the direction and where the move ends (the end framing and on whom), give a slow arc its whole row of 3.5 to 4.5 s with one line, and keep a whip pan or an orbit in a row where nobody speaks. A slow arc then runs at 0.1 to 0.25 frame widths a second from the first frame to the cut, a whip pan at 2 to 3 for about two frame widths, an orbit round a pair that turns at about 1 (move_profile.py). An arc round one person with no direction and no end comes back held, and a pan to a thing and back inside one row comes out about half the time: plan that as a cut to an insert. Our own wording (shot_spec arc_left, arc_right, whip_pan_left, whip_pan_right, orbit_left, orbit_right with ends_on) is untested: the first one of an ad is its test (T15) before a scene is planned on it."
    ]
   },
   {
@@ -18408,9 +18426,10 @@
    "rule": "The video model's own sound is the first source of everything heard in a scene: speech, the room, steps and effects. A made or library sound is laid only where the clip's own sound is missing or fails its check, and the prompt names the sounds the scene needs.",
    "why": "A laid sound does not sit in the picture's room or on the action as the clip's own does, and two sources in one scene are heard as a change of place.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_MUSEUM_DE"
+    "C20_MUSEUM_DE",
+    "C20_OMA_DE"
    ],
    "created": "2026-12-30",
    "evidence": [
@@ -18418,6 +18437,11 @@
      "date": "2026-12-30",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE stage 1, the editor: 'wan primarni vir useh zvokov'. Said for this ad; whether the music bed of R31 counts is asked when music is priced (my reading, not his words)."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE 2026-12-30, a cut made with takes before this rule: the editor asked whether the model's sound is used for the voices and all effects. The count that answered it: 605 of 691 s are the clips' own voices and actions (the voices restored), 76 s of narration are recorded takes, the four rooms are ordered beds 27 to 40 dB under the speech, no spot effect was added. He got the clips' raw sound beside the finished voices in one listening file"
     }
    ]
   },
@@ -18466,6 +18490,25 @@
   },
   {
    "id": 706,
+   "stage": "script",
+   "rule": "When the task's coffee marks are all NOT MARKED and its text would put a plain cup in every shot before the narrator first names the product, but the brief has already shown our pouch on screen before that line (handed over in the story), ask the cup once at stage 1 with both options; the editor chose the silver cup beside the pouch from the first drink on (R24, O14).",
+   "why": "Without the question the first-morning shot is made with a plain cup, against our one-cup rule, or with the silver cup against the task text, and either one can be sent back after it is paid for.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DESSERT_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DESSERT_EN",
+     "text": "C20_DESSERT_EN stage 1, 2026-12-30: line 42 (first morning) comes before line 55 (the name); the Burn pouch is handed over at line 27. Editor's answer: 'Srebrna skodelica'."
+    }
+   ]
+  },
+  {
+   "id": 707,
    "stage": "prompts",
    "rule": "On HappyWan a sound asked for in the background line can bring its source into the picture: before the price, read the DIALOGUE background of every clip for sounds made by people or things that are not in the shot (steps, suitcase wheels, voices, traffic) and either say where the source is ('behind the camera, never in the frame') or leave the sound to another clip of the place.",
    "why": "A stranger who crosses a close shot or walks behind the lead in her last frame costs the shot or a regeneration, and a negative prompt did not stop it.",
