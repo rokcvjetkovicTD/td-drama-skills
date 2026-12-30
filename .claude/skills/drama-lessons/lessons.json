@@ -18561,7 +18561,7 @@
    "stage": "characters",
    "rule": "Measure an after sheet's most neutral portrait against the before face before anything is made from it (same_face.py). When it reads like another woman (about 7 percent or more), remake it once: name the before face's own features in place of the generic beauty ones (her own lips, her own straight brows, her own eyes; never full plush lips, arched brows, large eyes) and pass one identity picture with two views of her side by side, the front and a three-quarter portrait, so the price stays the same. Then look at every small portrait: the before face comes back in a whole row, which is replaced by a copy of the row above (free, R13).",
    "why": "An after that is a different woman breaks the reveal for the viewer, and every later look and clip is made from that sheet, so a late change means making them all again.",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 1,
    "ads": [
     "C20_DESSERT_EN"
@@ -18572,6 +18572,11 @@
      "date": "2026-12-30",
      "ad": "C20_DESSERT_EN",
      "text": "C20_DESSERT_EN 2026-12-30: take 1 (the benchmark wording unchanged) 8.6 percent on a neutral portrait, take 2 with the features named and a two-view identity picture 4.9 percent for 0.051 USD; all five portraits of its bottom row came back as the before face and were replaced by the middle row. The week-four edit of it kept the face."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "",
+     "text": "editor: novi potem je TOP (editor on take 2 of the after sheet, C20_DESSERT_EN, 2026-12-30)"
     }
    ]
   }
