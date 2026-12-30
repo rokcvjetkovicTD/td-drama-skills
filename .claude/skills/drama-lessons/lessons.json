@@ -1,5 +1,5 @@
 {
- "next_id": 735,
+ "next_id": 736,
  "lessons": [
   {
    "id": 1,
@@ -18866,6 +18866,11 @@
      "date": "2026-12-30",
      "ad": "C20_JACKET_EN",
      "text": "C20_JACKET_EN accent tests T01 and T02, 2026-12-30 (4 s each, 0.40 USD): Emma British 0.98 and James British 1.00 on the voice alone, 'mum' heard as 'mum', F3 in 'your' 2435 to 2620 Hz and in 'car' 2350 to 2430 Hz (before: falling to 2100); Emma's raw clip still read American 1.00 with the hall under her."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_JACKET_EN",
+     "text": "note: C20_JACKET_EN, 2026-12-30: the editor approved intro 1 (rough cut v4) with the three voices made this way: 'Potrdi uvod 1'. Emma's raw clip with the hall under her still read American on the meter and the team's gate heard 'mom'; his ear passed it."
     }
    ],
    "history": [
@@ -19165,6 +19170,25 @@
      "date": "2026-12-30",
      "ad": "C20_DADBOD_EN",
      "text": "C20_DADBOD_EN S01a_t2 and S01b_t2, 2026-12-30: with an EYELINES line per setup (whom each person looks at and on which screen side), the look repeated in the row and the turn that makes the reverse shot possible written at the end of the shot before, every look held in 22 enlarged frames on the first retry: the caller speaks to the lead, the couple look at the lead's head at the frame edge, the lead's close shot looks to the couple's side and drops straight down and back. 137.15 credits for both."
+    }
+   ]
+  },
+  {
+   "id": 735,
+   "stage": "locations",
+   "rule": "Loose material in a set (shovelled snow, leaves, sand, gravel) is planned low and with sloping sides, and the photo prompt says how it got there and how much there is: about as deep as on the roofs and hedges, a soft uneven ridge between ankle and knee high that runs out into the lawn. A tall box in the Blender set comes back as a straight wall of snow.",
+   "why": "The photo model keeps the shape and height of the grey box, and the viewer sees a wall nobody could have shovelled out of ten centimetres of snow.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRIVEWAY_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DRIVEWAY_EN",
+     "text": "C20_DRIVEWAY_EN L02 masters t1, 2026-12-30: banks 0.85 m high as boxes became straight walls; editor: the ploughed snow makes no sense and is unrealistic. The low version is planned, not generated yet."
     }
    ]
   }
