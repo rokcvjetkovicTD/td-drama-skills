@@ -1,5 +1,5 @@
 {
- "next_id": 708,
+ "next_id": 709,
  "lessons": [
   {
    "id": 1,
@@ -18512,7 +18512,7 @@
    "stage": "prompts",
    "rule": "On HappyWan a sound asked for in the background line can bring its source into the picture: before the price, read the DIALOGUE background of every clip for sounds made by people or things that are not in the shot (steps, suitcase wheels, voices, traffic) and either say where the source is ('behind the camera, never in the frame') or leave the sound to another clip of the place.",
    "why": "A stranger who crosses a close shot or walks behind the lead in her last frame costs the shot or a regeneration, and a negative prompt did not stop it.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_JACKET_EN"
@@ -18523,6 +18523,30 @@
      "date": "2026-12-30",
      "ad": "C20_JACKET_EN",
      "text": "C20_JACKET_EN S01 pilot, 2026-12-30: the background asked for 'a soft murmur of a few distant voices, suitcase wheels rolling on stone far away'; every row said Sarah alone and the negative prompt held 'a man in the frame, a second person in the foreground'. The clip came with a dark-haired man crossing the close shot's foreground at 6.2 to 6.9 s and two passers-by pulling suitcases behind her at 11 to 12.5 s. One clip, the cause is a reading, not proven."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "",
+     "text": "retired: wrong reading of the cause (found the same day by reading the rows again): the pilot's own rows had asked for the people, 'her eyes follow someone who turns away from her' and 'two travellers with wheeled suitcases cross the hall'; the background sound line is not shown to be the cause. The true finding is a new lesson"
+    }
+   ]
+  },
+  {
+   "id": 708,
+   "stage": "prompts",
+   "rule": "A row names a person only when that person may be seen in the shot: 'her eyes follow someone who turns away from her' put a stranger into a close single, crossing the foreground for 0.7 s, against a negative prompt of 'a man in the frame' and only her sheet attached. Direct eyes by their path and pace ('her eyes move slowly from screen-left to the left edge of the frame and stay there'), and keep background people out of the row whose last second must show her alone: travellers asked for as 'far behind her, small and out of focus' came at half her height right behind her.",
+   "why": "An unplanned person in a single costs the reaction it was made for, or a regeneration; a second look at the row before the price costs nothing.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_JACKET_EN",
+     "text": "C20_JACKET_EN S01 pilot, 2026-12-30 (HappyWan, 13 s, three rows): row 2 held 'her eyes follow someone who turns away from her': a dark-haired man in a dark jacket, not the husband, crosses the foreground at 6.2 to 6.9 s; row 3 held 'Far behind her two travellers with wheeled suitcases cross the hall ... small and out of focus': a woman and a man pass directly behind her at 11 to 12.5 s. scene_check.py pre, preflight.py and people_check.py passed."
     }
    ]
   }
