@@ -1,5 +1,5 @@
 {
- "next_id": 734,
+ "next_id": 735,
  "lessons": [
   {
    "id": 1,
@@ -19126,6 +19126,25 @@
      "date": "2026-12-30",
      "ad": "C20_DRIVEWAY_EN",
      "text": "C20_DRIVEWAY_EN stage 1, 2026-12-30 (Burn and Protein duo): the editor picked 'Samo Burn' over 'Obe vrecki' and 'Brez izdelka do konca'."
+    }
+   ]
+  },
+  {
+   "id": 734,
+   "stage": "locations",
+   "rule": "Loose material in a set (shovelled snow, leaves, sand, gravel) is planned low and with sloping sides, and the photo prompt says how it got there and how much there is: about as deep as on the roofs and hedges, a soft uneven ridge between ankle and knee high that runs out into the lawn. A tall box in the Blender set comes back as a straight wall of snow.",
+   "why": "The photo model keeps the shape and height of the grey box, and the viewer sees a wall nobody could have shovelled out of ten centimetres of snow.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRIVEWAY_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DRIVEWAY_EN",
+     "text": "C20_DRIVEWAY_EN L02 masters t1, 2026-12-30: banks 0.85 m high as boxes became straight walls; editor: the ploughed snow makes no sense and is unrealistic. The low version is planned, not generated yet."
     }
    ]
   }
