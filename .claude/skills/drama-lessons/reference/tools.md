@@ -121,6 +121,10 @@ Rules live in SKILL.md, not here.
   A measurement cannot hear; the editor can, before anything is paid.
 
 ## previs.py: the moving storyboard
+- It reads each setup's "cam", "aim" and "lens" from the setups file itself, not from blocking/<Lxx>_cameras.json: a setup that
+  blender_set.py placed on its own stops it with KeyError 'cam', and a hand-placed one without "lens" with KeyError 'lens'. After the
+  last blender_set.py run copy the three values of every setup from <Lxx>_cameras.json into the setups file, run shot_spec.py again, then
+  previs.py (C20_DESSERT_EN L05, 2026-12-30). An INSERT row shows an empty grey frame unless the previs file gives it a prop that someone holds.
 - Since 2026-12-24 it seats everyone the setups file marks "sitting" (0.40 m lower, as blender_set.py builds them): before, every mannequin
   stood, and at a dinner table the close setups showed a torso or a frame filled by the foreground person's back (C20_DUBAI_DE L01). A "z"
   in a position still wins.
