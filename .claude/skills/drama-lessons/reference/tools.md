@@ -121,6 +121,10 @@ Rules live in SKILL.md, not here.
   A measurement cannot hear; the editor can, before anything is paid.
 
 ## previs.py: the moving storyboard
+- It reads each setup's "cam", "aim" and "lens" from the setups file itself, not from blocking/<Lxx>_cameras.json: a setup that
+  blender_set.py placed on its own stops it with KeyError 'cam', and a hand-placed one without "lens" with KeyError 'lens'. After the
+  last blender_set.py run copy the three values of every setup from <Lxx>_cameras.json into the setups file, run shot_spec.py again, then
+  previs.py (C20_DESSERT_EN L05, 2026-12-30). An INSERT row shows an empty grey frame unless the previs file gives it a prop that someone holds.
 - Since 2026-12-24 it seats everyone the setups file marks "sitting" (0.40 m lower, as blender_set.py builds them): before, every mannequin
   stood, and at a dinner table the close setups showed a torso or a frame filled by the foreground person's back (C20_DUBAI_DE L01). A "z"
   in a position still wins.
@@ -527,8 +531,12 @@ Rules live in SKILL.md, not here.
   stronger, 8 to 12 kHz -21.7 dB in the middle with no WARN, the strongest s -15.7, PQ 7.92 > 7.85, the floor between the words
   -76 > -72 dB, lag 0, no click. The compressor goes first: the evening tool then holds the s sounds the compressor lifted. With a
   target that was softer only by 2 dB at 9 kHz, 12 lines stayed over -14 dB. It went out as B / E / W (W: the clips' raw sound from
-  the Demucs stems of the raw files, the restoration's mutes laid on the voice stem, each part at the loudness of its B part); the
-  editor's verdict is open.
+  the Demucs stems of the raw files, the restoration's mutes laid on the voice stem, each part at the loudness of its B part), and
+  the editor kept E ('E ostane'). The chain is `voice_clear.py <voices.wav> <phrases.json> <out.wav>` now; plan.json "voice_clear"
+  names the approved layer. The layer the editor heard is the one that is laid: voice_even.py was changed by another session between
+  the listening file and the cut (it now keeps every line's loudness), and the same command gave a layer in which 18 of 215 lines
+  stood more than 1 dB (up to 2.9) apart from the approved one. A layer is built again only when the cut's sound changes, and then
+  the editor is told that the tool moved.
 - The layers of a roughcut.py film: `cut_layers.py <stems> <out>` writes the voices alone (each entry's voice file fitted into the dialogue
   stem), the effects (the clips' own sounds and the rooms) and the phrases with their speakers from the caption rows, and prints the places for
   room_gaps.py; `cut_layers.py --remix <cut> <stems> <old voices> <new voices> <out.mp4> [<new stems>]` makes the film's sound again with
@@ -714,6 +722,12 @@ Rules live in SKILL.md, not here.
   times found by hand.
 
 ## swap_shot.py: recasting one speaker
+- In an ad made with takes a recast is finished only when the old voice is out of reach: the same hour its own files go to takes/dropped/ (a series with several speakers stays for the others), every line of that
+  speaker is cut again, phone lines and voice-over too, and voice_source.py says OK (Before a final goes out). From then on a line is cut from the new voice's folder, never from takes/<scene>_iso.mp3.
+- A voice-over exchanged in a finished film (free, C20_NEIGHBOUR_EN 8:20): the old one lies in the voices layer as a plain sum, so it is taken out exactly (its place and gain by correlation, -166 dB left); the
+  new phrases start where the old ones did, 0.2 to 0.4 s behind the cut of their shot, the last one ends 0.1 s before the closing chord. Jane read the same text in 13 s where Charmion took 17: the picture
+  stays, the pauses grow to 0.6 to 1.3 s, the music rises by 2.5 to 4 dB in them and keeps its 15.5 dB under every word; captions on the new words, patch_film.py puts only that ending in.
+  A word that has to go ('three free gifts') goes at two places of the same sound, pitch and level: the end of the r in 'three' to the end of the r in 'free', 0.29 s, 268 against 270 Hz.
 - When the editor rejects one speaker's voice after clips are finished, patch only that speaker's shots, never whole
   clips: one priced batch of one-shot patches (whole clips cost two to three times more) [L436]
 - Each patch opens exactly on a frame of the old shot (from the _TV file after headroom), a mid-shot frame as second
@@ -1001,6 +1015,19 @@ Rules live in SKILL.md, not here.
   (here -15 ms, correlation 0.89), then finish the clip from that raw. Judge the words on a transcription of the whole clip: a window of one
   short sentence flipped between 'Liegt ... Genen' and 'Legt ... Gehen' with the hint it was given, for the good take too.
 
+## blender_set.py: children, and one hall for several locations
+- The mannequins are adults (eyes at 1.58 m standing). A child of about ten stands with `"z": -0.33` in "positions": the
+  body sinks into the floor, the eyes sit at 1.25 m, and every single is framed and checked at the child's own eye
+  height (C20_MUSEUM_DE, 2026-12-30: four girls, MCU eyes at 30 percent on the first run).
+- Several locations in one large room (a museum hall with four stops): write the room and the furniture once in a small
+  builder in the ad's blocking folder (a file of that ad, not of this skill) that writes one `<Lxx>_setups.json` per location with its own
+  positions, setups and light. Each file keeps its own id, and no object can stand differently in two of them.
+- The people-side cameras decide the axes: put what the people look at (the cases) on the -y side and the room behind
+  them on +y, so the automatic singles show faces with the hall behind; the few views from the other side (a wide from
+  behind the class) get "cam" and "aim" by hand and a "line_ok".
+- The prompts in tmp/<Lxx>_photoreal_prompts.json say 'photoreal wide photograph': for an animated ad write the wide's
+  prompt by hand ("a finished wide frame of a stylised 3D animated feature film", animated.md 1 and 3).
+
 ## shot_spec.py: the camera height of an insert
 - An insert takes "angle" too (2026-12-28): slightly_high = 'a little above it, looking down into it at about 35 degrees' (a plate, an open box, into a
   cup), slightly_low = 'low, just above the ground' (something set down on a floor); without it 'at table height', from where nobody sees into a box.
@@ -1251,6 +1278,10 @@ Rules live in SKILL.md, not here.
 - Since 2026-12-30 a place's bed and its foley come from the clips' own sound (the Demucs no_vocals recipes below); an
   el_sfx.py sound is ordered only when the editor has agreed to ElevenLabs for that item (L701). The el_sfx.py notes
   below hold for those cases and for the beds older ads already have.
+- An ad on the voice chain "raw" (process.md 7; raw_sound.py) lays no bed and no own-sound layer: skip the notes of this
+  section for it until a join between two clips jumps. raw_sound.py gives a clip one gain, read on its loud blocks and held
+  by its highest peak, with no limiter: the first version took the usual loudness reading (-30 LUFS for a clip whose one
+  line stood at -22), gave +14 dB and a limiter pressed 9 dB off the words (C20_JACKET_EN S01, 2026-12-30).
 - `bed_from_clips.py <out.wav> <clip_id or sound file> ...` builds that bed in one step (free, a few seconds): the quarter
   seconds of each clip's no_vocals stem that hold no event and no word, set to one level, shuffled into a loop of 30 s and
   passed through air_bed.py's low-pass, because the steady sound of a HappyWan clip is the place's air and the model's hiss
@@ -1286,6 +1317,14 @@ Rules live in SKILL.md, not here.
   neighbours, level each to the same rms, loop them in random order with 60 ms crossfades to about 30 s at -54 dBFS rms,
   then set it as plan.json "sound" bed (C20 L03: sfx/L03_room_from_clips.wav from S20, a review sequence of seven clips
   at 0 percent dead air) [L526]
+- `room_from_clips.py <out.wav> <the place's clip ids> --air` is that recipe for a whole place, over all its clips, with air_bed.py
+  (three poles) after it. C20_OMA_DE rough cut v4 (2026-12-30): ten places from their own clips in place of four ordered beds, at "db"
+  -35 to -44 in the edit list: no entry over the hiss limit (rooms at 1 to 4 kHz median -58 dB to the speech), 0 to 8 percent of a
+  place's pauses empty, rooms and effects 31 to 40 dB under the speech. No bed held a word (a recogniser on each). What the ordered
+  party bed carried, guests behind a wall, is not in a bed made of the quiet quarter seconds: of the party only what the model put
+  into the clips is heard, so say that to the editor. To try room levels without assembling the picture again, the assembler's room
+  loop can be run alone on the dialogue stem (same levels; the loop's phase differs after a split entry); the cut that goes out is
+  assembled by roughcut.py with the final levels.
 - voice_restore.py after a line, in a shot where the person walks off: the restoration read her steps as a phrase, lifted them
   14 dB and gave them a voice-like sound (C20_OMA_DE S47: voice_swap.py printed BACK 6.16-6.85 (-67>-3); in the raw those
   seconds were unvoiced, 29 dB under the line; a recogniser read a whole sentence into the restored version). Every BACK
@@ -1385,7 +1424,12 @@ Rules live in SKILL.md, not here.
 - Key: chroma_cqt of the harmonic part per 5 s against the Krumhansl profiles; one key over a whole act means one cue.
   Harmony changes: cosine distance of the chroma 2 s before and after each moment.
 
-## Before a final goes out: accent_check.py, vowel_check.py, voice_even.py, room_gaps.py
+## Before a final goes out: voice_source.py, accent_check.py, vowel_check.py, voice_even.py, room_gaps.py
+- `scripts/voice_source.py` (half a minute, free; for an ad made with ElevenLabs takes in which a speaker was recast) names the recording behind every line file, every guide and every phone line, and with
+  `--also Sarah=<voices layer>@<from>-<to>` behind the voice-over. Both series of takes say the same words, so transcript, captions, levels and PQ pass with a dropped voice too: C20_NEIGHBOUR_EN carried
+  the first Sarah in its voice-over (8:20 to the end) and the first James in one phone line (6:44) up to version 21, until the editor asked where the voice-over came from (2026-12-30). Both had been cut
+  again days after the recast out of takes/<scene>_iso.mp3. On the ad as it stood that morning the script names these two and no other, on the repaired one none. Run it right after a recast, after every
+  re-cut or restore of a line, and before the final; 'unclear' is a line whose end we made ourselves, or one HappyWan spoke (then its guide counts).
 - `scripts/accent_check.py <file>[@from-to,...]` (English only, 1 to 8 s a stretch, a whole film in 6 minutes in the background, 1.26 GB on the first run) reads the American and the British share of a
   voice. HappyWan copies the accent of Audio 1; a British voice sample beside it does not correct it: C20_GIFTTAG_EN's 'And?', 'Because they sell out fast ...' and
   'How many?' read 0.97 to 1.00 American in the take, the raw clip and the finished voice, the two longer lines of the same clip and voice 0.90 to 0.95 British.
@@ -1413,7 +1457,8 @@ Rules live in SKILL.md, not here.
   reference first, the house film when the ad has none.
 - After it read every line's level against the old layer: the first version gave back at most 2 dB of what the equaliser took, and 21 of 142 lines had come out up to 2.3 dB quieter in the film. Now each
   line keeps its loudness within 0.3 dB, only lines far under their speaker's usual level come up (at most 3 dB).
-- What goes in: phrases.json from the caption rows, the rows of one speaker that follow within 0.3 s joined into one line, a border between two speakers in the quietest moment between them (rows 0.02 s
+- What goes in: every line of lines.json, the voice-over and a scene with captions of its own too; the script names voices no row covers (WARN outside: C20_NEIGHBOUR_EN's list ended with the clips' captions,
+  so the last line and the voice-over stayed as they were while the editor was told 'the whole film'). phrases.json from the caption rows, the rows of one speaker that follow within 0.3 s joined into one line, a border between two speakers in the quietest moment between them (rows 0.02 s
   apart made the gain jump inside a word: a click). A scene that lies whole in the voices layer (its bed, steps, beeps) is taken apart first, voices alone into the script, the rest added back after it;
   a line spoken through a phone filter in the effects layer stays out. The script holds peaks at the layer's own ceiling and never lifts a line over it.
 - `scripts/room_gaps.py` lists the pauses of every place that hold only voice and music. Clips whose own sound was turned off for its hiss (own_db -60 in an intercut.py list) are the first suspects:
@@ -1488,6 +1533,8 @@ The order that worked for a 9 minute film of 228 shots (C20_GIFTTAG_EN, 2026-12-
     for a 1080x1920 picture). A caption, a label or the music can then be changed long after the container is gone.
   - The stems of the parts rarely carry the final levels. `scripts/examples/recipe_layers_example.py` measures them against the
     mix and gives the rest to the music, so the three layers add up to the mix exactly.
+    Voices and effects that went through one gain and one limiter do not add up by themselves (C20_NEIGHBOUR_EN: 11 dB under the film): run that limiter again on their sum, read its gain curve (output
+    divided by input, at the limiter's own delay: one sample there) and lay it on both layers: -119 dB. Measure the sum before the hand-in, after every late change of a voice.
   - Drive shows Command Center's own file name (UK_Final_video_I1_...); the film waits in the app for the editor's approval, tell
     them so in the closing message.
   - A corrected film after a rejection goes the whole way again (video 19, 2026-12-30): it gets a new number, and the shot list,
