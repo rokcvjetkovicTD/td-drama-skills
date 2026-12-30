@@ -688,6 +688,8 @@ Rules live in SKILL.md, not here.
   the best laid it over the nasal and the last 15 ms of the vowel (3.455 to 3.545 s for a nasal at 3.48 to 3.54), no gain: 5 of
   6 readings (small and medium, the word, the phrase, the sentence) heard 'vierzig', the original 1 of 6. Swapping the vowel for
   the speaker's short i as well made most placements worse. A donor shorter than 50 ms stops the script on a long slot.
+  The editor heard this repair as a cut at once (the ad runs on the raw chain): the recogniser votes pick the best placement,
+  they do not say it is inaudible. Send such a repair as an excerpt beside the original and offer the new take with it.
 - Step by step: demucs stems of the raw clip; sound_profile.py on the vocal stem for the wrong word and donor words
   (same clip, same sentence when possible); name the missing or wrong sound [L152]
 - A missing ch shows as one unbroken voiced stretch, a glide as a moving centroid. Donors within about 10 percent of the
@@ -1646,6 +1648,9 @@ The order that worked for a 9 minute film of 228 shots (C20_GIFTTAG_EN, 2026-12-
   USD a minute) goes into report.md with its minutes and one line to the editor [L289]
 
 ## ffmpeg and shell
+- A command that sends a paid job stands behind `&&` after every step that prepares or checks its body, never behind `;`: a
+  rewording step that stopped on its own assert left the old body in place and the send ran all the same (C20_MUSEUM_DE
+  S01_t2, 2026-12-30; the body was the approved job, only two wordings were the earlier ones).
 - `scripts/ring_out.py <src> <out> <first frame> <last frame> <x> <y>`: a small ring painted out of a hand in a held shot
   (found afresh in every frame, filled from the skin beside it); free, where a new take would bring the ring back from
   its reference frames (C20_OMA_DE S41: 157 frames, checked enlarged at the start, the middle and the last frames).
