@@ -1,5 +1,5 @@
 {
- "next_id": 718,
+ "next_id": 719,
  "lessons": [
   {
    "id": 1,
@@ -18740,6 +18740,25 @@
      "date": "2026-12-30",
      "ad": "C20_DADBOD_EN",
      "text": "C20_DADBOD_EN, 2026-12-30: two Seedream 5.5 1K takes of the lead's before look; take 2 named 'the same natural even skin tone as his forehead' and 'stubble of about three days, the skin showing through' and kept both the red nose (Lab a 163 against 152 on the forehead) and the beard; the local fix brought the nose to the forehead's tone."
+    }
+   ]
+  },
+  {
+   "id": 718,
+   "stage": "characters",
+   "rule": "Write the keep-list of a sheet edit for the one person on that sheet, never as one shared line for a batch: a list that names a feature the person does not have gets it drawn. For a woman name what she has instead (her smooth cheeks and chin, her bob).",
+   "why": "A feature named in an edit prompt is drawn even inside 'keep everything as it is', and the faulty sheet is a paid generation thrown away.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DADBOD_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DADBOD_EN",
+     "text": "C20_DADBOD_EN, 2026-12-30: five outfit edits shared the line 'keep ... the face, the hair, the beard, the body'; the three bearded men and the clean-shaven man held, the woman's sheet came back with a brown beard in the large portrait and several small ones (9.07 credits)."
     }
    ]
   }
