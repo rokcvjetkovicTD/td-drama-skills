@@ -246,6 +246,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/voice_polish.py` | The dialogue polish: a restored voice brought from the tone of a raw studio take to the tone of a finished film's dialogue. Free, about |
 | `scripts/voice_restore.py` | The generated voice of a clip brought back to studio quality, free: the voice chain "restore", the default since 2026-12-28 |
 | `scripts/voice_score.py` | How good the voice of a clip sounds, stage by stage, so a bad voice is found before the editor hears it. |
+| `scripts/voice_source.py` | Whose recording is every voice in the film? For an ad made with ElevenLabs takes in which a speaker was recast (half a minute, free, no model). |
 | `scripts/voice_studio.py` | Studio-grade check of voice samples before a voice is shortlisted (R14; editor 2026-12-16: 'studio grade, no squeal'). |
 | `scripts/voice_swap.py` | Another voice chain on clips that are finished already: what changes, then the new voice into the clip, its picture untouched. |
 | `scripts/voice_swap_mix.py` | Another treatment of the clips' voices laid into a mix that is already finished: the same words at the same place, the music, the |
