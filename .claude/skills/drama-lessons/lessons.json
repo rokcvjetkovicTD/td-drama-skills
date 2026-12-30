@@ -12669,10 +12669,11 @@
    "stage": "locations",
    "rule": "Never send Seedream a setup whose Blender view shows only a bare wall or an empty doorway (a close shot that looks at plain plaster): it ignores the view, invents another angle of the room and can put a stranger into the open middle of the frame, although the prompt says 'No people'. Never write in a plate prompt where a person will stand, walk or sit ('the middle stays open where a woman will stand'): Seedream paints that person in. Describe only the empty background. Frame the close setup so something built stands behind the person (a cupboard edge, a door frame, a shelf), or give that setup no still and describe the soft wall in the clip prompt.",
    "why": "A still with a stranger in it cannot be used and costs the same as a good one; passed to a clip it would put a second person in the scene.",
-   "status": "candidate",
-   "seen": 2,
+   "status": "confirmed",
+   "seen": 3,
    "ads": [
-    "C20_GIFTTAG_EN"
+    "C20_GIFTTAG_EN",
+    "C20_DESSERT_EN"
    ],
    "created": "2026-12-18",
    "evidence": [
@@ -12685,6 +12686,11 @@
      "date": "2026-12-21",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN L05 dining room, 2026-12-21: of 8 plates, the 5 whose prompts said where a person would walk or stand ('stays open where a woman will walk towards the camera', 'where two women will stand', 'where a man will stand') came back with strangers in them (B, C, E, J, K); the 3 that named only furniture and the table (A, D, F) were empty."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DESSERT_EN",
+     "text": "C20_DESSERT_EN L01 2026-12-30: the east-wall wide (a blockout with one wall, a fireplace box and the tree cone, the table hidden, and the approved long wide as its second image) came back as the long wide made again, table and all, although the prompt named what is not in this view (0.051 USD, not used); the west-wall wide of the same batch held. The plates behind the people on that side were cut from the long wide instead."
     }
    ],
    "history": [
