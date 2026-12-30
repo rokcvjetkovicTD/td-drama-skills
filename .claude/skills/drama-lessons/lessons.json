@@ -1,5 +1,5 @@
 {
- "next_id": 696,
+ "next_id": 697,
  "lessons": [
   {
    "id": 1,
@@ -17902,7 +17902,7 @@
    "rule": "Every check of a final runs on the file that goes out: after another export run all of them again, the repeat check too. A shot used twice is found by its source frames (repeat_check.py --lists final/package.json), not by the picture alone.",
    "why": "A label, a caption or another grade makes the same footage look a little different: one export stays just under the check's threshold, the next one just over it.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -17917,6 +17917,11 @@
      "date": "2026-12-29",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-29: shown as a short free sample beside the final (Sarah's own unused close-up in place of the zip, the voice and the sound unchanged) and swapped after the editor's word 'Zamenjaj kader', before the upload."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "The corrected film changed three shots; the first export was compared frame by frame with the submitted one and 34 frames of a label far away from them differed: EIGHT WEEKS LATER blinked (clock of the concat filter). Second export: every frame outside the three shots the same picture"
     }
    ]
   },
@@ -18031,10 +18036,10 @@
   {
    "id": 688,
    "stage": "voices",
-   "rule": "Check the accent of every voice before its clip is paid for and again on the finished cut (accent_check.py, English ads; a line under 1.2 s with vowel_check.py): HappyWan copies the accent of the guide take, and a British voice sample in the same job does not correct it.",
+   "rule": "Check the accent of every voice before its clip is paid for and again on the finished cut's voices layer, never on the mix: music under the words turns the meter (accent_check.py, English ads; a line under 1.2 s with vowel_check.py). HappyWan copies the accent of the guide take, and a British voice sample in the same job does not correct it.",
    "why": "A reviewer sent a finished film back for three lines of one British character that sound American; words, pitch, squeaks and lip sync had all passed.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -18044,10 +18049,16 @@
      "date": "2026-12-29",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-29: 'And?', 'Because they sell out fast, and you don't want to run out.', 'How many?' read 0.97 to 1.00 American in the take, the raw clip and the finished voice; the other two lines of the same clip and voice 0.90 to 0.95 British; reviewer named the three lines by ear."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "Patch clip L08cp: with a British guide (joint request) the clip came back British at the first try, 'Because they sell out fast' 1.00 in the raw clip, the finished voice and the voices layer, 'And?' F1/F2 1230/2048 instead of 513/2687; in the mix with music 20 dB under it the same line reads American 0.66"
     }
    ],
    "history": [
-    "Check the accent of every voice before its clip is paid for and again on the finished cut (accent_check.py, English ads): HappyWan copies the accent of the guide take, and a British voice sample in the same job does not correct it."
+    "Check the accent of every voice before its clip is paid for and again on the finished cut (accent_check.py, English ads): HappyWan copies the accent of the guide take, and a British voice sample in the same job does not correct it.",
+    "Check the accent of every voice before its clip is paid for and again on the finished cut (accent_check.py, English ads; a line under 1.2 s with vowel_check.py): HappyWan copies the accent of the guide take, and a British voice sample in the same job does not correct it."
    ]
   },
   {
@@ -18056,7 +18067,7 @@
    "rule": "Record the lines of one speaker for a scene in one ElevenLabs request and cut them apart: a short line (one to twelve words) sent alone can come back in another accent than the cast voice.",
    "why": "Each of the three lines with the wrong accent had been its own request; the long lines of the same voice, recorded the same day, are British.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -18071,6 +18082,11 @@
      "date": "2026-12-29",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-29: the remedy tried: all four call lines in one request, the long British line first (take 1), then the 12-word line first and each short word with a half sentence behind it (take 2). The 12-word line reads British 1.00 in both (alone: American 1.00), 'And?' has an open British vowel in both; 'How many?' is too short to prove, the editor's ear decides. 207 credits for both."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "The clip made from the joint request kept the British accent of its takes in all three lines (L08cp, 126.6 credits, one try)"
     }
    ],
    "history": [
@@ -18193,6 +18209,25 @@
      "date": "2026-12-30",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-30: three lines, two recordings each; I had picked 'And?' for the old line's melody, 'Because they sell out fast ...' for PQ 7.76 against 7.49, 'How many?' for the likeness 0.84 against 0.78. The editor heard both: 'how many zveni zelo robotsko, druga izgovorjava je boljša v vseh primerih': the other one in 3 of 3."
+    }
+   ]
+  },
+  {
+   "id": 696,
+   "stage": "reference",
+   "rule": "Before a patch clip of a person is priced, look at the old shots it will stand beside for what the model added there by itself (a watch, a ring, a fold of the sleeve) and name it in the new prompt, or frame that part of the body out.",
+   "why": "The prompt and the reference sheet do not hold what HappyWan invented in the first clip, so the new clip comes without it and the cut shows it",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "L08cp: Charlotte wears a gold watch and a ring in both wide shots of L08c, neither prompt nor plan named them; the patch shot 'How many?' has bare wrists and had to be cropped by 13 percent"
     }
    ]
   }

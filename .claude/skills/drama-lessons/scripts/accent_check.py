@@ -12,6 +12,8 @@ long enough to judge. How long is enough (C20_GIFTTAG_EN, 2026-12-29, pieces cut
 So a stretch under 1.2 s is only a hint: read the take, the raw clip and the finished voice of the same line; the same answer in all three is a finding
 ('And?', 'How many?': 0.97 to 1.00 American in all three, the reviewer heard it).
 The new, British takes of these two words read American as well: for a line under 1.2 s use vowel_check.py, not this meter.
+Measure a voice with nothing under it: the raw clip, the finished voice, the voices layer of the cut, never the mix. Music 20 dB under the words turned a line from
+British 1.00 to American 0.66, and a line beside it that the reviewer had heard as British to 0.98 (C20_GIFTTAG_EN, 2026-12-30); rooms and birds at 35 dB under did nothing.
 Model: CommonAccent XLSR (MIT), English only, 1.26 GB from huggingface.co on the first run into ~/.cache/td_voice/accent, one fixed commit, weights only
 (no code of that repository is run). 1 to 8 s a stretch by its length: a film of 9 minutes (92 stretches) takes 6 minutes in two
 background processes. A meter does not replace an ear: name the stretches to the editor."""

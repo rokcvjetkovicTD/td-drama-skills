@@ -795,6 +795,9 @@ Rules live in SKILL.md, not here.
   less (C20_NEIGHBOUR_EN S07 before its bridge, 2026-12-28: one frame more than planned, harmless there because she stands still)
 - Never join clips with ffmpeg's concat demuxer when their sound differs in rate or channels: a 44.1 kHz part
   (anullsrc=r=44100) among 48 kHz clips shrinks 8 percent and every later clip speaks early [L457]
+- In one ffmpeg graph, a picture joined with the concat filter counts in microseconds: a label or picture laid over it with its own clock
+  is missing in two frames of three after the first join and blinks. Put `settb=1/24,setpts=N` right behind concat (C20_GIFTTAG_EN,
+  2026-12-30: EIGHT WEEKS LATER blinked in the first export; the frame by frame comparison with the former film found it) [L682]
 - Join a scene with scene_check.py seq (a trimmed part as <id>=<file.mp4>), a rough cut with roughcut.py. A join of your
   own: every part at -ar 48000, then under 40 ms and 0 frames at every clip [L457]
 - HappyWan cut away before a trailing line ended and the next shot opened on glitch frames (distorted teeth): cut those
