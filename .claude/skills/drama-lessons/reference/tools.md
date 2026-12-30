@@ -1321,6 +1321,12 @@ Rules live in SKILL.md, not here.
   read -37 dB at 1 to 4 kHz beside the speech (WARN hiss bed), the low-passed one at 30 under -54. A bed from one clip is
   thin: build it again with every new clip of the place. Its far voices are not in it: Demucs puts a murmur into the voice
   stem and the restoration drops it, which keeps the voice clean (L665); the life of the place comes from the own sounds.
+- Clips of 5 to 7 s with a line each give it nothing (C20_DADBOD_EN S01a and S01b, a lake, 2026-12-30: '0 quarter seconds
+  of steady sound', also on the wordless stretches cut out as files of 1.1 and 1.7 s, whose raw sound lay at -44 to -49
+  dBFS). Until a clip of the place has a silent tail of 3 s or more, a provisional bed is those wordless stretches of
+  tmp/iso/<clip>_src.wav joined with 0.25 s crossfades and passed through `air_bed.py <in> <out> 450 800 1400 2600`; at
+  29 under it read -50 dB at 1 to 4 kHz beside the speech and no dead air. Name it provisional in plan.json "sound" and
+  build the real one from the place's last clip.
 - own_sound.py on a clip with one short line in a long silence: the raw voice stem also holds what is no word (the murmur
   of the place, breaths), all of it passes the loudness gate and the stem reads lower than its words, so the own sound was
   laid too loud (C20_JACKET_EN S01: the stem -28.6 LUFS but -24.5 dBFS in the words; +13.1 dB instead of +9.4, a suitcase
