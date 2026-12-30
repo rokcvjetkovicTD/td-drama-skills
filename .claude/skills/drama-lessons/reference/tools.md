@@ -1077,6 +1077,10 @@ Rules live in SKILL.md, not here.
   people" and each one's place. The place then matches the shots around it (20.89 credits with 8 references).
 
 ## preflight.py and scene_check.py pre: how they read a prompt and the plan
+- A character's first speaking clip has no voice sample, so its body carries no audio at all (R14, L640): preflight.py read
+  such a body as silent and printed 'WARN lips ... this clip has no Audio 1' for every spoken row (C20_MUSEUM_DE S01,
+  2026-12-30). Since then a body with "generate_audio": true and a quoted line after 'says' in the prompt counts as spoken.
+  Check the .wan.json all the same before the price: parameters.audio true.
 - Names: the CHARACTERS bullets carry the name in capitals ('- SARAH (@image1)'), every other line writes it as
   plan.json and shot_spec's SETUP lines do ('Sarah'): the hook and continuity checks compare that form, so rows written
   with SARAH gave 'the main character is not in the first two shots' (C20_DANCE_EN, 2026-12-28).
