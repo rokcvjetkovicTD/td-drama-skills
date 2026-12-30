@@ -4,6 +4,8 @@
     python3 voice_even.py <voices.wav> <phrases.json>                       measures only: every speaker's tone against a finished drama, the sharp lines by film time
     python3 voice_even.py <voices.wav> <phrases.json> --out <new.wav> [--knee -17.5]   evens it out (under a minute for a film of 9 minutes), then measures the new file;
                                                                             --knee: from which level to the vowels an s is held (-16 leaves more s, -19 less)
+    python3 voice_even.py --tone <film's voices.wav> <phrases.json> <tone.json>     the tone of another film's speakers (the ad's own reference: a minute or two of it through Demucs,
+                                                                            its lines from ref/transcript.json); then  --ref <tone.json>  leads our speakers towards that film
 phrases.json: [[from s, to s, "Sarah"], ...], a line or a breath group each (the captions' times with the speaker of lines.json).
 
 Why: the lines of one speaker come from many clips, each restored on its own, so her voice changes its tone from cut to cut, and the restored voice is far brighter
@@ -15,8 +17,10 @@ What it does, line by line: the tone curve measured on the vowels moves three qu
 +4 dB under 4 kHz, never brighter on top); s sounds over -17.5 dB to the line's vowels are cut to a third (at most 11 dB, fully from 8 kHz up, not at all under 4.5); the line keeps its loudness, a line that sinks far under its
 speaker's usual level comes up by at most 3 dB. It is an equaliser: no compressor, no isolation, no model, so nothing is spoken again.
 voice_polish.py is the same idea one step earlier, clip by clip with one fixed curve (it also cuts the lows); this one works on the finished cut and evens the lines out against each other. Never both.
+Which film is the target is a choice, so measure the ad's own reference first (--tone): C20_NEIGHBOUR_EN's has 5 to 6 dB more at 2 to 4 kHz on the vowels and 3 to 5 dB less at 200 to 500 Hz than the
+house reference, and our voices, 'too bright' against the house one, are boxy and set back against it. Towards the house one a voice gets softer, towards that one clearer and closer.
 It changes a voice the editor may have approved: it is said, and the editor hears the same places before and after in one file (R45). A faint or rough voice is not its case."""
-import json, sys
+import json, os, subprocess, sys
 import numpy as np, soundfile as sf
 from scipy.ndimage import minimum_filter1d, uniform_filter1d
 from scipy.signal import butter, sosfilt
@@ -65,6 +69,9 @@ def even(X, P):
         d = goal[w] - Tn[i]; d[:3] = d[:3].mean(); d = np.convolve(np.pad(d, 1, mode="edge"), [.25, .5, .25], "valid"); s = min(1, (b - a) / 1.2); d *= .75 * s + .35 * (1 - s); G[i] = np.where(C < 4000, np.clip(d, -5, 4), np.clip(d, -8, 1.5))
     kx, ky = [], []                                                                                  # every line has its own curve; the next one takes over in the pause
     for i, (a, b, _) in enumerate(P): kx += [a - .02, b + .05]; ky += [i, i]
+    for i in range(1, len(kx) - 1, 2):                                                               # two rows closer than 0.12 s: the change still takes 50 ms (without it the gain jumped inside a word: a click, C20_NEIGHBOUR_EN 0:40.74)
+        if kx[i + 1] - kx[i] < .05: c = (kx[i] + kx[i + 1]) / 2; kx[i], kx[i + 1] = c - .025, c + .025
+    if any(b <= a for a, b in zip(kx, kx[1:])): kx = list(np.maximum.accumulate(np.array(kx) + np.arange(len(kx)) * 1e-6))
     n, h = 2048, 512; f = np.fft.rfftfreq(n, 1 / SR); GF = np.array([np.interp(np.log(np.maximum(f, 30)), np.log(C), g) for g in G]); K = len(m) // h + 3; pos = np.interp(np.arange(K) * h / SR, kx, ky); i0 = np.floor(pos).astype(int); fr = pos - i0; i1 = np.minimum(i0 + 1, len(P) - 1)
     g1 = 10 ** (((1 - fr)[:, None] * GF[i0] + fr[:, None] * GF[i1]) / 20); Y = np.stack([ola(X[:, c], n, h, lambda Z: Z * g1[:len(Z)]) for c in range(X.shape[1])], 1); my = Y.mean(1)
     n, h = 512, 128; f = np.fft.rfftfreq(n, 1 / SR); K = len(m) // h + 3; Q = np.abs(np.fft.rfft(np.lib.stride_tricks.sliding_window_view(np.pad(my, (n, n)), n)[n // 2::h][:K] * np.sqrt(np.hanning(n + 1)[:n]), axis=1)) ** 2
@@ -75,15 +82,29 @@ def even(X, P):
     sh = np.clip(np.log2(np.maximum(f, 1) / 4500) / np.log2(8000 / 4500), 0, 1); O = np.stack([ola(Y[:, c], n, h, lambda Z: Z * 10 ** (rel[:len(Z), None] * sh[None] / 20)) for c in range(X.shape[1])], 1); mo = O.mean(1)
     kw = lambda x: sosfilt(butter(2, [180, 3500], "band", fs=SR, output="sos"), x); A, B = kw(m), kw(mo); at = lambda a, b: slice(int(a * SR), int(b * SR))                     # loudness of the vowels: a breath in a line fooled it by 5 dB
     keep = [float(np.clip(10 * np.log10((A[at(a, b)] ** 2).mean() / ((B[at(a, b)] ** 2).mean() + 1e-15)), -2, 2)) for a, b, _ in P]; top = [10 * np.log10(np.mean(np.sort(A[at(a, b)] ** 2)[-int(.4 * (b - a) * SR):]) + 1e-12) for a, b, _ in P]
-    usual = {w: np.median([v for v, p in zip(top, P) if p[2] == w]) for w in who}; up = [float(np.clip(.6 * (usual[p[2]] - 1 - v), 0, 3)) for v, p in zip(top, P)]; g = [x + y for x, y in zip(keep, up)]
+    usual = {w: np.median([v for v, p in zip(top, P) if p[2] == w]) for w in who}; up = [float(np.clip(.6 * (usual[p[2]] - 1 - v), 0, 3)) for v, p in zip(top, P)]
+    peak = float(np.abs(X).max()); up = [min(u, max(0., 20 * np.log10(peak / (np.abs(O[at(a, b)]).max() * 10 ** (k / 20) + 1e-9)))) for u, k, (a, b, _) in zip(up, keep, P)]     # never lifted over the layer's own ceiling: a shout in a mostly silent row read as a quiet line (+3 dB)
+    g = [x + y for x, y in zip(keep, up)]
     O *= 10 ** (np.interp(np.arange(len(m)) / SR, kx, [g[i] for i in ky]) / 20)[:, None]
     print(f"tone moved by at most {np.abs(G[:, :9]).max():.1f} dB under 4 kHz (mean {np.abs(G[:, :9]).mean():.1f}), {-G[:, 9:].min():.1f} over it; s sounds held in {100 * (rel < -1).mean():.0f} % of the time, by at most {-rel.min():.0f} dB; quiet lines lifted: " + (", ".join(f"{T(p[0])} {p[2]} {u:+.1f}" for p, u in zip(P, up) if u > .8) or "none"))
-    return O.astype(np.float32)
+    return O.astype(np.float32), peak
+
+
+def hold(Y, peak, out):                                                                              # the equaliser pushed peaks to 1.12 to 1.25 where the layer had 0.84 (C20_NEIGHBOUR_EN): back to the layer's own ceiling with the chain's limiter, no delay
+    over = int((np.abs(Y).max(1).reshape(-1)[:len(Y) // 480 * 480].reshape(-1, 480).max(1) > peak * 1.02).sum()); t = out + ".raw.wav"; sf.write(t, Y, SR, subtype="FLOAT")
+    if not over or not .0625 <= peak <= 1: os.replace(t, out); print(f"highest peak {np.abs(Y).max():.2f} (before {peak:.2f})" + ("" if peak <= 1 else ": WARN the layer itself stands over full scale")); return Y
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", t, "-af", f"alimiter=limit={peak:.4f}:attack=3:release=60:level=false:latency=1", "-c:a", "pcm_f32le", "-ar", str(SR), out], check=True); os.remove(t)
+    Z, _ = sf.read(out, dtype="float32", always_2d=True); print(f"highest peak {np.abs(Y).max():.2f} held at {np.abs(Z).max():.2f}, the layer's own ceiling, in {over} hundredths of a second"); return Z
 
 
 def main():
-    global KNEE
+    global KNEE, REF
     A = sys.argv[1:]; out = None
+    if A[:1] == ["--tone"] and len(A) == 4:
+        x, sr = sf.read(A[1], dtype="float32", always_2d=True); P = [tuple(p[:3]) for p in json.load(open(A[2]))]
+        if sr != SR: sys.exit("the voices must be 48 kHz")
+        q = np.median(tone(x.mean(1), P), 0); json.dump([round(float(v), 1) for v in q], open(A[3], "w")); print("Hz  ", *[f"{int(c):6d}" for c in C]); print("dB  ", *[f"{v:6.1f}" for v in q]); print("house", *[f"{v:6.1f}" for v in REF]); return
+    if "--ref" in A: i = A.index("--ref"); REF = np.array(json.load(open(A[i + 1])), float); del A[i:i + 2]
     if "--knee" in A: i = A.index("--knee"); KNEE = float(A[i + 1]); del A[i:i + 2]
     if "--out" in A: i = A.index("--out"); out = A[i + 1]; del A[i:i + 2]
     if len(A) != 2: sys.exit(__doc__)
@@ -93,7 +114,7 @@ def main():
     dead = [T(a) for a, b, _ in P if np.abs(X[int(a * SR):int(b * SR)]).max() < 10 ** (-45 / 20)]
     if dead: sys.exit(f"no voice at {', '.join(dead[:8])}: the wrong layer, or the times are not the film's")
     print("now:"); measure(X.mean(1), P)
-    if out: Y = even(X, P); sf.write(out, Y, SR, subtype="FLOAT"); print("after:"); measure(Y.mean(1), P)
+    if out: Y = hold(*even(X, P), out); print("after:"); measure(Y.mean(1), P)
 
 
 if __name__ == "__main__": main()
