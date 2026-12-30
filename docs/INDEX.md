@@ -119,6 +119,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/auto_swap.py` | Prepare (and run) word swaps for every word qa_gate calls a REAL ERROR in a raw clip. |
 | `scripts/bag_fix.py` | Remove the handbag from a locked-off shot: the cleaned still (Seedream edit of one frame) is put back only where it |
 | `scripts/bag_fix2.py` | Two cleaned stills for one locked-off shot where a person walks behind the prop: plate A (before they arrive) and plate B |
+| `scripts/bed_from_clips.py` | A place's steady bed built from its clips' own sound, free: the way every bed is made since 2026-12-30 (editor: HappyWan makes |
 | `scripts/blender_set.py` | Build a location as a simple 3D set in Blender and render every camera setup (standing step 4, |
 | `scripts/breaths.py` | The sounds a person makes beside the words: a gasp, a sob, a sigh, a laugh, the breath before a line. HappyWan makes them together |
 | `scripts/bridge_fit.py` | Fit a generated first/last-frame bridge between its two takes, free: its light, its small jumps in time and the way its camera leaves and stops. |
