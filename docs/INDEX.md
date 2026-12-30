@@ -112,6 +112,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `reference/test_bench.json` |  |
 | `reference/tools.md` | Tool notes by script |
 | `reference/archive/` | old versions, never read during an ad |
+| `scripts/accent_check.py` | Does a voice sound British where it must? Run it on every guide take before HappyWan is paid for (HappyWan copies the take's accent, the |
 | `scripts/air_bed.py` | A street, garden or room bed without its hiss band, its swells evened and its ends joined into a loop. |
 | `scripts/arc_sheet.py` | Arc sheet: the whole cut as pictures, to read the ad's look without sound (R46, craft.md 9, standing step 8). |
 | `scripts/assemble_sync.py` | TV-drama assembly: trims each clip, hard cuts on picture, continuous room tone per location |
@@ -136,6 +137,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/consonant_patch.py` | Fix a word Seedance said almost right by replacing only its unvoiced consonants, keeping the speaker's own vowels. |
 | `scripts/continuity_pair.py` | Continuity between clips (standing step 8, reference/process.md section 6): for every pair of consecutive |
 | `scripts/cut_hiss.py` | The hiss rule (R45) on a whole cut: what lies under the voices of a rough cut, read at 1 to 4 kHz in the pauses against the speech, |
+| `scripts/cut_layers.py` | The layers of a film made by roughcut.py, and its sound again with another voices layer. Run from the ad folder, after roughcut.py |
 | `scripts/cut_moment.py` | cut_moment.py <raw.mp4> <a> <b> <out.mp4> [--n 4] [--box x0,y0,x1,y1] [--sheet sheet.jpg] |
 | `scripts/dehiss.py` | A clip's own sound (Demucs no_vocals stem, or a silent clip's raw sound) without the hiss of the video model; steps, cloth, a door |
 | `scripts/emotion_check.py` | Emotion check of the dialogue before the clips are made (reference/craft.md section 5). Since 2026-12-28 an ad has no |
@@ -185,6 +187,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/pace_scan.py` | Pace scan of the current rough cut (read only): per edit-list entry the silences, the lead and tail, the shot |
 | `scripts/patch_film.py` | Change whole shots of a finished film and leave everything else bit for bit as it was, the sound too (15 s for 9 min). |
 | `scripts/patch_match.py` | Word swaps that cannot be heard: match the ElevenLabs word to the voice Seedance gave the speaker in this clip, |
+| `scripts/patch_sound.py` | A repaired place in a finished film's sound, everything else bit for bit as it was (the partner of patch_film.py, 10 s for 9 min). |
 | `scripts/people_check.py` | people_check.py: is there a person in a shot who should not be there? Counts the people in every shot and compares them with the people of its SETUP. |
 | `scripts/phoneme_fix.py` | Repair ONE sound inside a word with the speaker's own sound from the same clip (pitch, tone and loudness of the |
 | `scripts/picture_fit.py` | Only for an ad still made with ElevenLabs takes (R16, L640, L641). Lay our ElevenLabs take UNTOUCHED on a HappyWan clip and move the PICTURE to it (editor, C20: the voice is never |
@@ -194,7 +197,9 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/repeat_check.py` | Before a final goes out: does the cut show the same footage twice, a frozen picture or black? (CC rejection of C20 |
 | `scripts/review_seq.py` | A review sequence of finished clips in exact sync, with each clip's own sound and one continuous room bed. |
 | `scripts/ring_out.py` | Paint a small ring out of a hand in a held shot, without a new generation: in every frame the ring is found afresh near |
+| `scripts/room_gaps.py` | Is every place of the finished cut alive between the words? Per place, on the layers of the mix, for a listener on a phone. |
 | `scripts/roughcut.py` | Rough cut for the editor's review, in one step (run from the ad folder): |
+| `scripts/said_twice.py` | Does a voice say a word twice? HappyWan sometimes does ('belong-belongs', 'Leiter-leiter', 'Du ... Du bist'), and no word check |
 | `scripts/same_face.py` | Is the after still her? The proportions of a face that weight, make-up and hair do not move, each picture against the first. |
 | `scripts/same_setup.py` | same_setup.py: the shots of one camera setup side by side, to see whether the same place stands behind the people. (from the ad folder) |
 | `scripts/scene_check.py` | The scene check (standing steps 6, 7 and 8): the same three looks at every scene, before and after it is paid. |
@@ -231,6 +236,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/voice_balance.py` | voice_balance.py <wav> <name:start:end> ...: each span's tone balance on its VOWEL frames, relative to 0.5-1 kHz (dB). |
 | `scripts/voice_check.py` | Voice check: does each speaker in a finished clip still sound like their cast voice? |
 | `scripts/voice_continuity.py` | Is each character's voice the same from clip to clip? voice_check.py compares a clip with its own scene audio, so it |
+| `scripts/voice_even.py` | One tone for a speaker from line to line and no sharp s sounds: the last look at the voices layer of a finished cut (after voice_restore.py, before the mix). |
 | `scripts/voice_iso.py` | The clean voice of a generated clip: ElevenLabs voice isolation of the clip's own sound, put back in sync. |
 | `scripts/voice_polish.py` | The dialogue polish: a restored voice brought from the tone of a raw studio take to the tone of a finished film's dialogue. Free, about |
 | `scripts/voice_restore.py` | The generated voice of a clip brought back to studio quality, free: the voice chain "restore", the default since 2026-12-28 |
@@ -239,6 +245,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/voice_swap.py` | Another voice chain on clips that are finished already: what changes, then the new voice into the clip, its picture untouched. |
 | `scripts/voice_swap_mix.py` | Another treatment of the clips' voices laid into a mix that is already finished: the same words at the same place, the music, the |
 | `scripts/voice_tone.py` | voice_tone.py: is a voice muffled beside the others? HappyWan keeps the tone of the guide take (Audio 1) within 1 to 3 dB up to 6 kHz and is darker still |
+| `scripts/vowel_check.py` | The vowel of one word in numbers: the way to judge the accent of a line that is too short for accent_check.py (under 1.2 s). |
 | `scripts/wan_body.py` | HappyWan body from a clip's Seedance-style body (editor, 2026-12-14: video only on HappyWan, L281). |
 | `scripts/wordpatch_at.py` | Word swap at given times: the same method as drama-ad's wordpatch.py (Seedance background under the patch, length |
 | `scripts/archive/` | old versions, never read during an ad |
