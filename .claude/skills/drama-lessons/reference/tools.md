@@ -188,6 +188,10 @@ Rules live in SKILL.md, not here.
   [L347]
 - A Seedream 5.5 body carries only prompt, image, size, watermark and output_format; sequential_image_generation is
   refused (invalid_input). After a refusal move tmp/<clip>.cc.json aside, or a resend refetches the failure [L413]
+- A 2560x1440 character sheet can come back with a blue-grey vertical stripe about 50 px wide between the walking view and
+  the large portrait (C20_JACKET_EN, 2026-12-30: 5 of 9 sheets, at x 1437 to 1520). Before a sheet goes into sheets/, look
+  for columns between x 1300 and 1700 that are bluish over the whole height (blue minus red over 22) and fill them from the
+  two columns beside them: a local fix (R13), the untouched file stays in images/.
 - Print a td_task answer only through a filter that replaces every link (re.sub on https?://...) and hides the comfy
   part: its file, package and script addresses carry the task token. Walk the JSON by key names [L391]
 - When jobs with photoreal sheets are refused (content_policy_violation, not billed), check the key with the team
