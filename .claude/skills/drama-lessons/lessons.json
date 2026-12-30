@@ -1,5 +1,5 @@
 {
- "next_id": 720,
+ "next_id": 726,
  "lessons": [
   {
    "id": 1,
@@ -5877,9 +5877,10 @@
    "rule": "A male lead's after sheet is exaggerated beauty: exceptionally handsome for his age, model-like, an athletic muscular V-shaped build visible through a slim-fit suit, a rested radiant glowing face, thick styled hair, about 10 years younger; replace the template's 'matte natural complexion' with 'a healthy natural glow on the skin'. A merely fit, tidy after is not enough.",
    "why": "A modest after makes the transformation read weak; the after is the money shot (R6).",
    "status": "retired",
-   "seen": 1,
+   "seen": 3,
    "ads": [
-    "C20_EHEVERTRAG_DE"
+    "C20_EHEVERTRAG_DE",
+    "C20_DADBOD_EN"
    ],
    "created": "2026-12-11",
    "evidence": [
@@ -5892,6 +5893,16 @@
      "date": "2026-12-14",
      "ad": "",
      "text": "retired: merged into R6, craft.md 2"
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DADBOD_EN",
+     "text": "C20_DADBOD_EN 2026-12-30, animated: an after sheet worded 'slim, athletic V-shaped build, rested glowing face, neatly trimmed beard, hair styled up and back' came out as a tidy slimmer version of the same man; the editor: 'Jamesova preobrazba ni dovolj dramatična. Po preobrazbi naj deluje bolj mačo, ima bolj mišičasto, privlačno postavo ter urejen obraz in pričesko.'"
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DADBOD_EN",
+     "text": "C20_DADBOD_EN 2026-12-30: with the macho, muscular after sheet in front of him the editor asked for one more step on the face: 'Jamesu po preobrazbi naredi goatee brado, da bo videti hot.' (a goatee with clean cheeks in place of the full short beard)"
     }
    ]
   },
@@ -18220,6 +18231,11 @@
      "date": "2026-12-29",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "S25's pouch (film 5:42.42-5:44.67, 54 frames, step 0.15): found by the scan after the editor's word on 8:30, offered with a short sample, editor: 'Vstavi pri 5:42'. A push-in of 1.11x from the clip's own frames (still_move.py --start 244, no orbit before the window), step 1.00, jitter 0.06 px, free; repeat_check then lists no STILL in the film (final v20). After v19 the editor said nothing against the moving gifts."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "note: The editor turned down the free camera move over the still and the push-in on the pouch under the closing voice-over: 'Približevanje slike med VO ne paše, zato raje generiraj enak prizor kot filmski kader izdelka, v katerem se jasno vidi, da se iz skodelice dviga para' (2026-12-30). A closing product shot is generated, with moving steam that is clearly seen, and its camera does not come closer."
     }
    ]
   },
@@ -18444,7 +18460,7 @@
    "rule": "The video model's own sound is the first source of everything heard in a scene: speech, the room, steps and effects. A made or library sound is laid only where the clip's own sound is missing or fails its check, and the prompt names the sounds the scene needs.",
    "why": "A laid sound does not sit in the picture's room or on the action as the clip's own does, and two sources in one scene are heard as a change of place.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_MUSEUM_DE",
     "C20_OMA_DE"
@@ -18460,6 +18476,11 @@
      "date": "2026-12-30",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE 2026-12-30, a cut made with takes before this rule: the editor asked whether the model's sound is used for the voices and all effects. The count that answered it: 605 of 691 s are the clips' own voices and actions (the voices restored), 76 s of narration are recorded takes, the four rooms are ordered beds 27 to 40 dB under the speech, no spot effect was added. He got the clips' raw sound beside the finished voices in one listening file"
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE 2026-12-30: two voices the editor had named as poor were made again natively (no take). On the review file, each as before, new with the restored voice and new with the model's raw sound: 'wanov zvok zmaga v obeh primerih'. The three clips stay on the raw chain inside an ad on restore"
     }
    ]
   },
@@ -18598,9 +18619,10 @@
    "rule": "Send every pilot to the editor both ways, the finished clip and the raw clip as HappyWan made it, and let the ear choose the ad's voice chain. Where the raw one is chosen the ad goes on the chain \"raw\": each clip keeps HappyWan's own sound, voice, room and events together, with one gain and no limiter, and nothing is restored, separated or laid under it.",
    "why": "A chain that scores higher on a meter can still be the worse one to the ear that decides, and every step of it costs time on every clip.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_JACKET_EN"
+    "C20_JACKET_EN",
+    "C20_MUSEUM_DE"
    ],
    "created": "2026-12-30",
    "evidence": [
@@ -18608,6 +18630,11 @@
      "date": "2026-12-30",
      "ad": "C20_JACKET_EN",
      "text": "C20_JACKET_EN S01 pilot, 2026-12-30: sent as the finished clip (voice restored, 7.3; own sound and a bed from the clip) and as the raw clip (5.7). Editor: 'Surova različica iz Wana je zelo dobra, bravo! Nadaljujemo v tej smeri.' The same day he had said that what native Wan makes is the best quality. My reading, not his words: it holds for this ad; whether raw becomes the start of every new ad is asked."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE S01 (3D animated, three speakers from descriptions): sent raw and finished, the editor chose 'Surova iz HappyWan'; the raw chain's voice score read 6.8 against 7.3 to 8.1 restored, the ear chose raw all the same"
     }
    ]
   },
@@ -18679,7 +18706,7 @@
    "rule": "A closing product voice-over is directed like the speaker's warmest scene line, said quietly to one friend ('softly, smiling, telling a close friend across the kitchen table'), never 'confident' or 'clear', with 0.4 to 0.7 s between its sentences; the editor hears it before it goes into the film.",
    "why": "Sales copy read 'warm, confident' and 'warm, clear' with long even pauses sounds like an announcer, and no meter shows it.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -18689,6 +18716,11 @@
      "date": "2026-12-30",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN v22, 2026-12-30, the editor on Jane's take with those two tags and pauses up to 1.3 s: 'zveni zelo robotsko in preveč direktno oglaševalsko. Naj zveni bolj toplo in prijazno.' Pitch movement 3.66 semitones in the raw take and 3.54 in the film: the reading, not the chain. The new directions are not proved yet."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN 2026-12-30: three warm readings heard side by side; the editor on Jane 2 ('[quietly, kind, a little moved]', '[warmly]', '[friendly, relaxed]', '[kindly, sure]'; pauses about 0.7 s): 'Drugi glas je še najboljši', over 'softly, smiling, telling a close friend' and over HappyWan with her sample."
     }
    ]
   },
@@ -18770,6 +18802,128 @@
   },
   {
    "id": 719,
+   "stage": "prompts",
+   "rule": "A walk towards a camera that stands on the other side of a barrier, counter or table ends in the row with the people stopped at it ('they stop with the rail in front of their hips'), and the walk is planned no longer than the distance allows; after the clip, look at the last second of every walk for where the rail stands against their bodies. A rule line that they 'stay on their side' does not hold them.",
+   "why": "People who walk through a barrier break the place in the ad's first shot, and a review that looks at faces and hands does not see it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_JACKET_EN",
+     "text": "C20_JACKET_EN S02, 2026-12-30 (7 s, over the wife's shoulder): the row walked the pair 'towards the camera' for 5.5 s 'to four steps from the barrier'; by 4.2 s the rail stood behind their hips. I passed the clip; the editor saw it in the rough cut: 'S02 gresta kar skozi ograjo ob prihodu'. Repaired free in the edit: the shot ends at 3.3 s and the narration runs on over the next shot."
+    }
+   ]
+  },
+  {
+   "id": 720,
+   "stage": "voices",
+   "rule": "A voice made from its description alone can come out in the wrong accent for some speakers of an ad and right for others, and the words 'a natural British accent' in the voice line did not turn it. What turned it in one try: the place and the people named as English in FORMAT and CHARACTERS ('set in London', 'an Englishwoman from London'), the accent written out by its sounds in the voice line, 'in her London accent' beside the line in its row, and one word of the line described as it is said there ('mum' with the short vowel of 'cup'; 'car' as a long open 'ah'). Make a speaker's first speaking clip a short one (the line alone, 4 s), and measure it on the voice alone (voice_restore.py --out, then accent_check.py) and on the r in 'your' or 'car' (vowel_check.py) before the scene around it is paid for: the raw clip with its room read one of the two British voices as American.",
+   "why": "Two full clips were paid twice and still cannot go into a UK ad; a 4 s clip of the line alone would have shown it for a third of the price.",
+   "status": "candidate",
+   "seen": 2,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_JACKET_EN",
+     "text": "C20_JACKET_EN, 2026-12-30, HappyWan, speech from the prompt, no samples: Sarah British 0.97 to 1.00 in three clips; Emma ('Wait. Is that your mum?', heard as 'mom') and James American 0.95 to 1.00 in two takes each, the second with 'a natural British accent' in the voice line, also on the restored voices; F3 in Emma's 'your' falls to 2100 Hz. What turns it is not known yet."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_JACKET_EN",
+     "text": "C20_JACKET_EN accent tests T01 and T02, 2026-12-30 (4 s each, 0.40 USD): Emma British 0.98 and James British 1.00 on the voice alone, 'mum' heard as 'mum', F3 in 'your' 2435 to 2620 Hz and in 'car' 2350 to 2430 Hz (before: falling to 2100); Emma's raw clip still read American 1.00 with the hall under her."
+    }
+   ],
+   "history": [
+    "A voice made from its description alone can come out in the wrong accent for some speakers of an ad and right for others, and naming the accent in the voice line ('a natural British accent') did not turn it: measure every speaker's first clip on the voice alone (voice_restore.py --out, then accent_check.py; the r in 'your', 'car' with vowel_check.py) before the scene around it is paid for, and make a speaker's first speaking clip a short one."
+   ]
+  },
+  {
+   "id": 721,
+   "stage": "prompts",
+   "rule": "For a hot drink whose steam has to be seen, give the steam its own block in the prompt (just poured, two or three ribbons from the whole surface, two cup heights above the rim, always followed by new ones, the low sun from behind through it, against a darker blurred background) and let the camera glide sideways, 'every object keeps its size, never closer'; keep the things at the side the camera leaves a hand's width inside the frame.",
+   "why": "'Thin steam rises slowly' beside a locked camera came back as a photo; a sideways glide carries things out of the frame on one side.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN S38dS and S38eS, 2026-12-30: clear curling steam in both first takes, size x0.997 and x0.998 over the shot, products right; the frother's whisk left the frame at the left after about 1.5 s."
+    }
+   ]
+  },
+  {
+   "id": 722,
+   "stage": "characters",
+   "rule": "Write the keep-list of a sheet edit for the one person on that sheet, never as one shared line for a batch: a list that names a feature the person does not have gets it drawn. For a woman name what she has instead (her smooth cheeks and chin, her bob).",
+   "why": "A feature named in an edit prompt is drawn even inside 'keep everything as it is', and the faulty sheet is a paid generation thrown away.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DADBOD_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DADBOD_EN",
+     "text": "C20_DADBOD_EN, 2026-12-30: five outfit edits shared the line 'keep ... the face, the hair, the beard, the body'; the three bearded men and the clean-shaven man held, the woman's sheet came back with a brown beard in the large portrait and several small ones (9.07 credits)."
+    }
+   ]
+  },
+  {
+   "id": 723,
+   "stage": "qa",
+   "rule": "The editor does not speak the market's language: a doubtful word is never put to him as a question of how it sounds. Decide it by measurement (the sounds of the doubtful part frame by frame: voiced or not, where its energy lies) and by two recognisers in three windows, say what was found in plain words, and where the repair is free make it without asking; a paid repair is still priced and asked.",
+   "why": "A question he cannot answer costs a round and leaves a wrong word in the film; a hook that says fourteen for forty is a real error whoever notices it.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_MUSEUM_DE"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE S01: 'vierzig' heard as 'vierzehn' by three of four passes; asked how he hears it, the editor: 'neznam nemško zato ti presodi ali je pravilno izgovorjena'. Measured: after the vowel no fricative but a voiced nasal; rebuilt from the speaker's own sound, 5 of 6 readings then heard 40."
+    }
+   ]
+  },
+  {
+   "id": 724,
+   "stage": "locations",
+   "rule": "A barrier, rail or counter that stands between the people of a scene is left out when the story does not need it: the people stand in open floor, facing each other at speaking distance. Ask at the blocking plan, before the masters, whether an object between the people stays.",
+   "why": "On HappyWan an object between the people breaks in several ways at once (people walk through it, a still doubles it, sides and heights drift) and every one costs a clip.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_JACKET_EN",
+     "text": "C20_JACKET_EN airport arrivals, 2026-12-30: the reference and the brief's screenshot have a railing; with it a start still doubled the rail and the arriving pair walked through it. Editor: 'odstrani ograjo med njimi ker dela samo težave, naj stojijo na letališču use realistično ampak brez ogranje vmes'. My reading: his decision is for this ad's airport; the general rule is mine."
+    }
+   ]
+  },
+  {
+   "id": 725,
    "stage": "prompts",
    "rule": "A close single inside a multi-shot HappyWan clip is not held by the HEADROOM block alone: when its row puts something of hers just below the frame (the hanger in her hands) or lets her eyes drop, and its background plate has a strong line at mid height (a clothes rail), the head comes back cut by the top of the frame. Make the framing a picture: one Seedream still of her in that setup with the eyes two fifths of the way down, passed as an image with 'the shot opens exactly on' and 'exactly as in' it, the row free of hands and of anything below the frame, 'when she looks down, only her eyes go down'. As a one-shot patch with the first clip's own voice of the line as Audio 1 it kept the framing and the voice; the patch is used with its own sound, because its pause inside the line was a second longer than the first clip's.",
    "why": "The longest shot of a clip, the line that matters most, is lost to a framing fault that no edit repairs, and the whole clip is paid again.",
