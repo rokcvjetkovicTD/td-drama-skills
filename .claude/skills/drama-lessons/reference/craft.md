@@ -270,8 +270,15 @@ move: the locked-off default, one move per row and the count below all hold.
   at one even speed: "From 00.00 to 04.20 the camera travels slowly to screen-right in one smooth arc round the table,
   from the two-shot of Sarah and Charlotte to a medium close-up of Charlotte, at one even speed for the whole shot,
   smooth and steady as on a dolly track." shot_spec writes it from "move" and "ends_on". What the other editor's
-  wording made and what came back held: models.md 2, Picture (L700). Our own wording has not made an arc, a whip pan or an
-  orbit yet: the first one of an ad is its test (R39, test T15) before a scene is planned on it.
+  wording made and what came back held: models.md 2, Picture (L700). Our own arc wording made the move on its first
+  try (test T15, 2026-12-30: 0.67 of a frame width in 5 s, every word spoken, both people on their sides). Our whip pan
+  and orbit wordings have made no clip yet: the first one of an ad is its test (R39) before a scene is planned on it.
+- The arc closes in for as long as it runs (T15: the speaker's face 13 percent of the frame height at 1 s, 21 at 4 s,
+  27 at 5 s): end its row half a second after the line, or it ends as a close shot (L631). Her eyes stay at one height
+  all the way (36 to 38 percent), so the 1:1 and 4:5 crops hold from the first frame to the last; write the end
+  frame's headroom into HEADROOM ("At the end of the move her eyes sit a little above the middle of the frame height").
+- The room behind the speaker is new at the end: the model brings in what the plate shows at its edge (the kitchen's
+  window, as in the other editor's arcs). Compare the end frame with its Blender view and the wide before the cut.
 - Never: an arc on a hit; an arc round one person on a line under 3 s; more than a quarter circle in a dialogue; two
   sideways moves in a row; a whip pan or an orbit under a line spoken on screen.
 - After the clip: float_check.py reads a row that asked for the move as a note, not a fault (it read that ad's arcs as
@@ -304,8 +311,8 @@ Wording in the prompt (one move per shot, written as a timed event):
   in under a second, then it holds". A slow arc takes 3.5 to 4.5 s, a whip pan under 1.5 s.
 
 Never (editor): shake, handheld, "natural drift", zoom, dolly zoom, crane, slow motion. An arc round a person stood
-on this list until 2026-12-30; it is now a planned move with its own rules (Sideways moves above), and test T15 is the
-cheap first try of our own arc wording. One exception stays open on the test bench (editor's yes for the test,
+on this list until 2026-12-30; it is now a planned move with its own rules (Sideways moves above), and test T15 was
+the cheap first try of our own arc wording (won the same day). One exception stays open on the test bench (editor's yes for the test,
 2026-12-14): a small rise to just above eye height for the after reveal (T16). Use it in an ad only after its test is
 won and recorded.
 After each clip float_check.py (scene_check.py clip runs it; for a clip that skips finish_wan.sh run it by hand): a held

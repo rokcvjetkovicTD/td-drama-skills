@@ -313,8 +313,18 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   - A pan to a hand or a thing and back inside one row: 1 of 2 (the hand that points at a chair came out, two bursts
     of 2 frame widths a second within 1.6 s; the pan with the cup across the table came back as a small push-in).
   float_check.py reads the slow arcs as 320 to 380 px of travel with 1.4 to 4.8 px around the smooth path; part of
-  that is the near things sliding against the room, so judge an arc's smoothness by eye before smoothing it. Ours:
-  shot_spec's arc, whip pan and orbit wordings name the direction and the end framing; they have not made a clip yet.
+  that is the near things sliding against the room, so judge an arc's smoothness by eye before smoothing it.
+  Our own wording (test T15, 2026-12-30, a held clip and an arc clip of 5 s from one prompt, 52.75 credits each): the
+  SETUP line of shot_spec's arc_right with ends_on, the same sentence in the row with its times, 'a single continuous
+  shot ... in which the camera travels slowly in one smooth arc' in FORMAT, the end size in FRAMING and the end frame in
+  HEADROOM made the arc on the first try: 0.06 to 0.23 frame widths a second for the whole 5 s, 0.67 of a frame width,
+  moving in the first and the last quarter second, as even from frame to frame as the other editor's (0.57 px against
+  0.54 to 1.17). It went from the medium two-shot to a close over-the-shoulder on the speaker, both on their screen
+  sides, the kitchen's own window coming in behind her; the 9 words came whole at 1.3 to 3.4 s (written at 0.4) with
+  the lips moving through the move; her eyes stayed at 36 to 38 percent of the frame height while her face grew from
+  13 to 27 percent. The held twin spoke the same words at 1.7 to 3.7 s and floated 4.7 px. shake_check.py on the band
+  above the heads reads such an arc as 2.7 px of jitter because the band slides and scales: it is no shake figure
+  for a move that closes in. The whip pan and orbit wordings have not made a clip yet.
 - A frame of the clip before, passed as an @image for the look, carries that clip's inventions on: a ring the model
   put on her hand in the dance clip came back in the push-in made with its frame (C20_DANCE_EN S04a and S04d take 2).
   Look at the frame for such details before it is passed, and name the state in CHARACTERS ('plain bare hands').

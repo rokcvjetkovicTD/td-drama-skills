@@ -612,6 +612,13 @@ Rules live in SKILL.md, not here.
   parallax, which a lock cannot take out) and for a close shot it cannot read (people fill the frame: draw a box for
   shake_check.py or judge by eye). On C20_DANCE_EN it read 15.2, 9.1 and 29.7 px on S04a, S04b and S06c where the
   regions drawn by hand gave 13.9, 9.0 and 28.6, and it found the unasked 133 px arc at the start of S05.
+- A job sent with TD_TASK=free (for no video) from a cloud session cannot fetch its result the way a task's job does:
+  cc_comfy.py's detour through Command Center needs the token of the task's house script, and free has no house
+  script (the kit address answers 'No task free of yours'). The clip is made and paid, the run stops at the download
+  with the proxy's 403 on the provider's storage host, and the second job of the batch is not sent. The host has to be
+  allowed in the cloud environment: say so at the price of a free job, propose the exact host the proxy names when
+  the first download stops (the editor allowed HappyWan's on 2026-12-30), then run the same batch again; the request
+  is kept and nothing is paid twice (test T15: A fetched 9 minutes after it was made, B sent then).
 - `scripts/move_profile.py <clip or film> [<from s> <to s>]` prints how one shot's move runs: the speed of the room round the
   people in frame widths a second for every quarter second, the whole travel, and whether it moves in the first and the
   last quarter second. It is the figure craft.md 3 (Sideways moves) plans by: a slow arc 0.1 to 0.25 for its whole row,
