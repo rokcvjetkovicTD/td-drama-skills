@@ -1570,6 +1570,11 @@ The order that worked for a 9 minute film of 228 shots (C20_GIFTTAG_EN, 2026-12-
     strip, package, length and recipe are sent for that number (a recipe address works for one number only). In the shot list
     only the replaced shots change; when a clip's first shot was replaced, its prompt moves to its next shot in the film.
     td_task keeps reading `rejected` until the editor approves the new film in the app: that is no failed upload, say it.
+- The shot list, the clean picture and the captions out of the finished film itself (C20_NEIGHBOUR_EN, 2026-12-30, video 20): the edit lists of a film
+  changed ten times no longer say it all, the picture does. `examples/shots_by_picture_example.py` finds each shot's clip and frames (0.99 and
+  more; under 0.95 = a crop, a push-in or a dissolve of the edit: look). The same search among the `_TV.mp4` files gives the picture without captions;
+  a stretch with no clean file and no caption is taken from the film. Captions are moved by whole frames (first frame to last frame, half a frame
+  of room at each end), never by seconds: rounding made 25 of them a frame wrong. `examples/recipe_prove_example.py` then burns them on and compares: 1 frame of 12463 left.
 - An intros-only iteration (new intros in front of a finished ad's body): the shot list still runs to the end of the
   film. The body's shots: find its cuts (isolated spikes of the frame difference, thr 12 and 2.2 times the neighbours,
   plus the cuts noted by eye), and give each generation of the finished ad its span by laying the quoted lines of its
