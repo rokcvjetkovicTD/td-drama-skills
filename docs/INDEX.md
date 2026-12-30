@@ -276,4 +276,6 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/examples/pack_cc_example.py` | What Command Center wants beside the final (td_task: package.how, sendWith; read them again that day): final/shots.json (every shot from 0 to the end; the first shot of each generation |
 | `scripts/examples/pack_check_example.py` | Is package.json true? Nothing named that is not packed and nothing packed that is not named; every generated clip byte for byte the raw file; and for every shot the packed clip's frame |
 | `scripts/examples/recipe_layers_example.py` | The editor's recipe of a submitted film in layers (td_edit), as sent for C20_GIFTTAG_EN (539 s, 228 shots, 2026-12-29: accepted). |
+| `scripts/examples/recipe_prove_example.py` | picture + all.ass against the film: every frame's caption area and upper half |
 | `scripts/examples/sfx_prep_example.py` | Make the generated low sounds audible on a phone speaker and steady enough for a bed. |
+| `scripts/examples/shots_by_picture_example.py` | every film frame against every frame of every generated clip (by picture), then the shots |

@@ -688,6 +688,8 @@ Rules live in SKILL.md, not here.
   the best laid it over the nasal and the last 15 ms of the vowel (3.455 to 3.545 s for a nasal at 3.48 to 3.54), no gain: 5 of
   6 readings (small and medium, the word, the phrase, the sentence) heard 'vierzig', the original 1 of 6. Swapping the vowel for
   the speaker's short i as well made most placements worse. A donor shorter than 50 ms stops the script on a long slot.
+  The editor heard this repair as a cut at once (the ad runs on the raw chain): the recogniser votes pick the best placement,
+  they do not say it is inaudible. Send such a repair as an excerpt beside the original and offer the new take with it.
 - Step by step: demucs stems of the raw clip; sound_profile.py on the vocal stem for the wrong word and donor words
   (same clip, same sentence when possible); name the missing or wrong sound [L152]
 - A missing ch shows as one unbroken voiced stretch, a glide as a moving centroid. Donors within about 10 percent of the
@@ -1570,6 +1572,11 @@ The order that worked for a 9 minute film of 228 shots (C20_GIFTTAG_EN, 2026-12-
     strip, package, length and recipe are sent for that number (a recipe address works for one number only). In the shot list
     only the replaced shots change; when a clip's first shot was replaced, its prompt moves to its next shot in the film.
     td_task keeps reading `rejected` until the editor approves the new film in the app: that is no failed upload, say it.
+- The shot list, the clean picture and the captions out of the finished film itself (C20_NEIGHBOUR_EN, 2026-12-30, video 20): the edit lists of a film
+  changed ten times no longer say it all, the picture does. `examples/shots_by_picture_example.py` finds each shot's clip and frames (0.99 and
+  more; under 0.95 = a crop, a push-in or a dissolve of the edit: look). The same search among the `_TV.mp4` files gives the picture without captions;
+  a stretch with no clean file and no caption is taken from the film. Captions are moved by whole frames (first frame to last frame, half a frame
+  of room at each end), never by seconds: rounding made 25 of them a frame wrong. `examples/recipe_prove_example.py` then burns them on and compares: 1 frame of 12463 left.
 - An intros-only iteration (new intros in front of a finished ad's body): the shot list still runs to the end of the
   film. The body's shots: find its cuts (isolated spikes of the frame difference, thr 12 and 2.2 times the neighbours,
   plus the cuts noted by eye), and give each generation of the finished ad its span by laying the quoted lines of its
@@ -1641,6 +1648,9 @@ The order that worked for a 9 minute film of 228 shots (C20_GIFTTAG_EN, 2026-12-
   USD a minute) goes into report.md with its minutes and one line to the editor [L289]
 
 ## ffmpeg and shell
+- A command that sends a paid job stands behind `&&` after every step that prepares or checks its body, never behind `;`: a
+  rewording step that stopped on its own assert left the old body in place and the send ran all the same (C20_MUSEUM_DE
+  S01_t2, 2026-12-30; the body was the approved job, only two wordings were the earlier ones).
 - `scripts/ring_out.py <src> <out> <first frame> <last frame> <x> <y>`: a small ring painted out of a hand in a held shot
   (found afresh in every frame, filled from the skin beside it); free, where a new take would bring the ring back from
   its reference frames (C20_OMA_DE S41: 157 frames, checked enlarged at the start, the middle and the last frames).
