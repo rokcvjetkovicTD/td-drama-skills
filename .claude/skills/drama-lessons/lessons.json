@@ -10638,6 +10638,11 @@
      "date": "2026-12-30",
      "ad": "C20_GIFTTAG_EN",
      "text": "note: C20_GIFTTAG_EN v19 (2026-12-30): voice_even.py changed the speech almost like the Auphonic pass this reviewer approved on C20_NAN_EN: 4 to 8 kHz -2.4 dB (Auphonic -3.5), 8 to 12 kHz -6.8 (-6.9), 12 to 16 kHz -6.9 (-8.1), below 2 kHz the same. It does not lift the quality score: 7 short lines stay at PQ 6.5 to 6.9. Whether the reviewer accepts it is open"
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_OMA_DE",
+     "text": "note: C20_OMA_DE 2026-12-30: after hearing the polished voices against the evened ones the editor asked for clearer and more pronounced voices. The evened layer passes the check but is the softer of the two; a layer with a compressor and a clearer target (1.25 to 5 kHz +1.6 to +2.7 dB, from 9 kHz as the check asks) passes it too. His verdict on it is open"
     }
    ],
    "history": [
@@ -18398,9 +18403,10 @@
    "rule": "The video model's own sound is the first source of everything heard in a scene: speech, the room, steps and effects. A made or library sound is laid only where the clip's own sound is missing or fails its check, and the prompt names the sounds the scene needs.",
    "why": "A laid sound does not sit in the picture's room or on the action as the clip's own does, and two sources in one scene are heard as a change of place.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_MUSEUM_DE"
+    "C20_MUSEUM_DE",
+    "C20_OMA_DE"
    ],
    "created": "2026-12-30",
    "evidence": [
@@ -18408,6 +18414,11 @@
      "date": "2026-12-30",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE stage 1, the editor: 'wan primarni vir useh zvokov'. Said for this ad; whether the music bed of R31 counts is asked when music is priced (my reading, not his words)."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE 2026-12-30, a cut made with takes before this rule: the editor asked whether the model's sound is used for the voices and all effects. The count that answered it: 605 of 691 s are the clips' own voices and actions (the voices restored), 76 s of narration are recorded takes, the four rooms are ordered beds 27 to 40 dB under the speech, no spot effect was added. He got the clips' raw sound beside the finished voices in one listening file"
     }
    ]
   }
