@@ -196,6 +196,15 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   1.1 s (6 words a second, half the length of a clean reading); 'Zweimal?' after a listening pause began 2.1 s late and ran x0.58. The first
   line of each of seven clips kept a natural pace (2.8 to 4.1 words a second). So a hit line stands first in a clip of its own; where two lines
   must share a clip, write the second one's end 2 s later than its words need and leave the clip that much longer.
+- Two more made without Audio 1 in an ad otherwise made with takes (C20_OMA_DE, 2026-12-30, the editor's order after naming two voices
+  as poor): a man's first appearance without a sample, three lines over three rows of a 20 s clip, and a one-word shout with the speaker's
+  sample in a 5 s clip. Every word came once. The first line began 1.7 s after its written time (written 01.00, heard 2.69), the second
+  and third 0.15 and 0.3 s after theirs, with their written ends 2 s later than the words need, and none was squeezed (3.7, 2.5 and 4.3
+  words a second); the shout written at 01.20 was heard at 1.74. The man's lines read PQ 7.5 to 7.9 line by line after the restoration
+  (the same character made after his recorded take: 6.95 to 7.17). His pitch came out at 85 Hz although CHARACTERS asked for 'a clear,
+  bright, friendly baritone': the words did not set the pitch, so the editor hears a first native clip before its sample is cut (R14).
+  The shout came higher and rougher than the one made after a take (357 Hz against 248, HNR 11.4 against 14.1 dB), which is what a
+  shout is; P808 reads both at 2.7 to 2.9 and cannot tell them apart.
 - An opening still that is tighter than the row's action needs is not kept (C20_DUBAI_DE I1WR, 2026-12-29): with a head-and-shoulders still
   (face 29 % of the frame height) and a row in which a hand lifts a glass in front of her, the clip opened wider (face 23 %, first frame
   correlation 0.36 with the still, 0.9 and more on clips that keep their still), with a table edge, a glass and three tall candles at the edge:
