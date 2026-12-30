@@ -1,5 +1,5 @@
 {
- "next_id": 719,
+ "next_id": 720,
  "lessons": [
   {
    "id": 1,
@@ -18765,6 +18765,25 @@
      "date": "2026-12-30",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN VOwB, 2026-12-30: 'the prompt shows Three gifts without @TUMBLER, @SPOON, @FROTHER'; with the three images attached and named as key props it ran, every word right."
+    }
+   ]
+  },
+  {
+   "id": 719,
+   "stage": "prompts",
+   "rule": "A close single inside a multi-shot HappyWan clip is not held by the HEADROOM block alone: when its row puts something of hers just below the frame (the hanger in her hands) or lets her eyes drop, and its background plate has a strong line at mid height (a clothes rail), the head comes back cut by the top of the frame. Make the framing a picture: one Seedream still of her in that setup with the eyes two fifths of the way down, passed as an image with 'the shot opens exactly on' and 'exactly as in' it, the row free of hands and of anything below the frame, 'when she looks down, only her eyes go down'. As a one-shot patch with the first clip's own voice of the line as Audio 1 it kept the framing and the voice; the patch is used with its own sound, because its pause inside the line was a second longer than the first clip's.",
+   "why": "The longest shot of a clip, the line that matters most, is lost to a framing fault that no edit repairs, and the whole clip is paid again.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DESSERT_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DESSERT_EN",
+     "text": "C20_DESSERT_EN S08s_t1 (24 s, 5 rows): SETUP H 11.2 to 19.6 s, eyes at 11 percent, the forehead out of the frame; SETUP D (close-up, no hand words) at 35 percent in the same clip. Patch S08sp_t1 (10 s, 0.50 USD) with the still refs/S08s_H_start.png (0.051 USD, eyes 38 percent): eyes 34 percent for the whole shot, every word, 161 Hz against 158 Hz; the pause after the first sentence 2.0 s against 0.5 s."
     }
    ]
   }
