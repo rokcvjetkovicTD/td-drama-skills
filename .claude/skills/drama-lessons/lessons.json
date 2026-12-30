@@ -1,5 +1,5 @@
 {
- "next_id": 711,
+ "next_id": 712,
  "lessons": [
   {
    "id": 1,
@@ -18591,6 +18591,30 @@
      "date": "2026-12-30",
      "ad": "C20_JACKET_EN",
      "text": "C20_JACKET_EN S01 pilot, 2026-12-30: sent as the finished clip (voice restored, 7.3; own sound and a bed from the clip) and as the raw clip (5.7). Editor: 'Surova različica iz Wana je zelo dobra, bravo! Nadaljujemo v tej smeri.' The same day he had said that what native Wan makes is the best quality. My reading, not his words: it holds for this ad; whether raw becomes the start of every new ad is asked."
+    }
+   ]
+  },
+  {
+   "id": 711,
+   "stage": "voices",
+   "rule": "After a recast in an ad made with takes, put the dropped voice's own recordings into takes/dropped/ the same hour, cut every line of that speaker again (phone lines and voice-over too), and run voice_source.py after each later re-cut or restore of a line and before every final: both series say the same words, so no transcript, caption, level or quality check sees a dropped voice.",
+   "why": "The old series keeps the plain name (takes/<scene>_iso.mp3), and that is the file one reaches for when a line is cut again days later.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN, 2026-12-30, the editor: 'od kje je pobran VO na koncu ?' The voice-over (8:20 to the end) was the first Sarah, dropped on 2026-12-17, and James's 'Really. I already told everyone.' on the phone (6:44) the first James, dropped on 2026-12-18; both stood in 21 finals. Replaced free from the approved takes; voice_source.py names exactly these two on the old state and none on the new one."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "note: Exact span: the voice-over stood in the cuts from rough cut 9 (2026-12-28) to final v21, the phone line from rough cut 1 (2026-12-22) on, not '21 finals'. The same day's polish had missed the ending too: its phrase list stopped at 8:15.5 (voice_even.py now prints WARN outside)."
     }
    ]
   }
