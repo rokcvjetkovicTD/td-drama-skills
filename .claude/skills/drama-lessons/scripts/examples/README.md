@@ -21,3 +21,6 @@ tools. The reference files name them where they help (process.md 7).
 - `pack_cc_example.py`, `pack_check_example.py`: Command Center's shot list and package.zip, and the proof that both are true.
 - `mk_tick_example.py`: a wind-up alarm clock's ticking from nothing, every tick at a given second (on the eighth notes of the
   music), checked with the AudioSet classifier (C20_GIFTTAG_EN ending; tools.md, Overlays and inserts).
+- `shots_by_picture_example.py`: which generated clip and which of its frames stands behind every shot of a finished film, found by picture (12463 frames
+  against 89 clips in under a minute); the start of the shot list and of the package (C20_NEIGHBOUR_EN; tools.md, Submitting to Command Center).
+- `recipe_prove_example.py`: the recipe's clean picture with its .ass burned on, compared with the film frame by frame: names every frame whose caption differs.
