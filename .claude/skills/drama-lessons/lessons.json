@@ -1,5 +1,5 @@
 {
- "next_id": 702,
+ "next_id": 704,
  "lessons": [
   {
    "id": 1,
@@ -18294,9 +18294,10 @@
    "rule": "A task's house text for hooks (td_task 'hooks': a camera that keeps moving, quick zooms on the face) does not replace the steady frame of the start text and R44 in a drama. Ask it once at stage 1 with the reference opening's measured pace beside the question (shots, median length, how many are locked off) and recommend steady intros: short shots, people moving, one move at the strongest hit.",
    "why": "The house text is written for the editors' voice-over videos; followed literally it puts a push or a zoom into every intro shot, which the start text's lessons took out of earlier dramas, and an unasked choice is paid for in three intros.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_JACKET_EN"
+    "C20_JACKET_EN",
+    "C20_MUSEUM_DE"
    ],
    "created": "2026-12-30",
    "evidence": [
@@ -18304,6 +18305,11 @@
      "date": "2026-12-30",
      "ad": "C20_JACKET_EN",
      "text": "C20_JACKET_EN (UK-4.5 S1), stage 1, 2026-12-30: the question named both ways with the reference's numbers (9 shots in 14.4 s, median 1.7 s, 6 locked off); the editor confirmed the recommended steady option together with the first price ('Potrdi liste likov')."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE stage 1: asked with the reference's numbers (opening of two locked shots, 43 of 48 shots locked, median 1.52 s); the editor chose 'Mirna kot referenca'"
     }
    ]
   },
@@ -18375,6 +18381,44 @@
    ],
    "history": [
     "No ElevenLabs call goes into a plan or a price as a matter of course, also not for a room tone or an ambience bed: the editor reads the decision of 2026-12-28 as ElevenLabs being out of use. Build a place's bed from the clips' own sound (tools.md, Room tone and footsteps), and ask before the first sound effect or music order of an ad whether ElevenLabs may be used for it."
+   ]
+  },
+  {
+   "id": 702,
+   "stage": "scenes",
+   "rule": "Plan the clips as long as the model allows, for continuity: one clip carries a whole stretch of a scene at one place with its shots as rows, and a new clip starts only at a new place, at the model's length limit or where the references change. Fewer joins mean fewer places where people, props, light and voices drift.",
+   "why": "Every join between two clips is a place where a face, a prop, the light or a voice can change; a scene made of many short clips shows it.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_MUSEUM_DE"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE stage 1, the editor: 'glej da so videji za kontinuiteto čimdaljši'. Said for this ad; how it sits with one-speaker coverage (process.md 6) is settled at its stage 5 (my reading, not his words)."
+    }
+   ]
+  },
+  {
+   "id": 703,
+   "stage": "edit",
+   "rule": "The video model's own sound is the first source of everything heard in a scene: speech, the room, steps and effects. A made or library sound is laid only where the clip's own sound is missing or fails its check, and the prompt names the sounds the scene needs.",
+   "why": "A laid sound does not sit in the picture's room or on the action as the clip's own does, and two sources in one scene are heard as a change of place.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_MUSEUM_DE"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE stage 1, the editor: 'wan primarni vir useh zvokov'. Said for this ad; whether the music bed of R31 counts is asked when music is priced (my reading, not his words)."
+    }
    ]
   }
  ]
