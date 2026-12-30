@@ -100,6 +100,9 @@ Rules live in SKILL.md, not here.
   A single LISTEN where a word ends in t and the next begins with a vowel is a British glottal t, not a fault: 'what I'm' (130 ms
   rough) in a take, and 'accident in', 'different about', 'that is' (60 to 100 ms) in three clips the editor had approved
   (C20_GIFTTAG_EN, 2026-12-28). No new recording for it: name the second in the guide mp3 and let the editor hear it.
+  In a line of one to three words a LISTEN counts more: with a second, unmarked recording at hand take that one. 'How many?' marked at 0.43 s, its
+  pitch up 4 and down 11 semitones within a quarter of a second, was 'very robotic' to the editor; the unmarked one, one even fall of 6 semitones,
+  was chosen (C20_GIFTTAG_EN, 2026-12-30).
 - A word that stands alone after half a second of silence ('... Christmas, | and | he gave it') was swallowed by the model; in
   the recording where it follows at once Whisper is sure of it (0.85 against 0.55). Compare that number between recordings.
 - Before the price: join the clip's guide lines as the model gets them (pauses shortened to 0.6 s) into one mp3 and send it.

@@ -1,5 +1,5 @@
 {
- "next_id": 695,
+ "next_id": 696,
  "lessons": [
   {
    "id": 1,
@@ -18174,6 +18174,25 @@
      "date": "2026-12-29",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE, 2026-12-29: after asking to see the reference pictures, what the mid and after sheets look like and whether the protocol is followed, the editor wrote: 'vedno me briefaj pred začetkom generacije kar dejansko je v teku! ali delamo celotno dramo ali samo introte ali karkoli drugega, zapiši kot nujno pravilo'. 12.73 USD were spent by then on new intros for a finished ad."
+    }
+   ]
+  },
+  {
+   "id": 695,
+   "stage": "voices",
+   "rule": "Two usable recordings of a line go to the editor side by side and the guide is built after the answer, without a choice made for them by numbers: the quality score, the likeness to the old melody and the likeness to the cast voice do not say which one sounds like a person.",
+   "why": "The model copies the delivery of the guide take, so a recording that sounds robotic comes back robotic in the paid clip; the meters rate the recording, not the acting.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "C20_GIFTTAG_EN 2026-12-30: three lines, two recordings each; I had picked 'And?' for the old line's melody, 'Because they sell out fast ...' for PQ 7.76 against 7.49, 'How many?' for the likeness 0.84 against 0.78. The editor heard both: 'how many zveni zelo robotsko, druga izgovorjava je boljša v vseh primerih': the other one in 3 of 3."
     }
    ]
   }
