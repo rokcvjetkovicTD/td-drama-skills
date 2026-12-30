@@ -19116,7 +19116,7 @@
    "stage": "prompts",
    "rule": "An animated ad's first HappyWan clip holds the look when FORMAT and LOOK name the style in visible features (stylised 3D animated feature film, softly rounded characters, soft subsurface skin, expressive eyes, detailed hair and fabric, warm rich colour), every person has an animated sheet and the place is an animated plate cut from the set's wide: no photoreal word anywhere in the prompt. A wide with four people, each named once with a sheet and a place in LAYOUT, came back with exactly those four.",
    "why": "A style left to the template's 'photorealistic TV drama' words pulls an animated ad back to photoreal, and a wide with a group word brings strangers in.",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 1,
    "ads": [
     "C20_DADBOD_EN"
@@ -19127,6 +19127,11 @@
      "date": "2026-12-30",
      "ad": "C20_DADBOD_EN",
      "text": "C20_DADBOD_EN S01a_t1, 2026-12-30: 5 s, four sheets and one plate, sound on, no audio: the look of the sheets and the plate in every frame, four people each once, every word of the one line once (written at 0.5 s, heard from 1.2 s), 52.75 credits, about 9 minutes. accent_check.py read the raw clip as American 1.00 and the restored voice as 0.00 for both sides, while the r of 'your' and 'turn' was silent (F3 2460 to 2680 Hz): the editor's ear decides."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DADBOD_EN",
+     "text": "editor: the editor approved the intro made this way and both voices: 'Potrdi uvod in glasova' (2026-12-30, after the gazes were fixed)"
     }
    ]
   },
