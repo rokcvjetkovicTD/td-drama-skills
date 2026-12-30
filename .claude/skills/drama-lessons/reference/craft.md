@@ -236,7 +236,7 @@ may close in once (one slow push-in at the hit, slightly high, the lead small in
 steady pull-back, the result may travel with her once (lead or tilt up, at eye level in a single). preflight warns when
 more than a third of a clip's rows move, and when a hit has neither a hold nor a move.
 
-Sideways moves (editor 2026-12-30; measured on the finished ad behind C20_DANCE_EN, another editor's work on HappyWan:
+Sideways moves (editor 2026-12-30, L699; measured on the finished ad behind C20_DANCE_EN, another editor's work on HappyWan:
 135 shots, 19 prompt rows that asked for a sideways move, 16 of them made). **When a beat earns a move, plan a sideways
 one before a push-in to a close-up.** A sideways move shows the room in depth: something near the lens slides against
 the background and the picture behind the speaker changes, where a push-in only makes a face larger. That ad pushes in
@@ -270,7 +270,7 @@ move: the locked-off default, one move per row and the count below all hold.
   at one even speed: "From 00.00 to 04.20 the camera travels slowly to screen-right in one smooth arc round the table,
   from the two-shot of Sarah and Charlotte to a medium close-up of Charlotte, at one even speed for the whole shot,
   smooth and steady as on a dolly track." shot_spec writes it from "move" and "ends_on". What the other editor's
-  wording made and what came back held: models.md 2, Picture. Our own wording has not made an arc, a whip pan or an
+  wording made and what came back held: models.md 2, Picture (L700). Our own wording has not made an arc, a whip pan or an
   orbit yet: the first one of an ad is its test (R39, test T15) before a scene is planned on it.
 - Never: an arc on a hit; an arc round one person on a line under 3 s; more than a quarter circle in a dialogue; two
   sideways moves in a row; a whip pan or an orbit under a line spoken on screen.

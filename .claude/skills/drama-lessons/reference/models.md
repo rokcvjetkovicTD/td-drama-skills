@@ -288,7 +288,7 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   and 3 s, 0.25 and 0.15 USD); a fitted dress flared out during the turn and was fitted again at the end. It suits a
   silent shot only: such a clip takes no voice sample.
 - A sideways move asked for in a row is made (the finished ad behind C20_DANCE_EN, another editor's prompts, measured
-  2026-12-30: 19 rows asked for one, 16 came out; craft.md 3, Sideways moves, has the rules). Her rows read: the start
+  2026-12-30: 19 rows asked for one, 16 came out; craft.md 3, Sideways moves, has the rules; L700). Her rows read: the start
   framing, the action, then one short camera sentence, then the line; one such row among the six to ten of a clip.
   - A slow arc: 6 of 8. "smooth arc to the right" from a medium single over the listener's shoulder, "smooth arc
     around the table to the right" and "smooth arc to the right, moving in on <Name>" from a two-shot over the table,
