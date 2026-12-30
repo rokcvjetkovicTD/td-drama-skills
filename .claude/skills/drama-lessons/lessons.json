@@ -1,5 +1,5 @@
 {
- "next_id": 724,
+ "next_id": 728,
  "lessons": [
   {
    "id": 1,
@@ -18887,6 +18887,82 @@
      "date": "2026-12-30",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE S01: 'vierzig' heard as 'vierzehn' by three of four passes; asked how he hears it, the editor: 'neznam nemško zato ti presodi ali je pravilno izgovorjena'. Measured: after the vowel no fricative but a voiced nasal; rebuilt from the speaker's own sound, 5 of 6 readings then heard 40."
+    }
+   ]
+  },
+  {
+   "id": 724,
+   "stage": "qa",
+   "rule": "On the raw voice chain a sound rebuilt inside a word (phoneme_fix.py) is heard as a cut, also when the recognisers read the word right: the patch brings the stem's bed and a looped donor into a clip that otherwise carries HappyWan's own sound untouched. A wrong word in such an ad is offered as a new take with a pronunciation note, priced; a rebuilt sound goes to the editor only as an excerpt beside the original, never inside the clip as if it were done.",
+   "why": "Recogniser votes prove the word, not that the join is inaudible; the editor heard it at once and a round was lost.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_MUSEUM_DE"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE S01_t1, 'vierzig' rebuilt from the speaker's 'Durch' (5 of 6 readings heard forty): the editor, 'ni uredu popravek besede se sliši presek, popravi to in ostale napake'. The second take with the note came out right on the first try."
+    }
+   ]
+  },
+  {
+   "id": 725,
+   "stage": "prompts",
+   "rule": "A single on HappyWan whose only place reference is a background plate comes back as a tight close-up (the face fills the frame, the chin at 82 to 85 percent of the height, outside 1:1) although SETUP and HEADROOM ask for head and shoulders. What gave a true medium close-up on the next take: FRAMING says there is no close-up in the scene and that the head, from the top of the hair to the chin, takes up about a third of the frame height; each single's row names what of the clothes is in the frame (the lapels, the bow at the collar); the negative prompt names 'an extreme close-up, a face that fills the frame, a cropped forehead, a cropped chin'.",
+   "why": "A face that fills the frame puts the chin outside 1:1 and the caption on the mouth; the shot has to be made again.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_MUSEUM_DE"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE S01: t1 three singles with eyes at 47 and the chin at 82 to 85 percent; t2 with the three additions: faces and captions inside 1:1 and 4:5 in all three."
+    }
+   ]
+  },
+  {
+   "id": 726,
+   "stage": "prompts",
+   "rule": "A German number word in '-zig' gets a pronunciation note in DIALOGUE by its sound: 'spoken whole, in two clear syllables, vier-zig, ending on a soft hissing ch sound like the end of the German word ich; it is the number forty'. Check the word after the clip by its sounds, not only by the recogniser: after the vowel an unvoiced stretch with energy above 3 kHz is '-zig', a voiced stretch under 500 Hz is '-zehn'.",
+   "why": "'vierzig' spoken as 'vierzehn' turns forty into fourteen in the line that carries the ad's age claim.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_MUSEUM_DE"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE S01: without the note 'über vierzehn' (t1, three of four passes heard 14); with it 'über vierzig' on the first try (t2, six of six)."
+    }
+   ]
+  },
+  {
+   "id": 727,
+   "stage": "prompts",
+   "rule": "A row of people shown from both sides (their faces from one camera, their backs from the reverse wide) is written twice: LAYOUT gives the order as the face-side cameras see it, and for the reverse setup the mirrored order is written out name by name with one mark per person that reads from the back (hair colour, ponytail, braids), in LAYOUT and in that setup's row.",
+   "why": "Left to itself the model keeps some of the face-side order in the reverse shot, and two people change places across the cut.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_MUSEUM_DE"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE S01: t1 Marie and Lena swapped in the hall wide; t2 with the mirrored order written out: Petra, Sofia, Lena, Marie, Emma, as planned."
     }
    ]
   }
