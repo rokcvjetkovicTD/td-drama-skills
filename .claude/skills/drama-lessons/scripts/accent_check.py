@@ -36,8 +36,12 @@ def fetch():
 
 def model():
     import torch
+    pkg = os.path.expanduser("~/.cache/td_voice/pkg"); sys.path.append(pkg)
+    try: import transformers
+    except ImportError:                       # a cloud session without it: into the tools' own folder, as voice_restore.py does, nothing of the system changes
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-deps", "--target", pkg, "transformers==5.27.1", "tokenizers>=0.23.1,<0.24.0", "safetensors", "regex"], check=True, capture_output=True); import importlib; importlib.invalidate_caches()
     from transformers import Wav2Vec2Config, Wav2Vec2Model
-    fetch(); torch.set_num_threads(4)
+    fetch(); torch.set_num_threads(int(os.environ.get("TD_THREADS", 0)) or 4)
     m = Wav2Vec2Model(Wav2Vec2Config(hidden_size=1024, num_hidden_layers=24, num_attention_heads=16, intermediate_size=4096, feat_extract_norm="layer", do_stable_layer_norm=True, conv_bias=True,
                                      feat_extract_activation="gelu", num_conv_pos_embeddings=128, num_conv_pos_embedding_groups=16))
     sd = {k.split("model.", 1)[-1]: v for k, v in torch.load(f"{HOME}/wav2vec2.ckpt", map_location="cpu", weights_only=True).items()}
