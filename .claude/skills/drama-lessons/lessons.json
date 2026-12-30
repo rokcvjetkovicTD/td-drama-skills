@@ -1,5 +1,5 @@
 {
- "next_id": 704,
+ "next_id": 706,
  "lessons": [
   {
    "id": 1,
@@ -18039,6 +18039,11 @@
      "date": "2026-12-30",
      "ad": "",
      "text": "editor: editor 2026-12-30, after the A/B/C listening file (A as in v1, B polished, C polished without the air cut): 'B ostane'"
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "",
+     "text": "editor: C20_NEIGHBOUR_EN 2026-12-30, from the file with the same passages now / softer / clearer: 'Različica C' = the voices led to the tone of the ad's own reference film"
     }
    ]
   },
@@ -18082,6 +18087,11 @@
      "date": "2026-12-30",
      "ad": "C20_GIFTTAG_EN",
      "text": "Patch clip L08cp: with a British guide (joint request) the clip came back British at the first try, 'Because they sell out fast' 1.00 in the raw clip, the finished voice and the voices layer, 'And?' F1/F2 1230/2048 instead of 513/2687; in the mix with music 20 dB under it the same line reads American 0.66"
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "note: C20_NEIGHBOUR_EN 2026-12-30: two short calls of a British man read American 0.97 and 1.00; F3 of 'There' stayed at 2500 to 2600 Hz (no r) and 'Don't move' had the vowels of the same words in another line: British, nothing recorded again; on the voices alone, evened out, the meter read them 0.02 and 0.00. vowel_check.py prints F3 now."
     }
    ],
    "history": [
@@ -18408,6 +18418,44 @@
      "date": "2026-12-30",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE stage 1, the editor: 'wan primarni vir useh zvokov'. Said for this ad; whether the music bed of R31 counts is asked when music is priced (my reading, not his words)."
+    }
+   ]
+  },
+  {
+   "id": 704,
+   "stage": "characters",
+   "rule": "Look at the stomach of an overweight lead on every start still and setup still too, not only on her sheet: in a three-quarter view Seedream turns it into a high round dome under a tight top, which reads as a pregnancy. Fix it with one edit of that still as the only image: the stomach soft and wide and low, fullest below the navel, a soft roll over the waistband, the top falling loosely and almost straight down from under the bust, the open jacket hanging straight on both sides.",
+   "why": "A dome in the first frame of a clip is copied into every shot made from it, and in the ad's opening it tells the wrong story.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_JACKET_EN",
+     "text": "C20_JACKET_EN start still L01 B, 2026-12-30: the sheet's views were right, the three-quarter start still (sheet, plate, roses and cup as references; prompt 'her soft, heavy stomach ... sits in the middle of the frame') came back as a taut dome from under the bust; one edit with that wording (0.043 USD) gave a low soft roll with a fold, everything else unchanged."
+    }
+   ]
+  },
+  {
+   "id": 705,
+   "stage": "locations",
+   "rule": "A start still of a person at a barrier, a counter or a table that the plate already shows says that she stands on the far side of that one object and that it is the only one in the picture: asked only for a rail 'in front of her', Seedream stood her in front of the plate's barrier and drew a second one before her. Count the rails, counters and tables on every still against the set before it opens a clip; a doubled one comes out with an edit of the still that names which one goes.",
+   "why": "A second barrier in the opening frame is carried through the whole clip and breaks the place's geometry against every other setup.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_JACKET_EN",
+     "text": "C20_JACKET_EN start still L01 B, 2026-12-30: plate with the arrivals barrier as the second image and 'the top rail of the barrier crosses the frame in front of her' gave two barriers, one behind her at elbow height; the edit 'the steel rail that runs behind her ... is gone; the barrier in front of her ... is the only rail in the picture' removed it on the first try."
     }
    ]
   }
