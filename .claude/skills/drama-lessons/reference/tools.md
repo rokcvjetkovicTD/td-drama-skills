@@ -495,6 +495,30 @@ Rules live in SKILL.md, not here.
   ceiling (57 of 59 voices came out 1 to 3.4 LU quieter, each by another amount: hold the peaks with the limiter and keep the loudness), and
   a second pass of the plain limiter put the voice 3 ms late (`alimiter ... latency=1` keeps it on the sample; cut_hiss.py then read the
   polished cut with the unpolished voice file and found 7 entries in place of 67: it now takes the voice file that fits the stem).
+  The editor heard the three versions and kept the polish (C20_OMA_DE, 2026-12-30: 'B ostane', over the version without the air cut and
+  over the unpolished one). `voice_polish.py --lay <clips>` lays it into the clips; plan.json "voice_polish" makes finish_wan.sh apply it to
+  every clip it finishes.
+- voice_polish.py AND voice_even.py on one ad: "never both" holds where voice_even.py alone reaches the mark of L401 (8 to 12 kHz at -19 dB
+  or lower in the middle, no line over -14). C20_OMA_DE's voices started brighter than C20_GIFTTAG_EN's (-15.4 dB in the middle, 89 of 215
+  lines over -14, against -17.5): voice_even.py alone left -20.8 and 17 lines over (its pull stops at -5 dB above 8 kHz), voice_polish.py
+  alone -18.9 and 47 lines. The polish on the clips and then `voice_even.py --knee -16` on the cut's voices layer: -22.4, no line over,
+  the strongest s -17.5 (reference -17.9), 5 to 8 kHz 0.7 dB over the reference film's and 8 to 12 kHz level with it
+  (`voice_polish.py --measure`), PQ 7.92 > 7.89 on fourteen stretches, lag 0, no click, every script word. So: measure first; the polish
+  when the voices start over about -16.5, voice_even.py last in either case, and the editor hears before and after.
+  The target, measured first as voice_even.py asks (`--tone`): this ad's own reference film lies within 1.5 to 3 dB of the house reference
+  above 5 kHz (and holds 7 dB more at 90 Hz). Led towards it (`--ref`), 9 of 215 lines stayed over -14 dB; led towards the house reference
+  none did, so the house one was taken. A layer evened with the script as it stood on 2026-12-29 is evened again: that version could lift a
+  row over the layer's own ceiling (its peak came out 2.4 dB higher, and the film's last gain 1.2 dB) and jump its gain inside a word.
+- The layers of a roughcut.py film: `cut_layers.py <stems> <out>` writes the voices alone (each entry's voice file fitted into the dialogue
+  stem), the effects (the clips' own sounds and the rooms) and the phrases with their speakers from the caption rows, and prints the places for
+  room_gaps.py; `cut_layers.py --remix <cut> <stems> <old voices> <new voices> <out.mp4> [<new stems>]` makes the film's sound again with
+  voice_even.py's layer, the picture copied. A caption row that waits through a silent reaction shot holds no voice: voice_even.py stops on
+  it ('no voice at ...'), so such rows are left out. Two voice files that hold the same voice (the wav and the clip's AAC copy of it) fit a
+  stem equally well and the AAC one wins by chance in the fourth decimal: take the first that fits.
+- room_gaps.py on a film whose rooms were laid low for the hiss rule (C20_OMA_DE: the party murmur at -45, kitchens at -35 on the
+  assembler's scale): no place read empty (0 to 1 percent of the pauses under -45 dB), the effects 27 to 40 dB under the speech; in the band
+  a phone plays (400 to 4000 Hz) 34 to 40 dB under. The life of a place comes from the clips' own sounds and from the music then, not from
+  the bed: read it again with the music layer.
 - breaths.py on a cut made by roughcut.py from whole clips: `breaths.py --film edl.json tmp/asm_starts.json <stems>_dia.wav` and `breaths.py
   <every spoken clip>` after the restoration, before the cut is shown. C20_OMA_DE (47 restored clips): four sounds of the people were gone
   and no line of voice_restore.py had been read as one: Maria's second sob before her first line (S04 1.0 s, back with --raw), Thomas's
@@ -795,6 +819,9 @@ Rules live in SKILL.md, not here.
   less (C20_NEIGHBOUR_EN S07 before its bridge, 2026-12-28: one frame more than planned, harmless there because she stands still)
 - Never join clips with ffmpeg's concat demuxer when their sound differs in rate or channels: a 44.1 kHz part
   (anullsrc=r=44100) among 48 kHz clips shrinks 8 percent and every later clip speaks early [L457]
+- In one ffmpeg graph, a picture joined with the concat filter counts in microseconds: a label or picture laid over it with its own clock
+  is missing in two frames of three after the first join and blinks. Put `settb=1/24,setpts=N` right behind concat (C20_GIFTTAG_EN,
+  2026-12-30: EIGHT WEEKS LATER blinked in the first export; the frame by frame comparison with the former film found it) [L682]
 - Join a scene with scene_check.py seq (a trimmed part as <id>=<file.mp4>), a rough cut with roughcut.py. A join of your
   own: every part at -ar 48000, then under 40 ms and 0 frames at every clip [L457]
 - HappyWan cut away before a trailing line ended and the next shot opened on glitch frames (distorted teeth): cut those
@@ -1320,6 +1347,13 @@ Rules live in SKILL.md, not here.
   no new clicks. It works on the finished cut, line against line; voice_polish.py does the like clip by clip before the cut with one fixed curve and also cuts the lows: one of the two, never both.
   Read the result with `voice_polish.py --measure <new voices> <reference's voices>` too: the first setting (s sounds at 19 dB under the vowels) had put 5 to 8 kHz 4 dB under the reference, the way to
   a muffled voice; now 2 dB, s sounds level with the reference (-11.8 and -11.9). `--knee -16` leaves more s, `--knee -19` less: the editor's ear decides.
+- The target is a choice: `voice_even.py --tone <film's voices.wav> <phrases.json> <tone.json>` reads the vowel tone of another film (one or two minutes of the ad's own reference through Demucs, its lines
+  from ref/transcript.json), `--ref <tone.json>` then leads our voices there instead of to the house reference. In C20_NEIGHBOUR_EN the two pull in opposite directions: against the house film our voices
+  were too bright on top, against the ad's own reference they had 3 to 5 dB too much at 200 to 500 Hz (boxy) and 5 to 6 dB too little at 2 to 3 kHz (not clear). So the editor gets three versions of the
+  same passages in one file: now, softer (house), clearer (own reference), every passage at one loudness (R45).
+- What goes in: phrases.json from the caption rows, the rows of one speaker that follow within 0.3 s joined into one line, a border between two speakers in the quietest moment between them (rows 0.02 s
+  apart made the gain jump inside a word: a click). A scene that lies whole in the voices layer (its bed, steps, beeps) is taken apart first, voices alone into the script, the rest added back after it;
+  a line spoken through a phone filter in the effects layer stays out. The script holds peaks at the layer's own ceiling and never lifts a line over it.
 - `scripts/room_gaps.py` lists the pauses of every place that hold only voice and music. Clips whose own sound was turned off for its hiss (own_db -60 in an intercut.py list) are the first suspects:
   cleaned with dehiss.py their few real sounds come back alone (the drawer, five steps towards the present, the fingers on the cup). One source of the story carries several places: the same
   family round the table, behind the door of the corridor (low-pass 850 Hz) and next door to the kitchen (750 Hz), silent where a line is intimate.
@@ -1394,6 +1428,10 @@ The order that worked for a 9 minute film of 228 shots (C20_GIFTTAG_EN, 2026-12-
     mix and gives the rest to the music, so the three layers add up to the mix exactly.
   - Drive shows Command Center's own file name (UK_Final_video_I1_...); the film waits in the app for the editor's approval, tell
     them so in the closing message.
+  - A corrected film after a rejection goes the whole way again (video 19, 2026-12-30): it gets a new number, and the shot list,
+    strip, package, length and recipe are sent for that number (a recipe address works for one number only). In the shot list
+    only the replaced shots change; when a clip's first shot was replaced, its prompt moves to its next shot in the film.
+    td_task keeps reading `rejected` until the editor approves the new film in the app: that is no failed upload, say it.
 - An intros-only iteration (new intros in front of a finished ad's body): the shot list still runs to the end of the
   film. The body's shots: find its cuts (isolated spikes of the frame difference, thr 12 and 2.2 times the neighbours,
   plus the cuts noted by eye), and give each generation of the finished ad its span by laying the quoted lines of its

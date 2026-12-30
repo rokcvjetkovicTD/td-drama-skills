@@ -1,5 +1,5 @@
 {
- "next_id": 697,
+ "next_id": 699,
  "lessons": [
   {
    "id": 1,
@@ -10605,10 +10605,12 @@
    "rule": "A reviewer can send a finished drama back for its voices alone, although every clip passed our checks. Before a final goes out run voice_even.py on the voices layer of the whole cut: 8 to 12 kHz against 0.5 to 1 kHz at -19 dB or lower in the middle and no line over -14 dB; even it out, let the editor hear the same places before and after, and when the voice still does not please, propose Auphonic on the voices layer (R45).",
    "why": "Two days of clips were approved one by one on a phone-size review and the fault was only named at approval; the check that would have caught it is a single measurement.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 4,
    "ads": [
     "C20_NAN_EN",
-    "C20_GIFTTAG_EN"
+    "C20_GIFTTAG_EN",
+    "C20_NEIGHBOUR_EN",
+    "C20_OMA_DE"
    ],
    "created": "2026-12-17",
    "evidence": [
@@ -10621,6 +10623,21 @@
      "date": "2026-12-29",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-29: sent back again for speech ('relatively weak speech') with 39 of 128 lines over -14 dB at 8 to 12 kHz (Sarah 24, Narrator 13), median -17.5, reference drama -26.3 with none; the check of this lesson had not been run before the upload. Now a script: voice_even.py."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN 2026-12-30: the final had gone to the editor before this check was run; then the editor asked how the voices sound and whether they can be cleaner and more polished. 42 of 160 caption rows stood over -14 dB at 8 to 12 kHz, median -19.9, one speaker's tone moved by 14 to 17 dB from cut to cut, although PQ was 7.4 to 8.1 and the pauses lay 60 dB under the speech. voice_even.py took the median to -22.8 with no line over the mark, free, every word the same."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE rough cut v2, 2026-12-30: after voice_polish.py (the editor's choice B) voice_even.py still warned: -18.9 dB in the middle, 47 of 215 lines over -14; voice_even.py --knee -16 on top brought -22.4 and none (v3), sent with a B against D listening file"
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "note: C20_GIFTTAG_EN v19 (2026-12-30): voice_even.py changed the speech almost like the Auphonic pass this reviewer approved on C20_NAN_EN: 4 to 8 kHz -2.4 dB (Auphonic -3.5), 8 to 12 kHz -6.8 (-6.9), 12 to 16 kHz -6.9 (-8.1), below 2 kHz the same. It does not lift the quality score: 7 short lines stay at PQ 6.5 to 6.9. Whether the reviewer accepts it is open"
     }
    ],
    "history": [
@@ -17902,7 +17919,7 @@
    "rule": "Every check of a final runs on the file that goes out: after another export run all of them again, the repeat check too. A shot used twice is found by its source frames (repeat_check.py --lists final/package.json), not by the picture alone.",
    "why": "A label, a caption or another grade makes the same footage look a little different: one export stays just under the check's threshold, the next one just over it.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -17917,6 +17934,11 @@
      "date": "2026-12-29",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-29: shown as a short free sample beside the final (Sarah's own unused close-up in place of the zip, the voice and the sound unchanged) and swapped after the editor's word 'Zamenjaj kader', before the upload."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "The corrected film changed three shots; the first export was compared frame by frame with the submitted one and 34 frames of a label far away from them differed: EIGHT WEEKS LATER blinked (clock of the concat filter). Second export: every frame outside the three shots the same picture"
     }
    ]
   },
@@ -17995,10 +18017,11 @@
    "stage": "voices",
    "rule": "When the editor calls restored voices unpolished although every check passes, measure the dialogue's spectrum and its s sounds against a finished film's dialogue (the ad's reference, voice_polish.py --measure) before anything else: the restoration gives each voice the tone of its guide take, and a take is a raw close recording with a full fundamental, a hyped top end and sharp s sounds, the narrator's takes most of all and each with another tone. voice_polish.py takes the voices to a film's dialogue tone (lows, air, a de-esser, the narrator's lines to one tone); the same passages before and after go to the editor in one listening file, because the listening models hear none of it.",
    "why": "PQ, P808, CPPS, the hiss band, the loudness of every line and the muffled check all passed twice while the editor heard a voice that is not polished; a tone that is wrong for the whole cast at once has no check, since every check compares the voices with each other or with their takes.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_OMA_DE"
+    "C20_OMA_DE",
+    "C20_NEIGHBOUR_EN"
    ],
    "created": "2026-12-29",
    "evidence": [
@@ -18006,6 +18029,16 @@
      "date": "2026-12-29",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE rough cut v1, 2026-12-29 (editor: 'Glas še ni spoliran ... spoliraj po studijskih standardih'): against the reference film's dialogue ours had +6 to +9 dB at 80 to 160 Hz, +8 to +12 dB at 8 to 12 kHz and s sounds at -9 against -11.4 dB; the narrator's takes -2 to -7. Six polish variants moved PQ by under 0.1. Rough cut v2 carries the polish and went out with an A/B/C listening file; the editor's verdict is still open."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN 2026-12-30: asked for more cleanness, there was no noise left to take (pauses 60 dB under the speech); the room for polish was in the tone: against the ad's own reference film 3 to 5 dB too much at 200 to 500 Hz and 5 to 6 dB too little at 2 to 3 kHz. Three versions of five passages at one loudness went out in one file (now, softer, clearer); the editor's verdict is open."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "",
+     "text": "editor: editor 2026-12-30, after the A/B/C listening file (A as in v1, B polished, C polished without the air cut): 'B ostane'"
     }
    ]
   },
@@ -18031,10 +18064,10 @@
   {
    "id": 688,
    "stage": "voices",
-   "rule": "Check the accent of every voice before its clip is paid for and again on the finished cut (accent_check.py, English ads; a line under 1.2 s with vowel_check.py): HappyWan copies the accent of the guide take, and a British voice sample in the same job does not correct it.",
+   "rule": "Check the accent of every voice before its clip is paid for and again on the finished cut's voices layer, never on the mix: music under the words turns the meter (accent_check.py, English ads; a line under 1.2 s with vowel_check.py). HappyWan copies the accent of the guide take, and a British voice sample in the same job does not correct it.",
    "why": "A reviewer sent a finished film back for three lines of one British character that sound American; words, pitch, squeaks and lip sync had all passed.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -18044,10 +18077,16 @@
      "date": "2026-12-29",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-29: 'And?', 'Because they sell out fast, and you don't want to run out.', 'How many?' read 0.97 to 1.00 American in the take, the raw clip and the finished voice; the other two lines of the same clip and voice 0.90 to 0.95 British; reviewer named the three lines by ear."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "Patch clip L08cp: with a British guide (joint request) the clip came back British at the first try, 'Because they sell out fast' 1.00 in the raw clip, the finished voice and the voices layer, 'And?' F1/F2 1230/2048 instead of 513/2687; in the mix with music 20 dB under it the same line reads American 0.66"
     }
    ],
    "history": [
-    "Check the accent of every voice before its clip is paid for and again on the finished cut (accent_check.py, English ads): HappyWan copies the accent of the guide take, and a British voice sample in the same job does not correct it."
+    "Check the accent of every voice before its clip is paid for and again on the finished cut (accent_check.py, English ads): HappyWan copies the accent of the guide take, and a British voice sample in the same job does not correct it.",
+    "Check the accent of every voice before its clip is paid for and again on the finished cut (accent_check.py, English ads; a line under 1.2 s with vowel_check.py): HappyWan copies the accent of the guide take, and a British voice sample in the same job does not correct it."
    ]
   },
   {
@@ -18056,7 +18095,7 @@
    "rule": "Record the lines of one speaker for a scene in one ElevenLabs request and cut them apart: a short line (one to twelve words) sent alone can come back in another accent than the cast voice.",
    "why": "Each of the three lines with the wrong accent had been its own request; the long lines of the same voice, recorded the same day, are British.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN"
    ],
@@ -18071,6 +18110,11 @@
      "date": "2026-12-29",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-29: the remedy tried: all four call lines in one request, the long British line first (take 1), then the 12-word line first and each short word with a half sentence behind it (take 2). The 12-word line reads British 1.00 in both (alone: American 1.00), 'And?' has an open British vowel in both; 'How many?' is too short to prove, the editor's ear decides. 207 credits for both."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "The clip made from the joint request kept the British accent of its takes in all three lines (L08cp, 126.6 credits, one try)"
     }
    ],
    "history": [
@@ -18198,6 +18242,44 @@
   },
   {
    "id": 696,
+   "stage": "workflow",
+   "rule": "Before every send, compare the start text's list of open videos with the one the ad was started on and fetch the task's kit: a start check that answers 200 does not say the ad's task is still the editor's. When the task is gone from the list or its kit answers 404, nothing is ordered, no other task id is tried, and the editor is told at once and asked what happened to the task.",
+   "why": "A job sent under a task that was closed or given to someone else is refused, or billed where it does not belong; the editor may not know the task changed.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE, 2026-12-30: one day after the last send through t_nico2qwf the start check still answered 200, but the task and its localization task were no longer in the list of open videos and the kit address answered 404 'No task of yours'. Found by the diff of the start text against the saved copy, before a 0.25 USD clip was sent."
+    }
+   ]
+  },
+  {
+   "id": 697,
+   "stage": "reference",
+   "rule": "Before a patch clip of a person is priced, look at the old shots it will stand beside for what the model added there by itself (a watch, a ring, a fold of the sleeve) and name it in the new prompt, or frame that part of the body out.",
+   "why": "The prompt and the reference sheet do not hold what HappyWan invented in the first clip, so the new clip comes without it and the cut shows it",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_GIFTTAG_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_GIFTTAG_EN",
+     "text": "L08cp: Charlotte wears a gold watch and a ring in both wide shots of L08c, neither prompt nor plan named them; the patch shot 'How many?' has bare wrists and had to be cropped by 13 percent"
+    }
+   ]
+  },
+  {
+   "id": 698,
    "stage": "script",
    "rule": "A task's house text for hooks (td_task 'hooks': a camera that keeps moving, quick zooms on the face) does not replace the steady frame of the start text and R44 in a drama. Ask it once at stage 1 with the reference opening's measured pace beside the question (shots, median length, how many are locked off) and recommend steady intros: short shots, people moving, one move at the strongest hit.",
    "why": "The house text is written for the editors' voice-over videos; followed literally it puts a push or a zoom into every intro shot, which the start text's lessons took out of earlier dramas, and an unasked choice is paid for in three intros.",
