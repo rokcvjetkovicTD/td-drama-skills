@@ -209,3 +209,12 @@ when. `Luka:` says whether the team lead has seen it.
   starts 0.1 to 0.4 s after the cut; a held end beat, the wordless beat of a turn (2 to 5 s) and a new location's
   establishing beat keep their length (R49, craft.md 7, process.md 7, benchmark.md).
 - Who: the editor 2026-12-21, the reference dramas as the benchmark (L501). Luka: not recorded.
+
+## O26. A scene's sound is HappyWan's own (stages 6 to 9)
+- Team: `drama-ad/SKILL.md` "Room tone and spot effects for every location (`reference/sound_and_edit.md`): `assets/sfx_library` first, otherwise `el_sfx.py`."
+- We: HappyWan makes the whole scene natively, its voices and its sound included, because one generation that carries the
+  whole scene understands its context best. A place's bed and its foley are built from the clips' own sound, a designed
+  accent comes from the clips or from the team's sfx library, and el_sfx.py (ElevenLabs) is used only when the editor
+  has agreed to it for that item, like an ElevenLabs voice-over or ElevenLabs Music (R14, R31, R42, R45; models.md 2,
+  Sound).
+- Who: editor 2026-12-30 (L701). Luka: not recorded.

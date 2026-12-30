@@ -4,6 +4,10 @@ The model of an ad is in plan.json "video_model" (section 1). General craft live
 what depends on the model: its call, its limits, how it behaves and what it costs.
 
 ## 1. Which model
+- HappyWan makes the whole scene natively: the picture, every voice and the sound of the place and of what happens in
+  it. One generation that carries the whole scene understands its context best, so nothing of a scene is ordered from
+  another tool by default. ElevenLabs is an exception the editor agrees to item by item, so far a voice-over when we
+  judge it better for that ad (editor 2026-12-30, R42, L701).
 - The speech too is HappyWan's: the lines stand in the prompt and the model gives each character its voice, with no
   ElevenLabs take or voice sample (editor 2026-12-28, R14, R16, L640).
 - Every new ad since 2026-12-14 is made with HappyWan (`wan/happywan`) at 480p; Seedance 2.5 makes no new clips. Images
@@ -323,19 +327,22 @@ what depends on the model: its call, its limits, how it behaves and what it cost
 - With sound on, it makes the sound of what is in the picture, on the frame: the room, steps, a chair pushed back,
   someone sitting down, paper torn, a pour, a scoop and a stir. That sound comes first: voice isolation keeps only the
   words, and own_sound.py (run at the end of finish_wan.sh) lays the clip's own sound back under the finished voice,
-  the model's steady hiss taken out first (dehiss.py). In a quiet room the bed is built from the clips' own background,
-  not from a new ElevenLabs room tone (editor 2026-12-22; tools.md, Room tone and footsteps). [L368, L526]
+  the model's steady hiss taken out first (dehiss.py). The bed of every place is built from the clips' own
+  background, never ordered as an ElevenLabs room tone (editor 2026-12-22 for a quiet room, 2026-12-30 for every place;
+  tools.md, Room tone and footsteps). [L368, L526, L701]
 - It also adds what nobody asked for: a tonal bed, swells, stings and music-like notes, also under silent reaction rows
   and when the prompt and the negative prompt say no music, and a steady hiss (over -52 dB against the speech it is
-  heard as static). The music-like parts are not kept: music comes from ElevenLabs Music (R31). [L297, L323, L609]
+  heard as static). The music-like parts are not kept: the ad's music is one bed laid in the edit, its source asked (R31). [L297, L323, L609]
 - A sound the prompt asks for comes back quietly in a clip made silent with a silence file as its only audio
   (C20_DANCE_EN, 2026-12-28): the four wordless clips sat at -34 to -45 dB against -26 dB for the speaking ones, and
   'Background: the laughter of the villagers around her' gave a snicker of a few people at -41 dB (sound_tags.py), not
   a hall laughing. A crowd sound the story needs (the brief's 'Everybody laughs') is planned for the edit from stage 1,
   with its source named in plan.json "sound".
-- What it cannot make on purpose comes from ElevenLabs sound effects (el_sfx.py) or drama-ad's sfx library: the
-  designed effects of the edit (a sting on a hit, a whoosh on a transition, a boom), placed on the cut frames, and the
-  sound of anything that is not in the picture (a door in another room, a phone off screen) (R31). [L498]
+- What it cannot make on purpose (the designed effects of the edit: a sting on a hit, a whoosh on a transition, a boom,
+  placed on the cut frames; the sound of something that is not in the picture: a door in another room, a phone off
+  screen) is first written into the clip that needs it, then taken from another clip's own sound or from drama-ad's sfx
+  library; an ElevenLabs sound effect (el_sfx.py) only on the editor's yes for that item (R31, editor 2026-12-30).
+  [L498, L701]
 - Its commercial licence is unconfirmed, and its own sound already goes into finished clips: ask whoever holds the
   Comfy contract. The clip's own voice is kept and finished by the ad's voice chain (R45). [L297, L284]
 

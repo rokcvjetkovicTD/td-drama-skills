@@ -601,8 +601,8 @@ of the same clip (editor, L159). Joins between clips follow R41 (process.md 7).
 Effects and music (R31, reference/benchmark.md): at most one or two booms in the whole ad, on the biggest threat or reveal
 (benchmark V4 01:00.4), each kept only where the beat misses something without it: after a hard line said in close-up the
 pause, the face and the swell are enough (editor, L670; intercut.py asks for each accent's "why": WARN effect); a whoosh with a low hit only where the picture moves (a whip, a flash), the same every time;
-nothing on hard cuts and dips; a drone only as the lead into a change of act; a sound-effect bed under the voices and
-foley on every insert and background action. Music from ElevenLabs Music is one continuous bed per act (the problem
+nothing on hard cuts and dips; a drone only as the lead into a change of act; under the voices the place's own sound and
+the sound of every insert and background action, both HappyWan's own, kept from the clips (R42). Music is one continuous bed per act (the problem
 and the solution, as the script has them), about 20 dB under the voice and ducked only 1 to 3 dB, never out within the
 act, also through a dip; under the problem part too it is warm, full and steady (soft felt piano in broken chords over a
 warm string pad, one major key, about 70 BPM), never a dark drone, never sparse single notes with long silences (editor,
@@ -611,8 +611,9 @@ wordless gaps, a low layer at the reframe and a swell that resolves under the la
 hope. From the locked picture write a time-coded cue sheet (what the viewer feels at each beat, the swells and holds, the one
 change at the turn, the spot effects, the room's texture, the transitions) and show it to the editor before any music or
 effect is generated; a placeholder drone stays under a review cut only in a tense beat (L479). A short sketch under the pilot, the full music after picture lock, each priced and asked first (editor,
-R31, L323). Freezes and a punch-in only on the one or two strongest hits (L489). Sounds from drama-ad's el_sfx.py,
-kept in `sfx/`, listed in the edit list.
+R31, L323). Freezes and a punch-in only on the one or two strongest hits (L489). Designed accents come from the clips' own sound or
+drama-ad's sfx library; an el_sfx.py sound or ElevenLabs Music only when the editor has agreed to it for that item (editor
+2026-12-30, L701). Sounds are kept in `sfx/` and listed in the edit list.
 
 Tension is made with clean pitched sound, never noise: in a reveal, a silent reaction or a held look lay no rustle,
 hiss, air, paper or cloth, even when the picture shows the action; use a heartbeat, a held low tone and a clean boom,

@@ -1225,6 +1225,9 @@ Rules live in SKILL.md, not here.
   piece of its own, and on the spectrogram of the finished film
 
 ## Room tone and footsteps: el_sfx.py sounds
+- Since 2026-12-30 a place's bed and its foley come from the clips' own sound (the Demucs no_vocals recipes below); an
+  el_sfx.py sound is ordered only when the editor has agreed to ElevenLabs for that item (L701). The el_sfx.py notes
+  below hold for those cases and for the beds older ads already have.
 - Describe a room tone by what is heard at a normal level, never by how quiet it is: 'very quiet, a faint distant
   murmur ... calm steady ambience' came back at -67.6 LUFS, under the level that can be laid (22 s, 880 credits by the
   price list, C20_OMA_DE hallway, 2026-12-24). Measure every new bed with ebur128 before it goes into plan.json "sound"

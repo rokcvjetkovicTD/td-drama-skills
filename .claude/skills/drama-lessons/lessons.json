@@ -18338,9 +18338,9 @@
   {
    "id": 701,
    "stage": "workflow",
-   "rule": "No ElevenLabs call goes into a plan or a price as a matter of course, also not for a room tone or an ambience bed: the editor reads the decision of 2026-12-28 as ElevenLabs being out of use. Build a place's bed from the clips' own sound (tools.md, Room tone and footsteps), and ask before the first sound effect or music order of an ad whether ElevenLabs may be used for it.",
+   "rule": "HappyWan makes the whole scene natively, its voices and its sound included: one generation that carries the whole scene understands its context best and gives the best quality. Nothing of a scene (a voice, a room tone, an ambience bed, a sound effect) is ordered from ElevenLabs as a matter of course, and no ElevenLabs line goes into a plan or a price without the editor's yes for that item; the one exception named so far is a voice-over, when we judge it better for that ad. A place's bed is built from the clips' own sound.",
    "why": "An ElevenLabs line in the pilot's price read as a breach of the rules and stopped an approved generation; the rulebook still names ElevenLabs for music and effects (R31, standing step 9), which the editor did not have in mind.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_JACKET_EN"
@@ -18351,7 +18351,20 @@
      "date": "2026-12-30",
      "ad": "C20_JACKET_EN",
      "text": "C20_JACKET_EN, 2026-12-30: the pilot's price listed an airport ambience of 22 s for about 880 ElevenLabs credits; the editor interrupted the approved run: 'kej delaš z eleven labs?? če je v skillih navedeno da se eleven ne uporablja več?'. The item was dropped before anything was sent and the bed planned from the clip's own sound; whether music and effect accents are covered too was asked."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "",
+     "text": "editor: Editor 2026-12-30, asked whether this also covers music and sound effects: 'kar dela native wan bo najbolj kvalitetno in najbolj bo razumevajoč konteks zanj če dela wan celotno sceno, mogoče kdaj za kakšen VO če smatramo da je boljše ampak delamo v večini vse z wanom, prilagodi skille in pushaj'."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "",
+     "text": "retired: merged into the What wins list, R14, R31, R42, R45, standing step 9, craft.md 7, models.md 1 and 2 (Sound), process.md 7, tools.md (Room tone and footsteps) and overrides.md O26 (2026-12-30)"
     }
+   ],
+   "history": [
+    "No ElevenLabs call goes into a plan or a price as a matter of course, also not for a room tone or an ambience bed: the editor reads the decision of 2026-12-28 as ElevenLabs being out of use. Build a place's bed from the clips' own sound (tools.md, Room tone and footsteps), and ask before the first sound effect or music order of an ad whether ElevenLabs may be used for it."
    ]
   }
  ]
