@@ -1,5 +1,5 @@
 {
- "next_id": 710,
+ "next_id": 711,
  "lessons": [
   {
    "id": 1,
@@ -18577,6 +18577,25 @@
      "date": "2026-12-30",
      "ad": "",
      "text": "editor: novi potem je TOP (editor on take 2 of the after sheet, C20_DESSERT_EN, 2026-12-30)"
+    }
+   ]
+  },
+  {
+   "id": 710,
+   "stage": "voices",
+   "rule": "Send every pilot to the editor both ways, the finished clip and the raw clip as HappyWan made it, and let the ear choose the ad's voice chain. Where the raw one is chosen the ad goes on the chain \"raw\": each clip keeps HappyWan's own sound, voice, room and events together, with one gain and no limiter, and nothing is restored, separated or laid under it.",
+   "why": "A chain that scores higher on a meter can still be the worse one to the ear that decides, and every step of it costs time on every clip.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_JACKET_EN",
+     "text": "C20_JACKET_EN S01 pilot, 2026-12-30: sent as the finished clip (voice restored, 7.3; own sound and a bed from the clip) and as the raw clip (5.7). Editor: 'Surova različica iz Wana je zelo dobra, bravo! Nadaljujemo v tej smeri.' The same day he had said that what native Wan makes is the best quality. My reading, not his words: it holds for this ad; whether raw becomes the start of every new ad is asked."
     }
    ]
   }

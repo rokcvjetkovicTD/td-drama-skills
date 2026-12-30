@@ -195,6 +195,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/picture_fit.py` | Only for an ad still made with ElevenLabs takes (R16, L640, L641). Lay our ElevenLabs take UNTOUCHED on a HappyWan clip and move the PICTURE to it (editor, C20: the voice is never |
 | `scripts/preflight.py` | Preflight: find the problems that caused regenerations BEFORE a clip is generated (standing step 6, rule R17). |
 | `scripts/previs.py` | A moving storyboard (previs) of a scene from its Blender set, free, before any paid still or clip: every shot at its |
+| `scripts/raw_sound.py` | The voice chain "raw": a clip keeps the sound HappyWan made for it, voice, room and events together, with one gain and nothing else. |
 | `scripts/ref_crops.py` | Location references for every camera setup, cut from the wide stills of the place (standing step 4, reference/process.md |
 | `scripts/repeat_check.py` | Before a final goes out: does the cut show the same footage twice, a frozen picture or black? (CC rejection of C20 |
 | `scripts/review_seq.py` | A review sequence of finished clips in exact sync, with each clip's own sound and one continuous room bed. |

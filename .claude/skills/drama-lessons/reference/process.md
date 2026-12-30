@@ -411,6 +411,12 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   the coding, the room and the noise; then the tone is matched to the guide take, a voice darker than every approved one is
   lifted to them (the highs of a dark take are never copied: Olivia in L05f), and the phrases are evened in the pauses,
   without a compressor. Words, timing and lips stay. Free, about 1 s of work per second of sound; no ElevenLabs isolation.
+- The chain "raw" (editor 2026-12-30, C20_JACKET_EN, on the pilot sent both ways: 'Surova različica iz Wana je zelo dobra,
+  bravo! Nadaljujemo v tej smeri.'): the clip keeps the sound HappyWan made, voice, room and events together, with one gain
+  and no limiter (raw_sound.py; finish_wan.sh runs it from plan.json "voice_chain": "raw"). No restoration, no bed, no
+  own-sound layer; voice_score.py's WARN stays, with the editor's ear as its reason. Send every pilot both ways, the
+  finished clip and the raw one. Open on this chain: the rooms of two clips are not one room, so every join of a
+  sequence is read for a jump before the editor hears it, and the restored version of any clip is one free run away.
 - Only the editor's ear changes the chain, for one ad, on the pilot's listening file (L611): the same lines on "restore",
   "clean" (voice isolation, then scripts/clean_voice.py: a noise model, the tone of the clip's own studio take, light
   levelling) and "tv" (isolation, then the team's TV dialogue treatment), written in plan.json "voice_chain". On 2026-12-28
