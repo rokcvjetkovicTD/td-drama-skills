@@ -496,7 +496,8 @@ drives the editor's open Blender and is only for adjusting a built set live and 
   three lines with an American accent in a British mouth, "weak speech", "more attention to sound design"; tools.md, Before a final goes out):
   (1) an English ad: `scripts/accent_check.py` on every take before its clip is paid for, on every character's first clip, and on the
   finished voices line by line; (2) `scripts/voice_even.py <voices.wav> <phrases.json>`: one tone per speaker from cut to cut, no sharp s
-  sounds, not brighter on top than a finished drama (L401); (3) `scripts/room_gaps.py <voices.wav> <effects.wav> --places "..."`: a room a
+  sounds, not brighter on top than a finished drama (L401), led towards the ad's own reference film (`--tone`, `--ref`; the editor's
+  pick on C20_NEIGHBOUR_EN, tools.md); (3) `scripts/room_gaps.py <voices.wav> <effects.wav> --places "..."`: a room a
   phone can play in every place, not only a hum. A WARN is mended before the upload or named to the editor with its film time.
 
 ### Levels (one table for every mix; R45, R31)

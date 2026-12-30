@@ -18039,6 +18039,11 @@
      "date": "2026-12-30",
      "ad": "",
      "text": "editor: editor 2026-12-30, after the A/B/C listening file (A as in v1, B polished, C polished without the air cut): 'B ostane'"
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "",
+     "text": "editor: C20_NEIGHBOUR_EN 2026-12-30, from the file with the same passages now / softer / clearer: 'Različica C' = the voices led to the tone of the ad's own reference film"
     }
    ]
   },
@@ -18082,6 +18087,11 @@
      "date": "2026-12-30",
      "ad": "C20_GIFTTAG_EN",
      "text": "Patch clip L08cp: with a British guide (joint request) the clip came back British at the first try, 'Because they sell out fast' 1.00 in the raw clip, the finished voice and the voices layer, 'And?' F1/F2 1230/2048 instead of 513/2687; in the mix with music 20 dB under it the same line reads American 0.66"
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "note: C20_NEIGHBOUR_EN 2026-12-30: two short calls of a British man read American 0.97 and 1.00; F3 of 'There' stayed at 2500 to 2600 Hz (no r) and 'Don't move' had the vowels of the same words in another line: British, nothing recorded again; on the voices alone, evened out, the meter read them 0.02 and 0.00. vowel_check.py prints F3 now."
     }
    ],
    "history": [
