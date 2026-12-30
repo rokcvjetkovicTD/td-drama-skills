@@ -1461,6 +1461,13 @@ Rules live in SKILL.md, not here.
   the first Sarah in its voice-over (8:20 to the end) and the first James in one phone line (6:44) up to version 21, until the editor asked where the voice-over came from (2026-12-30). Both had been cut
   again days after the recast out of takes/<scene>_iso.mp3. On the ad as it stood that morning the script names these two and no other, on the repaired one none. Run it right after a recast, after every
   re-cut or restore of a line, and before the final; 'unclear' is a line whose end we made ourselves, or one HappyWan spoke (then its guide counts).
+- accent_check.py on a voice HappyWan made from words alone (no guide take, no sample; C20_DESSERT_EN, 2026-12-30): one woman read england 1.00 on
+  every line, the other wavered sentence by sentence (england 0.97, us 1.00, australia 0.86; a 10 s test of one line: england 0.82 on its first
+  sentence, us 0.99 on its second, 'african' 0.98 on the whole). vowel_check.py on the same stretches read British throughout: F3 at 2450 to 2790 Hz
+  in 'your', 'burned' and 'stored' (no r before a consonant), 'After' with F1/F2 near 850/1200 (the long open ah). So a WARN on such a voice is not
+  yet 'sounds American': print the meter's three highest classes (its 16 are us, england, australia, indian, canada, bermuda, scotland, african,
+  ireland, newzealand, wales, malaysia, philippines, singapore, hongkong, southatlantic), read the r-words and one a-word with vowel_check.py, and
+  give the editor both findings and the clip to hear. A voice whose classes wander is at least less plainly British than one that reads england 1.00.
 - `scripts/accent_check.py <file>[@from-to,...]` (English only, 1 to 8 s a stretch, a whole film in 6 minutes in the background, 1.26 GB on the first run) reads the American and the British share of a
   voice. HappyWan copies the accent of Audio 1; a British voice sample beside it does not correct it: C20_GIFTTAG_EN's 'And?', 'Because they sell out fast ...' and
   'How many?' read 0.97 to 1.00 American in the take, the raw clip and the finished voice, the two longer lines of the same clip and voice 0.90 to 0.95 British.
