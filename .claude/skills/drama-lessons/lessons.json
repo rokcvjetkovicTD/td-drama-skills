@@ -18220,6 +18220,11 @@
      "date": "2026-12-29",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "S25's pouch (film 5:42.42-5:44.67, 54 frames, step 0.15): found by the scan after the editor's word on 8:30, offered with a short sample, editor: 'Vstavi pri 5:42'. A push-in of 1.11x from the clip's own frames (still_move.py --start 244, no orbit before the window), step 1.00, jitter 0.06 px, free; repeat_check then lists no STILL in the film (final v20). After v19 the editor said nothing against the moving gifts."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "note: The editor turned down the free camera move over the still and the push-in on the pouch under the closing voice-over: 'Približevanje slike med VO ne paše, zato raje generiraj enak prizor kot filmski kader izdelka, v katerem se jasno vidi, da se iz skodelice dviga para' (2026-12-30). A closing product shot is generated, with moving steam that is clearly seen, and its camera does not come closer."
     }
    ]
   },
@@ -18679,7 +18684,7 @@
    "rule": "A closing product voice-over is directed like the speaker's warmest scene line, said quietly to one friend ('softly, smiling, telling a close friend across the kitchen table'), never 'confident' or 'clear', with 0.4 to 0.7 s between its sentences; the editor hears it before it goes into the film.",
    "why": "Sales copy read 'warm, confident' and 'warm, clear' with long even pauses sounds like an announcer, and no meter shows it.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
    ],
@@ -18689,6 +18694,11 @@
      "date": "2026-12-30",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN v22, 2026-12-30, the editor on Jane's take with those two tags and pauses up to 1.3 s: 'zveni zelo robotsko in preveč direktno oglaševalsko. Naj zveni bolj toplo in prijazno.' Pitch movement 3.66 semitones in the raw take and 3.54 in the film: the reading, not the chain. The new directions are not proved yet."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN 2026-12-30: three warm readings heard side by side; the editor on Jane 2 ('[quietly, kind, a little moved]', '[warmly]', '[friendly, relaxed]', '[kindly, sure]'; pauses about 0.7 s): 'Drugi glas je še najboljši', over 'softly, smiling, telling a close friend' and over HappyWan with her sample."
     }
    ]
   },
