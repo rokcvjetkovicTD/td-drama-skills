@@ -1,5 +1,5 @@
 {
- "next_id": 711,
+ "next_id": 712,
  "lessons": [
   {
    "id": 1,
@@ -18591,6 +18591,25 @@
      "date": "2026-12-30",
      "ad": "C20_JACKET_EN",
      "text": "C20_JACKET_EN S01 pilot, 2026-12-30: sent as the finished clip (voice restored, 7.3; own sound and a bed from the clip) and as the raw clip (5.7). Editor: 'Surova različica iz Wana je zelo dobra, bravo! Nadaljujemo v tej smeri.' The same day he had said that what native Wan makes is the best quality. My reading, not his words: it holds for this ad; whether raw becomes the start of every new ad is asked."
+    }
+   ]
+  },
+  {
+   "id": 711,
+   "stage": "locations",
+   "rule": "A wide made with the approved wide of another part of the place as its look reference says what of that reference is NOT in this view: Seedream carries a striking set piece of the look image over (a glowing exhibit, a lamp), also when the blockout has nothing there. Name it: 'the glowing model case of reference image 2 is not in this part of the hall'.",
+   "why": "A copied set piece puts a one-off exhibit in two places of the same room, and every crop of that wide has to avoid it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_MUSEUM_DE"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE L04_masterS: the drain model case of the case 1 wide came in at the left edge beside the product plinth, 9 m from where it stands; the four views towards the windows, which had no such piece near, stayed clean."
     }
    ]
   }
