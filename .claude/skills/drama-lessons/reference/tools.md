@@ -537,6 +537,12 @@ Rules live in SKILL.md, not here.
   the listening file and the cut (it now keeps every line's loudness), and the same command gave a layer in which 18 of 215 lines
   stood more than 1 dB (up to 2.9) apart from the approved one. A layer is built again only when the cut's sound changes, and then
   the editor is told that the tool moved.
+- Taking a picture insert out of a cut (C20_OMA_DE, the editor took back an insert he had chosen at stage 1): an insert baked into an
+  edit copy is picture only, so the copy is built again without it and the film's sound is laid back unchanged (check: the new
+  dialogue stem equals the old one sample for sample, the edit list and the starts are the same; then the old sound and the mix with
+  music are muxed onto the new picture). Look at what the insert was hiding before it goes: here one covered a pause trimmed inside
+  a close shot, which would have shown as a jump; the sentence after it got a 12 percent punch-in from the trim point instead of the
+  pause being put back, so the film's length and its music stayed as they were.
 - Single clips on the chain "raw" in an ad whose plan says "restore" (C20_OMA_DE 2026-12-30: three native takes replaced clips made
   after takes; the editor on both ways of each: 'wanov zvok zmaga v obeh primerih'). finish_wan.sh reads the chain from plan.json for
   the whole ad, so the plan's chain is switched for those runs and put back in the same script (a trap), and plan.json
