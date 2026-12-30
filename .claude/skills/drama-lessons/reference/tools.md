@@ -815,6 +815,9 @@ Rules live in SKILL.md, not here.
   less (C20_NEIGHBOUR_EN S07 before its bridge, 2026-12-28: one frame more than planned, harmless there because she stands still)
 - Never join clips with ffmpeg's concat demuxer when their sound differs in rate or channels: a 44.1 kHz part
   (anullsrc=r=44100) among 48 kHz clips shrinks 8 percent and every later clip speaks early [L457]
+- In one ffmpeg graph, a picture joined with the concat filter counts in microseconds: a label or picture laid over it with its own clock
+  is missing in two frames of three after the first join and blinks. Put `settb=1/24,setpts=N` right behind concat (C20_GIFTTAG_EN,
+  2026-12-30: EIGHT WEEKS LATER blinked in the first export; the frame by frame comparison with the former film found it) [L682]
 - Join a scene with scene_check.py seq (a trimmed part as <id>=<file.mp4>), a rough cut with roughcut.py. A join of your
   own: every part at -ar 48000, then under 40 ms and 0 frames at every clip [L457]
 - HappyWan cut away before a trailing line ended and the next shot opened on glitch frames (distorted teeth): cut those
@@ -1340,6 +1343,13 @@ Rules live in SKILL.md, not here.
   no new clicks. It works on the finished cut, line against line; voice_polish.py does the like clip by clip before the cut with one fixed curve and also cuts the lows: one of the two, never both.
   Read the result with `voice_polish.py --measure <new voices> <reference's voices>` too: the first setting (s sounds at 19 dB under the vowels) had put 5 to 8 kHz 4 dB under the reference, the way to
   a muffled voice; now 2 dB, s sounds level with the reference (-11.8 and -11.9). `--knee -16` leaves more s, `--knee -19` less: the editor's ear decides.
+- The target is a choice: `voice_even.py --tone <film's voices.wav> <phrases.json> <tone.json>` reads the vowel tone of another film (one or two minutes of the ad's own reference through Demucs, its lines
+  from ref/transcript.json), `--ref <tone.json>` then leads our voices there instead of to the house reference. In C20_NEIGHBOUR_EN the two pull in opposite directions: against the house film our voices
+  were too bright on top, against the ad's own reference they had 3 to 5 dB too much at 200 to 500 Hz (boxy) and 5 to 6 dB too little at 2 to 3 kHz (not clear). So the editor gets three versions of the
+  same passages in one file: now, softer (house), clearer (own reference), every passage at one loudness (R45).
+- What goes in: phrases.json from the caption rows, the rows of one speaker that follow within 0.3 s joined into one line, a border between two speakers in the quietest moment between them (rows 0.02 s
+  apart made the gain jump inside a word: a click). A scene that lies whole in the voices layer (its bed, steps, beeps) is taken apart first, voices alone into the script, the rest added back after it;
+  a line spoken through a phone filter in the effects layer stays out. The script holds peaks at the layer's own ceiling and never lifts a line over it.
 - `scripts/room_gaps.py` lists the pauses of every place that hold only voice and music. Clips whose own sound was turned off for its hiss (own_db -60 in an intercut.py list) are the first suspects:
   cleaned with dehiss.py their few real sounds come back alone (the drawer, five steps towards the present, the fingers on the cup). One source of the story carries several places: the same
   family round the table, behind the door of the corridor (low-pass 850 Hz) and next door to the kitchen (750 Hz), silent where a line is intimate.
