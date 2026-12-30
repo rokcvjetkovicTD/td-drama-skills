@@ -237,6 +237,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/test_bench.py` | Test bench: turn an untested technique into a lesson with a cheap A/B pair (process.md section 9). |
 | `scripts/usage_map.py` | Which frames of every raw clip are already in the cut, and the stretches nobody has used yet: the list to pick a |
 | `scripts/vo_block.py` | Builds a narrator block (voice-over over silent pictures) as clips/VO.mp4. Run from the ad folder: python3 vo_block.py tmp/vo_edl.json |
+| `scripts/voice_audit.py` | Whose fault is a voice the editor names: the processing or the performance? Per speaker and line of a cut: the pitch of the voice in |
 | `scripts/voice_balance.py` | voice_balance.py <wav> <name:start:end> ...: each span's tone balance on its VOWEL frames, relative to 0.5-1 kHz (dB). |
 | `scripts/voice_check.py` | Voice check: does each speaker in a finished clip still sound like their cast voice? |
 | `scripts/voice_clear.py` | Clearer, more forward voices on the voices layer of a finished cut, for an editor who asks for it after the polish and the evening |
