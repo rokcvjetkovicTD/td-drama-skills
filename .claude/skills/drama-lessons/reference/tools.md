@@ -136,6 +136,10 @@ Rules live in SKILL.md, not here.
   runs in the kit folder, so a path relative to the ad folder is answered 'refs are at most 10 image files that are there'
   (nothing is sent or billed; seen 2026-12-29 on a still, with '.' and with the full ad folder as the project). Write the
   full path after `@file:`, or use the new jobs format, whose refs are made absolute. `estimate` does not catch it.
+- router.py batch in the new jobs format: give the project as its full path, never `.`. With `.` a bare `out` becomes
+  `./images/<name>`, comfy.py resolves it in the kit folder and stops on 'No such file or directory:
+  ./images/<name>.comfy.json.part' before anything is sent (nothing billed; costs.csv gets a failed row without a request
+  id). The same batch with the full ad folder ran at once (C20_MUSEUM_DE, 2026-12-30).
 - HappyWan (wan/happywan): 2 to 45 s, 480p, image references, first and last frame, audio at the same price. What the
   task's comfy.py takes changes: read its usage first (process.md 10) [L277]
 - HappyWan billed 0.050 USD a second at 480P on every job so far (about 10.55 credits a second); Command Center's free
@@ -1606,7 +1610,10 @@ The order that worked for a 9 minute film of 228 shots (C20_GIFTTAG_EN, 2026-12-
   answers 502 (C20_DUBAI_DE, 2026-12-24)
 - The ad folder in a cloud session: `~/Documents/Oglasi` as a link to `<repo>/Oglasi` (git ignores it) keeps the team's
   path and lets the editor open every file in the app; it survived a restart of the machine two days later
-  (C20_DUBAI_DE, 2026-12-22 to 24)
+  (C20_DUBAI_DE, 2026-12-22 to 24). Make the link before the first router.py call of the session: `router.py settings`
+  creates `~/Documents/Oglasi` as a real folder, a later `ln -s` behind `[ -e ... ] ||` is then skipped without a word, and
+  the app cannot open a file of the ad. When it happened: stop nothing that runs, move the folder's content into
+  `<repo>/Oglasi`, remove the empty folder and link it; the old full paths keep working (C20_MUSEUM_DE, 2026-12-30).
 
 ## Captions against the words heard: caps_check.py, caps_patch.py, caps_reburn.py
 - caps_check.py (from the ad folder, after roughcut.py): finds every burned caption in the pixels of each clip (finished
