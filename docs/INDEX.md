@@ -178,6 +178,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/mix_bed.py` | Mix music and stings under a finished clip so the voice always wins (C20_NAN_EN, L323). |
 | `scripts/mix_cut.py` | Lay the music under a whole locked cut so the voice always wins (R31, L323, L326; Command Center: music at least |
 | `scripts/mouth_sheet.py` | Mouth crops every 0.2 s with the voice level printed under each: a quick look at lip-sync. |
+| `scripts/move_profile.py` | How a camera move runs in time: the speed of the room round the people, in frame widths a second, for every quarter |
 | `scripts/music_fit.py` | Fit a finished music track to the picture (free, after the order; made on C20_NEIGHBOUR_EN act 2, 2026-12-28: the first chord on the title, the bloom on the cut to the new face, the strongest chord on |
 | `scripts/music_mix.py` | Music as the last layer (standing step 9, reference/process.md section 7). The ad is cut and mixed without |
 | `scripts/old_vs_new.py` | Old vs new comparison of a fixed clip, for the editor (asked for on C20_NEIGHBOUR_EN S20, 2026-12-22). |
