@@ -1,5 +1,5 @@
 {
- "next_id": 709,
+ "next_id": 710,
  "lessons": [
   {
    "id": 1,
@@ -18553,6 +18553,25 @@
      "date": "2026-12-30",
      "ad": "C20_JACKET_EN",
      "text": "C20_JACKET_EN S01 pilot, 2026-12-30 (HappyWan, 13 s, three rows): row 2 held 'her eyes follow someone who turns away from her': a dark-haired man in a dark jacket, not the husband, crosses the foreground at 6.2 to 6.9 s; row 3 held 'Far behind her two travellers with wheeled suitcases cross the hall ... small and out of focus': a woman and a man pass directly behind her at 11 to 12.5 s. scene_check.py pre, preflight.py and people_check.py passed."
+    }
+   ]
+  },
+  {
+   "id": 709,
+   "stage": "script",
+   "rule": "When a character names our product in a scene away from home (a bar, a cafe) and the script does not say whether it is on the table, ask it once at stage 1 with both options. The editor chose the product on screen from the naming line on, as the reference shows it: the pouches standing on the bar and the friend's silver cup, over keeping the place free of it until the narrator's product shot.",
+   "why": "The product is seen at the moment it is named, about 40 s earlier than under the narrator; a guess the other way would have meant making the scene's clips again.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DADBOD_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DADBOD_EN",
+     "text": "C20_DADBOD_EN stage 1, 2026-12-30: asked with both options, the editor picked 'Vrečki na šanku' over the recommended 'Brez izdelka v baru'."
     }
    ]
   }
