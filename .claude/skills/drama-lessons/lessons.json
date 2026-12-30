@@ -1,5 +1,5 @@
 {
- "next_id": 702,
+ "next_id": 704,
  "lessons": [
   {
    "id": 1,
@@ -18365,6 +18365,44 @@
    ],
    "history": [
     "No ElevenLabs call goes into a plan or a price as a matter of course, also not for a room tone or an ambience bed: the editor reads the decision of 2026-12-28 as ElevenLabs being out of use. Build a place's bed from the clips' own sound (tools.md, Room tone and footsteps), and ask before the first sound effect or music order of an ad whether ElevenLabs may be used for it."
+   ]
+  },
+  {
+   "id": 702,
+   "stage": "characters",
+   "rule": "Look at the stomach of an overweight lead on every start still and setup still too, not only on her sheet: in a three-quarter view Seedream turns it into a high round dome under a tight top, which reads as a pregnancy. Fix it with one edit of that still as the only image: the stomach soft and wide and low, fullest below the navel, a soft roll over the waistband, the top falling loosely and almost straight down from under the bust, the open jacket hanging straight on both sides.",
+   "why": "A dome in the first frame of a clip is copied into every shot made from it, and in the ad's opening it tells the wrong story.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_JACKET_EN",
+     "text": "C20_JACKET_EN start still L01 B, 2026-12-30: the sheet's views were right, the three-quarter start still (sheet, plate, roses and cup as references; prompt 'her soft, heavy stomach ... sits in the middle of the frame') came back as a taut dome from under the bust; one edit with that wording (0.043 USD) gave a low soft roll with a fold, everything else unchanged."
+    }
+   ]
+  },
+  {
+   "id": 703,
+   "stage": "locations",
+   "rule": "A start still of a person at a barrier, a counter or a table that the plate already shows says that she stands on the far side of that one object and that it is the only one in the picture: asked only for a rail 'in front of her', Seedream stood her in front of the plate's barrier and drew a second one before her. Count the rails, counters and tables on every still against the set before it opens a clip; a doubled one comes out with an edit of the still that names which one goes.",
+   "why": "A second barrier in the opening frame is carried through the whole clip and breaks the place's geometry against every other setup.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_JACKET_EN",
+     "text": "C20_JACKET_EN start still L01 B, 2026-12-30: plate with the arrivals barrier as the second image and 'the top rail of the barrier crosses the frame in front of her' gave two barriers, one behind her at elbow height; the edit 'the steel rail that runs behind her ... is gone; the barrier in front of her ... is the only rail in the picture' removed it on the first try."
+    }
    ]
   }
  ]
