@@ -271,8 +271,15 @@ move: the locked-off default, one move per row and the count below all hold.
   from the two-shot of Sarah and Charlotte to a medium close-up of Charlotte, at one even speed for the whole shot,
   smooth and steady as on a dolly track." shot_spec writes it from "move" and "ends_on". What the other editor's
   wording made and what came back held: models.md 2, Picture (L700). Our own arc wording made the move on its first
-  try (test T15, 2026-12-30: 0.67 of a frame width in 5 s, every word spoken, both people on their sides). Our whip pan
-  and orbit wordings have made no clip yet: the first one of an ad is its test (R39) before a scene is planned on it.
+  try (test T15, 2026-12-30: 0.67 of a frame width in 5 s, every word spoken, both people on their sides), and the
+  editor passed it ('zelo dober camera movement'). Our whip pan and orbit wordings made theirs the same day (tests T21
+  and T22), each slower than the other editor's: the pan peaks at 1.5 frame widths a second, the orbit runs at 0.2 to
+  0.35; a faster one is asked for in words ('fast') and tried first.
+- A whip pan of ours starts about half a second before its written time and takes about 1.7 s for two frame widths:
+  write it from the first quarter second of the row and give the row 2 s more for the hold (T21 held 1.8 s on the face
+  it landed on). The faces it passes are soft with motion blur, so the one that matters is the one it lands on.
+- An orbit shows the lead's back for part of its way when the pair turns against the camera (T22: 1.7 of 4 s). For the
+  after look start it after her face has been seen, or let the pair turn with the camera so she stays towards it.
 - The arc closes in for as long as it runs (T15: the speaker's face 13 percent of the frame height at 1 s, 21 at 4 s,
   27 at 5 s): end its row half a second after the line, or it ends as a close shot (L631). Her eyes stay at one height
   all the way (36 to 38 percent), so the 1:1 and 4:5 crops hold from the first frame to the last; write the end
