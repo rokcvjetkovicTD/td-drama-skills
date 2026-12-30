@@ -1,5 +1,5 @@
 {
- "next_id": 731,
+ "next_id": 742,
  "lessons": [
   {
    "id": 1,
@@ -18215,7 +18215,7 @@
    "stage": "scenes",
    "rule": "An insert that shows only things (the product, gifts, a table, a room) always moves: a hand does something in it (lays the scoop down, turns the pouch, lifts the cup), or the camera glides slowly closer or sideways. 'Locked off and perfectly still' is for rows with people: with only things in the frame it comes back as a photo, and steam alone does not save it. One that is already in the cut gets a free camera move from its paid still or from the clip itself (still_move.py); a move from the still also keeps the small print true that HappyWan smears at 480p. repeat_check.py lists them (STILL), shot_spec.py and preflight.py warn before a clip is paid.",
    "why": "Editor, 2026-12-29: 'Pri 8:30 je namesto vložka statična slika.' (at 8:30 there is a static picture instead of an insert). The plan had 'move': 'static' for it, the prompt said 'locked off and perfectly still ... without moving', the clip went through five cuts, and repeat_check had printed it as 'someone keeps still: no fault'.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -18236,6 +18236,16 @@
      "date": "2026-12-30",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "note: The editor turned down the free camera move over the still and the push-in on the pouch under the closing voice-over: 'Približevanje slike med VO ne paše, zato raje generiraj enak prizor kot filmski kader izdelka, v katerem se jasno vidi, da se iz skodelice dviga para' (2026-12-30). A closing product shot is generated, with moving steam that is clearly seen, and its camera does not come closer."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "editor: C20_NEIGHBOUR_EN: the product shots with moving steam and a sideways glide approved with the final, video 20, 2026-12-30."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "",
+     "text": "retired: merged into craft.md (rows that show only things; steam) (2026-12-30)"
     }
    ]
   },
@@ -18321,11 +18331,12 @@
    "rule": "A task's house text for hooks (td_task 'hooks': a camera that keeps moving, quick zooms on the face) does not replace the steady frame of the start text and R44 in a drama. Ask it once at stage 1 with the reference opening's measured pace beside the question (shots, median length, how many are locked off) and recommend steady intros: short shots, people moving, one move at the strongest hit.",
    "why": "The house text is written for the editors' voice-over videos; followed literally it puts a push or a zoom into every intro shot, which the start text's lessons took out of earlier dramas, and an unasked choice is paid for in three intros.",
    "status": "confirmed",
-   "seen": 3,
+   "seen": 4,
    "ads": [
     "C20_JACKET_EN",
     "C20_MUSEUM_DE",
-    "C20_DESSERT_EN"
+    "C20_DESSERT_EN",
+    "C20_DRIVEWAY_EN"
    ],
    "created": "2026-12-30",
    "evidence": [
@@ -18343,6 +18354,11 @@
      "date": "2026-12-30",
      "ad": "C20_DESSERT_EN",
      "text": "C20_DESSERT_EN 2026-12-30, a whole drama without a reference video: asked with the intro's moving storyboard (10 shots, 23 s, steady, one push-in at the hit), the editor chose the task's moving camera for the intro ('Gibljiva po nalogi'); the rest of the ad stays steady. The recommendation was steady."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DRIVEWAY_EN",
+     "text": "C20_DRIVEWAY_EN stage 1, 2026-12-30: asked with the original's measured shots (3.7, 2.5 and 7.4 s, still frames) beside the task's moving-camera rule, the editor picked 'Original, hitrejsi': the original's shot order, a steady camera, shorter shots, one slow push."
     }
    ]
   },
@@ -18705,7 +18721,7 @@
    "stage": "voices",
    "rule": "A closing product voice-over is directed like the speaker's warmest scene line, said quietly to one friend ('softly, smiling, telling a close friend across the kitchen table'), never 'confident' or 'clear', with 0.4 to 0.7 s between its sentences; the editor hears it before it goes into the film.",
    "why": "Sales copy read 'warm, confident' and 'warm, clear' with long even pauses sounds like an announcer, and no meter shows it.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -18721,6 +18737,16 @@
      "date": "2026-12-30",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN 2026-12-30: three warm readings heard side by side; the editor on Jane 2 ('[quietly, kind, a little moved]', '[warmly]', '[friendly, relaxed]', '[kindly, sure]'; pauses about 0.7 s): 'Drugi glas je še najboljši', over 'softly, smiling, telling a close friend' and over HappyWan with her sample."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "editor: C20_NEIGHBOUR_EN: the editor approved the final with this voice-over in the app, video 20, 2026-12-30."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "",
+     "text": "retired: merged into craft.md (closing product voice-over) (2026-12-30)"
     }
    ]
   },
@@ -18840,6 +18866,11 @@
      "date": "2026-12-30",
      "ad": "C20_JACKET_EN",
      "text": "C20_JACKET_EN accent tests T01 and T02, 2026-12-30 (4 s each, 0.40 USD): Emma British 0.98 and James British 1.00 on the voice alone, 'mum' heard as 'mum', F3 in 'your' 2435 to 2620 Hz and in 'car' 2350 to 2430 Hz (before: falling to 2100); Emma's raw clip still read American 1.00 with the hall under her."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_JACKET_EN",
+     "text": "note: C20_JACKET_EN, 2026-12-30: the editor approved intro 1 (rough cut v4) with the three voices made this way: 'Potrdi uvod 1'. Emma's raw clip with the hall under her still read American on the meter and the team's gate heard 'mom'; his ear passed it."
     }
    ],
    "history": [
@@ -18851,7 +18882,7 @@
    "stage": "prompts",
    "rule": "For a hot drink whose steam has to be seen, give the steam its own block in the prompt (just poured, two or three ribbons from the whole surface, two cup heights above the rim, always followed by new ones, the low sun from behind through it, against a darker blurred background) and let the camera glide sideways, 'every object keeps its size, never closer'; keep the things at the side the camera leaves a hand's width inside the frame.",
    "why": "'Thin steam rises slowly' beside a locked camera came back as a photo; a sideways glide carries things out of the frame on one side.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_NEIGHBOUR_EN"
@@ -18862,6 +18893,16 @@
      "date": "2026-12-30",
      "ad": "C20_NEIGHBOUR_EN",
      "text": "C20_NEIGHBOUR_EN S38dS and S38eS, 2026-12-30: clear curling steam in both first takes, size x0.997 and x0.998 over the shot, products right; the frother's whisk left the frame at the left after about 1.5 s."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "editor: C20_NEIGHBOUR_EN: both steam shots approved with the final, video 20, 2026-12-30."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "",
+     "text": "retired: merged into craft.md (rows that show only things; steam) (2026-12-30)"
     }
    ]
   },
@@ -18927,7 +18968,7 @@
    "stage": "prompts",
    "rule": "A close single inside a multi-shot HappyWan clip is not held by the HEADROOM block alone: when its row puts something of hers just below the frame (the hanger in her hands) or lets her eyes drop, and its background plate has a strong line at mid height (a clothes rail), the head comes back cut by the top of the frame. Make the framing a picture: one Seedream still of her in that setup with the eyes two fifths of the way down, passed as an image with 'the shot opens exactly on' and 'exactly as in' it, the row free of hands and of anything below the frame, 'when she looks down, only her eyes go down'. As a one-shot patch with the first clip's own voice of the line as Audio 1 it kept the framing and the voice; the patch is used with its own sound, because its pause inside the line was a second longer than the first clip's.",
    "why": "The longest shot of a clip, the line that matters most, is lost to a framing fault that no edit repairs, and the whole clip is paid again.",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 1,
    "ads": [
     "C20_DESSERT_EN"
@@ -18938,6 +18979,16 @@
      "date": "2026-12-30",
      "ad": "C20_DESSERT_EN",
      "text": "C20_DESSERT_EN S08s_t1 (24 s, 5 rows): SETUP H 11.2 to 19.6 s, eyes at 11 percent, the forehead out of the frame; SETUP D (close-up, no hand words) at 35 percent in the same clip. Patch S08sp_t1 (10 s, 0.50 USD) with the still refs/S08s_H_start.png (0.051 USD, eyes 38 percent): eyes 34 percent for the whole shot, every word, 161 Hz against 158 Hz; the pause after the first sentence 2.0 s against 0.5 s."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "",
+     "text": "editor: after je pa top (the editor, 2026-12-30, on the macho after sheet with the goatee)"
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "",
+     "text": "note: the line above ('editor: after je pa top') and the change of this lesson to confirmed were a mistake of the C20_DADBOD_EN session on 2026-12-30: it meant its own lesson L730, whose number had changed in a merge. No editor has confirmed this lesson; it was a candidate of C20_DESSERT_EN."
     }
    ]
   },
@@ -19019,6 +19070,230 @@
   },
   {
    "id": 730,
+   "stage": "characters",
+   "rule": "An animated male lead's after sheet that reads as a real transformation names the body and the grooming in physical words: very broad muscular shoulders, a full muscular chest, strong upper arms and forearms that fill the rolled sleeves, a narrow waist, long strong legs, a clear V shape; a lean face with high cheekbones and a strong chiselled square jaw; a fresh barber cut with short faded sides and thick textured volume on top; chest out, shoulders back, chin level. Identity is one picture with two views of the before face (front and three-quarter) and his own eyes, brows, nose and hair colour named. A goatee in place of the full beard is one sheet edit that names the smooth cheeks and jawline; the outfit variant is then made again from the edited sheet.",
+   "why": "'Slim, athletic V-shaped build, rested face, trimmed beard, hair styled up and back' gave a tidy slimmer version of the same man, which the editor sent back; every variant made from that sheet is paid again.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DADBOD_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DADBOD_EN",
+     "text": "C20_DADBOD_EN, 2026-12-30: take 1 sent back ('ni dovolj dramatična ... bolj mačo, bolj mišičasto'); take 2 with the words above held on the first try (5.1 percent from the before face on a neutral portrait, the ad's other men 6.0 and 9.9); the goatee edit ('da bo videti hot') changed all 21 faces of the sheet and nothing else."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DADBOD_EN",
+     "text": "editor: after je pa top (the editor, 2026-12-30, on the macho after sheet with the goatee)"
+    }
+   ]
+  },
+  {
+   "id": 731,
+   "stage": "prompts",
+   "rule": "A one-speaker coverage clip in which the partner is seen from behind says what the partner does while she listens, in every row that shows her: she stands still, her head level, her answer comes in another shot. Left open, HappyWan lets her answer a question with a nod, and the clip reads as a woman who nods and says nothing. Such a clip never goes to the editor alone as if it were the scene: either it is shown cut together with the partner's lines, or the message and a label on the picture say which lines are missing and where they will be cut in.",
+   "why": "The editor judges half a dialogue as the scene, sees a mute partner and loses trust in a clip that is right for its half; and a nod where an answer belongs stays in the cut unless the edit trims it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DESSERT_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DESSERT_EN",
+     "text": "C20_DESSERT_EN S08s (the pilot, Sarah's lines of the reveal, Diane with her back to the camera): Diane's head dips 11 px while Sarah asks her age and nods 11 px down and up on 'What do you use?'; her lines 'Sixty-four.' and 'Here, take this.' are other clips, not made yet. The editor: 'Zakaj prodajalka samo pokima, ne da bi kaj rekla? Izpade čudno.'"
+    }
+   ]
+  },
+  {
+   "id": 732,
+   "stage": "prompts",
+   "rule": "An animated ad's first HappyWan clip holds the look when FORMAT and LOOK name the style in visible features (stylised 3D animated feature film, softly rounded characters, soft subsurface skin, expressive eyes, detailed hair and fabric, warm rich colour), every person has an animated sheet and the place is an animated plate cut from the set's wide: no photoreal word anywhere in the prompt. A wide with four people, each named once with a sheet and a place in LAYOUT, came back with exactly those four.",
+   "why": "A style left to the template's 'photorealistic TV drama' words pulls an animated ad back to photoreal, and a wide with a group word brings strangers in.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DADBOD_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DADBOD_EN",
+     "text": "C20_DADBOD_EN S01a_t1, 2026-12-30: 5 s, four sheets and one plate, sound on, no audio: the look of the sheets and the plate in every frame, four people each once, every word of the one line once (written at 0.5 s, heard from 1.2 s), 52.75 credits, about 9 minutes. accent_check.py read the raw clip as American 1.00 and the restored voice as 0.00 for both sides, while the r of 'your' and 'turn' was silent (F3 2460 to 2680 Hz): the editor's ear decides."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DADBOD_EN",
+     "text": "editor: the editor approved the intro made this way and both voices: 'Potrdi uvod in glasova' (2026-12-30, after the gazes were fixed)"
+    }
+   ]
+  },
+  {
+   "id": 733,
+   "stage": "script",
+   "rule": "When a pack sells two products together and the story's characters name only one of them, ask once at stage 1 which pouch stands in the scenes: the named one alone, both, or none before the narrator. The editor chose the named one alone from the naming line on, with the second pouch first shown at the narrator's word for the pair.",
+   "why": "The task's pouch rule asks for both pouches wherever ours is shown, so a scene about one product would show another that nobody mentions.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRIVEWAY_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DRIVEWAY_EN",
+     "text": "C20_DRIVEWAY_EN stage 1, 2026-12-30 (Burn and Protein duo): the editor picked 'Samo Burn' over 'Obe vrecki' and 'Brez izdelka do konca'."
+    }
+   ]
+  },
+  {
+   "id": 734,
+   "stage": "qa",
+   "rule": "Before a clip or a sequence goes to the editor, read every person's eyes on enlarged frames of every shot (four or more frames a shot): whom do they look at, and does that person stand where the look goes? A face turned to a partner with the eyes on the lens, a speaker who turns to the camera to say his line, and a close single that looks to the side where nobody stands are faults to name before the editor sees them, whatever the words, the crops and the voice score say. In the prompt an EYELINES line names for every setup whom each person looks at and on which screen side that person is, the row repeats it, and a look away at a hit goes down and back to the same side, never across to the other one. A reverse shot over someone's shoulder needs the turn that makes it possible on screen, in the shot before.",
+   "why": "A clip can pass speech, 1:1, people and float checks and still be unusable: the editor sees the broken looks in the first second, and both clips of the intro are paid again.",
+   "status": "confirmed",
+   "seen": 2,
+   "ads": [
+    "C20_DADBOD_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DADBOD_EN",
+     "text": "C20_DADBOD_EN S01a_t1 and S01b_t1, 2026-12-30, sent as fine: Mark said his line with his face to the camera, Oliver and Sarah looked into the lens while James's head stood at the right edge, and James's close shot looked screen-right after a row that sent his eyes 'to screen-right over the water', with the couple at screen-left. The editor: 'Uvod je slabo narejen. Obrnjen je proti njemu, ampak v resnici gleda v drugo smer. Pazi na postavitev likov in smer njihovih pogledov.' 126.6 credits."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DADBOD_EN",
+     "text": "C20_DADBOD_EN S01a_t2 and S01b_t2, 2026-12-30: with an EYELINES line per setup (whom each person looks at and on which screen side), the look repeated in the row and the turn that makes the reverse shot possible written at the end of the shot before, every look held in 22 enlarged frames on the first retry: the caller speaks to the lead, the couple look at the lead's head at the frame edge, the lead's close shot looks to the couple's side and drops straight down and back. 137.15 credits for both."
+    }
+   ]
+  },
+  {
+   "id": 735,
+   "stage": "locations",
+   "rule": "Loose material in a set (shovelled snow, leaves, sand, gravel) is planned low and with sloping sides, and the photo prompt says how it got there and how much there is: about as deep as on the roofs and hedges, a soft uneven ridge between ankle and knee high that runs out into the lawn. A tall box in the Blender set comes back as a straight wall of snow.",
+   "why": "The photo model keeps the shape and height of the grey box, and the viewer sees a wall nobody could have shovelled out of ten centimetres of snow.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DRIVEWAY_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DRIVEWAY_EN",
+     "text": "C20_DRIVEWAY_EN L02 masters t1, 2026-12-30: banks 0.85 m high as boxes became straight walls; editor: the ploughed snow makes no sense and is unrealistic. The low version is planned, not generated yet."
+    }
+   ]
+  },
+  {
+   "id": 736,
+   "stage": "characters",
+   "rule": "A garment that must sit differently on the after body (the before jumper, now loose) is put on by an edit of the after sheet, with a reference that shows only the knitted pattern, never the garment on the heavy body; the prompt says where it hangs (seams on the upper arms, straight fall from the chest, hem over the hips).",
+   "why": "The model takes the body together with the garment: the stomach came back under the jumper.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRIVEWAY_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DRIVEWAY_EN",
+     "text": "C20_DRIVEWAY_EN 2026-12-30: jumper_t1 with a crop of the before torso brought the stomach back; t2 with a pattern strip hangs loose and flat, first take."
+    }
+   ]
+  },
+  {
+   "id": 737,
+   "stage": "characters",
+   "rule": "Put the after lead's portrait beside the rival's in their party outfits before the after sheet is shown: when the rival still wins, edit the after sheet once ('Change ONE thing only: leaner', flat cheeks, defined jaw, firm neck, narrow waist, with the person's own eyes, nose, mouth and brows named as kept) and measure it again.",
+   "why": "A fresh after made from the before face stays close to the before face and reads as a haircut.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRIVEWAY_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DRIVEWAY_EN",
+     "text": "C20_DRIVEWAY_EN 2026-12-30: Oliver after t1 3.8 percent from the before but plain beside Ben; the edit t2 5.0 percent and clearly the better looking man."
+    }
+   ]
+  },
+  {
+   "id": 738,
+   "stage": "tools",
+   "rule": "cc_comfy.py loads every body of a batch before it sends the first: a job that uses another job's result goes into its own batch, started after that one; and a still without references leaves the image field out (an empty list is refused with 422, not billed).",
+   "why": "The batch stops before anything is made.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DRIVEWAY_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DRIVEWAY_EN",
+     "text": "C20_DRIVEWAY_EN 2026-12-30: mid_top waiting for mid stopped with FileNotFoundError; MINI_carrier with image [] got HTTP 422."
+    }
+   ]
+  },
+  {
+   "id": 739,
+   "stage": "voices",
+   "rule": "A voice made from its description changes from one generation to the next, accent included, also with the wording that gave the approved voice: from the first approved line on, every clip of that speaker gets a sample as its audio reference, also when the approved line is shorter than the rule's 2 s of speech (the file must be 2 s long for HappyWan), and the short sample is named to the editor.",
+   "why": "Without the sample the speaker's next clip is paid for in another voice and made again.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_JACKET_EN",
+     "text": "C20_JACKET_EN, 2026-12-30: Emma approved by ear on two lines of 1.9 s (British 0.87 to 0.98 on the voice alone); her next clip S10 (14 s, the same wording, no sample because the rule asks for 2 s) read neither British nor American on line 6 and American 0.99 on line 12. Sarah's clip of the same batch, with her 4.4 s sample, read British 1.00 on every line."
+    }
+   ]
+  },
+  {
+   "id": 740,
+   "stage": "edit",
+   "rule": "When the editor names a thing to take out of the picture, scan the whole cut for every place it shows before one instance is removed, and say the list back with film times: the same word can mean an insert we laid and an object the model put into the set by itself.",
+   "why": "One instance removed sends the cut back with the next film time, round after round; a scan of the film for the thing's mark takes a minute.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE 2026-12-30: 'the red light on the ceiling with the sensor'. The two smoke-detector inserts were taken out and the cut sent; the editor: '1:48 ševedno senzor z lučko', then 2:23 and 2:30. The model had put a detector with a red light on the kitchen ceiling in ten stretches of nine clips, found by a scan in a minute and painted out free"
+    }
+   ]
+  },
+  {
+   "id": 741,
    "stage": "prompts",
    "rule": "KEY PROP, RULES and the negative prompt say per clip what the cameras of THAT clip can see. A thing that stands behind the camera in every setup of the clip (the exhibit the people look at, the stage, the screen) is written as out of frame: 'it stands in front of them, behind the camera: never in the frame; behind them there is only <the place>: no <thing> stands behind them', with the thing in the negative prompt. Only a clip with a setup that looks at it names it as seen, and for that setup alone.",
    "why": "Named as present 'in every shot', the thing is drawn into a shot that looks the other way: a second copy of it behind the people, in whatever form the model invents.",

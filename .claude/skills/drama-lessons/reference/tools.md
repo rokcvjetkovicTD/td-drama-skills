@@ -542,6 +542,19 @@ Rules live in SKILL.md, not here.
   the listening file and the cut (it now keeps every line's loudness), and the same command gave a layer in which 18 of 215 lines
   stood more than 1 dB (up to 2.9) apart from the approved one. A layer is built again only when the cut's sound changes, and then
   the editor is told that the tool moved.
+- A thing the model put on a plain surface by itself, painted out of held shots (C20_OMA_DE: a smoke detector with a red light on
+  the kitchen ceiling, in ten stretches of nine edit files): find every place first with a scan of the whole film for its mark (here
+  a small red blob in the top eighth, four frames a second), then per shot one ellipse over the thing AND its shadow, filled in every
+  frame with a second-order surface fitted to a ring of the surface around it, a little grain, a soft edge. cv2.inpaint with a mask
+  on the disc alone dragged the shadow's edge inwards and left a dark smudge. The frames in which its light is off are filled too
+  (the shot's median position). Check with the place enlarged and the contrast tripled, and look at every other shot of the same set
+  for the thing without its light. The sound of the edit copies is copied, so the film's sound and music go back on unchanged.
+- Taking a picture insert out of a cut (C20_OMA_DE, the editor took back an insert he had chosen at stage 1): an insert baked into an
+  edit copy is picture only, so the copy is built again without it and the film's sound is laid back unchanged (check: the new
+  dialogue stem equals the old one sample for sample, the edit list and the starts are the same; then the old sound and the mix with
+  music are muxed onto the new picture). Look at what the insert was hiding before it goes: here one covered a pause trimmed inside
+  a close shot, which would have shown as a jump; the sentence after it got a 12 percent punch-in from the trim point instead of the
+  pause being put back, so the film's length and its music stayed as they were.
 - Single clips on the chain "raw" in an ad whose plan says "restore" (C20_OMA_DE 2026-12-30: three native takes replaced clips made
   after takes; the editor on both ways of each: 'wanov zvok zmaga v obeh primerih'). finish_wan.sh reads the chain from plan.json for
   the whole ad, so the plan's chain is switched for those runs and put back in the same script (a trap), and plan.json
@@ -1330,6 +1343,12 @@ Rules live in SKILL.md, not here.
   read -37 dB at 1 to 4 kHz beside the speech (WARN hiss bed), the low-passed one at 30 under -54. A bed from one clip is
   thin: build it again with every new clip of the place. Its far voices are not in it: Demucs puts a murmur into the voice
   stem and the restoration drops it, which keeps the voice clean (L665); the life of the place comes from the own sounds.
+- Clips of 5 to 7 s with a line each give it nothing (C20_DADBOD_EN S01a and S01b, a lake, 2026-12-30: '0 quarter seconds
+  of steady sound', also on the wordless stretches cut out as files of 1.1 and 1.7 s, whose raw sound lay at -44 to -49
+  dBFS). Until a clip of the place has a silent tail of 3 s or more, a provisional bed is those wordless stretches of
+  tmp/iso/<clip>_src.wav joined with 0.25 s crossfades and passed through `air_bed.py <in> <out> 450 800 1400 2600`; at
+  29 under it read -50 dB at 1 to 4 kHz beside the speech and no dead air. Name it provisional in plan.json "sound" and
+  build the real one from the place's last clip.
 - own_sound.py on a clip with one short line in a long silence: the raw voice stem also holds what is no word (the murmur
   of the place, breaths), all of it passes the loudness gate and the stem reads lower than its words, so the own sound was
   laid too loud (C20_JACKET_EN S01: the stem -28.6 LUFS but -24.5 dBFS in the words; +13.1 dB instead of +9.4, a suitcase
@@ -1416,6 +1435,16 @@ Rules live in SKILL.md, not here.
   loudnorm: it lifts every voiceless stretch to the lines' level. mix_bed.py does it [L418]
 - mix_bed.py's limiter sits at -1.8 dB so the AAC peak stays under -1.5 dB; then read the level per half second against
   process.md 7 (Levels) [L418]
+- How an ElevenLabs Music track ends, and the film's last word (C20_OMA_DE, 2026-12-30, two acts of 267 and 425 s from composition
+  plans): the last chunk asked for 'resolves on a final held ... chord' and got it, held for 10 s, but the track decays over its
+  last 5 s and is silent at the plan's length, so with the last word 1.9 s before the film's end the chord was gone under the last
+  line (the music layer read -62 LUFS after the last word, and no cue can lift silence). Free repair: lay 5.5 s of the held chord
+  once more before the decay (0.4 s equal-power joins, the same harmony by its notes: C, G, E for 10 s), so the decay begins at the
+  last word and fades with the picture (-29 LUFS after the last word). Or plan the last chunk 5 s longer than the film. An act
+  that ends on 'an open chord, waiting' with 'fade-out' in its negative styles decayed over its last 15 s all the same. The key:
+  act 1 came in D major as asked, act 2 in C major where G major was asked (read by its notes, not by a key estimate alone:
+  C, G, E and F strong, F sharp weak); the change still falls on the turn. mix_film_music_example.py's gap list does not hold the
+  stretch after the last word: give it its own cue.
 - Music under a whole cut: mix_cut.py with --key, the same edit list assembled with no spots and silent rooms; without
   it the music ducks under doors, steps, rain and the quiet gasps of a reveal [L373]
 - A silent beat the music should carry (no line, only breaths or murmurs): give it its own section in music_cues.json
@@ -1470,6 +1499,13 @@ Rules live in SKILL.md, not here.
   the first Sarah in its voice-over (8:20 to the end) and the first James in one phone line (6:44) up to version 21, until the editor asked where the voice-over came from (2026-12-30). Both had been cut
   again days after the recast out of takes/<scene>_iso.mp3. On the ad as it stood that morning the script names these two and no other, on the repaired one none. Run it right after a recast, after every
   re-cut or restore of a line, and before the final; 'unclear' is a line whose end we made ourselves, or one HappyWan spoke (then its guide counts).
+- accent_check.py on a voice HappyWan made from words alone (no guide take, no sample; C20_DESSERT_EN, 2026-12-30): one woman read england 1.00 on
+  every line, the other wavered sentence by sentence (england 0.97, us 1.00, australia 0.86; a 10 s test of one line: england 0.82 on its first
+  sentence, us 0.99 on its second, 'african' 0.98 on the whole). vowel_check.py on the same stretches read British throughout: F3 at 2450 to 2790 Hz
+  in 'your', 'burned' and 'stored' (no r before a consonant), 'After' with F1/F2 near 850/1200 (the long open ah). So a WARN on such a voice is not
+  yet 'sounds American': print the meter's three highest classes (its 16 are us, england, australia, indian, canada, bermuda, scotland, african,
+  ireland, newzealand, wales, malaysia, philippines, singapore, hongkong, southatlantic), read the r-words and one a-word with vowel_check.py, and
+  give the editor both findings and the clip to hear. A voice whose classes wander is at least less plainly British than one that reads england 1.00.
 - `scripts/accent_check.py <file>[@from-to,...]` (English only, 1 to 8 s a stretch, a whole film in 6 minutes in the background, 1.26 GB on the first run) reads the American and the British share of a
   voice. HappyWan copies the accent of Audio 1; a British voice sample beside it does not correct it: C20_GIFTTAG_EN's 'And?', 'Because they sell out fast ...' and
   'How many?' read 0.97 to 1.00 American in the take, the raw clip and the finished voice, the two longer lines of the same clip and voice 0.90 to 0.95 British.
