@@ -1,5 +1,5 @@
 {
- "next_id": 704,
+ "next_id": 706,
  "lessons": [
   {
    "id": 1,
@@ -18039,6 +18039,11 @@
      "date": "2026-12-30",
      "ad": "",
      "text": "editor: editor 2026-12-30, after the A/B/C listening file (A as in v1, B polished, C polished without the air cut): 'B ostane'"
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "",
+     "text": "editor: C20_NEIGHBOUR_EN 2026-12-30, from the file with the same passages now / softer / clearer: 'Različica C' = the voices led to the tone of the ad's own reference film"
     }
    ]
   },
@@ -18082,6 +18087,11 @@
      "date": "2026-12-30",
      "ad": "C20_GIFTTAG_EN",
      "text": "Patch clip L08cp: with a British guide (joint request) the clip came back British at the first try, 'Because they sell out fast' 1.00 in the raw clip, the finished voice and the voices layer, 'And?' F1/F2 1230/2048 instead of 513/2687; in the mix with music 20 dB under it the same line reads American 0.66"
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "note: C20_NEIGHBOUR_EN 2026-12-30: two short calls of a British man read American 0.97 and 1.00; F3 of 'There' stayed at 2500 to 2600 Hz (no r) and 'Don't move' had the vowels of the same words in another line: British, nothing recorded again; on the voices alone, evened out, the meter read them 0.02 and 0.00. vowel_check.py prints F3 now."
     }
    ],
    "history": [
@@ -18284,9 +18294,10 @@
    "rule": "A task's house text for hooks (td_task 'hooks': a camera that keeps moving, quick zooms on the face) does not replace the steady frame of the start text and R44 in a drama. Ask it once at stage 1 with the reference opening's measured pace beside the question (shots, median length, how many are locked off) and recommend steady intros: short shots, people moving, one move at the strongest hit.",
    "why": "The house text is written for the editors' voice-over videos; followed literally it puts a push or a zoom into every intro shot, which the start text's lessons took out of earlier dramas, and an unasked choice is paid for in three intros.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_JACKET_EN"
+    "C20_JACKET_EN",
+    "C20_MUSEUM_DE"
    ],
    "created": "2026-12-30",
    "evidence": [
@@ -18294,6 +18305,11 @@
      "date": "2026-12-30",
      "ad": "C20_JACKET_EN",
      "text": "C20_JACKET_EN (UK-4.5 S1), stage 1, 2026-12-30: the question named both ways with the reference's numbers (9 shots in 14.4 s, median 1.7 s, 6 locked off); the editor confirmed the recommended steady option together with the first price ('Potrdi liste likov')."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE stage 1: asked with the reference's numbers (opening of two locked shots, 43 of 48 shots locked, median 1.52 s); the editor chose 'Mirna kot referenca'"
     }
    ]
   },
@@ -18369,6 +18385,44 @@
   },
   {
    "id": 702,
+   "stage": "scenes",
+   "rule": "Plan the clips as long as the model allows, for continuity: one clip carries a whole stretch of a scene at one place with its shots as rows, and a new clip starts only at a new place, at the model's length limit or where the references change. Fewer joins mean fewer places where people, props, light and voices drift.",
+   "why": "Every join between two clips is a place where a face, a prop, the light or a voice can change; a scene made of many short clips shows it.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_MUSEUM_DE"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE stage 1, the editor: 'glej da so videji za kontinuiteto čimdaljši'. Said for this ad; how it sits with one-speaker coverage (process.md 6) is settled at its stage 5 (my reading, not his words)."
+    }
+   ]
+  },
+  {
+   "id": 703,
+   "stage": "edit",
+   "rule": "The video model's own sound is the first source of everything heard in a scene: speech, the room, steps and effects. A made or library sound is laid only where the clip's own sound is missing or fails its check, and the prompt names the sounds the scene needs.",
+   "why": "A laid sound does not sit in the picture's room or on the action as the clip's own does, and two sources in one scene are heard as a change of place.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_MUSEUM_DE"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE stage 1, the editor: 'wan primarni vir useh zvokov'. Said for this ad; whether the music bed of R31 counts is asked when music is priced (my reading, not his words)."
+    }
+   ]
+  },
+  {
+   "id": 704,
    "stage": "characters",
    "rule": "Look at the stomach of an overweight lead on every start still and setup still too, not only on her sheet: in a three-quarter view Seedream turns it into a high round dome under a tight top, which reads as a pregnancy. Fix it with one edit of that still as the only image: the stomach soft and wide and low, fullest below the navel, a soft roll over the waistband, the top falling loosely and almost straight down from under the bust, the open jacket hanging straight on both sides.",
    "why": "A dome in the first frame of a clip is copied into every shot made from it, and in the ad's opening it tells the wrong story.",
@@ -18387,7 +18441,7 @@
    ]
   },
   {
-   "id": 703,
+   "id": 705,
    "stage": "locations",
    "rule": "A start still of a person at a barrier, a counter or a table that the plate already shows says that she stands on the far side of that one object and that it is the only one in the picture: asked only for a rail 'in front of her', Seedream stood her in front of the plate's barrier and drew a second one before her. Count the rails, counters and tables on every still against the set before it opens a clip; a doubled one comes out with an edit of the still that names which one goes.",
    "why": "A second barrier in the opening frame is carried through the whole clip and breaks the place's geometry against every other setup.",
