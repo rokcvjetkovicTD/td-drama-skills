@@ -1,5 +1,5 @@
 {
- "next_id": 696,
+ "next_id": 697,
  "lessons": [
   {
    "id": 1,
@@ -18205,6 +18205,25 @@
      "date": "2026-12-30",
      "ad": "C20_GIFTTAG_EN",
      "text": "C20_GIFTTAG_EN 2026-12-30: three lines, two recordings each; I had picked 'And?' for the old line's melody, 'Because they sell out fast ...' for PQ 7.76 against 7.49, 'How many?' for the likeness 0.84 against 0.78. The editor heard both: 'how many zveni zelo robotsko, druga izgovorjava je boljša v vseh primerih': the other one in 3 of 3."
+    }
+   ]
+  },
+  {
+   "id": 696,
+   "stage": "workflow",
+   "rule": "Before every send, compare the start text's list of open videos with the one the ad was started on and fetch the task's kit: a start check that answers 200 does not say the ad's task is still the editor's. When the task is gone from the list or its kit answers 404, nothing is ordered, no other task id is tried, and the editor is told at once and asked what happened to the task.",
+   "why": "A job sent under a task that was closed or given to someone else is refused, or billed where it does not belong; the editor may not know the task changed.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DUBAI_DE"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DUBAI_DE",
+     "text": "C20_DUBAI_DE, 2026-12-30: one day after the last send through t_nico2qwf the start check still answered 200, but the task and its localization task were no longer in the list of open videos and the kit address answered 404 'No task of yours'. Found by the diff of the start text against the saved copy, before a 0.25 USD clip was sent."
     }
    ]
   }
