@@ -119,6 +119,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/auto_swap.py` | Prepare (and run) word swaps for every word qa_gate calls a REAL ERROR in a raw clip. |
 | `scripts/bag_fix.py` | Remove the handbag from a locked-off shot: the cleaned still (Seedream edit of one frame) is put back only where it |
 | `scripts/bag_fix2.py` | Two cleaned stills for one locked-off shot where a person walks behind the prop: plate A (before they arrive) and plate B |
+| `scripts/bed_from_clips.py` | A place's steady bed built from its clips' own sound, free: the way every bed is made since 2026-12-30 (editor: HappyWan makes |
 | `scripts/blender_set.py` | Build a location as a simple 3D set in Blender and render every camera setup (standing step 4, |
 | `scripts/breaths.py` | The sounds a person makes beside the words: a gasp, a sob, a sigh, a laugh, the breath before a line. HappyWan makes them together |
 | `scripts/bridge_fit.py` | Fit a generated first/last-frame bridge between its two takes, free: its light, its small jumps in time and the way its camera leaves and stops. |
@@ -194,6 +195,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/picture_fit.py` | Only for an ad still made with ElevenLabs takes (R16, L640, L641). Lay our ElevenLabs take UNTOUCHED on a HappyWan clip and move the PICTURE to it (editor, C20: the voice is never |
 | `scripts/preflight.py` | Preflight: find the problems that caused regenerations BEFORE a clip is generated (standing step 6, rule R17). |
 | `scripts/previs.py` | A moving storyboard (previs) of a scene from its Blender set, free, before any paid still or clip: every shot at its |
+| `scripts/raw_sound.py` | The voice chain "raw": a clip keeps the sound HappyWan made for it, voice, room and events together, with one gain and nothing else. |
 | `scripts/ref_crops.py` | Location references for every camera setup, cut from the wide stills of the place (standing step 4, reference/process.md |
 | `scripts/repeat_check.py` | Before a final goes out: does the cut show the same footage twice, a frozen picture or black? (CC rejection of C20 |
 | `scripts/review_seq.py` | A review sequence of finished clips in exact sync, with each clip's own sound and one continuous room bed. |

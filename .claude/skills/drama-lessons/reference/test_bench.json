@@ -150,7 +150,8 @@
    "measure": "Does the frame travel sideways for the whole row (half to three quarters of a frame width in about 4 s, float_check.py) with the faces and the room intact (no third body, no new furniture), both people on their screen sides and no shake?",
    "needs": "the first slow arc of an ad: a two-shot over a table with one line of about ten words (the editor allowed the move for new dramas on 2026-12-30; craft.md section 3, Sideways moves)",
    "rule_if_b": "Our arc wording makes the move: plan slow arcs with shot_spec's arc_left and arc_right as craft.md section 3 says.",
-   "status": "open"
+   "status": "done",
+   "result": "B (C20_DANCE_EN: T15_ARC, 2026-12-30, HappyWan 480p, two 5 s clips with the same prompt, references and voice sample (52.75 credits each): A held (the room travels 0.02 to 0.07 frame widths a second, drift 4.7 px), B with shot_spec's arc_right and ends_on travels 0.67 frame widths in 5 s at 0.06 to 0.23 a second, moving in the first and the last quarter second (move_profile.py); from the medium two-shot to a close over-the-shoulder on the speaker, both people on their screen sides, the kitchen's own window coming in behind her, no third body; all 9 words in both (B 1.3 to 3.4 s, lips moving through the move); her eyes stay at 36 to 38 percent of the frame height from the first second to the last (face_height.py) while the face grows from 13 to 27 percent; the travel is as even from frame to frame as the four arcs measured in the finished ad (0.57 px against 0.54 to 1.17))"
   },
   {
    "id": "T16",
@@ -202,6 +203,28 @@
    "needs": "a voice-over line over a scene that is generated anyway",
    "rule_if_b": "A narrator's line can be spoken from off screen inside the scene clip it plays over; the separate voice clip is kept for lines over pictures that are not generated with it.",
    "status": "open"
+  },
+  {
+   "id": "T21",
+   "name": "whip_pan_along_faces",
+   "block": "STORYBOARD",
+   "wording_b": "From 00.80 to 01.80 the camera pans fast to screen-right along the faces, one decisive pan in about a second, ending on the last face, then it holds, the frame perfectly steady.",
+   "measure": "Does the frame travel about two frame widths in about a second (move_profile.py: 2 to 3 frame widths a second at the peak) and land held on the named face, with every face it passes whole and the people in their written order?",
+   "needs": "a silent row of three or more faces in a line (seated villagers), right after a peak; the editor asked for the test on 2026-12-30 (craft.md section 3, Sideways moves)",
+   "rule_if_b": "Our whip pan wording makes the move: plan it with shot_spec's whip_pan_left and whip_pan_right as craft.md section 3 says.",
+   "status": "done",
+   "result": "B (C20_DANCE_EN: T21_T22_MOVES, 2026-12-30, HappyWan 480p, one silent 4 s clip (42.2 credits): shot_spec's whip_pan_right with ends_on, the same sentence in the row with its times; the frame travels 1.9 frame widths along four seated faces in their written order, 1.5 frame widths a second at the peak (the other editor's 2 to 3), from 0.25 to 2.0 s (written 0.8 to 1.8), then holds 1.8 s on the named face with her eyes at 33 percent of the frame height; the faces it passes are soft with motion blur, the landing face matches its sheet; steadier from frame to frame than the two whip pans of the finished ad (1.5 px against 2.8 and 5.6))"
+  },
+  {
+   "id": "T22",
+   "name": "orbit_round_the_dance",
+   "block": "STORYBOARD",
+   "wording_b": "From the first frame to the last the camera travels to screen-right in one smooth arc round the two as they turn, at one even speed for the whole shot, the room sweeping past behind them, smooth and steady as on a dolly track.",
+   "measure": "Does the room travel past at one even speed for the whole shot (move_profile.py: about one frame width a second) with both faces, the dress and the hands whole, and the lead's after look still hers at the end?",
+   "needs": "a silent dance turn or embrace of the result; the editor asked for the test on 2026-12-30 (craft.md section 3, Sideways moves)",
+   "rule_if_b": "Our orbit wording makes the move: plan it with shot_spec's orbit_left and orbit_right as craft.md section 3 says.",
+   "status": "done",
+   "result": "B (C20_DANCE_EN: T21_T22_MOVES, 2026-12-30, HappyWan 480p, one silent 4 s clip (42.2 credits): shot_spec's orbit_right, the same sentence in the row; the room travels past at one even speed for the whole shot, 0.22 to 0.34 frame widths a second, 1.06 frame widths in 4 s, a third of the speed of the other editor's 'fast arc around them' (about 1); both faces, the joined hands and the fitted red dress stay whole and the lead's after look is hers at both ends, but the pair's own turn shows her back for 1.7 of the 4 s; steadier from frame to frame than the finished ad's orbits (0.3 px against 2.3 and 3.7))"
   }
  ]
 }

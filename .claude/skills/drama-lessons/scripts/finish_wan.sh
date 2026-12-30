@@ -9,6 +9,9 @@
 #      ambience laid clean under the finished sound, <under> dB below the voice.
 # One voice chain per ad (R45), plan.json "voice_chain":
 #   "restore"  the default for every ad (editor, 2026-12-28: 'Potrdi glas B'): voice_restore.py from the clip's raw sound, no isolation;
+#   "raw"      the sound HappyWan made, voice, room and events together, with one gain (raw_sound.py): no restoration, no bed and no own-sound
+#              layer, clips/<clip_id>.mp4 and the review copy carry the same sound. Only where the ear chose it on the pilot's two files
+#              (C20_JACKET_EN, 2026-12-30: 'Surova različica iz Wana je zelo dobra, bravo! Nadaljujemo v tej smeri.');
 #   "clean"    voice isolation, then clean_voice.py (the model's hiss out, the tone of the studio take): only where the ear chose it
 #              for the ad (C20_OMA_DE, L611);
 #   "close"    voice isolation, then close_mic.py;   "tv"  voice isolation, then the team's TV dialogue treatment (older ads).
@@ -45,7 +48,9 @@ PY
 )
 warn=""
 [ "$chain" = "tv" ] && warn="WARN voice $c: this ad is on the older chain \"tv\"; the whole ad on \"restore\": voice_restore.py <clips>, voice_swap.py --lay <clips>, plan.json \"voice_chain\": \"restore\" (free)"
-if [ -z "$amb" ]; then
+if [ "$chain" = "raw" ]; then
+  amb=""      # the clip's own sound holds its room: nothing is laid under it
+elif [ -z "$amb" ]; then
   read amb under < <(python3 - "$c" <<'PY' 2>/dev/null
 import json, sys
 p = json.load(open("plan.json"))
@@ -68,6 +73,13 @@ turn=$(python3 "$S/even_turn.py" --check "$raw" < /dev/null 2>/dev/null | grep "
 }$turn"
 [ -z "$jumps" ] || echo "$jumps"
 F='W0000\|I0000\|INFO\|WARNING\|Warning\|HF Hub\|Exception ignored\|Traceback\|File "\|TypeError\|AttributeError\|^ *\^'
+if [ "$a" = "0" ] && [ "$chain" = "raw" ]; then
+  python3 "$S/raw_sound.py" "$c" "$raw" --silent < /dev/null || exit 1
+  ffmpeg -nostdin -v error -y -i "raw/${c}_clean.mp4" -c:v libx264 -crf 17 -c:a aac -b:a 256k -ar 48000 "clips/$c.mp4" && cp "clips/$c.mp4" "out/${c}_review.mp4"
+  echo "clips/$c.mp4: $D s, silent clip, HappyWan's own sound as made (voice chain raw)"
+  python3 "$T/crop_check.py" "clips/$c.mp4" 1:1 < /dev/null 2>&1 | grep -E "PASS|FAIL|OUTSIDE" || true
+  exit 0
+fi
 if [ "$a" = "0" ]; then
   if [ -n "$amb" ]; then
     # the bed of a silent clip lies where it lies under the voices of the scene, "under" dB under a voice at -16 LUFS (until 2026-12-29 a
@@ -85,13 +97,14 @@ if [ "$a" = "0" ]; then
   python3 "$T/crop_check.py" "clips/$c.mp4" 1:1 < /dev/null 2>&1 | grep -E "PASS|FAIL|OUTSIDE" || true
   exit 0
 fi
+if [ "$chain" = "raw" ]; then python3 "$S/raw_sound.py" "$c" "$raw" < /dev/null || exit 1; fi
 if [ "$chain" = "restore" ]; then
   if ! python3 "$S/voice_restore.py" "$c" "$raw" "${iso_args[@]}" --finish < /dev/null; then
     warn="WARN voice $c: the restoration did not run (its message is at the top); this clip has the older chain (isolation, close_mic.py) for now: finish it again before the editor hears it"
     chain=close; echo "$warn"
   fi
 fi
-[ "$chain" = "restore" ] || python3 "$S/voice_iso.py" "$c" "$raw" "${iso_args[@]}" < /dev/null
+[ "$chain" = "restore" ] || [ "$chain" = "raw" ] || python3 "$S/voice_iso.py" "$c" "$raw" "${iso_args[@]}" < /dev/null
 bash "$T/finish_clip.sh" "$c" "raw/${c}_clean.mp4" "scenes/$c.mp3" "$a" "$b" "$tail" < /dev/null 2>&1 | grep -E "clips/$c.mp4|SPEECH" || true
 if [ -f "tmp/${c}_headroom.json" ]; then python3 "$S/headroom_spans.py" "$c" < /dev/null; fi
 python3 "$S/subs_tv.py" "$c" --fresh < /dev/null 2>&1 | grep -v "$F"
@@ -103,6 +116,7 @@ if [ "$chain" != "tv" ]; then
     if python3 -c "import json,sys; sys.exit(0 if json.load(open('plan.json')).get('voice_polish') else 1)" 2>/dev/null; then
       python3 "$S/voice_polish.py" "$c" < /dev/null 2>&1 | tail -1 | cut -c1-200 && [ -f "tmp/voice_polish/$c.wav" ] && cp "tmp/voice_polish/$c.wav" "tmp/${c}_close.wav"
     fi
+  elif [ "$chain" = "raw" ]; then cp "tmp/voice_new/$c.wav" "tmp/${c}_close.wav"
   elif [ "$chain" = "clean" ]; then python3 "$S/clean_voice.py" --wav "$c" < /dev/null 2>&1 | grep -v "$F" | tail -4
   else python3 "$S/close_mic.py" "tmp/iso/${c}_voice.wav" "tmp/${c}_close.wav" < /dev/null 2>&1 | tail -1; fi
   Lc=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "tmp/${c}_tvchain.mp4")
@@ -137,7 +151,11 @@ fi
 # the clip's own sound (steps, chairs, the room) under the voice of the review copy: the isolation keeps only the words
 # (L368; editor 2026-12-22: 'kaj si zakril vse ostale glasove prostorov in pustil samo glas?')
 # its WARN lines stand above its last line (until 2026-12-29 'tail -1' hid WARN own, the echo of a voice in the own-sound layer)
-python3 "$S/own_sound.py" "$c" --fresh < /dev/null 2>&1 | grep -E "^WARN|review" | tail -3
+if [ "$chain" = "raw" ]; then
+  cp "clips/$c.mp4" "out/${c}_review.mp4"; echo "out/${c}_review.mp4: the clip as it is, HappyWan's own sound with one gain (voice chain raw: no bed, no own-sound layer)"
+else
+  python3 "$S/own_sound.py" "$c" --fresh < /dev/null 2>&1 | grep -E "^WARN|review" | tail -3
+fi
 # how good the voice sounds, before the editor hears it: under 7.0 or worse than the raw one is a WARN (R45)
 echo "== voice quality";     python3 "$S/voice_score.py" "$c" --stages guide,raw,finished < /dev/null 2>&1 | grep -v "$F" || true
 echo "== scene check";        python3 "$S/scene_check.py" clip "$c" "$raw" "clips/$c.mp4" < /dev/null 2>&1 | grep -v "$F"

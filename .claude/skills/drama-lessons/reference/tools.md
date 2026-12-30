@@ -517,6 +517,18 @@ Rules live in SKILL.md, not here.
   above 5 kHz (and holds 7 dB more at 90 Hz). Led towards it (`--ref`), 9 of 215 lines stayed over -14 dB; led towards the house reference
   none did, so the house one was taken. A layer evened with the script as it stood on 2026-12-29 is evened again: that version could lift a
   row over the layer's own ceiling (its peak came out 2.4 dB higher, and the film's last gain 1.2 dB) and jump its gain inside a word.
+- 'Clearer and more pronounced' after the polish and the evening (C20_OMA_DE, the editor on hearing B against the evened D,
+  2026-12-30): beside the reference film's voices the polished layer was not duller (1 to 4 kHz level with it, 2 to 5 kHz against
+  0.3 to 1 kHz 2.4 dB over) but looser: the loud vowels stood 8.9 dB over a line's middle (reference 7.6), and the film was 1.9 LU
+  quieter than the reference film (-16.3 against -14.4 LUFS; -16 is the team's mark). A clearer layer for the ear, built on the
+  polished one: a 2.5:1 compressor whose threshold lies 5 dB under the loud vowels (attack 8 ms, release 140 ms, the speech band's
+  loudness kept, the layer's ceiling held; 8.9 > 6.4 dB), then `voice_even.py --ref <tone.json>` with a hand-made target that asks for
+  less at 130 to 320 Hz and more at 1.25 to 3 kHz and keeps the house values from 9 kHz up: 1.25 to 5 kHz came out 1.6 to 2.7 dB
+  stronger, 8 to 12 kHz -21.7 dB in the middle with no WARN, the strongest s -15.7, PQ 7.92 > 7.85, the floor between the words
+  -76 > -72 dB, lag 0, no click. The compressor goes first: the evening tool then holds the s sounds the compressor lifted. With a
+  target that was softer only by 2 dB at 9 kHz, 12 lines stayed over -14 dB. It went out as B / E / W (W: the clips' raw sound from
+  the Demucs stems of the raw files, the restoration's mutes laid on the voice stem, each part at the loudness of its B part); the
+  editor's verdict is open.
 - The layers of a roughcut.py film: `cut_layers.py <stems> <out>` writes the voices alone (each entry's voice file fitted into the dialogue
   stem), the effects (the clips' own sounds and the rooms) and the phrases with their speakers from the caption rows, and prints the places for
   room_gaps.py; `cut_layers.py --remix <cut> <stems> <old voices> <new voices> <out.mp4> [<new stems>]` makes the film's sound again with
@@ -616,6 +628,13 @@ Rules live in SKILL.md, not here.
   parallax, which a lock cannot take out) and for a close shot it cannot read (people fill the frame: draw a box for
   shake_check.py or judge by eye). On C20_DANCE_EN it read 15.2, 9.1 and 29.7 px on S04a, S04b and S06c where the
   regions drawn by hand gave 13.9, 9.0 and 28.6, and it found the unasked 133 px arc at the start of S05.
+- A job sent with TD_TASK=free (for no video) from a cloud session cannot fetch its result the way a task's job does:
+  cc_comfy.py's detour through Command Center needs the token of the task's house script, and free has no house
+  script (the kit address answers 'No task free of yours'). The clip is made and paid, the run stops at the download
+  with the proxy's 403 on the provider's storage host, and the second job of the batch is not sent. The host has to be
+  allowed in the cloud environment: say so at the price of a free job, propose the exact host the proxy names when
+  the first download stops (the editor allowed HappyWan's on 2026-12-30), then run the same batch again; the request
+  is kept and nothing is paid twice (test T15: A fetched 9 minutes after it was made, B sent then).
 - `scripts/move_profile.py <clip or film> [<from s> <to s>]` prints how one shot's move runs: the speed of the room round the
   people in frame widths a second for every quarter second, the whole travel, and whether it moves in the first and the
   last quarter second. It is the figure craft.md 3 (Sideways moves) plans by: a slow arc 0.1 to 0.25 for its whole row,
@@ -1245,6 +1264,28 @@ Rules live in SKILL.md, not here.
 - Since 2026-12-30 a place's bed and its foley come from the clips' own sound (the Demucs no_vocals recipes below); an
   el_sfx.py sound is ordered only when the editor has agreed to ElevenLabs for that item (L701). The el_sfx.py notes
   below hold for those cases and for the beds older ads already have.
+- An ad on the voice chain "raw" (process.md 7; raw_sound.py) lays no bed and no own-sound layer: skip the notes of this
+  section for it until a join between two clips jumps. raw_sound.py gives a clip one gain, read on its loud blocks and held
+  by its highest peak, with no limiter: the first version took the usual loudness reading (-30 LUFS for a clip whose one
+  line stood at -22), gave +14 dB and a limiter pressed 9 dB off the words (C20_JACKET_EN S01, 2026-12-30).
+- `bed_from_clips.py <out.wav> <clip_id or sound file> ...` builds that bed in one step (free, a few seconds): the quarter
+  seconds of each clip's no_vocals stem that hold no event and no word, set to one level, shuffled into a loop of 30 s and
+  passed through air_bed.py's low-pass, because the steady sound of a HappyWan clip is the place's air and the model's hiss
+  together. It prints the "under" to start with; finish_wan.sh's hiss line on the first review copy decides. C20_JACKET_EN
+  S01 (2026-12-30, an airport hall, 13 s with one short line): 10 pieces, 2.5 s of material; the untreated loop at 22 under
+  read -37 dB at 1 to 4 kHz beside the speech (WARN hiss bed), the low-passed one at 30 under -54. A bed from one clip is
+  thin: build it again with every new clip of the place. Its far voices are not in it: Demucs puts a murmur into the voice
+  stem and the restoration drops it, which keeps the voice clean (L665); the life of the place comes from the own sounds.
+- own_sound.py on a clip with one short line in a long silence: the raw voice stem also holds what is no word (the murmur
+  of the place, breaths), all of it passes the loudness gate and the stem reads lower than its words, so the own sound was
+  laid too loud (C20_JACKET_EN S01: the stem -28.6 LUFS but -24.5 dBFS in the words; +13.1 dB instead of +9.4, a suitcase
+  rolling past 11 dB under her line instead of 15). Since 2026-12-30 the script reads the gain in the words alone when the
+  two figures lie more than 3 dB apart, and says so in a line with "levelled on the words".
+- LOST and WARN pressed in such a clip (voice_restore.py, breaths.py; C20_JACKET_EN S01: nine stretches): seven were the
+  hall's far voices, steady at -38 to -42 dBFS in the voice stem with no movement of her mouth; two were hers, a small gasp
+  and a sigh, and the restored voice still carried both. Before a --keep or --raw read the stretch in
+  tmp/iso/<clip>_restored.wav and on mouth_sheet.py: a sound that stands there 9 to 15 dB under the line with her mouth
+  open is not lost. A --keep on top lays it twice: at @0 it came out 5 dB under the line, where the raw clip has it 12 under.
 - Describe a room tone by what is heard at a normal level, never by how quiet it is: 'very quiet, a faint distant
   murmur ... calm steady ambience' came back at -67.6 LUFS, under the level that can be laid (22 s, 880 credits by the
   price list, C20_OMA_DE hallway, 2026-12-24). Measure every new bed with ebur128 before it goes into plan.json "sound"
