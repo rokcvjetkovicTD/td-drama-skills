@@ -671,6 +671,12 @@ Rules live in SKILL.md, not here.
   of a steadied file against its source when a cut made from it is shorter than its list.
 
 ## phoneme_fix.py: a word from the speaker's own sounds
+- German '-zig' that came out as '-zehn' ('vierzig' heard as 'vierzehn', C20_MUSEUM_DE S01, 2026-12-30): in 10 ms frames the
+  stretch after the vowel is voiced and lies under 500 Hz (a nasal) where an ich-sound would be unvoiced with its energy above
+  3 kHz. Donor: the ich-sound of the same speaker's 'Durch' in the same sentence (60 ms, centroid about 4 kHz). Of 36 placements
+  the best laid it over the nasal and the last 15 ms of the vowel (3.455 to 3.545 s for a nasal at 3.48 to 3.54), no gain: 5 of
+  6 readings (small and medium, the word, the phrase, the sentence) heard 'vierzig', the original 1 of 6. Swapping the vowel for
+  the speaker's short i as well made most placements worse. A donor shorter than 50 ms stops the script on a long slot.
 - Step by step: demucs stems of the raw clip; sound_profile.py on the vocal stem for the wrong word and donor words
   (same clip, same sentence when possible); name the missing or wrong sound [L152]
 - A missing ch shows as one unbroken voiced stretch, a glide as a moving centroid. Donors within about 10 percent of the
