@@ -1006,7 +1006,7 @@ Rules live in SKILL.md, not here.
   body sinks into the floor, the eyes sit at 1.25 m, and every single is framed and checked at the child's own eye
   height (C20_MUSEUM_DE, 2026-12-30: four girls, MCU eyes at 30 percent on the first run).
 - Several locations in one large room (a museum hall with four stops): write the room and the furniture once in a small
-  builder in the ad folder (blocking/build_sets.py there) that writes one `<Lxx>_setups.json` per location with its own
+  builder in the ad's blocking folder (a file of that ad, not of this skill) that writes one `<Lxx>_setups.json` per location with its own
   positions, setups and light. Each file keeps its own id, and no object can stand differently in two of them.
 - The people-side cameras decide the axes: put what the people look at (the cases) on the -y side and the room behind
   them on +y, so the automatic singles show faces with the hall behind; the few views from the other side (a wide from
