@@ -517,6 +517,18 @@ Rules live in SKILL.md, not here.
   above 5 kHz (and holds 7 dB more at 90 Hz). Led towards it (`--ref`), 9 of 215 lines stayed over -14 dB; led towards the house reference
   none did, so the house one was taken. A layer evened with the script as it stood on 2026-12-29 is evened again: that version could lift a
   row over the layer's own ceiling (its peak came out 2.4 dB higher, and the film's last gain 1.2 dB) and jump its gain inside a word.
+- 'Clearer and more pronounced' after the polish and the evening (C20_OMA_DE, the editor on hearing B against the evened D,
+  2026-12-30): beside the reference film's voices the polished layer was not duller (1 to 4 kHz level with it, 2 to 5 kHz against
+  0.3 to 1 kHz 2.4 dB over) but looser: the loud vowels stood 8.9 dB over a line's middle (reference 7.6), and the film was 1.9 LU
+  quieter than the reference film (-16.3 against -14.4 LUFS; -16 is the team's mark). A clearer layer for the ear, built on the
+  polished one: a 2.5:1 compressor whose threshold lies 5 dB under the loud vowels (attack 8 ms, release 140 ms, the speech band's
+  loudness kept, the layer's ceiling held; 8.9 > 6.4 dB), then `voice_even.py --ref <tone.json>` with a hand-made target that asks for
+  less at 130 to 320 Hz and more at 1.25 to 3 kHz and keeps the house values from 9 kHz up: 1.25 to 5 kHz came out 1.6 to 2.7 dB
+  stronger, 8 to 12 kHz -21.7 dB in the middle with no WARN, the strongest s -15.7, PQ 7.92 > 7.85, the floor between the words
+  -76 > -72 dB, lag 0, no click. The compressor goes first: the evening tool then holds the s sounds the compressor lifted. With a
+  target that was softer only by 2 dB at 9 kHz, 12 lines stayed over -14 dB. It went out as B / E / W (W: the clips' raw sound from
+  the Demucs stems of the raw files, the restoration's mutes laid on the voice stem, each part at the loudness of its B part); the
+  editor's verdict is open.
 - The layers of a roughcut.py film: `cut_layers.py <stems> <out>` writes the voices alone (each entry's voice file fitted into the dialogue
   stem), the effects (the clips' own sounds and the rooms) and the phrases with their speakers from the caption rows, and prints the places for
   room_gaps.py; `cut_layers.py --remix <cut> <stems> <old voices> <new voices> <out.mp4> [<new stems>]` makes the film's sound again with
