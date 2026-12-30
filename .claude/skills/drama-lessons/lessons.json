@@ -1,5 +1,5 @@
 {
- "next_id": 701,
+ "next_id": 702,
  "lessons": [
   {
    "id": 1,
@@ -18332,6 +18332,25 @@
      "date": "2026-12-30",
      "ad": "C20_DANCE_EN",
      "text": "C20_DANCE_EN, 2026-12-30, the finished ad it was built on (another editor's prompts, 21 generations, 147 rows): 19 rows asked for a sideways move and 16 came out: slow arcs 6 of 8, fast arcs round a pair 3 of 3, whip pans 4 of 4, with a walk 2 of 2, a pan to a hand or a cup and back 1 of 2; 108 of the 147 rows asked for a push-in or a crash zoom."
+    }
+   ]
+  },
+  {
+   "id": 701,
+   "stage": "workflow",
+   "rule": "No ElevenLabs call goes into a plan or a price as a matter of course, also not for a room tone or an ambience bed: the editor reads the decision of 2026-12-28 as ElevenLabs being out of use. Build a place's bed from the clips' own sound (tools.md, Room tone and footsteps), and ask before the first sound effect or music order of an ad whether ElevenLabs may be used for it.",
+   "why": "An ElevenLabs line in the pilot's price read as a breach of the rules and stopped an approved generation; the rulebook still names ElevenLabs for music and effects (R31, standing step 9), which the editor did not have in mind.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_JACKET_EN",
+     "text": "C20_JACKET_EN, 2026-12-30: the pilot's price listed an airport ambience of 22 s for about 880 ElevenLabs credits; the editor interrupted the approved run: 'kej delaš z eleven labs?? če je v skillih navedeno da se eleven ne uporablja več?'. The item was dropped before anything was sent and the bed planned from the clip's own sound; whether music and effect accents are covered too was asked."
     }
    ]
   }
