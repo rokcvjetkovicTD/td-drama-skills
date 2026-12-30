@@ -136,6 +136,7 @@ for sent in re.split(r"(?<=[.;])\s|\n", re.sub(r'"[^"]*"', '""', sb)):
 def _speech(b):
     """a body that carries speech: "audio_url" (our own body) or the house kit's "audio" list, whose first file is Audio 1 (a silent clip gets a file of silence there)"""
     if '"audio_url"' in b: return True
+    if re.search(r'"generate_audio":\s*true', b) and re.search(r'\bsays\b[^\n"]*"', P): return True   # a first appearance: sound on, the lines in the rows, no voice sample yet (R14, L640)
     try: a = (json.loads(b).get("audio") or [None])[0]
     except (ValueError, AttributeError): return False
     if not a: return False

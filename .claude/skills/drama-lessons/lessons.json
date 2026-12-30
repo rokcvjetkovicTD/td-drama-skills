@@ -1,5 +1,5 @@
 {
- "next_id": 711,
+ "next_id": 717,
  "lessons": [
   {
    "id": 1,
@@ -18299,10 +18299,11 @@
    "rule": "A task's house text for hooks (td_task 'hooks': a camera that keeps moving, quick zooms on the face) does not replace the steady frame of the start text and R44 in a drama. Ask it once at stage 1 with the reference opening's measured pace beside the question (shots, median length, how many are locked off) and recommend steady intros: short shots, people moving, one move at the strongest hit.",
    "why": "The house text is written for the editors' voice-over videos; followed literally it puts a push or a zoom into every intro shot, which the start text's lessons took out of earlier dramas, and an unasked choice is paid for in three intros.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_JACKET_EN",
-    "C20_MUSEUM_DE"
+    "C20_MUSEUM_DE",
+    "C20_DESSERT_EN"
    ],
    "created": "2026-12-30",
    "evidence": [
@@ -18315,6 +18316,11 @@
      "date": "2026-12-30",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE stage 1: asked with the reference's numbers (opening of two locked shots, 43 of 48 shots locked, median 1.52 s); the editor chose 'Mirna kot referenca'"
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DESSERT_EN",
+     "text": "C20_DESSERT_EN 2026-12-30, a whole drama without a reference video: asked with the intro's moving storyboard (10 shots, 23 s, steady, one push-in at the hit), the editor chose the task's moving camera for the intro ('Gibljiva po nalogi'); the rest of the ad stays steady. The recommendation was steady."
     }
    ]
   },
@@ -18561,7 +18567,7 @@
    "stage": "characters",
    "rule": "Measure an after sheet's most neutral portrait against the before face before anything is made from it (same_face.py). When it reads like another woman (about 7 percent or more), remake it once: name the before face's own features in place of the generic beauty ones (her own lips, her own straight brows, her own eyes; never full plush lips, arched brows, large eyes) and pass one identity picture with two views of her side by side, the front and a three-quarter portrait, so the price stays the same. Then look at every small portrait: the before face comes back in a whole row, which is replaced by a copy of the row above (free, R13).",
    "why": "An after that is a different woman breaks the reveal for the viewer, and every later look and clip is made from that sheet, so a late change means making them all again.",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 1,
    "ads": [
     "C20_DESSERT_EN"
@@ -18572,6 +18578,11 @@
      "date": "2026-12-30",
      "ad": "C20_DESSERT_EN",
      "text": "C20_DESSERT_EN 2026-12-30: take 1 (the benchmark wording unchanged) 8.6 percent on a neutral portrait, take 2 with the features named and a two-view identity picture 4.9 percent for 0.051 USD; all five portraits of its bottom row came back as the before face and were replaced by the middle row. The week-four edit of it kept the face."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "",
+     "text": "editor: novi potem je TOP (editor on take 2 of the after sheet, C20_DESSERT_EN, 2026-12-30)"
     }
    ]
   },
@@ -18591,6 +18602,125 @@
      "date": "2026-12-30",
      "ad": "C20_JACKET_EN",
      "text": "C20_JACKET_EN S01 pilot, 2026-12-30: sent as the finished clip (voice restored, 7.3; own sound and a bed from the clip) and as the raw clip (5.7). Editor: 'Surova različica iz Wana je zelo dobra, bravo! Nadaljujemo v tej smeri.' The same day he had said that what native Wan makes is the best quality. My reading, not his words: it holds for this ad; whether raw becomes the start of every new ad is asked."
+    }
+   ]
+  },
+  {
+   "id": 711,
+   "stage": "voices",
+   "rule": "When the editor asks for clearer, more pronounced voices after the polish and the evening, the gap to a finished film is how dense the speech is and how much it holds at 1.25 to 3 kHz, not the top: lay a gentle compressor on the restored voices layer, then lead the tone to a clearer target that keeps the check's values from 9 kHz up (voice_clear.py), and let the editor hear it beside the current voices and the clips' raw sound.",
+   "why": "The house checks only pull the top down, which alone makes a voice softer; a compressor is safe on a restored voice because it has no codec noise left to lift, and a clear voice with a soft top still passes the check a reviewer's rejections set.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE rough cut v2/v3, 2026-12-30: the polished layer stood level with the reference film at 1 to 4 kHz but its loud vowels 8.9 dB over a line's middle (reference 7.6). Compressor 2.5:1 and a clearer target: 6.4 dB, 1.25 to 5 kHz +1.6 to +2.7 dB, 8 to 12 kHz -21.7 dB with no WARN bright, PQ 7.92 > 7.85. Editor on B / E / W (the clips' raw sound, PQ 7.15): 'E ostane'"
+    }
+   ]
+  },
+  {
+   "id": 712,
+   "stage": "voices",
+   "rule": "After a recast in an ad made with takes, put the dropped voice's own recordings into takes/dropped/ the same hour, cut every line of that speaker again (phone lines and voice-over too), and run voice_source.py after each later re-cut or restore of a line and before every final: both series say the same words, so no transcript, caption, level or quality check sees a dropped voice.",
+   "why": "The old series keeps the plain name (takes/<scene>_iso.mp3), and that is the file one reaches for when a line is cut again days later.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN, 2026-12-30, the editor: 'od kje je pobran VO na koncu ?' The voice-over (8:20 to the end) was the first Sarah, dropped on 2026-12-17, and James's 'Really. I already told everyone.' on the phone (6:44) the first James, dropped on 2026-12-18; both stood in 21 finals. Replaced free from the approved takes; voice_source.py names exactly these two on the old state and none on the new one."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "note: Exact span: the voice-over stood in the cuts from rough cut 9 (2026-12-28) to final v21, the phone line from rough cut 1 (2026-12-22) on, not '21 finals'. The same day's polish had missed the ending too: its phrase list stopped at 8:15.5 (voice_even.py now prints WARN outside)."
+    }
+   ]
+  },
+  {
+   "id": 713,
+   "stage": "locations",
+   "rule": "A wide made with the approved wide of another part of the place as its look reference says what of that reference is NOT in this view: Seedream carries a striking set piece of the look image over (a glowing exhibit, a lamp), also when the blockout has nothing there. Name it: 'the glowing model case of reference image 2 is not in this part of the hall'.",
+   "why": "A copied set piece puts a one-off exhibit in two places of the same room, and every crop of that wide has to avoid it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_MUSEUM_DE"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE L04_masterS: the drain model case of the case 1 wide came in at the left edge beside the product plinth, 9 m from where it stands; the four views towards the windows, which had no such piece near, stayed clean."
+    }
+   ]
+  },
+  {
+   "id": 714,
+   "stage": "voices",
+   "rule": "A closing product voice-over is directed like the speaker's warmest scene line, said quietly to one friend ('softly, smiling, telling a close friend across the kitchen table'), never 'confident' or 'clear', with 0.4 to 0.7 s between its sentences; the editor hears it before it goes into the film.",
+   "why": "Sales copy read 'warm, confident' and 'warm, clear' with long even pauses sounds like an announcer, and no meter shows it.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_NEIGHBOUR_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_NEIGHBOUR_EN",
+     "text": "C20_NEIGHBOUR_EN v22, 2026-12-30, the editor on Jane's take with those two tags and pauses up to 1.3 s: 'zveni zelo robotsko in preveč direktno oglaševalsko. Naj zveni bolj toplo in prijazno.' Pitch movement 3.66 semitones in the raw take and 3.54 in the film: the reading, not the chain. The new directions are not proved yet."
+    }
+   ]
+  },
+  {
+   "id": 715,
+   "stage": "script",
+   "rule": "When a character names our product in a scene away from home (a bar, a cafe) and the script does not say whether it is on the table, ask it once at stage 1 with both options. The editor chose the product on screen from the naming line on, as the reference shows it: the pouches standing on the bar and the friend's silver cup, over keeping the place free of it until the narrator's product shot.",
+   "why": "The product is seen at the moment it is named, about 40 s earlier than under the narrator; a guess the other way would have meant making the scene's clips again.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DADBOD_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DADBOD_EN",
+     "text": "C20_DADBOD_EN stage 1, 2026-12-30: asked with both options, the editor picked 'Vrečki na šanku' over the recommended 'Brez izdelka v baru'."
+    }
+   ]
+  },
+  {
+   "id": 716,
+   "stage": "voices",
+   "rule": "When the editor names single voices as unclear, poor or of the wrong sex after the voices are polished, audit each named speaker apart before any more processing: the pitch and the per-line score of their lines in the film, in the model's raw voice and in the guide take (voice_audit.py, voice_score.py line by line). A fault that is already in the raw voice or the take is a performance to make again or a voice to recast, said to the editor with its price, not a chain to tune.",
+   "why": "Whole-clip scores hide a weak speaker beside a strong one, and every further filter costs a weak voice quality: the cast voice sets the ceiling of what the video model re-performs.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE rough cut v4, 2026-12-30: four voices named in one review. The friend's takes lie at 148 Hz (lines at 124 to 129 Hz in the film, raw 129): she 'sounds male'. The husband's lines score 7.38 restored, 7.35 polished, 7.25 with the compressor (the women 7.61), the trainer's 7.17, 7.08, 6.95, his raw voice 6.75; a tone of their own moved them by under 0.15. The shout scores P808 2.9 raw, 2.7 as take, 2.4 to 2.7 processed"
     }
    ]
   }
