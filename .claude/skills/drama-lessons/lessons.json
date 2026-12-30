@@ -1,5 +1,5 @@
 {
- "next_id": 709,
+ "next_id": 710,
  "lessons": [
   {
    "id": 1,
@@ -18553,6 +18553,25 @@
      "date": "2026-12-30",
      "ad": "C20_JACKET_EN",
      "text": "C20_JACKET_EN S01 pilot, 2026-12-30 (HappyWan, 13 s, three rows): row 2 held 'her eyes follow someone who turns away from her': a dark-haired man in a dark jacket, not the husband, crosses the foreground at 6.2 to 6.9 s; row 3 held 'Far behind her two travellers with wheeled suitcases cross the hall ... small and out of focus': a woman and a man pass directly behind her at 11 to 12.5 s. scene_check.py pre, preflight.py and people_check.py passed."
+    }
+   ]
+  },
+  {
+   "id": 709,
+   "stage": "voices",
+   "rule": "Send every pilot to the editor both ways, the finished clip and the raw clip as HappyWan made it, and let the ear choose the ad's voice chain. Where the raw one is chosen the ad goes on the chain \"raw\": each clip keeps HappyWan's own sound, voice, room and events together, with one gain and no limiter, and nothing is restored, separated or laid under it.",
+   "why": "A chain that scores higher on a meter can still be the worse one to the ear that decides, and every step of it costs time on every clip.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_JACKET_EN",
+     "text": "C20_JACKET_EN S01 pilot, 2026-12-30: sent as the finished clip (voice restored, 7.3; own sound and a bed from the clip) and as the raw clip (5.7). Editor: 'Surova različica iz Wana je zelo dobra, bravo! Nadaljujemo v tej smeri.' The same day he had said that what native Wan makes is the best quality. My reading, not his words: it holds for this ad; whether raw becomes the start of every new ad is asked."
     }
    ]
   }

@@ -1251,6 +1251,10 @@ Rules live in SKILL.md, not here.
 - Since 2026-12-30 a place's bed and its foley come from the clips' own sound (the Demucs no_vocals recipes below); an
   el_sfx.py sound is ordered only when the editor has agreed to ElevenLabs for that item (L701). The el_sfx.py notes
   below hold for those cases and for the beds older ads already have.
+- An ad on the voice chain "raw" (process.md 7; raw_sound.py) lays no bed and no own-sound layer: skip the notes of this
+  section for it until a join between two clips jumps. raw_sound.py gives a clip one gain, read on its loud blocks and held
+  by its highest peak, with no limiter: the first version took the usual loudness reading (-30 LUFS for a clip whose one
+  line stood at -22), gave +14 dB and a limiter pressed 9 dB off the words (C20_JACKET_EN S01, 2026-12-30).
 - `bed_from_clips.py <out.wav> <clip_id or sound file> ...` builds that bed in one step (free, a few seconds): the quarter
   seconds of each clip's no_vocals stem that hold no event and no word, set to one level, shuffled into a loop of 30 s and
   passed through air_bed.py's low-pass, because the steady sound of a HappyWan clip is the place's air and the model's hiss
