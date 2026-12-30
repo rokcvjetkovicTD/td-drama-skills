@@ -1,5 +1,5 @@
 {
- "next_id": 734,
+ "next_id": 735,
  "lessons": [
   {
    "id": 1,
@@ -18963,7 +18963,7 @@
    "stage": "prompts",
    "rule": "A close single inside a multi-shot HappyWan clip is not held by the HEADROOM block alone: when its row puts something of hers just below the frame (the hanger in her hands) or lets her eyes drop, and its background plate has a strong line at mid height (a clothes rail), the head comes back cut by the top of the frame. Make the framing a picture: one Seedream still of her in that setup with the eyes two fifths of the way down, passed as an image with 'the shot opens exactly on' and 'exactly as in' it, the row free of hands and of anything below the frame, 'when she looks down, only her eyes go down'. As a one-shot patch with the first clip's own voice of the line as Audio 1 it kept the framing and the voice; the patch is used with its own sound, because its pause inside the line was a second longer than the first clip's.",
    "why": "The longest shot of a clip, the line that matters most, is lost to a framing fault that no edit repairs, and the whole clip is paid again.",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 1,
    "ads": [
     "C20_DESSERT_EN"
@@ -18974,6 +18974,11 @@
      "date": "2026-12-30",
      "ad": "C20_DESSERT_EN",
      "text": "C20_DESSERT_EN S08s_t1 (24 s, 5 rows): SETUP H 11.2 to 19.6 s, eyes at 11 percent, the forehead out of the frame; SETUP D (close-up, no hand words) at 35 percent in the same clip. Patch S08sp_t1 (10 s, 0.50 USD) with the still refs/S08s_H_start.png (0.051 USD, eyes 38 percent): eyes 34 percent for the whole shot, every word, 161 Hz against 158 Hz; the pause after the first sentence 2.0 s against 0.5 s."
+    },
+    {
+     "date": "2026-12-30",
+     "ad": "",
+     "text": "editor: after je pa top (the editor, 2026-12-30, on the macho after sheet with the goatee)"
     }
    ]
   },
@@ -19126,6 +19131,25 @@
      "date": "2026-12-30",
      "ad": "C20_DRIVEWAY_EN",
      "text": "C20_DRIVEWAY_EN stage 1, 2026-12-30 (Burn and Protein duo): the editor picked 'Samo Burn' over 'Obe vrecki' and 'Brez izdelka do konca'."
+    }
+   ]
+  },
+  {
+   "id": 734,
+   "stage": "qa",
+   "rule": "Before a clip or a sequence goes to the editor, read every person's eyes on enlarged frames of every shot (four or more frames a shot): whom do they look at, and does that person stand where the look goes? A face turned to a partner with the eyes on the lens, a speaker who turns to the camera to say his line, and a close single that looks to the side where nobody stands are faults to name before the editor sees them, whatever the words, the crops and the voice score say. In the prompt an EYELINES line names for every setup whom each person looks at and on which screen side that person is, the row repeats it, and a look away at a hit goes down and back to the same side, never across to the other one. A reverse shot over someone's shoulder needs the turn that makes it possible on screen, in the shot before.",
+   "why": "A clip can pass speech, 1:1, people and float checks and still be unusable: the editor sees the broken looks in the first second, and both clips of the intro are paid again.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DADBOD_EN"
+   ],
+   "created": "2026-12-30",
+   "evidence": [
+    {
+     "date": "2026-12-30",
+     "ad": "C20_DADBOD_EN",
+     "text": "C20_DADBOD_EN S01a_t1 and S01b_t1, 2026-12-30, sent as fine: Mark said his line with his face to the camera, Oliver and Sarah looked into the lens while James's head stood at the right edge, and James's close shot looked screen-right after a row that sent his eyes 'to screen-right over the water', with the couple at screen-left. The editor: 'Uvod je slabo narejen. Obrnjen je proti njemu, ampak v resnici gleda v drugo smer. Pazi na postavitev likov in smer njihovih pogledov.' 126.6 credits."
     }
    ]
   }
