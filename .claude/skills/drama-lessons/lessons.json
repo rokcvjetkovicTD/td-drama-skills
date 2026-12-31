@@ -18850,10 +18850,11 @@
    "stage": "voices",
    "rule": "A voice made from its description alone can come out in the wrong accent for some speakers of an ad and right for others, and the words 'a natural British accent' in the voice line did not turn it. What turned it in one try: the place and the people named as English in FORMAT and CHARACTERS ('set in London', 'an Englishwoman from London'), the accent written out by its sounds in the voice line, 'in her London accent' beside the line in its row, and one word of the line described as it is said there ('mum' with the short vowel of 'cup'; 'car' as a long open 'ah'). Make a speaker's first speaking clip a short one (the line alone, 4 s), and measure it on the voice alone (voice_restore.py --out, then accent_check.py) and on the r in 'your' or 'car' (vowel_check.py) before the scene around it is paid for: the raw clip with its room read one of the two British voices as American.",
    "why": "Two full clips were paid twice and still cannot go into a UK ad; a 4 s clip of the line alone would have shown it for a third of the price.",
-   "status": "candidate",
-   "seen": 4,
+   "status": "confirmed",
+   "seen": 5,
    "ads": [
-    "C20_JACKET_EN"
+    "C20_JACKET_EN",
+    "C20_DESSERT_EN"
    ],
    "created": "2026-12-30",
    "evidence": [
@@ -18881,6 +18882,11 @@
      "date": "2026-12-31",
      "ad": "",
      "text": "C20_DRIVEWAY_EN, second try of the two speakers that read American: 'born and raised in London', 'in his London accent' and other sound notes in place of Surrey changed nothing (us 1.00 on 3.3 s, 0.88 on 1.6 s of the restored voice), while two others with the Surrey wording read England at once: rewording the accent is not a reliable fix, the ear decides, and the next try is the speaker's longer line, not the same line again"
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_DESSERT_EN",
+     "text": "BUPC S49 (C20_DESSERT_EN), 2026-12-31: a man's first voice from its description read American 0.99 to 1.00 on three stretches of the raw street sound, and on the restored voice British 1.00, American 0.90 and neither on the same three; the editor's ear passed it as British. The raw meter alone is no reason to pay for a remake"
     }
    ],
    "history": [
