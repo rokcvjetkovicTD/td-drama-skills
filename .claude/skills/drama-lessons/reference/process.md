@@ -588,6 +588,10 @@ the new place to 1.5 to 2.5 s before its first word, and let the music swell int
   once with -crf 15 -preset slow -x264-params deblock=1,1; an audio-only version copies the video stream. Measure it:
   the step across rows and columns at multiples of 8 against the others, above the subtitles (sources 1.03-1.05;
   tools.md ffmpeg and shell; L528).
+- The clip's own sound first (editor, C20_MUSEUM_DE, L703): speech, room, steps and effects come from the video model, and the prompt names the
+  sounds the scene needs; a made or library sound only where the clip's own is missing or fails its check.
+- The pilot goes to the editor both ways, finished and raw as HappyWan made it (L710). Where the raw one is chosen the ad runs on the chain "raw":
+  one gain, no limiter, nothing restored, separated or laid under a clip.
 
 ## 8. Repairs (R27; tool notes: tools.md)
 - Word repair ladder (R27; editor, 2026-12-16: the start text's order, never ElevenLabs audio over a generated
@@ -649,6 +653,14 @@ the new place to 1.5 to 2.5 s before its first word, and let the music swell int
 - After every clip measure each speaker's loudness (ebur128 on their spans); a speaker more than about 1.5 LU off
   the others is lifted with a voice-only gain (demucs vocals about +3.5 dB, +2.5 dB at 3 kHz, +1.5 dB at 220 Hz,
   remixed with no_vocals); the room stays as it was (L241).
+- A doubtful word in a language the editor does not speak is never put to them as a question of how it sounds (L723): decide it by measurement
+  (vowel_check.py) and two recognisers in three windows, say in plain words what was found, make a free repair without asking, price a paid one.
+- On the "raw" chain a sound rebuilt inside a word (phoneme_fix.py) is heard as a cut, also when the recognisers read it right (L726): offer a new
+  take with a pronunciation note, priced, and play a rebuilt sound only as an excerpt beside the original. One whole vowel swapped for the same
+  speaker's own from the same clip (vowel_swap.py) passed, told to the editor (C20_MUSEUM_DE S12, "Tasse").
+- Sounds nobody in the picture makes (L767): read every wordless stretch of a HappyWan clip for short peaks 6 dB or more over its own room (50 ms
+  steps) and look at the frames under each. Steps in a shot where everybody stands are laid over, free, with short overlapping grains of the same
+  clip's quiet hall; the prompt row of a silent beat names what is heard (only the quiet hall).
 
 ## 9. Test bench: untested techniques become lessons (editor, 8 Dec 2026)
 Every "(untested)" idea in craft.md is tried once as a cheap A/B pair instead of being guessed in a full clip. The
