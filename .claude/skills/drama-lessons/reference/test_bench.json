@@ -225,6 +225,26 @@
    "rule_if_b": "Our orbit wording makes the move: plan it with shot_spec's orbit_left and orbit_right as craft.md section 3 says.",
    "status": "done",
    "result": "B (C20_DANCE_EN: T21_T22_MOVES, 2026-12-30, HappyWan 480p, one silent 4 s clip (42.2 credits): shot_spec's orbit_right, the same sentence in the row; the room travels past at one even speed for the whole shot, 0.22 to 0.34 frame widths a second, 1.06 frame widths in 4 s, a third of the speed of the other editor's 'fast arc around them' (about 1); both faces, the joined hands and the fitted red dress stay whole and the lead's after look is hers at both ends, but the pair's own turn shows her back for 1.7 of the 4 s; steadier from frame to frame than the finished ad's orbits (0.3 px against 2.3 and 3.7))"
+  },
+  {
+   "id": "T23",
+   "name": "dolly_zoom_realisation",
+   "block": "STORYBOARD",
+   "wording_b": "From the first frame to the last the camera glides slowly backward while the lens zooms in at the same rate: <Name> keeps exactly the same size and place in the frame, and the hallway behind her stretches away and grows deeper; smooth and steady, at one even speed for the whole shot.",
+   "measure": "Does her face keep its size (face_height.py at the first and the last frame) while the background changes its scale, smooth and without a warp on the face?",
+   "needs": "a silent MCU of the lead in a deep place with lines (a hallway), right after the strongest hit; the dolly zoom is on the Never list of craft.md section 3, and the editor opened untested moves on 2026-12-31; once per ad at most",
+   "rule_if_b": "Allow one dolly zoom per ad, silent, on the strongest hit.",
+   "status": "open"
+  },
+  {
+   "id": "T24",
+   "name": "foreground_wipe_time_jump",
+   "block": "STORYBOARD",
+   "wording_b": "At the end of the row <a curtain, a cupboard door, a coat> passes close in front of the lens and fills the whole frame; the next row opens with the same thing clearing the frame to screen-right and shows <the next day, her other outfit>.",
+   "measure": "Is the frame filled for 2 to 6 frames, does the next day open with the new outfit and place, and does no frame blend two rooms?",
+   "needs": "two silent rows of a weeks montage in one clip (the editor opened untested moves on 2026-12-31)",
+   "rule_if_b": "A foreground wipe can be the ad's time-jump device (R48) when both rows are made in one clip.",
+   "status": "open"
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "next_id": 772,
+ "next_id": 773,
  "lessons": [
   {
    "id": 1,
@@ -20139,6 +20139,25 @@
    ],
    "history": [
     "Music ordered inside HappyWan clips does not run on across a cut: with one written description and the first clip's own music passed to the second as a reference audio, key and instruments hold, but the second clip starts its music over, at another level, and lets it fade under the words. The ad's music stays one bed laid in the edit."
+   ]
+  },
+  {
+   "id": 772,
+   "stage": "scenes",
+   "rule": "When the editor finds the dramas static, plan the camera at stage 1 as a list of named moments tied to script lines (plan.json camera_plan: the move, what is seen, why there), with one idea for the whole ad that says what camera, focus and lens do to the lead before and after the turn; every other row holds. Untried moves go in as tests with a fallback, not straight into a clip.",
+   "why": "Without a list the locked-off default (R44) wins in every row and the ad comes out static; without one idea the moves are decoration.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_LASTPIECE_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_LASTPIECE_EN",
+     "text": "C20_LASTPIECE_EN stage 1, editor 2026-12-31: the last few dramas are quite static and unattractive; play a little more with camera moves, focus, lenses and emotion at useful moments, without overdoing it, and add something untested if it serves the character and the quality. A trial: whether it is more attractive is judged on this ad."
+    }
    ]
   }
  ]
