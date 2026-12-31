@@ -136,6 +136,18 @@ backlight, crossed lines, wrong gaze, a camera moved because the room is small).
   redraws only what changed (about 2 s a setup); one full run at the end.
 - A whole scene lives in one setups file: a setup of a later moment brings its own "positions" (null = not here), and
   "colors" gives each mannequin the colour of its clothes, so no set piece moves between two staging files.
+- **Realistic scene before a demanding staging (R9; editor 2026-12-31, free).** Demanding = people sit, lie, drive, embrace, hand something over
+  or use furniture, stairs, a car, a bed, a table, three or more people. Boxes with a ball on top cannot show it: the car of C20_JACKET_EN passed on
+  boxes, and the stills then sat both women in front of the front seats, facing backwards, with the front of the car on another side in every shot.
+  1. Setups file: "bodies" (real_people.py: sex, age, height, weight, hair, clothes, pose with the hands and what they hold) and "pieces" (a Python
+     file with the set pieces in real shape and measures; `reference/set_pieces_car.py` is a finished right-hand-drive car).
+  2. Render every setup and one extra view from the opposite side. Check in each: which way the seats and the bodies face, who sits on which side
+     (UK: the driver on the right), hips in the seat, hands on the thing, both looks meet, every camera on the same side of the line between the people,
+     the same thing (wheel, window, door) on the same screen side in every shot. A `WARN body ... out of reach` means the prop or the seat is wrong.
+  3. The editor sees these views before the price of the stills.
+  4. Each still is made from its own view: the view is @image1 ("keep the camera, the seats, both bodies' position, pose and the direction they face"),
+     then the sheets and the photoreal look of the place. The grey view goes to the image model only, never to the video model (R10).
+  5. Lay every still beside its view before the clip's price: a turned seat, body or side is a new still, never a clip.
 - **Moving storyboard (free, before any paid still or clip):** `scripts/previs.py blocking/<Lxx>_previs.json` plays every
   shot at its planned length from its own camera, with the walks, the hand-overs and the recorded lines; its table gives
   the median shot length and WARN lines. `scripts/set_map.py blocking/<Lxx>_setups.json blocking/<Lxx>_previs.json`
