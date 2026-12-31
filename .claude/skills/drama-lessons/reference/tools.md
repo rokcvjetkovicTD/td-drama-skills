@@ -1336,6 +1336,12 @@ Rules live in SKILL.md, not here.
   then lays no room (since 2026-12-30) and the clips' own rooms meet at the cuts. Read the floor of every shot in the cut (the
   20th percentile of its 100 ms levels) and name each step to the editor: C20_JACKET_EN intro 1, nine shots from six clips: seven
   joins within 3 dB, one of +6 dB where a clip without speech (gain by the ad's middle) follows a spoken one.
+- A room step at a cut on the chain "raw", evened free: mix the untreated steady loop of bed_from_clips.py (tmp/<name>_steady.wav) under
+  the quiet clips only, at the level that lifts their floor to that of the clips beside them (power difference of the two floors), and
+  send the cut both ways, raw and evened. C20_JACKET_EN intro 3: two spoken clips had come with a floor 5 to 7 dB lower than the rest;
+  steps of up to 11 dB fell to 3 dB or less. Lifting one of the two alone only moved the step to the next cut.
+- Do not start finish_lines.py while skip_smooth.py is still writing its <raw>_smooth.mp4: the file exists before it is whole ('moov atom
+  not found'); wait for the line "-> raw/..._smooth.mp4".
 - finish_lines.py on a clip whose speech comes from the prompt: the parts of tmp/dlg/<clip>_plan.json carry speaker, start, end
   and text, no "file"; without takes and without Audio 1 it runs since 2026-12-30 (before: 'no Audio 1').
 - A clip without speech in plan.json: "coverage": true and no "line_times" (first and last 0 alone stop preflight.py with
