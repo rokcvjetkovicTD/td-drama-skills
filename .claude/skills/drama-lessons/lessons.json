@@ -19347,7 +19347,7 @@
    "stage": "characters",
    "rule": "Put the after lead's portrait beside the rival's in their party outfits before the after sheet is shown: when the rival still wins, edit the after sheet once ('Change ONE thing only: leaner', flat cheeks, defined jaw, firm neck, narrow waist, with the person's own eyes, nose, mouth and brows named as kept) and measure it again.",
    "why": "A fresh after made from the before face stays close to the before face and reads as a haircut.",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 1,
    "ads": [
     "C20_DRIVEWAY_EN"
@@ -19358,6 +19358,11 @@
      "date": "2026-12-30",
      "ad": "C20_DRIVEWAY_EN",
      "text": "C20_DRIVEWAY_EN 2026-12-30: Oliver after t1 3.8 percent from the before but plain beside Ben; the edit t2 5.0 percent and clearly the better looking man."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "editor: Editor, C20_LASTPIECE_EN 2026-12-31: 'sarahin after mora biti lepši od nje' (the rival, Emma). The after sheet had been shown without the side by side; beside the rival its cheeks, jaw and forehead lost."
     }
    ]
   },
