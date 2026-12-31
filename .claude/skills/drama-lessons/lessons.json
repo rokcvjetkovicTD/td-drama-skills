@@ -1,5 +1,5 @@
 {
- "next_id": 789,
+ "next_id": 792,
  "lessons": [
   {
    "id": 1,
@@ -20271,9 +20271,10 @@
    "rule": "Where the narrator names several ingredients, each one gets a shot of its own at its word: a small story in the ad's own world that shows what the script says it does (L-carnitine: a truck tips food into the fire under the battery; chromium: begging sweets shut in their tin; iodine: a wave of light wakes a town; B vitamins: a grey cloud turns to sun), with the ingredient's name and the script's own word as a short label laid on in the edit. Never one mechanism picture recut several times, and nothing inside a body.",
    "why": "Repeated views of one picture under a list neither hold the eye nor explain anything.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_DADBOD_EN"
+    "C20_DADBOD_EN",
+    "C20_DRIVEWAY_EN"
    ],
    "created": "2026-12-31",
    "evidence": [
@@ -20281,6 +20282,11 @@
      "date": "2026-12-31",
      "ad": "C20_DADBOD_EN",
      "text": "Ending v1 had five cuts of the same truck road over line 65; the editor: 'ponavlja se isti posnetek, medtem ko razlaga o razlicnih snoveh ... ni niti privlacno niti informativno'. Four first-frame stills (0.20 USD) and four clips of 5 to 7 s (1.10 USD), all kept from the first take."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_DRIVEWAY_EN",
+     "text": "2026-12-31, v6 > v7: 'improve the carriers insert'. Same recipe, five stills (0.22 USD) and five first-frame clips (1.45 USD), all kept from the first take; the words 'chromium, iodine, B vitamins' run in 5.6 s, so 0.75 and 0.6 s of pause were laid into the off-screen voice and each picture got 2.2 s or more"
     }
    ]
   },
@@ -20451,6 +20457,59 @@
   },
   {
    "id": 788,
+   "stage": "scenes",
+   "rule": "A mechanism in miniature is told with things everybody knows, as one set in two states: real food instead of glowing balls, a sack with a belt that swells for what is stored round the belly, a fire for what is burned, and the product pouch standing at the start of the road the carriers come from; the second still is an edit of the first, and the cut falls on the sentence that names the product",
+   "why": "abstract lumps and a dimming battery do not say food, storing or where the carriers come from; a viewer without sound sees only trucks",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "C20_DRIVEWAY_EN v6 > v7, 2026-12-31: the editor asked for a better carriers insert; CAR_A (8 s) and CAR_B (9 s) from two stills, the sack swells on 'storing it around your belly', the trucks tip on 'burned instead of stored'"
+    }
+   ]
+  },
+  {
+   "id": 789,
+   "stage": "locations",
+   "rule": "Lay the finished wides of one place side by side before approving any of them and compare what they share: the same wall, oven, floor, doors. In the prompt say what is behind every pane of glass by name (gym room, street), because the model fills an unnamed pane with a street.",
+   "why": "Each wide looks right alone; the mismatch shows only in the cut, when the same wall is a gym in one shot and a street in the next.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LASTPIECE_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_LASTPIECE_EN",
+     "text": "C20_LASTPIECE_EN: reception east wide had a street where the north wide has the gym, the kitchen had two different ovens, the office two floors; all three found only side by side."
+    }
+   ]
+  },
+  {
+   "id": 790,
+   "stage": "edit",
+   "rule": "Before the first complete cut goes to the editor, list every text and object the brief itself puts on screen (a badge, a card, a pouch pair, a link line) beside the film second where it stands; an item without a second is made or named as missing right then, not at the packaging",
+   "why": "word, caption and cut checks compare the film with the script's spoken lines, so a badge that only the brief's stage notes ask for can be missing through every version without one warning",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "C20_DRIVEWAY_EN, 2026-12-31: the '90 days' badge stood in the plan at stage 1 and was missing in v1 to v7; found only while reading the task again for the upload, added in the edit for nothing (3.8 s on the shot of both pouches), but the approved film needed a second yes"
+    }
+   ]
+  },
+  {
+   "id": 791,
    "stage": "voices",
    "rule": "After a voice sample is swapped to cure an accent, measure every new clip by itself, not only the pilot: clips that hold only a few short lines without a spelled r-word can still come out in the old accent although the longer clips with the same sample are clean. Give each short clip at least one respelled word per line, or put its lines into a longer clip of the same speaker.",
    "why": "The pilot pair passed, so the batch looks safe, and the leftover accent is found only after the edit.",
