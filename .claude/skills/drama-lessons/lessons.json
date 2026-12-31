@@ -1,5 +1,5 @@
 {
- "next_id": 766,
+ "next_id": 767,
  "lessons": [
   {
    "id": 1,
@@ -19972,6 +19972,25 @@
      "date": "2026-12-31",
      "ad": "C20_JACKET_EN",
      "text": "Editor: 'prizor v avtu ni realističen, postavitve niso okej, naredi realistične prizore v blenderju vedno pred zahtevnimi postavitvami'; S60 to S64 had both women facing backwards in front of the seats"
+    }
+   ]
+  },
+  {
+   "id": 766,
+   "stage": "locations",
+   "rule": "Place every camera of a car, a small room or a crowded set where a crew could stand, with the thing that shows the front (the steering wheel) whole beside its user and absent elsewhere; blender_set.py landmarks measures it",
+   "why": "A camera inside the dashboard or in the place of the wheel gives a cut or floating wheel, invented bars and a driver without a wheel",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_JACKET_EN",
+     "text": "Editor on the car stills L10_A2 to E2: 'pazi na volan in kader, camera movement, postavitev kamere, so velike napake v slikah že'"
     }
    ]
   }

@@ -22,6 +22,8 @@ from the camera side into the room, z up; the room is centred on 0, 0; all camer
                  reach, drive, lie or touch furniture. In "positions" x, y are then the hips; a sitting body needs "z" = its hips' height above the ground
   "pieces": "blocking/<Lxx>_pieces.py"             a Python file run inside Blender after the furniture: real shapes for the set pieces a box cannot show
                  (a car's inside, a bed, a counter, stairs); it may use bpy, Vector, math, mat, box, rbox, tube, FURN
+  "landmarks": ["steering_wheel"]                  the things that tell the viewer where the front is: the table says for every setup how much of each is in
+                 the frame and on which side; WARN when one is cut to a stump. A setup's "landmarks": {"steering_wheel": "left"} is what it must show
   "light" (as for shot_spec) may add "pos": [x, y, z]; otherwise a source that names a window lights from the first
   window, one that names a lamp from the furniture item named "lamp", else a sun from the given side.
 Per setup, optional: "positions": {"James": {...}, "Claire": null} for a later moment on the same set (this setup only;
@@ -509,6 +511,19 @@ for k, st in setups.items():
             x, y, z = where(cam, eye(n))
             if z > 0 and 0.1 <= x <= 0.9 and 0.0 <= y <= 0.8 and st.get("over") != n:
                 notes.append(f"{n} is also in frame")
+    want = st.get("landmarks", {})
+    for lm in D.get("landmarks", []):
+        ob = bpy.data.objects.get(lm)
+        if not ob: WARN(f"landmark {lm}: no such piece in the set"); continue
+        pts = [ob.matrix_world @ v.co for v in ob.data.vertices][::3]; sh = [where(cam, q) for q in pts]
+        inn = [(q, v) for q, v in zip(pts, sh) if v[2] > 0.05 and 0 <= v[0] <= 1 and 0 <= v[1] <= 1]; free = 0; xs = []
+        for q, v in inn:
+            dd = q - pos; hh = SC.ray_cast(bpy.context.evaluated_depsgraph_get(), pos + dd.normalized() * 0.05, dd.normalized(), distance=max(0.01, dd.length - 0.08))
+            if not hh[0] or hh[4].name == lm: free += 1; xs.append(v[0])
+        a_, b_ = len(inn) / len(pts), free / len(pts); side = "-" if not xs else "left" if sum(xs) / len(xs) < 0.42 else "right" if sum(xs) / len(xs) > 0.58 else "middle"
+        notes.append(f"{lm}: {a_:.0%} in the frame, {b_:.0%} seen, {side}")
+        if 0.02 < a_ < 0.45: WARN(f"SETUP {k}: {lm} is cut to a stump ({a_:.0%} in the frame): show it clearly or keep it out")
+        if lm in want and (want[lm] or "-") != side: WARN(f"SETUP {k}: {lm} lands {side}, the plan says {want[lm] or 'not in the frame'}")
     dist = (aim - pos).length
     say(f"| {k} | {pos.x:.2f}, {pos.y:.2f}, {pos.z:.2f} | {lens} mm, {dist:.1f} m | {'; '.join(faces) or '-'} | {'; '.join(notes) or '-'} |")
     render(cam, f"blocking/{LOC}_view_{k}.png", True)

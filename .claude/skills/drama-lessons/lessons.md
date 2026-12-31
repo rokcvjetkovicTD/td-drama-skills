@@ -140,6 +140,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L765] **Confirmed**: Before every demanding staging (a car, a bed, a table, stairs, an embrace, a hand-over, three or more people) build a realistic Blender scene with real posed bodies and set pieces in real shape, show its views to the editor, and make the stills from those views  
   Why: From words and an empty room the image model turns seats and bodies the wrong way, and every shot puts the front of the place on another side  
   Seen 1x (C20_JACKET_EN); last: Editor: 'prizor v avtu ni realističen, postavitve niso okej, naredi realistične prizore v blenderju vedno pred zahtevnimi postavitvami'; S60 to S64 had both women facing backwards in front of the seats
+- [L766] **Confirmed**: Place every camera of a car, a small room or a crowded set where a crew could stand, with the thing that shows the front (the steering wheel) whole beside its user and absent elsewhere; blender_set.py landmarks measures it  
+  Why: A camera inside the dashboard or in the place of the wheel gives a cut or floating wheel, invented bars and a driver without a wheel  
+  Seen 1x (C20_JACKET_EN); last: Editor on the car stills L10_A2 to E2: 'pazi na volan in kader, camera movement, postavitev kamere, so velike napake v slikah že'
 - [L102] *Candidate*: Close exterior sets on every side with real boundaries (the house wing, hedges, a fence) in the setups file; a 9:16 setup looking into an open, unmodelled side made Seedream invent the place, mirror the house to the wrong side and add a table that is not in the master.  
   Why: Reverse angles see what the master never shows; without geometry the model guesses.  
   Seen 1x (C20_FUENFZIG_DE); last: C20_FUENFZIG_DE L01_B t1 (0.051 USD): house on the left instead of the right, the cake on an invented small round table.
