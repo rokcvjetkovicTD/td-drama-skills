@@ -19160,7 +19160,7 @@
    "rule": "Before a clip or a sequence goes to the editor, read every person's eyes on enlarged frames of every shot (four or more frames a shot): whom do they look at, and does that person stand where the look goes? A face turned to a partner with the eyes on the lens, a speaker who turns to the camera to say his line, and a close single that looks to the side where nobody stands are faults to name before the editor sees them, whatever the words, the crops and the voice score say. In the prompt an EYELINES line names for every setup whom each person looks at and on which screen side that person is, the row repeats it, and a look away at a hit goes down and back to the same side, never across to the other one. A reverse shot over someone's shoulder needs the turn that makes it possible on screen, in the shot before.",
    "why": "A clip can pass speech, 1:1, people and float checks and still be unusable: the editor sees the broken looks in the first second, and both clips of the intro are paid again.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_DADBOD_EN"
    ],
@@ -19175,6 +19175,11 @@
      "date": "2026-12-30",
      "ad": "C20_DADBOD_EN",
      "text": "C20_DADBOD_EN S01a_t2 and S01b_t2, 2026-12-30: with an EYELINES line per setup (whom each person looks at and on which screen side), the look repeated in the row and the turn that makes the reverse shot possible written at the end of the shot before, every look held in 22 enlarged frames on the first retry: the caller speaks to the lead, the couple look at the lead's head at the frame edge, the lead's close shot looks to the couple's side and drops straight down and back. 137.15 credits for both."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_DADBOD_EN",
+     "text": "C20_DADBOD_EN S03b_t1, 2026-12-31: in a two-shot whose listener stands beyond the frame edge the EYELINES line held only while she looked at the man beside her; on the words meant for the listener (10.8 to 11.2 s and from 13.2 s) she faced the lens. Free remedies: the hit line runs on over the listener's face (an L-cut), and the next clip opens on a frame from the middle of the shot where the looks are right (12.6 s), never on the last frame when that one has the fault: S04_t1 opened on it and every look but one half second in the turn held. For such a look write the head, not only the eyes: 'her whole head is turned to screen-right, the camera seeing her face from the side'."
     }
    ]
   },
