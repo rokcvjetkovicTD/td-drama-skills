@@ -1,5 +1,5 @@
 {
- "next_id": 754,
+ "next_id": 755,
  "lessons": [
   {
    "id": 1,
@@ -19623,6 +19623,25 @@
      "date": "2026-12-31",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE: S10 line 41 'Tesse' for 'Tasse' (8 of 8 tight readings, second formant 2100 to 2200 Hz), while the small recogniser wrote 'Tasse' over the whole clip; S09 'Derselbe' for 'Dasselbe'."
+    }
+   ]
+  },
+  {
+   "id": 754,
+   "stage": "script",
+   "rule": "When a line counts more ingredients than the script names and the pouch lists, the picture shows only the ones that are spoken by name; the number stays in the speech and nothing is invented to fill it.",
+   "why": "An invented ingredient on screen is a claim nobody can prove, and waiting for the missing name stops the product scene.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_MUSEUM_DE"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE line 42 'sieben davon': the script names five mushrooms and collagen, the pouch adds Lion's Mane and '& more'. Editor, asked with both options: 'Samo naštete sestavine'."
     }
    ]
   }
