@@ -1,5 +1,5 @@
 {
- "next_id": 778,
+ "next_id": 779,
  "lessons": [
   {
    "id": 1,
@@ -20251,6 +20251,25 @@
      "date": "2026-12-31",
      "ad": "C20_CURTAIN_EN",
      "text": "L01N t1: 'two benches, one on each side' while the far bench was hidden by the table; it came back beside the short end and was removed locally"
+    }
+   ]
+  },
+  {
+   "id": 778,
+   "stage": "scenes",
+   "rule": "Where the narrator names several ingredients, each one gets a shot of its own at its word: a small story in the ad's own world that shows what the script says it does (L-carnitine: a truck tips food into the fire under the battery; chromium: begging sweets shut in their tin; iodine: a wave of light wakes a town; B vitamins: a grey cloud turns to sun), with the ingredient's name and the script's own word as a short label laid on in the edit. Never one mechanism picture recut several times, and nothing inside a body.",
+   "why": "Repeated views of one picture under a list neither hold the eye nor explain anything.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DADBOD_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_DADBOD_EN",
+     "text": "Ending v1 had five cuts of the same truck road over line 65; the editor: 'ponavlja se isti posnetek, medtem ko razlaga o razlicnih snoveh ... ni niti privlacno niti informativno'. Four first-frame stills (0.20 USD) and four clips of 5 to 7 s (1.10 USD), all kept from the first take."
     }
    ]
   }
