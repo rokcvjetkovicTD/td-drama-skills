@@ -19516,7 +19516,7 @@
    "stage": "qa",
    "rule": "On a HappyWan clip over about 20 s measure the lips against the voice in every shot (lip_env.py), the last ones above all: the lead of the lips can grow along the clip. When every shot leads by more than the ad's approved clips, move the clip's own sound earlier by the difference (free, one to two frames), then run the captions again.",
    "why": "A lead of 0.15 s and more starts to read as a dub, and it hides at the end of a long clip whose first line looks right.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_MUSEUM_DE"
@@ -19527,6 +19527,11 @@
      "date": "2026-12-31",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE: S01 to S04 (14 to 23 s) lead by 60 to 110 ms; S05 (24 s) 120 to 150, S06 (42 s) 110 to 150, S08 (31 s) 130 to 170, each growing towards the end. S08's sound moved 70 ms earlier: 60 to 100 ms, like the approved ones."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: a duplicate made by a merge on 2026-12-31: the same lesson stands three ids lower"
     }
    ]
   },
@@ -19535,7 +19540,7 @@
    "stage": "prompts",
    "rule": "In a set of clips made from one prompt template, a rule or a RULES line that names a prop goes only into the clips whose references hold that prop. 'No readable text except the small logo on the cup' in a clip without the cup's picture put a white handled mug with an invented logo on the counter beside our pouch. And name on which side of a counter a seated person is in his own row ('the counter is behind him; the frame ends at his chest'): a close shot whose background plate ends in a counter top can set him behind it.",
    "why": "The faults sit in the product's own shot and in a key line's close shot; each costs a punch-in that crops the picture or a new take.",
-   "status": "candidate",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_DADBOD_EN"
@@ -19546,6 +19551,11 @@
      "date": "2026-12-31",
      "ad": "C20_DADBOD_EN",
      "text": "C20_DADBOD_EN, 2026-12-31: S08a_t1 (the mug blurred on the shelf) and S09a_t1 (at the left edge beside the BURN pouch) had the line without a cup image; S09b and S09f, with the cup attached and 'the only things standing on the counter are the pouch and the one handle-free silver cup', were clean. S07c_t1 set the lead behind the counter, its four sister clips from the same template did not; cropped with a 1.2 punch-in."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: a duplicate made by a merge on 2026-12-31: the same lesson stands three ids lower"
     }
    ]
   },
@@ -19554,7 +19564,7 @@
    "stage": "prompts",
    "rule": "A cupboard that closes on screen is written and referenced as one single door: say which side its hinges are on, that the other side of the opening is a fixed panel, and that every neighbouring door is closed and still from the first frame; pass a start picture that shows exactly that. A plain 'open wall cupboard' comes out as a double one, its second door open edge-on and hard to see, and both doors shut when the person pushes one.",
    "why": "A door that moves by itself reads as a mistake at once, no cut hides it, and the clip is paid for again.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_DESSERT_EN"
@@ -19565,6 +19575,11 @@
      "date": "2026-12-31",
      "ad": "C20_DESSERT_EN",
      "text": "BUPC S49 S13 (week one, 5 s), 2026-12-31: the editor: 'Trenutno se zapreta obe vratci, čeprav zapira samo ena. Zaprejo naj se samo tista, ki jih zapira.' Our own check of the sheet had passed it: look at every moving door frame by frame."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: a duplicate made by a merge on 2026-12-31: the same lesson stands three ids lower"
     }
    ]
   },
