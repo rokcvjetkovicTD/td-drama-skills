@@ -1655,6 +1655,10 @@ The order that worked for a 9 minute film of 228 shots (C20_GIFTTAG_EN, 2026-12-
     mix and gives the rest to the music, so the three layers add up to the mix exactly.
     Voices and effects that went through one gain and one limiter do not add up by themselves (C20_NEIGHBOUR_EN: 11 dB under the film): run that limiter again on their sum, read its gain curve (output
     divided by input, at the limiter's own delay: one sample there) and lay it on both layers: -119 dB. Measure the sum before the hand-in, after every late change of a voice.
+  - An ad whose edit copies carry burned captions (C20_OMA_DE, video 21, 2026-12-31): the clean picture for the recipe is made in five minutes
+    from the same builder with raw/<clip>_clean.mp4 as its source and the caption filter off, joined by the edit list's frames and
+    graded with the final's own filter; clean picture plus the joined .ass against the final: 47 dB in the middle, no frame under 36.
+    The voices layer is the mix's base times its last gain, the music is the mix minus that. An edit file over 200 MB: encode it again (crf 16).
   - Drive shows Command Center's own file name (UK_Final_video_I1_...); the film waits in the app for the editor's approval, tell
     them so in the closing message.
   - A corrected film after a rejection goes the whole way again (video 19, 2026-12-30): it gets a new number, and the shot list,
