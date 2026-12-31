@@ -1,5 +1,5 @@
 {
- "next_id": 790,
+ "next_id": 791,
  "lessons": [
   {
    "id": 1,
@@ -20474,6 +20474,25 @@
   },
   {
    "id": 789,
+   "stage": "locations",
+   "rule": "Lay the finished wides of one place side by side before approving any of them and compare what they share: the same wall, oven, floor, doors. In the prompt say what is behind every pane of glass by name (gym room, street), because the model fills an unnamed pane with a street.",
+   "why": "Each wide looks right alone; the mismatch shows only in the cut, when the same wall is a gym in one shot and a street in the next.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LASTPIECE_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_LASTPIECE_EN",
+     "text": "C20_LASTPIECE_EN: reception east wide had a street where the north wide has the gym, the kitchen had two different ovens, the office two floors; all three found only side by side."
+    }
+   ]
+  },
+  {
+   "id": 790,
    "stage": "edit",
    "rule": "Before the first complete cut goes to the editor, list every text and object the brief itself puts on screen (a badge, a card, a pouch pair, a link line) beside the film second where it stands; an item without a second is made or named as missing right then, not at the packaging",
    "why": "word, caption and cut checks compare the film with the script's spoken lines, so a badge that only the brief's stage notes ask for can be missing through every version without one warning",

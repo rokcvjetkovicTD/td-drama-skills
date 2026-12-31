@@ -206,6 +206,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L777] *Candidate*: In a place prompt never count furniture that the blockout hides behind another piece: write only what the camera sees, and name the hidden piece as standing out of sight behind it.  
   Why: Seedream puts the piece it cannot find in the picture somewhere else, and every clip then has a bench or chair on the wrong side  
   Seen 1x (C20_CURTAIN_EN); last: L01N t1: 'two benches, one on each side' while the far bench was hidden by the table; it came back beside the short end and was removed locally
+- [L789] *Candidate*: Lay the finished wides of one place side by side before approving any of them and compare what they share: the same wall, oven, floor, doors. In the prompt say what is behind every pane of glass by name (gym room, street), because the model fills an unnamed pane with a street.  
+  Why: Each wide looks right alone; the mismatch shows only in the cut, when the same wall is a gym in one shot and a street in the next.  
+  Seen 1x (C20_LASTPIECE_EN); last: C20_LASTPIECE_EN: reception east wide had a street where the north wide has the gym, the kitchen had two different ovens, the office two floors; all three found only side by side.
 
 ## Voices
 - [L556] **Confirmed**: A library preview's pitch does not carry into the eleven_v3 takes: judge the pitch gap between characters who share scenes from each voice's first takes, not from the previews. Before the full set is recorded, record the first line of every newly cast voice, measure it with take_pitch.py and compare the characters who share a scene; a pair closer than about 15 percent goes back to the editor with both takes to hear.  
@@ -734,7 +737,7 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L781] *Candidate*: Before a stretch round a line is muted in the cleaned voice, look at the raw clip there: a laugh or a chuckle the picture shows is laid back from the clip's own raw sound (light noise cut, limited, edges faded, about 10 dB under the words), and it is measured in the finished mix  
   Why: the cleaner makes a hiss of a quiet laugh and the mute then takes the laugh away; two people who laugh without a sound look dead  
   Seen 1x (-); last: C20_DRIVEWAY_EN, 2026-12-31: the chuckles in S23_t2 (19.3 s, -36 dB raw) and S25 were muted as 'invented'; the editor asked for the clip's laugh back when the two look at each other; after laying it back the speech recogniser wrote 'laughter' at that place
-- [L789] *Candidate*: Before the first complete cut goes to the editor, list every text and object the brief itself puts on screen (a badge, a card, a pouch pair, a link line) beside the film second where it stands; an item without a second is made or named as missing right then, not at the packaging  
+- [L790] *Candidate*: Before the first complete cut goes to the editor, list every text and object the brief itself puts on screen (a badge, a card, a pouch pair, a link line) beside the film second where it stands; an item without a second is made or named as missing right then, not at the packaging  
   Why: word, caption and cut checks compare the film with the script's spoken lines, so a badge that only the brief's stage notes ask for can be missing through every version without one warning  
   Seen 1x (-); last: C20_DRIVEWAY_EN, 2026-12-31: the '90 days' badge stood in the plan at stage 1 and was missing in v1 to v7; found only while reading the task again for the upload, added in the edit for nothing (3.8 s on the shot of both pouches), but the approved film needed a second yes
 
