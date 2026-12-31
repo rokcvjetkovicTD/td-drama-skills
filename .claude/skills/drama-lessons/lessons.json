@@ -1,5 +1,5 @@
 {
- "next_id": 765,
+ "next_id": 766,
  "lessons": [
   {
    "id": 1,
@@ -19953,6 +19953,25 @@
      "date": "2026-12-31",
      "ad": "C20_CURTAIN_EN",
      "text": "C20_CURTAIN_EN, 2026-12-31: the UK version named the Korean mother and daughter Emma and Sarah; the editor answered 'Daj korejski imeni' (Soon-ja and Mina proposed)."
+    }
+   ]
+  },
+  {
+   "id": 765,
+   "stage": "characters",
+   "rule": "For an after sheet pass as identity only the FRONT face crop of the before sheet; a heavy three-quarter view beside it is likely copied into the after's three-quarter portraits. Look at all fifteen portraits and replace heavy ones with good ones of the same sheet.",
+   "why": "The heavy before face in some portraits gives a face that changes from clip to clip.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_CURTAIN_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CURTAIN_EN",
+     "text": "Helen_after t1: identity picture was front plus three-quarter side by side (L709); about half of the 15 portraits came back with the heavy face, front portraits and all full-body views were right (same_face 2.0 to 2.5 percent). Repaired free with copies. Front-only not yet compared on an after."
     }
    ]
   }

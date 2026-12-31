@@ -129,6 +129,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L737] *Candidate*: Put the after lead's portrait beside the rival's in their party outfits before the after sheet is shown: when the rival still wins, edit the after sheet once ('Change ONE thing only: leaner', flat cheeks, defined jaw, firm neck, narrow waist, with the person's own eyes, nose, mouth and brows named as kept) and measure it again.  
   Why: A fresh after made from the before face stays close to the before face and reads as a haircut.  
   Seen 1x (C20_DRIVEWAY_EN); last: C20_DRIVEWAY_EN 2026-12-30: Oliver after t1 3.8 percent from the before but plain beside Ben; the edit t2 5.0 percent and clearly the better looking man.
+- [L765] *Candidate*: For an after sheet pass as identity only the FRONT face crop of the before sheet; a heavy three-quarter view beside it is likely copied into the after's three-quarter portraits. Look at all fifteen portraits and replace heavy ones with good ones of the same sheet.  
+  Why: The heavy before face in some portraits gives a face that changes from clip to clip.  
+  Seen 1x (C20_CURTAIN_EN); last: Helen_after t1: identity picture was front plus three-quarter side by side (L709); about half of the 15 portraits came back with the heavy face, front portraits and all full-body views were right (same_face 2.0 to 2.5 percent). Repaired free with copies. Front-only not yet compared on an after.
 
 ## Locations
 - [L724] **Confirmed**: A barrier, rail or counter that stands between the people of a scene is left out when the story does not need it: the people stand in open floor, facing each other at speaking distance. Ask at the blocking plan, before the masters, whether an object between the people stays.  
