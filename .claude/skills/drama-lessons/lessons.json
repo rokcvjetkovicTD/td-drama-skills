@@ -1,5 +1,5 @@
 {
- "next_id": 747,
+ "next_id": 748,
  "lessons": [
   {
    "id": 1,
@@ -18785,7 +18785,7 @@
    "rule": "When the editor names single voices as unclear, poor or of the wrong sex after the voices are polished, audit each named speaker apart before any more processing: the pitch and the per-line score of their lines in the film, in the model's raw voice and in the guide take (voice_audit.py, voice_score.py line by line). A fault that is already in the raw voice or the take is a performance to make again or a voice to recast, said to the editor with its price, not a chain to tune.",
    "why": "Whole-clip scores hide a weak speaker beside a strong one, and every further filter costs a weak voice quality: the cast voice sets the ceiling of what the video model re-performs.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_OMA_DE"
    ],
@@ -18795,6 +18795,11 @@
      "date": "2026-12-30",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE rough cut v4, 2026-12-30: four voices named in one review. The friend's takes lie at 148 Hz (lines at 124 to 129 Hz in the film, raw 129): she 'sounds male'. The husband's lines score 7.38 restored, 7.35 polished, 7.25 with the compressor (the women 7.61), the trainer's 7.17, 7.08, 6.95, his raw voice 6.75; a tone of their own moved them by under 0.15. The shout scores P808 2.9 raw, 2.7 as take, 2.4 to 2.7 processed"
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE 2026-12-31: the seamstress, named three times: tone and level changes on her finished voice never satisfied, the clip made again natively and restored went from PQ 7.24 to 8.07 and the editor approved the cut ('v11 OK'). The same with one doubled word: the free repair was heard, the sentence made again was right"
     }
    ]
   },
@@ -19421,7 +19426,7 @@
    "rule": "A patch of one row of a long clip gets a frame of that very row as its place reference, 'one continuous take', and about 1 s more than the row needs before the first word: HappyWan opens it wider and moves in on the person for the first 0.9 s. Cut in from the frame where the size has settled, still before the first word.",
    "why": "The patch then sits between the old cuts with the same size, place and light, and no second take of the whole clip is paid.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_MUSEUM_DE"
    ],
@@ -19431,11 +19436,35 @@
      "date": "2026-12-31",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE S06 (42 s, 'beidem' spoken as 'beinem'): S06a of 8 s for 0.40 USD instead of 2.10; frames 0 to 21 moved in, the line began at 1.4 s against 0.9 written; speech level 0.5 dB under the row it replaced. The note 'two clear syllables, bei-dem, with a clear hard d in the middle where the tongue closes, never an n' gave the word at once."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE S09 (26 s): 'Dasselbe' spoken 'Derselbe' twice in one row (7 of 8 readings) although the word was named in DIALOGUE; a patch of that row alone (S09a, 7 s) is written the same way"
     }
    ]
   },
   {
    "id": 746,
+   "stage": "qa",
+   "rule": "On a HappyWan clip over about 20 s measure the lips against the voice in every shot (lip_env.py), the last ones above all: the lead of the lips can grow along the clip. When every shot leads by more than the ad's approved clips, move the clip's own sound earlier by the difference (free, one to two frames), then run the captions again.",
+   "why": "A lead of 0.15 s and more starts to read as a dub, and it hides at the end of a long clip whose first line looks right.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_MUSEUM_DE"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE: S01 to S04 (14 to 23 s) lead by 60 to 110 ms; S05 (24 s) 120 to 150, S06 (42 s) 110 to 150, S08 (31 s) 130 to 170, each growing towards the end. S08's sound moved 70 ms earlier: 60 to 100 ms, like the approved ones."
+    }
+   ]
+  },
+  {
+   "id": 747,
    "stage": "prompts",
    "rule": "In a set of clips made from one prompt template, a rule or a RULES line that names a prop goes only into the clips whose references hold that prop. 'No readable text except the small logo on the cup' in a clip without the cup's picture put a white handled mug with an invented logo on the counter beside our pouch. And name on which side of a counter a seated person is in his own row ('the counter is behind him; the frame ends at his chest'): a close shot whose background plate ends in a counter top can set him behind it.",
    "why": "The faults sit in the product's own shot and in a key line's close shot; each costs a punch-in that crops the picture or a new take.",

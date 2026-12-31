@@ -565,6 +565,12 @@ Rules live in SKILL.md, not here.
   the new one in, so a sound muted only in the clip and the new layer comes back with its sign turned. Measure on the finished
   film, never on the layer. An insert in an edit copy that reaches the clip's last frame is given one
   frame more than the arithmetic says, and the join is looked at frame by frame: one frame of the old picture stayed twice.
+- caps_voice.py's list on a long film (C20_OMA_DE final, 90 places): keep those at -16 dB or louder that no caption row covers in the
+  edit list, and let a recogniser hear each with a second around it: 28 were left, two of them words (a caption 0.6 s late on a name, one
+  gone 0.4 s before 'zwei Punkt null'), the rest laughs and breaths. A caption moved up over a product is not seen by the tool.
+- A film graded with its captions in it (the edit copies carry them): one lut1d per place, chosen by frame with enable='between(n,a,b)' in
+  a -filter_script file, whites rolled off to 240, so a caption stays white. 3 min for 11.5 min of film; the sound stream-copied from the
+  approved mix (md5 equal).
 - Taking a picture insert out of a cut (C20_OMA_DE, the editor took back an insert he had chosen at stage 1): an insert baked into an
   edit copy is picture only, so the copy is built again without it and the film's sound is laid back unchanged (check: the new
   dialogue stem equals the old one sample for sample, the edit list and the starts are the same; then the old sound and the mix with
@@ -853,6 +859,9 @@ Rules live in SKILL.md, not here.
   explaining, the person's own close-up in natural light, a real prop insert [L508, replaces L385]
 
 ## Edit lists and joins: assemble_sync.py, roughcut.py, scene_check.py seq, join_match.py, patch_film.py
+- `WARN lips` of finish_wan.sh stands at the END of its line ("... shut in time 33% -> WARN lips"): a grep for `^WARN` misses it, and two
+  clips went to the editor without a word about it (C20_MUSEUM_DE S05, S06, 2026-12-31). Grep `WARN` without the anchor. Then measure
+  with lip_env.py per shot (no word times in it; lip_closures.py leaned on words that ended 0.1 to 0.3 s after the voice).
 - One shot of a raw clip made again (a patch clip of that row alone) is laid in before the clip is finished, frame for frame, with
   the clip's own sound kept: the cut frames from `ffmpeg -i raw.mp4 -vf "select='gt(scene,0.12)',showinfo" -f null -` (time x 24),
   then trim=start_frame/end_frame on both files and concat, the patch's frames taken from its middle (never from frame 0), the
