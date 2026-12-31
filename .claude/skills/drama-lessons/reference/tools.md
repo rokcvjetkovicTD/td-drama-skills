@@ -1343,6 +1343,12 @@ Rules live in SKILL.md, not here.
   then lays no room (since 2026-12-30) and the clips' own rooms meet at the cuts. Read the floor of every shot in the cut (the
   20th percentile of its 100 ms levels) and name each step to the editor: C20_JACKET_EN intro 1, nine shots from six clips: seven
   joins within 3 dB, one of +6 dB where a clip without speech (gain by the ad's middle) follows a spoken one.
+- A room step at a cut on the chain "raw", evened free: mix the untreated steady loop of bed_from_clips.py (tmp/<name>_steady.wav) under
+  the quiet clips only, at the level that lifts their floor to that of the clips beside them (power difference of the two floors), and
+  send the cut both ways, raw and evened. C20_JACKET_EN intro 3: two spoken clips had come with a floor 5 to 7 dB lower than the rest;
+  steps of up to 11 dB fell to 3 dB or less. Lifting one of the two alone only moved the step to the next cut.
+- Do not start finish_lines.py while skip_smooth.py is still writing its <raw>_smooth.mp4: the file exists before it is whole ('moov atom
+  not found'); wait for the line "-> raw/..._smooth.mp4".
 - finish_lines.py on a clip whose speech comes from the prompt: the parts of tmp/dlg/<clip>_plan.json carry speaker, start, end
   and text, no "file"; without takes and without Audio 1 it runs since 2026-12-30 (before: 'no Audio 1').
 - A clip without speech in plan.json: "coverage": true and no "line_times" (first and last 0 alone stop preflight.py with
@@ -1515,6 +1521,11 @@ Rules live in SKILL.md, not here.
   the first Sarah in its voice-over (8:20 to the end) and the first James in one phone line (6:44) up to version 21, until the editor asked where the voice-over came from (2026-12-30). Both had been cut
   again days after the recast out of takes/<scene>_iso.mp3. On the ad as it stood that morning the script names these two and no other, on the repaired one none. Run it right after a recast, after every
   re-cut or restore of a line, and before the final; 'unclear' is a line whose end we made ourselves, or one HappyWan spoke (then its guide counts).
+- cc_comfy.py runs a batch one job after the other (30 s of HappyWan took 802 s, the next one waited). Clips that do not need each other's
+  result go out side by side: one batch file per clip, one `run` per batch in the same command, started 12 s apart, then `wait`; five clips
+  (75 s) were all back in one wait and every row of costs.csv was right (C20_DESSERT_EN, 2026-12-31). One yes still covers exactly the listed jobs.
+- shot_spec.py, a setup with "arrangement": "depth": the first name in "frames" is written as the one nearer the camera, whatever "positions" say.
+  L04 SETUP A read 'Sarah nearer the camera' with James 2 m closer: put the nearer person first and read the SETUP line against the plan.
 - accent_check.py on a voice HappyWan made from words alone (no guide take, no sample; C20_DESSERT_EN, 2026-12-30): one woman read england 1.00 on
   every line, the other wavered sentence by sentence (england 0.97, us 1.00, australia 0.86; a 10 s test of one line: england 0.82 on its first
   sentence, us 0.99 on its second, 'african' 0.98 on the whole). vowel_check.py on the same stretches read British throughout: F3 at 2450 to 2790 Hz
