@@ -19449,10 +19449,11 @@
    "stage": "qa",
    "rule": "On a HappyWan clip over about 20 s measure the lips against the voice in every shot (lip_env.py), the last ones above all: the lead of the lips can grow along the clip. When every shot leads by more than the ad's approved clips, move the clip's own sound earlier by the difference (free, one to two frames), then run the captions again.",
    "why": "A lead of 0.15 s and more starts to read as a dub, and it hides at the end of a long clip whose first line looks right.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_MUSEUM_DE"
+    "C20_MUSEUM_DE",
+    "C20_DADBOD_EN"
    ],
    "created": "2026-12-31",
    "evidence": [
@@ -19460,6 +19461,11 @@
      "date": "2026-12-31",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE: S01 to S04 (14 to 23 s) lead by 60 to 110 ms; S05 (24 s) 120 to 150, S06 (42 s) 110 to 150, S08 (31 s) 130 to 170, each growing towards the end. S08's sound moved 70 ms earlier: 60 to 100 ms, like the approved ones."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_DADBOD_EN",
+     "text": "C20_DADBOD_EN 2026-12-31: S07c_t1's counter in front of the lead could not be cropped away (1.2 kept the captions on the mouth, 1.35 still did); S07c_t2 with 'He sits in front of the counter: the counter and the shelf are behind his back, the bottom of the frame is filled by the chest of his shirt ... down to the shirt pocket' gave the right size and clean captions; a thin strip of counter stayed at the very bottom, cropped at 1.08."
     }
    ]
   },
