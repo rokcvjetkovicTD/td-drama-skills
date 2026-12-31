@@ -1,5 +1,5 @@
 {
- "next_id": 764,
+ "next_id": 765,
  "lessons": [
   {
    "id": 1,
@@ -19928,6 +19928,25 @@
      "date": "2026-12-31",
      "ad": "C20_DESSERT_EN",
      "text": "video 24: uploaded after 'Potrdi, pripravi oddajo' without the question, while the accent meter read several lines American; the first reading had dropped its WARN lines through a grep. The editor then let it stand and waits for the feedback."
+    }
+   ]
+  },
+  {
+   "id": 764,
+   "stage": "script",
+   "rule": "When Command Center fills the script's name placeholders with names of the market for characters whose nationality the story states, ask the editor once at stage 1 and propose two names of that nationality that are easy to say in the market language; only the names change, and the upload's check text says so.",
+   "why": "A Korean mother called Emma breaks the story in the very lines that say she is Korean, and a name changed after the clips are made costs every speaking shot that says it.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_CURTAIN_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CURTAIN_EN",
+     "text": "C20_CURTAIN_EN, 2026-12-31: the UK version named the Korean mother and daughter Emma and Sarah; the editor answered 'Daj korejski imeni' (Soon-ja and Mina proposed)."
     }
    ]
   }
