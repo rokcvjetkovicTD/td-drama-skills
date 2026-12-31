@@ -18924,10 +18924,11 @@
    "rule": "A voice made from its description alone can come out in the wrong accent for some speakers of an ad and right for others, and the words 'a natural British accent' in the voice line did not turn it. What turned it in one try: the place and the people named as English in FORMAT and CHARACTERS ('set in London', 'an Englishwoman from London'), the accent written out by its sounds in the voice line, 'in her London accent' beside the line in its row, and one word of the line described as it is said there ('mum' with the short vowel of 'cup'; 'car' as a long open 'ah'). Make a speaker's first speaking clip a short one (the line alone, 4 s), and measure it on the voice alone (voice_restore.py --out, then accent_check.py) and on the r in 'your' or 'car' (vowel_check.py) before the scene around it is paid for: the raw clip with its room read one of the two British voices as American.",
    "why": "Two full clips were paid twice and still cannot go into a UK ad; a 4 s clip of the line alone would have shown it for a third of the price.",
    "status": "retired",
-   "seen": 5,
+   "seen": 6,
    "ads": [
     "C20_JACKET_EN",
-    "C20_DESSERT_EN"
+    "C20_DESSERT_EN",
+    "C20_DADBOD_EN"
    ],
    "created": "2026-12-30",
    "evidence": [
@@ -18965,6 +18966,11 @@
      "date": "2026-12-31",
      "ad": "",
      "text": "retired: merged into craft.md section 5"
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_DADBOD_EN",
+     "text": "C20_DADBOD_EN, 2026-12-31: Thomas S08d and James S07b read American 1.00 although FORMAT and CHARACTERS already said Englishman from London; made again without their American voice samples, with 'in his London accent' beside the line and five or six words of the line spelled as they sound there, both British 1.00 on the voice alone in one try (1.30 USD), F3 of 'burned' from 1800-2090 to 2570-2980 Hz, 'shirts' from 1870-2350 to 2510-2610"
     }
    ],
    "history": [
