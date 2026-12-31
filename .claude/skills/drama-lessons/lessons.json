@@ -1,5 +1,5 @@
 {
- "next_id": 758,
+ "next_id": 759,
  "lessons": [
   {
    "id": 1,
@@ -19743,6 +19743,25 @@
      "date": "2026-12-31",
      "ad": "BUPC_C-DAD_DAD-BOD_ST1",
      "text": "Driveway ad S21a: line at 2.1-3.5 s to the front, turn at 5.0 s; the editor asked for the surprised turn at the words."
+    }
+   ]
+  },
+  {
+   "id": 758,
+   "stage": "characters",
+   "rule": "When an overweight before sheet comes back with a pregnant-looking stomach dome, do not pay for a second word-only edit: straighten the front outline of the dress in the side views with a local warp and flatten the round shading in the front views, free, then use that sheet as the reference.",
+   "why": "Seedream kept the dome through two paid edits that described a soft, low stomach; the outline is a small local shape on a plain grey background, so moving it is a local fix (R13) and costs nothing.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_CHAIR_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CHAIR_EN",
+     "text": "C20_CHAIR_EN, Sarah before t1, t2 (stomach described), t3 (tie belt added): all three still read as pregnant in profile; the local warp of 14 to 15 px at 2560 px width gave an overweight outline."
     }
    ]
   }
