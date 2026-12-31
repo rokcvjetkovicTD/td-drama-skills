@@ -252,7 +252,10 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
   Seen 1x (C20_JACKET_EN); last: note: C20_JACKET_EN S30 t1 and t2, 2026-12-31: James's line of 4.2 s read American 1.00 twice, the second time with a 3.4 s sample cut from one British line (0.88); yet 'there' at the end of a phrase holds F3 at 2300 to 2540 Hz, no r, as in his approved 'car'. The meter and the formant disagree on this voice; the editor is asked by ear.
 - [L760] *Candidate*: A voice sample that worked in one clip does not guarantee the accent in the next: measure the accent of every new clip of a character on its voice alone before the edit, also when the sample itself reads British.  
   Why: The same sample gave a British clip and two American ones, so a check of the first clip only lets a wrong accent through.  
-  Seen 1x (C20_JACKET_EN); last: S52 British 1.00, S53 and S54 American 1.00 with the same Charlotte sample (3.5 s, from S50); r-words of S53 F3 1730 to 1950 Hz; speaker likeness 0.89 to 0.92
+  Seen 2x (C20_JACKET_EN); last: x
+- [L761] *Candidate*: When a clip comes back American although its British sample was attached, repeat it with a longer sample from a clip that read British (6 to 7 s instead of 3.5 s) and name the line's r-words in the prompt: the r after a vowel stays silent, each ends on a plain long vowel.  
+  Why: The accent instruction alone was not enough; the longer sample and the named words together removed the American r in one redo, which of the two did it is not separated.  
+  Seen 1x (C20_JACKET_EN); last: S53 and S54: t1 American 1.00, t2 American 0.00 in all four stretches (British 0.15, 1.00, 0.00, 1.00); F3 of work, short, stores, more, harder from 1727-2187 to 2343-2840 Hz
 
 ## Dialogue takes
 - [L61] *Candidate*: In 'spoken' (never in 'text'), write hard words the way they are said and stress the key word: 'Kordyzeps', 'Reischi', 'Pilz-Kaffee' (hyphen, after a pause when it follows the brand), and capitals for a word that carries the meaning ('Du starrst SIE ... an'). Check the result with an isolated transcription of a tight window around the word; a wide window lets the recogniser drift ('eines' for 'deines').  
