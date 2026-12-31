@@ -144,6 +144,11 @@ backlight, crossed lines, wrong gaze, a camera moved because the room is small).
   2. Render every setup and one extra view from the opposite side. Check in each: which way the seats and the bodies face, who sits on which side
      (UK: the driver on the right), hips in the seat, hands on the thing, both looks meet, every camera on the same side of the line between the people,
      the same thing (wheel, window, door) on the same screen side in every shot. A `WARN body ... out of reach` means the prop or the seat is wrong.
+     Name the thing that tells where the front is in "landmarks" (a car: the steering wheel): the table prints how much of it is in every frame and on
+     which side. It is whole where its user is on screen (a driver has the wheel and a hand on it) and absent elsewhere, never a stump. Every camera
+     stands where a crew could put it, never inside the dashboard, the windscreen or the wheel: from there the image model invents bars and floating
+     parts. In a car the cameras stand between the front seats, near the back seat: the dashboard, the wheel and the windscreen are then in the picture.
+     No belt, cup or bag may come and go between the shots: write what is worn and held once for the whole place.
   3. The editor sees these views before the price of the stills.
   4. Each still is made from its own view: the view is @image1 ("keep the camera, the seats, both bodies' position, pose and the direction they face"),
      then the sheets and the photoreal look of the place. The grey view goes to the image model only, never to the video model (R10).

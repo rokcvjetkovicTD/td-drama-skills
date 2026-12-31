@@ -1,5 +1,5 @@
 {
- "next_id": 770,
+ "next_id": 771,
  "lessons": [
   {
    "id": 1,
@@ -20092,6 +20092,25 @@
      "date": "2026-12-31",
      "ad": "C20_DADBOD_EN",
      "text": "S05b line 17: the editor asked whether two people saying the same sentence was in the script, then 'poudari posmehovanje ker je trenutno prevec genericno'; S05d with the acts written out reads with the sound off at the first try (0.50 USD)."
+    }
+   ]
+  },
+  {
+   "id": 770,
+   "stage": "locations",
+   "rule": "Place every camera of a car, a small room or a crowded set where a crew could stand, with the thing that shows the front (the steering wheel) whole beside its user and absent elsewhere; blender_set.py landmarks measures it",
+   "why": "A camera inside the dashboard or in the place of the wheel gives a cut or floating wheel, invented bars and a driver without a wheel",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_JACKET_EN",
+     "text": "Editor on the car stills L10_A2 to E2: 'pazi na volan in kader, camera movement, postavitev kamere, so velike napake v slikah že'"
     }
    ]
   }

@@ -7,10 +7,10 @@ for n, sx in (("driver", -0.36), ("passenger", 0.36)):
     rbox(f"seat_{n}_cushion", (sx, -0.13, 0.40), (0.36, 0.52, 0.15), FAB2, (-8, 0, 0), .05)
     for e in (-1, 1): rbox(f"seat_{n}_side{e}", (sx + e * 0.215, -0.12, 0.425), (0.10, 0.52, 0.17), FAB, (-8, 0, 0), .045)
     # the back leans 22 degrees; it starts behind the hips
-    rbox(f"seat_{n}_back", (sx, 0.265, 0.80), (0.36, 0.12, 0.64), FAB2, (-22, 0, 0), .05, .92)
-    for e in (-1, 1): rbox(f"seat_{n}_wing{e}", (sx + e * 0.205, 0.225, 0.76), (0.10, 0.17, 0.52), FAB, (-22, 0, e * 6), .045, .9)
-    for e in (-1, 1): tube(f"seat_{n}_post{e}", [(sx + e * .06, 0.37, 1.08), (sx + e * .06, 0.395, 1.17)], .006, (.5, .5, .5))
-    rbox(f"seat_{n}_headrest", (sx, 0.405, 1.225), (0.27, 0.09, 0.18), FAB, (-14, 0, 0), .045)
+    rbox(f"seat_{n}_back", (sx, 0.305, 0.79), (0.36, 0.10, 0.62), FAB2, (-22, 0, 0), .05, .92)
+    for e in (-1, 1): rbox(f"seat_{n}_wing{e}", (sx + e * 0.205, 0.285, 0.74), (0.09, 0.12, 0.50), FAB, (-22, 0, e * 6), .045, .8)
+    for e in (-1, 1): tube(f"seat_{n}_post{e}", [(sx + e * .06, 0.40, 1.07), (sx + e * .06, 0.42, 1.17)], .006, (.5, .5, .5))
+    rbox(f"seat_{n}_headrest", (sx, 0.43, 1.215), (0.24, 0.085, 0.16), FAB, (-14, 0, 0), .045)
     e = -1 if sx < 0 else 1   # the seat belt hangs from the middle pillar to the buckle side
     tube(f"belt_{n}", [(e * 0.665, 0.30, 1.20), (e * 0.67, 0.27, 0.75), (e * 0.66, 0.25, 0.42)], .012, BLK)
 # back seat
@@ -74,3 +74,7 @@ for x, y in ((-6, 15), (7, 16)):
     for k in range(9): a = k * 2.4; tube(f"twig{x}{k}", [(x, y, 2 + k * .27), (x + math.cos(a) * 1.1, y + math.sin(a) * 1.1, 3 + k * .3)], .025, (.25, .2, .16))
 for x in (-1.35, 1.35, 4.05, -4.05): rbox(f"bay{x}", (x, 0, .006), (.10, 4.8, .012), (.85, .85, .85), r=.003)
 rbox("ground", (0, 10, .002), (60, 60, .006), (.22, .22, .23), r=.001)
+# in front of the car (seen from the back seat): the row opposite, the supermarket, a lamp post, trees
+for i, (x, c) in enumerate(((-5.6, (.20, .28, .42)), (-2.7, (.80, .80, .82)), (.2, (.45, .10, .10)), (3.1, (.30, .32, .34)), (6.0, (.85, .85, .86)))): parked(f"car_f{i}", x, -11.5, c, 180)
+rbox("shop_f", (2, -32, 3), (60, 8, 6), (.66, .52, .40), r=.05); rbox("shop_f_glass", (-2, -27.9, 1.7), (18, .2, 3), (.35, .45, .5), r=.02); rbox("shop_f_band", (-2, -27.8, 4.2), (20, .3, 1.0), (.85, .85, .84), r=.02)
+rbox("ground_f", (0, -20, .002), (70, 40, .006), (.22, .22, .23), r=.001); tube("lamp_f", [(-6.5, -15, 0), (-6.5, -15, 6)], .07, (.5, .5, .52))
