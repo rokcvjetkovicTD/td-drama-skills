@@ -523,6 +523,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L782] *Candidate*: A hand that touches a bag with upright handles gets its exact place in the row: flat on the outside of the end nearest the person, a hand's width from the handles, the handles standing free with only air in their loop. 'On top of the handbag' sends the arm through the handles.  
   Why: The hand passes through the loop of the handles and the viewer sees the fault at once.  
   Seen 1x (C20_CHAIR_EN); last: I2p shot T: 'strokes the top of the handbag', the hand went through both handles; the editor: 'emina roka gre kar skozi ročaj torbice, popravi'. I2h with the outside wording: clean in every frame, first take.
+- [L783] *Candidate*: A shot whose point is where an object stands (a handbag on a chair, a cup on a sill) gets its own start still first: the object and the whole surface under it inside the frame, the furniture turned as in the wide of the same scene, checked by eye before the clip is ordered.  
+  Why: Written only in words, the seat came out dark, cropped and turned another way, and the editor read the handbag as standing on nothing.  
+  Seen 1x (C20_CHAIR_EN); last: I2h from the place crop and words: 'sedaj pa ni na stolu...' (he meant the handbag). I2k from a still made out of the scene's own wide (0.059 USD): handbag on its seat, hand outside the handles, first take.
 
 ## Checking clips (speech, picture, 4:5)
 - [L401] **Confirmed**: A reviewer can send a finished drama back for its voices alone, although every clip passed our checks. Before a final goes out run voice_even.py on the voices layer of the whole cut: 8 to 12 kHz against 0.5 to 1 kHz at -19 dB or lower in the middle and no line over -14 dB; even it out, let the editor hear the same places before and after, and when the voice still does not please, propose Auphonic on the voices layer (R45).  

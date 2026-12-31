@@ -1,5 +1,5 @@
 {
- "next_id": 783,
+ "next_id": 784,
  "lessons": [
   {
    "id": 1,
@@ -20345,6 +20345,25 @@
      "date": "2026-12-31",
      "ad": "C20_CHAIR_EN",
      "text": "I2p shot T: 'strokes the top of the handbag', the hand went through both handles; the editor: 'emina roka gre kar skozi ročaj torbice, popravi'. I2h with the outside wording: clean in every frame, first take."
+    }
+   ]
+  },
+  {
+   "id": 783,
+   "stage": "prompts",
+   "rule": "A shot whose point is where an object stands (a handbag on a chair, a cup on a sill) gets its own start still first: the object and the whole surface under it inside the frame, the furniture turned as in the wide of the same scene, checked by eye before the clip is ordered.",
+   "why": "Written only in words, the seat came out dark, cropped and turned another way, and the editor read the handbag as standing on nothing.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_CHAIR_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CHAIR_EN",
+     "text": "I2h from the place crop and words: 'sedaj pa ni na stolu...' (he meant the handbag). I2k from a still made out of the scene's own wide (0.059 USD): handbag on its seat, hand outside the handles, first take."
     }
    ]
   }
