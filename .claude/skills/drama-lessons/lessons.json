@@ -1,5 +1,5 @@
 {
- "next_id": 742,
+ "next_id": 743,
  "lessons": [
   {
    "id": 1,
@@ -19308,6 +19308,25 @@
      "date": "2026-12-30",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE S02_t1: KEY PROP named the lit case and its frozen figure 'in every shot' and RULES 'the only other figure is the wax figure inside the case'; the wordless group row came back with a second glass case and a white statue holding the roller behind the class (2.6 s). With the out-of-frame wording the patch S02a and S03 showed the empty hall behind them, two of two."
+    }
+   ]
+  },
+  {
+   "id": 742,
+   "stage": "prompts",
+   "rule": "In a clip that carries a product's reference image, every small blank plate in it (a name badge, a plaque, a label) is a place where the product's script lands. Give the product its own clip or shot from its paid still, away from people with a badge; where they must share a clip, take the badge out of the wardrobe line and out of the frame, and zoom on every plate after the take.",
+   "why": "Our name on a badge breaks the rule that it stands only on our products, and makes the guide of the story an employee of the brand.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_MUSEUM_DE"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE S04_t1: the silver cup's image was attached for one wide shot of 4 s; the guide's 'small blank brass name badge' read 'Tasty Dose' in both her singles, although three clips without that image kept it blank. Taken off free, on the luma plane alone, so no colour moved."
     }
    ]
   }
