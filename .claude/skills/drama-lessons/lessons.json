@@ -19146,9 +19146,10 @@
    "rule": "When a pack sells two products together and the story's characters name only one of them, ask once at stage 1 which pouch stands in the scenes: the named one alone, both, or none before the narrator. The editor chose the named one alone from the naming line on, with the second pouch first shown at the narrator's word for the pair.",
    "why": "The task's pouch rule asks for both pouches wherever ours is shown, so a scene about one product would show another that nobody mentions.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_DRIVEWAY_EN"
+    "C20_DRIVEWAY_EN",
+    "C20_DADBOD_EN"
    ],
    "created": "2026-12-30",
    "evidence": [
@@ -19156,6 +19157,11 @@
      "date": "2026-12-30",
      "ad": "C20_DRIVEWAY_EN",
      "text": "C20_DRIVEWAY_EN stage 1, 2026-12-30 (Burn and Protein duo): the editor picked 'Samo Burn' over 'Obe vrecki' and 'Brez izdelka do konca'."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_DADBOD_EN",
+     "text": "C20_DADBOD_EN 2026-12-31 (Burn and Protein duo): at stage 1 only 'both pouches' and 'no product in the bar' were offered and the editor picked both; asked again before the product clips with the named one alone as a choice, the editor picked it: 'Naredi, samo Burn'."
     }
    ]
   },
