@@ -170,6 +170,7 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/lesson.py` | Lessons store for drama ads. Source: ../lessons.json; readable copy: ../lessons.md (rewritten on every change). |
 | `scripts/line_edges.py` | Line files cut inside a sound: the first 20 ms or the last 50 ms of sound in a takes/lines file is nearly as loud |
 | `scripts/lip_closures.py` | Lip-sync proof on the closed sounds: at every m, b and p the lips must be shut. For short lines (under about 4 s), where |
+| `scripts/lip_env.py` | How far the lips run ahead of the voice, shot by shot: the mouth's opening against the voice's level, moved from -0.4 to +0.4 s. |
 | `scripts/lip_offset.py` | Lip-sync check of one clip (C20_GIFTTAG_EN, editor 2026-12-17 "lipsync ni usklajen"): r of 0.5 or more on clips the editor approved, 0.3 or less means look at mouth_sheet.py. Mouth-to-voice offset of one clip: mouth opening of the largest face (inner lips over face height, 24 fps) against |
 | `scripts/lips_to_voice.py` | A spoken shot is generated again, but the voice in the film is approved and stays: lay the new picture under the old voice (free). |
 | `scripts/local_voice.py` | The local voice chain of an ad made without ElevenLabs (L610, L626): the clip's own voice, cleaned on this machine, free. |
@@ -251,8 +252,11 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/voice_studio.py` | Studio-grade check of voice samples before a voice is shortlisted (R14; editor 2026-12-16: 'studio grade, no squeal'). |
 | `scripts/voice_swap.py` | Another voice chain on clips that are finished already: what changes, then the new voice into the clip, its picture untouched. |
 | `scripts/voice_swap_mix.py` | Another treatment of the clips' voices laid into a mix that is already finished: the same words at the same place, the music, the |
+| `scripts/voice_to.py` | A stretch of a voice given another speaker's timbre, its words, timing and melody kept: for a sentence HappyWan spoke in the wrong person's voice (free, seconds; no take, no |
 | `scripts/voice_tone.py` | voice_tone.py: is a voice muffled beside the others? HappyWan keeps the tone of the guide take (Audio 1) within 1 to 3 dB up to 6 kHz and is darker still |
-| `scripts/vowel_check.py` | The vowel of one word in numbers: the way to judge the accent of a line that is too short for accent_check.py (under 1.2 s). |
+| `scripts/voice_who.py` | Does every line of the film, and every half of a long line, sound like its own speaker? HappyWan swaps two voices inside one clip now and then, for one sentence, and words, pitch, |
+| `scripts/vowel_check.py` | Which vowel was really spoken? The first two formants of a doubtful word, beside words of the same speaker whose vowel is certain. |
+| `scripts/vowel_swap.py` | Swap one wrong vowel for the same speaker's right one, free: her own vowel from another word of the same sentence, given the old vowel's pitch line and level. |
 | `scripts/wan_body.py` | HappyWan body from a clip's Seedance-style body (editor, 2026-12-14: video only on HappyWan, L281). |
 | `scripts/wordpatch_at.py` | Word swap at given times: the same method as drama-ad's wordpatch.py (Seedance background under the patch, length |
 | `scripts/archive/` | old versions, never read during an ad |
