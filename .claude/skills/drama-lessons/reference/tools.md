@@ -172,6 +172,10 @@ Rules live in SKILL.md, not here.
   pictures as first and last frame make a change of state in one held shot (a battery that empties or fills, 8 s, sound on, 84.4 credits,
   the second picture an edit of the first): the change is smooth, but things that must become fewer fade out in place in the middle
   (trucks, 5.1 to 6.4 s); cut that stretch out, or show the end state in a closer crop.
+- A first-frame body refused with invalid_input and `upstream_detail: unsupported public request fields: ['audio', 'prompt', 'ratio', ...]` is right
+  as it is: part of the provider's servers did not take that form for a while (C20_DADBOD_EN S16a to S16d, 2026-12-31: 10 refusals in seven
+  minutes, none billed, with and without negative_prompt; each clip went through at the first to sixth send). Read the reason with a GET on
+  `<address>/v2/models/<model>/requests/<id>`, then send the same job again one at a time with a minute between, six times at most.
 - A first frame alone (no last_frame) makes a whole silent shot from a still (C20_DUBAI_DE I1Wt, 2026-12-29): media [{"type": "first_frame",
   "url": "@file:<the still at 480x854, PNG, full path>"}], parameters 480P, 9:16, duration 5, audio false, a prompt of about 1,200 characters
   (who she is, what she does and when, what stays as in the first frame) and a negative prompt; cc_comfy.py sends it, 52.75 credits (0.25 USD),
