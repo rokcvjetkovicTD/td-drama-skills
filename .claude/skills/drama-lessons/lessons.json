@@ -1,5 +1,5 @@
 {
- "next_id": 756,
+ "next_id": 757,
  "lessons": [
   {
    "id": 1,
@@ -19673,6 +19673,25 @@
   },
   {
    "id": 755,
+   "stage": "prompts",
+   "rule": "People who sit at one table are placed in the prompt by their seats, never by depth: 'side by side on the same side of the table, at the same distance from the camera, their forearms on the same table edge', the table edge running through the frame, and nobody behind them. Order such a shot from a start picture that shows the seats. A row that puts neighbours 'a step behind' or 'further back' of the lead brings them behind her chair.",
+   "why": "The depth words that preflight asks for in rows with several people (L108) made a family stand behind the woman who eats, although all of them sit at the table in every other shot; the editor rejected the ad's last shot.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DESSERT_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_DESSERT_EN",
+     "text": "K7 row 3 'Anne a step behind her, Tom further back'; editor on RoughCut_v1: the people are simply behind her, it makes no sense, they all sit at the table"
+    }
+   ]
+  },
+  {
+   "id": 756,
    "stage": "prompts",
    "rule": "Write a Latin or foreign ingredient name inside the quote as German spells its sound (Kordizeps, not Cordyceps); a sound hint in DIALOGUE alone is not enough. The subtitle keeps the script's spelling.",
    "why": "HappyWan read the c as a k, so the product's ingredient was said wrong",
