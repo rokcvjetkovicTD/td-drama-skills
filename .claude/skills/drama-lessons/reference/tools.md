@@ -37,6 +37,14 @@ Rules live in SKILL.md, not here.
   1,742), ranked against each character's pooled lines. A top match at 0.86 to 0.87 with several entries of one actress beside it is a
   likely source; a flat top at 0.80 to 0.81 says only 'nearest'. The surest source stays the first maker's voices.json.
 
+- `voice_who.py <voices layer> <phrases.json>` ranks every line and half line of a cut against the pooled voices of all speakers: on the film a reviewer sent back
+  (C20_OMA_DE, two women, 2026-12-31) it named both swapped sentences (0.70 against 0.90) and nothing else but labels cut_layers.py had given the wrong
+  speaker (a line that opens on the listener's name). `voice_to.py` gives such a sentence its own speaker's timbre back, free, performance and lips kept.
+  A sentence of about a second can stay between the two voices after that (0.77 against 0.77): genuine stretches of 1.3 s read 0.07 to 0.19 nearer to their own
+  speaker in this ad, so measure those first and hold the repair to them. What got there: the same voice_to.py on the speaker's own ElevenLabs take of the line (the
+  guide HappyWan followed: 0.92 s against 0.94 s), stretched word by word onto the clip's words (Praat, pitch-synchronous; plain atempo cost naturalness,
+  P808 3.2 against 3.8). Then let large-v3 read the last word: 'ihm' came out as 'ihnen' in three of the versions.
+
 ## Takes: take_align.py, take_squeak.py, take_pitch.py
 - One take per line (O7) with the team script unchanged: `el_dialogue.py N<nnn> <n> <n>` (take id N001 for line 1),
   four at a time with xargs -P 4 and no retry; 79 takes took 67 s. Then one take_squeak.py run per speaker with that
@@ -872,6 +880,9 @@ Rules live in SKILL.md, not here.
 - `vowel_check.py <clip> t0-t1:label ...` decides a word two recognisers hear differently, before a patch is priced: it reads the vowel's
   formants beside sure words of the same speaker. C20_MUSEUM_DE: S10 "Tesse" for "Tasse" was real (second formant 2100 to 2200 Hz, a front
   vowel; patched), S13 "ihn lieben" heard as "im Leben" in 5 of 6 tight windows was a false alarm (314/2692 Hz, the same as her "sieben").
+- `vowel_swap.py` repairs one wrong vowel for free with the speaker's own right one (needs `pip install praat-parselmouth`). C20_MUSEUM_DE S12:
+  "Tosse" for "Tasse" stayed wrong in a paid patch with the vowel named in the prompt; the a of "hat" from the same sentence, with the old
+  pitch line, read as "Tasse" in 7 of 8 windows, no join in the spectrogram. A vowel from another clip was read wrong in 3 of 8.
 - `WARN float` with a jitter of 2 px and more in a shot where a hand is raised to the top edge: the box above the head follows the hand,
   not the wall (C20_MUSEUM_DE S09: 36.8 px read, 1.0 px on the wall beside the hand). Before locking it, run steady_shots.py on a box
   of wall only ("t0-t1:bX0,Y0,X1,Y1"); "moved up to 1 px" means the camera is still and the raw clip stays.
@@ -1543,7 +1554,7 @@ Rules live in SKILL.md, not here.
 - Key: chroma_cqt of the harmonic part per 5 s against the Krumhansl profiles; one key over a whole act means one cue.
   Harmony changes: cosine distance of the chroma 2 s before and after each moment.
 
-## Before a final goes out: voice_source.py, accent_check.py, vowel_check.py, voice_even.py, room_gaps.py
+## Before a final goes out: voice_source.py, accent_check.py, accent_vowel.py, voice_even.py, room_gaps.py
 - `scripts/voice_source.py` (half a minute, free; for an ad made with ElevenLabs takes in which a speaker was recast) names the recording behind every line file, every guide and every phone line, and with
   `--also Sarah=<voices layer>@<from>-<to>` behind the voice-over. Both series of takes say the same words, so transcript, captions, levels and PQ pass with a dropped voice too: C20_NEIGHBOUR_EN carried
   the first Sarah in its voice-over (8:20 to the end) and the first James in one phone line (6:44) up to version 21, until the editor asked where the voice-over came from (2026-12-30). Both had been cut
@@ -1556,10 +1567,10 @@ Rules live in SKILL.md, not here.
   L04 SETUP A read 'Sarah nearer the camera' with James 2 m closer: put the nearer person first and read the SETUP line against the plan.
 - accent_check.py on a voice HappyWan made from words alone (no guide take, no sample; C20_DESSERT_EN, 2026-12-30): one woman read england 1.00 on
   every line, the other wavered sentence by sentence (england 0.97, us 1.00, australia 0.86; a 10 s test of one line: england 0.82 on its first
-  sentence, us 0.99 on its second, 'african' 0.98 on the whole). vowel_check.py on the same stretches read British throughout: F3 at 2450 to 2790 Hz
+  sentence, us 0.99 on its second, 'african' 0.98 on the whole). accent_vowel.py on the same stretches read British throughout: F3 at 2450 to 2790 Hz
   in 'your', 'burned' and 'stored' (no r before a consonant), 'After' with F1/F2 near 850/1200 (the long open ah). So a WARN on such a voice is not
   yet 'sounds American': print the meter's three highest classes (its 16 are us, england, australia, indian, canada, bermuda, scotland, african,
-  ireland, newzealand, wales, malaysia, philippines, singapore, hongkong, southatlantic), read the r-words and one a-word with vowel_check.py, and
+  ireland, newzealand, wales, malaysia, philippines, singapore, hongkong, southatlantic), read the r-words and one a-word with accent_vowel.py, and
   give the editor both findings and the clip to hear. A voice whose classes wander is at least less plainly British than one that reads england 1.00.
 - `scripts/accent_check.py <file>[@from-to,...]` (English only, 1 to 8 s a stretch, a whole film in 6 minutes in the background, 1.26 GB on the first run) reads the American and the British share of a
   voice. HappyWan copies the accent of Audio 1; a British voice sample beside it does not correct it: C20_GIFTTAG_EN's 'And?', 'Because they sell out fast ...' and
@@ -1567,7 +1578,7 @@ Rules live in SKILL.md, not here.
   The take had been checked for words, pitch and squeaks, never for its accent. Under 1.2 s one reading is chance (6 of 22 British pieces of 0.8 s read American): believe it only when
   take, raw clip and finished voice agree. By eye on a wide-band spectrogram: the vowel of 'fast' has its two lowest bands near 800 and 1400 Hz in a southern British mouth, near 1000 to 1200 and
   1750 to 2100 Hz in an American one.
-- A line too short for that meter ('And?', 'How many?'): `scripts/vowel_check.py "<label>=<file>@<from>-<to>" ...` prints F1/F2 through its vowel, beside the same word from a
+- A line too short for that meter ('And?', 'How many?'): `scripts/accent_vowel.py "<label>=<file>@<from>-<to>" ...` prints F1/F2 through its vowel, beside the same word from a
   long British line of the same speaker. The American 'And?' started at 540/2740 Hz (like 'ee') and slid down, the British ones stood at 1120/1730 from the first moment; the
   meter had called all of them American. 'How' and 'fast' differ less: a hint. The editor gets a file that plays every line old, then new.
   It prints F3 too, the surest mark in a line with a word on -r ('there', 'her', 'years', 'under'): an American r pulls F3 under 2000 Hz (a woman about 2200), a British mouth leaves it at 2400

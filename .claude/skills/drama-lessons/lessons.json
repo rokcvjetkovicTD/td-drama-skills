@@ -1,5 +1,5 @@
 {
- "next_id": 757,
+ "next_id": 764,
  "lessons": [
   {
    "id": 1,
@@ -17366,10 +17366,11 @@
    "rule": "After every voice restoration, hold the finished voice against the clip's raw sound over time, not only its words: a stretch where the finished voice is loud and the raw sound is quiet is sound the restoration invented (voice_restore.py prints INVENTED), and it is silenced with --mute before anyone hears the clip. The longer a clip's silent face after a short line, the more likely it is.",
    "why": "The restoration model is generative: it brings a coded voice back to studio quality, and it can also turn the room of a silent stretch into hiss or whisper at the level of the words; the speech check hears no word in it and the quality meter counts it as speech, so nothing flags it.",
    "status": "confirmed",
-   "seen": 3,
+   "seen": 4,
    "ads": [
     "C20_DUBAI_DE",
-    "C20_OMA_DE"
+    "C20_OMA_DE",
+    "BUPC_C-DAD_DAD-BOD_ST1"
    ],
    "created": "2026-12-28",
    "evidence": [
@@ -17387,6 +17388,11 @@
      "date": "2026-12-29",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE I1Sz 2026-12-29: invented sound also BEFORE a line that starts late. The restored voice stood at 1 dB of its loudest words from 0.41 to 1.38 s, while she looks up and tips her glass with closed lips and the raw sound holds only room (-37 to -43 dB, the line begins at 2.34 s). Muted 0.00 to 1.48 s; voice 7.7 after it. intercut.py had named the same place as WARN word cut ('a sound that began at 0.05')."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "BUPC_C-DAD_DAD-BOD_ST1",
+     "text": "Driveway ad: a mumble before 'Hold on' (S21a), a loud sound after 'jumper' (S25, -5 dB) and three small ones; heard by a recogniser as words in the cut, silenced before the film went out."
     }
    ]
   },
@@ -18341,12 +18347,13 @@
    "rule": "A task's house text for hooks (td_task 'hooks': a camera that keeps moving, quick zooms on the face) does not replace the steady frame of the start text and R44 in a drama. Ask it once at stage 1 with the reference opening's measured pace beside the question (shots, median length, how many are locked off) and recommend steady intros: short shots, people moving, one move at the strongest hit.",
    "why": "The house text is written for the editors' voice-over videos; followed literally it puts a push or a zoom into every intro shot, which the start text's lessons took out of earlier dramas, and an unasked choice is paid for in three intros.",
    "status": "retired",
-   "seen": 4,
+   "seen": 5,
    "ads": [
     "C20_JACKET_EN",
     "C20_MUSEUM_DE",
     "C20_DESSERT_EN",
-    "C20_DRIVEWAY_EN"
+    "C20_DRIVEWAY_EN",
+    "C20_CHAIR_EN"
    ],
    "created": "2026-12-30",
    "evidence": [
@@ -18369,6 +18376,11 @@
      "date": "2026-12-30",
      "ad": "C20_DRIVEWAY_EN",
      "text": "C20_DRIVEWAY_EN stage 1, 2026-12-30: asked with the original's measured shots (3.7, 2.5 and 7.4 s, still frames) beside the task's moving-camera rule, the editor picked 'Original, hitrejsi': the original's shot order, a steady camera, shorter shots, one slow push."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CHAIR_EN",
+     "text": "asked at stage 1 with the reference opening's pace (14 shots in 37 s, median 2.5 s, mostly locked off) and steady recommended; the editor chose the moving camera of the task's hooks text for all three intros"
     },
     {
      "date": "2026-12-31",
@@ -19232,9 +19244,10 @@
    "rule": "Before a clip or a sequence goes to the editor, read every person's eyes on enlarged frames of every shot (four or more frames a shot): whom do they look at, and does that person stand where the look goes? A face turned to a partner with the eyes on the lens, a speaker who turns to the camera to say his line, and a close single that looks to the side where nobody stands are faults to name before the editor sees them, whatever the words, the crops and the voice score say. In the prompt an EYELINES line names for every setup whom each person looks at and on which screen side that person is, the row repeats it, and a look away at a hit goes down and back to the same side, never across to the other one. A reverse shot over someone's shoulder needs the turn that makes it possible on screen, in the shot before.",
    "why": "A clip can pass speech, 1:1, people and float checks and still be unusable: the editor sees the broken looks in the first second, and both clips of the intro are paid again.",
    "status": "confirmed",
-   "seen": 3,
+   "seen": 4,
    "ads": [
-    "C20_DADBOD_EN"
+    "C20_DADBOD_EN",
+    "BUPC_C-DAD_DAD-BOD_ST1"
    ],
    "created": "2026-12-30",
    "evidence": [
@@ -19252,6 +19265,11 @@
      "date": "2026-12-31",
      "ad": "C20_DADBOD_EN",
      "text": "C20_DADBOD_EN S03b_t1, 2026-12-31: in a two-shot whose listener stands beyond the frame edge the EYELINES line held only while she looked at the man beside her; on the words meant for the listener (10.8 to 11.2 s and from 13.2 s) she faced the lens. Free remedies: the hit line runs on over the listener's face (an L-cut), and the next clip opens on a frame from the middle of the shot where the looks are right (12.6 s), never on the last frame when that one has the fault: S04_t1 opened on it and every look but one half second in the turn held. For such a look write the head, not only the eyes: 'her whole head is turned to screen-right, the camera seeing her face from the side'."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "BUPC_C-DAD_DAD-BOD_ST1",
+     "text": "S21a of the driveway ad went to the editor in rough cut 3 with Ben saying 'Hold on. What?' past Oliver, who stood behind his shoulder; he turned only 1.5 s after the words. Speech, 1:1 and people checks had all passed; the editor saw it at once and the clip is paid again (0.35 USD)."
     }
    ]
   },
@@ -19669,7 +19687,7 @@
    "rule": "Name the short a of a German word in DIALOGUE when it carries the line ('Tasse has an open, bright, short a, exactly the a of das, and rhymes with Kasse'), and read every key noun of a finished clip in tight windows: HappyWan drifts it towards an e.",
    "why": "A native hears 'Tesse' or 'der' at once, and a full-length transcript often corrects it silently.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_MUSEUM_DE"
    ],
@@ -19679,6 +19697,11 @@
      "date": "2026-12-31",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE: S10 line 41 'Tesse' for 'Tasse' (8 of 8 tight readings, second formant 2100 to 2200 Hz), while the small recogniser wrote 'Tasse' over the whole clip; S09 'Derselbe' for 'Dasselbe'."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_MUSEUM_DE",
+     "text": "S12 and S12a: Tasse in mid-sentence came out as Tosse twice although the a was named; repaired free with vowel_swap.py, so try that before a paid patch"
     }
    ]
   },
@@ -19688,9 +19711,10 @@
    "rule": "When a line counts more ingredients than the script names and the pouch lists, the picture shows only the ones that are spoken by name; the number stays in the speech and nothing is invented to fill it.",
    "why": "An invented ingredient on screen is a claim nobody can prove, and waiting for the missing name stops the product scene.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_MUSEUM_DE"
+    "C20_MUSEUM_DE",
+    "C20_CHAIR_EN"
    ],
    "created": "2026-12-31",
    "evidence": [
@@ -19698,6 +19722,11 @@
      "date": "2026-12-31",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE line 42 'sieben davon': the script names five mushrooms and collagen, the pouch adds Lion's Mane and '& more'. Editor, asked with both options: 'Samo naštete sestavine'."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CHAIR_EN",
+     "text": "asked at stage 1: the script and the brief count seven mushrooms, the pouch lists five; the editor chose only the five on the pouch"
     }
    ]
   },
@@ -19727,6 +19756,159 @@
   },
   {
    "id": 756,
+   "stage": "prompts",
+   "rule": "Write a Latin or foreign ingredient name inside the quote as German spells its sound (Kordizeps, not Cordyceps); a sound hint in DIALOGUE alone is not enough. The subtitle keeps the script's spelling.",
+   "why": "HappyWan read the c as a k, so the product's ingredient was said wrong",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_MUSEUM_DE"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_MUSEUM_DE",
+     "text": "S12 t1: Cordyceps with the hint KOR-dü-tseps came out as Cordykeps; S12a with Kordizeps in the quote had a clear ts"
+    }
+   ]
+  },
+  {
+   "id": 757,
+   "stage": "prompts",
+   "rule": "When a character recognises or is stunned by someone and speaks to them, write the turn as its own timed step that is finished before the first word (glance, smile drops, head, shoulders and body come round, then the line face to face), and stand the two side by side at the same distance; do not put the speaker in front of the person he talks to.",
+   "why": "With the partner behind his shoulder and only 'sees him and stops' in the row, the model lets him say the line to the room and turn afterwards, and the reaction is lost when the cut comes.",
+   "status": "candidate",
+   "seen": 2,
+   "ads": [
+    "BUPC_C-DAD_DAD-BOD_ST1"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "BUPC_C-DAD_DAD-BOD_ST1",
+     "text": "Driveway ad S21a: line at 2.1-3.5 s to the front, turn at 5.0 s; the editor asked for the surprised turn at the words."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "BUPC_C-DAD_DAD-BOD_ST1",
+     "text": "Retake S21a_t2 written this way (glance, smile drops, whole body turns, then the line face to face, side by side) came out right the first time; the editor approved the cut with it."
+    }
+   ]
+  },
+  {
+   "id": 758,
+   "stage": "dialogue",
+   "rule": "A voice-over spoken inside a scene clip is safe only where the narrator's face is away from the camera, small or busy breathing: with her face readable and quiet HappyWan lip-synced the narration, although the prompt called it a voice-over and closed every lip. For such a shot leave the narration out of the clip and lay it from a clip where it worked, or plan two seconds of closed lips in each shot and move the sentence there in the edit.",
+   "why": "The narrator seems to talk to herself on screen, and the shot's own beat (here pushing the bread away) falls on the moving lips and is lost.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_JACKET_EN",
+     "text": "C20_JACKET_EN, 2026-12-30 and 31: S02 (her back to the camera) and S40 (running towards the camera, breathing) passed; S41 (at the table and at the mirror, 10 s) spoke both sentences with her lips. Repaired free: the sentences moved 2 to 3 s onto closed lips, the bread as a crop of 240x427."
+    }
+   ]
+  },
+  {
+   "id": 759,
+   "stage": "qa",
+   "rule": "Before a final goes out, check that every line is heard in its own speaker's voice (voice_who.py on the voices layer), above all in clips with two women or two men: HappyWan can swap the two voices for one sentence inside a clip whose words, lips and captions are all right. The sentence is given back its speaker's timbre with voice_to.py, free, before a new generation is thought of.",
+   "why": "No other check hears it: the recogniser reads the same words, the quality score is high and the pitch of two people of one age is alike; a reviewer hears it at once inside one shot.",
+   "status": "candidate",
+   "seen": 2,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE video 21, 2026-12-31, rejected: 'The two women's voices switch during the kitchen conversation' at 4:56-4:58 and 5:02-5:04 (S23). Measured: 0.72 to the own speaker against 0.90 to the other, already in the raw clip; after the repair 0.86 and 0.92, PQ 7.8 and 7.6, timing the same"
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_OMA_DE",
+     "text": "The editor asked for the third place of the same ad too, which voice_who.py had named and I had only reported (S18, 4:08.6): one short sentence, 0.78 to Maria against 0.89 to Claudia. The clip's own sound converted stayed between the two; Maria's own take of the line converted and laid on the lips read 0.85 against 0.77, inside the range of her genuine stretches"
+    }
+   ]
+  },
+  {
+   "id": 760,
+   "stage": "voices",
+   "rule": "A voice sample that worked in one clip does not guarantee the accent in the next: measure the accent of every new clip of a character on its voice alone before the edit, also when the sample itself reads British.",
+   "why": "The same sample gave a British clip and two American ones, so a check of the first clip only lets a wrong accent through.",
+   "status": "candidate",
+   "seen": 2,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_JACKET_EN",
+     "text": "S52 British 1.00, S53 and S54 American 1.00 with the same Charlotte sample (3.5 s, from S50); r-words of S53 F3 1730 to 1950 Hz; speaker likeness 0.89 to 0.92"
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "x"
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_JACKET_EN",
+     "text": "note: The sighting with the text 'x' was a mistyped command, not evidence: this lesson has been seen once, in C20_JACKET_EN, so do not count it as two."
+    }
+   ]
+  },
+  {
+   "id": 761,
+   "stage": "characters",
+   "rule": "When an overweight before sheet comes back with a pregnant-looking stomach dome, do not pay for a second word-only edit: straighten the front outline of the dress in the side views with a local warp and flatten the round shading in the front views, free, then use that sheet as the reference.",
+   "why": "Seedream kept the dome through two paid edits that described a soft, low stomach; the outline is a small local shape on a plain grey background, so moving it is a local fix (R13) and costs nothing.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_CHAIR_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CHAIR_EN",
+     "text": "C20_CHAIR_EN, Sarah before t1, t2 (stomach described), t3 (tie belt added): all three still read as pregnant in profile; the local warp of 14 to 15 px at 2560 px width gave an overweight outline."
+    }
+   ]
+  },
+  {
+   "id": 762,
+   "stage": "voices",
+   "rule": "When a clip comes back American although its British sample was attached, repeat it with a longer sample from a clip that read British (6 to 7 s instead of 3.5 s) and name the line's r-words in the prompt: the r after a vowel stays silent, each ends on a plain long vowel.",
+   "why": "The accent instruction alone was not enough; the longer sample and the named words together removed the American r in one redo, which of the two did it is not separated.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_JACKET_EN",
+     "text": "S53 and S54: t1 American 1.00, t2 American 0.00 in all four stretches (British 0.15, 1.00, 0.00, 1.00); F3 of work, short, stores, more, harder from 1727-2187 to 2343-2840 Hz"
+    }
+   ]
+  },
+  {
+   "id": 763,
    "stage": "edit",
    "rule": "'Approved, prepare the delivery' is a yes to the cut and to preparing, not to sending: run accent_check.py over the whole finished voice layer and print its WARN lines in full, show the editor every open finding with its times, ask to send, and upload only after that answer.",
    "why": "An upload is visible to the reviewer at once, so an open finding reaches them before the editor could decide on it; a filter over a check's output hides exactly the lines that matter",
