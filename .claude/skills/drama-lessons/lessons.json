@@ -1,5 +1,5 @@
 {
- "next_id": 788,
+ "next_id": 789,
  "lessons": [
   {
    "id": 1,
@@ -20446,6 +20446,25 @@
      "date": "2026-12-31",
      "ad": "C20_DADBOD_EN",
      "text": "C20_DADBOD_EN: the samples of Thomas, James, Sarah, Emma and Mark read American 0.92 to 1.00 and were never measured; 25 speaking clips carried it (341 s, about 17 USD), found by accent_check.py on the finished cut; the editor: 'Popravi naglas'"
+    }
+   ]
+  },
+  {
+   "id": 788,
+   "stage": "voices",
+   "rule": "After a voice sample is swapped to cure an accent, measure every new clip by itself, not only the pilot: clips that hold only a few short lines without a spelled r-word can still come out in the old accent although the longer clips with the same sample are clean. Give each short clip at least one respelled word per line, or put its lines into a longer clip of the same speaker.",
+   "why": "The pilot pair passed, so the batch looks safe, and the leftover accent is found only after the edit.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DADBOD_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_DADBOD_EN",
+     "text": "C20_DADBOD_EN 2026-12-31: 17 clips with the new British samples, 14 clean; S07a (6 s), S09d (9 s, 'works' F3 2214 to 1813 Hz) and S09f (8 s), all three with short lines of Thomas, read American 0.99 to 1.00."
     }
    ]
   }
