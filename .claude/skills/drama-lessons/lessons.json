@@ -1,5 +1,5 @@
 {
- "next_id": 773,
+ "next_id": 777,
  "lessons": [
   {
    "id": 1,
@@ -20062,7 +20062,7 @@
   {
    "id": 768,
    "stage": "edit",
-   "rule": "Never shorten a pause by cutting inside one running take: the same framing on both sides makes the face jump. Let the HappyWan take run through its pause, or cover the pause with a picture of another person who is silent there. Where one person's line is only two or three words, stay on the listener if that take runs on under it. Before a cut is shown, list every join whose two sides come from the same clip and are not consecutive frames; the list has to be empty.",
+   "rule": "Never shorten a pause by cutting inside one running take: the same framing on both sides makes the face jump. Let the HappyWan take run through its pause, or cover the pause with a picture of another person who is silent there. A short line is never laid over the listener to win a longer shot: it reads as missing lip sync, so the speaker is seen saying it (best in one two-shot take). Before a cut is shown, list every join whose two sides come from the same clip and are not consecutive frames; the list has to be empty.",
    "why": "The pause trims saved under 3 s in the whole film and cost three visible jumps of the face; the takes were whole and good.",
    "status": "candidate",
    "seen": 1,
@@ -20074,6 +20074,9 @@
      "ad": "",
      "text": "C20_DRIVEWAY_EN film v2: editor stopped at 2:33, one 9 s take of Ben cut into three; also 1:39 and 3:56. v3 runs them whole, 0 such joins."
     }
+   ],
+   "history": [
+    "Never shorten a pause by cutting inside one running take: the same framing on both sides makes the face jump. Let the HappyWan take run through its pause, or cover the pause with a picture of another person who is silent there. Where one person's line is only two or three words, stay on the listener if that take runs on under it. Before a cut is shown, list every join whose two sides come from the same clip and are not consecutive frames; the list has to be empty."
    ]
   },
   {
@@ -20143,6 +20146,78 @@
   },
   {
    "id": 772,
+   "stage": "locations",
+   "rule": "An insert with the hands of two people is made as an edit of the approved insert of the first person's hands at the same setup, adding only the second hand, never from a grey view with all the hands in it",
+   "why": "The model reads the posed grey hands and the hands in the text as different ones and draws a fourth hand, and may turn the place around",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_JACKET_EN",
+     "text": "L10_G5_t1 from the grey view: four hands and the back seat behind; G6 as an edit of F5: three hands, clean label, right direction"
+    }
+   ]
+  },
+  {
+   "id": 773,
+   "stage": "prompts",
+   "rule": "A dialogue of two people is ordered as one unbroken two-shot take with both mouths visible (medium wide from the hips up, side by side, close together, half a step apart), not as two singles to be cut against each other: every short answer then has its own lips. Give each line its start and 'By x he has finished, his lips closed'; about 1 s between lines in the row is enough, HappyWan adds roughly 1 s itself.",
+   "why": "A short answer laid over the listener reads as missing lip sync, and the editor finds one long take better than cuts between singles.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "C20_DRIVEWAY_EN S23_t2: 23 s, six lines, two speakers with a sample each, 242.65 credits, first take: every word once in the right mouth, drift 2 px; lines began 0.3 to 1.3 s after their planned second. Editor on the cut before: 'one cup ni lipsyncan'."
+    }
+   ]
+  },
+  {
+   "id": 774,
+   "stage": "tools",
+   "rule": "HappyWan can refuse a correct body with invalid_input and 'unsupported public request fields: audio, prompt, ratio, watermark'. Read upstream_detail at the request's address, compare the body with the model's openapi.json, and send the same approved job once more: nothing was made and no amount is shown. Check the billed credits of the task afterwards.",
+   "why": "The words of the refusal point at our body although it is right; rewriting it would lose time.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "C20_DRIVEWAY_EN S23_t2, 2026-12-31: refused at once at 17:30, accepted at 17:31 (only a negative prompt was added), 242.65 credits."
+    }
+   ]
+  },
+  {
+   "id": 775,
+   "stage": "locations",
+   "rule": "A public place (a restaurant, a cafe, a waiting room) is planned as a working business before its photo: besides the furniture the story uses it has other tables with other guests, a believable walkway and hardly any empty floor, and any table a character needs later stays free in every picture.",
+   "why": "With only the story's own tables the restaurant looks like a hired hall, and a stranger who steps in has no reason to be there.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_CHAIR_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CHAIR_EN",
+     "text": "Editor on the first wide: 'ali ima takšna postavitev miz smisel oz namen?', then 'Dodaj mizice'. The photo edit had put guests at the table the stranger comes from; it was set back free from the earlier photo."
+    }
+   ]
+  },
+  {
+   "id": 776,
    "stage": "scenes",
    "rule": "When the editor finds the dramas static, plan the camera at stage 1 as a list of named moments tied to script lines (plan.json camera_plan: the move, what is seen, why there), with one idea for the whole ad that says what camera, focus and lens do to the lead before and after the turn; every other row holds. Untried moves go in as tests with a fallback, not straight into a clip.",
    "why": "Without a list the locked-off default (R44) wins in every row and the ad comes out static; without one idea the moves are decoration.",
