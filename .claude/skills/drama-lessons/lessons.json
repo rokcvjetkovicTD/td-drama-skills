@@ -1,5 +1,5 @@
 {
- "next_id": 743,
+ "next_id": 745,
  "lessons": [
   {
    "id": 1,
@@ -19352,6 +19352,44 @@
      "date": "2026-12-31",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE S04_t1: the silver cup's image was attached for one wide shot of 4 s; the guide's 'small blank brass name badge' read 'Tasty Dose' in both her singles, although three clips without that image kept it blank. Taken off free, on the luma plane alone, so no colour moved."
+    }
+   ]
+  },
+  {
+   "id": 743,
+   "stage": "locations",
+   "rule": "Before a detail still of a story prop is ordered, read the brief's gestures at it ('she points to the face and belly of the model') and list the parts the prop needs for them; hold the finished still against that list and tell the editor about every part that is missing, with the still.",
+   "why": "A prop that looks right but lacks the part an actor must point at is found only when the clip is written, after the wides that show it are paid for.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_MUSEUM_DE"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE L03: the drain model came as two crossed glowing tubes and was called right ('abstract, no anatomy'); the brief has the teacher point at its face and its belly. Made again as a clear glass bust with tubes in the cheeks, the neck and the middle (0.04 USD) before the first clip that shows it."
+    }
+   ]
+  },
+  {
+   "id": 744,
+   "stage": "locations",
+   "rule": "A female mannequin or glass figure ordered from Seedream comes with a modelled bust; the prompt names the state wanted: 'a smooth, flat, simple torso like a dress form, one unbroken surface from the collar to the waist', and the still is zoomed there before it is shown.",
+   "why": "A nude-looking bust in a scene with children is a Meta risk and unsuited to the story.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_MUSEUM_DE"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE L03_V_t2: 'a smooth torso' gave full breasts in clear glass; smoothed free with the glass colour beside them, the middle tubes and outline kept."
     }
    ]
   }
