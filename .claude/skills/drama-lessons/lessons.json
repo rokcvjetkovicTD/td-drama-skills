@@ -1,5 +1,5 @@
 {
- "next_id": 778,
+ "next_id": 782,
  "lessons": [
   {
    "id": 1,
@@ -20199,6 +20199,82 @@
   },
   {
    "id": 775,
+   "stage": "locations",
+   "rule": "A public place (a restaurant, a cafe, a waiting room) is planned as a working business before its photo: besides the furniture the story uses it has other tables with other guests, a believable walkway and hardly any empty floor, and any table a character needs later stays free in every picture.",
+   "why": "With only the story's own tables the restaurant looks like a hired hall, and a stranger who steps in has no reason to be there.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_CHAIR_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CHAIR_EN",
+     "text": "Editor on the first wide: 'ali ima takšna postavitev miz smisel oz namen?', then 'Dodaj mizice'. The photo edit had put guests at the table the stranger comes from; it was set back free from the earlier photo."
+    }
+   ]
+  },
+  {
+   "id": 776,
+   "stage": "scenes",
+   "rule": "When the editor finds the dramas static, plan the camera at stage 1 as a list of named moments tied to script lines (plan.json camera_plan: the move, what is seen, why there), with one idea for the whole ad that says what camera, focus and lens do to the lead before and after the turn; every other row holds. Untried moves go in as tests with a fallback, not straight into a clip.",
+   "why": "Without a list the locked-off default (R44) wins in every row and the ad comes out static; without one idea the moves are decoration.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_LASTPIECE_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_LASTPIECE_EN",
+     "text": "C20_LASTPIECE_EN stage 1, editor 2026-12-31: the last few dramas are quite static and unattractive; play a little more with camera moves, focus, lenses and emotion at useful moments, without overdoing it, and add something untested if it serves the character and the quality. A trial: whether it is more attractive is judged on this ad."
+    }
+   ]
+  },
+  {
+   "id": 777,
+   "stage": "locations",
+   "rule": "In a place prompt never count furniture that the blockout hides behind another piece: write only what the camera sees, and name the hidden piece as standing out of sight behind it.",
+   "why": "Seedream puts the piece it cannot find in the picture somewhere else, and every clip then has a bench or chair on the wrong side",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_CURTAIN_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CURTAIN_EN",
+     "text": "L01N t1: 'two benches, one on each side' while the far bench was hidden by the table; it came back beside the short end and was removed locally"
+    }
+   ]
+  },
+  {
+   "id": 778,
+   "stage": "scenes",
+   "rule": "Where the narrator names several ingredients, each one gets a shot of its own at its word: a small story in the ad's own world that shows what the script says it does (L-carnitine: a truck tips food into the fire under the battery; chromium: begging sweets shut in their tin; iodine: a wave of light wakes a town; B vitamins: a grey cloud turns to sun), with the ingredient's name and the script's own word as a short label laid on in the edit. Never one mechanism picture recut several times, and nothing inside a body.",
+   "why": "Repeated views of one picture under a list neither hold the eye nor explain anything.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DADBOD_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_DADBOD_EN",
+     "text": "Ending v1 had five cuts of the same truck road over line 65; the editor: 'ponavlja se isti posnetek, medtem ko razlaga o razlicnih snoveh ... ni niti privlacno niti informativno'. Four first-frame stills (0.20 USD) and four clips of 5 to 7 s (1.10 USD), all kept from the first take."
+    }
+   ]
+  },
+  {
+   "id": 779,
    "stage": "scenes",
    "rule": "When a shot shows a person already touching or standing beside somebody, the shot before it shows that person arriving there: write the walk-in and the touch into the take that carries the line, in the framing of the next shot, never the line in a single and the touch only after the cut",
    "why": "alone in one shot and arm in arm in the next reads as a mistake of continuity, whatever the line says",
@@ -20215,7 +20291,7 @@
    ]
   },
   {
-   "id": 776,
+   "id": 780,
    "stage": "reference",
    "rule": "A garment detail the neighbouring shots show (short sleeves, a ring, how a hand lies on an arm) goes into a new take as a frame of the approved neighbouring shot, named for that detail only and cropped clear of other people, with the wrong form in the negative prompt",
    "why": "the character sheet alone did not hold it: the sheet has short sleeves and the take came with long rolled ones, visible on both cuts",
@@ -20232,7 +20308,7 @@
    ]
   },
   {
-   "id": 777,
+   "id": 781,
    "stage": "edit",
    "rule": "Before a stretch round a line is muted in the cleaned voice, look at the raw clip there: a laugh or a chuckle the picture shows is laid back from the clip's own raw sound (light noise cut, limited, edges faded, about 10 dB under the words), and it is measured in the finished mix",
    "why": "the cleaner makes a hiss of a quiet laugh and the mute then takes the laugh away; two people who laugh without a sound look dead",

@@ -331,7 +331,8 @@ Never (editor): shake, handheld, "natural drift", zoom, dolly zoom, crane, slow 
 on this list until 2026-12-30; it is now a planned move with its own rules (Sideways moves above), and test T15 was
 the cheap first try of our own arc wording (won the same day). One exception stays open on the test bench (editor's yes for the test,
 2026-12-14): a small rise to just above eye height for the after reveal (T16). Use it in an ad only after its test is
-won and recorded.
+won and recorded. A second one since 2026-12-31 (the editor asked for untried moves where they serve the character): one silent
+dolly zoom on the strongest hit of an ad (T23), on the same terms.
 After each clip float_check.py (scene_check.py clip runs it; for a clip that skips finish_wan.sh run it by hand): a held
 shot stays under 2 px of drift and warns over 4, and the jitter must stay near 0.1 px in held and in moving shots (a large
 drift is fine when the move is intended). A close shot it cannot read gets shake_check.py with a region that shows only the room. Fix shake without generating:
