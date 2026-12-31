@@ -159,6 +159,11 @@ Rules live in SKILL.md, not here.
   cc_comfy.py sends it, 21.1 credits. With both ends on one frame the state of that frame holds and the shot sways a
   little (C20_DANCE_EN S01d_t4, 2026-12-28: a gap between two hands that three text takes had closed, L618). The frame is
   taken from the clip without re-encoding: `ffmpeg -i raw/<clip>.mp4 -vf "select=eq(n\,0)" -frames:v 1 tmp/<frame>.png`.
+- A body written by hand for a first or last frame holds "input" and "parameters" only: a "model" key beside them is refused at once
+  (invalid_input, no reason given, no clip made); the model stands in the batch file (C20_DADBOD_EN S10a to S10c, 2026-12-31). Two different
+  pictures as first and last frame make a change of state in one held shot (a battery that empties or fills, 8 s, sound on, 84.4 credits,
+  the second picture an edit of the first): the change is smooth, but things that must become fewer fade out in place in the middle
+  (trucks, 5.1 to 6.4 s); cut that stretch out, or show the end state in a closer crop.
 - A first frame alone (no last_frame) makes a whole silent shot from a still (C20_DUBAI_DE I1Wt, 2026-12-29): media [{"type": "first_frame",
   "url": "@file:<the still at 480x854, PNG, full path>"}], parameters 480P, 9:16, duration 5, audio false, a prompt of about 1,200 characters
   (who she is, what she does and when, what stays as in the first frame) and a negative prompt; cc_comfy.py sends it, 52.75 credits (0.25 USD),
@@ -1367,6 +1372,9 @@ Rules live in SKILL.md, not here.
   the quiet clips only, at the level that lifts their floor to that of the clips beside them (power difference of the two floors), and
   send the cut both ways, raw and evened. C20_JACKET_EN intro 3: two spoken clips had come with a floor 5 to 7 dB lower than the rest;
   steps of up to 11 dB fell to 3 dB or less. Lifting one of the two alone only moved the step to the next cut.
+- skip_smooth.py writes no `_smooth.mp4` when it finds nothing to smooth ('left alone'): take the raw clip then, and after a second take
+  compare clips/<clip>.mp4 with the first one (cmp) before the cut is built. finish_lines.py given a file that is not there leaves the
+  old clip in place and prints only 'No such file' (C20_JACKET_EN S30: the cut nearly went out with the faulty first take).
 - Do not start finish_lines.py while skip_smooth.py is still writing its <raw>_smooth.mp4: the file exists before it is whole ('moov atom
   not found'); wait for the line "-> raw/..._smooth.mp4".
 - finish_lines.py on a clip whose speech comes from the prompt: the parts of tmp/dlg/<clip>_plan.json carry speaker, start, end
@@ -1658,6 +1666,10 @@ The order that worked for a 9 minute film of 228 shots (C20_GIFTTAG_EN, 2026-12-
     mix and gives the rest to the music, so the three layers add up to the mix exactly.
     Voices and effects that went through one gain and one limiter do not add up by themselves (C20_NEIGHBOUR_EN: 11 dB under the film): run that limiter again on their sum, read its gain curve (output
     divided by input, at the limiter's own delay: one sample there) and lay it on both layers: -119 dB. Measure the sum before the hand-in, after every late change of a voice.
+  - An ad whose edit copies carry burned captions (C20_OMA_DE, video 21, 2026-12-31): the clean picture for the recipe is made in five minutes
+    from the same builder with raw/<clip>_clean.mp4 as its source and the caption filter off, joined by the edit list's frames and
+    graded with the final's own filter; clean picture plus the joined .ass against the final: 47 dB in the middle, no frame under 36.
+    The voices layer is the mix's base times its last gain, the music is the mix minus that. An edit file over 200 MB: encode it again (crf 16).
   - Drive shows Command Center's own file name (UK_Final_video_I1_...); the film waits in the app for the editor's approval, tell
     them so in the closing message.
   - A corrected film after a rejection goes the whole way again (video 19, 2026-12-30): it gets a new number, and the shot list,

@@ -19327,6 +19327,11 @@
      "date": "2026-12-31",
      "ad": "C20_JACKET_EN",
      "text": "note: C20_JACKET_EN, 2026-12-31: the editor heard the approved, the first and the new takes side by side and approved intro 2 with the new ones ('Potrdi uvod 2'), James's two lines and Emma's last line included, which the meter calls American."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_JACKET_EN",
+     "text": "note: C20_JACKET_EN S30 t1 and t2, 2026-12-31: James's line of 4.2 s read American 1.00 twice, the second time with a 3.4 s sample cut from one British line (0.88); yet 'there' at the end of a phrase holds F3 at 2300 to 2540 Hz, no r, as in his approved 'car'. The meter and the formant disagree on this voice; the editor is asked by ear."
     }
    ]
   },
@@ -19459,10 +19464,11 @@
    "stage": "qa",
    "rule": "On a HappyWan clip over about 20 s measure the lips against the voice in every shot (lip_env.py), the last ones above all: the lead of the lips can grow along the clip. When every shot leads by more than the ad's approved clips, move the clip's own sound earlier by the difference (free, one to two frames), then run the captions again.",
    "why": "A lead of 0.15 s and more starts to read as a dub, and it hides at the end of a long clip whose first line looks right.",
-   "status": "candidate",
-   "seen": 2,
+   "status": "confirmed",
+   "seen": 3,
    "ads": [
-    "C20_MUSEUM_DE"
+    "C20_MUSEUM_DE",
+    "C20_DADBOD_EN"
    ],
    "created": "2026-12-31",
    "evidence": [
@@ -19475,6 +19481,16 @@
      "date": "2026-12-31",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE S10 (42 s): every shot led by 160 to 220 ms from the first one on (the lead need not grow along the clip); the clip's own sound moved 100 ms earlier"
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_DADBOD_EN",
+     "text": "C20_DADBOD_EN 2026-12-31: S07c_t1's counter in front of the lead could not be cropped away (1.2 kept the captions on the mouth, 1.35 still did); S07c_t2 with 'He sits in front of the counter: the counter and the shelf are behind his back, the bottom of the frame is filled by the chest of his shirt ... down to the shirt pocket' gave the right size and clean captions; a thin strip of counter stayed at the very bottom, cropped at 1.08."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_DADBOD_EN",
+     "text": "note: The sighting of C20_DADBOD_EN of 2026-12-31 (the counter in front of the lead) was put here by mistake after a renumbering: it belongs to L747 and says nothing about lip sync. Without it this lesson rests on C20_MUSEUM_DE alone (two sightings)."
     }
    ]
   },
@@ -19484,7 +19500,7 @@
    "rule": "In a set of clips made from one prompt template, a rule or a RULES line that names a prop goes only into the clips whose references hold that prop. 'No readable text except the small logo on the cup' in a clip without the cup's picture put a white handled mug with an invented logo on the counter beside our pouch. And name on which side of a counter a seated person is in his own row ('the counter is behind him; the frame ends at his chest'): a close shot whose background plate ends in a counter top can set him behind it.",
    "why": "The faults sit in the product's own shot and in a key line's close shot; each costs a punch-in that crops the picture or a new take.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_DADBOD_EN"
    ],
@@ -19494,6 +19510,11 @@
      "date": "2026-12-31",
      "ad": "C20_DADBOD_EN",
      "text": "C20_DADBOD_EN, 2026-12-31: S08a_t1 (the mug blurred on the shelf) and S09a_t1 (at the left edge beside the BURN pouch) had the line without a cup image; S09b and S09f, with the cup attached and 'the only things standing on the counter are the pouch and the one handle-free silver cup', were clean. S07c_t1 set the lead behind the counter, its four sister clips from the same template did not; cropped with a 1.2 punch-in."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_DADBOD_EN",
+     "text": "C20_DADBOD_EN 2026-12-31, S07c_t2: the counter in front of the lead (t1) could not be cropped away with clean captions (tried 1.2 and 1.35). 'He sits in front of the counter: the counter and the shelf are behind his back, and the bottom of the frame is filled by the chest of his shirt ... down to the shirt pocket' gave the right size and captions under the chin; a thin strip of counter stayed at the very bottom, cropped at 1.08."
     }
    ]
   },
