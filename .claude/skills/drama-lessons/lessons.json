@@ -1,5 +1,5 @@
 {
- "next_id": 789,
+ "next_id": 790,
  "lessons": [
   {
    "id": 1,
@@ -20469,6 +20469,23 @@
      "date": "2026-12-31",
      "ad": "",
      "text": "C20_DRIVEWAY_EN v6 > v7, 2026-12-31: the editor asked for a better carriers insert; CAR_A (8 s) and CAR_B (9 s) from two stills, the sack swells on 'storing it around your belly', the trucks tip on 'burned instead of stored'"
+    }
+   ]
+  },
+  {
+   "id": 789,
+   "stage": "edit",
+   "rule": "Before the first complete cut goes to the editor, list every text and object the brief itself puts on screen (a badge, a card, a pouch pair, a link line) beside the film second where it stands; an item without a second is made or named as missing right then, not at the packaging",
+   "why": "word, caption and cut checks compare the film with the script's spoken lines, so a badge that only the brief's stage notes ask for can be missing through every version without one warning",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "C20_DRIVEWAY_EN, 2026-12-31: the '90 days' badge stood in the plan at stage 1 and was missing in v1 to v7; found only while reading the task again for the upload, added in the edit for nothing (3.8 s on the shot of both pouches), but the approved film needed a second yes"
     }
    ]
   }
