@@ -172,6 +172,10 @@ Rules live in SKILL.md, not here.
   pictures as first and last frame make a change of state in one held shot (a battery that empties or fills, 8 s, sound on, 84.4 credits,
   the second picture an edit of the first): the change is smooth, but things that must become fewer fade out in place in the middle
   (trucks, 5.1 to 6.4 s); cut that stretch out, or show the end state in a closer crop.
+- A first-frame body refused with invalid_input and `upstream_detail: unsupported public request fields: ['audio', 'prompt', 'ratio', ...]` is right
+  as it is: part of the provider's servers did not take that form for a while (C20_DADBOD_EN S16a to S16d, 2026-12-31: 10 refusals in seven
+  minutes, none billed, with and without negative_prompt; each clip went through at the first to sixth send). Read the reason with a GET on
+  `<address>/v2/models/<model>/requests/<id>`, then send the same job again one at a time with a minute between, six times at most.
 - A first frame alone (no last_frame) makes a whole silent shot from a still (C20_DUBAI_DE I1Wt, 2026-12-29): media [{"type": "first_frame",
   "url": "@file:<the still at 480x854, PNG, full path>"}], parameters 480P, 9:16, duration 5, audio false, a prompt of about 1,200 characters
   (who she is, what she does and when, what stays as in the first frame) and a negative prompt; cc_comfy.py sends it, 52.75 credits (0.25 USD),
@@ -886,6 +890,10 @@ Rules live in SKILL.md, not here.
 - `WARN float` with a jitter of 2 px and more in a shot where a hand is raised to the top edge: the box above the head follows the hand,
   not the wall (C20_MUSEUM_DE S09: 36.8 px read, 1.0 px on the wall beside the hand). Before locking it, run steady_shots.py on a box
   of wall only ("t0-t1:bX0,Y0,X1,Y1"); "moved up to 1 px" means the camera is still and the raw clip stays.
+- WARN float with a `top4` line in a close-up whose hair reaches the top of the frame (C20_DADBOD_EN S05d, 2026-12-31): the box held the hair, the
+  tool followed the head and wrote the shake INTO a still shot (cabinet edge 1 px up and down in the raw clip, 14 px after steady_shots.py; the
+  editor saw 'weird camera shake'). Read one straight edge of the set (a cabinet, a door frame) before and after; when it stands still in the
+  raw clip the WARN is false and the clip stays as made, and no steadied file goes into a cut without that second reading.
 - `WARN lips` of finish_wan.sh stands at the END of its line ("... shut in time 33% -> WARN lips"): a grep for `^WARN` misses it, and two
   clips went to the editor without a word about it (C20_MUSEUM_DE S05, S06, 2026-12-31). Grep `WARN` without the anchor. Then measure
   with lip_env.py per shot (no word times in it; lip_closures.py leaned on words that ended 0.1 to 0.3 s after the voice).

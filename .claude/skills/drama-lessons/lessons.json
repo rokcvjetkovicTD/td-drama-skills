@@ -1,5 +1,5 @@
 {
- "next_id": 768,
+ "next_id": 778,
  "lessons": [
   {
    "id": 1,
@@ -18483,7 +18483,7 @@
    "stage": "scenes",
    "rule": "Plan the clips as long as the model allows, for continuity: one clip carries a whole stretch of a scene at one place with its shots as rows, and a new clip starts only at a new place, at the model's length limit or where the references change. Fewer joins mean fewer places where people, props, light and voices drift.",
    "why": "Every join between two clips is a place where a face, a prop, the light or a voice can change; a scene made of many short clips shows it.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_MUSEUM_DE"
@@ -18499,6 +18499,11 @@
      "date": "2026-12-31",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE S06: 42 s, two speakers, seven shots in one job: cuts within 0.1 s of the plan, face, dress and voice of the guide the same from the first to the last second; one wrong word patched for 0.40 USD. The editor asked again why shorter clips are made: clips of one place are joined up to 45 s"
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: merged into reference/models.md section 2"
     }
    ]
   },
@@ -18507,7 +18512,7 @@
    "stage": "edit",
    "rule": "The video model's own sound is the first source of everything heard in a scene: speech, the room, steps and effects. A made or library sound is laid only where the clip's own sound is missing or fails its check, and the prompt names the sounds the scene needs.",
    "why": "A laid sound does not sit in the picture's room or on the action as the clip's own does, and two sources in one scene are heard as a change of place.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_MUSEUM_DE",
@@ -18529,6 +18534,11 @@
      "date": "2026-12-30",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE 2026-12-30: two voices the editor had named as poor were made again natively (no take). On the review file, each as before, new with the restored voice and new with the model's raw sound: 'wanov zvok zmaga v obeh primerih'. The three clips stay on the raw chain inside an ad on restore"
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: merged into reference/process.md section 7"
     }
    ]
   },
@@ -18681,11 +18691,12 @@
    "stage": "voices",
    "rule": "Send every pilot to the editor both ways, the finished clip and the raw clip as HappyWan made it, and let the ear choose the ad's voice chain. Where the raw one is chosen the ad goes on the chain \"raw\": each clip keeps HappyWan's own sound, voice, room and events together, with one gain and no limiter, and nothing is restored, separated or laid under it.",
    "why": "A chain that scores higher on a meter can still be the worse one to the ear that decides, and every step of it costs time on every clip.",
-   "status": "confirmed",
-   "seen": 2,
+   "status": "retired",
+   "seen": 3,
    "ads": [
     "C20_JACKET_EN",
-    "C20_MUSEUM_DE"
+    "C20_MUSEUM_DE",
+    "C20_CHAIR_EN"
    ],
    "created": "2026-12-30",
    "evidence": [
@@ -18698,6 +18709,16 @@
      "date": "2026-12-30",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE S01 (3D animated, three speakers from descriptions): sent raw and finished, the editor chose 'Surova iz HappyWan'; the raw chain's voice score read 6.8 against 7.3 to 8.1 restored, the ear chose raw all the same"
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CHAIR_EN",
+     "text": "Pilot I2 sent both ways at one loudness (restored PQ 8.1, raw 6.5); the editor chose the raw one: 'Variacija B je top.'"
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: merged into reference/process.md section 7"
     }
    ]
   },
@@ -19003,7 +19024,7 @@
    "stage": "qa",
    "rule": "The editor does not speak the market's language: a doubtful word is never put to him as a question of how it sounds. Decide it by measurement (the sounds of the doubtful part frame by frame: voiced or not, where its energy lies) and by two recognisers in three windows, say what was found in plain words, and where the repair is free make it without asking; a paid repair is still priced and asked.",
    "why": "A question he cannot answer costs a round and leaves a wrong word in the film; a hook that says fourteen for forty is a real error whoever notices it.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_MUSEUM_DE"
@@ -19014,6 +19035,11 @@
      "date": "2026-12-30",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE S01: 'vierzig' heard as 'vierzehn' by three of four passes; asked how he hears it, the editor: 'neznam nemško zato ti presodi ali je pravilno izgovorjena'. Measured: after the vowel no fricative but a voiced nasal; rebuilt from the speaker's own sound, 5 of 6 readings then heard 40."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: merged into reference/process.md section 8"
     }
    ]
   },
@@ -19075,7 +19101,7 @@
    "stage": "qa",
    "rule": "On the raw voice chain a sound rebuilt inside a word (phoneme_fix.py) is heard as a cut, also when the recognisers read the word right: the patch brings the stem's bed and a looped donor into a clip that otherwise carries HappyWan's own sound untouched. A wrong word in such an ad is offered as a new take with a pronunciation note, priced; a rebuilt sound goes to the editor only as an excerpt beside the original, never inside the clip as if it were done.",
    "why": "Recogniser votes prove the word, not that the join is inaudible; the editor heard it at once and a round was lost.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_MUSEUM_DE"
@@ -19086,6 +19112,11 @@
      "date": "2026-12-30",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE S01_t1, 'vierzig' rebuilt from the speaker's 'Durch' (5 of 6 readings heard forty): the editor, 'ni uredu popravek besede se sliši presek, popravi to in ostale napake'. The second take with the note came out right on the first try."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: merged into reference/process.md section 8"
     }
    ]
   },
@@ -19512,7 +19543,7 @@
    "stage": "qa",
    "rule": "On a HappyWan clip over about 20 s measure the lips against the voice in every shot (lip_env.py), the last ones above all: the lead of the lips can grow along the clip. When every shot leads by more than the ad's approved clips, move the clip's own sound earlier by the difference (free, one to two frames), then run the captions again.",
    "why": "A lead of 0.15 s and more starts to read as a dub, and it hides at the end of a long clip whose first line looks right.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_MUSEUM_DE",
@@ -19539,6 +19570,11 @@
      "date": "2026-12-31",
      "ad": "C20_DADBOD_EN",
      "text": "note: The sighting of C20_DADBOD_EN of 2026-12-31 (the counter in front of the lead) was put here by mistake after a renumbering: it belongs to L747 and says nothing about lip sync. Without it this lesson rests on C20_MUSEUM_DE alone (two sightings)."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: merged into reference/models.md section 2"
     }
    ]
   },
@@ -19710,7 +19746,7 @@
    "stage": "script",
    "rule": "When a line counts more ingredients than the script names and the pouch lists, the picture shows only the ones that are spoken by name; the number stays in the speech and nothing is invented to fill it.",
    "why": "An invented ingredient on screen is a claim nobody can prove, and waiting for the missing name stops the product scene.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_MUSEUM_DE",
@@ -19727,6 +19763,11 @@
      "date": "2026-12-31",
      "ad": "C20_CHAIR_EN",
      "text": "asked at stage 1: the script and the brief count seven mushrooms, the pouch lists five; the editor chose only the five on the pouch"
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: merged into reference/product_and_policy.md section 3"
     }
    ]
   },
@@ -19996,6 +20037,206 @@
   },
   {
    "id": 767,
+   "stage": "qa",
+   "rule": "Every wordless stretch of a HappyWan clip is read for sounds nobody in the picture makes: list the short peaks over the stretch's own room (6 dB or more, 50 ms steps) and look at the frames under each one. Steps in a shot where everybody stands are laid over, free, with short overlapping grains of the same clip's quiet hall; the row of a silent beat names what is heard (only the quiet hall).",
+   "why": "The model fills a silent beat with footsteps by itself, sound_tags.py does not name them, and they break the ad's quiet low point.",
+   "status": "retired",
+   "seen": 1,
+   "ads": [
+    "C20_MUSEUM_DE"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_MUSEUM_DE",
+     "text": "S02 10.8 to 13.4 s (film 0:23.5 to 0:25): three peaks 5 to 9 dB over the hall while the class stands still; found by the editor in v3 ('Od kod se pri 0:24 slišijo koraki?'), laid over in v4."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: merged into reference/process.md section 8"
+    }
+   ]
+  },
+  {
+   "id": 768,
+   "stage": "edit",
+   "rule": "Never shorten a pause by cutting inside one running take: the same framing on both sides makes the face jump. Let the HappyWan take run through its pause, or cover the pause with a picture of another person who is silent there. A short line is never laid over the listener to win a longer shot: it reads as missing lip sync, so the speaker is seen saying it (best in one two-shot take). Before a cut is shown, list every join whose two sides come from the same clip and are not consecutive frames; the list has to be empty.",
+   "why": "The pause trims saved under 3 s in the whole film and cost three visible jumps of the face; the takes were whole and good.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "C20_DRIVEWAY_EN film v2: editor stopped at 2:33, one 9 s take of Ben cut into three; also 1:39 and 3:56. v3 runs them whole, 0 such joins."
+    }
+   ],
+   "history": [
+    "Never shorten a pause by cutting inside one running take: the same framing on both sides makes the face jump. Let the HappyWan take run through its pause, or cover the pause with a picture of another person who is silent there. Where one person's line is only two or three words, stay on the listener if that take runs on under it. Before a cut is shown, list every join whose two sides come from the same clip and are not consecutive frames; the list has to be empty."
+   ]
+  },
+  {
+   "id": 769,
+   "stage": "prompts",
+   "rule": "A line that mocks somebody, above all one that repeats another person's words, gets its mockery as visible acts in its row: the imitated voice (higher, sing-song), air quotes or an eye roll, a held straight face before the punch line in the speaker's own flat voice, and a listener who holds in a laugh; leave 'no big gestures' out of that clip's PERFORMANCE.",
+   "why": "With only 'mocking, drawing the words out' the repeated line plays neutral and is heard as a script mistake.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DADBOD_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_DADBOD_EN",
+     "text": "S05b line 17: the editor asked whether two people saying the same sentence was in the script, then 'poudari posmehovanje ker je trenutno prevec genericno'; S05d with the acts written out reads with the sound off at the first try (0.50 USD)."
+    }
+   ]
+  },
+  {
+   "id": 770,
+   "stage": "locations",
+   "rule": "Place every camera of a car, a small room or a crowded set where a crew could stand, with the thing that shows the front (the steering wheel) whole beside its user and absent elsewhere; blender_set.py landmarks measures it",
+   "why": "A camera inside the dashboard or in the place of the wheel gives a cut or floating wheel, invented bars and a driver without a wheel",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_JACKET_EN",
+     "text": "Editor on the car stills L10_A2 to E2: 'pazi na volan in kader, camera movement, postavitev kamere, so velike napake v slikah že'"
+    }
+   ]
+  },
+  {
+   "id": 771,
+   "stage": "edit",
+   "rule": "Music ordered inside HappyWan clips does not run on across a cut: with one written description and the first clip's own music passed to the second as a reference audio, the key holds, but the second clip starts its music over, at another level, and lets it fade under the words. The ad's music stays one bed laid in the edit.",
+   "why": "Every cut of the film would restart or jump the music, and on the raw voice chain its level cannot be corrected without touching the voice.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_CHAIR_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CHAIR_EN",
+     "text": "Two consecutive 6 s clips, one line each (MT1, MT2, 63.3 credits each): both read G minor although D minor was asked; the harmonic level goes from -46 to about -30 dB at the cut; clip 2's first 2 s match clip 1's opening (0.84) better than its end (0.70); in clip 2 the music falls to about -60 dB after the first words."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "editor: The editor heard the test's join and chose the music in the edit: 'Na koncu & 2 sliki'"
+    }
+   ],
+   "history": [
+    "Music ordered inside HappyWan clips does not run on across a cut: with one written description and the first clip's own music passed to the second as a reference audio, key and instruments hold, but the second clip starts its music over, at another level, and lets it fade under the words. The ad's music stays one bed laid in the edit."
+   ]
+  },
+  {
+   "id": 772,
+   "stage": "locations",
+   "rule": "An insert with the hands of two people is made as an edit of the approved insert of the first person's hands at the same setup, adding only the second hand, never from a grey view with all the hands in it",
+   "why": "The model reads the posed grey hands and the hands in the text as different ones and draws a fourth hand, and may turn the place around",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_JACKET_EN",
+     "text": "L10_G5_t1 from the grey view: four hands and the back seat behind; G6 as an edit of F5: three hands, clean label, right direction"
+    }
+   ]
+  },
+  {
+   "id": 773,
+   "stage": "prompts",
+   "rule": "A dialogue of two people is ordered as one unbroken two-shot take with both mouths visible (medium wide from the hips up, side by side, close together, half a step apart), not as two singles to be cut against each other: every short answer then has its own lips. Give each line its start and 'By x he has finished, his lips closed'; about 1 s between lines in the row is enough, HappyWan adds roughly 1 s itself.",
+   "why": "A short answer laid over the listener reads as missing lip sync, and the editor finds one long take better than cuts between singles.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "C20_DRIVEWAY_EN S23_t2: 23 s, six lines, two speakers with a sample each, 242.65 credits, first take: every word once in the right mouth, drift 2 px; lines began 0.3 to 1.3 s after their planned second. Editor on the cut before: 'one cup ni lipsyncan'."
+    }
+   ]
+  },
+  {
+   "id": 774,
+   "stage": "tools",
+   "rule": "HappyWan can refuse a correct body with invalid_input and 'unsupported public request fields: audio, prompt, ratio, watermark'. Read upstream_detail at the request's address, compare the body with the model's openapi.json, and send the same approved job once more: nothing was made and no amount is shown. Check the billed credits of the task afterwards.",
+   "why": "The words of the refusal point at our body although it is right; rewriting it would lose time.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "C20_DRIVEWAY_EN S23_t2, 2026-12-31: refused at once at 17:30, accepted at 17:31 (only a negative prompt was added), 242.65 credits."
+    }
+   ]
+  },
+  {
+   "id": 775,
+   "stage": "locations",
+   "rule": "A public place (a restaurant, a cafe, a waiting room) is planned as a working business before its photo: besides the furniture the story uses it has other tables with other guests, a believable walkway and hardly any empty floor, and any table a character needs later stays free in every picture.",
+   "why": "With only the story's own tables the restaurant looks like a hired hall, and a stranger who steps in has no reason to be there.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_CHAIR_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CHAIR_EN",
+     "text": "Editor on the first wide: 'ali ima takšna postavitev miz smisel oz namen?', then 'Dodaj mizice'. The photo edit had put guests at the table the stranger comes from; it was set back free from the earlier photo."
+    }
+   ]
+  },
+  {
+   "id": 776,
+   "stage": "scenes",
+   "rule": "When the editor finds the dramas static, plan the camera at stage 1 as a list of named moments tied to script lines (plan.json camera_plan: the move, what is seen, why there), with one idea for the whole ad that says what camera, focus and lens do to the lead before and after the turn; every other row holds. Untried moves go in as tests with a fallback, not straight into a clip.",
+   "why": "Without a list the locked-off default (R44) wins in every row and the ad comes out static; without one idea the moves are decoration.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_LASTPIECE_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_LASTPIECE_EN",
+     "text": "C20_LASTPIECE_EN stage 1, editor 2026-12-31: the last few dramas are quite static and unattractive; play a little more with camera moves, focus, lenses and emotion at useful moments, without overdoing it, and add something untested if it serves the character and the quality. A trial: whether it is more attractive is judged on this ad."
+    }
+   ]
+  },
+  {
+   "id": 777,
    "stage": "locations",
    "rule": "In a place prompt never count furniture that the blockout hides behind another piece: write only what the camera sees, and name the hidden piece as standing out of sight behind it.",
    "why": "Seedream puts the piece it cannot find in the picture somewhere else, and every clip then has a bench or chair on the wrong side",
