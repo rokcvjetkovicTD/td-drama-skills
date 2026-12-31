@@ -1,5 +1,5 @@
 {
- "next_id": 742,
+ "next_id": 743,
  "lessons": [
   {
    "id": 1,
@@ -18851,7 +18851,7 @@
    "rule": "A voice made from its description alone can come out in the wrong accent for some speakers of an ad and right for others, and the words 'a natural British accent' in the voice line did not turn it. What turned it in one try: the place and the people named as English in FORMAT and CHARACTERS ('set in London', 'an Englishwoman from London'), the accent written out by its sounds in the voice line, 'in her London accent' beside the line in its row, and one word of the line described as it is said there ('mum' with the short vowel of 'cup'; 'car' as a long open 'ah'). Make a speaker's first speaking clip a short one (the line alone, 4 s), and measure it on the voice alone (voice_restore.py --out, then accent_check.py) and on the r in 'your' or 'car' (vowel_check.py) before the scene around it is paid for: the raw clip with its room read one of the two British voices as American.",
    "why": "Two full clips were paid twice and still cannot go into a UK ad; a 4 s clip of the line alone would have shown it for a third of the price.",
    "status": "candidate",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_JACKET_EN"
    ],
@@ -18871,6 +18871,11 @@
      "date": "2026-12-30",
      "ad": "C20_JACKET_EN",
      "text": "note: C20_JACKET_EN, 2026-12-30: the editor approved intro 1 (rough cut v4) with the three voices made this way: 'Potrdi uvod 1'. Emma's raw clip with the hall under her still read American on the meter and the team's gate heard 'mom'; his ear passed it."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "C20_DRIVEWAY_EN: five speakers named as English from Surrey in FORMAT and CHARACTERS with the accent written by its sounds; the meter read two as England (0.97 and 0.98), one (1.4 s) as New Zealand, two as American (0.70 to 1.00, on the raw and on the restored voice) although their final r and long vowels measured British: the wording does not hold for every speaker, so each one gets its short first clip"
     }
    ],
    "history": [
@@ -19275,6 +19280,11 @@
      "date": "2026-12-30",
      "ad": "C20_JACKET_EN",
      "text": "C20_JACKET_EN, 2026-12-30: Emma approved by ear on two lines of 1.9 s (British 0.87 to 0.98 on the voice alone); her next clip S10 (14 s, the same wording, no sample because the rule asks for 2 s) read neither British nor American on line 6 and American 0.99 on line 12. Sarah's clip of the same batch, with her 4.4 s sample, read British 1.00 on every line."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_JACKET_EN",
+     "text": "note: C20_JACKET_EN S10 t2 and S12 t2, 2026-12-31: the two clips made again with samples (Emma 2.3 s, James 5.5 s of three joined lines) did not settle the accent on the meter: Emma line 6 British 0.99 but line 12 American 0.61; James line 13 American 0.99, where the clip without a sample had read British 0.97. Likeness to the approved lines 0.80 for both (without a sample 0.87 and 0.76). A short or joined sample is no proof of the voice; Sarah's 4.4 s from one line held in every line. The editor's ear is asked."
     }
    ]
   },
@@ -19313,6 +19323,25 @@
      "date": "2026-12-30",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE S02_t1: KEY PROP named the lit case and its frozen figure 'in every shot' and RULES 'the only other figure is the wax figure inside the case'; the wordless group row came back with a second glass case and a white statue holding the roller behind the class (2.6 s). With the out-of-frame wording the patch S02a and S03 showed the empty hall behind them, two of two."
+    }
+   ]
+  },
+  {
+   "id": 742,
+   "stage": "prompts",
+   "rule": "In a clip that carries a product's reference image, every small blank plate in it (a name badge, a plaque, a label) is a place where the product's script lands. Give the product its own clip or shot from its paid still, away from people with a badge; where they must share a clip, take the badge out of the wardrobe line and out of the frame, and zoom on every plate after the take.",
+   "why": "Our name on a badge breaks the rule that it stands only on our products, and makes the guide of the story an employee of the brand.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_MUSEUM_DE"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE S04_t1: the silver cup's image was attached for one wide shot of 4 s; the guide's 'small blank brass name badge' read 'Tasty Dose' in both her singles, although three clips without that image kept it blank. Taken off free, on the luma plane alone, so no colour moved."
     }
    ]
   }

@@ -549,6 +549,15 @@ Rules live in SKILL.md, not here.
   on the disc alone dragged the shadow's edge inwards and left a dark smudge. The frames in which its light is off are filled too
   (the shot's median position). Check with the place enlarged and the contrast tripled, and look at every other shot of the same set
   for the thing without its light. The sound of the edit copies is copied, so the film's sound and music go back on unchanged.
+- Four faults of a cut that no check had named (C20_OMA_DE rough cut v7, editor 2026-12-31), each found by a scan of a minute:
+  (1) a line without captions: every spoken word of the clips' word files, moved to film time, must lie in a caption row (+-0.35 s);
+  subs_tv.py had left out a clip's whole first line; (2) a doubled syllable ('Cortisisol'): list every recognised word that is not in
+  the script and read it; the medium model wrote it as spoken, large-v3 corrected it silently, so read the smaller model's word file;
+  repaired free by taking the extra syllable out and lengthening the vowel after it (Praat overlap-add), the word's length kept;
+  (3) a narrator's take cut inside a word: the take's character times can run half a second ahead after a [pause] tag, so a cut
+  between sentences must be proved silent in the sound itself; (4) two breaths in a row over a join: the first clip ends on an
+  inhale and the next one opens on one; mute the first. An insert in an edit copy that reaches the clip's last frame is given one
+  frame more than the arithmetic says, and the join is looked at frame by frame: one frame of the old picture stayed twice.
 - Taking a picture insert out of a cut (C20_OMA_DE, the editor took back an insert he had chosen at stage 1): an insert baked into an
   edit copy is picture only, so the copy is built again without it and the film's sound is laid back unchanged (check: the new
   dialogue stem equals the old one sample for sample, the edit list and the starts are the same; then the old sound and the mix with
