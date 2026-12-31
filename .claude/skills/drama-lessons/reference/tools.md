@@ -132,6 +132,8 @@ Rules live in SKILL.md, not here.
   already exists (the body of an intros-only iteration) is joined after the storyboard with ffmpeg concat at 540x960, 24 fps, 48 kHz.
 
 ## cc_comfy.py and Command Center jobs
+- A retake gets its own clip name in the batch ("clip": "S10_t2"): the job is remembered per name in tmp/<clip>.cc.json, so a new
+  body under the old name is not sent; the old file is fetched again and the run says ok within seconds, nothing billed (C20_DRIVEWAY_EN).
 - Read the house script's usage by running it without arguments (python3 comfy.py), never with cat or sed: the file carries
   the task's token, and its first 60 lines print it into the session
 - HappyWan "edit": true changes a supplied clip and bills its source seconds as well (a 4 s shot costs 8 s). Not tried with a
@@ -553,10 +555,15 @@ Rules live in SKILL.md, not here.
   (1) a line without captions: every spoken word of the clips' word files, moved to film time, must lie in a caption row (+-0.35 s);
   subs_tv.py had left out a clip's whole first line; (2) a doubled syllable ('Cortisisol'): list every recognised word that is not in
   the script and read it; the medium model wrote it as spoken, large-v3 corrected it silently, so read the smaller model's word file;
-  repaired free by taking the extra syllable out and lengthening the vowel after it (Praat overlap-add), the word's length kept;
+  taking the extra syllable out and lengthening the vowel after it (Praat overlap-add, x3) passed every recogniser and the editor
+  still heard a bad word: the pitch track showed two drops to half the pitch in a flat vowel. Read the pitch track of any such
+  repair before it goes out; a vowel is not lengthened threefold. The sentence was made again instead (9 s, one held shot, no dialogue
+  track, the speaker's sample, 'exactly three syllables, KOR-ti-sol' in DIALOGUE): right on the first try;
   (3) a narrator's take cut inside a word: the take's character times can run half a second ahead after a [pause] tag, so a cut
   between sentences must be proved silent in the sound itself; (4) two breaths in a row over a join: the first clip ends on an
-  inhale and the next one opens on one; mute the first. An insert in an edit copy that reaches the clip's last frame is given one
+  inhale and the next one opens on one; mute the first, and in both voice layers: cut_layers.py --remix takes the old layer out and
+  the new one in, so a sound muted only in the clip and the new layer comes back with its sign turned. Measure on the finished
+  film, never on the layer. An insert in an edit copy that reaches the clip's last frame is given one
   frame more than the arithmetic says, and the join is looked at frame by frame: one frame of the old picture stayed twice.
 - Taking a picture insert out of a cut (C20_OMA_DE, the editor took back an insert he had chosen at stage 1): an insert baked into an
   edit copy is picture only, so the copy is built again without it and the film's sound is laid back unchanged (check: the new
@@ -1336,6 +1343,12 @@ Rules live in SKILL.md, not here.
   then lays no room (since 2026-12-30) and the clips' own rooms meet at the cuts. Read the floor of every shot in the cut (the
   20th percentile of its 100 ms levels) and name each step to the editor: C20_JACKET_EN intro 1, nine shots from six clips: seven
   joins within 3 dB, one of +6 dB where a clip without speech (gain by the ad's middle) follows a spoken one.
+- A room step at a cut on the chain "raw", evened free: mix the untreated steady loop of bed_from_clips.py (tmp/<name>_steady.wav) under
+  the quiet clips only, at the level that lifts their floor to that of the clips beside them (power difference of the two floors), and
+  send the cut both ways, raw and evened. C20_JACKET_EN intro 3: two spoken clips had come with a floor 5 to 7 dB lower than the rest;
+  steps of up to 11 dB fell to 3 dB or less. Lifting one of the two alone only moved the step to the next cut.
+- Do not start finish_lines.py while skip_smooth.py is still writing its <raw>_smooth.mp4: the file exists before it is whole ('moov atom
+  not found'); wait for the line "-> raw/..._smooth.mp4".
 - finish_lines.py on a clip whose speech comes from the prompt: the parts of tmp/dlg/<clip>_plan.json carry speaker, start, end
   and text, no "file"; without takes and without Audio 1 it runs since 2026-12-30 (before: 'no Audio 1').
 - A clip without speech in plan.json: "coverage": true and no "line_times" (first and last 0 alone stop preflight.py with
@@ -1508,6 +1521,11 @@ Rules live in SKILL.md, not here.
   the first Sarah in its voice-over (8:20 to the end) and the first James in one phone line (6:44) up to version 21, until the editor asked where the voice-over came from (2026-12-30). Both had been cut
   again days after the recast out of takes/<scene>_iso.mp3. On the ad as it stood that morning the script names these two and no other, on the repaired one none. Run it right after a recast, after every
   re-cut or restore of a line, and before the final; 'unclear' is a line whose end we made ourselves, or one HappyWan spoke (then its guide counts).
+- cc_comfy.py runs a batch one job after the other (30 s of HappyWan took 802 s, the next one waited). Clips that do not need each other's
+  result go out side by side: one batch file per clip, one `run` per batch in the same command, started 12 s apart, then `wait`; five clips
+  (75 s) were all back in one wait and every row of costs.csv was right (C20_DESSERT_EN, 2026-12-31). One yes still covers exactly the listed jobs.
+- shot_spec.py, a setup with "arrangement": "depth": the first name in "frames" is written as the one nearer the camera, whatever "positions" say.
+  L04 SETUP A read 'Sarah nearer the camera' with James 2 m closer: put the nearer person first and read the SETUP line against the plan.
 - accent_check.py on a voice HappyWan made from words alone (no guide take, no sample; C20_DESSERT_EN, 2026-12-30): one woman read england 1.00 on
   every line, the other wavered sentence by sentence (england 0.97, us 1.00, australia 0.86; a 10 s test of one line: england 0.82 on its first
   sentence, us 0.99 on its second, 'african' 0.98 on the whole). vowel_check.py on the same stretches read British throughout: F3 at 2450 to 2790 Hz
