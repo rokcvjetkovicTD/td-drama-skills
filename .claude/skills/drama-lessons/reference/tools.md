@@ -859,6 +859,9 @@ Rules live in SKILL.md, not here.
   explaining, the person's own close-up in natural light, a real prop insert [L508, replaces L385]
 
 ## Edit lists and joins: assemble_sync.py, roughcut.py, scene_check.py seq, join_match.py, patch_film.py
+- `WARN float` with a jitter of 2 px and more in a shot where a hand is raised to the top edge: the box above the head follows the hand,
+  not the wall (C20_MUSEUM_DE S09: 36.8 px read, 1.0 px on the wall beside the hand). Before locking it, run steady_shots.py on a box
+  of wall only ("t0-t1:bX0,Y0,X1,Y1"); "moved up to 1 px" means the camera is still and the raw clip stays.
 - `WARN lips` of finish_wan.sh stands at the END of its line ("... shut in time 33% -> WARN lips"): a grep for `^WARN` misses it, and two
   clips went to the editor without a word about it (C20_MUSEUM_DE S05, S06, 2026-12-31). Grep `WARN` without the anchor. Then measure
   with lip_env.py per shot (no word times in it; lip_closures.py leaned on words that ended 0.1 to 0.3 s after the voice).
