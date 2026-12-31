@@ -396,6 +396,11 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   balanced by seconds, made 18 clips (466 s) in about 35 minutes. [L284, L347, L371]
 - The result sits on a host a cloud session cannot reach; cc_comfy.py fetches it through Command Center's file address
   (process.md 10). [L277]
+- Clip length (editor, C20_MUSEUM_DE, L702): clips as long as the model allows, up to 45 s. One clip carries a whole stretch of a scene at one
+  place with its shots as rows; a new clip starts only at a new place, at the length limit or where the references change.
+- Lips along a long clip (L746): over about 20 s measure the lips against the voice in every shot (lip_env.py), the last ones above all, because
+  their lead can grow. When every shot leads by more than the ad's approved clips, the clip's own sound goes earlier by the difference (free, one
+  to two frames) and the captions run again.
 
 ## 3. Seedance 2.5 (ads started on it)
 Everything here was measured on Seedance and is unproven on HappyWan until a HappyWan clip shows it (section 2). [L281]

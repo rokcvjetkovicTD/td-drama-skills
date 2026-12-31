@@ -136,6 +136,18 @@ backlight, crossed lines, wrong gaze, a camera moved because the room is small).
   redraws only what changed (about 2 s a setup); one full run at the end.
 - A whole scene lives in one setups file: a setup of a later moment brings its own "positions" (null = not here), and
   "colors" gives each mannequin the colour of its clothes, so no set piece moves between two staging files.
+- **Realistic scene before a demanding staging (R9; editor 2026-12-31, free).** Demanding = people sit, lie, drive, embrace, hand something over
+  or use furniture, stairs, a car, a bed, a table, three or more people. Boxes with a ball on top cannot show it: the car of C20_JACKET_EN passed on
+  boxes, and the stills then sat both women in front of the front seats, facing backwards, with the front of the car on another side in every shot.
+  1. Setups file: "bodies" (real_people.py: sex, age, height, weight, hair, clothes, pose with the hands and what they hold) and "pieces" (a Python
+     file with the set pieces in real shape and measures; `scripts/set_pieces_car.py` is a finished right-hand-drive car: copy it into the ad's blocking folder).
+  2. Render every setup and one extra view from the opposite side. Check in each: which way the seats and the bodies face, who sits on which side
+     (UK: the driver on the right), hips in the seat, hands on the thing, both looks meet, every camera on the same side of the line between the people,
+     the same thing (wheel, window, door) on the same screen side in every shot. A `WARN body ... out of reach` means the prop or the seat is wrong.
+  3. The editor sees these views before the price of the stills.
+  4. Each still is made from its own view: the view is @image1 ("keep the camera, the seats, both bodies' position, pose and the direction they face"),
+     then the sheets and the photoreal look of the place. The grey view goes to the image model only, never to the video model (R10).
+  5. Lay every still beside its view before the clip's price: a turned seat, body or side is a new still, never a clip.
 - **Moving storyboard (free, before any paid still or clip):** `scripts/previs.py blocking/<Lxx>_previs.json` plays every
   shot at its planned length from its own camera, with the walks, the hand-overs and the recorded lines; its table gives
   the median shot length and WARN lines. `scripts/set_map.py blocking/<Lxx>_setups.json blocking/<Lxx>_previs.json`
@@ -184,6 +196,10 @@ backlight, crossed lines, wrong gaze, a camera moved because the room is small).
   and renders `SETUP_<k>` to `locations/<Lxx>_blockout_<k>_<clip>.png`; with people shown the same call writes the
   `blocking/` view to compare. Then the still as above, its props named on the blockout's shapes ("the dark box",
   "the round disc") (C20 S20, L524).
+- A setup whose Blender view shows only a bare wall or an empty doorway is never sent to Seedream: it invents another
+  angle and can add a stranger despite "No people". Put something built behind the person (a cupboard edge, a door frame,
+  a shelf), or give the setup no still and describe the soft wall in the clip prompt. A plate prompt never says where a
+  person will stand or sit; it describes only the empty background (L475).
 
 ### Live Blender (the `blender` plugin), an extra on top of the script
 The script stays the standard build (R9): it needs no open Blender, and only it makes the checks (WARN lines), the
@@ -567,6 +583,10 @@ the new place to 1.5 to 2.5 s before its first word, and let the music swell int
   once with -crf 15 -preset slow -x264-params deblock=1,1; an audio-only version copies the video stream. Measure it:
   the step across rows and columns at multiples of 8 against the others, above the subtitles (sources 1.03-1.05;
   tools.md ffmpeg and shell; L528).
+- The clip's own sound first (editor, C20_MUSEUM_DE, L703): speech, room, steps and effects come from the video model, and the prompt names the
+  sounds the scene needs; a made or library sound only where the clip's own is missing or fails its check.
+- The pilot goes to the editor both ways, finished and raw as HappyWan made it (L710). Where the raw one is chosen the ad runs on the chain "raw":
+  one gain, no limiter, nothing restored, separated or laid under a clip.
 
 ## 8. Repairs (R27; tool notes: tools.md)
 - Word repair ladder (R27; editor, 2026-12-16: the start text's order, never ElevenLabs audio over a generated
@@ -628,6 +648,14 @@ the new place to 1.5 to 2.5 s before its first word, and let the music swell int
 - After every clip measure each speaker's loudness (ebur128 on their spans); a speaker more than about 1.5 LU off
   the others is lifted with a voice-only gain (demucs vocals about +3.5 dB, +2.5 dB at 3 kHz, +1.5 dB at 220 Hz,
   remixed with no_vocals); the room stays as it was (L241).
+- A doubtful word in a language the editor does not speak is never put to them as a question of how it sounds (L723): decide it by measurement
+  (vowel_check.py) and two recognisers in three windows, say in plain words what was found, make a free repair without asking, price a paid one.
+- On the "raw" chain a sound rebuilt inside a word (phoneme_fix.py) is heard as a cut, also when the recognisers read it right (L726): offer a new
+  take with a pronunciation note, priced, and play a rebuilt sound only as an excerpt beside the original. One whole vowel swapped for the same
+  speaker's own from the same clip (vowel_swap.py) passed, told to the editor (C20_MUSEUM_DE S12, "Tasse").
+- Sounds nobody in the picture makes (L767): read every wordless stretch of a HappyWan clip for short peaks 6 dB or more over its own room (50 ms
+  steps) and look at the frames under each. Steps in a shot where everybody stands are laid over, free, with short overlapping grains of the same
+  clip's quiet hall; the prompt row of a silent beat names what is heard (only the quiet hall).
 
 ## 9. Test bench: untested techniques become lessons (editor, 8 Dec 2026)
 Every "(untested)" idea in craft.md is tried once as a cheap A/B pair instead of being guessed in a full clip. The

@@ -29,6 +29,9 @@ A product is an image reference (`refs/`, `drama-ad/assets/product/`).
 - Flavour bags: check the flavour's exact name and pass that bag, not the generic one.
 - The cup: only the brushed silver, egg-shaped, handle-free Tasty Dose cup, with its lock line (Product locks below).
   The black matte tumbler of the onboarding is no longer used (editor, 8 Dec 2026): never write, show or plan it.
+- Coffee marks all NOT MARKED, a plain cup asked for until the product is named, but our pouch already on screen before
+  that line: ask the cup once at stage 1 with both options. The editor chose the silver cup beside the pouch from the
+  first drink on (R24, O14, L706).
 - Handle rule: where the silver cup is in shot, nothing has a handle. Ordinary coffee is a white paper cup; warm water
   comes from a glass jug without a handle. No foreign cups, bottles or thermoses next to our products.
 - Frother: only lies on the table. Scoop: the polished steel measuring scoop. "3 gifts" = the silver cup, the frother
@@ -102,6 +105,8 @@ Lock lines (the colleague's Tasty Dose ads; files in their `refs/`, ours from Dr
   side grip; never with a handled mug in shot.
 - **Decision (editor, 8 Dec 2026):** only the silver cup is used; the black tumbler is retired from the rules and from
   every prompt. A brief or an old file that still shows the tumbler is flagged at stage 1 and made with the silver cup.
+- When a line counts more ingredients than the script names and the pouch lists, the picture shows only those spoken by name; the number stays in
+  the speech and nothing is invented to fill it (editor, C20_MUSEUM_DE, L754).
 
 ## 4. Meta: never in a clip (show this instead)
 | Never | Show instead |

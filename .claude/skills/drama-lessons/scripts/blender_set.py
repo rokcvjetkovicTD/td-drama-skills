@@ -18,6 +18,10 @@ from the camera side into the room, z up; the room is centred on 0, 0; all camer
                  optional "z": metres above the ground (standing on a ladder rung or a step), "look": where the head
                  turns, like "face" (a person on a ladder faces the tree and looks back over the shoulder at the street)
   "colors": {"Emma": [0.75, 0.05, 0.05]}           the mannequin wears the colour of the person's clothes (else a fixed colour each)
+  "bodies": {"Sarah": {...}}                       real posed bodies (real_people.py) in place of the mannequins: needed wherever people sit, hold,
+                 reach, drive, lie or touch furniture. In "positions" x, y are then the hips; a sitting body needs "z" = its hips' height above the ground
+  "pieces": "blocking/<Lxx>_pieces.py"             a Python file run inside Blender after the furniture: real shapes for the set pieces a box cannot show
+                 (a car's inside, a bed, a counter, stairs); it may use bpy, Vector, math, mat, box, rbox, tube, FURN
   "light" (as for shot_spec) may add "pos": [x, y, z]; otherwise a source that names a window lights from the first
   window, one that names a lamp from the furniture item named "lamp", else a sun from the given side.
 Per setup, optional: "positions": {"James": {...}, "Claire": null} for a later moment on the same set (this setup only;
@@ -60,6 +64,10 @@ if not IN_BLENDER:
         glob.glob("/Applications/Blender*.app/Contents/MacOS/Blender") + [shutil.which("blender") or ""]
     blender = next((c for c in cands if c and os.path.exists(c)), None)
     if not blender: sys.exit("Blender not found: install it in /Applications or set BLENDER=<path to the Blender binary>")
+    if json.load(open(sys.argv[1], encoding="utf-8")).get("bodies"):   # real bodies in place of the boxes with a ball on top
+        q = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "real_people.py"), sys.argv[1]], capture_output=True, text=True)
+        print(q.stdout.strip())
+        if q.returncode: print("real_people.py stopped:\n" + q.stderr[-1500:]); sys.exit(1)
     r = subprocess.run([blender, "-b", "--factory-startup", "-P", os.path.abspath(__file__), "--", *sys.argv[1:],
                         "--cwd", os.getcwd()], capture_output=True, text=True)
     lines = [l[1:] for l in r.stdout.splitlines() if l.startswith("§")]
@@ -82,7 +90,7 @@ if not IN_BLENDER:
 # ------------------------------------------------------------------------------------------------------------------
 # 2. Inside Blender
 # ------------------------------------------------------------------------------------------------------------------
-from mathutils import Vector
+from mathutils import Matrix, Vector
 from bpy_extras.object_utils import world_to_camera_view
 
 argv = sys.argv[sys.argv.index("--") + 1:]
@@ -135,6 +143,33 @@ def box(name, center, dims, rgb, rot=0.0, emit=0.0, shape="box"):
     return o
 
 
+def link(name, verts, faces, rgb, smooth=True):
+    me = bpy.data.meshes.new(name); me.from_pydata([tuple(map(float, v)) for v in verts], [], [tuple(map(int, f)) for f in faces]); me.update()
+    o = bpy.data.objects.new(name, me); SC.collection.objects.link(o); me.materials.append(mat(tuple(rgb)))
+    if smooth: me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+    return o
+
+
+def rbox(name, center, dims, rgb, rot=(0, 0, 0), r=0.03, taper=1.0):
+    """a box with rounded edges (r, metres), turned by degrees about x, y, z; taper: the top's width against the bottom's"""
+    o = box(name, center, dims, rgb); bpy.context.view_layer.update(); me = o.data
+    for v in me.vertices:
+        k = taper if v.co.z > 0 else 1.0; v.co.x *= dims[0] * k; v.co.y *= dims[1]; v.co.z *= dims[2]
+    o.scale = (1, 1, 1); o.rotation_euler = [math.radians(a) for a in rot]
+    b = o.modifiers.new("b", "BEVEL"); b.width = min(r, min(dims) * 0.49); b.segments = 4; me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+    try: me.use_auto_smooth = True; me.auto_smooth_angle = math.radians(50)
+    except Exception: pass
+    return o
+
+
+def tube(name, pts, radius, rgb, flat=1.0):
+    """a round bar through points: a pillar, a rail, a belt (flat < 1), a wheel's rim"""
+    cu = bpy.data.curves.new(name, "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = radius; cu.bevel_resolution = 4; cu.use_fill_caps = True
+    sp = cu.splines.new("POLY"); sp.points.add(len(pts) - 1)
+    for q, p_ in zip(sp.points, pts): q.co = (*p_, 1)
+    o = bpy.data.objects.new(name, cu); SC.collection.objects.link(o); cu.materials.append(mat(tuple(rgb))); return o
+
+
 # ---- room ----------------------------------------------------------------------------------------------------------
 T = 0.1
 WALL, FLOOR = (0.82, 0.80, 0.75), (0.45, 0.35, 0.27)
@@ -176,6 +211,8 @@ for f in D.get("furniture", []):
         o.rotation_euler = (math.radians(-f["tilt"]), 0, math.radians(f.get("rot", 0)))
     FURN[f["name"]] = f
 
+if D.get("pieces"): exec(compile(open(D["pieces"], encoding="utf-8").read(), D["pieces"], "exec"))
+
 # ---- people (grey mannequins with a nose that shows where they face) -----------------------------------------------
 people_col = bpy.data.collections.new("people"); SC.collection.children.link(people_col)
 POS, POST = D.get("positions", {}), {n: (v if isinstance(v, str) else "standing") for n, v in D.get("people", {}).items()}
@@ -185,11 +222,25 @@ def facing_angle(name, key="face"):
     """The body's facing ("face"), or with key="look" where the head turns (a person on a ladder facing the tree who looks
     back over the shoulder at the street); "look" falls back to "face"."""
     p = POS[name]; f = p.get(key, p.get("face", 180))
+    if key == "look" and name in BODIES:   # a real body's head says where it looks
+        z, M, _ = body_of(name); v = M @ (Matrix(z["head_R"]) @ Vector((0, -1, 0))); return math.atan2(v.x, v.y)
     if isinstance(f, str) and f in POS: return math.atan2(POS[f]["x"] - p["x"], POS[f]["y"] - p["y"])
     return math.radians(float(f)) if not isinstance(f, str) else math.pi
 
 
+BODIES = D.get("bodies", {}); _bodies = {}; NOW = [None]   # NOW: the setup being built, for a pose of its own
+
+
+def body_of(name):
+    """the body's file for this moment, its turn about z and where its hips are"""
+    own = f"blocking/bodies/{LOC}_{name}_{NOW[0]}.json"; f = own if NOW[0] and "pose" in ((D["setups"][NOW[0]].get("positions") or {}).get(name) or {}) else f"blocking/bodies/{LOC}_{name}.json"
+    if f not in _bodies: _bodies[f] = json.load(open(f, encoding="utf-8"))
+    z = _bodies[f]; p = POS[name]
+    return z, Matrix.Rotation(math.pi - facing_angle(name), 3, "Z"), Vector((p["x"], p["y"], p.get("z", 0.55) if z["sit"] else p.get("z", 0.0) - z["foot"]))
+
+
 def eye(name):
+    if name in BODIES: z, M, at = body_of(name); return M @ Vector(z["eye"]) + at
     p = POS[name]; return Vector((p["x"], p["y"], EYE_Z[POST.get(name, "standing")] + p.get("z", 0.0)))   # "z": standing on a rung, a step, a stage
 
 
@@ -203,6 +254,36 @@ def build_people():
         post = POST.get(n, "standing"); a = facing_angle(n)
         own = D.get("colors", {}).get(n); rgb = tuple(own) if own else PERSON_COLORS[ORDER.index(n) % len(PERSON_COLORS)]
         e = eye(n); objs = []
+        if n in BODIES:
+            z, M, at = body_of(n); b_ = BODIES[n]; V = [M @ Vector(v) + at for v in z["V"]]; skin = (0.80, 0.60, 0.50)
+            o = link(f"{n}_body", V, z["F"], skin); rgbs = [skin, b_.get("top", rgb), b_.get("legs", (0.12, 0.16, 0.26)), b_.get("shoes", (0.2, 0.14, 0.1)), b_.get("hair_color", (0.12, 0.08, 0.05)), (0.85, 0.84, 0.82), (0.07, 0.05, 0.04), (0.60, 0.30, 0.28)]
+            for c_ in rgbs[1:]: o.data.materials.append(mat(tuple(c_)))
+            o.data.polygons.foreach_set("material_index", z["grp"]); objs.append(o)
+            if b_.get("hair", "short") != "none":   # a cap round the skull, for longer hair a curtain at the back and the sides
+                hc = b_.get("hair_color", (0.12, 0.08, 0.05)); Rh = M @ Matrix(z["head_R"]); long_ = {"short": 0.0, "chin": 0.10, "shoulder": 0.20, "long": 0.34}[b_.get("hair", "short")]
+                vs, fs = [], []; nu, nv = 28, 14; up0 = Rh @ Vector((0, 0.095, 0.035)) + e
+                for iv in range(nv + 1):
+                    for iu in range(nu + 1):
+                        th = math.radians(-180 + 360 * iu / nu); ph = math.radians(90 * iv / nv)   # 0 = the back of the head
+                        front = max(0.0, -math.cos(th)); low = -0.02 - long_ * (1 - front ** 0.5) if front < 0.55 else 0.062 * front
+                        x_, y_ = math.sin(th) * 0.095, math.cos(th) * 0.112
+                        if iv <= nv // 2: q = iv / (nv // 2); zz = low + (0.02 - low) * q; sc = 1.0
+                        else: a_ = math.pi / 2 * (iv - nv // 2) / (nv - nv // 2); zz = 0.02 + 0.105 * math.sin(a_); sc = math.cos(a_)
+                        vs.append(Rh @ Vector((x_ * sc, y_ * sc, zz)) + up0)
+                for iv in range(nv):
+                    for iu in range(nu): k0 = iv * (nu + 1) + iu; fs.append((k0, k0 + 1, k0 + nu + 2, k0 + nu + 1))
+                objs.append(link(f"{n}_hair", vs, fs, hc))
+            cR = M @ Matrix(z["chest_R"]); nk = M @ Vector(z["neck"]) + at   # a collar: a ring round the neck, lower at the throat
+            ring = [nk + cR @ Vector((math.sin(q) * 0.092, math.cos(q) * 0.086 - 0.010, 0.004 + 0.030 * math.cos(q))) for q in (2 * math.pi * k_ / 36 for k_ in range(37))]
+            objs.append(tube(f"{n}_collar", ring, 0.026, rgbs[1]))
+            pose = ((D["setups"][NOW[0]].get("positions") or {}).get(n) or {}).get("pose") if NOW[0] else None
+            for h_ in (pose or b_.get("pose", {})).get("holds", []):   # what the person holds, in the body's own frame like the hands
+                o = box(f"{n}_{h_['name']}", tuple(M @ Vector(h_["at"]) + at), h_["dims"], tuple(h_.get("color", (.8, .8, .8))), shape=h_.get("shape", "box"))
+                rx, ry, rz = h_.get("rot", (0, 0, 0)); o.rotation_euler = (math.radians(rx), math.radians(ry), math.radians(rz) + math.pi - facing_angle(n)); objs.append(o)
+            for o in objs:
+                for c in list(o.users_collection): c.objects.unlink(o)
+                people_col.objects.link(o)
+            continue
         fwd = Vector((math.sin(a), math.cos(a), 0))
         if post == "sitting":
             objs.append(box(f"{n}_chair", (p["x"] - fwd.x * 0.05, p["y"] - fwd.y * 0.05, 0.23), (0.45, 0.45, 0.46), (0.25, 0.2, 0.15), math.degrees(-a)))
@@ -267,7 +348,9 @@ except Exception:
     pass
 eng = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
 SC.render.engine = "BLENDER_EEVEE" if "BLENDER_EEVEE" in eng else ("BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in eng else "BLENDER_WORKBENCH")
-try: SC.eevee.taa_render_samples = 16 if QUICK else 32
+try:
+    SC.eevee.taa_render_samples = 16 if QUICK else 32
+    if BODIES: SC.eevee.use_gtao = True; SC.eevee.gtao_distance = 0.5; SC.eevee.gtao_factor = 1.6; SC.eevee.use_soft_shadows = True; li.data.angle = 0.3 if li.data.type == "SUN" else 0
 except Exception: pass
 bpy.context.view_layer.update()
 
@@ -388,7 +471,9 @@ for k, st in setups.items():
     if ONLY and k not in ONLY: continue
     size = st.get("size", "MS").upper()
     now = {**BASE_POS, **st.get("positions", {})}; now = {n: p for n, p in now.items() if p}   # null = this person is not here now
-    if now != POS:
+    fresh = any(n in BODIES and p and "pose" in p for n, p in (st.get("positions") or {}).items()) or NOW[0] != k and any(n in BODIES for n in now)
+    NOW[0] = k
+    if now != POS or fresh:
         POS.clear(); POS.update(now); build_people(); bpy.context.view_layer.update(); depsgraph = bpy.context.evaluated_depsgraph_get()
     pos, aim, lens, h, notes = place(k, st)
     cam = make_cam(f"SETUP_{k}", pos, aim, lens); set_res(True); bpy.context.view_layer.update()
@@ -465,7 +550,8 @@ def keep(path, new, key=None):
 pp, cp = f"tmp/{LOC}_photoreal_prompts.json", f"blocking/{LOC}_cameras.json"
 if not VIEWS or not os.path.exists(pp): json.dump(keep(pp, prompts), open(pp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 json.dump(keep(cp, report, "setups"), open(cp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-if POS != BASE_POS: POS.clear(); POS.update(BASE_POS); build_people()
+NOW[0] = None
+if POS != BASE_POS or BODIES: POS.clear(); POS.update(BASE_POS); build_people()
 people_col.hide_render = False
 bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(f"blocking/{LOC}_set.blend"))
 say(f"renders: blocking/{LOC}_view_<setup>.png (with mannequins), locations/{LOC}_blockout_<setup>.png (empty, to make photoreal)")
