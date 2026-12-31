@@ -18785,7 +18785,7 @@
    "rule": "When the editor names single voices as unclear, poor or of the wrong sex after the voices are polished, audit each named speaker apart before any more processing: the pitch and the per-line score of their lines in the film, in the model's raw voice and in the guide take (voice_audit.py, voice_score.py line by line). A fault that is already in the raw voice or the take is a performance to make again or a voice to recast, said to the editor with its price, not a chain to tune.",
    "why": "Whole-clip scores hide a weak speaker beside a strong one, and every further filter costs a weak voice quality: the cast voice sets the ceiling of what the video model re-performs.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_OMA_DE"
    ],
@@ -18795,6 +18795,11 @@
      "date": "2026-12-30",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE rough cut v4, 2026-12-30: four voices named in one review. The friend's takes lie at 148 Hz (lines at 124 to 129 Hz in the film, raw 129): she 'sounds male'. The husband's lines score 7.38 restored, 7.35 polished, 7.25 with the compressor (the women 7.61), the trainer's 7.17, 7.08, 6.95, his raw voice 6.75; a tone of their own moved them by under 0.15. The shout scores P808 2.9 raw, 2.7 as take, 2.4 to 2.7 processed"
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE 2026-12-31: the seamstress, named three times: tone and level changes on her finished voice never satisfied, the clip made again natively and restored went from PQ 7.24 to 8.07 and the editor approved the cut ('v11 OK'). The same with one doubled word: the free repair was heard, the sentence made again was right"
     }
    ]
   },
