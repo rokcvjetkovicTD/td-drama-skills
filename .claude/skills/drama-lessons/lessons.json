@@ -1,5 +1,5 @@
 {
- "next_id": 759,
+ "next_id": 760,
  "lessons": [
   {
    "id": 1,
@@ -19748,6 +19748,25 @@
   },
   {
    "id": 758,
+   "stage": "dialogue",
+   "rule": "A voice-over spoken inside a scene clip is safe only where the narrator's face is away from the camera, small or busy breathing: with her face readable and quiet HappyWan lip-synced the narration, although the prompt called it a voice-over and closed every lip. For such a shot leave the narration out of the clip and lay it from a clip where it worked, or plan two seconds of closed lips in each shot and move the sentence there in the edit.",
+   "why": "The narrator seems to talk to herself on screen, and the shot's own beat (here pushing the bread away) falls on the moving lips and is lost.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_JACKET_EN",
+     "text": "C20_JACKET_EN, 2026-12-30 and 31: S02 (her back to the camera) and S40 (running towards the camera, breathing) passed; S41 (at the table and at the mirror, 10 s) spoke both sentences with her lips. Repaired free: the sentences moved 2 to 3 s onto closed lips, the bread as a crop of 240x427."
+    }
+   ]
+  },
+  {
+   "id": 759,
    "stage": "qa",
    "rule": "Before a final goes out, check that every line is heard in its own speaker's voice (voice_who.py on the voices layer), above all in clips with two women or two men: HappyWan can swap the two voices for one sentence inside a clip whose words, lips and captions are all right. The sentence is given back its speaker's timbre with voice_to.py, free, before a new generation is thought of.",
    "why": "No other check hears it: the recogniser reads the same words, the quality score is high and the pitch of two people of one age is alike; a reviewer hears it at once inside one shot.",
