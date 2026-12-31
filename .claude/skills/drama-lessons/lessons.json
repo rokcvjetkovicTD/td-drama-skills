@@ -1,5 +1,5 @@
 {
- "next_id": 760,
+ "next_id": 761,
  "lessons": [
   {
    "id": 1,
@@ -19781,6 +19781,25 @@
      "date": "2026-12-31",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE video 21, 2026-12-31, rejected: 'The two women's voices switch during the kitchen conversation' at 4:56-4:58 and 5:02-5:04 (S23). Measured: 0.72 to the own speaker against 0.90 to the other, already in the raw clip; after the repair 0.86 and 0.92, PQ 7.8 and 7.6, timing the same"
+    }
+   ]
+  },
+  {
+   "id": 760,
+   "stage": "voices",
+   "rule": "A voice sample that worked in one clip does not guarantee the accent in the next: measure the accent of every new clip of a character on its voice alone before the edit, also when the sample itself reads British.",
+   "why": "The same sample gave a British clip and two American ones, so a check of the first clip only lets a wrong accent through.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_JACKET_EN",
+     "text": "S52 British 1.00, S53 and S54 American 1.00 with the same Charlotte sample (3.5 s, from S50); r-words of S53 F3 1730 to 1950 Hz; speaker likeness 0.89 to 0.92"
     }
    ]
   }
