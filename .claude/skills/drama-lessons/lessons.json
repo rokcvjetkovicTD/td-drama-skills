@@ -18662,10 +18662,11 @@
    "rule": "Send every pilot to the editor both ways, the finished clip and the raw clip as HappyWan made it, and let the ear choose the ad's voice chain. Where the raw one is chosen the ad goes on the chain \"raw\": each clip keeps HappyWan's own sound, voice, room and events together, with one gain and no limiter, and nothing is restored, separated or laid under it.",
    "why": "A chain that scores higher on a meter can still be the worse one to the ear that decides, and every step of it costs time on every clip.",
    "status": "confirmed",
-   "seen": 2,
+   "seen": 3,
    "ads": [
     "C20_JACKET_EN",
-    "C20_MUSEUM_DE"
+    "C20_MUSEUM_DE",
+    "C20_CHAIR_EN"
    ],
    "created": "2026-12-30",
    "evidence": [
@@ -18678,6 +18679,11 @@
      "date": "2026-12-30",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE S01 (3D animated, three speakers from descriptions): sent raw and finished, the editor chose 'Surova iz HappyWan'; the raw chain's voice score read 6.8 against 7.3 to 8.1 restored, the ear chose raw all the same"
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CHAIR_EN",
+     "text": "Pilot I2 sent both ways at one loudness (restored PQ 8.1, raw 6.5); the editor chose the raw one: 'Variacija B je top.'"
     }
    ]
   },
