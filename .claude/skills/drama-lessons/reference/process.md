@@ -140,7 +140,7 @@ backlight, crossed lines, wrong gaze, a camera moved because the room is small).
   or use furniture, stairs, a car, a bed, a table, three or more people. Boxes with a ball on top cannot show it: the car of C20_JACKET_EN passed on
   boxes, and the stills then sat both women in front of the front seats, facing backwards, with the front of the car on another side in every shot.
   1. Setups file: "bodies" (real_people.py: sex, age, height, weight, hair, clothes, pose with the hands and what they hold) and "pieces" (a Python
-     file with the set pieces in real shape and measures; `reference/set_pieces_car.py` is a finished right-hand-drive car).
+     file with the set pieces in real shape and measures; `scripts/set_pieces_car.py` is a finished right-hand-drive car: copy it as blocking/<Lxx>_pieces.py).
   2. Render every setup and one extra view from the opposite side. Check in each: which way the seats and the bodies face, who sits on which side
      (UK: the driver on the right), hips in the seat, hands on the thing, both looks meet, every camera on the same side of the line between the people,
      the same thing (wheel, window, door) on the same screen side in every shot. A `WARN body ... out of reach` means the prop or the seat is wrong.
