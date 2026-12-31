@@ -19874,10 +19874,11 @@
    "stage": "characters",
    "rule": "When an overweight before sheet comes back with a pregnant-looking stomach dome, do not pay for a second word-only edit: straighten the front outline of the dress in the side views with a local warp and flatten the round shading in the front views, free, then use that sheet as the reference.",
    "why": "Seedream kept the dome through two paid edits that described a soft, low stomach; the outline is a small local shape on a plain grey background, so moving it is a local fix (R13) and costs nothing.",
-   "status": "candidate",
-   "seen": 1,
+   "status": "confirmed",
+   "seen": 2,
    "ads": [
-    "C20_CHAIR_EN"
+    "C20_CHAIR_EN",
+    "C20_CURTAIN_EN"
    ],
    "created": "2026-12-31",
    "evidence": [
@@ -19885,6 +19886,11 @@
      "date": "2026-12-31",
      "ad": "C20_CHAIR_EN",
      "text": "C20_CHAIR_EN, Sarah before t1, t2 (stomach described), t3 (tie belt added): all three still read as pregnant in profile; the local warp of 14 to 15 px at 2560 px width gave an overweight outline."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CURTAIN_EN",
+     "text": "Helen_before t1 (dome in both profiles): one local warp of up to 18 px at 2560 px plus flattened front shading fixed it free; the dress edge is found by brightness, a colour mask misses the shaded side"
     }
    ]
   },
