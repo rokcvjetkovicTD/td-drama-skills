@@ -243,7 +243,7 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
   Seen 2x (C20_JACKET_EN); last: note: The sighting with the text 'x' was a mistyped command, not evidence: this lesson has been seen once, in C20_JACKET_EN, so do not count it as two.
 - [L762] *Candidate*: When a clip comes back American although its British sample was attached, repeat it with a longer sample from a clip that read British (6 to 7 s instead of 3.5 s) and name the line's r-words in the prompt: the r after a vowel stays silent, each ends on a plain long vowel.  
   Why: The accent instruction alone was not enough; the longer sample and the named words together removed the American r in one redo, which of the two did it is not separated.  
-  Seen 1x (C20_JACKET_EN); last: S53 and S54: t1 American 1.00, t2 American 0.00 in all four stretches (British 0.15, 1.00, 0.00, 1.00); F3 of work, short, stores, more, harder from 1727-2187 to 2343-2840 Hz
+  Seen 2x (C20_JACKET_EN); last: The same recipe (6.8 s British sample, the line's r-words named) used from the first take in the car: S60, S62, S63, S64 all American 0.00 in every stretch, British 0.84 to 1.00 in five of seven, two undecided (0.17, 0.01); no redo needed
 
 ## Dialogue takes
 - [L61] *Candidate*: In 'spoken' (never in 'text'), write hard words the way they are said and stress the key word: 'Kordyzeps', 'Reischi', 'Pilz-Kaffee' (hyphen, after a pause when it follows the brand), and capitals for a word that carries the meaning ('Du starrst SIE ... an'). Check the result with an isolated transcription of a tight window around the word; a wide window lets the recogniser drift ('eines' for 'deines').  

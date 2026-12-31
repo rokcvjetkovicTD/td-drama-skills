@@ -19894,7 +19894,7 @@
    "rule": "When a clip comes back American although its British sample was attached, repeat it with a longer sample from a clip that read British (6 to 7 s instead of 3.5 s) and name the line's r-words in the prompt: the r after a vowel stays silent, each ends on a plain long vowel.",
    "why": "The accent instruction alone was not enough; the longer sample and the named words together removed the American r in one redo, which of the two did it is not separated.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_JACKET_EN"
    ],
@@ -19904,6 +19904,11 @@
      "date": "2026-12-31",
      "ad": "C20_JACKET_EN",
      "text": "S53 and S54: t1 American 1.00, t2 American 0.00 in all four stretches (British 0.15, 1.00, 0.00, 1.00); F3 of work, short, stores, more, harder from 1727-2187 to 2343-2840 Hz"
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_JACKET_EN",
+     "text": "The same recipe (6.8 s British sample, the line's r-words named) used from the first take in the car: S60, S62, S63, S64 all American 0.00 in every stretch, British 0.84 to 1.00 in five of seven, two undecided (0.17, 0.01); no redo needed"
     }
    ]
   },
