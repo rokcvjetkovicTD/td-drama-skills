@@ -1356,6 +1356,9 @@ Rules live in SKILL.md, not here.
   the quiet clips only, at the level that lifts their floor to that of the clips beside them (power difference of the two floors), and
   send the cut both ways, raw and evened. C20_JACKET_EN intro 3: two spoken clips had come with a floor 5 to 7 dB lower than the rest;
   steps of up to 11 dB fell to 3 dB or less. Lifting one of the two alone only moved the step to the next cut.
+- skip_smooth.py writes no `_smooth.mp4` when it finds nothing to smooth ('left alone'): take the raw clip then, and after a second take
+  compare clips/<clip>.mp4 with the first one (cmp) before the cut is built. finish_lines.py given a file that is not there leaves the
+  old clip in place and prints only 'No such file' (C20_JACKET_EN S30: the cut nearly went out with the faulty first take).
 - Do not start finish_lines.py while skip_smooth.py is still writing its <raw>_smooth.mp4: the file exists before it is whole ('moov atom
   not found'); wait for the line "-> raw/..._smooth.mp4".
 - finish_lines.py on a clip whose speech comes from the prompt: the parts of tmp/dlg/<clip>_plan.json carry speaker, start, end
