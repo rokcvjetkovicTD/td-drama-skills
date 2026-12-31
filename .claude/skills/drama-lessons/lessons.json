@@ -1,5 +1,5 @@
 {
- "next_id": 747,
+ "next_id": 749,
  "lessons": [
   {
    "id": 1,
@@ -18602,7 +18602,7 @@
    "rule": "A row names a person only when that person may be seen in the shot: 'her eyes follow someone who turns away from her' put a stranger into a close single, crossing the foreground for 0.7 s, against a negative prompt of 'a man in the frame' and only her sheet attached. Direct eyes by their path and pace ('her eyes move slowly from screen-left to the left edge of the frame and stay there'), and keep background people out of the row whose last second must show her alone: travellers asked for as 'far behind her, small and out of focus' came at half her height right behind her.",
    "why": "An unplanned person in a single costs the reaction it was made for, or a regeneration; a second look at the row before the price costs nothing.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_JACKET_EN"
    ],
@@ -18612,6 +18612,11 @@
      "date": "2026-12-30",
      "ad": "C20_JACKET_EN",
      "text": "C20_JACKET_EN S01 pilot, 2026-12-30 (HappyWan, 13 s, three rows): row 2 held 'her eyes follow someone who turns away from her': a dark-haired man in a dark jacket, not the husband, crosses the foreground at 6.2 to 6.9 s; row 3 held 'Far behind her two travellers with wheeled suitcases cross the hall ... small and out of focus': a woman and a man pass directly behind her at 11 to 12.5 s. scene_check.py pre, preflight.py and people_check.py passed."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_JACKET_EN",
+     "text": "C20_JACKET_EN S30 and S31, 2026-12-31: the same fault from LAYOUT, not from a row: 'Lily comes down the stairs' stood in the LAYOUT of two clips without her, beside 'a family house': a small child walked down the stairs behind the husband from 2.4 s and entered at the edge in the second clip. LAYOUT too names only the people of the clip, and says that the stairs and the rooms behind are empty."
     }
    ]
   },
@@ -19465,6 +19470,44 @@
      "date": "2026-12-31",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE: S01 to S04 (14 to 23 s) lead by 60 to 110 ms; S05 (24 s) 120 to 150, S06 (42 s) 110 to 150, S08 (31 s) 130 to 170, each growing towards the end. S08's sound moved 70 ms earlier: 60 to 100 ms, like the approved ones."
+    }
+   ]
+  },
+  {
+   "id": 747,
+   "stage": "prompts",
+   "rule": "In a set of clips made from one prompt template, a rule or a RULES line that names a prop goes only into the clips whose references hold that prop. 'No readable text except the small logo on the cup' in a clip without the cup's picture put a white handled mug with an invented logo on the counter beside our pouch. And name on which side of a counter a seated person is in his own row ('the counter is behind him; the frame ends at his chest'): a close shot whose background plate ends in a counter top can set him behind it.",
+   "why": "The faults sit in the product's own shot and in a key line's close shot; each costs a punch-in that crops the picture or a new take.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DADBOD_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_DADBOD_EN",
+     "text": "C20_DADBOD_EN, 2026-12-31: S08a_t1 (the mug blurred on the shelf) and S09a_t1 (at the left edge beside the BURN pouch) had the line without a cup image; S09b and S09f, with the cup attached and 'the only things standing on the counter are the pouch and the one handle-free silver cup', were clean. S07c_t1 set the lead behind the counter, its four sister clips from the same template did not; cropped with a 1.2 punch-in."
+    }
+   ]
+  },
+  {
+   "id": 748,
+   "stage": "prompts",
+   "rule": "A cupboard that closes on screen is written and referenced as one single door: say which side its hinges are on, that the other side of the opening is a fixed panel, and that every neighbouring door is closed and still from the first frame; pass a start picture that shows exactly that. A plain 'open wall cupboard' comes out as a double one, its second door open edge-on and hard to see, and both doors shut when the person pushes one.",
+   "why": "A door that moves by itself reads as a mistake at once, no cut hides it, and the clip is paid for again.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DESSERT_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_DESSERT_EN",
+     "text": "BUPC S49 S13 (week one, 5 s), 2026-12-31: the editor: 'Trenutno se zapreta obe vratci, čeprav zapira samo ena. Zaprejo naj se samo tista, ki jih zapira.' Our own check of the sheet had passed it: look at every moving door frame by frame."
     }
    ]
   }
