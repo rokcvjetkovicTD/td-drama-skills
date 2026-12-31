@@ -1,5 +1,5 @@
 {
- "next_id": 743,
+ "next_id": 745,
  "lessons": [
   {
    "id": 1,
@@ -18851,7 +18851,7 @@
    "rule": "A voice made from its description alone can come out in the wrong accent for some speakers of an ad and right for others, and the words 'a natural British accent' in the voice line did not turn it. What turned it in one try: the place and the people named as English in FORMAT and CHARACTERS ('set in London', 'an Englishwoman from London'), the accent written out by its sounds in the voice line, 'in her London accent' beside the line in its row, and one word of the line described as it is said there ('mum' with the short vowel of 'cup'; 'car' as a long open 'ah'). Make a speaker's first speaking clip a short one (the line alone, 4 s), and measure it on the voice alone (voice_restore.py --out, then accent_check.py) and on the r in 'your' or 'car' (vowel_check.py) before the scene around it is paid for: the raw clip with its room read one of the two British voices as American.",
    "why": "Two full clips were paid twice and still cannot go into a UK ad; a 4 s clip of the line alone would have shown it for a third of the price.",
    "status": "candidate",
-   "seen": 3,
+   "seen": 4,
    "ads": [
     "C20_JACKET_EN"
    ],
@@ -18876,6 +18876,11 @@
      "date": "2026-12-31",
      "ad": "",
      "text": "C20_DRIVEWAY_EN: five speakers named as English from Surrey in FORMAT and CHARACTERS with the accent written by its sounds; the meter read two as England (0.97 and 0.98), one (1.4 s) as New Zealand, two as American (0.70 to 1.00, on the raw and on the restored voice) although their final r and long vowels measured British: the wording does not hold for every speaker, so each one gets its short first clip"
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "C20_DRIVEWAY_EN, second try of the two speakers that read American: 'born and raised in London', 'in his London accent' and other sound notes in place of Surrey changed nothing (us 1.00 on 3.3 s, 0.88 on 1.6 s of the restored voice), while two others with the Surrey wording read England at once: rewording the accent is not a reliable fix, the ear decides, and the next try is the speaker's longer line, not the same line again"
     }
    ],
    "history": [
@@ -19347,6 +19352,44 @@
      "date": "2026-12-31",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE S04_t1: the silver cup's image was attached for one wide shot of 4 s; the guide's 'small blank brass name badge' read 'Tasty Dose' in both her singles, although three clips without that image kept it blank. Taken off free, on the luma plane alone, so no colour moved."
+    }
+   ]
+  },
+  {
+   "id": 743,
+   "stage": "locations",
+   "rule": "Before a detail still of a story prop is ordered, read the brief's gestures at it ('she points to the face and belly of the model') and list the parts the prop needs for them; hold the finished still against that list and tell the editor about every part that is missing, with the still.",
+   "why": "A prop that looks right but lacks the part an actor must point at is found only when the clip is written, after the wides that show it are paid for.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_MUSEUM_DE"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE L03: the drain model came as two crossed glowing tubes and was called right ('abstract, no anatomy'); the brief has the teacher point at its face and its belly. Made again as a clear glass bust with tubes in the cheeks, the neck and the middle (0.04 USD) before the first clip that shows it."
+    }
+   ]
+  },
+  {
+   "id": 744,
+   "stage": "locations",
+   "rule": "A female mannequin or glass figure ordered from Seedream comes with a modelled bust; the prompt names the state wanted: 'a smooth, flat, simple torso like a dress form, one unbroken surface from the collar to the waist', and the still is zoomed there before it is shown.",
+   "why": "A nude-looking bust in a scene with children is a Meta risk and unsuited to the story.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_MUSEUM_DE"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE L03_V_t2: 'a smooth torso' gave full breasts in clear glass; smoothed free with the glass colour beside them, the middle tubes and outline kept."
     }
    ]
   }
