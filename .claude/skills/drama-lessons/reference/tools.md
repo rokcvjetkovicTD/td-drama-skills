@@ -571,6 +571,11 @@ Rules live in SKILL.md, not here.
 - A film graded with its captions in it (the edit copies carry them): one lut1d per place, chosen by frame with enable='between(n,a,b)' in
   a -filter_script file, whites rolled off to 240, so a caption stays white. 3 min for 11.5 min of film; the sound stream-copied from the
   approved mix (md5 equal).
+- A symbol the brief asks for (an alarm that rings louder) made free as an insert of its own: `scripts/examples/beacon_insert_example.py`
+  renders one turn of a red warning beacon in the dark in Blender (24 stills, about 25 s each on 4 cores; this build has no denoiser: the
+  dome is tinted clear plastic with a scattering part, never real glass, whose caustics are slow and noisy), `beacon_clips_example.py`
+  takes the noise off and makes the calm and the faster insert. At most two turns a second: over three red flashes a second can
+  harm sensitive viewers.
 - Taking a picture insert out of a cut (C20_OMA_DE, the editor took back an insert he had chosen at stage 1): an insert baked into an
   edit copy is picture only, so the copy is built again without it and the film's sound is laid back unchanged (check: the new
   dialogue stem equals the old one sample for sample, the edit list and the starts are the same; then the old sound and the mix with
