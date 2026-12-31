@@ -1,5 +1,5 @@
 {
- "next_id": 772,
+ "next_id": 773,
  "lessons": [
   {
    "id": 1,
@@ -20139,6 +20139,25 @@
    ],
    "history": [
     "Music ordered inside HappyWan clips does not run on across a cut: with one written description and the first clip's own music passed to the second as a reference audio, key and instruments hold, but the second clip starts its music over, at another level, and lets it fade under the words. The ad's music stays one bed laid in the edit."
+   ]
+  },
+  {
+   "id": 772,
+   "stage": "locations",
+   "rule": "A public place (a restaurant, a cafe, a waiting room) is planned as a working business before its photo: besides the furniture the story uses it has other tables with other guests, a believable walkway and hardly any empty floor, and any table a character needs later stays free in every picture.",
+   "why": "With only the story's own tables the restaurant looks like a hired hall, and a stranger who steps in has no reason to be there.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_CHAIR_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CHAIR_EN",
+     "text": "Editor on the first wide: 'ali ima takšna postavitev miz smisel oz namen?', then 'Dodaj mizice'. The photo edit had put guests at the table the stranger comes from; it was set back free from the earlier photo."
+    }
    ]
   }
  ]

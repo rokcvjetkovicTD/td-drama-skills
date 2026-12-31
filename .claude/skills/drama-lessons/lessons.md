@@ -143,6 +143,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L770] **Confirmed**: Place every camera of a car, a small room or a crowded set where a crew could stand, with the thing that shows the front (the steering wheel) whole beside its user and absent elsewhere; blender_set.py landmarks measures it  
   Why: A camera inside the dashboard or in the place of the wheel gives a cut or floating wheel, invented bars and a driver without a wheel  
   Seen 1x (C20_JACKET_EN); last: Editor on the car stills L10_A2 to E2: 'pazi na volan in kader, camera movement, postavitev kamere, so velike napake v slikah že'
+- [L772] **Confirmed**: A public place (a restaurant, a cafe, a waiting room) is planned as a working business before its photo: besides the furniture the story uses it has other tables with other guests, a believable walkway and hardly any empty floor, and any table a character needs later stays free in every picture.  
+  Why: With only the story's own tables the restaurant looks like a hired hall, and a stranger who steps in has no reason to be there.  
+  Seen 1x (C20_CHAIR_EN); last: Editor on the first wide: 'ali ima takšna postavitev miz smisel oz namen?', then 'Dodaj mizice'. The photo edit had put guests at the table the stranger comes from; it was set back free from the earlier photo.
 - [L102] *Candidate*: Close exterior sets on every side with real boundaries (the house wing, hedges, a fence) in the setups file; a 9:16 setup looking into an open, unmodelled side made Seedream invent the place, mirror the house to the wrong side and add a table that is not in the master.  
   Why: Reverse angles see what the master never shows; without geometry the model guesses.  
   Seen 1x (C20_FUENFZIG_DE); last: C20_FUENFZIG_DE L01_B t1 (0.051 USD): house on the left instead of the right, the cake on an invented small round table.
