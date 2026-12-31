@@ -205,6 +205,12 @@ what depends on the model: its call, its limits, how it behaves and what it cost
   bright, friendly baritone': the words did not set the pitch, so the editor hears a first native clip before its sample is cut (R14).
   The shout came higher and rougher than the one made after a take (357 Hz against 248, HNR 11.4 against 14.1 dB), which is what a
   shout is; P808 reads both at 2.7 to 2.9 and cannot tell them apart.
+- A speaker seen from afar (a wide and a medium wide) whose voice came muffled and roomy when made after a take, made again without
+  one (C20_OMA_DE S41, 2026-12-31): CHARACTERS asked for 'a clear, bright, lively and warm voice, firm and full ... close and dry ...
+  with a microphone right in front of her, equally close in both shots' and DIALOGUE repeated 'recorded close and dry in both shots'.
+  The raw sound scored as before (PQ 6.6), but the restoration made far more of it: her lines 7.7 and 7.9 against 6.7 and 7.6, and
+  8.07 as laid in the film. So a voice is judged after the restoration, line by line, not on the raw clip. The first line of the
+  clip came 1.4 s after its written time, the second line 0.4 s after, all words once.
 - An opening still that is tighter than the row's action needs is not kept (C20_DUBAI_DE I1WR, 2026-12-29): with a head-and-shoulders still
   (face 29 % of the frame height) and a row in which a hand lifts a glass in front of her, the clip opened wider (face 23 %, first frame
   correlation 0.36 with the still, 0.9 and more on clips that keep their still), with a table edge, a glass and three tall candles at the edge:

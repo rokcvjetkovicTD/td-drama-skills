@@ -1,5 +1,5 @@
 {
- "next_id": 745,
+ "next_id": 746,
  "lessons": [
   {
    "id": 1,
@@ -18457,7 +18457,7 @@
    "rule": "Plan the clips as long as the model allows, for continuity: one clip carries a whole stretch of a scene at one place with its shots as rows, and a new clip starts only at a new place, at the model's length limit or where the references change. Fewer joins mean fewer places where people, props, light and voices drift.",
    "why": "Every join between two clips is a place where a face, a prop, the light or a voice can change; a scene made of many short clips shows it.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_MUSEUM_DE"
    ],
@@ -18467,6 +18467,11 @@
      "date": "2026-12-30",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE stage 1, the editor: 'glej da so videji za kontinuiteto čimdaljši'. Said for this ad; how it sits with one-speaker coverage (process.md 6) is settled at its stage 5 (my reading, not his words)."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE S06: 42 s, two speakers, seven shots in one job: cuts within 0.1 s of the plan, face, dress and voice of the guide the same from the first to the last second; one wrong word patched for 0.40 USD. The editor asked again why shorter clips are made: clips of one place are joined up to 45 s"
     }
    ]
   },
@@ -19396,6 +19401,25 @@
      "date": "2026-12-31",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE L03_V_t2: 'a smooth torso' gave full breasts in clear glass; smoothed free with the glass colour beside them, the middle tubes and outline kept."
+    }
+   ]
+  },
+  {
+   "id": 745,
+   "stage": "prompts",
+   "rule": "A patch of one row of a long clip gets a frame of that very row as its place reference, 'one continuous take', and about 1 s more than the row needs before the first word: HappyWan opens it wider and moves in on the person for the first 0.9 s. Cut in from the frame where the size has settled, still before the first word.",
+   "why": "The patch then sits between the old cuts with the same size, place and light, and no second take of the whole clip is paid.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_MUSEUM_DE"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE S06 (42 s, 'beidem' spoken as 'beinem'): S06a of 8 s for 0.40 USD instead of 2.10; frames 0 to 21 moved in, the line began at 1.4 s against 0.9 written; speech level 0.5 dB under the row it replaced. The note 'two clear syllables, bei-dem, with a clear hard d in the middle where the tongue closes, never an n' gave the word at once."
     }
    ]
   }
