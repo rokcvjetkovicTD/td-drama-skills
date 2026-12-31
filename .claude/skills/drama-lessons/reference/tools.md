@@ -1572,6 +1572,8 @@ Rules live in SKILL.md, not here.
   yet 'sounds American': print the meter's three highest classes (its 16 are us, england, australia, indian, canada, bermuda, scotland, african,
   ireland, newzealand, wales, malaysia, philippines, singapore, hongkong, southatlantic), read the r-words and one a-word with accent_vowel.py, and
   give the editor both findings and the clip to hear. A voice whose classes wander is at least less plainly British than one that reads england 1.00.
+  The outcome: the final of that ad went in with 17 of its stretches read American (0.61 to 1.00) on the raw voice layer, most r-words with F3 above 2300 Hz,
+  and was approved without a change (2026-12-31). One film, so still show the editor the places; the WARN alone is no reason to record again.
 - `scripts/accent_check.py <file>[@from-to,...]` (English only, 1 to 8 s a stretch, a whole film in 6 minutes in the background, 1.26 GB on the first run) reads the American and the British share of a
   voice. HappyWan copies the accent of Audio 1; a British voice sample beside it does not correct it: C20_GIFTTAG_EN's 'And?', 'Because they sell out fast ...' and
   'How many?' read 0.97 to 1.00 American in the take, the raw clip and the finished voice, the two longer lines of the same clip and voice 0.90 to 0.95 British.
