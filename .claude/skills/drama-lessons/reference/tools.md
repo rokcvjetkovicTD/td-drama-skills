@@ -571,6 +571,11 @@ Rules live in SKILL.md, not here.
 - A film graded with its captions in it (the edit copies carry them): one lut1d per place, chosen by frame with enable='between(n,a,b)' in
   a -filter_script file, whites rolled off to 240, so a caption stays white. 3 min for 11.5 min of film; the sound stream-copied from the
   approved mix (md5 equal).
+- A symbol the brief asks for (an alarm that rings louder) made free as an insert of its own: `scripts/examples/beacon_insert_example.py`
+  renders one turn of a red warning beacon in the dark in Blender (24 stills, about 25 s each on 4 cores; this build has no denoiser: the
+  dome is tinted clear plastic with a scattering part, never real glass, whose caustics are slow and noisy), `beacon_clips_example.py`
+  takes the noise off and makes the calm and the faster insert. At most two turns a second: over three red flashes a second can
+  harm sensitive viewers.
 - Taking a picture insert out of a cut (C20_OMA_DE, the editor took back an insert he had chosen at stage 1): an insert baked into an
   edit copy is picture only, so the copy is built again without it and the film's sound is laid back unchanged (check: the new
   dialogue stem equals the old one sample for sample, the edit list and the starts are the same; then the old sound and the mix with
@@ -859,6 +864,9 @@ Rules live in SKILL.md, not here.
   explaining, the person's own close-up in natural light, a real prop insert [L508, replaces L385]
 
 ## Edit lists and joins: assemble_sync.py, roughcut.py, scene_check.py seq, join_match.py, patch_film.py
+- `WARN float` with a jitter of 2 px and more in a shot where a hand is raised to the top edge: the box above the head follows the hand,
+  not the wall (C20_MUSEUM_DE S09: 36.8 px read, 1.0 px on the wall beside the hand). Before locking it, run steady_shots.py on a box
+  of wall only ("t0-t1:bX0,Y0,X1,Y1"); "moved up to 1 px" means the camera is still and the raw clip stays.
 - `WARN lips` of finish_wan.sh stands at the END of its line ("... shut in time 33% -> WARN lips"): a grep for `^WARN` misses it, and two
   clips went to the editor without a word about it (C20_MUSEUM_DE S05, S06, 2026-12-31). Grep `WARN` without the anchor. Then measure
   with lip_env.py per shot (no word times in it; lip_closures.py leaned on words that ended 0.1 to 0.3 s after the voice).
