@@ -40,6 +40,10 @@ Rules live in SKILL.md, not here.
 - `voice_who.py <voices layer> <phrases.json>` ranks every line and half line of a cut against the pooled voices of all speakers: on the film a reviewer sent back
   (C20_OMA_DE, two women, 2026-12-31) it named both swapped sentences (0.70 against 0.90) and nothing else but labels cut_layers.py had given the wrong
   speaker (a line that opens on the listener's name). `voice_to.py` gives such a sentence its own speaker's timbre back, free, performance and lips kept.
+  A sentence of about a second can stay between the two voices after that (0.77 against 0.77): genuine stretches of 1.3 s read 0.07 to 0.19 nearer to their own
+  speaker in this ad, so measure those first and hold the repair to them. What got there: the same voice_to.py on the speaker's own ElevenLabs take of the line (the
+  guide HappyWan followed: 0.92 s against 0.94 s), stretched word by word onto the clip's words (Praat, pitch-synchronous; plain atempo cost naturalness,
+  P808 3.2 against 3.8). Then let large-v3 read the last word: 'ihm' came out as 'ihnen' in three of the versions.
 
 ## Takes: take_align.py, take_squeak.py, take_pitch.py
 - One take per line (O7) with the team script unchanged: `el_dialogue.py N<nnn> <n> <n>` (take id N001 for line 1),
