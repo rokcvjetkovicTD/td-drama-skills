@@ -1,5 +1,5 @@
 {
- "next_id": 783,
+ "next_id": 784,
  "lessons": [
   {
    "id": 1,
@@ -20351,6 +20351,25 @@
      "date": "2026-12-31",
      "ad": "C20_CHAIR_EN",
      "text": "I2p shot T: 'strokes the top of the handbag', the hand went through both handles; the editor: 'emina roka gre kar skozi ročaj torbice, popravi'. I2h with the outside wording: clean in every frame, first take."
+    }
+   ]
+  },
+  {
+   "id": 783,
+   "stage": "voices",
+   "rule": "Measure the accent of a voice sample itself (accent_check.py on the wav in refs/voices) before the first clip that uses it: a sample cut from a clip that reads American carries that accent into every later clip of the speaker, whatever the prompt says about it. Do it for every speaker right after the first speaking clip, and show the editor the reading with the clip.",
+   "why": "Found only at the final, it means the speaker's whole part is made again.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DADBOD_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_DADBOD_EN",
+     "text": "C20_DADBOD_EN: the samples of Thomas, James, Sarah, Emma and Mark read American 0.92 to 1.00 and were never measured; 25 speaking clips carried it (341 s, about 17 USD), found by accent_check.py on the finished cut; the editor: 'Popravi naglas'"
     }
    ]
   }
