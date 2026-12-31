@@ -1,5 +1,5 @@
 {
- "next_id": 753,
+ "next_id": 754,
  "lessons": [
   {
    "id": 1,
@@ -19604,6 +19604,25 @@
      "date": "2026-12-31",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE: the brief's red alarm icon was made as a smoke detector on the kitchen ceiling (stage 1 answer 'Prava rdeča lučka'), HappyWan then put it on the ceiling of other kitchen scenes, the editor had it taken out everywhere and said on 2026-12-31: 'alarm je mišljen kot uložek ob razlagi ne pa kot dobesedni alarm na stropu med pogovorom'"
+    }
+   ]
+  },
+  {
+   "id": 753,
+   "stage": "prompts",
+   "rule": "Name the short a of a German word in DIALOGUE when it carries the line ('Tasse has an open, bright, short a, exactly the a of das, and rhymes with Kasse'), and read every key noun of a finished clip in tight windows: HappyWan drifts it towards an e.",
+   "why": "A native hears 'Tesse' or 'der' at once, and a full-length transcript often corrects it silently.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_MUSEUM_DE"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE: S10 line 41 'Tesse' for 'Tasse' (8 of 8 tight readings, second formant 2100 to 2200 Hz), while the small recogniser wrote 'Tasse' over the whole clip; S09 'Derselbe' for 'Dasselbe'."
     }
    ]
   }
