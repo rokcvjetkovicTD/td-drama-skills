@@ -1,5 +1,5 @@
 {
- "next_id": 762,
+ "next_id": 763,
  "lessons": [
   {
    "id": 1,
@@ -19826,6 +19826,25 @@
   },
   {
    "id": 761,
+   "stage": "characters",
+   "rule": "When an overweight before sheet comes back with a pregnant-looking stomach dome, do not pay for a second word-only edit: straighten the front outline of the dress in the side views with a local warp and flatten the round shading in the front views, free, then use that sheet as the reference.",
+   "why": "Seedream kept the dome through two paid edits that described a soft, low stomach; the outline is a small local shape on a plain grey background, so moving it is a local fix (R13) and costs nothing.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_CHAIR_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CHAIR_EN",
+     "text": "C20_CHAIR_EN, Sarah before t1, t2 (stomach described), t3 (tie belt added): all three still read as pregnant in profile; the local warp of 14 to 15 px at 2560 px width gave an overweight outline."
+    }
+   ]
+  },
+  {
+   "id": 762,
    "stage": "voices",
    "rule": "When a clip comes back American although its British sample was attached, repeat it with a longer sample from a clip that read British (6 to 7 s instead of 3.5 s) and name the line's r-words in the prompt: the r after a vowel stays silent, each ends on a plain long vowel.",
    "why": "The accent instruction alone was not enough; the longer sample and the named words together removed the American r in one redo, which of the two did it is not separated.",

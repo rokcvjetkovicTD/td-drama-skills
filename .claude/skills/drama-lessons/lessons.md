@@ -132,6 +132,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L737] *Candidate*: Put the after lead's portrait beside the rival's in their party outfits before the after sheet is shown: when the rival still wins, edit the after sheet once ('Change ONE thing only: leaner', flat cheeks, defined jaw, firm neck, narrow waist, with the person's own eyes, nose, mouth and brows named as kept) and measure it again.  
   Why: A fresh after made from the before face stays close to the before face and reads as a haircut.  
   Seen 1x (C20_DRIVEWAY_EN); last: C20_DRIVEWAY_EN 2026-12-30: Oliver after t1 3.8 percent from the before but plain beside Ben; the edit t2 5.0 percent and clearly the better looking man.
+- [L761] *Candidate*: When an overweight before sheet comes back with a pregnant-looking stomach dome, do not pay for a second word-only edit: straighten the front outline of the dress in the side views with a local warp and flatten the round shading in the front views, free, then use that sheet as the reference.  
+  Why: Seedream kept the dome through two paid edits that described a soft, low stomach; the outline is a small local shape on a plain grey background, so moving it is a local fix (R13) and costs nothing.  
+  Seen 1x (C20_CHAIR_EN); last: C20_CHAIR_EN, Sarah before t1, t2 (stomach described), t3 (tie belt added): all three still read as pregnant in profile; the local warp of 14 to 15 px at 2560 px width gave an overweight outline.
 
 ## Locations
 - [L475] **Confirmed**: Never send Seedream a setup whose Blender view shows only a bare wall or an empty doorway (a close shot that looks at plain plaster): it ignores the view, invents another angle of the room and can put a stranger into the open middle of the frame, although the prompt says 'No people'. Never write in a plate prompt where a person will stand, walk or sit ('the middle stays open where a woman will stand'): Seedream paints that person in. Describe only the empty background. Frame the close setup so something built stands behind the person (a cupboard edge, a door frame, a shelf), or give that setup no still and describe the soft wall in the clip prompt.  
@@ -253,7 +256,7 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L760] *Candidate*: A voice sample that worked in one clip does not guarantee the accent in the next: measure the accent of every new clip of a character on its voice alone before the edit, also when the sample itself reads British.  
   Why: The same sample gave a British clip and two American ones, so a check of the first clip only lets a wrong accent through.  
   Seen 2x (C20_JACKET_EN); last: x
-- [L761] *Candidate*: When a clip comes back American although its British sample was attached, repeat it with a longer sample from a clip that read British (6 to 7 s instead of 3.5 s) and name the line's r-words in the prompt: the r after a vowel stays silent, each ends on a plain long vowel.  
+- [L762] *Candidate*: When a clip comes back American although its British sample was attached, repeat it with a longer sample from a clip that read British (6 to 7 s instead of 3.5 s) and name the line's r-words in the prompt: the r after a vowel stays silent, each ends on a plain long vowel.  
   Why: The accent instruction alone was not enough; the longer sample and the named words together removed the American r in one redo, which of the two did it is not separated.  
   Seen 1x (C20_JACKET_EN); last: S53 and S54: t1 American 1.00, t2 American 0.00 in all four stretches (British 0.15, 1.00, 0.00, 1.00); F3 of work, short, stores, more, harder from 1727-2187 to 2343-2840 Hz
 
