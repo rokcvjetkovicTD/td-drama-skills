@@ -492,7 +492,10 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
   Seen 2x (C20_DADBOD_EN); last: C20_DADBOD_EN 2026-12-31, S07c_t2: the counter in front of the lead (t1) could not be cropped away with clean captions (tried 1.2 and 1.35). 'He sits in front of the counter: the counter and the shelf are behind his back, and the bottom of the frame is filled by the chest of his shirt ... down to the shirt pocket' gave the right size and captions under the chin; a thin strip of counter stayed at the very bottom, cropped at 1.08.
 - [L753] *Candidate*: Name the short a of a German word in DIALOGUE when it carries the line ('Tasse has an open, bright, short a, exactly the a of das, and rhymes with Kasse'), and read every key noun of a finished clip in tight windows: HappyWan drifts it towards an e.  
   Why: A native hears 'Tesse' or 'der' at once, and a full-length transcript often corrects it silently.  
-  Seen 1x (C20_MUSEUM_DE); last: C20_MUSEUM_DE: S10 line 41 'Tesse' for 'Tasse' (8 of 8 tight readings, second formant 2100 to 2200 Hz), while the small recogniser wrote 'Tasse' over the whole clip; S09 'Derselbe' for 'Dasselbe'.
+  Seen 2x (C20_MUSEUM_DE); last: S12 and S12a: Tasse in mid-sentence came out as Tosse twice although the a was named; repaired free with vowel_swap.py, so try that before a paid patch
+- [L755] *Candidate*: Write a Latin or foreign ingredient name inside the quote as German spells its sound (Kordizeps, not Cordyceps); a sound hint in DIALOGUE alone is not enough. The subtitle keeps the script's spelling.  
+  Why: HappyWan read the c as a k, so the product's ingredient was said wrong  
+  Seen 1x (C20_MUSEUM_DE); last: S12 t1: Cordyceps with the hint KOR-dü-tseps came out as Cordykeps; S12a with Kordizeps in the quote had a clear ts
 
 ## Checking clips (speech, picture, 4:5)
 - [L401] **Confirmed**: A reviewer can send a finished drama back for its voices alone, although every clip passed our checks. Before a final goes out run voice_even.py on the voices layer of the whole cut: 8 to 12 kHz against 0.5 to 1 kHz at -19 dB or lower in the middle and no line over -14 dB; even it out, let the editor hear the same places before and after, and when the voice still does not please, propose Auphonic on the voices layer (R45).  

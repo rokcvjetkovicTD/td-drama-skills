@@ -872,6 +872,9 @@ Rules live in SKILL.md, not here.
 - `vowel_check.py <clip> t0-t1:label ...` decides a word two recognisers hear differently, before a patch is priced: it reads the vowel's
   formants beside sure words of the same speaker. C20_MUSEUM_DE: S10 "Tesse" for "Tasse" was real (second formant 2100 to 2200 Hz, a front
   vowel; patched), S13 "ihn lieben" heard as "im Leben" in 5 of 6 tight windows was a false alarm (314/2692 Hz, the same as her "sieben").
+- `vowel_swap.py` repairs one wrong vowel for free with the speaker's own right one (needs `pip install praat-parselmouth`). C20_MUSEUM_DE S12:
+  "Tosse" for "Tasse" stayed wrong in a paid patch with the vowel named in the prompt; the a of "hat" from the same sentence, with the old
+  pitch line, read as "Tasse" in 7 of 8 windows, no join in the spectrogram. A vowel from another clip was read wrong in 3 of 8.
 - `WARN float` with a jitter of 2 px and more in a shot where a hand is raised to the top edge: the box above the head follows the hand,
   not the wall (C20_MUSEUM_DE S09: 36.8 px read, 1.0 px on the wall beside the hand). Before locking it, run steady_shots.py on a box
   of wall only ("t0-t1:bX0,Y0,X1,Y1"); "moved up to 1 px" means the camera is still and the raw clip stays.

@@ -1,5 +1,5 @@
 {
- "next_id": 755,
+ "next_id": 756,
  "lessons": [
   {
    "id": 1,
@@ -19634,7 +19634,7 @@
    "rule": "Name the short a of a German word in DIALOGUE when it carries the line ('Tasse has an open, bright, short a, exactly the a of das, and rhymes with Kasse'), and read every key noun of a finished clip in tight windows: HappyWan drifts it towards an e.",
    "why": "A native hears 'Tesse' or 'der' at once, and a full-length transcript often corrects it silently.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_MUSEUM_DE"
    ],
@@ -19644,6 +19644,11 @@
      "date": "2026-12-31",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE: S10 line 41 'Tesse' for 'Tasse' (8 of 8 tight readings, second formant 2100 to 2200 Hz), while the small recogniser wrote 'Tasse' over the whole clip; S09 'Derselbe' for 'Dasselbe'."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_MUSEUM_DE",
+     "text": "S12 and S12a: Tasse in mid-sentence came out as Tosse twice although the a was named; repaired free with vowel_swap.py, so try that before a paid patch"
     }
    ]
   },
@@ -19663,6 +19668,25 @@
      "date": "2026-12-31",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE line 42 'sieben davon': the script names five mushrooms and collagen, the pouch adds Lion's Mane and '& more'. Editor, asked with both options: 'Samo naštete sestavine'."
+    }
+   ]
+  },
+  {
+   "id": 755,
+   "stage": "prompts",
+   "rule": "Write a Latin or foreign ingredient name inside the quote as German spells its sound (Kordizeps, not Cordyceps); a sound hint in DIALOGUE alone is not enough. The subtitle keeps the script's spelling.",
+   "why": "HappyWan read the c as a k, so the product's ingredient was said wrong",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_MUSEUM_DE"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_MUSEUM_DE",
+     "text": "S12 t1: Cordyceps with the hint KOR-dü-tseps came out as Cordykeps; S12a with Kordizeps in the quote had a clear ts"
     }
    ]
   }
