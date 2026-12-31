@@ -43,7 +43,7 @@ if "--burn" in sys.argv:   # tmp/<id>_tv.ass was corrected by hand (a caption's 
 
 def sec(t): h, m, s = t.split(":"); return int(h) * 3600 + int(m) * 60 + float(s)
 def fmt(x): return f"{int(x // 3600)}:{int(x % 3600 // 60):02d}:{x % 60:05.2f}"
-SAME = {"ok": "okay", "alright": "allright"}      # one spoken word, two spellings: Whisper writes "Okay" for the script's "OK", and the caption started at the next word it knew, 0.7 s late (C20_GIFTTAG_EN L07v)
+SAME = {"kordizeps": "cordyceps", "chordizeps": "cordyceps", "cordizeps": "cordyceps", "ok": "okay", "alright": "allright"}      # one spoken word, two spellings: Whisper writes "Okay" for the script's "OK", and the caption started at the next word it knew, 0.7 s late (C20_GIFTTAG_EN L07v)
 def nw(w): w = re.sub(r"[^\w]", "", w.lower().replace("’", "'").replace("'", "")); return SAME.get(w, w)
 
 src = open(ass_in, encoding="utf-8").read().split("\n")
