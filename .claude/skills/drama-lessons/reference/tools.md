@@ -1108,6 +1108,15 @@ Rules live in SKILL.md, not here.
   (here -15 ms, correlation 0.89), then finish the clip from that raw. Judge the words on a transcription of the whole clip: a window of one
   short sentence flipped between 'Liegt ... Genen' and 'Legt ... Gehen' with the hint it was given, for the good take too.
 
+## real_people.py: real bodies in the Blender set
+- blender_set.py calls it when the setups file has "bodies"; keys are in its header. The body is Anny 0.6.2 (Apache 2.0, bodies CC0), fetched once from
+  PyPI by hash into ~/.cache/td_people; it needs torch in the python that runs it. About 10 s for five bodies, Blender about 3 s a view with --quick.
+  A full-size run of six setups takes over two minutes: start it in the background.
+- Pose numbers are metres from the hips in the person's own frame: y negative = forward, x positive = their LEFT. In a car seat: "z" 0.56, "lean" 18 to 20,
+  feet at y -0.66, z -0.19, hands in the lap at y -0.24, z 0.14; a head turns 70 degrees at most, "eyes" carry the rest to the partner (about 84).
+- weight 1.0 with the "local" keys torso-scale-horiz-incr, torso-scale-depth-incr, hip-scale-horiz-incr at 0.6 to 0.9 reads as an overweight woman.
+- Blender's own python has no numpy in the cloud: whatever runs inside Blender ("pieces" too) uses mathutils only.
+
 ## blender_set.py: children, and one hall for several locations
 - The mannequins are adults (eyes at 1.58 m standing). A child of about ten stands with `"z": -0.33` in "positions": the
   body sinks into the floor, the eyes sit at 1.25 m, and every single is framed and checked at the child's own eye
@@ -1572,6 +1581,8 @@ Rules live in SKILL.md, not here.
   yet 'sounds American': print the meter's three highest classes (its 16 are us, england, australia, indian, canada, bermuda, scotland, african,
   ireland, newzealand, wales, malaysia, philippines, singapore, hongkong, southatlantic), read the r-words and one a-word with accent_vowel.py, and
   give the editor both findings and the clip to hear. A voice whose classes wander is at least less plainly British than one that reads england 1.00.
+  The outcome: the final of that ad went in with 17 of its stretches read American (0.61 to 1.00) on the raw voice layer, most r-words with F3 above 2300 Hz,
+  and was approved without a change (2026-12-31). One film, so still show the editor the places; the WARN alone is no reason to record again.
 - `scripts/accent_check.py <file>[@from-to,...]` (English only, 1 to 8 s a stretch, a whole film in 6 minutes in the background, 1.26 GB on the first run) reads the American and the British share of a
   voice. HappyWan copies the accent of Audio 1; a British voice sample beside it does not correct it: C20_GIFTTAG_EN's 'And?', 'Because they sell out fast ...' and
   'How many?' read 0.97 to 1.00 American in the take, the raw clip and the finished voice, the two longer lines of the same clip and voice 0.90 to 0.95 British.

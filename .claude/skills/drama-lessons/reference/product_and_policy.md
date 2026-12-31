@@ -29,6 +29,9 @@ A product is an image reference (`refs/`, `drama-ad/assets/product/`).
 - Flavour bags: check the flavour's exact name and pass that bag, not the generic one.
 - The cup: only the brushed silver, egg-shaped, handle-free Tasty Dose cup, with its lock line (Product locks below).
   The black matte tumbler of the onboarding is no longer used (editor, 8 Dec 2026): never write, show or plan it.
+- Coffee marks all NOT MARKED, a plain cup asked for until the product is named, but our pouch already on screen before
+  that line: ask the cup once at stage 1 with both options. The editor chose the silver cup beside the pouch from the
+  first drink on (R24, O14, L706).
 - Handle rule: where the silver cup is in shot, nothing has a handle. Ordinary coffee is a white paper cup; warm water
   comes from a glass jug without a handle. No foreign cups, bottles or thermoses next to our products.
 - Frother: only lies on the table. Scoop: the polished steel measuring scoop. "3 gifts" = the silver cup, the frother

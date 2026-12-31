@@ -138,6 +138,11 @@ with few buyers means check the hold; record the change and the new number as a 
 - A character's earlier photo (a rival's snapshot from last Christmas) shows weight and puffiness at her real age: a
   round swollen face and a double chin, never extra years or aged skin. Make it fresh from her face crop plus the
   lead's before face crop for the degree of puffiness; an edit of the snapshot barely moves the face (L348).
+- An after sheet is measured before anything is made from it: same_face.py, its most neutral portrait against the before
+  face. About 7 percent or more reads as another woman: remake it once, naming the before face's own features in place
+  of the generic beauty ones (her own lips, straight brows and eyes; never full plush lips, arched brows, large eyes),
+  with one identity picture of her front and three-quarter views side by side, so the price stays the same. Then look at
+  every small portrait: a whole row with the before face is replaced by a copy of the row above (free, R13) (L709).
 
 ## 3. Shots
 Frame height at the person (m) = distance (m) x 36 / focal length (mm) in our 9:16 frame. Distance sets perspective;
@@ -376,6 +381,15 @@ Focus pull (rack_focus): the focus moves from one subject to another inside one 
 | The room reacts after a peak | MS along a row of three or more faces | one whip pan that lands on one face, or a held group |
 | The dance or the embrace of the result | MWS or MS of the pair | one orbit, or a hold; the lead's after look itself stays a hold or a lead (section 2) |
 
+People at one table are placed by their seats, never by depth: "side by side on the same side of the table, at the same
+distance from the camera, their forearms on the same table edge", the edge running through the frame, nobody behind
+them. "A step behind" or "further back" puts the neighbours behind the lead's chair. Order such a shot from a start
+picture that shows the seats (L755).
+
+House hook text that asks for a moving camera and quick zooms does not replace the steady frame (R44) in a drama: ask
+it once at stage 1 with the reference opening's measured pace beside it, and recommend steady intros with short shots,
+people moving and one move at the strongest hit (L698).
+
 Shot Builder (`assets/shot_builder.html`) stays unchanged: for a picture, serve it locally, run the object
 `shot_spec.py --sb` prints and screenshot the 2D view. Never copy its prompt.
 
@@ -514,6 +528,13 @@ hurt lines with hurt lines. A calm line more than 20 percent apart is re-recorde
 hurt", "flat", "guarded"); lines at a tear peak keep their crying or breaking tags (R15, R21). After the clips,
 voice_continuity.py runs over the cut list (editor 2026-12-18, L307, L318).
 
+A HappyWan voice made from its description alone can take the wrong accent for one speaker and the right one for another;
+"a natural British accent" did not turn it. What did, in one try: the place and people named as English in FORMAT and
+CHARACTERS ("an Englishwoman from London"), the accent written by its sounds in the voice line, "in her London accent"
+beside the line in its row, and one word described as it is said there ("mum" with the short vowel of "cup"). The first
+speaking clip of a speaker is short (the line alone, 4 s) and is measured on the voice alone (voice_restore.py --out,
+accent_check.py, then the r in "your" or "car" with vowel_check.py) before the scene around it is paid for (L720).
+
 ## 6. Prompt fixes by problem (the toolbox)
 Open before the pilot and every regeneration. Ideas from two public Seedance skills and the course, added inside the
 template's blocks, never as a new structure. Say in one line when one drives a decision; record the result.
@@ -552,6 +573,15 @@ the set and the named people". The model still cut 0.55 s early (0.9 s without t
 | Faces look flat in drama beats | camera on the shadow side of the face (the key light on the far side of the face from the camera, short lighting); broad or butterfly light only for the after glow (untested) |
 | A close shot reads as AI: a face that barely moves, a mouth that opens without shaping the words, a soft face before a sharp background | write the performance as a person talking ("her head moves a little with her words, her eyes go to the side and come back, she blinks, her lips form every word fully and the corners of her mouth move; real-time speed, natural pace", what she wants, one or two cues in time) and count the holding words out of the prompt (stays, still, relaxed, unhurried, closed, exactly); open a close single on a still from the person's clear portrait with the focus on the eyes and the background far out of focus, never on a crop of a wide; a hand that touches another person belongs in the shot that shows whose hand it is; measure with face_life.py against the footage or an approved clip (tested, C20_DUBAI_DE, editor 2026-12-28, L642, L638) |
 | Faces look waxy or dead | "living eyes with catch-lights, visible breath, natural skin texture with pores" in PERFORMANCE; never "capillary flush" or "rosy flush" (filter words) (untested); the fine detail itself is capped by the 480p output (models.md 2, Picture) |
+
+A close single inside a multi-shot clip is not held by HEADROOM alone when something of hers lies just under the frame,
+her eyes drop, or the plate has a strong line at mid height (a clothes rail): the head comes back cut. Pass one still of
+her in that setup, the eyes two fifths of the way down ("the shot opens exactly on"), keep hands and things below the
+frame out of the row, and write "when she looks down, only her eyes go down" (L725).
+
+A cupboard that closes on screen is one single door: name the hinge side, call the other half a fixed panel and every
+neighbouring door closed and still from the first frame, and pass a start picture that shows it. A plain "open wall
+cupboard" comes out double, and both doors shut when one is pushed (L748).
 
 Positive phrasing (editor, 8 Dec 2026): our own lines name the state we want, not the action we do not want ("the full glasses stay untouched on the table", not "nobody drinks"; "the only products in frame are the bag and the silver cup", not "no other coffee"); the team template keeps its own wording, and tested exceptions stay (L30 "never walks down"). preflight warns; test T11 measures it.
 
