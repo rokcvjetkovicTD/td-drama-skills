@@ -1,5 +1,5 @@
 {
- "next_id": 772,
+ "next_id": 773,
  "lessons": [
   {
    "id": 1,
@@ -20116,6 +20116,33 @@
   },
   {
    "id": 771,
+   "stage": "edit",
+   "rule": "Music ordered inside HappyWan clips does not run on across a cut: with one written description and the first clip's own music passed to the second as a reference audio, the key holds, but the second clip starts its music over, at another level, and lets it fade under the words. The ad's music stays one bed laid in the edit.",
+   "why": "Every cut of the film would restart or jump the music, and on the raw voice chain its level cannot be corrected without touching the voice.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_CHAIR_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CHAIR_EN",
+     "text": "Two consecutive 6 s clips, one line each (MT1, MT2, 63.3 credits each): both read G minor although D minor was asked; the harmonic level goes from -46 to about -30 dB at the cut; clip 2's first 2 s match clip 1's opening (0.84) better than its end (0.70); in clip 2 the music falls to about -60 dB after the first words."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "editor: The editor heard the test's join and chose the music in the edit: 'Na koncu & 2 sliki'"
+    }
+   ],
+   "history": [
+    "Music ordered inside HappyWan clips does not run on across a cut: with one written description and the first clip's own music passed to the second as a reference audio, key and instruments hold, but the second clip starts its music over, at another level, and lets it fade under the words. The ad's music stays one bed laid in the edit."
+   ]
+  },
+  {
+   "id": 772,
    "stage": "locations",
    "rule": "An insert with the hands of two people is made as an edit of the approved insert of the first person's hands at the same setup, adding only the second hand, never from a grey view with all the hands in it",
    "why": "The model reads the posed grey hands and the hands in the text as different ones and draws a fourth hand, and may turn the place around",

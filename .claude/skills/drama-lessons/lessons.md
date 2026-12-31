@@ -185,7 +185,7 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L744] *Candidate*: A female mannequin or glass figure ordered from Seedream comes with a modelled bust; the prompt names the state wanted: 'a smooth, flat, simple torso like a dress form, one unbroken surface from the collar to the waist', and the still is zoomed there before it is shown.  
   Why: A nude-looking bust in a scene with children is a Meta risk and unsuited to the story.  
   Seen 1x (C20_MUSEUM_DE); last: C20_MUSEUM_DE L03_V_t2: 'a smooth torso' gave full breasts in clear glass; smoothed free with the glass colour beside them, the middle tubes and outline kept.
-- [L771] *Candidate*: An insert with the hands of two people is made as an edit of the approved insert of the first person's hands at the same setup, adding only the second hand, never from a grey view with all the hands in it  
+- [L772] *Candidate*: An insert with the hands of two people is made as an edit of the approved insert of the first person's hands at the same setup, adding only the second hand, never from a grey view with all the hands in it  
   Why: The model reads the posed grey hands and the hands in the text as different ones and draws a fourth hand, and may turn the place around  
   Seen 1x (C20_JACKET_EN); last: L10_G5_t1 from the grey view: four hands and the back seat behind; G6 as an edit of F5: three hands, clean label, right direction
 
@@ -563,6 +563,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L752] **Confirmed**: A symbol the brief lays over a dialogue (an alarm icon over a shoulder) is planned as a short insert of its own beside the words that explain it, in its own dark or plain world, never as a real device standing in the scene's room, and the editor is asked which of the two is meant.  
   Why: A device on the set is read as part of the story (a smoke alarm in the kitchen) and then shows up in other scenes of the same place; an insert is read as the thought.  
   Seen 1x (C20_OMA_DE); last: C20_OMA_DE: the brief's red alarm icon was made as a smoke detector on the kitchen ceiling (stage 1 answer 'Prava rdeča lučka'), HappyWan then put it on the ceiling of other kitchen scenes, the editor had it taken out everywhere and said on 2026-12-31: 'alarm je mišljen kot uložek ob razlagi ne pa kot dobesedni alarm na stropu med pogovorom'
+- [L771] **Confirmed**: Music ordered inside HappyWan clips does not run on across a cut: with one written description and the first clip's own music passed to the second as a reference audio, the key holds, but the second clip starts its music over, at another level, and lets it fade under the words. The ad's music stays one bed laid in the edit.  
+  Why: Every cut of the film would restart or jump the music, and on the raw voice chain its level cannot be corrected without touching the voice.  
+  Seen 1x (C20_CHAIR_EN); last: editor: The editor heard the test's join and chose the music in the edit: 'Na koncu & 2 sliki'
 - [L246] *Candidate*: When the last shot of one clip and the first shot of the next clip of the same location are the same person in the same setup (A to A), and neither can be cut off, punch in on the first shot of the second clip as far as the 480p cap allows (at most 115 percent, craft.md 3): it reads as a push for emphasis, not a jump. Check 1:1 after it.  
   Why: An A to A join in the same framing is a jump cut; the lines on both sides keep the shots from being cut away.  
   Seen 1x (C20_DRESS_EN); last: C20 S06a to S06b and S06c to S06d (Emma MCU to Emma MCU), crop_span 0.82 0.03, 1:1 pass
