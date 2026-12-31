@@ -159,6 +159,11 @@ Rules live in SKILL.md, not here.
   cc_comfy.py sends it, 21.1 credits. With both ends on one frame the state of that frame holds and the shot sways a
   little (C20_DANCE_EN S01d_t4, 2026-12-28: a gap between two hands that three text takes had closed, L618). The frame is
   taken from the clip without re-encoding: `ffmpeg -i raw/<clip>.mp4 -vf "select=eq(n\,0)" -frames:v 1 tmp/<frame>.png`.
+- A body written by hand for a first or last frame holds "input" and "parameters" only: a "model" key beside them is refused at once
+  (invalid_input, no reason given, no clip made); the model stands in the batch file (C20_DADBOD_EN S10a to S10c, 2026-12-31). Two different
+  pictures as first and last frame make a change of state in one held shot (a battery that empties or fills, 8 s, sound on, 84.4 credits,
+  the second picture an edit of the first): the change is smooth, but things that must become fewer fade out in place in the middle
+  (trucks, 5.1 to 6.4 s); cut that stretch out, or show the end state in a closer crop.
 - A first frame alone (no last_frame) makes a whole silent shot from a still (C20_DUBAI_DE I1Wt, 2026-12-29): media [{"type": "first_frame",
   "url": "@file:<the still at 480x854, PNG, full path>"}], parameters 480P, 9:16, duration 5, audio false, a prompt of about 1,200 characters
   (who she is, what she does and when, what stays as in the first frame) and a negative prompt; cc_comfy.py sends it, 52.75 credits (0.25 USD),
@@ -565,6 +570,17 @@ Rules live in SKILL.md, not here.
   the new one in, so a sound muted only in the clip and the new layer comes back with its sign turned. Measure on the finished
   film, never on the layer. An insert in an edit copy that reaches the clip's last frame is given one
   frame more than the arithmetic says, and the join is looked at frame by frame: one frame of the old picture stayed twice.
+- caps_voice.py's list on a long film (C20_OMA_DE final, 90 places): keep those at -16 dB or louder that no caption row covers in the
+  edit list, and let a recogniser hear each with a second around it: 28 were left, two of them words (a caption 0.6 s late on a name, one
+  gone 0.4 s before 'zwei Punkt null'), the rest laughs and breaths. A caption moved up over a product is not seen by the tool.
+- A film graded with its captions in it (the edit copies carry them): one lut1d per place, chosen by frame with enable='between(n,a,b)' in
+  a -filter_script file, whites rolled off to 240, so a caption stays white. 3 min for 11.5 min of film; the sound stream-copied from the
+  approved mix (md5 equal).
+- A symbol the brief asks for (an alarm that rings louder) made free as an insert of its own: `scripts/examples/beacon_insert_example.py`
+  renders one turn of a red warning beacon in the dark in Blender (24 stills, about 25 s each on 4 cores; this build has no denoiser: the
+  dome is tinted clear plastic with a scattering part, never real glass, whose caustics are slow and noisy), `beacon_clips_example.py`
+  takes the noise off and makes the calm and the faster insert. At most two turns a second: over three red flashes a second can
+  harm sensitive viewers.
 - Taking a picture insert out of a cut (C20_OMA_DE, the editor took back an insert he had chosen at stage 1): an insert baked into an
   edit copy is picture only, so the copy is built again without it and the film's sound is laid back unchanged (check: the new
   dialogue stem equals the old one sample for sample, the edit list and the starts are the same; then the old sound and the mix with
@@ -853,6 +869,18 @@ Rules live in SKILL.md, not here.
   explaining, the person's own close-up in natural light, a real prop insert [L508, replaces L385]
 
 ## Edit lists and joins: assemble_sync.py, roughcut.py, scene_check.py seq, join_match.py, patch_film.py
+- `vowel_check.py <clip> t0-t1:label ...` decides a word two recognisers hear differently, before a patch is priced: it reads the vowel's
+  formants beside sure words of the same speaker. C20_MUSEUM_DE: S10 "Tesse" for "Tasse" was real (second formant 2100 to 2200 Hz, a front
+  vowel; patched), S13 "ihn lieben" heard as "im Leben" in 5 of 6 tight windows was a false alarm (314/2692 Hz, the same as her "sieben").
+- `vowel_swap.py` repairs one wrong vowel for free with the speaker's own right one (needs `pip install praat-parselmouth`). C20_MUSEUM_DE S12:
+  "Tosse" for "Tasse" stayed wrong in a paid patch with the vowel named in the prompt; the a of "hat" from the same sentence, with the old
+  pitch line, read as "Tasse" in 7 of 8 windows, no join in the spectrogram. A vowel from another clip was read wrong in 3 of 8.
+- `WARN float` with a jitter of 2 px and more in a shot where a hand is raised to the top edge: the box above the head follows the hand,
+  not the wall (C20_MUSEUM_DE S09: 36.8 px read, 1.0 px on the wall beside the hand). Before locking it, run steady_shots.py on a box
+  of wall only ("t0-t1:bX0,Y0,X1,Y1"); "moved up to 1 px" means the camera is still and the raw clip stays.
+- `WARN lips` of finish_wan.sh stands at the END of its line ("... shut in time 33% -> WARN lips"): a grep for `^WARN` misses it, and two
+  clips went to the editor without a word about it (C20_MUSEUM_DE S05, S06, 2026-12-31). Grep `WARN` without the anchor. Then measure
+  with lip_env.py per shot (no word times in it; lip_closures.py leaned on words that ended 0.1 to 0.3 s after the voice).
 - One shot of a raw clip made again (a patch clip of that row alone) is laid in before the clip is finished, frame for frame, with
   the clip's own sound kept: the cut frames from `ffmpeg -i raw.mp4 -vf "select='gt(scene,0.12)',showinfo" -f null -` (time x 24),
   then trim=start_frame/end_frame on both files and concat, the patch's frames taken from its middle (never from frame 0), the
@@ -1347,6 +1375,9 @@ Rules live in SKILL.md, not here.
   the quiet clips only, at the level that lifts their floor to that of the clips beside them (power difference of the two floors), and
   send the cut both ways, raw and evened. C20_JACKET_EN intro 3: two spoken clips had come with a floor 5 to 7 dB lower than the rest;
   steps of up to 11 dB fell to 3 dB or less. Lifting one of the two alone only moved the step to the next cut.
+- skip_smooth.py writes no `_smooth.mp4` when it finds nothing to smooth ('left alone'): take the raw clip then, and after a second take
+  compare clips/<clip>.mp4 with the first one (cmp) before the cut is built. finish_lines.py given a file that is not there leaves the
+  old clip in place and prints only 'No such file' (C20_JACKET_EN S30: the cut nearly went out with the faulty first take).
 - Do not start finish_lines.py while skip_smooth.py is still writing its <raw>_smooth.mp4: the file exists before it is whole ('moov atom
   not found'); wait for the line "-> raw/..._smooth.mp4".
 - finish_lines.py on a clip whose speech comes from the prompt: the parts of tmp/dlg/<clip>_plan.json carry speaker, start, end
@@ -1638,6 +1669,10 @@ The order that worked for a 9 minute film of 228 shots (C20_GIFTTAG_EN, 2026-12-
     mix and gives the rest to the music, so the three layers add up to the mix exactly.
     Voices and effects that went through one gain and one limiter do not add up by themselves (C20_NEIGHBOUR_EN: 11 dB under the film): run that limiter again on their sum, read its gain curve (output
     divided by input, at the limiter's own delay: one sample there) and lay it on both layers: -119 dB. Measure the sum before the hand-in, after every late change of a voice.
+  - An ad whose edit copies carry burned captions (C20_OMA_DE, video 21, 2026-12-31): the clean picture for the recipe is made in five minutes
+    from the same builder with raw/<clip>_clean.mp4 as its source and the caption filter off, joined by the edit list's frames and
+    graded with the final's own filter; clean picture plus the joined .ass against the final: 47 dB in the middle, no frame under 36.
+    The voices layer is the mix's base times its last gain, the music is the mix minus that. An edit file over 200 MB: encode it again (crf 16).
   - Drive shows Command Center's own file name (UK_Final_video_I1_...); the film waits in the app for the editor's approval, tell
     them so in the closing message.
   - A corrected film after a rejection goes the whole way again (video 19, 2026-12-30): it gets a new number, and the shot list,

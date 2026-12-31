@@ -257,6 +257,8 @@ Use it to find a file; open only what the current stage needs (drama-lessons' "W
 | `scripts/wordpatch_at.py` | Word swap at given times: the same method as drama-ad's wordpatch.py (Seedance background under the patch, length |
 | `scripts/archive/` | old versions, never read during an ad |
 | `scripts/examples/README.md` | Examples from earlier ads |
+| `scripts/examples/beacon_clips_example.py` | The two alarm inserts from the 24 stills of beacon.py: noise off, a soft bloom, a slow push; A turns once a second, B twice and closer. |
+| `scripts/examples/beacon_insert_example.py` | A red warning beacon in the dark, one turn of its reflector in N stills (Cycles): blender -b -P beacon.py -- <out dir> <N> <samples> [only i] |
 | `scripts/examples/build_shots_example.py` |  |
 | `scripts/examples/call_window_example.py` | The listener's small window over a video call (C20_GIFTTAG_EN lines 52-60, approved by the editor 2026-12-29; L677, L678): both women were filmed full-frame, looking into a steady lens, and |
 | `scripts/examples/finish_film_example.py` | The finishing pass of a long film's picture (C20_GIFTTAG_EN, 9 min, 2026-12-29; R50, tools.md "The final and its package"): the lossless parts of the |
