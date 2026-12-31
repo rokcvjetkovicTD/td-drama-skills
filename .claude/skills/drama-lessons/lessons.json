@@ -1,5 +1,5 @@
 {
- "next_id": 776,
+ "next_id": 777,
  "lessons": [
   {
    "id": 1,
@@ -20213,6 +20213,25 @@
      "date": "2026-12-31",
      "ad": "C20_CHAIR_EN",
      "text": "Editor on the first wide: 'ali ima takšna postavitev miz smisel oz namen?', then 'Dodaj mizice'. The photo edit had put guests at the table the stranger comes from; it was set back free from the earlier photo."
+    }
+   ]
+  },
+  {
+   "id": 776,
+   "stage": "prompts",
+   "rule": "A hand that touches a bag with upright handles gets its exact place in the row: flat on the outside of the end nearest the person, a hand's width from the handles, the handles standing free with only air in their loop. 'On top of the handbag' sends the arm through the handles.",
+   "why": "The hand passes through the loop of the handles and the viewer sees the fault at once.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_CHAIR_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CHAIR_EN",
+     "text": "I2p shot T: 'strokes the top of the handbag', the hand went through both handles; the editor: 'emina roka gre kar skozi ročaj torbice, popravi'. I2h with the outside wording: clean in every frame, first take."
     }
    ]
   }
