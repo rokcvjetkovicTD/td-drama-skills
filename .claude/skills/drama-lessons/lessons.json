@@ -1,5 +1,5 @@
 {
- "next_id": 766,
+ "next_id": 767,
  "lessons": [
   {
    "id": 1,
@@ -19958,6 +19958,25 @@
   },
   {
    "id": 765,
+   "stage": "locations",
+   "rule": "Before every demanding staging (a car, a bed, a table, stairs, an embrace, a hand-over, three or more people) build a realistic Blender scene with real posed bodies and set pieces in real shape, show its views to the editor, and make the stills from those views",
+   "why": "From words and an empty room the image model turns seats and bodies the wrong way, and every shot puts the front of the place on another side",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_JACKET_EN",
+     "text": "Editor: 'prizor v avtu ni realističen, postavitve niso okej, naredi realistične prizore v blenderju vedno pred zahtevnimi postavitvami'; S60 to S64 had both women facing backwards in front of the seats"
+    }
+   ]
+  },
+  {
+   "id": 766,
    "stage": "characters",
    "rule": "For an after sheet pass as identity only the FRONT face crop of the before sheet; a heavy three-quarter view beside it is likely copied into the after's three-quarter portraits. Look at all fifteen portraits and replace heavy ones with good ones of the same sheet.",
    "why": "The heavy before face in some portraits gives a face that changes from clip to clip.",
