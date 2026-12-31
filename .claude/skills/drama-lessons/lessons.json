@@ -17361,10 +17361,11 @@
    "rule": "After every voice restoration, hold the finished voice against the clip's raw sound over time, not only its words: a stretch where the finished voice is loud and the raw sound is quiet is sound the restoration invented (voice_restore.py prints INVENTED), and it is silenced with --mute before anyone hears the clip. The longer a clip's silent face after a short line, the more likely it is.",
    "why": "The restoration model is generative: it brings a coded voice back to studio quality, and it can also turn the room of a silent stretch into hiss or whisper at the level of the words; the speech check hears no word in it and the quality meter counts it as speech, so nothing flags it.",
    "status": "confirmed",
-   "seen": 3,
+   "seen": 4,
    "ads": [
     "C20_DUBAI_DE",
-    "C20_OMA_DE"
+    "C20_OMA_DE",
+    "BUPC_C-DAD_DAD-BOD_ST1"
    ],
    "created": "2026-12-28",
    "evidence": [
@@ -17382,6 +17383,11 @@
      "date": "2026-12-29",
      "ad": "C20_DUBAI_DE",
      "text": "C20_DUBAI_DE I1Sz 2026-12-29: invented sound also BEFORE a line that starts late. The restored voice stood at 1 dB of its loudest words from 0.41 to 1.38 s, while she looks up and tips her glass with closed lips and the raw sound holds only room (-37 to -43 dB, the line begins at 2.34 s). Muted 0.00 to 1.48 s; voice 7.7 after it. intercut.py had named the same place as WARN word cut ('a sound that began at 0.05')."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "BUPC_C-DAD_DAD-BOD_ST1",
+     "text": "Driveway ad: a mumble before 'Hold on' (S21a), a loud sound after 'jumper' (S25, -5 dB) and three small ones; heard by a recogniser as words in the cut, silenced before the film went out."
     }
    ]
   },
@@ -19721,7 +19727,7 @@
    "rule": "When a character recognises or is stunned by someone and speaks to them, write the turn as its own timed step that is finished before the first word (glance, smile drops, head, shoulders and body come round, then the line face to face), and stand the two side by side at the same distance; do not put the speaker in front of the person he talks to.",
    "why": "With the partner behind his shoulder and only 'sees him and stops' in the row, the model lets him say the line to the room and turn afterwards, and the reaction is lost when the cut comes.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "BUPC_C-DAD_DAD-BOD_ST1"
    ],
@@ -19731,6 +19737,11 @@
      "date": "2026-12-31",
      "ad": "BUPC_C-DAD_DAD-BOD_ST1",
      "text": "Driveway ad S21a: line at 2.1-3.5 s to the front, turn at 5.0 s; the editor asked for the surprised turn at the words."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "BUPC_C-DAD_DAD-BOD_ST1",
+     "text": "Retake S21a_t2 written this way (glance, smile drops, whole body turns, then the line face to face, side by side) came out right the first time; the editor approved the cut with it."
     }
    ]
   }
