@@ -1,5 +1,5 @@
 {
- "next_id": 771,
+ "next_id": 772,
  "lessons": [
   {
    "id": 1,
@@ -20111,6 +20111,25 @@
      "date": "2026-12-31",
      "ad": "C20_JACKET_EN",
      "text": "Editor on the car stills L10_A2 to E2: 'pazi na volan in kader, camera movement, postavitev kamere, so velike napake v slikah že'"
+    }
+   ]
+  },
+  {
+   "id": 771,
+   "stage": "locations",
+   "rule": "An insert with the hands of two people is made as an edit of the approved insert of the first person's hands at the same setup, adding only the second hand, never from a grey view with all the hands in it",
+   "why": "The model reads the posed grey hands and the hands in the text as different ones and draws a fourth hand, and may turn the place around",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_JACKET_EN",
+     "text": "L10_G5_t1 from the grey view: four hands and the back seat behind; G6 as an edit of F5: three hands, clean label, right direction"
     }
    ]
   }

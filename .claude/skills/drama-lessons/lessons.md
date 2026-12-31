@@ -185,6 +185,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L744] *Candidate*: A female mannequin or glass figure ordered from Seedream comes with a modelled bust; the prompt names the state wanted: 'a smooth, flat, simple torso like a dress form, one unbroken surface from the collar to the waist', and the still is zoomed there before it is shown.  
   Why: A nude-looking bust in a scene with children is a Meta risk and unsuited to the story.  
   Seen 1x (C20_MUSEUM_DE); last: C20_MUSEUM_DE L03_V_t2: 'a smooth torso' gave full breasts in clear glass; smoothed free with the glass colour beside them, the middle tubes and outline kept.
+- [L771] *Candidate*: An insert with the hands of two people is made as an edit of the approved insert of the first person's hands at the same setup, adding only the second hand, never from a grey view with all the hands in it  
+  Why: The model reads the posed grey hands and the hands in the text as different ones and draws a fourth hand, and may turn the place around  
+  Seen 1x (C20_JACKET_EN); last: L10_G5_t1 from the grey view: four hands and the back seat behind; G6 as an edit of F5: three hands, clean label, right direction
 
 ## Voices
 - [L556] **Confirmed**: A library preview's pitch does not carry into the eleven_v3 takes: judge the pitch gap between characters who share scenes from each voice's first takes, not from the previews. Before the full set is recorded, record the first line of every newly cast voice, measure it with take_pitch.py and compare the characters who share a scene; a pair closer than about 15 percent goes back to the editor with both takes to hear.  
