@@ -1,5 +1,5 @@
 {
- "next_id": 767,
+ "next_id": 768,
  "lessons": [
   {
    "id": 1,
@@ -19991,6 +19991,23 @@
      "date": "2026-12-31",
      "ad": "C20_CURTAIN_EN",
      "text": "Helen_after t1: identity picture was front plus three-quarter side by side (L709); about half of the 15 portraits came back with the heavy face, front portraits and all full-body views were right (same_face 2.0 to 2.5 percent). Repaired free with copies. Front-only not yet compared on an after."
+    }
+   ]
+  },
+  {
+   "id": 767,
+   "stage": "edit",
+   "rule": "Never shorten a pause by cutting inside one running take: the same framing on both sides makes the face jump. Let the HappyWan take run through its pause, or cover the pause with a picture of another person who is silent there. Where one person's line is only two or three words, stay on the listener if that take runs on under it. Before a cut is shown, list every join whose two sides come from the same clip and are not consecutive frames; the list has to be empty.",
+   "why": "The pause trims saved under 3 s in the whole film and cost three visible jumps of the face; the takes were whole and good.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "C20_DRIVEWAY_EN film v2: editor stopped at 2:33, one 9 s take of Ben cut into three; also 1:39 and 3:56. v3 runs them whole, 0 such joins."
     }
    ]
   }
