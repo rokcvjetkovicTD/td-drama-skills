@@ -1,5 +1,5 @@
 {
- "next_id": 746,
+ "next_id": 747,
  "lessons": [
   {
    "id": 1,
@@ -19420,6 +19420,25 @@
      "date": "2026-12-31",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE S06 (42 s, 'beidem' spoken as 'beinem'): S06a of 8 s for 0.40 USD instead of 2.10; frames 0 to 21 moved in, the line began at 1.4 s against 0.9 written; speech level 0.5 dB under the row it replaced. The note 'two clear syllables, bei-dem, with a clear hard d in the middle where the tongue closes, never an n' gave the word at once."
+    }
+   ]
+  },
+  {
+   "id": 746,
+   "stage": "prompts",
+   "rule": "A cupboard that closes on screen is written and referenced as one single door: say which side its hinges are on, that the other side of the opening is a fixed panel, and that every neighbouring door is closed and still from the first frame; pass a start picture that shows exactly that. A plain 'open wall cupboard' comes out as a double one, its second door open edge-on and hard to see, and both doors shut when the person pushes one.",
+   "why": "A door that moves by itself reads as a mistake at once, no cut hides it, and the clip is paid for again.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DESSERT_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_DESSERT_EN",
+     "text": "BUPC S49 S13 (week one, 5 s), 2026-12-31: the editor: 'Trenutno se zapreta obe vratci, čeprav zapira samo ena. Zaprejo naj se samo tista, ki jih zapira.' Our own check of the sheet had passed it: look at every moving door frame by frame."
     }
    ]
   }
