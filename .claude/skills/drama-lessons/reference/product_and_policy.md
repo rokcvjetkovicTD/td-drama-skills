@@ -105,6 +105,8 @@ Lock lines (the colleague's Tasty Dose ads; files in their `refs/`, ours from Dr
   side grip; never with a handled mug in shot.
 - **Decision (editor, 8 Dec 2026):** only the silver cup is used; the black tumbler is retired from the rules and from
   every prompt. A brief or an old file that still shows the tumbler is flagged at stage 1 and made with the silver cup.
+- When a line counts more ingredients than the script names and the pouch lists, the picture shows only those spoken by name; the number stays in
+  the speech and nothing is invented to fill it (editor, C20_MUSEUM_DE, L754).
 
 ## 4. Meta: never in a clip (show this instead)
 | Never | Show instead |
