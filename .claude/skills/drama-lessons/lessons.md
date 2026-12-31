@@ -206,6 +206,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L777] *Candidate*: In a place prompt never count furniture that the blockout hides behind another piece: write only what the camera sees, and name the hidden piece as standing out of sight behind it.  
   Why: Seedream puts the piece it cannot find in the picture somewhere else, and every clip then has a bench or chair on the wrong side  
   Seen 1x (C20_CURTAIN_EN); last: L01N t1: 'two benches, one on each side' while the far bench was hidden by the table; it came back beside the short end and was removed locally
+- [L787] *Candidate*: Lay the finished wides of one place side by side before approving any of them and compare what they share: the same wall, oven, floor, doors. In the prompt say what is behind every pane of glass by name (gym room, street), because the model fills an unnamed pane with a street.  
+  Why: Each wide looks right alone; the mismatch shows only in the cut, when the same wall is a gym in one shot and a street in the next.  
+  Seen 1x (C20_LASTPIECE_EN); last: C20_LASTPIECE_EN: reception east wide had a street where the north wide has the gym, the kitchen had two different ovens, the office two floors; all three found only side by side.
 
 ## Voices
 - [L556] **Confirmed**: A library preview's pitch does not carry into the eleven_v3 takes: judge the pitch gap between characters who share scenes from each voice's first takes, not from the previews. Before the full set is recorded, record the first line of every newly cast voice, measure it with take_pitch.py and compare the characters who share a scene; a pair closer than about 15 percent goes back to the editor with both takes to hear.  

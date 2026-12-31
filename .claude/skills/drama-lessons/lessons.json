@@ -1,5 +1,5 @@
 {
- "next_id": 787,
+ "next_id": 788,
  "lessons": [
   {
    "id": 1,
@@ -20427,6 +20427,25 @@
      "date": "2026-12-31",
      "ad": "C20_LASTPIECE_EN",
      "text": "Editor 2026-12-31: 'ta zelena ni lepša od bele, igraj se z royal old money barvami', 'lahko dodajaš drage elemente kot čipko'; chose burgundy from the recolour sheet."
+    }
+   ]
+  },
+  {
+   "id": 787,
+   "stage": "locations",
+   "rule": "Lay the finished wides of one place side by side before approving any of them and compare what they share: the same wall, oven, floor, doors. In the prompt say what is behind every pane of glass by name (gym room, street), because the model fills an unnamed pane with a street.",
+   "why": "Each wide looks right alone; the mismatch shows only in the cut, when the same wall is a gym in one shot and a street in the next.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LASTPIECE_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_LASTPIECE_EN",
+     "text": "C20_LASTPIECE_EN: reception east wide had a street where the north wide has the gym, the kitchen had two different ovens, the office two floors; all three found only side by side."
     }
    ]
   }
