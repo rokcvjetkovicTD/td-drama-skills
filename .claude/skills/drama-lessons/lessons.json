@@ -18336,12 +18336,13 @@
    "rule": "A task's house text for hooks (td_task 'hooks': a camera that keeps moving, quick zooms on the face) does not replace the steady frame of the start text and R44 in a drama. Ask it once at stage 1 with the reference opening's measured pace beside the question (shots, median length, how many are locked off) and recommend steady intros: short shots, people moving, one move at the strongest hit.",
    "why": "The house text is written for the editors' voice-over videos; followed literally it puts a push or a zoom into every intro shot, which the start text's lessons took out of earlier dramas, and an unasked choice is paid for in three intros.",
    "status": "confirmed",
-   "seen": 4,
+   "seen": 5,
    "ads": [
     "C20_JACKET_EN",
     "C20_MUSEUM_DE",
     "C20_DESSERT_EN",
-    "C20_DRIVEWAY_EN"
+    "C20_DRIVEWAY_EN",
+    "C20_CHAIR_EN"
    ],
    "created": "2026-12-30",
    "evidence": [
@@ -18364,6 +18365,11 @@
      "date": "2026-12-30",
      "ad": "C20_DRIVEWAY_EN",
      "text": "C20_DRIVEWAY_EN stage 1, 2026-12-30: asked with the original's measured shots (3.7, 2.5 and 7.4 s, still frames) beside the task's moving-camera rule, the editor picked 'Original, hitrejsi': the original's shot order, a steady camera, shorter shots, one slow push."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CHAIR_EN",
+     "text": "asked at stage 1 with the reference opening's pace (14 shots in 37 s, median 2.5 s, mostly locked off) and steady recommended; the editor chose the moving camera of the task's hooks text for all three intros"
     }
    ]
   },
@@ -19653,9 +19659,10 @@
    "rule": "When a line counts more ingredients than the script names and the pouch lists, the picture shows only the ones that are spoken by name; the number stays in the speech and nothing is invented to fill it.",
    "why": "An invented ingredient on screen is a claim nobody can prove, and waiting for the missing name stops the product scene.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_MUSEUM_DE"
+    "C20_MUSEUM_DE",
+    "C20_CHAIR_EN"
    ],
    "created": "2026-12-31",
    "evidence": [
@@ -19663,6 +19670,11 @@
      "date": "2026-12-31",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE line 42 'sieben davon': the script names five mushrooms and collagen, the pouch adds Lion's Mane and '& more'. Editor, asked with both options: 'Samo naštete sestavine'."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CHAIR_EN",
+     "text": "asked at stage 1: the script and the brief count seven mushrooms, the pouch lists five; the editor chose only the five on the pouch"
     }
    ]
   }
