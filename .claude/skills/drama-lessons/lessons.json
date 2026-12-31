@@ -19421,7 +19421,7 @@
    "rule": "A patch of one row of a long clip gets a frame of that very row as its place reference, 'one continuous take', and about 1 s more than the row needs before the first word: HappyWan opens it wider and moves in on the person for the first 0.9 s. Cut in from the frame where the size has settled, still before the first word.",
    "why": "The patch then sits between the old cuts with the same size, place and light, and no second take of the whole clip is paid.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_MUSEUM_DE"
    ],
@@ -19431,6 +19431,11 @@
      "date": "2026-12-31",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE S06 (42 s, 'beidem' spoken as 'beinem'): S06a of 8 s for 0.40 USD instead of 2.10; frames 0 to 21 moved in, the line began at 1.4 s against 0.9 written; speech level 0.5 dB under the row it replaced. The note 'two clear syllables, bei-dem, with a clear hard d in the middle where the tongue closes, never an n' gave the word at once."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_MUSEUM_DE",
+     "text": "C20_MUSEUM_DE S09 (26 s): 'Dasselbe' spoken 'Derselbe' twice in one row (7 of 8 readings) although the word was named in DIALOGUE; a patch of that row alone (S09a, 7 s) is written the same way"
     }
    ]
   },
