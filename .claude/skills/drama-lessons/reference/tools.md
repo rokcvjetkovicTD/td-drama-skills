@@ -140,6 +140,8 @@ Rules live in SKILL.md, not here.
   already exists (the body of an intros-only iteration) is joined after the storyboard with ffmpeg concat at 540x960, 24 fps, 48 kHz.
 
 ## cc_comfy.py and Command Center jobs
+- A Seedream body without reference pictures leaves the key "image" out: an empty list passes the free estimate and is then refused with HTTP 422
+  ("value doesn't match any schema"), nothing billed (C20_CURTAIN_EN, two jobs, 2026-12-31).
 - A retake gets its own clip name in the batch ("clip": "S10_t2"): the job is remembered per name in tmp/<clip>.cc.json, so a new
   body under the old name is not sent; the old file is fetched again and the run says ok within seconds, nothing billed (C20_DRIVEWAY_EN).
 - Read the house script's usage by running it without arguments (python3 comfy.py), never with cat or sed: the file carries
