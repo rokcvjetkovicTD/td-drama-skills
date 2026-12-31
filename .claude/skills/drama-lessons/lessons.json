@@ -1,5 +1,5 @@
 {
- "next_id": 767,
+ "next_id": 768,
  "lessons": [
   {
    "id": 1,
@@ -19991,6 +19991,25 @@
      "date": "2026-12-31",
      "ad": "C20_CURTAIN_EN",
      "text": "Helen_after t1: identity picture was front plus three-quarter side by side (L709); about half of the 15 portraits came back with the heavy face, front portraits and all full-body views were right (same_face 2.0 to 2.5 percent). Repaired free with copies. Front-only not yet compared on an after."
+    }
+   ]
+  },
+  {
+   "id": 767,
+   "stage": "locations",
+   "rule": "In a place prompt never count furniture that the blockout hides behind another piece: write only what the camera sees, and name the hidden piece as standing out of sight behind it.",
+   "why": "Seedream puts the piece it cannot find in the picture somewhere else, and every clip then has a bench or chair on the wrong side",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_CURTAIN_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CURTAIN_EN",
+     "text": "L01N t1: 'two benches, one on each side' while the far bench was hidden by the table; it came back beside the short end and was removed locally"
     }
    ]
   }

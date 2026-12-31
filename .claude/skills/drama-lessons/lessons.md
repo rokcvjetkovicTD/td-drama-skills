@@ -185,6 +185,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L744] *Candidate*: A female mannequin or glass figure ordered from Seedream comes with a modelled bust; the prompt names the state wanted: 'a smooth, flat, simple torso like a dress form, one unbroken surface from the collar to the waist', and the still is zoomed there before it is shown.  
   Why: A nude-looking bust in a scene with children is a Meta risk and unsuited to the story.  
   Seen 1x (C20_MUSEUM_DE); last: C20_MUSEUM_DE L03_V_t2: 'a smooth torso' gave full breasts in clear glass; smoothed free with the glass colour beside them, the middle tubes and outline kept.
+- [L767] *Candidate*: In a place prompt never count furniture that the blockout hides behind another piece: write only what the camera sees, and name the hidden piece as standing out of sight behind it.  
+  Why: Seedream puts the piece it cannot find in the picture somewhere else, and every clip then has a bench or chair on the wrong side  
+  Seen 1x (C20_CURTAIN_EN); last: L01N t1: 'two benches, one on each side' while the far bench was hidden by the table; it came back beside the short end and was removed locally
 
 ## Voices
 - [L556] **Confirmed**: A library preview's pitch does not carry into the eleven_v3 takes: judge the pitch gap between characters who share scenes from each voice's first takes, not from the previews. Before the full set is recorded, record the first line of every newly cast voice, measure it with take_pitch.py and compare the characters who share a scene; a pair closer than about 15 percent goes back to the editor with both takes to hear.  
