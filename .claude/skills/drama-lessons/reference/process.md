@@ -184,6 +184,10 @@ backlight, crossed lines, wrong gaze, a camera moved because the room is small).
   and renders `SETUP_<k>` to `locations/<Lxx>_blockout_<k>_<clip>.png`; with people shown the same call writes the
   `blocking/` view to compare. Then the still as above, its props named on the blockout's shapes ("the dark box",
   "the round disc") (C20 S20, L524).
+- A setup whose Blender view shows only a bare wall or an empty doorway is never sent to Seedream: it invents another
+  angle and can add a stranger despite "No people". Put something built behind the person (a cupboard edge, a door frame,
+  a shelf), or give the setup no still and describe the soft wall in the clip prompt. A plate prompt never says where a
+  person will stand or sit; it describes only the empty background (L475).
 
 ### Live Blender (the `blender` plugin), an extra on top of the script
 The script stays the standard build (R9): it needs no open Blender, and only it makes the checks (WARN lines), the

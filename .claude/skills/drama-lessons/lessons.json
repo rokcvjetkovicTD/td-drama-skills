@@ -1,5 +1,5 @@
 {
- "next_id": 756,
+ "next_id": 757,
  "lessons": [
   {
    "id": 1,
@@ -12680,7 +12680,7 @@
    "stage": "locations",
    "rule": "Never send Seedream a setup whose Blender view shows only a bare wall or an empty doorway (a close shot that looks at plain plaster): it ignores the view, invents another angle of the room and can put a stranger into the open middle of the frame, although the prompt says 'No people'. Never write in a plate prompt where a person will stand, walk or sit ('the middle stays open where a woman will stand'): Seedream paints that person in. Describe only the empty background. Frame the close setup so something built stands behind the person (a cupboard edge, a door frame, a shelf), or give that setup no still and describe the soft wall in the clip prompt.",
    "why": "A still with a stranger in it cannot be used and costs the same as a good one; passed to a clip it would put a second person in the scene.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_GIFTTAG_EN",
@@ -12702,6 +12702,11 @@
      "date": "2026-12-30",
      "ad": "C20_DESSERT_EN",
      "text": "C20_DESSERT_EN L01 2026-12-30: the east-wall wide (a blockout with one wall, a fireplace box and the tree cone, the table hidden, and the approved long wide as its second image) came back as the long wide made again, table and all, although the prompt named what is not in this view (0.051 USD, not used); the west-wall wide of the same batch held. The plates behind the people on that side were cut from the long wide instead."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: merged into process.md section 4"
     }
    ],
    "history": [
@@ -18335,7 +18340,7 @@
    "stage": "script",
    "rule": "A task's house text for hooks (td_task 'hooks': a camera that keeps moving, quick zooms on the face) does not replace the steady frame of the start text and R44 in a drama. Ask it once at stage 1 with the reference opening's measured pace beside the question (shots, median length, how many are locked off) and recommend steady intros: short shots, people moving, one move at the strongest hit.",
    "why": "The house text is written for the editors' voice-over videos; followed literally it puts a push or a zoom into every intro shot, which the start text's lessons took out of earlier dramas, and an unasked choice is paid for in three intros.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 4,
    "ads": [
     "C20_JACKET_EN",
@@ -18364,6 +18369,11 @@
      "date": "2026-12-30",
      "ad": "C20_DRIVEWAY_EN",
      "text": "C20_DRIVEWAY_EN stage 1, 2026-12-30: asked with the original's measured shots (3.7, 2.5 and 7.4 s, still frames) beside the task's moving-camera rule, the editor picked 'Original, hitrejsi': the original's shot order, a steady camera, shorter shots, one slow push."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: merged into craft.md section 3"
     }
    ]
   },
@@ -18558,7 +18568,7 @@
    "stage": "script",
    "rule": "When the task's coffee marks are all NOT MARKED and its text would put a plain cup in every shot before the narrator first names the product, but the brief has already shown our pouch on screen before that line (handed over in the story), ask the cup once at stage 1 with both options; the editor chose the silver cup beside the pouch from the first drink on (R24, O14).",
    "why": "Without the question the first-morning shot is made with a plain cup, against our one-cup rule, or with the silver cup against the task text, and either one can be sent back after it is paid for.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_DESSERT_EN"
@@ -18569,6 +18579,11 @@
      "date": "2026-12-30",
      "ad": "C20_DESSERT_EN",
      "text": "C20_DESSERT_EN stage 1, 2026-12-30: line 42 (first morning) comes before line 55 (the name); the Burn pouch is handed over at line 27. Editor's answer: 'Srebrna skodelica'."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: merged into product_and_policy.md section 3"
     }
    ]
   },
@@ -18625,7 +18640,7 @@
    "stage": "characters",
    "rule": "Measure an after sheet's most neutral portrait against the before face before anything is made from it (same_face.py). When it reads like another woman (about 7 percent or more), remake it once: name the before face's own features in place of the generic beauty ones (her own lips, her own straight brows, her own eyes; never full plush lips, arched brows, large eyes) and pass one identity picture with two views of her side by side, the front and a three-quarter portrait, so the price stays the same. Then look at every small portrait: the before face comes back in a whole row, which is replaced by a copy of the row above (free, R13).",
    "why": "An after that is a different woman breaks the reveal for the viewer, and every later look and clip is made from that sheet, so a late change means making them all again.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_DESSERT_EN"
@@ -18641,6 +18656,11 @@
      "date": "2026-12-30",
      "ad": "",
      "text": "editor: novi potem je TOP (editor on take 2 of the after sheet, C20_DESSERT_EN, 2026-12-30)"
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: merged into craft.md section 2"
     }
    ]
   },
@@ -18870,7 +18890,7 @@
    "stage": "voices",
    "rule": "A voice made from its description alone can come out in the wrong accent for some speakers of an ad and right for others, and the words 'a natural British accent' in the voice line did not turn it. What turned it in one try: the place and the people named as English in FORMAT and CHARACTERS ('set in London', 'an Englishwoman from London'), the accent written out by its sounds in the voice line, 'in her London accent' beside the line in its row, and one word of the line described as it is said there ('mum' with the short vowel of 'cup'; 'car' as a long open 'ah'). Make a speaker's first speaking clip a short one (the line alone, 4 s), and measure it on the voice alone (voice_restore.py --out, then accent_check.py) and on the r in 'your' or 'car' (vowel_check.py) before the scene around it is paid for: the raw clip with its room read one of the two British voices as American.",
    "why": "Two full clips were paid twice and still cannot go into a UK ad; a 4 s clip of the line alone would have shown it for a third of the price.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 5,
    "ads": [
     "C20_JACKET_EN",
@@ -18907,6 +18927,11 @@
      "date": "2026-12-31",
      "ad": "C20_DESSERT_EN",
      "text": "BUPC S49 (C20_DESSERT_EN), 2026-12-31: a man's first voice from its description read American 0.99 to 1.00 on three stretches of the raw street sound, and on the restored voice British 1.00, American 0.90 and neither on the same three; the editor's ear passed it as British. The raw meter alone is no reason to pay for a remake"
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: merged into craft.md section 5"
     }
    ],
    "history": [
@@ -19004,7 +19029,7 @@
    "stage": "prompts",
    "rule": "A close single inside a multi-shot HappyWan clip is not held by the HEADROOM block alone: when its row puts something of hers just below the frame (the hanger in her hands) or lets her eyes drop, and its background plate has a strong line at mid height (a clothes rail), the head comes back cut by the top of the frame. Make the framing a picture: one Seedream still of her in that setup with the eyes two fifths of the way down, passed as an image with 'the shot opens exactly on' and 'exactly as in' it, the row free of hands and of anything below the frame, 'when she looks down, only her eyes go down'. As a one-shot patch with the first clip's own voice of the line as Audio 1 it kept the framing and the voice; the patch is used with its own sound, because its pause inside the line was a second longer than the first clip's.",
    "why": "The longest shot of a clip, the line that matters most, is lost to a framing fault that no edit repairs, and the whole clip is paid again.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_DESSERT_EN"
@@ -19025,6 +19050,11 @@
      "date": "2026-12-30",
      "ad": "",
      "text": "note: the line above ('editor: after je pa top') and the change of this lesson to confirmed were a mistake of the C20_DADBOD_EN session on 2026-12-30: it meant its own lesson L730, whose number had changed in a merge. No editor has confirmed this lesson; it was a candidate of C20_DESSERT_EN."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: merged into craft.md section 6"
     }
    ]
   },
@@ -19523,7 +19553,7 @@
    "stage": "prompts",
    "rule": "A cupboard that closes on screen is written and referenced as one single door: say which side its hinges are on, that the other side of the opening is a fixed panel, and that every neighbouring door is closed and still from the first frame; pass a start picture that shows exactly that. A plain 'open wall cupboard' comes out as a double one, its second door open edge-on and hard to see, and both doors shut when the person pushes one.",
    "why": "A door that moves by itself reads as a mistake at once, no cut hides it, and the clip is paid for again.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_DESSERT_EN"
@@ -19534,6 +19564,11 @@
      "date": "2026-12-31",
      "ad": "C20_DESSERT_EN",
      "text": "BUPC S49 S13 (week one, 5 s), 2026-12-31: the editor: 'Trenutno se zapreta obe vratci, čeprav zapira samo ena. Zaprejo naj se samo tista, ki jih zapira.' Our own check of the sheet had passed it: look at every moving door frame by frame."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: merged into craft.md section 6"
     }
    ]
   },
@@ -19671,7 +19706,7 @@
    "stage": "prompts",
    "rule": "People who sit at one table are placed in the prompt by their seats, never by depth: 'side by side on the same side of the table, at the same distance from the camera, their forearms on the same table edge', the table edge running through the frame, and nobody behind them. Order such a shot from a start picture that shows the seats. A row that puts neighbours 'a step behind' or 'further back' of the lead brings them behind her chair.",
    "why": "The depth words that preflight asks for in rows with several people (L108) made a family stand behind the woman who eats, although all of them sit at the table in every other shot; the editor rejected the ad's last shot.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_DESSERT_EN"
@@ -19682,6 +19717,30 @@
      "date": "2026-12-31",
      "ad": "C20_DESSERT_EN",
      "text": "K7 row 3 'Anne a step behind her, Tom further back'; editor on RoughCut_v1: the people are simply behind her, it makes no sense, they all sit at the table"
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: merged into craft.md section 3"
+    }
+   ]
+  },
+  {
+   "id": 756,
+   "stage": "edit",
+   "rule": "'Approved, prepare the delivery' is a yes to the cut and to preparing, not to sending: run accent_check.py over the whole finished voice layer and print its WARN lines in full, show the editor every open finding with its times, ask to send, and upload only after that answer.",
+   "why": "An upload is visible to the reviewer at once, so an open finding reaches them before the editor could decide on it; a filter over a check's output hides exactly the lines that matter",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_DESSERT_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_DESSERT_EN",
+     "text": "video 24: uploaded after 'Potrdi, pripravi oddajo' without the question, while the accent meter read several lines American; the first reading had dropped its WARN lines through a grep. The editor then let it stand and waits for the feedback."
     }
    ]
   }
