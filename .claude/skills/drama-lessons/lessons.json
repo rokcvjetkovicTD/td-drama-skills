@@ -1,5 +1,5 @@
 {
- "next_id": 783,
+ "next_id": 789,
  "lessons": [
   {
    "id": 1,
@@ -18924,10 +18924,11 @@
    "rule": "A voice made from its description alone can come out in the wrong accent for some speakers of an ad and right for others, and the words 'a natural British accent' in the voice line did not turn it. What turned it in one try: the place and the people named as English in FORMAT and CHARACTERS ('set in London', 'an Englishwoman from London'), the accent written out by its sounds in the voice line, 'in her London accent' beside the line in its row, and one word of the line described as it is said there ('mum' with the short vowel of 'cup'; 'car' as a long open 'ah'). Make a speaker's first speaking clip a short one (the line alone, 4 s), and measure it on the voice alone (voice_restore.py --out, then accent_check.py) and on the r in 'your' or 'car' (vowel_check.py) before the scene around it is paid for: the raw clip with its room read one of the two British voices as American.",
    "why": "Two full clips were paid twice and still cannot go into a UK ad; a 4 s clip of the line alone would have shown it for a third of the price.",
    "status": "retired",
-   "seen": 5,
+   "seen": 6,
    "ads": [
     "C20_JACKET_EN",
-    "C20_DESSERT_EN"
+    "C20_DESSERT_EN",
+    "C20_DADBOD_EN"
    ],
    "created": "2026-12-30",
    "evidence": [
@@ -18965,6 +18966,11 @@
      "date": "2026-12-31",
      "ad": "",
      "text": "retired: merged into craft.md section 5"
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_DADBOD_EN",
+     "text": "C20_DADBOD_EN, 2026-12-31: Thomas S08d and James S07b read American 1.00 although FORMAT and CHARACTERS already said Englishman from London; made again without their American voice samples, with 'in his London accent' beside the line and five or six words of the line spelled as they sound there, both British 1.00 on the voice alone in one try (1.30 USD), F3 of 'burned' from 1800-2090 to 2570-2980 Hz, 'shirts' from 1870-2350 to 2510-2610"
     }
    ],
    "history": [
@@ -19347,7 +19353,7 @@
    "stage": "characters",
    "rule": "Put the after lead's portrait beside the rival's in their party outfits before the after sheet is shown: when the rival still wins, edit the after sheet once ('Change ONE thing only: leaner', flat cheeks, defined jaw, firm neck, narrow waist, with the person's own eyes, nose, mouth and brows named as kept) and measure it again.",
    "why": "A fresh after made from the before face stays close to the before face and reads as a haircut.",
-   "status": "candidate",
+   "status": "confirmed",
    "seen": 1,
    "ads": [
     "C20_DRIVEWAY_EN"
@@ -19358,6 +19364,11 @@
      "date": "2026-12-30",
      "ad": "C20_DRIVEWAY_EN",
      "text": "C20_DRIVEWAY_EN 2026-12-30: Oliver after t1 3.8 percent from the before but plain beside Ben; the edit t2 5.0 percent and clearly the better looking man."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "editor: Editor, C20_LASTPIECE_EN 2026-12-31: 'sarahin after mora biti lepši od nje' (the rival, Emma). The after sheet had been shown without the side by side; beside the rival its cheeks, jaw and forehead lost."
     }
    ]
   },
@@ -20332,6 +20343,120 @@
   },
   {
    "id": 782,
+   "stage": "prompts",
+   "rule": "A hand that touches a bag with upright handles gets its exact place in the row: flat on the outside of the end nearest the person, a hand's width from the handles, the handles standing free with only air in their loop. 'On top of the handbag' sends the arm through the handles.",
+   "why": "The hand passes through the loop of the handles and the viewer sees the fault at once.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_CHAIR_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CHAIR_EN",
+     "text": "I2p shot T: 'strokes the top of the handbag', the hand went through both handles; the editor: 'emina roka gre kar skozi ročaj torbice, popravi'. I2h with the outside wording: clean in every frame, first take."
+    }
+   ]
+  },
+  {
+   "id": 783,
+   "stage": "prompts",
+   "rule": "A shot whose point is where an object stands (a handbag on a chair, a cup on a sill) gets its own start still first: the object and the whole surface under it inside the frame, the furniture turned as in the wide of the same scene, checked by eye before the clip is ordered.",
+   "why": "Written only in words, the seat came out dark, cropped and turned another way, and the editor read the handbag as standing on nothing.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_CHAIR_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CHAIR_EN",
+     "text": "I2h from the place crop and words: 'sedaj pa ni na stolu...' (he meant the handbag). I2k from a still made out of the scene's own wide (0.059 USD): handbag on its seat, hand outside the handles, first take."
+    }
+   ]
+  },
+  {
+   "id": 784,
+   "stage": "characters",
+   "rule": "When an edited after sheet still does not beat the rival, make it fresh: the wording of reference/after_sheet_example.txt, the layout image, the before face crop as identity, and a headless crop of the approved dress as the third image, marked 'ONLY her dress'.",
+   "why": "An edit of a weak after keeps its soft jaw and full cheeks; the fresh take reaches the benchmark and keeps the dress.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LASTPIECE_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_LASTPIECE_EN",
+     "text": "Sarah after t2 (edit 'leaner', 0.043) still lost beside Emma; t4 fresh with three images (0.059) clearly beats her, 4.4 percent from the before; it closed the lace neckline in the portraits only, and three portraits had tied hair (replaced free)."
+    }
+   ]
+  },
+  {
+   "id": 785,
+   "stage": "characters",
+   "rule": "After an edit that makes the before face puffier, look at the two side views first: the edit also pushes the stomach out into a dome. Paste the two side-view panels of the earlier sheet back into the new one (same layout, free) before outfits are made from it.",
+   "why": "Every outfit variant inherits a dome that reads as pregnant.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LASTPIECE_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_LASTPIECE_EN",
+     "text": "Sarah before t2: puffier face right, side views worse than t1; panels pasted back, then the dress edit and three outfits kept the soft, low stomach."
+    }
+   ]
+  },
+  {
+   "id": 786,
+   "stage": "characters",
+   "rule": "The lead's story dress is chosen against the rival's: a rich old-money colour and costly materials (silk satin, lace, pearls, one brooch), shown to the editor as free recolours beside the rival before it is generated; the rival wears muted grey or black in the scene where they meet.",
+   "why": "A plain jersey dress in the brief's colour looked cheaper than the rival's white one.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_LASTPIECE_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_LASTPIECE_EN",
+     "text": "Editor 2026-12-31: 'ta zelena ni lepša od bele, igraj se z royal old money barvami', 'lahko dodajaš drage elemente kot čipko'; chose burgundy from the recolour sheet."
+    }
+   ]
+  },
+  {
+   "id": 787,
+   "stage": "voices",
+   "rule": "Measure the accent of a voice sample itself (accent_check.py on the wav in refs/voices) before the first clip that uses it: a sample cut from a clip that reads American carries that accent into every later clip of the speaker, whatever the prompt says about it. Do it for every speaker right after the first speaking clip, and show the editor the reading with the clip.",
+   "why": "Found only at the final, it means the speaker's whole part is made again.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DADBOD_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_DADBOD_EN",
+     "text": "C20_DADBOD_EN: the samples of Thomas, James, Sarah, Emma and Mark read American 0.92 to 1.00 and were never measured; 25 speaking clips carried it (341 s, about 17 USD), found by accent_check.py on the finished cut; the editor: 'Popravi naglas'"
+    }
+   ]
+  },
+  {
+   "id": 788,
    "stage": "scenes",
    "rule": "A mechanism in miniature is told with things everybody knows, as one set in two states: real food instead of glowing balls, a sack with a belt that swells for what is stored round the belly, a fire for what is burned, and the product pouch standing at the start of the road the carriers come from; the second still is an edit of the first, and the cut falls on the sentence that names the product",
    "why": "abstract lumps and a dimming battery do not say food, storing or where the carriers come from; a viewer without sound sees only trucks",
