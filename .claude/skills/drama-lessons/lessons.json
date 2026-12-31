@@ -18597,7 +18597,7 @@
    "rule": "A row names a person only when that person may be seen in the shot: 'her eyes follow someone who turns away from her' put a stranger into a close single, crossing the foreground for 0.7 s, against a negative prompt of 'a man in the frame' and only her sheet attached. Direct eyes by their path and pace ('her eyes move slowly from screen-left to the left edge of the frame and stay there'), and keep background people out of the row whose last second must show her alone: travellers asked for as 'far behind her, small and out of focus' came at half her height right behind her.",
    "why": "An unplanned person in a single costs the reaction it was made for, or a regeneration; a second look at the row before the price costs nothing.",
    "status": "candidate",
-   "seen": 1,
+   "seen": 2,
    "ads": [
     "C20_JACKET_EN"
    ],
@@ -18607,6 +18607,11 @@
      "date": "2026-12-30",
      "ad": "C20_JACKET_EN",
      "text": "C20_JACKET_EN S01 pilot, 2026-12-30 (HappyWan, 13 s, three rows): row 2 held 'her eyes follow someone who turns away from her': a dark-haired man in a dark jacket, not the husband, crosses the foreground at 6.2 to 6.9 s; row 3 held 'Far behind her two travellers with wheeled suitcases cross the hall ... small and out of focus': a woman and a man pass directly behind her at 11 to 12.5 s. scene_check.py pre, preflight.py and people_check.py passed."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_JACKET_EN",
+     "text": "C20_JACKET_EN S30 and S31, 2026-12-31: the same fault from LAYOUT, not from a row: 'Lily comes down the stairs' stood in the LAYOUT of two clips without her, beside 'a family house': a small child walked down the stairs behind the husband from 2.4 s and entered at the edge in the second clip. LAYOUT too names only the people of the clip, and says that the stairs and the rooms behind are empty."
     }
    ]
   },
