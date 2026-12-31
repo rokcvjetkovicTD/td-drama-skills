@@ -37,6 +37,10 @@ Rules live in SKILL.md, not here.
   1,742), ranked against each character's pooled lines. A top match at 0.86 to 0.87 with several entries of one actress beside it is a
   likely source; a flat top at 0.80 to 0.81 says only 'nearest'. The surest source stays the first maker's voices.json.
 
+- `voice_who.py <voices layer> <phrases.json>` ranks every line and half line of a cut against the pooled voices of all speakers: on the film a reviewer sent back
+  (C20_OMA_DE, two women, 2026-12-31) it named both swapped sentences (0.70 against 0.90) and nothing else but labels cut_layers.py had given the wrong
+  speaker (a line that opens on the listener's name). `voice_to.py` gives such a sentence its own speaker's timbre back, free, performance and lips kept.
+
 ## Takes: take_align.py, take_squeak.py, take_pitch.py
 - One take per line (O7) with the team script unchanged: `el_dialogue.py N<nnn> <n> <n>` (take id N001 for line 1),
   four at a time with xargs -P 4 and no retry; 79 takes took 67 s. Then one take_squeak.py run per speaker with that

@@ -1,5 +1,5 @@
 {
- "next_id": 758,
+ "next_id": 760,
  "lessons": [
   {
    "id": 1,
@@ -18342,12 +18342,13 @@
    "rule": "A task's house text for hooks (td_task 'hooks': a camera that keeps moving, quick zooms on the face) does not replace the steady frame of the start text and R44 in a drama. Ask it once at stage 1 with the reference opening's measured pace beside the question (shots, median length, how many are locked off) and recommend steady intros: short shots, people moving, one move at the strongest hit.",
    "why": "The house text is written for the editors' voice-over videos; followed literally it puts a push or a zoom into every intro shot, which the start text's lessons took out of earlier dramas, and an unasked choice is paid for in three intros.",
    "status": "confirmed",
-   "seen": 4,
+   "seen": 5,
    "ads": [
     "C20_JACKET_EN",
     "C20_MUSEUM_DE",
     "C20_DESSERT_EN",
-    "C20_DRIVEWAY_EN"
+    "C20_DRIVEWAY_EN",
+    "C20_CHAIR_EN"
    ],
    "created": "2026-12-30",
    "evidence": [
@@ -18370,6 +18371,11 @@
      "date": "2026-12-30",
      "ad": "C20_DRIVEWAY_EN",
      "text": "C20_DRIVEWAY_EN stage 1, 2026-12-30: asked with the original's measured shots (3.7, 2.5 and 7.4 s, still frames) beside the task's moving-camera rule, the editor picked 'Original, hitrejsi': the original's shot order, a steady camera, shorter shots, one slow push."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CHAIR_EN",
+     "text": "asked at stage 1 with the reference opening's pace (14 shots in 37 s, median 2.5 s, mostly locked off) and steady recommended; the editor chose the moving camera of the task's hooks text for all three intros"
     }
    ]
   },
@@ -19670,9 +19676,10 @@
    "rule": "When a line counts more ingredients than the script names and the pouch lists, the picture shows only the ones that are spoken by name; the number stays in the speech and nothing is invented to fill it.",
    "why": "An invented ingredient on screen is a claim nobody can prove, and waiting for the missing name stops the product scene.",
    "status": "confirmed",
-   "seen": 1,
+   "seen": 2,
    "ads": [
-    "C20_MUSEUM_DE"
+    "C20_MUSEUM_DE",
+    "C20_CHAIR_EN"
    ],
    "created": "2026-12-31",
    "evidence": [
@@ -19680,6 +19687,11 @@
      "date": "2026-12-31",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE line 42 'sieben davon': the script names five mushrooms and collagen, the pouch adds Lion's Mane and '& more'. Editor, asked with both options: 'Samo naštete sestavine'."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CHAIR_EN",
+     "text": "asked at stage 1: the script and the brief count seven mushrooms, the pouch lists five; the editor chose only the five on the pouch"
     }
    ]
   },
@@ -19742,6 +19754,44 @@
      "date": "2026-12-31",
      "ad": "BUPC_C-DAD_DAD-BOD_ST1",
      "text": "Retake S21a_t2 written this way (glance, smile drops, whole body turns, then the line face to face, side by side) came out right the first time; the editor approved the cut with it."
+    }
+   ]
+  },
+  {
+   "id": 758,
+   "stage": "dialogue",
+   "rule": "A voice-over spoken inside a scene clip is safe only where the narrator's face is away from the camera, small or busy breathing: with her face readable and quiet HappyWan lip-synced the narration, although the prompt called it a voice-over and closed every lip. For such a shot leave the narration out of the clip and lay it from a clip where it worked, or plan two seconds of closed lips in each shot and move the sentence there in the edit.",
+   "why": "The narrator seems to talk to herself on screen, and the shot's own beat (here pushing the bread away) falls on the moving lips and is lost.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_JACKET_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_JACKET_EN",
+     "text": "C20_JACKET_EN, 2026-12-30 and 31: S02 (her back to the camera) and S40 (running towards the camera, breathing) passed; S41 (at the table and at the mirror, 10 s) spoke both sentences with her lips. Repaired free: the sentences moved 2 to 3 s onto closed lips, the bread as a crop of 240x427."
+    }
+   ]
+  },
+  {
+   "id": 759,
+   "stage": "qa",
+   "rule": "Before a final goes out, check that every line is heard in its own speaker's voice (voice_who.py on the voices layer), above all in clips with two women or two men: HappyWan can swap the two voices for one sentence inside a clip whose words, lips and captions are all right. The sentence is given back its speaker's timbre with voice_to.py, free, before a new generation is thought of.",
+   "why": "No other check hears it: the recogniser reads the same words, the quality score is high and the pitch of two people of one age is alike; a reviewer hears it at once inside one shot.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_OMA_DE"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_OMA_DE",
+     "text": "C20_OMA_DE video 21, 2026-12-31, rejected: 'The two women's voices switch during the kitchen conversation' at 4:56-4:58 and 5:02-5:04 (S23). Measured: 0.72 to the own speaker against 0.90 to the other, already in the raw clip; after the repair 0.86 and 0.92, PQ 7.8 and 7.6, timing the same"
     }
    ]
   }
