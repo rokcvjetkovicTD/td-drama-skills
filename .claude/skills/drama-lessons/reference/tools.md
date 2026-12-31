@@ -1499,6 +1499,11 @@ Rules live in SKILL.md, not here.
   the first Sarah in its voice-over (8:20 to the end) and the first James in one phone line (6:44) up to version 21, until the editor asked where the voice-over came from (2026-12-30). Both had been cut
   again days after the recast out of takes/<scene>_iso.mp3. On the ad as it stood that morning the script names these two and no other, on the repaired one none. Run it right after a recast, after every
   re-cut or restore of a line, and before the final; 'unclear' is a line whose end we made ourselves, or one HappyWan spoke (then its guide counts).
+- cc_comfy.py runs a batch one job after the other (30 s of HappyWan took 802 s, the next one waited). Clips that do not need each other's
+  result go out side by side: one batch file per clip, one `run` per batch in the same command, started 12 s apart, then `wait`; five clips
+  (75 s) were all back in one wait and every row of costs.csv was right (C20_DESSERT_EN, 2026-12-31). One yes still covers exactly the listed jobs.
+- shot_spec.py, a setup with "arrangement": "depth": the first name in "frames" is written as the one nearer the camera, whatever "positions" say.
+  L04 SETUP A read 'Sarah nearer the camera' with James 2 m closer: put the nearer person first and read the SETUP line against the plan.
 - accent_check.py on a voice HappyWan made from words alone (no guide take, no sample; C20_DESSERT_EN, 2026-12-30): one woman read england 1.00 on
   every line, the other wavered sentence by sentence (england 0.97, us 1.00, australia 0.86; a 10 s test of one line: england 0.82 on its first
   sentence, us 0.99 on its second, 'african' 0.98 on the whole). vowel_check.py on the same stretches read British throughout: F3 at 2450 to 2790 Hz
