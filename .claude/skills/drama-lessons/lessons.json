@@ -1,5 +1,5 @@
 {
- "next_id": 778,
+ "next_id": 779,
  "lessons": [
   {
    "id": 1,
@@ -20237,6 +20237,25 @@
   },
   {
    "id": 777,
+   "stage": "locations",
+   "rule": "In a place prompt never count furniture that the blockout hides behind another piece: write only what the camera sees, and name the hidden piece as standing out of sight behind it.",
+   "why": "Seedream puts the piece it cannot find in the picture somewhere else, and every clip then has a bench or chair on the wrong side",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_CURTAIN_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_CURTAIN_EN",
+     "text": "L01N t1: 'two benches, one on each side' while the far bench was hidden by the table; it came back beside the short end and was removed locally"
+    }
+   ]
+  },
+  {
+   "id": 778,
    "stage": "scenes",
    "rule": "Where the narrator names several ingredients, each one gets a shot of its own at its word: a small story in the ad's own world that shows what the script says it does (L-carnitine: a truck tips food into the fire under the battery; chromium: begging sweets shut in their tin; iodine: a wave of light wakes a town; B vitamins: a grey cloud turns to sun), with the ingredient's name and the script's own word as a short label laid on in the edit. Never one mechanism picture recut several times, and nothing inside a body.",
    "why": "Repeated views of one picture under a list neither hold the eye nor explain anything.",
