@@ -18483,7 +18483,7 @@
    "stage": "scenes",
    "rule": "Plan the clips as long as the model allows, for continuity: one clip carries a whole stretch of a scene at one place with its shots as rows, and a new clip starts only at a new place, at the model's length limit or where the references change. Fewer joins mean fewer places where people, props, light and voices drift.",
    "why": "Every join between two clips is a place where a face, a prop, the light or a voice can change; a scene made of many short clips shows it.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_MUSEUM_DE"
@@ -18499,6 +18499,11 @@
      "date": "2026-12-31",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE S06: 42 s, two speakers, seven shots in one job: cuts within 0.1 s of the plan, face, dress and voice of the guide the same from the first to the last second; one wrong word patched for 0.40 USD. The editor asked again why shorter clips are made: clips of one place are joined up to 45 s"
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: merged into reference/models.md section 2"
     }
    ]
   },
@@ -18507,7 +18512,7 @@
    "stage": "edit",
    "rule": "The video model's own sound is the first source of everything heard in a scene: speech, the room, steps and effects. A made or library sound is laid only where the clip's own sound is missing or fails its check, and the prompt names the sounds the scene needs.",
    "why": "A laid sound does not sit in the picture's room or on the action as the clip's own does, and two sources in one scene are heard as a change of place.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_MUSEUM_DE",
@@ -18529,6 +18534,11 @@
      "date": "2026-12-30",
      "ad": "C20_OMA_DE",
      "text": "C20_OMA_DE 2026-12-30: two voices the editor had named as poor were made again natively (no take). On the review file, each as before, new with the restored voice and new with the model's raw sound: 'wanov zvok zmaga v obeh primerih'. The three clips stay on the raw chain inside an ad on restore"
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: merged into reference/process.md section 7"
     }
    ]
   },
@@ -18681,7 +18691,7 @@
    "stage": "voices",
    "rule": "Send every pilot to the editor both ways, the finished clip and the raw clip as HappyWan made it, and let the ear choose the ad's voice chain. Where the raw one is chosen the ad goes on the chain \"raw\": each clip keeps HappyWan's own sound, voice, room and events together, with one gain and no limiter, and nothing is restored, separated or laid under it.",
    "why": "A chain that scores higher on a meter can still be the worse one to the ear that decides, and every step of it costs time on every clip.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_JACKET_EN",
@@ -18698,6 +18708,11 @@
      "date": "2026-12-30",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE S01 (3D animated, three speakers from descriptions): sent raw and finished, the editor chose 'Surova iz HappyWan'; the raw chain's voice score read 6.8 against 7.3 to 8.1 restored, the ear chose raw all the same"
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: merged into reference/process.md section 7"
     }
    ]
   },
@@ -19003,7 +19018,7 @@
    "stage": "qa",
    "rule": "The editor does not speak the market's language: a doubtful word is never put to him as a question of how it sounds. Decide it by measurement (the sounds of the doubtful part frame by frame: voiced or not, where its energy lies) and by two recognisers in three windows, say what was found in plain words, and where the repair is free make it without asking; a paid repair is still priced and asked.",
    "why": "A question he cannot answer costs a round and leaves a wrong word in the film; a hook that says fourteen for forty is a real error whoever notices it.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_MUSEUM_DE"
@@ -19014,6 +19029,11 @@
      "date": "2026-12-30",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE S01: 'vierzig' heard as 'vierzehn' by three of four passes; asked how he hears it, the editor: 'neznam nemško zato ti presodi ali je pravilno izgovorjena'. Measured: after the vowel no fricative but a voiced nasal; rebuilt from the speaker's own sound, 5 of 6 readings then heard 40."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: merged into reference/process.md section 8"
     }
    ]
   },
@@ -19075,7 +19095,7 @@
    "stage": "qa",
    "rule": "On the raw voice chain a sound rebuilt inside a word (phoneme_fix.py) is heard as a cut, also when the recognisers read the word right: the patch brings the stem's bed and a looped donor into a clip that otherwise carries HappyWan's own sound untouched. A wrong word in such an ad is offered as a new take with a pronunciation note, priced; a rebuilt sound goes to the editor only as an excerpt beside the original, never inside the clip as if it were done.",
    "why": "Recogniser votes prove the word, not that the join is inaudible; the editor heard it at once and a round was lost.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_MUSEUM_DE"
@@ -19086,6 +19106,11 @@
      "date": "2026-12-30",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE S01_t1, 'vierzig' rebuilt from the speaker's 'Durch' (5 of 6 readings heard forty): the editor, 'ni uredu popravek besede se sliši presek, popravi to in ostale napake'. The second take with the note came out right on the first try."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: merged into reference/process.md section 8"
     }
    ]
   },
@@ -19512,7 +19537,7 @@
    "stage": "qa",
    "rule": "On a HappyWan clip over about 20 s measure the lips against the voice in every shot (lip_env.py), the last ones above all: the lead of the lips can grow along the clip. When every shot leads by more than the ad's approved clips, move the clip's own sound earlier by the difference (free, one to two frames), then run the captions again.",
    "why": "A lead of 0.15 s and more starts to read as a dub, and it hides at the end of a long clip whose first line looks right.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 3,
    "ads": [
     "C20_MUSEUM_DE",
@@ -19539,6 +19564,11 @@
      "date": "2026-12-31",
      "ad": "C20_DADBOD_EN",
      "text": "note: The sighting of C20_DADBOD_EN of 2026-12-31 (the counter in front of the lead) was put here by mistake after a renumbering: it belongs to L747 and says nothing about lip sync. Without it this lesson rests on C20_MUSEUM_DE alone (two sightings)."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: merged into reference/models.md section 2"
     }
    ]
   },
@@ -19710,7 +19740,7 @@
    "stage": "script",
    "rule": "When a line counts more ingredients than the script names and the pouch lists, the picture shows only the ones that are spoken by name; the number stays in the speech and nothing is invented to fill it.",
    "why": "An invented ingredient on screen is a claim nobody can prove, and waiting for the missing name stops the product scene.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 2,
    "ads": [
     "C20_MUSEUM_DE",
@@ -19727,6 +19757,11 @@
      "date": "2026-12-31",
      "ad": "C20_CHAIR_EN",
      "text": "asked at stage 1: the script and the brief count seven mushrooms, the pouch lists five; the editor chose only the five on the pouch"
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: merged into reference/product_and_policy.md section 3"
     }
    ]
   },
@@ -19999,7 +20034,7 @@
    "stage": "qa",
    "rule": "Every wordless stretch of a HappyWan clip is read for sounds nobody in the picture makes: list the short peaks over the stretch's own room (6 dB or more, 50 ms steps) and look at the frames under each one. Steps in a shot where everybody stands are laid over, free, with short overlapping grains of the same clip's quiet hall; the row of a silent beat names what is heard (only the quiet hall).",
    "why": "The model fills a silent beat with footsteps by itself, sound_tags.py does not name them, and they break the ad's quiet low point.",
-   "status": "confirmed",
+   "status": "retired",
    "seen": 1,
    "ads": [
     "C20_MUSEUM_DE"
@@ -20010,6 +20045,11 @@
      "date": "2026-12-31",
      "ad": "C20_MUSEUM_DE",
      "text": "S02 10.8 to 13.4 s (film 0:23.5 to 0:25): three peaks 5 to 9 dB over the hall while the class stands still; found by the editor in v3 ('Od kod se pri 0:24 slišijo koraki?'), laid over in v4."
+    },
+    {
+     "date": "2026-12-31",
+     "ad": "",
+     "text": "retired: merged into reference/process.md section 8"
     }
    ]
   }
