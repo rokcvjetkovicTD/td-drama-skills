@@ -1,5 +1,5 @@
 {
- "next_id": 782,
+ "next_id": 785,
  "lessons": [
   {
    "id": 1,
@@ -20326,6 +20326,63 @@
      "date": "2026-12-31",
      "ad": "",
      "text": "C20_DRIVEWAY_EN, 2026-12-31: the chuckles in S23_t2 (19.3 s, -36 dB raw) and S25 were muted as 'invented'; the editor asked for the clip's laugh back when the two look at each other; after laying it back the speech recogniser wrote 'laughter' at that place"
+    }
+   ]
+  },
+  {
+   "id": 782,
+   "stage": "characters",
+   "rule": "When an edited after sheet still does not beat the rival, make it fresh: the wording of reference/after_sheet_example.txt, the layout image, the before face crop as identity, and a headless crop of the approved dress as the third image, marked 'ONLY her dress'.",
+   "why": "An edit of a weak after keeps its soft jaw and full cheeks; the fresh take reaches the benchmark and keeps the dress.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LASTPIECE_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_LASTPIECE_EN",
+     "text": "Sarah after t2 (edit 'leaner', 0.043) still lost beside Emma; t4 fresh with three images (0.059) clearly beats her, 4.4 percent from the before; it closed the lace neckline in the portraits only, and three portraits had tied hair (replaced free)."
+    }
+   ]
+  },
+  {
+   "id": 783,
+   "stage": "characters",
+   "rule": "After an edit that makes the before face puffier, look at the two side views first: the edit also pushes the stomach out into a dome. Paste the two side-view panels of the earlier sheet back into the new one (same layout, free) before outfits are made from it.",
+   "why": "Every outfit variant inherits a dome that reads as pregnant.",
+   "status": "candidate",
+   "seen": 1,
+   "ads": [
+    "C20_LASTPIECE_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_LASTPIECE_EN",
+     "text": "Sarah before t2: puffier face right, side views worse than t1; panels pasted back, then the dress edit and three outfits kept the soft, low stomach."
+    }
+   ]
+  },
+  {
+   "id": 784,
+   "stage": "characters",
+   "rule": "The lead's story dress is chosen against the rival's: a rich old-money colour and costly materials (silk satin, lace, pearls, one brooch), shown to the editor as free recolours beside the rival before it is generated; the rival wears muted grey or black in the scene where they meet.",
+   "why": "A plain jersey dress in the brief's colour looked cheaper than the rival's white one.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_LASTPIECE_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_LASTPIECE_EN",
+     "text": "Editor 2026-12-31: 'ta zelena ni lepša od bele, igraj se z royal old money barvami', 'lahko dodajaš drage elemente kot čipko'; chose burgundy from the recolour sheet."
     }
    ]
   }

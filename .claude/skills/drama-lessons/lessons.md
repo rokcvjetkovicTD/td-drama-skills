@@ -99,6 +99,9 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L761] **Confirmed**: When an overweight before sheet comes back with a pregnant-looking stomach dome, do not pay for a second word-only edit: straighten the front outline of the dress in the side views with a local warp and flatten the round shading in the front views, free, then use that sheet as the reference.  
   Why: Seedream kept the dome through two paid edits that described a soft, low stomach; the outline is a small local shape on a plain grey background, so moving it is a local fix (R13) and costs nothing.  
   Seen 2x (C20_CHAIR_EN, C20_CURTAIN_EN); last: Helen_before t1 (dome in both profiles): one local warp of up to 18 px at 2560 px plus flattened front shading fixed it free; the dress edge is found by brightness, a colour mask misses the shaded side
+- [L784] **Confirmed**: The lead's story dress is chosen against the rival's: a rich old-money colour and costly materials (silk satin, lace, pearls, one brooch), shown to the editor as free recolours beside the rival before it is generated; the rival wears muted grey or black in the scene where they meet.  
+  Why: A plain jersey dress in the brief's colour looked cheaper than the rival's white one.  
+  Seen 1x (C20_LASTPIECE_EN); last: Editor 2026-12-31: 'ta zelena ni lepša od bele, igraj se z royal old money barvami', 'lahko dodajaš drage elemente kot čipko'; chose burgundy from the recolour sheet.
 - [L44] *Candidate*: Give every pair of characters of similar age and gender at least two clearly different visible features in the sheet prompt (beard or clean-shaven, bald or full hair, glasses, build, shirt colour), and compare all sheets side by side before approving.  
   Why: Seedream draws lean grey-haired men of 60 almost alike; a viewer would take the surgeon for the party guest.  
   Seen 1x (C20_FUENFZIG); last: C20_FUENFZIG batch A: Werner and Dr_Brandt t1 both lean, grey hair, blue eyes, light shirt; t2 written with white beard, bald top, tortoiseshell glasses, grey shirt.
@@ -132,6 +135,12 @@ Written by `scripts/lesson.py`; do not edit by hand. **Confirmed** = the editor 
 - [L766] *Candidate*: For an after sheet pass as identity only the FRONT face crop of the before sheet; a heavy three-quarter view beside it is likely copied into the after's three-quarter portraits. Look at all fifteen portraits and replace heavy ones with good ones of the same sheet.  
   Why: The heavy before face in some portraits gives a face that changes from clip to clip.  
   Seen 1x (C20_CURTAIN_EN); last: Helen_after t1: identity picture was front plus three-quarter side by side (L709); about half of the 15 portraits came back with the heavy face, front portraits and all full-body views were right (same_face 2.0 to 2.5 percent). Repaired free with copies. Front-only not yet compared on an after.
+- [L782] *Candidate*: When an edited after sheet still does not beat the rival, make it fresh: the wording of reference/after_sheet_example.txt, the layout image, the before face crop as identity, and a headless crop of the approved dress as the third image, marked 'ONLY her dress'.  
+  Why: An edit of a weak after keeps its soft jaw and full cheeks; the fresh take reaches the benchmark and keeps the dress.  
+  Seen 1x (C20_LASTPIECE_EN); last: Sarah after t2 (edit 'leaner', 0.043) still lost beside Emma; t4 fresh with three images (0.059) clearly beats her, 4.4 percent from the before; it closed the lace neckline in the portraits only, and three portraits had tied hair (replaced free).
+- [L783] *Candidate*: After an edit that makes the before face puffier, look at the two side views first: the edit also pushes the stomach out into a dome. Paste the two side-view panels of the earlier sheet back into the new one (same layout, free) before outfits are made from it.  
+  Why: Every outfit variant inherits a dome that reads as pregnant.  
+  Seen 1x (C20_LASTPIECE_EN); last: Sarah before t2: puffier face right, side views worse than t1; panels pasted back, then the dress edit and three outfits kept the soft, low stomach.
 
 ## Locations
 - [L724] **Confirmed**: A barrier, rail or counter that stands between the people of a scene is left out when the story does not need it: the people stand in open floor, facing each other at speaking distance. Ask at the blocking plan, before the masters, whether an object between the people stays.  
