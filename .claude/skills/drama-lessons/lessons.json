@@ -1,5 +1,5 @@
 {
- "next_id": 755,
+ "next_id": 756,
  "lessons": [
   {
    "id": 1,
@@ -19663,6 +19663,25 @@
      "date": "2026-12-31",
      "ad": "C20_MUSEUM_DE",
      "text": "C20_MUSEUM_DE line 42 'sieben davon': the script names five mushrooms and collagen, the pouch adds Lion's Mane and '& more'. Editor, asked with both options: 'Samo naštete sestavine'."
+    }
+   ]
+  },
+  {
+   "id": 755,
+   "stage": "prompts",
+   "rule": "A line that mocks somebody, above all one that repeats another person's words, gets its mockery as visible acts in its row: the imitated voice (higher, sing-song), air quotes or an eye roll, a held straight face before the punch line in the speaker's own flat voice, and a listener who holds in a laugh; leave 'no big gestures' out of that clip's PERFORMANCE.",
+   "why": "With only 'mocking, drawing the words out' the repeated line plays neutral and is heard as a script mistake.",
+   "status": "confirmed",
+   "seen": 1,
+   "ads": [
+    "C20_DADBOD_EN"
+   ],
+   "created": "2026-12-31",
+   "evidence": [
+    {
+     "date": "2026-12-31",
+     "ad": "C20_DADBOD_EN",
+     "text": "S05b line 17: the editor asked whether two people saying the same sentence was in the script, then 'poudari posmehovanje ker je trenutno prevec genericno'; S05d with the acts written out reads with the sound off at the first try (0.50 USD)."
     }
    ]
   }
